@@ -155,7 +155,7 @@ final class SuggestionEngine {
         if ChatGPTCommandBar.offersAskRow(query: query, enabled: store.settings.chatGPTInCommandBar, looksLikeURL: Self.looksLikeURL(query)) {
             let site = ChatGPTCommandBar.site
             items.insert(Suggestion(id: "askChatGPT", kind: .search, title: query, subtitle: "", url: site.searchURL(query),
-                                    faviconKey: site.host, symbol: "magnifyingglass", trailing: ChatGPTCommandBar.ask, score: 0),
+                                    faviconKey: site.host, symbol: "magnifyingglass", trailing: BrowserLocalization.text(ChatGPTCommandBar.ask), score: 0),
                          at: ChatGPTCommandBar.askRowIndex(rowCount: items.count))
         }
         // Rows are scored without their subtitles; only the ones listed get them (#617). The bar holds
@@ -173,7 +173,7 @@ final class SuggestionEngine {
         let query = rawQuery.trimmingCharacters(in: .whitespaces)
         var result = SuggestionResult(query: query)
         guard !query.isEmpty else { return result }
-        result.items = [Suggestion(id: "typed", kind: .search, title: query, subtitle: site.rowCaption ?? "", url: site.searchURL(query),
+        result.items = [Suggestion(id: "typed", kind: .search, title: query, subtitle: site.rowCaption.map { _ in BrowserLocalization.format("Search %1$@", site.name) } ?? "", url: site.searchURL(query),
                                    faviconKey: nil, symbol: "magnifyingglass", trailing: nil, score: 1000)]
         return result
     }
@@ -801,8 +801,8 @@ enum CommandBarScope: Equatable {
 
     /// The hint at the field's end while Tab offers the scope: "Search YouTube", ChatGPT's "Ask ChatGPT" (#828).
     var hint: String {
-        if case .site(let site) = self { return site.hint }
-        return "Search \(name)"
+        if case .site(let site) = self { return site == ChatGPTCommandBar.site ? BrowserLocalization.text(site.hint) : BrowserLocalization.format("Search %1$@", site.name) }
+        return BrowserLocalization.format("Search %1$@", name)
     }
 }
 

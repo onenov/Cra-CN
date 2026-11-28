@@ -79,7 +79,7 @@ final class CommandBarController {
     }
 
     var placeholder: String {
-        if case .site(let site)? = scope { return site.placeholder }
+        if case .site(let site)? = scope { return BrowserLocalization.text(site.placeholder) }
         if scope != nil { return BrowserLocalization.text("Search…") }
         switch mode {
         case .newTab: return BrowserLocalization.text("Search or Enter URL…")

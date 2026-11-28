@@ -22,23 +22,22 @@ struct ShareAcrossProfilesSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Share “\(entry.name)” across Profiles").font(.headline)
-            Text("The profiles you check use \(name(home))’s settings and sign-in for it, and Cra installs it from the Chrome Web Store "
-                 + "where it’s missing. Websites’ cookies and logins stay each profile’s own.")
+            Text(BrowserLocalization.format("Share “%1$@” across Profiles", entry.name)).font(.headline)
+            Text(BrowserLocalization.format("The profiles you check use %1$@’s settings and sign-in for it, and Cra installs it from the Chrome Web Store where it’s missing. Websites’ cookies and logins stay each profile’s own.", name(home)))
                 .font(.system(size: 12)).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 6) {
                 ForEach(ordered, id: \.folder) { p in
                     Toggle(isOn: Binding(get: { p.folder == home || picked.contains(p.folder) },
                                          set: { on in if on { picked.insert(p.folder) } else { picked.remove(p.folder) } })) {
-                        Text(p.folder == home ? "\(p.name) (set up here)" : p.name)
+                        Text(p.folder == home ? BrowserLocalization.format("%1$@ (set up here)", p.name) : p.name)
                     }
                     .toggleStyle(.checkbox)
                     .disabled(p.folder == home)
                 }
             }
             HStack {
-                Button(picked.isSuperset(of: others) ? "Select None" : "Select All") {
+                Button(BrowserLocalization.text(picked.isSuperset(of: others) ? "Select None" : "Select All")) {
                     picked = picked.isSuperset(of: others) ? [] : Set(others)
                 }
                 .disabled(others.isEmpty)

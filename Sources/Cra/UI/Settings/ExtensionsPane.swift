@@ -106,7 +106,7 @@ struct ExtensionsPane: View {
                 Button("Remove…") { confirmRemoveShared(e) }
             case .profile(let folder):
                 if e.fromWebStore && ExtensionStore.canShare {
-                    Button(ExtensionStore.canShareData ? "Share across Profiles…" : "Share…") {
+                    Button(BrowserLocalization.text(ExtensionStore.canShareData ? "Share across Profiles…" : "Share…")) {
                         if ExtensionStore.canShareData { sharing = (e, folder) } else { confirmShare(e) }
                     }
                 }
@@ -147,7 +147,7 @@ struct ExtensionsPane: View {
             }
             Divider()
             // With one profile's data, sharing stops once that profile is the only one left: it keeps its own.
-            Button(canStop ? BrowserLocalization.text("Stop Sharing") : "Stop Sharing (uncheck the other profiles first)") { extensions.stopSharing(e) }
+            Button(canStop ? BrowserLocalization.text("Stop Sharing") : BrowserLocalization.text("Stop Sharing (uncheck the other profiles first)")) { extensions.stopSharing(e) }
                 .disabled(!canStop)
         }
         .fixedSize()

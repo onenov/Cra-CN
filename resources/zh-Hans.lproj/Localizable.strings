@@ -1502,3 +1502,11 @@
 "System DNS uses the network’s own resolver, encrypted when it supports it. Names only a work network knows keep working." = "系统 DNS 使用当前网络的 DNS 服务器，并在支持时加密查询。公司内网的域名也可以正常解析。";
 "Hostnames are looked up over an encrypted connection to %@. If it can’t be reached, pages don’t load." = "通过加密连接向 %@ 查询域名。如果无法连接该服务器，网页将无法加载。";
 "Hostnames are looked up over an encrypted connection to %@ when it answers, else by the network’s own resolver." = "优先通过加密连接向 %@ 查询域名。如果服务器没有响应，则使用当前网络的 DNS 服务器。";
+"Ask ChatGPT" = "询问 ChatGPT";
+"Send a Message…" = "输入消息…";
+"Share across Profiles…" = "在多个个人资料中共享…";
+"Stop Sharing (uncheck the other profiles first)" = "停止共享（请先取消选择其他个人资料）";
+"Share “%1$@” across Profiles" = "在多个个人资料中共享“%1$@”";
+"The profiles you check use %1$@’s settings and sign-in for it, and Cra installs it from the Chrome Web Store where it’s missing. Websites’ cookies and logins stay each profile’s own." = "所选个人资料将共用“%1$@”中的扩展设置和登录状态。若尚未安装，Cra 会从 Chrome 应用商店安装此扩展。各个人资料的网站 Cookie 和登录状态仍各自独立。";
+"%1$@ (set up here)" = "%1$@（在此配置）";
+"Select None" = "取消全选";
