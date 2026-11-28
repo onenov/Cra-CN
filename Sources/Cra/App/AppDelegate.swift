@@ -72,6 +72,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         CraCEFRuntime.setChromeHosting(store.settings.chromeEngine)
         // PageScript's scripts, with the filter lists' scriptlets as the last run left them (#845).
         FilterPageScripts.install(table: nil)
+        // WebKit pages' ad blocking, as the last run compiled it, until the lists are read again.
+        WebKitContentBlocking.shared.restore()
         startContentBlocking()
         observeGlobalShortcut()
         observeMenuBarMode()
@@ -167,6 +169,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         MCPServer.shared.start(app: self)
         composition.startPeriodicWork(autoArchived: { [weak self] in self?.noteAutoArchived($0) }) { [weak self] in self?.sleepIdleTabs() }
         composition.sync.keybindingsChanged = { [weak self] in self?.bindings.reloadOverrides() }
+        composition.sync.changeOpenEasel = { EaselFiles.changeOpen($0, $1) }
+        composition.sync.easelsChanged = { [weak self] removed in
+            EaselFiles.synced()
+            guard let self else { return }
+            for id in removed { self.closeEasel(id) { self.main?.closeTab($0) } }
+        }
         composition.sync.start()
         SharingService.shared.start(store: store, clock: composition.clock)
         observeSystemWake()
@@ -535,6 +543,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
         observeChanges(of: { [store] in store.settings.hasActiveBlockFilters }) {
             CraCEFRuntime.setContentBlockingEnabled($0)
+            WebKitContentBlocking.shared.enabled = $0
         }
         observeChanges(of: { [store] in
             (store.settings.adAwayEnabled ? ["adaway"] : []) + (store.settings.anudeepEnabled ? ["anudeep"] : [])
@@ -813,7 +822,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         case .space(let id) where store.space(id) != nil:
             store.createTab(url: url, in: id, select: true)
         case .space, .mostRecentSpace:
-            store.createTab(url: url, select: true)
+            let tab = store.createTab(url: url, select: true)
+            main.browsers.beginRedirectRouting(for: tab.id, space: store.focusedSpaceID(window: main.windowID))
         }
         main.showWindow(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -1206,6 +1216,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         return w
     }
 
+    /// An easel going (Library ▸ Easels ▸ Delete, or deleted on another Mac): its tabs close through
+    /// `closeTab`, and so does every Peek and Little Window showing it. None writes it back.
+    func closeEasel(_ id: UUID, closingTabs closeTab: (UUID) -> Void) {
+        EaselFiles.closeTabs(of: id, in: store, close: closeTab)
+        for w in littleWindows where w.currentURL == Easel(id: id).url { w.closeWindow() }
+    }
+
     /// Arc's Peek: a Little Window over `parent` that closes when a click lands past it.
     /// One per tab (#242): a Peek another tab left waiting stays.
     func openPeek(url: String, over parent: MainWindowController, fromTab tabID: UUID? = nil) {
@@ -1214,7 +1231,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         littleWindows.append(w)
         // Arc badges the tab the Peek came from with the peeked page's favicon (modalIcon), also
         // while the Peek waits on it.
-        if let tabID { parent.sidebarUI.peekBadges[tabID] = .init(iconKey: FaviconKey.key(for: url)) }
+        if let tabID { parent.sidebarUI.peekBadges[tabID] = .init(iconKey: FaviconKey.sectionKey(for: url)) }
         w.showAsPeek(fromTab: tabID)
     }
 
@@ -1523,7 +1540,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             // target=floating: the sidebar sliding out at the edge, in its own panel (#424).
             if let g = dict["clickAt"]?.split(separator: ",").compactMap({ Double($0) }), g.count == 2,
                let w = dict["target"] == "little" ? littleWindows.last?.window
-                    : dict["target"] == "floating" ? main.floatingSidebar?.panelWindow : main.window {
+                    : dict["target"] == "floating" ? main.floatingSidebar?.panelWindow
+                    : dict["target"] == "historyMenu" ? main.backForwardMenu.content?.window : main.window {
                 let point = NSPoint(x: g[0], y: w.frame.height - g[1])
                 if let b = dict["button"], let button = ["back": MouseButtonSpaceSwitch.back, "forward": MouseButtonSpaceSwitch.forward][b] {
                     let taken = TestGesture.otherMouseUp(at: point, in: w).map { main.mouseButtonSwitchesSpace(button, $0) } ?? false
@@ -1543,7 +1561,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 }
                 // clicks=2: a double-click there (a favorite's Back to Pinned Page, #264); mods=<modifier
                 // bits>: keys held through it (524288, Option: a link opens in Split View, #298);
-                // button=right: a right-click (Back's history menu, #416).
+                // button=right: a right-click (Back's history menu, #416). target=historyMenu: in that menu's window.
                 TestGesture.click(at: point, in: w, clicks: dict["clicks"].flatMap(Int.init) ?? 1,
                                   modifiers: NSEvent.ModifierFlags(rawValue: dict["mods"].flatMap(UInt.init) ?? 0),
                                   right: dict["button"] == "right")
@@ -1664,6 +1682,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             if let v = dict["pageMarginSetting"].flatMap(Double.init) { store.settings.pageMargin = v; return }
             // nowPlayingTint=arc|theme: Settings ▸ Tabs ▸ "Player in the space's colour" switched (Ideas #366).
             if let v = dict["nowPlayingTint"].flatMap(NowPlayingTint.init(rawValue:)) { store.settings.nowPlayingTint = v; return }
+            // nowPlayingStyle=arc|island: Settings ▸ Tabs ▸ "Player with artwork" switched (Discussion #761).
+            if let v = dict["nowPlayingStyle"].flatMap(NowPlayingStyle.init(rawValue:)) { store.settings.nowPlayingStyle = v; return }
             // sidebarSide=left|right: Settings ▸ Sidebar on the right, as its switch sets it (#464).
             if let v = dict["sidebarSide"].flatMap(SidebarSide.init(rawValue:)) { store.settings.sidebarSide = v; return }
             if let v = dict["instantLinksFail"] {
@@ -1845,15 +1865,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 return
             }
             // easelTileHover=1|0: the pointer over Library ▸ Easels' first tile, or gone; cra.log says
-            // how large it is drawn and how bright its backing is.
-            if let on = dict["easelTileHover"] {
+            // how large it is drawn and how bright its backing is. easelTile=open|delete: a click on that
+            // tile (its Peek), or its menu's Delete (answered with answerDialog=Delete).
+            if dict["easelTileHover"] != nil || dict["easelTile"] != nil {
                 func first(in view: NSView) -> EaselTile? {
                     if let tile = view as? EaselTile, !tile.isHiddenOrHasHiddenAncestor { return tile }
                     for sub in view.subviews { if let found = first(in: sub) { return found } }
                     return nil
                 }
                 guard let tile = main.window?.contentView.flatMap(first(in:)) else { CraLog.note("easel tile: none"); return }
-                tile.debugHover(on == "1") { CraLog.note("easel tile: \($0)") }
+                if let what = dict["easelTile"] { tile.debugPress(what); return }
+                tile.debugHover(dict["easelTileHover"] == "1") { CraLog.note("easel tile: \($0)") }
                 return
             }
             // easelLink=<url>: the open easel gets a link card for <url>, as a paste does; cra.log says what it read.
@@ -1904,13 +1926,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             }
             // pinExtension=<id>: pinned to the toolbar on the Default profile, as the Extensions menu's pin does.
             if let id = dict["pinExtension"] { ExtensionStore.shared.setPinned(id, true, inProfile: "Default"); return }
-            // extensionRemove=<id>: Remove from Cra as its menu row does once the dialog says Remove (#695).
+            // extensionRemove=<id>[&profile=<folder>]: Remove from Cra as its menu row does once the dialog says Remove
+            // (#695), the menu being that profile's (default: the window's space's).
             if let id = dict["extensionRemove"] {
-                if let e = ExtensionStore.shared.entries.first(where: { $0.extensionID == id }) { ExtensionsMenu.remove(e) }
+                let profile = dict["profile"] ?? store.profileDirectoryName(space: main.focusedSpace.id)
+                if let e = ExtensionStore.shared.entries.first(where: { $0.extensionID == id }) { ExtensionsMenu.remove(e, profile: profile) }
                 // Chromium's own record of the profile's extensions, and Cra's list.
-                let chromium = CraCEFRuntime.extensionSettings(forProfile: nil)?.contains(id) == true
+                let chromium = CraCEFRuntime.extensionSettings(forProfile: ExtensionStore.profilePath(profile))?.contains(id) == true
                 let cra = ExtensionStore.shared.entries.contains { $0.extensionID == id }
                 CraLog.note("extension remove \(id.prefix(8)): in chromium=\(chromium ? 1 : 0) in cra=\(cra ? 1 : 0)")
+                return
+            }
+            // engineUninstall=<id>&profile=<folder>: the engine asked straight away to uninstall it from that profile, whether
+            // or not the profile has it (crash-extension-remove-other-profile).
+            if let id = dict["engineUninstall"] {
+                let profile = dict["profile"] ?? "Default"
+                let removed = CraCEFRuntime.responds(to: #selector(CraCEFRuntime.uninstallExtension(_:profilePath:)))
+                    && CraCEFRuntime.uninstallExtension(id, profilePath: ExtensionStore.profilePath(profile))
+                CraLog.note("engine uninstall \(id.prefix(8)) from \(profile): removed=\(removed ? 1 : 0)")
                 return
             }
             // currentSpace=<label>: the window's space and the profile its pages use, so a scenario set up with spaces on
@@ -1973,8 +2006,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 }
                 if let profile = dict["profile"] {
                     ExtensionStore.shared.setShared(e, profile: profile, included: dict["included"] != "0")
+                } else if let home = dict["home"] {
+                    // &home=<folder>&with=<folder>,<folder>: Share across Profiles… (discussion #595's follow-up).
+                    let with = (dict["with"] ?? "").split(separator: ",").map(String.init)
+                    ExtensionStore.shared.share(e, from: home, with: with)
                 } else {
                     ExtensionStore.shared.share(e)
+                }
+                return
+            }
+            // extensionOn=<id>&on=0|1: a shared extension's switch in Settings, for all its profiles.
+            if let id = dict["extensionOn"], let e = ExtensionStore.shared.entries.first(where: { $0.extensionID == id }) {
+                ExtensionStore.shared.setSharedOn(e, dict["on"] != "0")
+                return
+            }
+            // extensionSections=<label>: Settings ▸ Extensions' sections and rows (discussion #595's follow-up).
+            if let label = dict["extensionSections"] {
+                ExtensionStore.shared.reload()
+                let profiles = [("Default", store.profileName(nil))] + store.profiles.map { ($0.directoryName, $0.name) }
+                let sections = ExtensionsLayout.sections(
+                    items: ExtensionStore.shared.entries.map {
+                        ExtensionsLayout.Item(id: $0.extensionID, name: $0.name, installedByChrome: $0.managedByChrome, profiles: $0.profiles)
+                    },
+                    shares: ExtensionStore.shared.shares, allProfiles: profiles.map(\.0),
+                    names: Dictionary(profiles, uniquingKeysWith: { a, _ in a }))
+                let text = sections.map { section in
+                    section.title + " [" + section.rows.map { $0.id + ($0.profile.map { "@" + $0 } ?? "") }.joined(separator: ", ") + "]"
+                }.joined(separator: "; ")
+                CraLog.note("extension sections \(label): \(text)")
+                for (id, home) in ExtensionStore.shared.shares.storageHomes(allProfiles: profiles.map(\.0)) {
+                    CraLog.note("extension sections \(label): \(id) home \(home.home) on=\(ExtensionStore.shared.shares.isOn(id) ? 1 : 0)")
                 }
                 return
             }
@@ -2541,11 +2602,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                         : m.shell.solidBackdrop ? (m.shell.solidDarkGradient && !m.shell.solidLightMaterial ? "dark-gradient" : side(!m.shell.solidLightMaterial)) : "-"
                     // seeThrough: the window shows the blurred desktop under the sidebar, through the material
                     // (dark vibrant) or the backdrop layer (light vibrant, one colour), not an opaque fill (#643).
-                    NSLog("Cra theme shown %@: space=%@ follows=%d theme=%@ shell=%@ sidebar=%@ library=%@ material=%@ seeThrough=%d vibrant=%d intensity=%.2f",
+                    // ground: the backdrop layer's flat grey (0–255) while it draws no capture, an inactive window's (#876);
+                    // "blur:<b>/<w>" while it blurs, the material over a black and a white backdrop (#876); "tint" in
+                    // full screen, "-" off the layer path.
+                    let ground = m.shell.drawnBackdrop.map { b -> String in
+                        switch b.source {
+                        case .none: return String(format: "%.0f", 255 * b.liftTop)
+                        case .blur: return String(format: "blur:%.0f/%.0f", 255 * b.liftTop, 255 * ((1 - b.dim) * (1 - b.liftTop) + b.liftTop))
+                        case .desktopTint: return "tint"
+                        }
+                    } ?? "-"
+                    NSLog("Cra theme shown %@: space=%@ follows=%d theme=%@ shell=%@ sidebar=%@ library=%@ material=%@ seeThrough=%d vibrant=%d intensity=%.2f active=%d ground=%@",
                           label, space.title, space.theme.followsSystem ? 1 : 0,
                           side(space.theme.shown.isDark), side(m.shell.isDarkTheme), drawn, m.sidebarUI.libraryPage.map { "\($0)" } ?? "-", material,
                           m.window?.isOpaque == false && !(m.shell.vibrancy.isHidden && m.shell.backdropHost.isHidden) ? 1 : 0,
-                          space.theme.shown.vibrant ? 1 : 0, space.theme.shown.intensity)
+                          space.theme.shown.vibrant ? 1 : 0, space.theme.shown.intensity, m.shell.windowActive ? 1 : 0, ground)
                 }
                 return
             }
@@ -3111,8 +3182,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 return
             }
             if let label = dict["downloadsTray"] {
-                let tray = (main.sidebarUI.downloadsTray as? DownloadsTrayView)?.hoverReadout ?? "none"
-                CraLog.note("downloads tray \(label): open=\(main.sidebarUI.downloadsListOpen) \(tray)")
+                let trayView = main.sidebarUI.downloadsTray as? DownloadsTrayView
+                let tray = trayView?.hoverReadout ?? "none"
+                // &row=hover|press|release|leave (#896): the first row after that pointer event, and its fill.
+                let row = dict["row"].map { " " + (trayView?.debugFirstRow($0) ?? "row=none") } ?? ""
+                CraLog.note("downloads tray \(label): open=\(main.sidebarUI.downloadsListOpen) \(tray)\(row)")
                 return
             }
             if let label = dict["downloadState"] {
@@ -3245,6 +3319,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 let actions: [String: NowPlaying.Action] = ["toggle": .togglePlayback, "next": .next, "previous": .previous,
                                                            "pip": .pictureInPicture, "dismiss": .dismiss]
                 if let action = actions[op], let id = np.entries.last?.id { main.browsers.performNowPlaying(id, action) }
+                // open and fold: the stack as a hover opens and folds it.
+                if op == "open" || op == "fold" { (main.shell.sidebarHost as? SidebarView)?.debugSetPlayerOpen(op == "open") }
+                // skip=<seconds> and seek=<seconds>: the island's skip buttons and progress bar (Discussion #761).
+                if op == "skip", let s = dict["seconds"].flatMap(Double.init), let id = np.entries.last?.id { main.browsers.performNowPlaying(id, .skip(s)) }
+                if op == "seek", let s = dict["seconds"].flatMap(Double.init), let id = np.entries.last?.id { main.browsers.performNowPlaying(id, .seek(s)) }
+                // What the island read: "Cra nowPlaying[<label>] media <host> title="…" artist="…" pos=… dur=… art=<WxH|loading|failed|none>".
+                for e in np.entries where store.settings.nowPlayingStyle == .island {
+                    let host = CraLog.host(main.browsers.runtime(for: e.id)?.browser.currentURL ?? "")
+                    let m = e.media
+                    let dur = m?.duration.map { $0.isFinite ? String(format: "%.0f", $0) : "live" } ?? "none"
+                    let pos = e.clock.map { String(format: "%.0f", $0.position(at: Date().timeIntervalSinceReferenceDate)) } ?? "none"
+                    NSLog("Cra nowPlaying%@ media %@ title=\"%@\" artist=\"%@\" pos=%@ dur=%@ art=%@", label, host, m?.title ?? "", m?.artist ?? "",
+                          pos, dur, NowPlayingArtwork.shared.debugState(m?.artworkURL(forPixels: NowPlayingArtwork.pixels)))
+                }
+                // The cards as drawn, front first: "Cra nowPlaying[<label>] card island h=30 open=0 line=… art=… tint=#… …".
+                for c in (main.shell.sidebarHost as? SidebarView)?.debugPlayerCards ?? [] { NSLog("Cra nowPlaying%@ card %@", label, c) }
                 for e in np.entries {
                     let host = CraLog.host(main.browsers.runtime(for: e.id)?.browser.currentURL ?? "")
                     NSLog("Cra nowPlaying%@ %@ playing=%d prev=%d next=%d video=%d pip=%d", label, host, e.playing ? 1 : 0, e.hasPrevious ? 1 : 0,
@@ -3292,6 +3382,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             if let label = dict["folderPreviewLit"] {
                 guard let preview = FolderPreviewController.shared.preview else { NSLog("Cra folderPreview %@: closed", label); return }
                 NSLog("Cra folderPreview %@: lit=%@ top=%.0f", label, preview.debugLit.map(String.init).joined(separator: ","), preview.debugTop)
+                return
+            }
+            // clickRow=<id>&mods=<modifier bits>: a click on the middle of that item's sidebar row through the event
+            // queue, as clickAt's (524288, Option: the tab opens in Split View with the open one, as in Arc).
+            if let r = dict["clickRow"] {
+                guard let id = UUID(uuidString: r), let (p, w) = SpaceListView.debugRowWindowPoint(id, ui: main.sidebarUI) else {
+                    CraLog.note("click row: none"); return
+                }
+                CraLog.note("click row: \(store.item(id)?.displayTitle ?? "?")")
+                TestGesture.click(at: p, in: w, modifiers: NSEvent.ModifierFlags(rawValue: dict["mods"].flatMap(UInt.init) ?? 0))
                 return
             }
             // rowPoint=<id>: "row point: <x> <y>", where scenario.sh's `click row <id> move` rests the real pointer (#743).
@@ -3400,6 +3500,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 CraLog.note("plus menu \(label): " + ((main.shell.sidebarHost as? SidebarView)?.debugCreationMenuColors() ?? "no sidebar"))
                 return
             }
+            // arcMenus=<label>: the colours the capture menu, Back's history menu and the ••• menu open with (#822).
+            if let label = dict["arcMenus"] { CraLog.note(main.debugArcMenuColors(label)); return }
             if let step = dict["spaceCreation"] { main.debugSpaceCreation(step); return }
             if let g = dict["swipe"]?.split(separator: ",").compactMap({ Double($0) }), g.count == 2 {
                 // &releaseStall=<ms>: the main thread held that long after the release, as a busy space switch holds it (#613).
@@ -4367,7 +4469,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         case "newBoost": main.openBoostEditor()
         case "newEasel":
             guard !main.isIncognito else { break }
-            let easel = Easel()
+            let easel = EaselFiles.create()
             _ = store.createTab(url: easel.url, title: easel.title, select: true, window: main.windowID)
         case NewDocumentApp.commandID:
             // The profile's "New documents" app, in a new tab of the current space (#375).
@@ -4454,6 +4556,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             main.showToast(BrowserLocalization.text("Copied Cra Info!"))  // Arc's `basicInfoCopied` toast, "Copied Arc Info!"
         case "print": main.currentBrowser?.print()
         case "capturePage": main.capturePage()
+        case ChatGPTCommandBar.actionID: main.newChatGPTMessage()
         case "find": main.showFindBar()
         case "findNext": main.findNext(forward: true)
         case "findPrevious": main.findNext(forward: false)
@@ -4466,6 +4569,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         case "hardReload": main.currentBrowser?.reloadIgnoringCache()
         case "clearCache": main.currentBrowser?.clearSiteDataAndReload(.cache)
         case "clearCookies": main.currentBrowser?.clearSiteDataAndReload(.cookies)
+        case "openPasswords":
+            // The space's profile's passwords, searched for the site in front; from an incognito window, Default's whole
+            // list in a normal one (#905).
+            let page = PasswordManagerPage.address(forPage: main.selectedTab?.tab?.url, incognito: main.isIncognito)
+            let profile = main.isIncognito ? "Default" : store.profileDirectoryName(space: main.focusedSpace.id)
+            let window = useNormalWindow()
+            openExtensionPage(page, window: window.windowID, profile: profile, singleton: true)
+            window.showWindow(nil)
         case "clearSiteData": main.currentBrowser?.clearSiteDataAndReload(.siteData)
         // View ▸ Stop Loading while an agent's pill is up in the window: its Take Over (AgentPill).
         case "stop": if !main.takeOverFromAgent() { main.currentBrowser?.stopLoading() }

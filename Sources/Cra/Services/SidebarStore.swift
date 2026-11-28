@@ -192,6 +192,10 @@ final class SidebarStore {
             it.children = it.children.filter { items[$0] != nil && items[$0]?.parentID == id }
             items[id] = it
         }
+        // A split with no panes, or one, that a sync merge made before the fix: a row with nothing
+        // to close, on every Mac (#921). Its pane, if any, takes its place.
+        var table = items.all
+        for id in ThinSplits.collapse(&table) { items[id] = table[id] }
         for (id, it) in items.all where it.container == nil {
             if let p = it.parentID, let parent = items[p], parent.children.contains(id) { continue }
             // Orphan: put it in the first space's today list rather than losing it.
@@ -1823,6 +1827,22 @@ final class SidebarStore {
             moveTabAndFollow(open, toSpace: sid, window: window)
         } else {
             moveTab(id, toSpace: sid)
+        }
+    }
+
+    /// Air Traffic Control redirect routing (#868): moves a newly opened non-pinned tab to `sid`,
+    /// following with `window` when it was in front while restoring `activeTabBeforeCreationID` in the
+    /// originating space so switching back keeps the originating tab selected.
+    func rerouteTab(_ id: UUID, toSpace sid: UUID, window: UUID?) {
+        guard items[id]?.isTab == true, !isPinned(id), spaces[sid] != nil, !isStandalone(space: sid) else { return }
+        let from = spaceID(ofItem: id)
+        let previous = items[id]?.tab?.activeTabBeforeCreationID
+        moveTab(id, toSpace: sid, window: window)
+        guard let from, from != sid, let previous, items[previous]?.isTab == true, isInSpace(previous, from) else { return }
+        let w = self.window(window).id
+        if prefs.windows.first(where: { $0.id == w })?.selectedTabPerSpace[from] == nil {
+            updateWindow(w) { $0.selectedTabPerSpace[from] = previous }
+            touch()
         }
     }
 

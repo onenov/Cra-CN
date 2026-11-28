@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Settings ▸ General ▸ Sync: iCloud keeps the sidebar, the settings and the shortcuts the
+/// Settings' first tab ▸ Sync: iCloud keeps the sidebar, the settings, the shortcuts and the easels the
 /// same on the user's Macs (SettingsSyncService); a folder a provider syncs is the other way.
 /// Off, the card is one switch and "Use a folder instead…"; on, the state and Stop Syncing.
 /// The same bundle backs Export… and Import… for people with one Mac.
@@ -17,27 +17,27 @@ struct SyncSection: View {
                 Button(BrowserLocalization.text("Replace It with This Mac’s")) { sync.useLocal() }
                 Button("Cancel", role: .cancel) { sync.disable() }
             } message: {
-                if let found = sync.pendingChoice { Text(Self.describe(found) + BrowserLocalization.text(" Using it replaces this Mac’s sidebar, settings and shortcuts.")) }
+                if let found = sync.pendingChoice { Text(Self.describe(found) + " Using it replaces this Mac’s sidebar, settings and shortcuts, and adds its easels without removing any of this Mac’s.") }
             }
             .alert(BrowserLocalization.text("Import these settings?"), isPresented: Binding(get: { importing != nil }, set: { if !$0 { importing = nil } })) {
                 Button("Import") {
-                    if let (url, _) = importing { notice = sync.importBundle(from: url) ? BrowserLocalization.text("Settings imported.") : BrowserLocalization.text("The folder holds no Cra settings.") }
+                    if let (url, _) = importing { sync.importBundle(from: url) { notice = $0 ?? BrowserLocalization.text("Settings imported.") } }
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                if let (_, s) = importing { Text(Self.describe(s) + BrowserLocalization.text(" Importing replaces this Mac’s sidebar, settings and shortcuts.")) }
+                if let (_, s) = importing { Text(Self.describe(s) + " Importing replaces this Mac’s sidebar, settings and shortcuts, and adds its easels without removing any of this Mac’s.") }
             }
     }
 
     @ViewBuilder private var content: some View {
         SettingsHeader(BrowserLocalization.text("Sync"))
         SettingsFeatureCard {
-            SettingsPlainRow(BrowserLocalization.text("Sync with iCloud"),
+            SettingsPlainRow(BrowserLocalization.text(SettingsTab.syncSwitch),
                                detail: sync.iCloudAvailable
-                                   ? BrowserLocalization.text("Your spaces, pinned tabs, favorites, settings and shortcuts stay the same on every Mac signed in to this iCloud account.")
+                                   ? "Your spaces, pinned tabs, favorites, easels, settings and shortcuts stay the same on every Mac signed in to this iCloud account."
                                    : iCloudUnavailableReason,
                                trailing: {
-                Toggle(BrowserLocalization.text("Sync with iCloud"), isOn: Binding(get: { sync.location == .iCloud }, set: { on in on ? enableICloud() : sync.disable() }))
+                Toggle(BrowserLocalization.text(SettingsTab.syncSwitch), isOn: Binding(get: { sync.location == .iCloud }, set: { on in on ? enableICloud() : sync.disable() }))
                     .toggleStyle(.arcSwitch).labelsHidden()
                     .disabled(!sync.iCloudAvailable)
             }) {
@@ -78,10 +78,12 @@ struct SyncSection: View {
                 Text(BrowserLocalization.text("Settings file")).font(.system(size: 13))
             } trailing: {
                 Button(BrowserLocalization.text("Export…")) { exportBundle() }
+                    .disabled(sync.transferring)
                 Button(BrowserLocalization.text("Import…")) { importBundle() }
+                    .disabled(sync.transferring)
             }
         }
-        SettingsFootnote(notice ?? BrowserLocalization.text("Spaces, pinned tabs, favorites, folders, settings and shortcuts sync. Logins, cookies, history and extensions stay on each Mac."))
+        SettingsFootnote(notice ?? "Spaces, pinned tabs, favorites, folders, easels, settings and shortcuts sync. Logins, cookies, history and extensions stay on each Mac.")
     }
 
     static let appleAccountSettings = URL(string: "x-apple.systempreferences:com.apple.systempreferences.AppleIDSettings")!
@@ -135,14 +137,16 @@ struct SyncSection: View {
     }
 
     private func exportBundle() {
-        let panel = folderPanel(prompt: BrowserLocalization.text("Export"), message: BrowserLocalization.text("Choose where to save a “Cra” folder with your sidebar, settings and shortcuts."))
+        let panel = folderPanel(prompt: BrowserLocalization.text("Export"), message: "Choose where to save a “Cra” folder with your sidebar, settings, shortcuts and easels.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        notice = sync.export(to: url).map { BrowserLocalization.format("Not exported: %1$@", "\($0)") } ?? BrowserLocalization.format("Exported to %1$@/Cra.", "\((url.path as NSString).abbreviatingWithTildeInPath)")
+        sync.export(to: url) { notice = $0.map { BrowserLocalization.format("Not exported: %1$@", "\($0)") } ?? BrowserLocalization.format("Exported to %1$@/Cra.", "\((url.path as NSString).abbreviatingWithTildeInPath)") }
     }
 
     private func importBundle() {
         let panel = folderPanel(prompt: BrowserLocalization.text("Import"), message: BrowserLocalization.text("Choose the folder that holds the exported “Cra” folder, or that folder itself."))
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        if let summary = sync.summary(ofBundleIn: url) { importing = (url, summary) } else { notice = BrowserLocalization.text("The folder holds no Cra settings.") }
+        sync.summary(ofBundleIn: url) { summary in
+            if let summary { importing = (url, summary) } else { notice = BrowserLocalization.text("The folder holds no Cra settings.") }
+        }
     }
 }

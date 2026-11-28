@@ -203,8 +203,9 @@ final class SpaceListView: NSView, NSDraggingSource {
         dropLine.zPosition = 5
         dropLine.opacity = 0
         document.layer?.addSublayer(dropLine)
-        // A link from a page or another app opens as a tab where it is let go (#419).
-        document.registerForDraggedTypes([.craSidebarItem, .URL, .string])
+        // A link from a page or another app opens as a tab where it is let go (#419), and so does a
+        // file Chromium shows (an image, a PDF) dragged out of the downloads tray or the Finder.
+        document.registerForDraggedTypes([.craSidebarItem, .URL, .string, .fileURL])
         autoscroller.anchor = document
         edgePager.anchor = self
         edgePager.onPage = { [weak self] in self?.pageSpace($0) }
@@ -418,15 +419,15 @@ final class SpaceListView: NSView, NSDraggingSource {
                 // An easel's row has an easel glyph, not a favicon (Arc's EaselCellView).
                 let (img, flip) = Easel.id(fromURL: tab.url) != nil && tab.customIconKey == nil
                     ? (NSImage(systemSymbolName: "pencil.and.scribble", accessibilityDescription: BrowserLocalization.text("Easel")), false) : icon(tab.iconKey)
-                if img == nil {
-                    // A tab that never loaded here: its site's icon, the rows on screen before those near it
+                if !self.favicons.hasOwnImage(forKey: tab.iconKey) {
+                    // A tab that never loaded here, or shows only its host's icon (#909): its site's icon, the rows on screen before those near it
                     // and those of spaces paged out of view.
                     let visible = self.placed(row).intersects(self.scrollView.contentView.bounds)
                         && store.showsSpace(self.spaceID, in: self, window: window)
                     SiteIconLoader.shared.want(.init(url: tab.url, iconKey: tab.iconKey, visible: visible, incognito: incognito),
                                                into: self.favicons)
                 }
-                let (homeImg, homeFlip) = navigatedAway ? icon(tab.customIconKey ?? FaviconKey.key(for: tab.savedURL)) : (img, flip)
+                let (homeImg, homeFlip) = navigatedAway ? icon(tab.customIconKey ?? FaviconKey.sectionKey(for: tab.savedURL)) : (img, flip)
                 let developerMode = store.settings.isDeveloperMode(url: tab.url)
                 // Tidy Tab Titles' rename: "Double-click to rename" under the new name for a few seconds.
                 let tidyRename = tidyEffects[item.id]
@@ -892,6 +893,16 @@ final class SpaceListView: NSView, NSDraggingSource {
 
     /// Scenarios (cra://debug?rowPoint=<id>, #743): where a real pointer goes to rest on the middle of the
     /// shown list's row for `itemID`, in top-left screen points, for scripts/scenario.sh's `click row <id> move`.
+    /// Scenarios (cra://debug?clickRow=<id>): the middle of the row for that item in its window, AppKit's
+    /// coordinates, for a click through the event queue; nil when the row isn't shown.
+    static func debugRowWindowPoint(_ itemID: UUID, ui: SidebarUIState) -> (NSPoint, NSWindow)? {
+        for l in all.allObjects where l.ui === ui {
+            guard let row = l.views[.item(itemID)], let w = row.window, w.isVisible, !row.isHiddenOrHasHiddenAncestor else { continue }
+            return (row.convert(NSPoint(x: row.bounds.midX, y: row.bounds.midY), to: nil), w)
+        }
+        return nil
+    }
+
     static func debugRowPoint(_ itemID: UUID, ui: SidebarUIState) -> NSPoint? {
         for l in all.allObjects where l.ui === ui {
             guard let row = l.views[.item(itemID)], let w = row.window, w.isVisible, !row.isHiddenOrHasHiddenAncestor,
@@ -1168,13 +1179,23 @@ final class SpaceListView: NSView, NSDraggingSource {
     }
 
     func clickTab(_ id: UUID, event: NSEvent) {
-        let flags = event.modifierFlags.intersection([.command, .shift])
-        if !flags.isEmpty {
-            ui.pick(id, range: flags.contains(.shift), in: store)
-        } else if event.clickCount == 2 {
+        let flags = event.modifierFlags
+        let open = store.selectedTabID(window: ui.windowID)
+        // What the tab menu's Open in Split View needs (SidebarMenus.tab): a tab with a page open in this space.
+        let canSplit = open.map { store.item($0)?.isEmptyTab == false && store.spaceID(ofItem: id) == store.focusedSpaceID(window: ui.windowID) } ?? false
+        switch SidebarRowPress.tabClick(command: flags.contains(.command), shift: flags.contains(.shift), option: flags.contains(.option),
+                                        clickCount: event.clickCount, isOpen: id == open, canSplit: canSplit) {
+        case .pick(let range):
+            ui.pick(id, range: range, in: store)
+        case .rename:
             CraLog.note("sidebar double-click: rename")
             ui.renamingID = id
-        } else {
+        case .openInSplit:
+            CraLog.note("sidebar option-click: open in split view")
+            ui.clearPicks(anchor: id)
+            if ui.keyboardFocusID != nil { ui.keyboardFocusID = nil }
+            actions.performAction("openInSplit:\(id.uuidString)")
+        case .select:
             ui.clearPicks(anchor: id)
             if ui.keyboardFocusID != nil { ui.keyboardFocusID = nil }
             store.selectTab(id, window: ui.windowID)
@@ -1296,7 +1317,8 @@ final class SpaceListView: NSView, NSDraggingSource {
     static func link(on pb: NSPasteboard) -> SidebarLinkDrop.Tab? {
         guard pb.availableType(from: [.craSidebarItem]) == nil else { return nil }
         return SidebarLinkDrop.tab(from: (pb.pasteboardItems ?? []).map {
-            SidebarLinkDrop.Item(url: $0.string(forType: .URL), name: $0.string(forType: .urlName), text: $0.string(forType: .string))
+            SidebarLinkDrop.Item(url: $0.string(forType: .URL), name: $0.string(forType: .urlName), text: $0.string(forType: .string),
+                                 file: $0.string(forType: .fileURL))
         })
     }
 
