@@ -200,6 +200,10 @@ public struct SidebarItem: Identifiable, Codable, Equatable {
     /// A Today folder shown as a group header, as Tidy Tabs makes them (Arc: SidebarItemData.tabGroup,
     /// its title in `title`). Kept on a folder so a Cra that predates groups still reads the file.
     public var tabGroup: Bool? = nil
+    /// A folder ⌘-clicked links made (Settings ▸ Links ▸ "Group links you ⌘-click", after Dia, `LinkGroupFolder`): it
+    /// goes away by itself when one tab is left in it, and renaming it keeps it for good. Saved only when set, so a
+    /// Cra that predates it reads the folder as a plain one.
+    public var linkGroup: Bool? = nil
 
     public init(id: UUID, parentID: UUID?, title: String?, children: [UUID], isUnread: Bool, createdAt: Date, data: ItemData,
                 folderIcon: FolderIconStyle? = nil, folderSymbol: FolderSymbol? = nil, liveFolder: LiveFolderData? = nil, tabGroup: Bool? = nil) {
@@ -217,7 +221,7 @@ public struct SidebarItem: Identifiable, Codable, Equatable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, parentID, title, children, isUnread, createdAt, data, folderIcon, folderSymbol, liveFolder, pluginFolder, tabGroup
+        case id, parentID, title, children, isUnread, createdAt, data, folderIcon, folderSymbol, liveFolder, pluginFolder, tabGroup, linkGroup
     }
 
     public init(from decoder: Decoder) throws {
@@ -234,6 +238,7 @@ public struct SidebarItem: Identifiable, Codable, Equatable {
         liveFolder = try c.decodeIfPresent(LiveFolderData.self, forKey: .pluginFolder)
             ?? c.decodeIfPresent(LiveFolderData.self, forKey: .liveFolder)
         tabGroup = try c.decodeIfPresent(Bool.self, forKey: .tabGroup)
+        linkGroup = try c.decodeIfPresent(Bool.self, forKey: .linkGroup)
     }
 
     /// A folder from a plugin with no GitHub or GitLab source of its own (Jira, an installed plugin)
@@ -252,6 +257,7 @@ public struct SidebarItem: Identifiable, Codable, Equatable {
         try c.encodeIfPresent(folderSymbol, forKey: .folderSymbol)
         try c.encodeIfPresent(liveFolder, forKey: liveFolder?.source == .plugin ? .pluginFolder : .liveFolder)
         try c.encodeIfPresent(tabGroup, forKey: .tabGroup)
+        try c.encodeIfPresent(linkGroup, forKey: .linkGroup)
     }
 
     public var tab: TabData? {
@@ -262,6 +268,7 @@ public struct SidebarItem: Identifiable, Codable, Equatable {
     public var isFolder: Bool { if case .folder = data { return true }; return false }
     public var isLiveFolder: Bool { isFolder && liveFolder != nil }
     public var isTabGroup: Bool { isFolder && tabGroup == true }
+    public var isLinkGroup: Bool { isFolder && linkGroup == true }
     public var split: SplitData? {
         if case .split(let s) = data { return s }
         return nil
@@ -452,6 +459,8 @@ public struct ArchivedItem: Codable, Identifiable, Equatable {
     /// The folder it was closed out of (live folders too) and its place there:
     /// restoring puts it back while that folder is still in the space.
     public var sourceFolderID: UUID? = nil
+    /// Its place in that folder, or right in Today or Pinned when it had no folder (⇧⌘T puts
+    /// it back there; Arc 1.176.0 does so in Today). An older Cra wrote it for a folder only.
     public var sourceIndex: Int? = nil
 
     public init(archivedAt: Date, reason: ArchiveReason, sourceSpaceID: UUID?, wasPinned: Bool, item: SidebarItem,
@@ -591,6 +600,9 @@ public struct AppSettings: Codable, Equatable {
     /// Arc's `disabledDefaultHosts`: local servers start in Developer Mode, and ⌃D on one
     /// records its host here (#228).
     public var disabledDefaultDeveloperHosts: Set<String> = []
+    /// Arc's per-site Refresh (Ignore Cache) (#942): picked in Developer Mode's ⌄ menu, ↻ and ⌘R then reload the
+    /// site's pages from the network, and ↻ shows a second arrowhead. Picking Reload there puts the site back.
+    public var ignoreCacheHosts: Set<String> = []
     /// Host pages in Chrome-style windows: Chrome extensions and Chrome's own
     /// DevTools docking. Needs a restart to change.
     public var chromeEngine: Bool = true
@@ -631,6 +643,12 @@ public struct AppSettings: Codable, Equatable {
     /// Cra's own, not in Arc (GitHub #498), off by default: a link middle-clicked in a split's pane opens
     /// as a new pane beside it instead of a tab behind the page (`LinkSplitClick.middleClickAddsPane`).
     public var splitMiddleClickAddsPane: Bool = false
+    /// Cra's own, not in Arc (after Dia's "⌘-clicking links creates tab groups"), off by default: ⌘-clicking a link in a
+    /// Today tab puts that tab and the link's in a folder that goes away when one tab is left (`LinkGroupFolder`).
+    public var groupCommandClickedLinks: Bool = false
+    /// Cra's own, not in Arc (GitHub #971, after Dia), off by default: an open folder and its rows sit on a rounded
+    /// card, Dia's tab group card (`SidebarFolderCards`).
+    public var folderCards: Bool = false
     /// Settings ▸ Links ▸ "Open background tabs below the current tab" (GitHub #532), off by default: a tab a
     /// link opens behind the page (⌘-click, middle click) goes right below the tab it came from in Today,
     /// after the ones that tab opened before (`LinkTabPlacement`), instead of where new tabs go.
@@ -800,6 +818,8 @@ public struct AppSettings: Codable, Equatable {
     public var nowPlayingTint: NowPlayingTint = .arc
     /// Discussion #761, not in Arc: the now-playing player's look (NowPlayingStyle). Arc's cards by default.
     public var nowPlayingStyle: NowPlayingStyle = .arc
+    /// Discussions #637, not in Arc: the sidebar's rows closer together (SidebarDensity). Arc's by default.
+    public var sidebarDensity: SidebarDensity = .arc
     /// GitHub #464, not in Arc: the sidebar docks on the window's right (SidebarSide). Left is Arc's.
     public var sidebarSide: SidebarSide = .left
     /// GitHub #91, Settings ▸ Performance: Cra records its own performance on this Mac (stalls,
@@ -897,6 +917,14 @@ public struct AppSettings: Codable, Equatable {
             developerHosts.remove(k)
             if on { disabledDefaultDeveloperHosts.insert(k) } else { disabledDefaultDeveloperHosts.remove(k) }
         } else if on { developerHosts.remove(k) } else { developerHosts.insert(k) }
+    }
+    /// Whether ↻ and ⌘R reload this page's site ignoring the cache (#942).
+    public func refreshesIgnoringCache(url: String) -> Bool {
+        AppSettings.siteKey(for: url).map(ignoreCacheHosts.contains) ?? false
+    }
+    public mutating func setRefreshIgnoresCache(_ on: Bool, url: String) {
+        guard let k = AppSettings.siteKey(for: url) else { return }
+        if on { ignoreCacheHosts.insert(k) } else { ignoreCacheHosts.remove(k) }
     }
     /// Whether leaving a video tab on this page's site opens Picture in Picture.
     public func allowsAutoPictureInPicture(url: String) -> Bool {
@@ -1057,6 +1085,7 @@ extension AppSettings {
         hasSeenImportPrompt = try c.decodeIfPresent(Bool.self, forKey: .hasSeenImportPrompt) ?? false
         developerHosts = try c.decodeIfPresent(Set<String>.self, forKey: .developerHosts) ?? []
         disabledDefaultDeveloperHosts = try c.decodeIfPresent(Set<String>.self, forKey: .disabledDefaultDeveloperHosts) ?? []
+        ignoreCacheHosts = try c.decodeIfPresent(Set<String>.self, forKey: .ignoreCacheHosts) ?? []
         chromeEngine = try c.decodeIfPresent(Bool.self, forKey: .chromeEngine) ?? true
         autoPictureInPicture = try c.decodeIfPresent(Bool.self, forKey: .autoPictureInPicture) ?? true
         autoPictureInPictureSites = (try? c.decodeIfPresent([String: Bool].self, forKey: .autoPictureInPictureSites)) ?? [:]
@@ -1094,6 +1123,8 @@ extension AppSettings {
         openLinksInForeground = try c.decodeIfPresent(Bool.self, forKey: .openLinksInForeground) ?? false
         splitMorePanes = try c.decodeIfPresent(Bool.self, forKey: .splitMorePanes) ?? false
         splitMiddleClickAddsPane = try c.decodeIfPresent(Bool.self, forKey: .splitMiddleClickAddsPane) ?? false
+        groupCommandClickedLinks = try c.decodeIfPresent(Bool.self, forKey: .groupCommandClickedLinks) ?? false
+        folderCards = try c.decodeIfPresent(Bool.self, forKey: .folderCards) ?? false
         backgroundTabsBelowCurrent = try c.decodeIfPresent(Bool.self, forKey: .backgroundTabsBelowCurrent) ?? false
         folderPreviews = try c.decodeIfPresent(Bool.self, forKey: .folderPreviews) ?? true
         hapticFeedbackOnReorder = try c.decodeIfPresent(Bool.self, forKey: .hapticFeedbackOnReorder) ?? true
@@ -1145,6 +1176,7 @@ extension AppSettings {
         translucentSidebar = try c.decodeIfPresent(Bool.self, forKey: .translucentSidebar) ?? false
         nowPlayingTint = (try? c.decodeIfPresent(NowPlayingTint.self, forKey: .nowPlayingTint)) ?? .arc
         nowPlayingStyle = (try? c.decodeIfPresent(NowPlayingStyle.self, forKey: .nowPlayingStyle)) ?? .arc
+        sidebarDensity = (try? c.decodeIfPresent(SidebarDensity.self, forKey: .sidebarDensity)) ?? .arc
         sidebarSide = (try? c.decodeIfPresent(SidebarSide.self, forKey: .sidebarSide)) ?? .left
         perfRecording = try c.decodeIfPresent(Bool.self, forKey: .perfRecording) ?? Self.perfRecordingDefault
         perfHidesSiteNames = try c.decodeIfPresent(Bool.self, forKey: .perfHidesSiteNames) ?? false

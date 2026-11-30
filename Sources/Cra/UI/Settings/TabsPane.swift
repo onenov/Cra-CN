@@ -44,6 +44,17 @@ struct TabsPane: View {
                                   detail: BrowserLocalization.text("The + New Tab row sits at the top of the tab list, where you can always reach it."),
                                   isOn: $store.settings.newTabButtonAtTop) { SettingsArt.newTabButtonAtTop }
                 SettingsCardDivider()
+                // Discussions #637, not in Arc: the sidebar's rows closer together (SidebarDensity).
+                SettingsSwitchRow("Compact tabs",
+                                  detail: "Tabs and folders sit closer together, so more of them fit before the sidebar scrolls.",
+                                  isOn: Binding(get: { store.settings.sidebarDensity == .compact },
+                                                set: { store.settings.sidebarDensity = $0 ? .compact : .arc })) { SettingsArt.compactTabs }
+                SettingsCardDivider()
+                // GitHub #971, not in Arc (Dia has it): open folders on cards (SidebarFolderCards).
+                SettingsSwitchRow("Open folders on cards",
+                                  detail: "An open folder and its tabs sit on a rounded card, as in Dia, so you can see where the folder ends. A folder open inside it gets a card of its own.",
+                                  isOn: $store.settings.folderCards) { SettingsArt.folderCards }
+                SettingsCardDivider()
                 SettingsSwitchRow(BrowserLocalization.text("Colorful favorite outline"),
                                   detail: BrowserLocalization.text("The open favorite gets a rim in its logo’s colors instead of a plain one."),
                                   isOn: $store.settings.favoriteLogoOutline) { SettingsArt.favoriteLogoOutline }

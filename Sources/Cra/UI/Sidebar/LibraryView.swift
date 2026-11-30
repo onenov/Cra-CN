@@ -2,52 +2,6 @@ import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The Library's pages Cra has, in the order of Arc's rail (which also lists Easels and Boosts).
-enum LibraryPage: String, CaseIterable {
-    case media, downloads, easels, spaces, boosts, archive
-
-    var title: String {
-        switch self {
-        case .media: BrowserLocalization.text("Media")
-        case .downloads: BrowserLocalization.text("Downloads")
-        case .easels: BrowserLocalization.text("Easels")
-        case .spaces: BrowserLocalization.text("Spaces")
-        case .boosts: BrowserLocalization.text("Boosts")
-        case .archive: BrowserLocalization.text("Archived Tabs")
-        }
-    }
-    var symbol: String {
-        switch self {
-        case .media: "photo.on.rectangle"
-        case .downloads: "arrow.down.circle"
-        case .easels: "pencil.and.scribble"
-        case .spaces: "square.on.square"
-        case .boosts: "paintbrush.pointed"
-        case .archive: "archivebox"
-        }
-    }
-    /// Its icon on the rail (Cra's own drawing, moving as Arc's does).
-    var railIcon: LibraryRailIcon {
-        switch self {
-        case .media: .media
-        case .downloads: .downloads
-        case .easels: .easels
-        case .spaces: .spaces
-        case .boosts: .boosts
-        case .archive: .archive
-        }
-    }
-    var searchPrompt: String {
-        switch self {
-        case .media: BrowserLocalization.text("Search Media…")
-        case .downloads: BrowserLocalization.text("Search Downloads…")
-        case .easels: BrowserLocalization.text("Search Easels…")
-        case .boosts: BrowserLocalization.text("Search Boosts…")
-        default: BrowserLocalization.text("Search Archive…")
-        }
-    }
-}
-
 /// Arc's Library: not a window but a mode of the sidebar (WindowState+Library, HomeButton/*),
 /// so it never ends up behind the browser. Measured on Arc 1.170 (window captures + AX tree,
 /// 1728×1084 window, 27 Oct 2026):
@@ -73,7 +27,7 @@ final class LibraryView: NSView {
     private let store: SidebarStore
     private let actions: SidebarActions
     private let favicons: FaviconCache
-    private let rail = LibraryRailView()
+    private let rail: LibraryRailView
     private let list: LibraryListView
     private let ui: SidebarUIState
     /// The Spaces page (Manage Spaces…) shows every space instead of a list.
@@ -89,6 +43,9 @@ final class LibraryView: NSView {
         self.actions = actions
         self.favicons = favicons
         list = LibraryListView(page: page, store: store, actions: actions, favicons: favicons)
+        list.incognito = ui.isIncognito
+        // An incognito window's Library has Media, Downloads and Easels only, as Arc's (#942).
+        rail = LibraryRailView(pages: LibraryPage.offered(incognito: ui.isIncognito))
         super.init(frame: .zero)
         rail.onPick = { actions.showLibrary($0) }
         rail.onBack = { actions.closeLibrary() }
@@ -160,6 +117,19 @@ final class LibraryView: NSView {
 
     func focusSearch() { list.focusSearch() }
 
+    /// How far the rail's panel reaches back past the Library's leading edge: past the Library, as a swipe
+    /// rubber-bands, it stays against the column's edge and widens while its buttons go with the pages, as Arc's
+    /// flexes (LibrarySwipe.railStretch, #942).
+    var railStretch: CGFloat {
+        get { rail.stretch }
+        set { rail.stretch = newValue }
+    }
+
+    /// Scenarios (#942): the rail's pages and where its panel starts.
+    var railReadout: String {
+        "pages=\(rail.pages.map(\.rawValue).joined(separator: ",")) wash x=\(Int(rail.washFrame.minX.rounded())) w=\(Int(rail.washFrame.width.rounded()))"
+    }
+
     override func cancelOperation(_ sender: Any?) { actions.closeLibrary() }
 
     override func layout() {
@@ -185,15 +155,20 @@ private final class LibraryRailView: NSView {
     private var buttons: [LibraryRailButton] = []
     private var back: SidebarGlyphButton?
     private var page: LibraryPage = .downloads
+    let pages: [LibraryPage]
+    /// The panel's reach back past the rail's leading edge (LibraryView.railStretch).
+    var stretch: CGFloat = 0 { didSet { if stretch != oldValue { placeWash() } } }
+    var washFrame: NSRect { wash.frame }
 
-    override init(frame: NSRect) {
-        super.init(frame: frame)
+    init(pages: [LibraryPage]) {
+        self.pages = pages
+        super.init(frame: .zero)
         wantsLayer = true
         wash.startPoint = CGPoint(x: 0, y: 0.5)
         wash.endPoint = CGPoint(x: 1, y: 0.5)
         layer?.addSublayer(wash)
         layer?.addSublayer(hairline)
-        for p in LibraryPage.allCases {
+        for p in pages {
             let b = LibraryRailButton(page: p)
             b.onPress = { [weak self] in self?.onPick(p) }
             b.menuProvider = { [weak self] in self?.pageMenu(p) }
@@ -205,6 +180,16 @@ private final class LibraryRailView: NSView {
     required init?(coder: NSCoder) { fatalError() }
 
     override var isFlipped: Bool { true }
+
+    /// The wash from `stretch` points before the rail to its hairline: the panel's gradient widens with it.
+    private func placeWash() {
+        let w = LibraryMetrics.rail - 1, h = bounds.height
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        wash.frame = NSRect(x: -stretch, y: 0, width: w + stretch, height: h)
+        hairline.frame = NSRect(x: w, y: 0, width: 1, height: h)
+        CATransaction.commit()
+    }
 
     func show(page: LibraryPage) {
         // A change of page while the rail is on screen is the user's pick, and its icon plays for it.
@@ -243,11 +228,7 @@ private final class LibraryRailView: NSView {
     override func layout() {
         super.layout()
         let w = LibraryMetrics.rail - 1, h = bounds.height
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        wash.frame = NSRect(x: 0, y: 0, width: w, height: h)
-        hairline.frame = NSRect(x: w, y: 0, width: 1, height: h)
-        CATransaction.commit()
+        placeWash()
         // Spacer(minLength: title area), the buttons 20 apart, Spacer, the back arrow 8 pt in.
         // The tiles between the title area and the back arrow; a short window shrinks them and drops their labels.
         let column = LibraryRailTile.column(count: buttons.count, height: h, topInset: CraMetrics.titleAreaHeight, bottomInset: 40)
@@ -283,7 +264,7 @@ private final class LibraryRailButton: NSView {
             tip?.removeFromSuperview()
             tip = nil
             if !showsLabel {
-                let t = ArcTooltipAnchorView.attach(to: self, help: page.title)
+                let t = ArcTooltipAnchorView.attach(to: self, help: BrowserLocalization.text(page.title))
                 t.delay = LibraryRailTile.tooltipDelay
                 tip = t
             }
@@ -301,10 +282,10 @@ private final class LibraryRailButton: NSView {
         wash.cornerCurve = .continuous
         layer?.addSublayer(wash)
         addSubview(icon)
-        label.stringValue = page.title
+        label.stringValue = BrowserLocalization.text(page.title)
         label.alignment = .center
         addSubview(label)
-        setAccessibilityLabel(page.title)
+        setAccessibilityLabel(BrowserLocalization.text(page.title))
         setAccessibilityRole(.button)
     }
 
@@ -415,7 +396,9 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
     private let actions: SidebarActions
     private let favicons: FaviconCache
     var onEscape: () -> Void = {}
-    var page: LibraryPage { didSet { if page != oldValue { field.stringValue = ""; query = ""; field.placeholderString = page.searchPrompt; if filtering { filtering = false }; reload(); needsLayout = true } } }
+    /// In an incognito window: Downloads lists only that window's kind of download (#899).
+    var incognito = false
+    var page: LibraryPage { didSet { if page != oldValue { field.stringValue = ""; query = ""; field.placeholderString = BrowserLocalization.text(page.searchPrompt); if filtering { filtering = false }; reload(); needsLayout = true } } }
     var colors = SidebarColors() { didSet { if colors != oldValue { refresh(); table.reloadData() } } }
     /// A boost's switch (Arc: the theme's dark shade, a light knob).
     var switchTint = NSColor.controlAccentColor
@@ -463,7 +446,7 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
         field.drawsBackground = false
         field.focusRingType = .none
         field.font = .systemFont(ofSize: 14)
-        field.placeholderString = page.searchPrompt
+        field.placeholderString = BrowserLocalization.text(page.searchPrompt)
         field.usesSingleLineMode = true
         field.cell?.isScrollable = true
         field.delegate = self
@@ -567,8 +550,8 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
                        detail: all.isEmpty ? BrowserLocalization.text("Screenshots, pictures and videos in the folders you show appear here.") : nil)
         case .downloads:
             // Running, failed and cancelled downloads too, as in the tray (#245).
-            let all = DownloadHistory.shared.library(query: "")
-            let shown = (needle.isEmpty ? all : DownloadHistory.shared.library(query: query)).filter {
+            let all = DownloadHistory.shared.library(query: "", incognito: incognito)
+            let shown = (needle.isEmpty ? all : DownloadHistory.shared.library(query: query, incognito: incognito)).filter {
                 guard case .finished(let e) = $0 else { return downloadFilter.isEmpty }
                 return downloadFilter.shows(profile: e.profile ?? "Default")
             }
@@ -1042,12 +1025,6 @@ private final class LibraryItemCell: NSView, NSDraggingSource {
     private var downAt: NSPoint?
     private var hovering = false { didSet { if hovering != oldValue { refreshHover(); needsLayout = true } } }
 
-    private static let age: RelativeDateTimeFormatter = {
-        let f = RelativeDateTimeFormatter()
-        f.unitsStyle = .full
-        return f
-    }()
-
     override init(frame: NSRect) {
         super.init(frame: frame)
         card.wantsLayer = true
@@ -1127,7 +1104,7 @@ private final class LibraryItemCell: NSView, NSDraggingSource {
         apply(ink: ink)
     }
 
-    /// A download on Library ▸ Downloads: a finished file (thumbnail, name, age) or one still
+    /// A download on Library ▸ Downloads: a finished file (thumbnail, name, kind and site) or one still
     /// running, failed or cancelled (its type's icon, name, progress or what went wrong; #245).
     func showDownload(_ listed: DownloadHistory.Listed, colors: SidebarColors) {
         self.colors = colors
@@ -1142,7 +1119,8 @@ private final class LibraryItemCell: NSView, NSDraggingSource {
         case .finished(let e):
             download = e
             image = DownloadHistory.shared.thumbnail(for: e.path)
-            detail.stringValue = Self.age.localizedString(for: min(e.date, Date()), relativeTo: Date())
+            // Arc's Library: the kind and the site it came from, not its age (#898).
+            detail.stringValue = DownloadRowMenu.libraryDetail(for: e)
         case .live(let l):
             download = nil
             image = NSWorkspace.shared.icon(for: UTType(filenameExtension: (l.name as NSString).pathExtension) ?? .data)

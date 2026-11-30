@@ -1,10 +1,11 @@
+import Foundation
+
 /// The question Cra's permission sheet asks for a page's request. `kinds` is CraCEF's bit set:
 /// 1 camera, 2 microphone, 4 location, 8 notifications, 16 a type CraCEF can't name, and from
 /// 1 << 5 Chrome's other types. Notifications ask like the others (Arc asks too; Messenger and
 /// the like need them), up to 0.1.27 they were denied without a sheet. Every type has Chrome's
 /// own words, so the sheet says what Allow gives (#137: Calendar's sheet said only "a browser
 /// permission").
-import Foundation
 
 public enum PermissionPrompt {
     /// Chrome's wording (its *_PERMISSION_FRAGMENT strings), in the order the sheet lists them.
@@ -48,8 +49,38 @@ public enum PermissionPrompt {
                              : String(format: localize("%1$@ wants to %2$@"), origin, list(wants, localize: localize))
     }
 
+    /// Arc 1.174's question in the popover that hangs from the address field's site controls (#943): "Allow
+    /// meet.google.com to access your camera, microphone?". The camera, microphone and location are what it
+    /// accesses, listed with commas as Arc does; every other kind keeps Chrome's words. The site is its host.
+    public static func question(origin: String, kinds: UInt) -> String {
+        var devices: [String] = []
+        if kinds & 1 != 0 { devices.append("camera") }
+        if kinds & 2 != 0 { devices.append("microphone") }
+        if kinds & 4 != 0 { devices.append("location") }
+        var wants = devices.isEmpty ? [] : ["access your " + devices.joined(separator: ", ")]
+        wants += requests.filter { kinds & $0.kind != 0 }.map(\.wants)
+        if kinds & 16 != 0, !wants.isEmpty { wants.append("use another browser permission") }
+        let site = host(origin)
+        return wants.isEmpty ? "Allow \(site) to use a browser permission?" : "Allow \(site) to \(list(wants))?"
+    }
+
+    /// The site as the popover names it: the origin's host, with its port when it has one.
+    public static func host(_ origin: String) -> String {
+        guard let parts = URLComponents(string: origin), let host = parts.host, !host.isEmpty else {
+            return origin.hasSuffix("/") ? String(origin.dropLast()) : origin
+        }
+        return parts.port.map { "\(host):\($0)" } ?? host
+    }
+
+    /// The SF Symbol in the popover's round badge: the first thing the request asks for (Arc: a camera).
+    public static func symbol(kinds: UInt) -> String {
+        let symbols: [(UInt, String)] = [(1, "camera.fill"), (2, "mic.fill"), (4, "location.fill"), (8, "bell.fill"),
+                                         (1 << 13, "pianokeys"), (1 << 5, "doc.on.clipboard.fill"), (1 << 7, "network")]
+        return symbols.first { kinds & $0.0 != 0 }?.1 ?? "hand.raised.fill"
+    }
+
     /// "a", "a and b", "a, b and c".
-    private static func list(_ items: [String], localize: (String) -> String) -> String {
+    private static func list(_ items: [String], localize: (String) -> String = { $0 }) -> String {
         guard let last = items.last, items.count > 1 else { return items.first ?? "" }
         return String(format: localize("%1$@ and %2$@"), items.dropLast().joined(separator: localize(", ")), last)
     }
