@@ -1675,7 +1675,7 @@
 #709   Tests/Scenarios/extension-picker.scenario  82cd3453d5eb
 #712   Tests/Scenarios/tab-switch-dark-canvas.scenario  ac7796defbfe
 #713   Packages/CraCore/Tests/CraCoreTests/MobileUsageDescriptionsTests.swift::theInfoPlistDescribesEverythingAPageCanAskFor  3acf68d2461b
-#713   iOS/CraUITests/LinkMenuTests.swift::testSaveToPhotosFromAnImageKeepsTheAppRunning  fa1b1b62a687
+#713   iOS/CraUITests/LinkMenuTests.swift::testSaveToPhotosFromAnImageKeepsTheAppRunning  03ab00e6aa43
 #714   Packages/CraCore/Tests/CraCoreTests/OptionArrowsOnThePageTests.swift::aMouseDriversOptionArrowsStillGoBack  29735838cedf
 #714   Packages/CraCore/Tests/CraCoreTests/OptionArrowsOnThePageTests.swift::theKeyboardIsSourceProcessZero  fb28dee51672
 #714   Packages/CraCore/Tests/CraCoreTests/OptionArrowsOnThePageTests.swift::theKeyboardsOptionArrowsGoToThePage  8bbaac73758d
@@ -1845,13 +1845,6 @@
 #806   Tests/StoreTests.swift::removedFavoriteComesBackOnUndo  c33625f266f6
 #807   Packages/CraCore/Tests/CraCoreTests/CommandBarClosingTests.swift::aClickRightAfterOpeningClosesTheBar  d2c109866e10
 #807   Tests/Scenarios/command-bar-quick-click.scenario  a1ae474d93fd
-#809   Packages/CraCore/Tests/CraCoreTests/ImportedTypedHistoryTests.swift::aBareHostAndItsSlashAddUp  0d996a34b235
-#809   Packages/CraCore/Tests/CraCoreTests/ImportedTypedHistoryTests.swift::atMostTheLimitAndTheMostTypedFirst  99bebfba9225
-#809   Packages/CraCore/Tests/CraCoreTests/ImportedTypedHistoryTests.swift::chromiumTimeIsMicrosecondsSince1601  98918ec5404c
-#809   Packages/CraCore/Tests/CraCoreTests/ImportedTypedHistoryTests.swift::importingTwiceChangesNothingAndCraKeepsItsOwnCounts  7c51428ccf5e
-#809   Packages/CraCore/Tests/CraCoreTests/ImportedTypedHistoryTests.swift::onlyTypedWebPagesComeOver  c5acd292a97b
-#809   Packages/CraCore/Tests/CraCoreTests/ImportedTypedHistoryTests.swift::theEntriesAreOnTheProfileTheSpacesLandedOn  ba34980eb9ec
-#809   Packages/CraCore/Tests/CraCoreTests/ImportedTypedHistoryTests.swift::theHomepageTypedInDiaLeadsAfterTheImport  2376cea71fde
 #809   Packages/CraCore/Tests/CraCoreTests/TypingUndoStepsTests.swift::closingStartsANewStep  1c71f400e23d
 #809   Packages/CraCore/Tests/CraCoreTests/TypingUndoStepsTests.swift::deletingAfterTypingIsTheNextStep  42eae02ca166
 #809   Packages/CraCore/Tests/CraCoreTests/TypingUndoStepsTests.swift::lettersTypedInARowAreOneStep  cd1ced0ba32e
@@ -1861,8 +1854,6 @@
 #809   Tests/FieldTypingUndoTests.swift::redoTypesItAgain  e89c774b858f
 #809   Tests/FieldTypingUndoTests.swift::textTheBarPutInIsNotUndone  ffe6b9fe1f07
 #809   Tests/FieldTypingUndoTests.swift::undoTakesBackWhatWasTypedPastTheCompletion  33ce7cf22b1c
-#809   Tests/Scenarios/arc-import-typed-addresses.scenario  88f5ba4dbf02
-#809   Tests/StoreTests.swift::importBringsTypedAddresses  120888e6989c
 #816   Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::aLoneCardSitsInTheMiddle  b7c3dcd36125
 #816   Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::onlyTheCardInFocusShowsItsTitle  5eacdc53a690
 #816   Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::theFocusedTitleStopsBeforeTheCardInFront  77639a7af889
@@ -2135,13 +2126,13 @@
 #944   Packages/CraCore/Tests/CraCoreTests/PageCloseQuestionTests.swift::readsTheProtocolsDialogEvents  11054d4f1713
 #944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::aReopenedPeekClosesShrinkingBackToIt  895b0185f240
 #944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::aReopenedPeekGrowsFromThePointer  b2c44e808f46
-#944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::fingersRightShrinkTheCardAndSlideItRight  b3e3f920c931
+#944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::fingersRightShrinkTheCardAndSlideItRight  ed7cdfe13af9
 #944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::itSettlesBackOnArcsCurve  e262a96fc26f
 #944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::letGoFarEnoughRightItCloses  433099075b0d
 #944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::onceHeldItGoesBothWays  d9a6eec588dc
 #944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::onlyFingersToTheRightTakeHold  c767f9c7ad5a
-#944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::swingingBackPastTheStartGrowsTheCard  3dd14eb672a2
-#944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::theButtonsMoveAgainstTheCardWithoutScaling  91c5958ea034
+#944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::swingingBackPastTheStartGrowsTheCard  b8bda3f1e82b
+#944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::theButtonsMoveAgainstTheCardWithoutScaling  ad7ad6196d00
 #944   Packages/CraCore/Tests/CraCoreTests/PeekSwipeTests.swift::theFingersDirectionNotTheScrolls  3e6c629fddb3
 #944   Packages/CraCore/Tests/CraCoreTests/PinnedIconClickTests.swift::theBackToPinnedSubtitleSlidesAsFastAsArcs  5834c290237c
 #944   Packages/CraCore/Tests/CraCoreTests/TabTooltipTests.swift::oneTabPerWindowCarriesTheRenameHintOnEveryHover  584dcefb686b
@@ -2152,7 +2143,7 @@
 #944   Tests/Scenarios/peek-badge-hover.scenario  951b7782faf0
 #944   Tests/Scenarios/peek-leave-site.scenario  9fbedc33a5bf
 #944   Tests/Scenarios/peek-reopen-from-pointer.scenario  4c3296d6386d
-#944   Tests/Scenarios/peek-swipe-dismiss.scenario  bec41a7ac77f
+#944   Tests/Scenarios/peek-swipe-dismiss.scenario  361d009de723
 #944   Tests/Scenarios/quit-leave-site.scenario  323bc496a28d
 #944   Tests/Scenarios/rename-selection.scenario  407e8d16962f
 #944   Tests/Scenarios/space-icons-ionicons.scenario  671d1df14535
@@ -2195,7 +2186,6 @@
 #1002  Packages/CraCore/Tests/CraCoreTests/MobilePageZoomTests.swift::pageZoomLaysThePageOutAgain  c15e882900a9
 #1002  iOS/CraUITests/PageZoomTests.swift::testAZoomedPageIsLaidOutAgainWhenTurned  9a539a81ba03
 #1002  iOS/CraUITests/PageZoomTests.swift::testZoomingOutLaysThePageOutWider  d535641d699f
-#1009  Packages/CraCore/Tests/CraCoreTests/KnownNativeHostsTests.swift::adGuardInstalledGetsItsManifestWithoutAnImport  bd457ae2e17a
 crash-1086-external-schemes Packages/CraCore/Tests/CraCoreTests/MobileExternalLinksTests.swift::aFrameWithoutATapDoesNothing  ddb0de68baae
 crash-1086-external-schemes Packages/CraCore/Tests/CraCoreTests/MobileExternalLinksTests.swift::aTappedLinkToAnotherAppsAddressOpensThatApp  4c21b7b69b3b
 crash-1086-external-schemes Packages/CraCore/Tests/CraCoreTests/MobileExternalLinksTests.swift::theAppsOwnAddressesStay  6d4433526f85

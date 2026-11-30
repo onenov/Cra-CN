@@ -97,9 +97,7 @@ enum DiaSidebar {
                 CraLog.note("Dia import: \(db.profile)/tabs.db could not be opened")
                 return []
             }
-            var found = spaces(in: snapshot)
-            // Its spaces land on Default; what was typed in this Dia profile comes with them (#809).
-            for i in found.indices { found[i].historyFolder = db.profile }
+            let found = spaces(in: snapshot)
             CraLog.note("Dia import: \(db.profile)/tabs.db has \(found.count) spaces")
             return found
         }

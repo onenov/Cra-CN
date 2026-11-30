@@ -3285,23 +3285,11 @@ final class SidebarStore {
         e.lastVisit = clock.now
         if !title.isEmpty { e.title = title }
         history[url] = e
-        trimHistory()
+        if history.count > 5000 {
+            let drop = history.values.sorted { $0.lastVisit < $1.lastVisit }.prefix(history.count - 5000)
+            for d in drop { history[d.url] = nil }
+        }
         historyFile.save(Array(history.values), delay: 5)
-    }
-
-    /// History keeps the 5000 pages visited last.
-    private func trimHistory() {
-        guard history.count > 5000 else { return }
-        let drop = history.values.sorted { $0.lastVisit < $1.lastVisit }.prefix(history.count - 5000)
-        for d in drop { history[d.url] = nil }
-    }
-
-    /// Entries an import brought from another browser (ImportedTypedHistory, #809), saved at once.
-    func adoptHistory(_ entries: [HistoryEntry]) {
-        guard !entries.isEmpty else { return }
-        for e in entries { history[e.url] = e }
-        trimHistory()
-        historyFile.saveNow(Array(history.values))
     }
 
     /// History saved before #609 has no profiles, so every profile's bar suggested it: the profiles'
