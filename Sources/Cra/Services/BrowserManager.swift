@@ -2793,7 +2793,7 @@ final class BrowserManager: NSObject, @preconcurrency CraBrowserDelegate, WebKit
     private func askPermission(_ request: PermissionRequest) {
         let alert = PermissionPopover(title: PermissionPrompt.message(origin: request.origin, kinds: request.kinds, localize: BrowserLocalization.text),
                                       actions: [DialogAction(BrowserLocalization.text("Allow")), DialogAction(BrowserLocalization.text("Not Now"), role: .cancel)],
-                                      question: PermissionPrompt.question(origin: request.origin, kinds: request.kinds),
+                                      question: PermissionPrompt.question(origin: request.origin, kinds: request.kinds, localize: BrowserLocalization.text),
                                       symbol: PermissionPrompt.symbol(kinds: request.kinds))
         guard let window = container.window else { request.completion(false); return }
         permissionSheet = (request, alert)

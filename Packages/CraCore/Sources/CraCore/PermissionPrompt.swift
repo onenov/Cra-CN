@@ -52,16 +52,20 @@ public enum PermissionPrompt {
     /// Arc 1.174's question in the popover that hangs from the address field's site controls (#943): "Allow
     /// meet.google.com to access your camera, microphone?". The camera, microphone and location are what it
     /// accesses, listed with commas as Arc does; every other kind keeps Chrome's words. The site is its host.
-    public static func question(origin: String, kinds: UInt) -> String {
+    public static func question(origin: String, kinds: UInt, localize: (String) -> String = { $0 }) -> String {
         var devices: [String] = []
-        if kinds & 1 != 0 { devices.append("camera") }
-        if kinds & 2 != 0 { devices.append("microphone") }
-        if kinds & 4 != 0 { devices.append("location") }
-        var wants = devices.isEmpty ? [] : ["access your " + devices.joined(separator: ", ")]
-        wants += requests.filter { kinds & $0.kind != 0 }.map(\.wants)
-        if kinds & 16 != 0, !wants.isEmpty { wants.append("use another browser permission") }
+        if kinds & 1 != 0 { devices.append(localize("camera")) }
+        if kinds & 2 != 0 { devices.append(localize("microphone")) }
+        if kinds & 4 != 0 { devices.append(localize("location")) }
+        var wants = devices.isEmpty ? [] : [
+            String(format: localize("access your %1$@"), devices.joined(separator: localize(", ")))
+        ]
+        wants += requests.filter { kinds & $0.kind != 0 }.map { localize($0.wants) }
+        if kinds & 16 != 0, !wants.isEmpty { wants.append(localize("use another browser permission")) }
         let site = host(origin)
-        return wants.isEmpty ? "Allow \(site) to use a browser permission?" : "Allow \(site) to \(list(wants))?"
+        return wants.isEmpty
+            ? String(format: localize("Allow %1$@ to use a browser permission?"), site)
+            : String(format: localize("Allow %1$@ to %2$@?"), site, list(wants, localize: localize))
     }
 
     /// The site as the popover names it: the origin's host, with its port when it has one.

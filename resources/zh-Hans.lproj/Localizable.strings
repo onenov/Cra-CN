@@ -1510,3 +1510,6 @@
 "The profiles you check use %1$@’s settings and sign-in for it, and Cra installs it from the Chrome Web Store where it’s missing. Websites’ cookies and logins stay each profile’s own." = "所选个人资料将共用“%1$@”中的扩展设置和登录状态。若尚未安装，Cra 会从 Chrome 应用商店安装此扩展。各个人资料的网站 Cookie 和登录状态仍各自独立。";
 "%1$@ (set up here)" = "%1$@（在此配置）";
 "Select None" = "取消全选";
+"access your %1$@" = "访问你的%1$@";
+"Allow %1$@ to use a browser permission?" = "允许 %1$@ 使用浏览器权限吗？";
+"Allow %1$@ to %2$@?" = "允许 %1$@ %2$@吗？";
