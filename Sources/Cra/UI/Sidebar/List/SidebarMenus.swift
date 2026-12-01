@@ -183,7 +183,7 @@ enum SidebarMenus {
     private static func moveToFolderItems(_ menu: NSMenu, _ id: UUID, list: SpaceListView) {
         let store = list.store, ui = list.ui
         guard let space = store.spaceID(ofItem: id).flatMap(store.space) else { return }
-        let sub = submenu(menu, "Move to Folder")
+        let sub = submenu(menu, BrowserLocalization.text("Move to Folder"))
         let moving = store.splitContaining(id)?.id ?? id
         let current = store.item(moving)?.parentID
         for target in FolderMoveTarget.menu(in: space, children: { store.children(of: $0) }) {
@@ -194,7 +194,7 @@ enum SidebarMenus {
             row.indentationLevel = target.depth
         }
         if !sub.items.isEmpty { sub.addItem(.separator()) }
-        add(sub, "New Folder") { ui.renamingID = store.createFolder(with: [moving]).id }
+        add(sub, BrowserLocalization.text("New Folder")) { ui.renamingID = store.createFolder(with: [moving]).id }
     }
 
     /// The menu on a tab that is one of several picked with ⌘/⇧-click (#356): Arc's rows for every

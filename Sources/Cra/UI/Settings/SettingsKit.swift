@@ -493,7 +493,7 @@ struct SettingsPointsSlider: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Slider(value: Binding(get: { clamp(value) }, set: { value = clamp($0) }), in: range, step: 1) { Text(label) }
+            Slider(value: Binding(get: { clamp(value) }, set: { value = clamp($0) }), in: range, step: 1) { Text(BrowserLocalization.text(label)) }
                 .labelsHidden()
                 .controlSize(.small)
                 .frame(width: 120)

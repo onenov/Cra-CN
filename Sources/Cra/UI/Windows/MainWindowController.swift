@@ -1010,9 +1010,9 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         sidebarUI.clearPicks()
         guard let menu = row.contextMenu(at: .zero) else { CraLog.note("\(kind) \(label): no menu"); return }
         CraLog.note("\(kind) \(label): \(Self.menuReadout(menu))")
-        for item in menu.items where item.submenu != nil && (["Edit Pinned Page", "Move to", "Move to Folder"].contains(item.title) || split) {
+        for item in menu.items where item.submenu != nil && (["Edit Pinned Page", "Move to", "Move to Folder"].map(BrowserLocalization.text).contains(item.title) || split) {
             // Move to Folder's rows with their depth ("› " each) and the folder the tab is in (✓), discussion #987.
-            let rows = item.title == "Move to Folder"
+            let rows = item.title == BrowserLocalization.text("Move to Folder")
                 ? item.submenu!.items.map { $0.isSeparatorItem ? "──" : String(repeating: "› ", count: $0.indentationLevel) + $0.title + ($0.state == .on ? " ✓" : "") }
                     .joined(separator: "|")
                 : Self.menuReadout(item.submenu!)

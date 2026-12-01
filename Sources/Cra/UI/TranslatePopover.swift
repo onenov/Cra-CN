@@ -72,13 +72,6 @@ final class TranslatePopoverView: NSView {
     private let badge = NSView()
     private let glyph = NSImageView()
     private let label = NSTextField(wrappingLabelWithString: "")
-    private static func languageName(_ code: String) -> String {
-        let locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
-        switch code {
-        case "zh-CN", "zh-TW", "", "und": return BrowserLocalization.text(PageTranslation.name(of: code))
-        default: return locale.localizedString(forIdentifier: code) ?? PageTranslation.name(of: code)
-        }
-    }
 
     var prompt: String { label.stringValue }
     let options: TranslatePopoverButton
@@ -97,8 +90,8 @@ final class TranslatePopoverView: NSView {
             .withSymbolConfiguration(.init(pointSize: 13, weight: .medium))
         badge.addSubview(glyph)
         label.stringValue = state.translated
-            ? BrowserLocalization.format("Translated from %1$@.", Self.languageName(state.source))
-            : BrowserLocalization.format("Translate this page to %1$@?", Self.languageName(state.translateTarget))
+            ? BrowserLocalization.format("Translated from %1$@.", BrowserLocalization.languageName(state.source))
+            : BrowserLocalization.format("Translate this page to %1$@?", BrowserLocalization.languageName(state.translateTarget))
         label.font = .systemFont(ofSize: 14)
         label.maximumNumberOfLines = 2
         for v in [badge, label, options, primary] as [NSView] { addSubview(v) }
@@ -158,7 +151,7 @@ final class TranslatePopoverView: NSView {
         let choose = NSMenuItem(title: BrowserLocalization.text("Choose Another Language"), action: nil, keyEquivalent: "")
         let sub = NSMenu()
         for code in state.otherLanguages {
-            let item = BlockMenuItem(title: Self.languageName(code)) { [actions] in actions.translate(code) }
+            let item = BlockMenuItem(title: BrowserLocalization.languageName(code)) { [actions] in actions.translate(code) }
             sub.addItem(item)
         }
         choose.submenu = sub

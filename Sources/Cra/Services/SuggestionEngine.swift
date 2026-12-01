@@ -645,7 +645,8 @@ final class SuggestionEngine {
                 let m: Double = name.hasPrefix(q) ? 80
                     : name.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).contains { $0.hasPrefix(q) } ? 68 : 0
                 if m > 0 {
-                    out.append((Suggestion(id: "folder:\(target.folderID)", kind: .moveToFolder(target.folderID), title: target.title,
+                    out.append((Suggestion(id: "folder:\(target.folderID)", kind: .moveToFolder(target.folderID),
+                                           title: BrowserLocalization.format("Pin to %1$@", target.path.joined(separator: " / ")),
                                            subtitle: BrowserLocalization.text("Folder"), url: nil, faviconKey: nil, symbol: "folder", trailing: nil, score: m - 5), 0))
                 }
             }

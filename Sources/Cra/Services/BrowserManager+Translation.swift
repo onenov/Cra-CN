@@ -16,7 +16,9 @@ extension BrowserManager {
             CraLog.note("page \(browser.isIncognito ? "(incognito)" : CraLog.host(next.url)) translate: \(next.step?.rawValue ?? "state") "
                         + "\(next.source)→\(next.translated ? next.current : next.translateTarget)\(next.offersTranslation ? "" : ", none")")
         }
-        if let toast = next.toast { delegate?.browserManagerTranslationToast(id, text: toast) }
+        if let toast = next.toast(localize: BrowserLocalization.text, languageName: BrowserLocalization.languageName) {
+            delegate?.browserManagerTranslationToast(id, text: toast)
+        }
         delegate?.browserManagerDidUpdate(id)
     }
 
@@ -35,7 +37,7 @@ extension BrowserManager {
     func revertTranslation(_ id: UUID) {
         guard let source = runtimes[id]?.translation, source.translated else { return }
         runTranslation(id, "Cra.revertTranslation", params: "{}") { [weak self] in
-            self?.delegate?.browserManagerTranslationToast(id, text: source.revertedToast)
+            self?.delegate?.browserManagerTranslationToast(id, text: BrowserLocalization.format("Translated back to %1$@", BrowserLocalization.languageName(source.source)))
         }
     }
 
