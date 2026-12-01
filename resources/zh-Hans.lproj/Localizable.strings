@@ -1253,7 +1253,7 @@
 "The last session ended without quitting" = "上次会话意外结束";
 "The longest lasted %1$@%2$@." = "最长持续 %1$@%2$@。";
 "The now-playing player at the bottom of the sidebar takes your space’s colour, like a selected tab, instead of Arc’s white or black." = "侧栏底部当前正在播放的播放器会采用你所在空间的颜色显示，就像被选中的标签页一样，而不是 Arc 默认的白色或黑色。";
-"The open favorite gets a rim in its logo’s colors instead of a plain one." = "当前打开的收藏项会显示与网站图标配色一致的边框。";
+"The open favorite’s rim follows every color in its logo, around the tile, instead of its main color." = "开启后，当前收藏项的边框会沿图标边缘呈现徽标的多种颜色。关闭时，边框使用徽标的主色。";
 "The page takes the toolbar’s room. Move the pointer to the top of the Peek and the toolbar slides in over the page. ⌘L still edits the address. With the address in the sidebar a Peek has no toolbar of its own, as in Arc, and the sidebar’s address shows the Peek; this keeps one that slides in." = "该页面占据了工具栏所占的空间。将鼠标指针移到“Peek”功能的顶部，工具栏便会滑出显示在页面上方。此时，⌘L 仍然可以继续编辑地址。由于地址信息显示在侧栏中，因此“Peek”功能并没有自己的工具栏——这与 Arc 中的设计是一样的。侧栏中显示的地址信息会覆盖原本的工具栏，从而保证只有一个工具栏处于可见状态。";
 "The page takes the toolbar’s room. Move the pointer to the top of the page and the toolbar slides in over it." = "该页面占据了工具栏所占用的空间。将鼠标指针移到页面顶部，工具栏就会滑动到页面上方显示出来。";
 "The page takes the toolbar’s room. Move the pointer to the top of the window and the toolbar slides in over the page. ⌘L still edits the address." = "该页面占据了工具栏所占用的空间。将鼠标指针移到窗口顶部，工具栏就会滑动到页面上方。此时，⌘L 仍然可以继续编辑地址内容。";
