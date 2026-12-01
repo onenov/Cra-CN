@@ -1404,10 +1404,10 @@ final class CraWebView: WKWebView {
         super.willOpenMenu(menu, with: event)
         for item in menu.items {
             switch item.identifier?.rawValue {
-            case "WKMenuItemIdentifierOpenLinkInNewWindow": item.title = "Open Link in New Tab"
-            case "WKMenuItemIdentifierOpenImageInNewWindow": item.title = "Open Image in New Tab"
-            case "WKMenuItemIdentifierOpenMediaInNewWindow": item.title = "Open Video in New Tab"
-            case "WKMenuItemIdentifierOpenFrameInNewWindow": item.title = "Open Frame in New Tab"
+            case "WKMenuItemIdentifierOpenLinkInNewWindow": item.title = BrowserLocalization.text("Open Link in New Tab")
+            case "WKMenuItemIdentifierOpenImageInNewWindow": item.title = BrowserLocalization.text("Open Image in New Tab")
+            case "WKMenuItemIdentifierOpenMediaInNewWindow": item.title = BrowserLocalization.text("Open Video in New Tab")
+            case "WKMenuItemIdentifierOpenFrameInNewWindow": item.title = BrowserLocalization.text("Open Frame in New Tab")
             default: break
             }
         }

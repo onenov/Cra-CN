@@ -1513,3 +1513,15 @@
 "access your %1$@" = "访问你的%1$@";
 "Allow %1$@ to use a browser permission?" = "允许 %1$@ 使用浏览器权限吗？";
 "Allow %1$@ to %2$@?" = "允许 %1$@ %2$@吗？";
+"Open Link in New Tab" = "在新标签页中打开链接";
+"Open Link in Split View" = "在分屏中打开链接";
+"Open Link in Little Window" = "在小窗中打开链接";
+"Capture Image…" = "截取图像…";
+"Open Image in New Tab" = "在新标签页中打开图片";
+"Open Video in New Tab" = "在新标签页中打开视频";
+"Open Frame in New Tab" = "在新标签页中打开框架";
+"Translate this page to %1$@?" = "将此网页翻译成%1$@？";
+"Translated from %1$@." = "已从%1$@翻译。";
+"Chinese (Simplified)" = "简体中文";
+"Chinese (Traditional)" = "繁体中文";
+"Unknown" = "未知";

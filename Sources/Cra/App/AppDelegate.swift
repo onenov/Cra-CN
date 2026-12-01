@@ -527,11 +527,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
     }
 
+    @objc private func localizePageMenu(_ notification: Notification) {
+        guard let menu = notification.object as? NSMenu else { return }
+        for item in menu.items where item.action == NSSelectorFromString("itemSelected:") {
+            switch item.title {
+            case "Open Link in Split View", "Open Link in Little Window", "Capture Image…":
+                item.title = BrowserLocalization.text(item.title)
+            default: break
+            }
+        }
+    }
+
     /// The page context menu's "Open Link in New Tab" (LinkMenu), read when the next menu opens:
     /// behind the page as in Arc unless Settings ▸ Tabs says to switch (#276). It and the image
     /// search item read in Chromium's language, as Arc's do.
     private func observeLinkMenu() {
-        let newTab = CraCEFRuntime.chromiumString(.openLinkInNewTab) ?? LinkMenu.newTabTitle
+        // The prebuilt Chromium framework inserts these Cra commands after building its localized menu.
+        NotificationCenter.default.addObserver(self, selector: #selector(localizePageMenu(_:)),
+                                               name: NSMenu.didBeginTrackingNotification, object: nil)
+        let newTab = CraCEFRuntime.chromiumString(.openLinkInNewTab) ?? BrowserLocalization.text(LinkMenu.newTabTitle)
         observeChanges(of: { [store] in store.settings.openLinksInForeground }) { switches in
             let item = LinkMenu.item(switchesToTab: switches, newTabTitle: newTab)
             CraCEFRuntime.setLinkMenuTitle(item.title, opensInBackground: item.opensInBackground)
