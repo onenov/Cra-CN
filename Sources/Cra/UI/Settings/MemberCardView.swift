@@ -66,9 +66,7 @@ private struct MemberCardColumn: View {
     @State private var copied = false
 
     private var card: MemberCard {
-        MemberCard(fullName: NSFullUserName(), since: Self.joined, now: Date()) { word in
-            Bundle.main.localizedString(forKey: word, value: word, table: "MemberNicknames")
-        }
+        MemberCard(fullName: NSFullUserName(), since: Self.joined, now: Date())
     }
 
     /// The day Cra's data folder was made: the first time Cra ran on this Mac with this profile.
@@ -129,6 +127,7 @@ private struct MemberCardColumn: View {
 /// member's name and nickname, the stamps, and a foot with the date they joined.
 struct MemberCardFace: View {
     static let size = CGSize(width: 240, height: 360)
+    private static let printedLocale = Locale(identifier: "en_US")
     static let cream = Color(.sRGB, red: 1, green: 0.99, blue: 0.92)
     static let blue = Color(.sRGB, red: 0x3f / 255, green: 0x6d / 255, blue: 0xf5 / 255)
     static let coral = Color(.sRGB, red: 0xf0 / 255, green: 0x57 / 255, blue: 0x4f / 255)
@@ -139,12 +138,12 @@ struct MemberCardFace: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             art
-            Text(card.name)
+            Text(verbatim: card.name)
                 .font(.system(size: 24, weight: .heavy))
                 .foregroundStyle(theme.deep)
                 .lineLimit(1).minimumScaleFactor(0.5)
                 .padding(.top, 18)
-            Text(card.nickname)
+            Text(verbatim: card.nickname)
                 .font(.system(size: 11, weight: .medium, design: .monospaced))
                 .foregroundStyle(theme.deep)
                 .padding(.top, 2)
@@ -159,17 +158,17 @@ struct MemberCardFace: View {
             .padding(.bottom, 10)
             HStack(alignment: .bottom) {
                 HStack(spacing: 0) {
-                    Text("CRA").font(.system(size: 8, weight: .bold)).padding(.horizontal, 6)
+                    Text(verbatim: "CRA").font(.system(size: 8, weight: .bold)).padding(.horizontal, 6)
                     Hatch().stroke(theme.deep.opacity(0.7), lineWidth: 0.6).frame(width: 12)
                         .clipped()
                         .overlay(Rectangle().stroke(theme.deep, lineWidth: 1))
-                    Text(card.since.formatted(.dateTime.day().month(.abbreviated).year()))
+                    Text(verbatim: card.since.formatted(.dateTime.day().month(.abbreviated).year().locale(Self.printedLocale)))
                         .font(.system(size: 8, weight: .bold)).padding(.horizontal, 6)
                 }
                 .frame(height: 15)
                 .overlay(RoundedRectangle(cornerRadius: 2).stroke(theme.deep, lineWidth: 1))
                 Spacer(minLength: 4)
-                Text("OPEN\nSOURCE").font(.system(size: 9, weight: .regular, design: .serif))
+                Text(verbatim: "OPEN\nSOURCE").font(.system(size: 9, weight: .regular, design: .serif))
                     .multilineTextAlignment(.trailing).lineSpacing(-2)
             }
             .foregroundStyle(theme.deep)
@@ -177,6 +176,7 @@ struct MemberCardFace: View {
         .padding(16)
         .frame(width: Self.size.width, height: Self.size.height)
         .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Self.cream))
+        .environment(\.locale, Self.printedLocale)
         .accessibilityElement(children: .combine)
     }
 
@@ -262,14 +262,14 @@ private struct MemberStamp: View {
             VStack(spacing: 0) {
                 switch stamp {
                 case .early(let year):
-                    Text("EARLY").font(.system(size: 6.5, weight: .heavy))
-                    Text("’\(year % 100)").font(.system(size: 13, weight: .heavy, design: .rounded))
+                    Text(verbatim: "EARLY").font(.system(size: 6.5, weight: .heavy))
+                    Text(verbatim: "’\(year % 100)").font(.system(size: 13, weight: .heavy, design: .rounded))
                 case .months(let n):
-                    Text("\(n)").font(.system(size: 15, weight: .heavy, design: .rounded))
-                    Text(n == 1 ? BrowserLocalization.text("MONTH") : BrowserLocalization.text("MONTHS")).font(.system(size: 5.5, weight: .heavy))
+                    Text(verbatim: "\(n)").font(.system(size: 15, weight: .heavy, design: .rounded))
+                    Text(verbatim: n == 1 ? "MONTH" : "MONTHS").font(.system(size: 5.5, weight: .heavy))
                 case .anniversary(let n):
-                    Text("\(n)").font(.system(size: 15, weight: .heavy, design: .rounded))
-                    Text(n == 1 ? BrowserLocalization.text("YEAR") : BrowserLocalization.text("YEARS")).font(.system(size: 5.5, weight: .heavy))
+                    Text(verbatim: "\(n)").font(.system(size: 15, weight: .heavy, design: .rounded))
+                    Text(verbatim: n == 1 ? "YEAR" : "YEARS").font(.system(size: 5.5, weight: .heavy))
                 }
             }
             .foregroundStyle(color)
