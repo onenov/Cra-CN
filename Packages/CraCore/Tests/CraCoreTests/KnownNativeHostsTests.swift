@@ -61,4 +61,18 @@ struct KnownNativeHostsTests {
         #expect(KnownNativeHosts.manifests(linked: ["com.8bit.bitwarden.json"], exists: both).map(\.file) == ["com.1password.1password.json"])
         #expect(Set(KnownNativeHosts.manifests(linked: [], exists: both).map(\.file)) == ["com.1password.1password.json", "com.8bit.bitwarden.json"])
     }
+
+    @Test func prismInstalledGetsItsManifestWithoutAnImport() throws {
+        let helper = "/Applications/Prism.app/Contents/MacOS/prism-native-host"
+        let file = "dev.prism.host.json"
+        let written = KnownNativeHosts.manifests(linked: [], exists: { $0 == helper })
+        #expect(written.map(\.file) == [file])
+        let data = try #require(written.first?.data)
+        let manifest = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(manifest["name"] as? String == "dev.prism.host")
+        #expect(manifest["path"] as? String == helper)
+        #expect(manifest["type"] as? String == "stdio")
+        #expect(manifest["allowed_origins"] as? [String] == ["chrome-extension://mmcdeiglkbfbicdjboocmhehodogilfl/"])
+        #expect(KnownNativeHosts.manifests(linked: [file], exists: { $0 == helper }).isEmpty)
+    }
 }
