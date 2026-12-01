@@ -36,7 +36,8 @@ enum BoostInstall {
             return
         }
         let store = app.store
-        let existing = BoostStore.shared.boosts.first { $0.host == shared.host && $0.name == shared.name }
+        // A built-in keeps its place: a link that shares its name is added beside it.
+        let existing = BoostStore.shared.boosts.first { $0.host == shared.host && $0.name == shared.name && !BuiltInBoosts.isBuiltIn($0.id) }
         var message = shared.about.map { $0 + "\n\n" } ?? ""
         message += BrowserLocalization.format("It changes how %1$@ looks. No code runs.", shared.host)
         if !store.settings.boostsEnabled { message += BrowserLocalization.text(" Boosts are turned off; adding this turns them on.") }
