@@ -34,7 +34,7 @@ struct LinksPane: View {
                     SettingsFeatureCard {
                         // Arc: "Open Little Arc when I press ⌥⌘N in any app" (#195).
                         SettingsSwitchRow(BrowserLocalization.format("Open Little Window when I press %1$@ in any app", shortcut),
-                                          detail: "Wherever you are on your Mac, \(shortcut) opens a Little Window over it for a quick look.",
+                                          detail: BrowserLocalization.format("Wherever you are on your Mac, %1$@ opens a Little Window over it for a quick look.", shortcut),
                                           isOn: $store.settings.littleWindowShortcutEverywhere) { SettingsArt.littleWindowShortcut }
                         SettingsCardDivider()
                         // Arc: "Open Little Arc when clicking on links with ⌥⌘ held" (#373). Off in Cra: a ⌘⌥-click opens

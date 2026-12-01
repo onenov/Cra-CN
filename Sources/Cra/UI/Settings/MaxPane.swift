@@ -57,7 +57,7 @@ struct MaxPane: View {
                 }
                 SettingsCardDivider()
                         SettingsSwitchRow(BrowserLocalization.text("Tidy Tabs"),
-                                  detail: Text(BrowserLocalization.format("Press the %1$@ icon to let your Sidebar organize itself whenever you have six or more Today Tabs.", "\(Image(nsImage: BroomGlyph.image).renderingMode(.template))")),
+                                  detail: Text("Press the \(Image(nsImage: BroomGlyph.image).renderingMode(.template)) icon to let your Sidebar organize itself whenever you have six or more Today Tabs."),
                                   isOn: $store.settings.tidyTabs, enabled: available) {
                     TidyTabsPicture()
                 }
@@ -89,7 +89,7 @@ struct MaxPane: View {
                 // Arc's last Max row (gptSiteSearchEnabled, #828). It needs no Apple Intelligence: the message goes
                 // to chatgpt.com as a page.
                 SettingsSwitchRow(ChatGPTCommandBar.settingsTitle,
-                                  detail: ChatGPTCommandBar.settingsDetail(shortcut: KeyBindingRegistry.shared.action(ChatGPTCommandBar.actionID)?.primary?.display),
+                                  detail: ChatGPTCommandBar.settingsDetail(shortcut: KeyBindingRegistry.shared.action(ChatGPTCommandBar.actionID)?.primary?.display, localize: BrowserLocalization.text),
                                   isOn: $store.settings.chatGPTInCommandBar, enabled: true) {
                     ChatGPTPicture()
                 }

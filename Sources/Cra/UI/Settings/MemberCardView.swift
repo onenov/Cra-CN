@@ -66,7 +66,9 @@ private struct MemberCardColumn: View {
     @State private var copied = false
 
     private var card: MemberCard {
-        MemberCard(fullName: NSFullUserName(), since: Self.joined, now: Date())
+        MemberCard(fullName: NSFullUserName(), since: Self.joined, now: Date()) { word in
+            Bundle.main.localizedString(forKey: word, value: word, table: "MemberNicknames")
+        }
     }
 
     /// The day Cra's data folder was made: the first time Cra ran on this Mac with this profile.

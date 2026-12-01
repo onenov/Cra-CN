@@ -315,7 +315,7 @@
 "Collapse All Folders" = "折叠所有文件夹";
 "Collapse Pinned Tabs" = "折叠固定标签页";
 "Color Palette" = "颜色调色板";
-"Colorful favorite outline" = "多彩的常用功能列表";
+"Colorful favorite outline" = "为收藏项显示彩色边框";
 "Colour me" = "给我上色吧";
 "Come back after you’ve found some cool stuff to save." = "当你找到一些值得保存的有趣东西后，再回来吧。";
 "Command" = "命令键";
@@ -804,7 +804,7 @@
 "New Space…" = "新建空间…";
 "New Split" = "新建分屏";
 "New Tab" = "新建标签页";
-"New Tab button above tabs" = "标签页上方的“新标签页”按钮";
+"New Tab button above tabs" = "在标签页上方显示“新标签页”按钮";
 "New Tab…" = "新建标签页…";
 "New Window" = "新建窗口";
 "New channel" = "最新频道";
@@ -812,7 +812,7 @@
 "New gets each version of Cra the day it comes out. Stable gets a version once it has held up on New." = "最新频道在 Cra 发布当天提供更新。版本经过验证后，才会推送到稳定频道。";
 "New page" = "新建网页";
 "New tabs" = "新标签页";
-"New tabs at the top" = "顶部的新标签页";
+"New tabs at the top" = "将新标签页放在顶部";
 "Next" = "下一步";
 "Next Recent Tab" = "下一个最近使用的标签页";
 "Next Recent Tab in All Spaces" = "所有空间中的下一个最近标签页";
@@ -848,7 +848,7 @@
 "Notifications" = "通知";
 "Notion Calendar" = "Notion 日历";
 "OK" = "确定";
-"OPEN\nSOURCE" = "打开  \n来源代码";
+"OPEN\nSOURCE" = "开放\n源代码";
 "Off" = "已关闭";
 "Off · Reload page" = "关闭 · 重新加载页面";
 "Off, a ⌥⌘-click opens the link in Split View." = "关闭后，⌥⌘-click 会以分屏模式打开该链接。";
@@ -869,7 +869,7 @@
 "Open Full Disk Access" = "打开“完全磁盘访问权限”设置";
 "Open Library…" = "打开资料库…";
 "Open Little Window" = "打开小窗";
-"Open Little Window when I press %1$@ in any app" = "在任何应用程序中按下%1$@键时，小窗会自动打开";
+"Open Little Window when I press %1$@ in any app" = "在任意应用中按 %1$@ 打开小窗";
 "Open Little Window when clicking on links with ⌥⌘ held" = "按住 ⌥⌘ 点按链接时在小窗中打开";
 "Open Picture in Picture" = "以画中画的方式打开图片";
 "Open Safari and follow these steps to import your passwords, history, and bookmarks." = "打开 Safari，按照以下步骤导入你的密码、浏览记录和书签。";
@@ -951,7 +951,7 @@
 "Press Command + F on any page to ask a question and let Max answer it for you in seconds." = "在任何页面上按下 Command + F 键，就可以提出问题，Max 会在几秒钟内为你解答。";
 "Press Shift + Enter for any web search to instantly open the top result. You can also search multiple queries!" = "搜索时按 Shift + 回车键即可直接打开第一条结果，也可以同时搜索多个问题。";
 "Press keys…" = "按相应按键…";
-"Press the %1$@ icon to let your Sidebar organize itself whenever you have six or more Today Tabs." = "当你拥有六个或更多的“今日标签页”时，点击%1$@图标，侧栏就会自动进行整理。";
+"Press the %@ icon to let your Sidebar organize itself whenever you have six or more Today Tabs." = "有六个或更多今日标签页时，点按扫帚图标 %@ 即可整理侧栏。";
 "Previews" = "预览功能";
 "Previews Settings…" = "预览设置…";
 "Previous Recent Tab" = "上一个最近使用的标签页";
@@ -1153,7 +1153,7 @@
 "Show What’s Sent" = "查看已发送的内容";
 "Show full URL when Toolbar is enabled" = "当工具栏被启用时，会显示完整的 URL 地址";
 "Show media" = "显示媒体内容";
-"Show the space’s name at the top and its icon at the bottom of the sidebar, even while you have only one space." = "即使只有一个空间，也应在侧栏的顶部显示该空间的名称，在底部显示其图标。";
+"Show the space’s name at the top and its icon at the bottom of the sidebar, even while you have only one space." = "即使只有一个空间，也在侧栏顶部显示空间名称，并在底部显示空间图标。";
 "Shown in full colour when the space is open, faded when it isn't." = "当空间处于开启状态时，这些图案会以全彩形式显示；而当空间关闭时，这些图案则会变淡。";
 "Shuffle" = "随机排序";
 "Sidebar" = "侧栏";
@@ -1177,7 +1177,7 @@
 "Some import steps failed:" = "以下项目导入失败：";
 "Something went wrong" = "出了点问题";
 "Space" = "空间";
-"Space header with one space" = "带有一个空格的标题空间";
+"Space header with one space" = "只有一个空间时也显示空间标题";
 "Space name..." = "空间名称…";
 "Spaces" = "空间";
 "Spaces on the same profile show the same Favorites, as in Arc. Turning it on combines their Favorites; turning it off gives each Space its own copy." = "同一个人资料下的不同空间会显示相同的收藏夹内容，这与 Arc 中的设置相同。启用该功能后，这些收藏夹会合并在一起；关闭该功能后，每个空间都会保留自己的收藏夹副本。";
@@ -1261,7 +1261,7 @@
 "The last session ended without quitting" = "上次会话意外结束";
 "The longest lasted %1$@%2$@." = "最长持续 %1$@%2$@。";
 "The now-playing player at the bottom of the sidebar takes your space’s colour, like a selected tab, instead of Arc’s white or black." = "侧栏底部当前正在播放的播放器会采用你所在空间的颜色显示，就像被选中的标签页一样，而不是 Arc 默认的白色或黑色。";
-"The open favorite gets a rim in its logo’s colors instead of a plain one." = "这个备受青睐的设计方案在标志中使用了与其颜色相匹配的边框，而非使用纯色的边框。";
+"The open favorite gets a rim in its logo’s colors instead of a plain one." = "当前打开的收藏项会显示与网站图标配色一致的边框。";
 "The page takes the toolbar’s room. Move the pointer to the top of the Peek and the toolbar slides in over the page. ⌘L still edits the address. With the address in the sidebar a Peek has no toolbar of its own, as in Arc, and the sidebar’s address shows the Peek; this keeps one that slides in." = "该页面占据了工具栏所占的空间。将鼠标指针移到“Peek”功能的顶部，工具栏便会滑出显示在页面上方。此时，⌘L 仍然可以继续编辑地址。由于地址信息显示在侧栏中，因此“Peek”功能并没有自己的工具栏——这与 Arc 中的设计是一样的。侧栏中显示的地址信息会覆盖原本的工具栏，从而保证只有一个工具栏处于可见状态。";
 "The page takes the toolbar’s room. Move the pointer to the top of the page and the toolbar slides in over it." = "该页面占据了工具栏所占用的空间。将鼠标指针移到页面顶部，工具栏就会滑动到页面上方显示出来。";
 "The page takes the toolbar’s room. Move the pointer to the top of the window and the toolbar slides in over the page. ⌘L still edits the address." = "该页面占据了工具栏所占用的空间。将鼠标指针移到窗口顶部，工具栏就会滑动到页面上方。此时，⌘L 仍然可以继续编辑地址内容。";
@@ -1528,3 +1528,38 @@
 "Also when you switch to another space" = "切换到其他空间时也启用";
 "Extensions can’t reach the page" = "扩展无法访问此页面";
 "Swipe between spaces in the sidebar" = "在侧栏中轻扫以切换空间";
+
+/* Settings */
+"Compact tabs" = "紧凑标签页";
+"Tabs and folders sit closer together, so more of them fit before the sidebar scrolls." = "缩小标签页和文件夹之间的间距，让侧栏同时显示更多项目。";
+"Open folders on cards" = "用卡片显示展开的文件夹";
+"An open folder and its tabs sit on a rounded card, as in Dia, so you can see where the folder ends. A folder open inside it gets a card of its own." = "像在 Dia 中一样，展开的文件夹及其标签页会显示在同一张圆角卡片上，方便辨认文件夹的范围。展开子文件夹时，它会单独显示在一张卡片上。";
+"ChatGPT in the Command Bar" = "在命令栏中使用 ChatGPT";
+"Add ChatGPT to your Search suggestions, or press %1$@ to ask any question instantly." = "将 ChatGPT 加入搜索建议，也可以按 %1$@ 直接提问。";
+"Add ChatGPT to your Search suggestions, or start typing ChatGPT, hit Tab, to ask any question instantly." = "将 ChatGPT 加入搜索建议，也可以输入 ChatGPT，再按 Tab 键提问。";
+"ChatGPT in the Command Bar sends what you ask to chatgpt.com, as opening the page would." = "在命令栏中向 ChatGPT 提问时，问题会发送到 chatgpt.com，与在该网站直接提问相同。";
+"Wherever you are on your Mac, %1$@ opens a Little Window over it for a quick look." = "在 Mac 上使用任何应用时，都可以按 %1$@ 打开小窗，快速查阅网页。";
+"A link you click with ⌥⌘ held opens in a Little Window. Off, a ⌥⌘-click opens the link in Split View." = "按住 ⌥⌘ 点按链接即可在小窗中打开。关闭此选项后，同样的操作会在分屏视图中打开链接。";
+"A link you click in Mail, Slack or any other app opens in a Little Window instead of a new tab." = "点按“邮件”、Slack 等其他应用中的链接时，链接会在小窗中打开。";
+"A link you click with ⇧ held opens in a Peek over the page, to read and close again." = "按住 ⇧ 点按链接，即可在当前页面上方预览，读完后可直接关闭。";
+"A link from a favorite or pinned tab to another site opens in a Peek, so the tab stays on its own site. This only affects Favorites and Pinned tabs." = "从收藏或固定标签页点按其他网站的链接时，链接会在预览中打开，原标签页会保留在当前网站。";
+"Today’s tabs open links to other sites in a Peek too, not only favorites and pinned tabs." = "除了收藏和固定标签页，今日标签页中的跨站链接也会在预览中打开。";
+"Your spaces, pinned tabs, favorites, easels, settings and shortcuts stay the same on every Mac signed in to this iCloud account." = "登录同一 iCloud 账户的所有 Mac 都会同步你的空间、固定标签页、收藏、画板、设置和快捷键。";
+"Spaces, pinned tabs, favorites, folders, easels, settings and shortcuts sync. Logins, cookies, history and extensions stay on each Mac." = "空间、固定标签页、收藏、文件夹、画板、设置和快捷键会同步。登录信息、Cookie、浏览历史和扩展仅保存在各自的 Mac 上。";
+"Tab height" = "标签页高度";
+"Text size" = "文字大小";
+"Fit more in a narrow sidebar" = "在窄侧栏中显示更多项目";
+"Space header" = "空间标题";
+"Player with artwork" = "显示封面的播放器";
+"Switch tabs from behind other apps" = "从其他应用直接切换到标签页";
+"Group links you ⌘-click" = "将按住 ⌘ 点按的链接归入文件夹";
+"How tall tabs and folders are in the sidebar, from 28 pt to Arc’s 40 pt. Lower fits more of them before the sidebar scrolls." = "侧栏中标签页和文件夹的高度可设为 28 至 40 磅。高度越小，一屏能显示的项目越多。Arc 默认使用 40 磅。";
+"How large the names of tabs and folders are in the sidebar, from 11 pt to Arc’s 14 pt." = "侧栏中标签页和文件夹名称的字号可设为 11 至 14 磅。Arc 默认使用 14 磅。";
+"Favorites stay four to a row as small squares, pinned extensions sit closer together, and the spaces at the bottom of the sidebar show their icons, smaller, instead of turning into dots. Made for a sidebar under 200 pt wide." = "收藏以小方块显示，每行四个；固定扩展的间距会缩小。侧栏底部的空间会显示较小的图标。适合宽度小于 200 磅的侧栏。";
+"Show the space’s name above your tabs. Off, your tabs start right under your favorites; switch spaces with the icons at the bottom of the sidebar." = "在标签页上方显示空间名称。关闭后，标签页会紧接在收藏下方，你仍可以用侧栏底部的图标切换空间。";
+"The sidebar and the window around your pages turn to glass, so what’s behind the window shows through, darkened on a dark theme. The floating sidebar lets the page under it show through, and the now-playing player turns to glass with it." = "侧栏和网页周围的窗口会显示半透明效果。深色主题下，背景会变暗。浮动侧栏会透出下方的网页，播放器也会变为半透明。";
+"The now-playing player at the bottom of the sidebar takes your space’s colour, like a selected tab, instead of Arc’s white or black. With a translucent sidebar it is glass either way." = "让侧栏底部的播放器使用空间配色，与选中的标签页一致。开启半透明侧栏时，播放器始终使用玻璃效果。";
+"The now-playing player becomes a slim bar with the artwork, title and artist of what’s playing. Hover it for a progress bar and 15-second skips." = "将播放器显示为窄条，展示封面、标题和艺人。将指针移到播放器上，即可查看进度条或向前、向后跳转 15 秒。";
+"While another app is in front, one click on a tab in the sidebar brings Cra forward and opens that tab. Off, as in Arc, that click only brings Cra forward and the next one opens the tab." = "使用其他应用时，点按侧栏中的标签页即可将 Cra 切到前台并打开该标签页。关闭后，第一次点按会将 Cra 切到前台，再点一次才会打开标签页。";
+"⌘-clicking or middle-clicking a link in a Today tab puts that tab and the new one in a folder, and more links from it join the folder. From a pinned tab or a favorite, which stays where it is, the second link puts the first and itself in a folder in Today. Once only one tab is left, the folder goes away. Rename the folder to keep it." = "在今日标签页中按住 ⌘ 点按或用鼠标中键点按链接，会将当前标签页和新标签页归入同一文件夹。之后从中打开的链接也会归入该文件夹。从固定标签页或收藏打开第二个链接时，前两个链接会在“今日”中归为一组，原标签页保留在原位。只剩一个标签页时，文件夹会自动解散；重命名即可保留。";
+"⌘-clicking or middle-clicking a link in a Today tab puts that tab and the new one in a folder, and more links from it join the folder. Once only one tab is left, the folder goes away. Rename the folder to keep it." = "在今日标签页中按住 ⌘ 点按或用鼠标中键点按链接，会将当前标签页和新标签页归入同一文件夹。之后从中打开的链接也会归入该文件夹。只剩一个标签页时，文件夹会自动解散；重命名即可保留。";
