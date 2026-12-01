@@ -86,4 +86,18 @@ struct KnownNativeHostsTests {
         // Linked from a browser that has it (an import from Chrome), or the person's own copy: that one stays.
         #expect(KnownNativeHosts.manifests(linked: ["com.adguard.browser_extension_host.nm.json"], exists: { $0 == Self.adGuardHelper }).isEmpty)
     }
+
+    @Test func prismInstalledGetsItsManifestWithoutAnImport() throws {
+        let helper = "/Applications/Prism.app/Contents/MacOS/prism-native-host"
+        let file = "dev.prism.host.json"
+        let written = KnownNativeHosts.manifests(linked: [], exists: { $0 == helper })
+        #expect(written.map(\.file) == [file])
+        let data = try #require(written.first?.data)
+        let manifest = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(manifest["name"] as? String == "dev.prism.host")
+        #expect(manifest["path"] as? String == helper)
+        #expect(manifest["type"] as? String == "stdio")
+        #expect(manifest["allowed_origins"] as? [String] == ["chrome-extension://mmcdeiglkbfbicdjboocmhehodogilfl/"])
+        #expect(KnownNativeHosts.manifests(linked: [file], exists: { $0 == helper }).isEmpty)
+    }
 }

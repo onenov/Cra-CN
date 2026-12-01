@@ -1,6 +1,6 @@
 import Foundation
 
-/// Desktop apps (1Password, Bitwarden, AdGuard) whose browser extension reaches them through a native messaging host,
+/// Desktop apps whose browser extension reaches them through a native messaging host,
 /// and that install the host's manifest only into the browsers they know, never into Cra's profile. Cra links other browsers' manifests only for
 /// the browsers the person imported from (reading Chrome's folder unasked set off macOS's "Data Access Blocked",
 /// #757), so someone who never imported had no 1Password connection: the extension found no host and fell back to
@@ -61,7 +61,13 @@ public enum KnownNativeHosts {
             "chrome-extension://fbohpolgemkbfphodcfgnpjcmedcjhpn/",
         ])
 
-    public static let all: [Host] = [onePassword, bitwarden, adGuard]
+    /// Prism 1.2.13 registers its bundled helper for the Prism Download Manager Web Store extension.
+    public static let prism = Host(
+        name: "dev.prism.host", description: "Prism download manager browser integration",
+        paths: ["/Applications/Prism.app/Contents/MacOS/prism-native-host"],
+        allowedOrigins: ["chrome-extension://mmcdeiglkbfbicdjboocmhehodogilfl/"])
+
+    public static let all: [Host] = [onePassword, bitwarden, adGuard, prism]
 
     /// The manifests Cra writes: each known host whose helper `exists`, unless `linked` (the file names already in
     /// Cra's NativeMessagingHosts folder: linked from a browser, or the person's own) has it. File name → contents.
