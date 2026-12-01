@@ -1580,3 +1580,5 @@
 "bad origin" = "来源无效";
 "script load" = "脚本加载失败";
 "unknown" = "未知错误";
+"Follow System" = "跟随系统";
+"App language" = "界面语言";

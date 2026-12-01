@@ -74,9 +74,11 @@ MainActor.assumeIsolated {
     // Chromium's language follows macOS as in Chrome and Arc: it picks the voice for speech
     // without a lang (#167), Chromium's own pages and dialogs, and pages' default date format.
     let framework = EngineFramework.bundleURL
+    let selectedLanguage = InterfaceLanguage.selectionAtLaunch
+    let preferredLanguages = selectedLanguage.isEmpty ? Locale.preferredLanguages : [selectedLanguage]
     let locale = ChromiumLocale.pick(available: framework.flatMap { Bundle(url: $0) }?.localizations ?? [],
-                                     preferredLanguages: Locale.preferredLanguages)
-    CraLog.note("chromium locale: \(locale ?? "en-US (default)") for \(Locale.preferredLanguages.prefix(3).joined(separator: ","))")
+                                     preferredLanguages: preferredLanguages)
+    CraLog.note("chromium locale: \(locale ?? "en-US (default)") for \(preferredLanguages.prefix(3).joined(separator: ","))")
     let useChromeStyle = ProcessInfo.processInfo.environment["CRA_CHROME_STYLE"] == "1"
     // Freed last, right before the pipe is made (in initialize on CEF, as runMessageLoop starts on the engine).
     let freed = DevToolsPipeDescriptors.release()

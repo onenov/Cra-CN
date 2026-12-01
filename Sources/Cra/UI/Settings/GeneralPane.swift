@@ -7,6 +7,7 @@ import SwiftUI
 struct GeneralPane: View {
     let nav: SettingsNavigation
     @Environment(SidebarStore.self) private var store
+    @State private var language = InterfaceLanguage.selection()
     @State private var showsPreviews = false
     private let system = SystemIntegration.shared
 
@@ -15,6 +16,34 @@ struct GeneralPane: View {
         @Bindable var updater = SoftwareUpdater.shared
         SettingsCardPane {
             SettingsCard {
+                SettingsCardRow {
+                    Text("App language").font(.system(size: 13))
+                } trailing: {
+                    Picker("App language", selection: Binding(get: { language }, set: { selected in
+                        InterfaceLanguage.select(selected)
+                        language = selected
+                    })) {
+                        Text("Follow System").tag(InterfaceLanguage.system)
+                        ForEach(languageOptions, id: \.self) { code in
+                            Text(verbatim: InterfaceLanguage.name(code)).tag(code)
+                        }
+                    }
+                    .labelsHidden().fixedSize()
+                }
+                if language != InterfaceLanguage.selectionAtLaunch {
+                    SettingsCardRow {
+                        Text("Restart Cra to apply the change.").font(.system(size: 11)).foregroundStyle(.secondary)
+                    } trailing: {
+                        Button("Restart Cra") {
+                            DispatchQueue.main.async {
+                                guard let app = NSApp.delegate as? AppDelegate else { return }
+                                if DownloadHistory.shared.hasRunningDownloads && !app.confirmQuitCancellingDownloads() { return }
+                                app.relaunch()
+                            }
+                        }
+                    }
+                }
+                SettingsCardDivider()
                 SettingsCardRow {
                     Text("Automatically update Cra").font(.system(size: 13))
                 } trailing: {
@@ -84,6 +113,12 @@ struct GeneralPane: View {
         }
         .onAppear { system.refresh() }
         .sheet(isPresented: $showsPreviews) { PreviewsSheet().environment(store) }
+    }
+
+    private var languageOptions: [String] {
+        let packs = InterfaceLanguage.packs()
+        // Preserve a region-specific selection previously made in macOS (such as en-GB).
+        return language.isEmpty || packs.contains(language) ? packs : packs + [language]
     }
 
     @State private var error: String?
