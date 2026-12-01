@@ -208,7 +208,7 @@ private struct SpacesStep: View {
         ZStack(alignment: .topLeading) {
             BackLink(c: c) { model.go(.source) }
             StepHeader(title: BrowserLocalization.text("Select spaces to import"),
-                       subtitle: model.source?.kind == .bookmarksFile ? "Your bookmarks come over as one space, with their folders."
+                       subtitle: model.source?.kind == .bookmarksFile ? BrowserLocalization.text("Your bookmarks come over as one space, with their folders.")
                            : BrowserLocalization.format("We'll import your %1$@ spaces, tabs, and folders to Cra.", "\(name)"), c: c)
             ScrollView {
                 VStack(alignment: .leading, spacing: 8) {
@@ -222,7 +222,7 @@ private struct SpacesStep: View {
                                 else { Text(sp.emoji).font(.system(size: 18)) }
                             }
                             .frame(width: 24)
-                            RowTitle(title: sp.title, caption: BrowserLocalization.format("%1$@ tab%2$@", "\(sp.itemCount)", "\(sp.itemCount == 1 ? "" : "s")"), c: c)
+                            RowTitle(title: sp.title, caption: BrowserLocalization.format(sp.itemCount == 1 ? "%1$@ tab" : "%1$@ tabs", "\(sp.itemCount)"), c: c)
                         }
                     }
                     if let plan, !plan.favorites.isEmpty || !plan.archive.isEmpty || model.includeSettings {
@@ -293,7 +293,7 @@ private struct ExtensionsStep: View {
             HStack(spacing: 6) {
                 SecondaryButton(title: BrowserLocalization.text("Skip"), c: c) { model.startImport(withExtensions: false) }
                     .frame(width: 146)
-                PrimaryButton(title: model.selectedExtensions.isEmpty ? BrowserLocalization.text("Continue") : BrowserLocalization.format("Import %1$@ Extension%2$@", "\(model.selectedExtensions.count)", "\(model.selectedExtensions.count == 1 ? "" : "s")"),
+                PrimaryButton(title: model.selectedExtensions.isEmpty ? BrowserLocalization.text("Continue") : BrowserLocalization.format(model.selectedExtensions.count == 1 ? "Import %1$@ extension" : "Import %1$@ extensions", String(model.selectedExtensions.count)),
                               c: c, enabled: true, width: 290) { model.startImport(withExtensions: true) }
             }
             .frame(width: ImportMetrics.columnWidth + 2)

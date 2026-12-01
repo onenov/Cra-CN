@@ -590,7 +590,10 @@ final class ImportFlowModel {
         if !failed.isEmpty { failures.append("Extensions import failed for \(failed.joined(separator: ", "))") }
     }
 
-    private func count(_ n: Int, _ noun: String) -> String { BrowserLocalization.format("%1$@ %2$@%3$@", "\(n)", "\(noun)", "\(n == 1 ? "" : "s")") }
+    private func count(_ n: Int, _ noun: String) -> String {
+        let key = n == 1 ? "%1$@ \(noun)" : "%1$@ \(noun)s"
+        return BrowserLocalization.format(key, String(n))
+    }
 
     /// Restarting is needed for extensions and for staged passwords and cookies.
     var needsRelaunch: Bool { importedExtensionCount > 0 || credentialsStaged }

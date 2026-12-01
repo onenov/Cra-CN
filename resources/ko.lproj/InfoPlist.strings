@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "Cra";
+"CFBundleName" = "Cra";
+"NSAppDataUsageDescription" = "Cra는 가져올 브라우저에서 공간, 탭, 북마크, 암호 및 로그인 정보를 읽고, 해당 브라우저의 확장 프로그램과 연동되는 1Password 등의 데스크톱 앱을 확인합니다. 이 정보는 Mac 외부로 전송되지 않습니다.";
+"NSBluetoothAlwaysUsageDescription" = "방문한 웹사이트에서 Bluetooth 기기 연결을 요청할 수 있습니다. 패스키로 로그인할 때 근처에 있는 휴대전화를 사용할 수도 있습니다.";
+"NSCameraUsageDescription" = "방문한 웹사이트에서 카메라 사용을 요청할 수 있습니다.";
+"NSLocalNetworkUsageDescription" = "화상 통화 같은 웹서비스에서 같은 Wi-Fi에 연결된 상대방의 기기나 라우터 설정 페이지 등 로컬 네트워크의 기기에 연결할 수 있습니다.";
+"NSLocationUsageDescription" = "방문한 웹사이트에서 위치 정보 사용을 요청할 수 있습니다.";
+"NSMicrophoneUsageDescription" = "방문한 웹사이트에서 마이크 사용을 요청할 수 있습니다.";

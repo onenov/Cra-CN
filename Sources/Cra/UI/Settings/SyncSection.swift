@@ -110,7 +110,7 @@ struct SyncSection: View {
 
     private static func describe(_ s: SyncBundleSummary) -> String {
         let when = s.writtenAt.formatted(date: .abbreviated, time: .shortened)
-        return BrowserLocalization.format("%1$@ saved %2$@ %3$@ and %4$@ %5$@ on %6$@.", "\(s.device)", "\(s.spaces)", "\(s.spaces == 1 ? "space" : "spaces")", "\(s.tabs)", "\(s.tabs == 1 ? "tab" : "tabs")", "\(when)")
+        return BrowserLocalization.format("%1$@ saved a snapshot on %2$@. Spaces: %3$@. Tabs: %4$@.", s.device, when, "\(s.spaces)", "\(s.tabs)")
     }
 
     private func enableICloud() {

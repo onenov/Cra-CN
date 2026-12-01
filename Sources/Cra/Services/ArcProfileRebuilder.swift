@@ -22,9 +22,9 @@ enum ArcProfileRebuilder {
             return
         }
         let message = moves.map { "\($0.spaceTitle) → \($0.profileName)" }.joined(separator: "\n") + "\n\n"
-            + "Cra brings over the sign-ins, passwords and extensions these Arc profiles have, so the spaces work as they did in Arc. "
-            + "Sign-ins and passwords you added in Cra since the import stay with Default. macOS asks for your password to unlock Arc's data, then Cra restarts."
-        let a = AppDialog(title: BrowserLocalization.format("Move %1$@ to %2$@ Arc profile%3$@?", "\(moves.count == 1 ? "this space" : "these spaces")", "\(moves.count == 1 ? "its" : "their")", "\(moves.count == 1 ? "" : "s")"),
+            + BrowserLocalization.text("Cra brings over the sign-ins, passwords and extensions these Arc profiles have, so the spaces work as they did in Arc. "
+            + "Sign-ins and passwords you added in Cra since the import stay with Default. macOS asks for your password to unlock Arc's data, then Cra restarts.")
+        let a = AppDialog(title: BrowserLocalization.text(moves.count == 1 ? "Move this space to its Arc profile?" : "Move these spaces to their Arc profiles?"),
                           message: message, actions: [DialogAction(BrowserLocalization.text("Move and Restart")), .cancel])
         guard a.runModal() == .alertFirstButtonReturn else { return }
 
@@ -78,7 +78,7 @@ enum ArcProfileRebuilder {
     }
 
     private static func alert(_ title: String, _ text: String) {
-        let a = AppDialog(title: title, message: text)
+        let a = AppDialog(title: BrowserLocalization.text(title), message: BrowserLocalization.text(text))
         a.runModal()
     }
 }

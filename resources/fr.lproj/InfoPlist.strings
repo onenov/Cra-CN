@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "Cra";
+"CFBundleName" = "Cra";
+"NSAppDataUsageDescription" = "Cra lit les espaces, onglets, signets, mots de passe et connexions du navigateur choisi pour l’importation. Il identifie aussi les applications avec lesquelles ses extensions communiquent, comme 1Password. Ces données restent sur votre Mac.";
+"NSBluetoothAlwaysUsageDescription" = "Les sites visités peuvent demander à se connecter à des appareils Bluetooth. Vous pouvez aussi utiliser un téléphone à proximité pour vous connecter avec une clé d’accès.";
+"NSCameraUsageDescription" = "Les sites que vous consultez peuvent demander à utiliser la caméra.";
+"NSLocalNetworkUsageDescription" = "Les sites web, par exemple pour les appels vidéo, peuvent se connecter aux appareils de votre réseau local, comme ceux d’autres personnes sur le même Wi-Fi ou la page de configuration de votre routeur.";
+"NSLocationUsageDescription" = "Les sites que vous consultez peuvent demander à accéder à votre position.";
+"NSMicrophoneUsageDescription" = "Les sites que vous consultez peuvent demander à utiliser le microphone.";

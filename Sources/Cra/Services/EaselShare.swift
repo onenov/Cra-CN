@@ -87,7 +87,7 @@ enum EaselShare {
         let count = easel.items.count
         CraLog.note("easel link from \(page) offers \(count) items")
         let dialog = AppDialog(title: BrowserLocalization.format("Add the “%1$@” Easel?", "\(easel.title)"),
-                               message: BrowserLocalization.format("It opens as a new Easel in this space, with %1$@ %2$@. Changes you make stay on this Mac.", "\(count)", "\(count == 1 ? "item" : "items")"),
+                               message: BrowserLocalization.format("A new board will open in this space. Items: %1$@. Changes stay on this Mac.", String(count)),
                                actions: [DialogAction(BrowserLocalization.text("Add Easel")), .cancel])
         dialog.present(over: window) { response in
             guard response == .alertFirstButtonReturn else { return }

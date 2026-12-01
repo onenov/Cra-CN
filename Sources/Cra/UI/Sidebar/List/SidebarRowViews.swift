@@ -2875,7 +2875,7 @@ final class DividerRowView: SidebarRowView {
             self.action = action
             self.colors = colors
             super.init(frame: .zero)
-            label.stringValue = "Clear"
+            label.stringValue = BrowserLocalization.text("Clear")
             label.textColor = colors.textSecondary
             label.sizeToFit()
             addSubview(label)
@@ -3030,7 +3030,7 @@ final class TidyButton: NSView {
         self.action = action
         super.init(frame: .zero)
         wantsLayer = true
-        label.stringValue = "Tidy"
+        label.stringValue = BrowserLocalization.text("Tidy")
         label.sizeToFit()
         addSubview(label)
         broomMask.contents = BroomGlyph.image
