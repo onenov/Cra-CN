@@ -8,7 +8,7 @@ import CoreGraphics
 /// decisions; the app draws them.
 public enum MCPAgentPresence {
     /// How long the agent stays on screen after its last step: the pill, the cursor over a watched
-    /// tab and the face on its tab's row (Settings ▸ Advanced ▸ Agents, discussion #862). Agents
+    /// tab and the face on its tab's row (Settings ▸ Agents, discussion #862). Agents
     /// often think 5–15 s between steps, and a pill or cursor that went in each pause came back on
     /// the next step, over and over. The three go together, so the cursor never vanishes while
     /// the tab's face says the agent is still there (18 Nov 2026).
@@ -26,13 +26,23 @@ public enum MCPAgentPresence {
     /// the whole pill: what the agent does, each step, and Take Over. In a tab out of sight, only
     /// the agent's face, still, where the pill would be: an agent that works in the background for
     /// minutes doesn't move words over the page the user reads. A click on the face opens the
-    /// whole pill until it goes; ⌘. takes over either way.
+    /// whole pill until it goes or the user goes to another tab; ⌘. takes over either way.
     public enum PillLook: Sendable, Equatable {
         case full, face
     }
 
     public static func pillLook(tabWatched: Bool, opened: Bool) -> PillLook {
         tabWatched || opened ? .full : .face
+    }
+
+    /// The pill's look when its window shows other tabs (`shown`) than at its last look (`before`),
+    /// or nil when the same tabs are in front. It follows the user at once rather than at the
+    /// agent's next step: the whole pill when the agent's tab comes to the front, the face when
+    /// the user goes to another tab, so the agent's words about one site never sit over another.
+    /// A pill opened from the face goes back to the face too: the click opened it over the page
+    /// the user has left.
+    public static func pillLook(shown: [UUID], before: [UUID], tabWatched: Bool) -> PillLook? {
+        Set(shown) == Set(before) ? nil : pillLook(tabWatched: tabWatched, opened: false)
     }
     /// The longest a watched page takes to scroll smoothly to an agent's target before it jumps
     /// the rest of the way, so a page that never settles can't hold the agent up.

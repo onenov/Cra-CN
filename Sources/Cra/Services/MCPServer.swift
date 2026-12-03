@@ -27,7 +27,7 @@ final class MCPServer {
         set { settings.allowsHistory = newValue }
     }
     /// How long the pill, the cursor and the row's face stay after an agent's last step
-    /// (Settings ▸ Advanced ▸ Agents, discussion #862).
+    /// (Settings ▸ Agents, discussion #862).
     var linger: MCPAgentPresence.Linger {
         get { settings.linger }
         set { settings.linger = newValue }
@@ -166,8 +166,8 @@ final class MCPServer {
         let protocolSession = MCPSession()
         protocolSession.disabledTools = { [weak self] in self?.settings.disabledTools ?? ["page_evaluate", "history_search"] }
         protocolSession.offReason = { name in
-            name == "history_search" ? "history_search is off. The user can turn on Settings ▸ Advanced ▸ Let agents read your history."
-                : "page_evaluate is off. The user can turn on Settings ▸ Advanced ▸ Let agents run JavaScript in pages; until then use page_read, page_snapshot and page_screenshot."
+            name == "history_search" ? "history_search is off. The user can turn on Settings ▸ Agents ▸ Let agents read your history."
+                : "page_evaluate is off. The user can turn on Settings ▸ Agents ▸ Let agents run JavaScript in pages; until then use page_read, page_snapshot and page_screenshot."
         }
         let owner = UUID()
         connections[owner] = client
@@ -271,7 +271,7 @@ final class MCPServer {
         switch MCPAgents.decision(for: id, in: agents) {
         case true?: return true
         case false?:
-            completion(MCPProtocol.content("The user didn't allow \(display) to use Cra. They can change that in Settings ▸ Advanced.", failed: true))
+            completion(MCPProtocol.content("The user didn't allow \(display) to use Cra. They can change that in Settings ▸ Agents.", failed: true))
             return false
         case nil:
             ask(id: id, name: display, via: peer.via)
@@ -284,7 +284,7 @@ final class MCPServer {
         guard asking[id] == nil else { return }
         let from = via.isEmpty ? "" : BrowserLocalization.format(" It's asking from %1$@.", via)
         let dialog = AppDialog(title: BrowserLocalization.format("Let “%1$@” use Cra?", name),
-                               message: BrowserLocalization.format("While it runs, it can open tabs, read your pages and act in them, signed in as you.%1$@ You can take this back in Settings ▸ Advanced.", from),
+                               message: BrowserLocalization.format("While it runs, it can open tabs, read your pages and act in them, signed in as you.%1$@ You can take this back in Settings ▸ Agents.", from),
                                actions: [DialogAction(BrowserLocalization.text("Allow")), DialogAction(BrowserLocalization.text("Don\u{2019}t Allow"), role: .cancel)])
         asking[id] = dialog
         let answer: (NSApplication.ModalResponse) -> Void = { [weak self] response in
@@ -574,7 +574,17 @@ final class MCPServer {
                     }, canContinue: cdp.canContinue)
                     if agentTabs[id] == nil { input.pointer = app.mainWindows.first { !$0.isIncognito && $0.browsers.runtime(for: id) != nil }?.agentPointer(for: id) }
                     let before = MCPProtocol.changeTools.contains(name) && arguments["changes"] as? Bool != false ? await page.before(cdp) : nil
+                    // Copy/paste or caret movement could turn the original draft into an apparent addition.
+                    if ["page_press", "page_drag", "page_fill", "page_select"].contains(name) ||
+                        ["page_click", "page_type"].contains(name) &&
+                        (arguments["x"] != nil || arguments["ref"] == nil && arguments["selector"] == nil) {
+                        page.fields = MCPFieldReadback()
+                    }
                     result = await input.run(name: name, arguments: arguments)
+                    if let touched = input.touched {
+                        // MCPFieldReadback is tab-scoped, including failed input attempts.
+                        page.fields.touch(node: touched.node, document: touched.document, value: touched.value)
+                    }
                     pointerPositions[id] = input.position
                     if let before {
                         if result["isError"] as? Bool == true || Self.text(result).contains("\"dialog_opened\"") { page.stopNetwork("watch") }
@@ -698,9 +708,16 @@ final class MCPServer {
         lastPillText[window.windowID] = text
         let watched = id.map { window.agentTabIsWatched($0) } ?? false
         let windowID = window.windowID
-        window.showAgentPill(text, tabWatched: watched, lingers: linger.seconds,
+        window.showAgentPill(text, tab: id, tabWatched: watched, lingers: linger.seconds,
                              takeOver: { [weak self] in self?.stopFromPill(session: session) },
                              close: { [weak self] in self?.closePill(session: session, in: windowID) })
+    }
+
+    /// cra://debug?mcpStep=<tool>&tab=<id>: a step of an agent with no connection ("Test agent"), noted as
+    /// a call is (the pill, the face on the tab's row), so a scenario can show the pill without an MCP client.
+    @ObservationIgnored private let debugSession = UUID()
+    func debugStep(tool: String, tab: UUID) {
+        noteActivity(agent: "Test agent", session: debugSession, tool: tool, arguments: ["tabId": tab.uuidString])
     }
 
     /// The pill's ×: away until this agent's session ends, without stopping it.
