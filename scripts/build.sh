@@ -330,7 +330,9 @@ fi
 
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 mkdir -p "$FINAL_APP"
-rsync -a --delete "$APP/" "$FINAL_APP/"
+# Signed binaries can keep the same size and timestamp after signing again.
+rsync -ac --delete "$APP/" "$FINAL_APP/"
+if [ "$IDENTITY" != "-" ]; then codesign --verify --deep --strict "$FINAL_APP"; fi
 "$LSREGISTER" -u "$APP" >/dev/null 2>&1 || true
 rm -rf "$STAGE"
 "$LSREGISTER" -u "$FINAL_APP" >/dev/null 2>&1 || true
@@ -341,7 +343,7 @@ echo "Built $FINAL_APP"
 if [ -n "${CRA_INSTALL_DIR:-}" ]; then
   INSTALL_APP="$CRA_INSTALL_DIR/Cra.app"
   mkdir -p "$CRA_INSTALL_DIR"
-  rsync -a --delete "$FINAL_APP/" "$INSTALL_APP/"
+  rsync -ac --delete "$FINAL_APP/" "$INSTALL_APP/"
   "$LSREGISTER" -u "$INSTALL_APP" >/dev/null 2>&1 || true
   echo "Installed $INSTALL_APP"
 fi
