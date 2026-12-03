@@ -779,6 +779,12 @@ final class SidebarStore {
         LinkTabPlacement.belowSource(source, afterEarlierLinks: afterEarlierLinks) { self.items[$0] }
     }
 
+    /// Where a tab a link in `source` opens goes when `source` is in a Tidy Tabs group: where new tabs go, inside
+    /// the group (`LinkTabPlacement.inTabGroup`); nil outside one.
+    func linkTabGroupSlot(for source: UUID) -> LinkTabPlacement.Slot? {
+        LinkTabPlacement.inTabGroup(of: source, atTop: settings.newTabsAtTop) { self.items[$0] }
+    }
+
     /// What Back does on tab `id`, whose page `canGoBack` or not: a tab a link opened, with no
     /// page behind, closes to the tab it came from while that one is still in the sidebar (#273).
     /// `swipe`: a two-finger swipe back over the page asks (#370).
@@ -992,6 +998,14 @@ final class SidebarStore {
         guard !select else { return copy }
         markDuplicateRead(copy.id)
         return items[copy.id]
+    }
+
+    /// Arc's ⌥-drag (#1067, Arc 1.175, SidebarOptionDrop): a new tab of the dragged tab's page where it was let go,
+    /// at `index` of `parent` (the pinned list, Today or a folder), and open; the dragged tab stays where it was.
+    @discardableResult
+    func copyTab(_ id: UUID, to parent: UUID, index: Int, window: UUID? = nil) -> SidebarItem? {
+        guard let t = items[id]?.tab, items[parent] != nil, let space = spaceID(ofItem: parent, window: window) else { return nil }
+        return createTab(url: t.url, title: t.savedTitle, in: space, select: true, parent: parent, index: index, window: window)
     }
 
     /// Arc saves a duplicate (and a Favorite's separated page, #801) read and never visited (isUnread false, no timeLastActiveAt): no unread

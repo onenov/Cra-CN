@@ -503,6 +503,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         sidebarActions.toggleLibrary = { [weak self] in self?.toggleLibrary() }
         sidebarActions.showLibrary = { [weak self] page in self?.showLibrary(page) }
         sidebarActions.closeLibrary = { [weak self] in self?.leaveLibrary() }
+        sidebarActions.shareCra = { [weak self] in self?.showShareCra() }
         sidebarActions.restoreArchived = { [weak self] id in
             guard let self else { return }
             _ = self.store.restoreArchived(id)
@@ -736,6 +737,10 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             window?.isOpaque = !palette.vibrant
             window?.backgroundColor = palette.vibrant ? .clear : NSColor(palette.gradientColors.first ?? .gray)
         }
+
+        // Advanced ▸ Power saving mode: a see-through window without the system shadow (#1068).
+        let shadow = WindowShadow.casts(seeThrough: palette.vibrant, powerSaving: store.settings.powerSavingMode)
+        if let w = window, w.hasShadow != shadow { w.hasShadow = shadow }
 
         let ring = NSColor(space.theme.shadedDark)
         if shell.focusRingColor != ring { shell.focusRingColor = ring }
@@ -1256,6 +1261,13 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     // MARK: Protected videos on mixed sites (docs/protected-media.md)
 
     func browserManagerProtectedVideoPromptChanged(_ tabID: UUID) { syncProtectedVideoPrompt() }
+
+    /// Chromium's extension install prompt for a page of this window (#998): Cra's sheet over it.
+    func browserManagerAsksExtensionInstall(_ prompt: [String: Any], icon: NSImage?, acceptDelay: TimeInterval,
+                                            answer: @escaping (Bool) -> Void) -> (() -> Void)? {
+        guard let window else { return nil }
+        return app.askExtensionInstall(prompt, icon: icon, over: window, acceptDelay: acceptDelay, answer: answer)
+    }
 
     /// A Chromium page of a mixed site (YouTube) asked for Widevine: while that page is in front
     /// the toast offers Safari's engine, Once or Always, and its ✕ leaves the page in Chromium.
@@ -3809,6 +3821,14 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         currentBrowser?.setFocused(true)
     }
 
+    /// The Library's gift button (Arc's opens "Share Arc with a friend"): Settings' Share Cra with a Friend sheet, on
+    /// this window, with the Library left open under it.
+    func showShareCra() {
+        guard let window else { return }
+        let shown = DialogPanel.present(over: window) { close in ShareCraSheet(close: close) }
+        CraLog.note("share cra sheet: \(shown ? "opens on the window" : "not shown, a sheet is already up")")
+    }
+
     /// Arc's floating sidebar lives in its own panel above the page windows (see FloatingSidebarController).
     private(set) var floatingSidebar: FloatingSidebarController?
 
@@ -3854,7 +3874,11 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             let keep = FloatingSidebarKeepOut(folderPreviewOpen: FolderPreviewController.shared.isOpen,
                                               siteControlsOpen: self?.siteControlCenter.isShown == true, addressOpen: addressOpen,
                                               popupAnchor: ExtensionPopupWindow.shownAnchor, panelFrame: f?.panelWindow?.frame,
-                                              popupAwaitedUntil: self?.floatingSidebarPopupHold)
+                                              popupAwaitedUntil: self?.floatingSidebarPopupHold,
+                                              revealedByKey: FloatingSidebarKeepOut.revealHolds(self?.floatingRevealedByKey == true,
+                                                                                                pointer: NSEvent.mouseLocation,
+                                                                                                panelFrame: f?.panelWindow?.frame))
+            if keep.revealedByKey == false { self?.floatingRevealedByKey = false }
             if keep.popupArrived { self?.floatingSidebarPopupHold = nil }
             // And while a swipe is bringing the Library in under it.
             // And while ⌘E's Site Control Center is on its way, until it opens from the sidebar (#995).
@@ -4832,6 +4856,9 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             }
         }
         sidebarUI.spaceSwipe = 0
+        // The strip's and the tint's springs reach the render server now, before the new space's tab is shown:
+        // that can hold the main thread for several frames, and a settle that waited for it stood still (#1069).
+        CATransaction.flush()
         // Clicks and shortcuts that switch spaces later start from rest.
         DispatchQueue.main.async { [weak self] in self?.sidebarUI.spaceSettleVelocity = 0 }
     }
@@ -5120,6 +5147,9 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
 
     /// ⌘E slid the hidden sidebar out and the Site Control Center opens from it once it is there (#995).
     private var siteControlsComing = false
+
+    /// ⌃Space slid the hidden sidebar out and the pointer hasn't been over it since (#1094).
+    private var floatingRevealedByKey = false
 
     private func openExtensions(_ press: ExtensionPicker.Press, isPickerKey: @escaping (NSEvent) -> Bool) {
         switch press {
@@ -5649,12 +5679,21 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     func toggleStayOnTop() { window?.level = staysOnTop ? .normal : .floating }
 
     /// Arc's Reveal Tab in Sidebar / Reveal Current Tab (⌃Space): the sidebar comes out with the
-    /// open tab's folders and pinned section open, and scrolls to it.
+    /// open tab's folders and pinned section open, and scrolls to it. A hidden sidebar slides out over the
+    /// page as at the window's edge, without docking, and stays out until the pointer has been over it, as
+    /// in Arc 1.175 (#1094; it used to dock, and the page reflowed).
     func revealSelectedTab() {
         guard let id = selectedTabID else { return }
         store.revealInSidebar(store.splitContaining(id)?.id ?? id)
         if sidebarUI.libraryPage != nil { closeLibrary() }
-        if !sidebarVisible { toggleSidebar() }
+        if !sidebarVisible {
+            if let floating = floatingSidebar {
+                floatingRevealedByKey = true
+                floating.show(why: "Reveal Current Tab")
+            } else {
+                toggleSidebar()
+            }
+        }
         let ui = sidebarUI, space = focusedSpaceID
         DispatchQueue.main.async { SpaceListView.jumpToSelected(for: ui, space: space) }
     }
@@ -6394,7 +6433,8 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     /// Ask on Page or the plain find bar, by the setting and the model; the card follows the page in
     /// front and the space's colour.
     func syncAskOnPage() {
-        let enabled = store.settings.askOnPage && AskOnPageLocalModel.isAvailable && TidyTabsService.shared.currentModelAvailable
+        let enabled = AskOnPagePolicy.offered(in: .browser, setting: store.settings.askOnPage,
+                                              modelAvailable: AskOnPageLocalModel.isAvailable && TidyTabsService.shared.currentModelAvailable)
         let state = askOnPage.state
         if state.enabled != enabled {
             state.enabled = enabled

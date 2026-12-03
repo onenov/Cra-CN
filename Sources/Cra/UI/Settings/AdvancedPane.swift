@@ -3,8 +3,9 @@ import SwiftUI
 
 /// Settings ▸ Advanced: Dia's Advanced pane (Automatically update, Address Bar routing, When
 /// quitting) plus Arc's Advanced switches (sound effects, theme data, window dragging, Boosts)
-/// and Cra's own (page engine, import and export, local agents). None of them changes how Cra
-/// looks, so each is a plain row (name, what it does, control); About closes the pane.
+/// and Cra's own (page engine, import and export). Local agents moved to their own tab, Settings ▸ Agents
+/// (1 Dec 2026). None of them changes how Cra looks, so each is a plain row (name, what it does, control);
+/// About closes the pane.
 struct AdvancedPane: View {
     let actions: SettingsActions
     private static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"
@@ -91,6 +92,11 @@ struct AdvancedPane: View {
                 SettingsToggleRow(BrowserLocalization.text("Chrome engine for pages"),
                                   detail: BrowserLocalization.text("Pages run on Chromium, with Chrome extensions and Chrome DevTools. Takes effect when Cra restarts."),
                                   isOn: $store.settings.chromeEngine)
+                SettingsCardDivider()
+                // GitHub #1068, not in Arc: the see-through window's shadow kept macOS redrawing an idle window on some Macs.
+                SettingsToggleRow("Power saving mode",
+                                  detail: "See-through windows go without their shadow, so macOS doesn’t keep redrawing an idle window. On some Macs that saves a few watts. The window loses its outline against what’s behind it.",
+                                  isOn: $store.settings.powerSavingMode)
             }
 
             // The search engine and its suggestions are in Profiles, where Arc has them.
@@ -132,70 +138,6 @@ struct AdvancedPane: View {
                                    trailing: { Button(BrowserLocalization.text("Export…")) { SidebarExport.run(store, in: NSApp.keyWindow) } })
             }
 
-            SettingsHeader(BrowserLocalization.text("Agents")).padding(.top, 20)
-            SettingsFeatureCard {
-                SettingsToggleRow(BrowserLocalization.text("Allow local agents to control Cra"),
-                                  detail: BrowserLocalization.text("AI agents on this Mac can read pages and act using your signed-in sessions, through MCP."),
-                                  isOn: Binding(get: { MCPServer.shared.enabled }, set: { MCPServer.shared.setEnabled($0) })) {
-                    Text(BrowserLocalization.text(MCPServer.shared.status))
-                    if MCPServer.shared.enabled {
-                        Text(BrowserLocalization.format("Last tool: %1$@", "\(MCPServer.shared.lastTool.isEmpty ? "None" : MCPServer.shared.lastTool)"))
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                if MCPServer.shared.enabled {
-                    SettingsCardDivider()
-                    MCPAgentTiles()
-                    SettingsCardDivider()
-                    SettingsCardRow {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(BrowserLocalization.text("Let agents run JavaScript in pages")).font(.system(size: 13))
-                            Text("A script can read anything a page holds, including passwords Cra fills in.")
-                                .font(.system(size: 11)).foregroundStyle(.secondary)
-                        }
-                    } trailing: {
-                        Toggle(BrowserLocalization.text("Let agents run JavaScript in pages"), isOn: Binding(
-                            get: { MCPServer.shared.allowsScripts }, set: { MCPServer.shared.allowsScripts = $0 }))
-                            .toggleStyle(.arcSwitch).labelsHidden()
-                    }
-                    SettingsCardDivider()
-                    SettingsCardRow {
-                        Text(BrowserLocalization.text("Let agents read your history")).font(.system(size: 13))
-                    } trailing: {
-                        Toggle(BrowserLocalization.text("Let agents read your history"), isOn: Binding(
-                            get: { MCPServer.shared.allowsHistory }, set: { MCPServer.shared.allowsHistory = $0 }))
-                            .toggleStyle(.arcSwitch).labelsHidden()
-                    }
-                    SettingsCardDivider()
-                    // Discussion #862: agents think for seconds between steps.
-                    SettingsCardRow {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(BrowserLocalization.text("Keep an agent on screen for")).font(.system(size: 13))
-                            Text(BrowserLocalization.text("How long the agent’s pill, cursor and face stay after its last step, so they don’t come and go while it thinks."))
-                                .font(.system(size: 11)).foregroundStyle(.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    } trailing: {
-                        Picker(BrowserLocalization.text("Keep an agent on screen for"), selection: Binding(
-                            get: { MCPServer.shared.linger }, set: { MCPServer.shared.linger = $0 })) {
-                            ForEach(MCPAgentPresence.Linger.allCases, id: \.self) { Text(BrowserLocalization.text($0.title)).tag($0) }
-                        }
-                        .labelsHidden().fixedSize()
-                    }
-                    ForEach(MCPServer.shared.agents) { agent in
-                        SettingsCardDivider()
-                        SettingsCardRow {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(agent.via.isEmpty ? agent.name : BrowserLocalization.format("%1$@ in %2$@", "\(agent.name)", "\(agent.via)")).font(.system(size: 13))
-                                Text(agent.allowed ? BrowserLocalization.text("Allowed") : BrowserLocalization.text("Not allowed")).font(.system(size: 11)).foregroundStyle(.secondary)
-                            }
-                        } trailing: {
-                            Button("Forget") { MCPServer.shared.forget(agent) }
-                        }
-                    }
-                }
-            }
-
             SettingsHeader(BrowserLocalization.text("About")).padding(.top, 20)
             SettingsFeatureCard {
                 HStack(spacing: 14) {
@@ -234,6 +176,8 @@ struct AdvancedPane: View {
 /// the default. The page adds, edits and removes the rest.
 struct SearchEnginePicker: View {
     let store: SidebarStore
+    /// The profile whose card this is (nil is Default): the pick is that profile's own, as in Arc (#1057).
+    let profileID: UUID?
     @State private var engines: [ChromiumSearchEngine] = []
     @State private var selected = ""
 
@@ -244,19 +188,22 @@ struct SearchEnginePicker: View {
         .labelsHidden()
         .fixedSize()
         .onAppear(perform: reload)
+        .onChange(of: profileID) { reload() }
     }
 
     private func reload() {
-        let current = SearchEngines.shared.defaultEngine(profilePath: nil, legacy: store.settings.searchEngine)
-        var list = SearchEngines.shared.keywords(profilePath: nil).filter(\.isBuiltIn)
-        if !list.contains(where: { $0.keyword == current.keyword }) { list.insert(current, at: 0) }
-        engines = list
+        let path = store.profilePath(profile: profileID)
+        let current = SearchEngines.shared.defaultEngine(profilePath: path, legacy: store.settings.searchEngine)
+        // A profile that never loaded has no list of its own yet: Default's built-in engines are the same ones.
+        var list = SearchEngines.shared.keywords(profilePath: path).filter(\.isBuiltIn)
+        if list.isEmpty { list = SearchEngines.shared.keywords(profilePath: nil).filter(\.isBuiltIn) }
+        engines = ChromiumSearchEngine.settingsChoices(builtIn: list, current: current)
         selected = current.keyword
     }
 
     private func pick(_ keyword: String) {
         guard let engine = engines.first(where: { $0.keyword == keyword }) else { return }
-        SearchEngines.shared.setDefault(engine, store: store)
+        SearchEngines.shared.setDefault(engine, profileID: profileID, store: store)
         selected = keyword
     }
 }
