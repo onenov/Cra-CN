@@ -357,8 +357,8 @@ private final class SpaceCardIconBox: NSView {
         dash.isHidden = true
         dash.actions = ["strokeColor": NSNull(), "hidden": NSNull(), "path": NSNull(), "bounds": NSNull(), "position": NSNull()]
         layer?.addSublayer(dash)
-        _ = ArcTooltipAnchorView.attach(to: self, help: "Edit Space icon")
-        setAccessibilityLabel("Edit Space icon")
+        _ = ArcTooltipAnchorView.attach(to: self, help: BrowserLocalization.text("Edit Space icon"))
+        setAccessibilityLabel(BrowserLocalization.text("Edit Space icon"))
     }
 
     required init?(coder: NSCoder) { fatalError() }

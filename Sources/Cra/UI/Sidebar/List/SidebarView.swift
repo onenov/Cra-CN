@@ -1637,7 +1637,7 @@ final class SpaceDockView: NSView {
         for s in spaces {
             let tabs = agentTabs.filter { store.spaceID(ofItem: $0) == s.id }
             let tip = withAgents.contains(s.id)
-                ? MCPAgentPresence.spaceFaceTip(agents: tabs.compactMap { agentNames[$0] }, tabs: tabs.count, space: s.title) : nil
+                ? BrowserLocalization.spaceFaceTip(agents: tabs.compactMap { agentNames[$0] }, tabs: tabs.count, space: s.title) : nil
             cells[s.id]?.showAgent(tip)
         }
         order = ids

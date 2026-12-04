@@ -1755,3 +1755,7 @@
 "With the Library open, a click on the page beside it closes the Library, as its back arrow does, and you can type in the page. The click goes no further, so a link under it doesn’t open." = "라이브러리 옆 페이지를 클릭하면 라이브러리가 닫히고 입력할 수 있습니다. 클릭한 위치의 링크는 열리지 않습니다.";
 "New Tab Created" = "새 탭을 만들었습니다";
 "New Tab Created in %1$@" = "‘%1$@’에 새 탭을 만들었습니다";
+"Edit Space icon" = "공간 아이콘 편집";
+"%1$@ — active tabs: %2$@" = "%1$@의 작업 중인 탭: %2$@개";
+"%1$@ — active tabs in %3$@: %2$@" = "%1$@의 ‘%3$@’ 공간에서 작업 중인 탭: %2$@개";
+"Agent" = "에이전트";

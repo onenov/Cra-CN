@@ -1757,3 +1757,7 @@
 "With the Library open, a click on the page beside it closes the Library, as its back arrow does, and you can type in the page. The click goes no further, so a link under it doesn’t open." = "资料库打开时，点按旁边的网页即可关闭资料库并在网页中输入。此次点按不会打开指针下方的链接。";
 "New Tab Created" = "已创建标签页";
 "New Tab Created in %1$@" = "已在“%1$@”中创建标签页";
+"Edit Space icon" = "编辑空间图标";
+"%1$@ — active tabs: %2$@" = "%1$@ 正在操作 %2$@ 个标签页";
+"%1$@ — active tabs in %3$@: %2$@" = "%1$@ 正在空间“%3$@”中操作 %2$@ 个标签页";
+"Agent" = "智能体";

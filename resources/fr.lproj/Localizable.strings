@@ -1755,3 +1755,7 @@
 "With the Library open, a click on the page beside it closes the Library, as its back arrow does, and you can type in the page. The click goes no further, so a link under it doesn’t open." = "Cliquer sur la page à côté de la bibliothèque la ferme et permet de saisir du texte. Le lien sous le pointeur ne s’ouvre pas.";
 "New Tab Created" = "Nouvel onglet créé";
 "New Tab Created in %1$@" = "Nouvel onglet créé dans %1$@";
+"Edit Space icon" = "Modifier l’icône de l’espace";
+"%1$@ — active tabs: %2$@" = "%1$@ — onglets actifs : %2$@";
+"%1$@ — active tabs in %3$@: %2$@" = "%1$@ — onglets actifs dans %3$@ : %2$@";
+"Agent" = "Agent";
