@@ -356,6 +356,8 @@ final class SpaceListView: NSView, NSDraggingSource {
         let shared = ui.sharedTabIDs
         let shareInstead = ui.shareInsteadTabIDs
         let agents = ui.agentTabIDs
+        // Settings ▸ Agents ▸ Mark in the sidebar (Discussion #1123): a ring or a tint on an agent tab's row as well.
+        let agentMark = MCPServer.shared.sidebarMark
         let audible = ui.audibleTabIDs
         let awake = ui.awakeTabIDs
         let fadeUnloaded = store.settings.fadeUnloadedPinnedTabs
@@ -465,11 +467,12 @@ final class SpaceListView: NSView, NSDraggingSource {
                 return .folder(FolderRowModel(
                     id: item.id, depth: row.depth, title: item.title ?? BrowserLocalization.text("Folder"), renameText: item.title ?? "",
                     editing: renaming == item.id, expanded: row.expanded, peeked: row.folderPeeks, live: item.isLiveFolder,
+                    linkGroup: item.isLinkGroup,
                     tint: NSColor(glyph.tint), fill: NSColor(glyph.fill), back: NSColor(glyph.back),
                     tabCount: row.folderTabCount,
                     liveBusy: refreshing.contains(item.id), liveWarning: item.liveFolder.flatMap(LiveFolderText.warning),
                     liveHelp: LiveFolderText.refreshHelp(item.liveFolder), liveIcon: item.liveFolder.flatMap { LiveFolderPluginStore.shared.entry(for: $0)?.icon },
-                    symbol: item.folderSymbol, cards: cards))
+                    symbol: item.folderIconPick, cards: cards))
             case .tab:
                 guard let tab = item.tab else { return nil }
                 let selected = row.selected, pinned = row.pinned
@@ -501,7 +504,8 @@ final class SpaceListView: NSView, NSDraggingSource {
                     editing: renaming == item.id, selected: selected,
                     highlighted: picks.isEmpty ? selected && !placeholder : picks.contains(item.id),
                     capturing: capturing.contains(item.id), shared: shared.contains(item.id),
-                    canShareInstead: shareInstead.contains(item.id), agent: agents.contains(item.id), audible: audible.contains(item.id), muted: tab.muted, unread: item.isUnread,
+                    canShareInstead: shareInstead.contains(item.id), agent: agents.contains(item.id),
+                    agentMark: agents.contains(item.id) ? agentMark : .none, audible: audible.contains(item.id), muted: tab.muted, unread: item.isUnread,
                     navigatedAway: navigatedAway,
                     focusRing: focusID == item.id, developerMode: developerMode, peeked: row.peeked,
                     homeIcon: homeImg, homeFlipIcon: homeFlip,
@@ -852,7 +856,7 @@ final class SpaceListView: NSView, NSDraggingSource {
         let frames = rows.map(\.frame)
         var wanted: [RowKey: (CGRect, SidebarFolderCards.Card)] = [:]
         for card in cardPlan.cards where rows.indices.contains(card.first) {
-            wanted[rows[card.first].key] = (SidebarFolderCards.frame(of: card, rows: frames, area: area), card)
+            wanted[rows[card.first].key] = (SidebarFolderCards.frame(of: card, rows: frames, area: area, indent: CraMetrics.indent), card)
         }
         CATransaction.begin()
         if animated {
@@ -949,6 +953,21 @@ final class SpaceListView: NSView, NSDraggingSource {
             }
         }
         return headers.isEmpty ? "none" : headers.joined(separator: " ")
+    }
+
+    /// cra://debug?pressGroupClose=: the ✕ on the header of the folder or group called `title` in the shown list pressed.
+    static func debugPressGroupClose(ui: SidebarUIState, title: String) -> String {
+        guard let list = all.allObjects.first(where: { $0.ui === ui && $0.window?.isVisible == true && !$0.isHiddenOrHasHiddenAncestor })
+        else { return "no list" }
+        for r in list.rows {
+            guard let id = r.itemID, list.store.item(id)?.title == title else { continue }
+            switch list.views[r.key] {
+            case let v as FolderRowView: return v.debugPressClose() ? "pressed" : "no close"
+            case let v as GroupHeaderRowView: return v.debugPressClose() ? "pressed" : "no close"
+            default: continue
+            }
+        }
+        return "no header"
     }
 
     private func updateDropChrome() {
@@ -1157,6 +1176,26 @@ final class SpaceListView: NSView, NSDraggingSource {
         return nil
     }
 
+    /// cra://debug?rowLook=<id> (#831): how that item's row draws now (SidebarRowView.debugDrawnLook), nil when no list
+    /// of the window shows it.
+    static func debugRowLook(_ itemID: UUID, ui: SidebarUIState) -> String? {
+        for l in all.allObjects where l.ui === ui {
+            guard let row = l.views[.item(itemID)], let w = row.window, w.isVisible, !row.isHiddenOrHasHiddenAncestor else { continue }
+            return row.debugDrawnLook
+        }
+        return nil
+    }
+
+    /// cra://debug?rowShadow=<id> (#831): the shadow that item's row casts now (SidebarRowView.debugShadow), nil when no
+    /// list of the window shows it.
+    static func debugRowShadow(_ itemID: UUID, ui: SidebarUIState) -> String? {
+        for l in all.allObjects where l.ui === ui {
+            guard let row = l.views[.item(itemID)], let w = row.window, w.isVisible, !row.isHiddenOrHasHiddenAncestor else { continue }
+            return row.debugShadow
+        }
+        return nil
+    }
+
     /// Scenarios (cra://debug?reorder=<label>&drag=<id>&path=<row id>:<f>,…, #883): `itemID` dragged over
     /// each row in turn, `f` of the way down it, offered the place there as `dragUpdated` does. The pointer
     /// rests `hold` seconds at each step (on a clock of its own, offered again when the rest is over;
@@ -1245,8 +1284,8 @@ final class SpaceListView: NSView, NSDraggingSource {
 
     func showFolderIconPicker(_ id: UUID) {
         guard let row = views[.item(id)] as? FolderRowView, let item = store.item(id) else { return }
-        FolderIconPicker.show(current: item.folderSymbol, anchor: row, rect: row.iconRect) { [store] symbol in
-            store.setFolderSymbol(symbol, for: id)
+        FolderIconPicker.show(current: item.folderIconPick, anchor: row, rect: row.iconRect) { [store] pick in
+            store.setFolderIconPick(pick, for: id)
         }
     }
 

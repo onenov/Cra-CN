@@ -699,10 +699,15 @@ class SidebarRowView: NSView {
         wantsLayer = true
         layer?.cornerRadius = CraMetrics.rowCorner
         layer?.cornerCurve = .continuous
+        // The open row's shadow spills past the row (#831): clipped, it showed only in the 2 pt between the row's edge
+        // and its fill, cut flat, and the row read as inset. What the row draws inside rounds its own corners.
+        clipsToBounds = false
         fillLayer.cornerRadius = CraMetrics.rowCorner
         fillLayer.cornerCurve = .continuous
         // Changes show at once, as the view's own layer background did.
-        fillLayer.actions = ["backgroundColor": NSNull(), "position": NSNull(), "bounds": NSNull()]
+        fillLayer.actions = ["backgroundColor": NSNull(), "position": NSNull(), "bounds": NSNull(),
+                             "shadowOpacity": NSNull(), "shadowPath": NSNull(), "shadowOffset": NSNull(),
+                             "shadowColor": NSNull(), "shadowRadius": NSNull()]
         layer?.insertSublayer(fillLayer, at: 0)
     }
 
@@ -789,24 +794,50 @@ class SidebarRowView: NSView {
         layer.add(spring, forKey: "bounce")
     }
 
-    /// The open row's soft shadow under its fill, on light themes only.
+    /// cra://debug?rowLook (#831): what the row draws now, read from its layers, "fill=<selected|hover|clear|box|other>
+    /// lifted=<0|1> panel=<floating|docked>".
+    var debugDrawnLook: String {
+        let drawn = fillLayer.backgroundColor
+        func same(_ c: NSColor) -> Bool { drawn.map { CFEqual($0, c.cgColor) } ?? (c.alphaComponent == 0) }
+        let f = boxed ? "box" : same(colors.selectedFill) ? "selected" : same(colors.hoverFill) ? "hover" : same(.clear) ? "clear" : "other"
+        let lifted = fillLayer.shadowOpacity > 0
+        return "fill=\(f) lifted=\(lifted ? 1 : 0) panel=\(window is FloatingSidebarPanel ? "floating" : "docked")"
+    }
+
+    /// cra://debug?rowShadow (#831): the shadow the row casts now, "opacity=<o> radius=<r> drop=<points below the row,
+    /// negative above>", or "none".
+    var debugShadow: String {
+        let l = fillLayer
+        guard l.shadowOpacity > 0, l.superlayer != nil else { return "none" }
+        let drop = l.contentsAreFlipped() ? l.shadowOffset.height : -l.shadowOffset.height
+        return String(format: "opacity=%.2f radius=%.1f drop=%.1f", l.shadowOpacity, l.shadowRadius, drop)
+    }
+
+    /// The open row's shadow under its fill, on light themes only: Arc's, tight and below the row, so the row reads
+    /// as lifted (CraCore SidebarRowShadow, #831). The fill casts it, not the view's own layer: AppKit owns that
+    /// layer's shadow and cleared it when the sidebar moved into the floating panel, so the open row there lay flat
+    /// among the others until a click.
     func setLifted(_ selected: Bool) {
         let lifted = selected && !colors.isDark && decor.combine == nil
-        layer?.shadowOpacity = lifted ? 0.06 : 0
+        fillLayer.shadowOpacity = lifted ? Float(SidebarRowShadow.layerOpacity) : 0
         if lifted {
-            layer?.shadowColor = NSColor.black.cgColor
-            layer?.shadowRadius = 3
-            layer?.shadowOffset = CGSize(width: 0, height: -1)
-            layer?.shadowPath = CGPath(roundedRect: fillRect, cornerWidth: CraMetrics.rowCorner, cornerHeight: CraMetrics.rowCorner, transform: nil)
+            fillLayer.shadowColor = NSColor.black.cgColor
+            fillLayer.shadowRadius = SidebarRowShadow.layerRadius
+            placeShadow()
         }
+    }
+
+    /// The shadow follows the fill's shape, and lies below it whichever way its layers are flipped.
+    private func placeShadow() {
+        let l = fillLayer
+        l.shadowPath = CGPath(roundedRect: l.bounds, cornerWidth: l.cornerRadius, cornerHeight: l.cornerRadius, transform: nil)
+        l.shadowOffset = CGSize(width: 0, height: SidebarRowShadow.layerOffsetHeight(contentsFlipped: l.contentsAreFlipped()))
     }
 
     override func layout() {
         super.layout()
         fillLayer.frame = fillRect
-        if layer?.shadowOpacity ?? 0 > 0 {
-            layer?.shadowPath = CGPath(roundedRect: fillRect, cornerWidth: CraMetrics.rowCorner, cornerHeight: CraMetrics.rowCorner, transform: nil)
-        }
+        if fillLayer.shadowOpacity > 0 { placeShadow() }
     }
 
     func applyDecor(_ d: DropDecor, animated: Bool) {
@@ -988,6 +1019,9 @@ struct TabRowModel: Equatable {
     var canShareInstead: Bool = false
     /// An MCP agent works in the tab: its face sits where the close button shows on hover.
     var agent: Bool = false
+    /// What else marks it while the agent works (Settings ▸ Agents ▸ Mark in the sidebar, Discussion #1123): a ring
+    /// round its icon or a tint over the row; `.none` with no agent.
+    var agentMark: MCPAgentPresence.SidebarMark = .none
     var audible: Bool
     var muted: Bool
     var unread: Bool
@@ -1478,6 +1512,32 @@ final class TabRowView: SidebarRowView, ArcTooltipTarget, NSTextFieldDelegate {
         return shown.isEmpty ? "none" : shown.map { "\($0.1)@\(Int($0.0.frame.minX))" }.joined(separator: " ")
     }
     private lazy var agentFace = AgentFaceView()
+    /// Mark in the sidebar ▸ Ring around the icon, or ▸ Tinted row (Discussion #1123), made the first time it shows.
+    private var agentRing: AgentRingLayer?
+    private var agentTint: AgentTintLayer?
+
+    private func syncAgentMark(_ mark: MCPAgentPresence.SidebarMark) {
+        if mark == .ring, agentRing == nil {
+            let ring = AgentRingLayer()
+            layer?.addSublayer(ring)
+            agentRing = ring
+        }
+        if mark == .tint, agentTint == nil {
+            let tint = AgentTintLayer()
+            layer?.insertSublayer(tint, at: 1)
+            agentTint = tint
+        }
+        agentRing?.isHidden = mark != .ring
+        agentTint?.isHidden = mark != .tint
+        if mark == .ring || mark == .tint { needsLayout = true }
+    }
+
+    /// Scenarios (cra://debug?rowAgentMark=<row>): what marks the row besides the face: "ring", "tint" or "none".
+    var agentMarkReadout: String {
+        if let r = agentRing, !r.isHidden { return "ring around=\(favicon.frame.contains(r.frame) ? 0 : 1)" }
+        if let t = agentTint, !t.isHidden { return "tint" }
+        return "none"
+    }
     private lazy var unreadDot: NSView = {
         let dot = NSView(frame: NSRect(x: 0, y: 0, width: 6, height: 6))
         dot.wantsLayer = true
@@ -1524,6 +1584,7 @@ final class TabRowView: SidebarRowView, ArcTooltipTarget, NSTextFieldDelegate {
             agentFace.show(fill: colors.textPrimary)
             shown.append(agentFace)
         }
+        syncAgentMark(m.agentMark)
         // A tab with a Peek open keeps its badge on hover, as Arc's does: the × comes in after it, not in its place (#944).
         if let peek = m.peekIcon, !m.editing {
             peekBadge.show(peek, flip: false, colors: colors)
@@ -1582,6 +1643,8 @@ final class TabRowView: SidebarRowView, ArcTooltipTarget, NSTextFieldDelegate {
         }
         var x = CGFloat(lead.iconX)
         favicon.frame = NSRect(x: x, y: (h - CraMetrics.favicon) / 2, width: CraMetrics.favicon, height: CraMetrics.favicon)
+        if let ring = agentRing, !ring.isHidden { ring.place(around: favicon.frame, radius: 3) }
+        if let tint = agentTint, !tint.isHidden { tint.place(over: fillRect, radius: CraMetrics.rowCorner) }
         if m.navigatedAway {
             // Arc: 4 pt, the slash, then the name 5 pt on (2 pt later than without it).
             x += CraMetrics.favicon + 4
@@ -1772,6 +1835,8 @@ struct FolderRowModel: Equatable {
     /// Closed with tabs kept in sight under it (FolderPeek): Arc draws three dots in the glyph.
     var peeked: Bool
     var live: Bool
+    /// A ⌘-click group (LinkGroupFolder): Dia's ✕ under the pointer closes its tabs (Discussion #1104).
+    var linkGroup = false
     var tint: NSColor
     var fill: NSColor
     var back: NSColor
@@ -1781,7 +1846,8 @@ struct FolderRowModel: Equatable {
     var liveWarning: LiveFolderWarning?
     var liveHelp: String
     var liveIcon: NSImage? = nil
-    var symbol: FolderSymbol? = nil
+    /// Change Icon…'s pick: Arc's glyph or an SF Symbol.
+    var symbol: FolderIconPick? = nil
     /// Settings ▸ Tabs ▸ "Open folders on cards": Dia's header (TabGroupCards.header).
     var cards = false
 }
@@ -1825,10 +1891,10 @@ final class FolderRowView: SidebarRowView, NSTextFieldDelegate {
         let toggled = model.map { $0.id == m.id && $0.expanded != m.expanded } ?? false
         model = m
         if toggled, m.expanded { FolderPreviewController.shared.folderDidExpand(m.id) }
-        header = TabGroupCards.header(m.live ? .liveFolder : .folder, expanded: m.expanded, cards: m.cards)
+        header = TabGroupCards.header(m.live ? .liveFolder : m.linkGroup ? .linkGroup : .folder, expanded: m.expanded, cards: m.cards)
         let emblem: FolderEmblem? = m.live
             ? m.liveIcon.map { FolderEmblem(image: $0, coloring: .template) }
-            : m.symbol.map { FolderEmblem(image: $0.image, coloring: .template) }
+            : m.symbol?.image.map { FolderEmblem(image: $0, coloring: .template) }
         glyph.show(expanded: m.expanded, peeked: m.peeked && header.peekDots, emblem: emblem,
                    tint: m.tint, fillColor: m.fill, backColor: m.back, animated: toggled && window != nil)
         titleLabel.stringValue = m.title
@@ -1871,6 +1937,7 @@ final class FolderRowView: SidebarRowView, NSTextFieldDelegate {
     }
 
     /// A live folder's refresh button (spinner while it runs, warning after a failure);
+    /// a ⌘-click group's ✕ on hover, Tidy's, which closes its tabs (Discussion #1104);
     /// a closed folder's tab count on hover, which Dia's header doesn't have.
     private func rebuildAccessory() {
         accessory?.removeFromSuperview()
@@ -1902,6 +1969,8 @@ final class FolderRowView: SidebarRowView, NSTextFieldDelegate {
                     LiveFolderManager.shared.refresh(id)
                 }
             }
+        } else if hover && header.close {
+            accessory = closeButton(id, list: list)
         } else if hover && !m.expanded && header.countOnHover {
             let l = NSTextField.sidebarLabel(size: 11, weight: .medium)
             l.stringValue = "\(m.tabCount)"
@@ -1914,6 +1983,29 @@ final class FolderRowView: SidebarRowView, NSTextFieldDelegate {
         needsLayout = true
     }
 
+    /// Tidy's ✕ (GroupHeaderRowView): the group's tabs close as the ✕ on each would close it, so they go to the archive
+    /// and the group goes with its last link (LinkGroupFolder). A pinned tab or a favorite its links came from isn't in
+    /// the group and stays.
+    private func closeButton(_ id: UUID, list: SpaceListView) -> SidebarGlyphButton {
+        let close = SidebarGlyphButton(symbol: "xmark", size: 26, iconSize: 13, help: "", colors: colors) { [weak list] in
+            guard let list else { return }
+            list.closeTabs(list.store.tabs(under: id).map(\.id))
+        }
+        close.setCloseMark(minus: false, help: BrowserLocalization.text("Close tab group"))
+        return close
+    }
+
+    /// cra://debug?pressGroupClose=: the ✕ under the pointer pressed, as a click on it does. False when the row has none.
+    func debugPressClose() -> Bool {
+        let resting = isHovered
+        isHovered = true
+        let button = accessory as? SidebarGlyphButton
+        let pressed = header.close && button != nil
+        if pressed { button?.action() }
+        isHovered = resting
+        return pressed
+    }
+
     override func layout() {
         super.layout()
         guard let m = model else { return }
@@ -1924,8 +2016,9 @@ final class FolderRowView: SidebarRowView, NSTextFieldDelegate {
         var right = bounds.width
         if let a = accessory {
             let s = a.frame.size
-            // A live folder's button is centred over its tabs' unread dots and close buttons (17 pt in).
-            right -= (m.live ? 4 : 8) + s.width
+            // A live folder's button and a ⌘-click group's ✕ are centred over its tabs' unread dots and close buttons
+            // (17 pt in).
+            right -= (m.live || header.close ? 4 : 8) + s.width
             a.frame = NSRect(x: right, y: (h - s.height) / 2, width: s.width, height: s.height)
             right -= 11
         }
@@ -3659,6 +3752,16 @@ final class GroupHeaderRowView: SidebarRowView {
         isHovered = resting
         return GroupChevronView.readout(m.title, dia: header.chevron != nil, icon: glyph, label: titleLabel, chevron: chevron,
                                         row: self, count: false, hover: hover)
+    }
+
+    /// cra://debug?pressGroupClose=: the ✕ under the pointer pressed, as a click on it does. False when the row has none.
+    func debugPressClose() -> Bool {
+        let resting = isHovered
+        isHovered = true
+        let close = header.close ? buttons.last : nil
+        close?.action()
+        isHovered = resting
+        return close != nil
     }
 }
 
