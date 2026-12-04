@@ -547,7 +547,7 @@
 "Favorites keep your most used sites and apps close" = "收藏夹能让你最常使用的网站和应用程序随时触手可及";
 "File" = "文件";
 "Fill the command bar with the site’s color" = "在命令栏中输入该网站的配色代码";
-"Filter" = "筛选器";
+"Filter" = "筛选";
 "Filter Archived Tabs" = "筛选已归档的标签页";
 "Filter Downloads…" = "筛选下载内容…";
 "Find" = "查找";
@@ -1679,3 +1679,6 @@
 "bitcoin links" = "比特币链接";
 "SSH links" = "SSH 链接";
 "Team %1$@" = "团队 %1$@";
+"Connect an Agent…" = "连接智能体…";
+"Today" = "今天";
+"Yesterday" = "昨天";

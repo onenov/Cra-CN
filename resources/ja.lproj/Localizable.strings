@@ -1677,3 +1677,6 @@
 "bitcoin links" = "ビットコインリンク";
 "SSH links" = "SSH リンク";
 "Team %1$@" = "チーム %1$@";
+"Connect an Agent…" = "エージェントを接続…";
+"Today" = "今日";
+"Yesterday" = "昨日";

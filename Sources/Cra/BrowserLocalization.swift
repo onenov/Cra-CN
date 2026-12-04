@@ -6,8 +6,13 @@ enum BrowserLocalization {
         Bundle.main.localizedString(forKey: english, value: english, table: nil)
     }
 
+    static let locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+
+    static func downloadText(_ english: String) -> String {
+        Bundle.main.localizedString(forKey: english, value: english, table: "Downloads")
+    }
+
     static func languageName(_ code: String) -> String {
-        let locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
         switch code {
         case "zh-CN", "zh-TW", "", "und": return BrowserLocalization.text(PageTranslation.name(of: code))
         default: return locale.localizedString(forIdentifier: code) ?? PageTranslation.name(of: code)
