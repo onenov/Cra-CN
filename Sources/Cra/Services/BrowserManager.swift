@@ -1938,6 +1938,9 @@ final class BrowserManager: NSObject, @preconcurrency CraBrowserDelegate, WebKit
             Perf.end(.tabWake, id.uuidString)
         }
         if !loading {
+            // Restoring a document from the back-forward cache can end loading
+            // without another main-frame DidFinishLoad.
+            browser.mainDocumentFinished()
             runtimes[id]?.progress = 0
             // A new tab's grace for client-side redirects starts when its first web page has loaded.
             if browser.currentURL.hasPrefix("http") { redirectStates[id]?.noteLoadFinished(at: clock.now) }
@@ -1982,7 +1985,10 @@ final class BrowserManager: NSObject, @preconcurrency CraBrowserDelegate, WebKit
         if committed { AppLinkPrompt.pageLoaded(browser) }
         guard let id = tabID(of: browser) else { return }
         // Another page starts (not the page's own address moving): its titles wait for its own visit.
-        if !committed { runtimes[id]?.historyTitle.leaves() }
+        if !committed {
+            browser.mainDocumentStarted()
+            runtimes[id]?.historyTitle.leaves()
+        }
         // Start-up phases: firstPageShown, then the page's navigation committed, then loaded.
         if committed, id == visibleTabID { Perf.phase("firstPageCommitted") }
         if committed {
@@ -2184,6 +2190,9 @@ final class BrowserManager: NSObject, @preconcurrency CraBrowserDelegate, WebKit
     func browser(_ browser: CraBrowser, didFinishLoadingURL url: String, title: String, statusCode: Int) {
         // CEF ends the load of the page a discard just closed: nothing loaded, and nothing was visited (#214).
         guard let id = tabID(of: browser), runtimes[id]?.discarded != true else { return }
+        let wasShowingLoad = browser.showsPageLoading
+        browser.mainDocumentFinished()
+        if wasShowingLoad != browser.showsPageLoading { delegate?.browserManagerDidUpdate(id) }
         log(id, "loaded \(site(url, id, browser)) (HTTP \(statusCode))")
         runtimes[id]?.historyTitle.finished(at: clock.now, visit: url)
         if statusCode != 0 { runtimes[id]?.extensionPageRetries = 0 }
@@ -3101,11 +3110,16 @@ final class BrowserManager: NSObject, @preconcurrency CraBrowserDelegate, WebKit
     func browserDidClose(_ browser: CraBrowser) {
         closingBrowsers[ObjectIdentifier(browser)] = nil
         guard let id = tabID(of: browser) else { return }
-        _ = release(id)
+        let released = release(id) != nil
         delegate?.browserManagerDidUpdate(id)
         delegate?.browserManagerPageWindowsChanged(focus: false)
-        // Its tab was being closed and the page let it (#944): whoever asked closes the tab.
-        if let ask = closeQuestions.removeValue(forKey: id) { ask.pageClosed(); return }
+        // Its tab was being closed and the page let it (#944): whoever asked closes the tab. The page went here, not in
+        // `unload` (which finds nothing left to release), so its line is said here: rename-waking-tab (#424) waits for it.
+        if let ask = closeQuestions.removeValue(forKey: id) {
+            if released { log(id, "closes its page") }
+            ask.pageClosed()
+            return
+        }
         // window.close() (a sign-in or payment popup finishing): the tab goes, like Chrome.
         if browser.closedByPage { log(id, "closed by its page"); delegate?.browserManagerPageClosedTab(id) }
     }

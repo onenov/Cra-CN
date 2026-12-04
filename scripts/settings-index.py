@@ -22,7 +22,7 @@ FILES = [
                  "Sources/Cra/UI/Settings/KeepActiveSitesView.swift"]),
     ("profiles", ["Sources/Cra/UI/Settings/ProfilesPane.swift"]),
     ("max", ["Sources/Cra/UI/Settings/MaxPane.swift"]),
-    ("agents", ["Sources/Cra/UI/Settings/AgentsPane.swift", "Sources/Cra/UI/Settings/MCPAgentTiles.swift"]),
+    ("agents", ["Sources/Cra/UI/Settings/AgentsPane.swift", ("Sources/Cra/UI/Settings/AnsweredAgentRow.swift", "Agents that asked"), "Sources/Cra/UI/Settings/MCPAgentTiles.swift"]),
     ("links", ["Sources/Cra/UI/Settings/LinksPane.swift", "Sources/Cra/UI/Settings/AirTrafficControlView.swift"]),
     ("shortcuts", ["Sources/Cra/UI/Settings/ShortcutsPane.swift"]),
     ("icon", ["Sources/Cra/UI/Settings/AppIconPicker.swift"]),
@@ -56,7 +56,8 @@ def entries():
     seen = set()
     out = []
     for tab, files in FILES:
-        for path in files:
+        for item in files:
+            path, section = item if isinstance(item, tuple) else (item, "")
             src = open(os.path.join(ROOT, path), encoding="utf-8").read()
             # Read the English key even when a pane resolves its translation before building the row.
             src = re.sub(r'BrowserLocalization\.text\((' + LIT + r')\)', r'\1', src)
@@ -68,7 +69,6 @@ def entries():
             for m in LABEL.finditer(src):
                 marks.append((m.start(), "label", text(m.group(1)), m.end()))
             marks.sort()
-            section = ""
             for i, (start, kind, title, end) in enumerate(marks):
                 if not title or "…" == title:
                     continue
