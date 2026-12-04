@@ -1681,3 +1681,6 @@
 "bitcoin links" = "биткоин-ссылки";
 "SSH links" = "ссылки SSH";
 "Team %1$@" = "Команда %1$@";
+"Connect an Agent…" = "Подключить агента…";
+"Today" = "Сегодня";
+"Yesterday" = "Вчера";

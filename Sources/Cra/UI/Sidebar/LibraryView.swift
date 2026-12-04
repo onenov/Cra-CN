@@ -500,7 +500,7 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
         menuGlyph.frame = NSRect(x: 9, y: 0, width: 18, height: 36)
         menuButton.addSubview(menuGlyph)
         filterLabel.font = .systemFont(ofSize: 14, weight: .medium)
-        filterLabel.stringValue = "Filter"
+        filterLabel.stringValue = BrowserLocalization.text("Filter")
         menuButton.addSubview(filterLabel)
         menuButton.setAccessibilityElement(true)
         menuButton.setAccessibilityRole(.button)
@@ -676,12 +676,14 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
     private static func grouped<T>(_ items: [T], date: KeyPath<T, Date>) -> [(String, [T])] {
         let cal = Calendar.current
         let df = DateFormatter()
+        df.locale = BrowserLocalization.locale
         df.dateStyle = .medium
         var order: [String] = []
         var groups: [String: [T]] = [:]
         for e in items {
             let d = e[keyPath: date]
-            let label = cal.isDateInToday(d) ? "Today" : (cal.isDateInYesterday(d) ? "Yesterday" : df.string(from: d))
+            let label = cal.isDateInToday(d) ? BrowserLocalization.text("Today")
+                : (cal.isDateInYesterday(d) ? BrowserLocalization.text("Yesterday") : df.string(from: d))
             if groups[label] == nil { order.append(label) }
             groups[label, default: []].append(e)
         }
@@ -695,7 +697,7 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
         let w = bounds.width
         menuButton.isHidden = !hasFilter || filtering
         searchBox.isHidden = filtering
-        let fw: CGFloat = 73
+        let fw = max(73, 39 + ceil(filterLabel.intrinsicContentSize.width))
         searchBox.frame = NSRect(x: 7, y: 10, width: max(0, w - 7 - 8 - (hasFilter ? 7 + fw : 0)), height: 36)
         menuButton.frame = NSRect(x: w - 8 - fw, y: 10, width: fw, height: 36)
         filterLabel.frame = NSRect(x: 31, y: (36 - 18) / 2, width: fw - 33, height: 18)
@@ -1199,7 +1201,7 @@ private final class LibraryItemCell: NSView, NSDraggingSource {
             } else {
                 image = NSWorkspace.shared.icon(for: UTType(filenameExtension: (l.name as NSString).pathExtension) ?? .data)
             }
-            detail.stringValue = DownloadRow.subtitle(l.row, now: Date())
+            detail.stringValue = DownloadRow.subtitle(l.row, now: Date(), localize: BrowserLocalization.downloadText)
         }
         progressBadge.isHidden = progress == nil
         if let progress { progressBadge.set(progress: progress) }

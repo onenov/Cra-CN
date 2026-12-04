@@ -1681,3 +1681,6 @@
 "bitcoin links" = "비트코인 링크";
 "SSH links" = "SSH 링크";
 "Team %1$@" = "팀 %1$@";
+"Connect an Agent…" = "에이전트 연결…";
+"Today" = "오늘";
+"Yesterday" = "어제";
