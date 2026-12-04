@@ -66,11 +66,11 @@ public enum MCPAgentPresence {
         return full
     }
 
-    /// How the pill looks while an agent acts (discussion #579). In the tab the user is looking at,
-    /// the whole pill: what the agent does, each step, and Take Over. In a tab out of sight, only
-    /// the agent's face, still, where the pill would be: an agent that works in the background for
-    /// minutes doesn't move words over the page the user reads. A click on the face opens the
-    /// whole pill until it goes or the user goes to another tab; ⌘. takes over either way.
+    /// How the pill looks while an agent acts, with Settings ▸ Agents ▸ "Show the pill only on pages the agent works in"
+    /// off (discussion #579). In the tab the user is looking at, the whole pill: what the agent does, each step, and
+    /// Take Over. In a tab out of sight, only the agent's face, still, where the pill would be: an agent that works in
+    /// the background for minutes doesn't move words over the page the user reads. A click on the face opens the whole
+    /// pill until it goes or the user goes to another tab; ⌘. takes over either way.
     public enum PillLook: Sendable, Equatable {
         case full, face
     }
@@ -88,6 +88,90 @@ public enum MCPAgentPresence {
     public static func pillLook(shown: [UUID], before: [UUID], tabWatched: Bool) -> PillLook? {
         Set(shown) == Set(before) ? nil : pillLook(tabWatched: tabWatched, opened: false)
     }
+
+    /// The agents' steps in one window's tabs, and the step its one pill shows: its agent, its
+    /// words and its Take Over. The look follows the tabs in front, not the last step. While a tab
+    /// an agent acts in is in front, the pill is whole with that tab's latest step, and a step in
+    /// a tab out of sight, of the same agent or another, changes nothing over it. Chosen at each
+    /// step alone, the pill of an agent that works in two tabs by turns, or of two agents in one
+    /// window, grew and shrank at each turn, and changed its agent, over the page the user reads.
+    /// The words stay those of the tab in front: they name what the agent clicks there, by the
+    /// page's own words, and the cursor there moves with them. With no agent's tab in front, the
+    /// pill is the face of the latest step, as before. A tab counts as an agent's while its latest
+    /// step is within the linger, as its row's face does. `Words` is what the app shows for a step.
+    public struct PillTabs<Words> {
+        public struct Step {
+            public let session: UUID
+            /// nil for a step with no tab of the window, which is never in front.
+            public let tab: UUID?
+            public let at: Date
+            public let words: Words
+
+            public init(session: UUID, tab: UUID?, at: Date, words: Words) {
+                self.session = session
+                self.tab = tab
+                self.at = at
+                self.words = words
+            }
+        }
+
+        /// The step the pill shows.
+        public private(set) var shown: Step?
+        /// Each tab's latest step within the linger.
+        private var latest: [UUID: Step] = [:]
+
+        public init() {}
+
+        /// A step that shows the pill (a read never does), with `watched` the window's tabs the
+        /// user sees: its look when the pill shows it, with its agent and words, or nil when the
+        /// pill keeps the step it shows, whole over an agent's tab in front.
+        public mutating func step(_ step: Step, watched: Set<UUID>, linger: TimeInterval) -> PillLook? {
+            latest = latest.filter { step.at.timeIntervalSince($0.value.at) < linger }
+            if let tab = step.tab { latest[tab] = step }
+            let inFront = step.tab.map(watched.contains) == true
+            if !inFront, let shown, Self.inFront(shown, watched: watched, at: step.at, linger: linger) { return nil }
+            shown = step
+            return inFront ? .full : .face
+        }
+
+        /// The window shows other tabs (`tabs`) than at the pill's last look (`before`), at `now`:
+        /// the look, and the step the pill shows from now on when that is another one (the latest
+        /// step in an agent's tab now in front, with its words and agent), or nil when the same
+        /// tabs are in front. With no agent's tab in front, the face keeps the step it shows.
+        public mutating func follow(shown tabs: [UUID], before: [UUID], watched: Set<UUID>, at now: Date,
+                                    linger: TimeInterval) -> (look: PillLook, newStep: Step?)? {
+            let kept = shown.map { Self.inFront($0, watched: watched, at: now, linger: linger) } == true
+            let front = kept ? shown : latest.values.filter { Self.inFront($0, watched: watched, at: now, linger: linger) }
+                .max { $0.at < $1.at }
+            guard let look = MCPAgentPresence.pillLook(shown: tabs, before: before, tabWatched: front != nil) else { return nil }
+            guard !kept, let front else { return (look, nil) }
+            shown = front
+            return (look, front)
+        }
+
+        /// The step's tab is in front, and the step is within the linger.
+        static func inFront(_ step: Step, watched: Set<UUID>, at now: Date, linger: TimeInterval) -> Bool {
+            step.tab.map(watched.contains) == true && now.timeIntervalSince(step.at) < linger
+        }
+    }
+    /// With the setting on (Discussion #1123, in place of #579's face over every other tab): each tab an agent
+    /// works in has a pill of its own, with that tab's last step and Take Over, as wide as its words; it is drawn over
+    /// that tab's page (its pane in a split) only while the tab is on screen, and lingers out of sight with its words
+    /// until its time is up. A page the agent doesn't work in shows nothing: no pill, no face, no Take Over, so nothing
+    /// over a page the user reads (their bank, say) suggests an agent is in it. The tab's sidebar row, or favorite
+    /// tile, keeps the agent's face meanwhile. A step that names no tab has no page, so it shows no pill.
+    ///
+    /// The agent tabs whose pill is drawn, in `pills`' order: those on screen (`watched`), and no other.
+    public static func drawnPills(_ pills: [UUID], watched: (UUID) -> Bool) -> [UUID] {
+        pills.filter(watched)
+    }
+
+    /// The agent tab ⌘. (Stop Loading) takes over: the tab with the keys (`focused`), when its pill is drawn. Anywhere
+    /// else, nil: ⌘. stops that page loading, as it does with no agent, on a page the agent doesn't work in too.
+    public static func takeOverTab(focused: UUID?, drawn: [UUID]) -> UUID? {
+        focused.flatMap { drawn.contains($0) ? $0 : nil }
+    }
+
     /// The longest a watched page takes to scroll smoothly to an agent's target before it jumps
     /// the rest of the way, so a page that never settles can't hold the agent up.
     public static let revealLimit: TimeInterval = 1.2
@@ -101,6 +185,68 @@ public enum MCPAgentPresence {
 
     /// How long new words wait when the pill's words have shown for `shownFor` seconds.
     public static func pillWait(shownFor: TimeInterval) -> TimeInterval { max(0, pillHold - max(0, shownFor)) }
+
+    /// The pill's words and the hold between them (`pillHold`): what the pill says, and the latest
+    /// newer words, waiting for those to have shown long enough. `now` is the app's media clock;
+    /// the app's timer shows what `due` returns.
+    public struct PillWords: Sendable, Equatable {
+        /// The words on the pill, empty while it isn't up.
+        public private(set) var text = ""
+        /// Words that show when the hold is over.
+        public private(set) var waiting: String?
+        private var shownAt: TimeInterval = 0
+
+        public init() {}
+
+        /// The pill comes up with `words`.
+        public init(_ words: String, at now: TimeInterval) {
+            text = words
+            shownAt = now
+        }
+
+        /// A step the pill shows says `words`: nil when the pill says them already, else the
+        /// seconds until they show, 0 when they are `text` from now on. Words that waited before
+        /// never show.
+        public mutating func step(_ words: String, at now: TimeInterval) -> TimeInterval? {
+            waiting = nil
+            guard words != text else { return nil }
+            let wait = MCPAgentPresence.pillWait(shownFor: now - shownAt)
+            if wait == 0 { show(words, at: now) } else { waiting = words }
+            return wait
+        }
+
+        /// The hold is over: the waiting words, `text` from now on, or nil when none wait.
+        public mutating func due(at now: TimeInterval) -> String? {
+            guard let words = waiting else { return nil }
+            waiting = nil
+            show(words, at: now)
+            return words
+        }
+
+        /// Another tab came to the front with its own step (PillTabs.follow): its words show at
+        /// once, true when they change the pill. Words that waited for the hold never show, also
+        /// when the new step says what the pill says: they were a step in the tab the user left,
+        /// and an agent that clicks on one site in two tabs says the same in both.
+        public mutating func follow(_ words: String, at now: TimeInterval) -> Bool {
+            waiting = nil
+            guard words != text else { return false }
+            show(words, at: now)
+            return true
+        }
+
+        /// The same, as `step` answers: nil when the pill says the words already, else the seconds until they show.
+        /// When the agent's own step brought the tab to the front (`byAgent`: it closed the tab in front, or showed
+        /// or opened another), its words wait for the hold as a step's do. The user went nowhere, and at once they
+        /// came a few milliseconds after the words of that step: two slides within the hold (Tests/mcp_agent.py).
+        public mutating func follow(_ words: String, at now: TimeInterval, byAgent: Bool) -> TimeInterval? {
+            byAgent ? step(words, at: now) : (follow(words, at: now) ? 0 : nil)
+        }
+
+        private mutating func show(_ words: String, at now: TimeInterval) {
+            text = words
+            shownAt = now
+        }
+    }
 
     /// The longest quoted page text in the toast (a ref's accessible name is the page's own words).
     public static let targetLimit = 32
@@ -251,6 +397,16 @@ public enum MCPAgentPresence {
         /// take the pill away, and the glow with it.
         public static func shows(enabled: Bool, pillUp: Bool, tabWatched: Bool) -> Bool {
             enabled && pillUp && tabWatched
+        }
+
+        /// The page it marks among the tabs in front (`shown`, a split's panes in order): the tab the latest step
+        /// named, when it is in front; else the first tab in front that an agent works in (`working`, the rows
+        /// that wear the face). Several agents share a window, and a step in a tab out of sight, or one that names
+        /// no tab (tab_open), doesn't take the glow off a page an agent works in before the user's eyes. Nil when
+        /// no agent works in a page in front: no glow.
+        public static func tab(stepped: UUID?, shown: [UUID], working: Set<UUID>) -> UUID? {
+            if let stepped, shown.contains(stepped) { return stepped }
+            return shown.first(where: working.contains)
         }
 
         /// Its opacity between steps (`rest`) and at the top of a step's brightening (`step`). With Reduce

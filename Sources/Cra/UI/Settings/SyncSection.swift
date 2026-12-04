@@ -89,9 +89,7 @@ struct SyncSection: View {
     static let appleAccountSettings = URL(string: "x-apple.systempreferences:com.apple.systempreferences.AppleIDSettings")!
 
     private var iCloudUnavailableReason: String {
-        FileManager.default.ubiquityIdentityToken == nil
-            ? BrowserLocalization.text("Sign in to iCloud in System Settings to sync this way.")
-            : BrowserLocalization.text("This build of Cra cannot use iCloud. The signed release can.")
+        BrowserLocalization.text(ICloudSyncUnavailable.reason(hasIdentity: FileManager.default.ubiquityIdentityToken != nil))
     }
 
     private var status: String {
