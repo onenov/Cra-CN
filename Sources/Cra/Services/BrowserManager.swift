@@ -522,8 +522,8 @@ final class BrowserManager: NSObject, @preconcurrency CraBrowserDelegate, WebKit
             runtimes[previous]?.hiddenAt = clock.now
             // Where the page was scrolled to goes with its history.
             saveHistory(previous)
-            if tabIDs.contains(where: { !visibleTabIDs.contains($0) && isSplitCopy($0, of: previous) }) {
-                hibernate(previous)
+            if let copy = tabIDs.first(where: { !visibleTabIDs.contains($0) && isSplitCopy($0, of: previous) }) {
+                if !handOver(previous, to: copy) { hibernate(previous) }
             } else if autoPictureInPicture {
                 runtimes[previous]?.lastShownSpaceID = currentSpace
                 leaveTab(previous)
@@ -1281,6 +1281,25 @@ final class BrowserManager: NSObject, @preconcurrency CraBrowserDelegate, WebKit
     private func isSplitCopy(_ paneID: UUID, of tabID: UUID) -> Bool {
         guard let split = store.splitContaining(paneID), !split.children.contains(tabID) else { return false }
         return store.paneID(for: tabID, in: split) == paneID
+    }
+
+    /// A split's copy of a pinned tab, coming on screen without a page of its own, takes over the pinned tab's live
+    /// page (SplitCopyPage, GitHub #1113): its back/forward list, sessionStorage and a sign-in only the page holds go
+    /// with it, and a video plays on, as in Arc. The pinned tab is left without a page, as a slept one that closed,
+    /// and loads again when it is selected. Otherwise false, and the pinned tab's page sleeps or stays (`hibernate`).
+    private func handOver(_ tabID: UUID, to copyID: UUID) -> Bool {
+        let page = runtimes[tabID].map { rt in
+            (live: !rt.discarded && rt.browser.isCreated && !rt.browser.isClosed, pictureInPicture: rt.browser.isInPictureInPicture)
+        }
+        guard SplitCopyPage.decide(copyHasPage: runtimes[copyID] != nil, pinnedPage: page) == .handOver,
+              let rt = release(tabID) else { return false }
+        redirectStates[tabID] = nil
+        sleptTabs.insert(tabID)
+        Perf.count(.tabSlept, TabSleepPolicy.Reason.splitCopy.rawValue)
+        log(tabID, "hands its page to its split copy")
+        adopt(rt.browser, for: copyID, from: "its pinned tab's")
+        delegate?.browserManagerDidUpdate(tabID)
+        return true
     }
 
     /// A pinned tab whose page the split's copy now shows (⌥Return in the command bar on a pinned
@@ -2523,14 +2542,26 @@ final class BrowserManager: NSObject, @preconcurrency CraBrowserDelegate, WebKit
             if background { delegate?.browserManagerOpenedInBackground(tab.id) } else { show(tab.id, focus: true) }
             return host
         }
-        // A ⌘-click or middle click goes where new tabs go, or with "Open background tabs below the
-        // current tab" on right below `source`, after the tabs it opened before (#532).
-        // Grouped with the tab it came from first, with Settings ▸ Links ▸ "Group links you ⌘-click" on (LinkGroupFolder).
-        // From a tab in a Tidy Tabs group, where new tabs go is inside that group (LinkTabPlacement.inTabGroup).
-        let grouped = background && !standalone ? source.flatMap { store.linkGroupSlot(for: $0) } : nil
-        let slot = grouped ?? (background && store.settings.backgroundTabsBelowCurrent
-            ? source.flatMap { store.linkTabSlot(below: $0, afterEarlierLinks: true) } : nil)
-            ?? (standalone ? nil : source.flatMap { store.linkTabGroupSlot(for: $0) })
+        // A tab in front of the page goes right below `source`, as Arc puts a link's tab (#1106). A ⌘-click or middle
+        // click goes where new tabs go, or with "Open background tabs below the current tab" on right below `source`,
+        // after the tabs it opened before (#532), grouped with the tab it came from first with Settings ▸ Links ▸
+        // "Group links you ⌘-click" on (LinkGroupFolder). From a tab in a Tidy Tabs group, where new tabs go is inside
+        // that group (LinkTabPlacement.inTabGroup). The order is CraCore's (LinkTabPlacement.popupSlots).
+        // Each kind is asked once, in order, until one gives a slot (asking can note a link for its ⌘-click group).
+        var grouped: LinkTabPlacement.Slot?
+        var slot: LinkTabPlacement.Slot?
+        if let source {
+            for kind in LinkTabPlacement.popupSlots(background: background, backgroundTabsBelowCurrent: store.settings.backgroundTabsBelowCurrent,
+                                                    standalone: standalone) where slot == nil {
+                switch kind {
+                case .linkGroup:
+                    grouped = store.linkGroupSlot(for: source)
+                    slot = grouped
+                case .belowSource(let afterEarlierLinks): slot = store.linkTabSlot(below: source, afterEarlierLinks: afterEarlierLinks)
+                case .sourcesTabGroup: slot = store.linkTabGroupSlot(for: source)
+                }
+            }
+        }
         let tab = store.createTab(url: url, in: sourceSpace, select: !background, parent: slot?.parent, index: slot?.index,
                                   window: windowID, referrer: source)
         if background, !standalone, grouped == nil, let source { store.linkOpenedUngrouped(tab.id, from: source) }
@@ -3070,11 +3101,16 @@ final class BrowserManager: NSObject, @preconcurrency CraBrowserDelegate, WebKit
     func browserDidClose(_ browser: CraBrowser) {
         closingBrowsers[ObjectIdentifier(browser)] = nil
         guard let id = tabID(of: browser) else { return }
-        _ = release(id)
+        let released = release(id) != nil
         delegate?.browserManagerDidUpdate(id)
         delegate?.browserManagerPageWindowsChanged(focus: false)
-        // Its tab was being closed and the page let it (#944): whoever asked closes the tab.
-        if let ask = closeQuestions.removeValue(forKey: id) { ask.pageClosed(); return }
+        // Its tab was being closed and the page let it (#944): whoever asked closes the tab. The page went here, not in
+        // `unload` (which finds nothing left to release), so its line is said here: rename-waking-tab (#424) waits for it.
+        if let ask = closeQuestions.removeValue(forKey: id) {
+            if released { log(id, "closes its page") }
+            ask.pageClosed()
+            return
+        }
         // window.close() (a sign-in or payment popup finishing): the tab goes, like Chrome.
         if browser.closedByPage { log(id, "closed by its page"); delegate?.browserManagerPageClosedTab(id) }
     }

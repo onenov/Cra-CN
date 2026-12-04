@@ -712,8 +712,9 @@ enum BrowserManagerLifecycleTests {
     /// Settings ▸ Links ▸ "Open background tabs below the current tab" decides where a link's background tab goes,
     /// read at each click, and off by default (Victor, 18 and 30 Nov 2026; PR #953 asked for Arc's on). Off, a
     /// ⌘-click or middle click (Chromium's new page) goes where new tabs go, and Open Link in New Tab straight
-    /// under its page. On, both go below the page after the tabs it opened before. A tab opened in front
-    /// (⇧⌘-click) goes where new tabs go either way.
+    /// under its page. On, both go below the page after the tabs it opened before. A tab opened in front (a
+    /// target=_blank click, window.open, ⇧⌘-click) goes below its page after the tabs it opened before either way, as
+    /// Arc 1.175 puts every tab a page opens (#1106).
     @MainActor
     private static func backgroundTabsBelowCurrentCase() {
         let store = SidebarStore()
@@ -749,13 +750,19 @@ enum BrowserManagerLifecycleTests {
 
         store.linkSlotRequests = []
         _ = manager.browser(page, popupHostForURL: "https://example.test/front", inBackground: false)
-        expect(store.linkSlotRequests.isEmpty && opened("https://example.test/front").map { $0.parent == nil } == true,
-               "a tab opened in front goes where new tabs go, with the setting on too")
+        expect(store.linkSlotRequests.count == 1 && store.linkSlotRequests[0].source == source && store.linkSlotRequests[0].afterEarlierLinks
+               && opened("https://example.test/front").map { $0.parent == below.parent && $0.index == below.index } == true,
+               "on: a tab opened in front goes below its page, after the tabs it opened before (#1106)")
+        store.linkSlotRequests = []
 
         store.settings.backgroundTabsBelowCurrent = false
         _ = manager.browser(page, popupHostForURL: "https://example.test/off-again", inBackground: true)
         expect(store.linkSlotRequests.isEmpty && opened("https://example.test/off-again").map { $0.parent == nil } == true,
                "turned off again, the next ⌘-click follows it")
+        _ = manager.browser(page, popupHostForURL: "https://example.test/off-front", inBackground: false)
+        expect(store.linkSlotRequests.count == 1 && store.linkSlotRequests[0].source == source && store.linkSlotRequests[0].afterEarlierLinks
+               && opened("https://example.test/off-front").map { $0.parent == below.parent && $0.index == below.index } == true,
+               "off: a tab opened in front goes below its page too, as in Arc (#1106)")
         manager.closeAll()
     }
 
@@ -2820,9 +2827,11 @@ enum BrowserManagerLifecycleTests {
         manager.closeAll()
     }
 
-    /// ⌥Return in the command bar (or Add Split View) on a pinned video tab: the split shows a Today
-    /// copy of the page, and the pinned tab goes to sleep instead of opening its video in Picture in
-    /// Picture, so one video plays (Arc; X report, 4 Nov 2026). A plain tab switch still opens it.
+    /// ⌥Return in the command bar (or Add Split View) on a pinned video tab: the split's Today copy takes over the
+    /// pinned tab's live page, so one video plays, in the split, and nothing opens in Picture in Picture (Arc; X
+    /// report, 4 Nov 2026). The copy loaded the page anew and the pinned tab's page slept until #1113 (Discord,
+    /// 2 Dec 2026), which lost its history, sessionStorage and a sign-in held there. A plain tab switch still opens it.
+    // promise: #1113
     @MainActor
     private static func splitCopySleepsPinnedTabCase() async {
         let store = SidebarStore()
@@ -2842,8 +2851,9 @@ enum BrowserManagerLifecycleTests {
         store.items[split.id] = split
         manager.show([copy.id, empty], focused: empty, focus: false)
         expect(!rp.browser.replies.contains { $0.method == "Runtime.evaluate" }, "the pinned tab's video doesn't open in Picture in Picture")
-        expect(rp.browser.replies.contains { $0.method == "Cra.discard" }, "the pinned tab the split copied goes to sleep")
-        rp.browser.reply(to: "Cra.discard", with: discardedReply)
+        expect(manager.runtime(for: copy.id)?.browser === rp.browser, "the split's copy shows the pinned tab's own page, not a new one")
+        expect(manager.runtime(for: pinned) == nil, "the pinned tab is left without a page")
+        expect(!rp.browser.replies.contains { $0.method == "Cra.discard" }, "the page the copy took isn't put to sleep")
         await drainMainQueue()
         expect(manager.sleptTabs.contains(pinned), "the pinned tab is asleep, its page loads again when selected")
 

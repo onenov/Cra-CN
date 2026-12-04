@@ -26,15 +26,26 @@ final class MCPServer {
         get { settings.allowsHistory }
         set { settings.allowsHistory = newValue }
     }
+    /// Approve local agents without a confirmation prompt (Settings ▸ Agents).
+    var approvesAgents: Bool {
+        get { settings.approvesAgents }
+        set { settings.approvesAgents = newValue }
+    }
     /// How long the pill, the cursor and the row's face stay after an agent's last step
     /// (Settings ▸ Agents, discussion #862).
     var linger: MCPAgentPresence.Linger {
         get { settings.linger }
         set { settings.linger = newValue }
     }
+    /// The page an agent controls glows softly from its edges while its pill is up (Settings ▸ Agents, off by
+    /// default; AgentGlow).
+    var pageGlow: Bool {
+        get { settings.pageGlow }
+        set { settings.pageGlow = newValue }
+    }
     /// For this run only (launch arguments of isolated test copies): agents allowed without a
-    /// prompt (-mcpApprovesAgents YES), and page_evaluate on (-mcpAllowsScripts YES).
-    @ObservationIgnored private let approvesAgents = MCPServer.launchArgument("mcpApprovesAgents")
+    /// prompt (-mcpApprovesAgents YES), never persisted to mcp.json.
+    @ObservationIgnored private let approvesAgentsForRun = MCPServer.launchArgument("mcpApprovesAgents")
 
     /// A YES/NO launch argument (-key YES), never a saved preference.
     private static func launchArgument(_ key: String) -> Bool {
@@ -48,11 +59,9 @@ final class MCPServer {
         if launchArgument("mcpAllowsHistory") { loaded.allowsHistory = true }
         return loaded
     }
-    private static func save(_ settings: MCPSettings) {
-        let url = settingsFile
-        try? settings.encoded().write(to: url, options: .atomic)
-        try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
-    }
+    private static let settingsWriter = MCPSettingsWriter(fileURL: settingsFile)
+    private static func save(_ settings: MCPSettings) { settingsWriter.enqueue(settings) }
+    nonisolated func flushSaves() { Self.settingsWriter.flush() }
     @ObservationIgnored private var asking: [String: AppDialog] = [:]
     @ObservationIgnored private var identities: [Int32: String] = [:]
     @ObservationIgnored private weak var app: AppDelegate?
@@ -265,33 +274,39 @@ final class MCPServer {
     /// (Allow / Don't Allow) and remembers the answer; until then calls get a message to wait.
     private func authorize(client: Int32, name: String, peer: MCPPeer, completion: @escaping ([String: Any]) -> Void) -> Bool {
         let id = MCPAgents.identity(clientName: name, signer: peer.signer)
+        let isFirstCheckForConnection = identities[client] != id
         identities[client] = id
-        if approvesAgents { return true }
+        if approvesAgentsForRun { return true }
         let display = MCPAgents.displayName(name)
-        switch MCPAgents.decision(for: id, in: agents) {
-        case true?: return true
-        case false?:
+        let access = MCPAgents.access(for: id, in: agents, approvesAgents: settings.approvesAgents)
+        if isFirstCheckForConnection, access != .ask,
+           let updated = MCPAgents.updatingMetadata(for: id, path: peer.path, signingID: peer.signingID, in: settings.agents) {
+            settings.agents = updated
+        }
+        switch access {
+        case .allow: return true
+        case .deny:
             completion(MCPProtocol.content("The user didn't allow \(display) to use Cra. They can change that in Settings ▸ Agents.", failed: true))
             return false
-        case nil:
-            ask(id: id, name: display, via: peer.via)
+        case .ask:
+            ask(id: id, name: display, via: peer.via, path: peer.path, signingID: peer.signingID)
             completion(MCPProtocol.content("Cra is asking the user to allow \(display). Wait for their answer, then try again.", failed: true))
             return false
         }
     }
 
-    private func ask(id: String, name: String, via: String) {
+    private func ask(id: String, name: String, via: String, path: String?, signingID: String?) {
         guard asking[id] == nil else { return }
-        let from = via.isEmpty ? "" : BrowserLocalization.format(" It's asking from %1$@.", via)
         let dialog = AppDialog(title: BrowserLocalization.format("Let “%1$@” use Cra?", name),
-                               message: BrowserLocalization.format("While it runs, it can open tabs, read your pages and act in them, signed in as you.%1$@ You can take this back in Settings ▸ Agents.", from),
+                               message: MCPAgents.approvalMessage(via: via, path: path, signingID: signingID, localize: BrowserLocalization.text),
                                actions: [DialogAction(BrowserLocalization.text("Allow")), DialogAction(BrowserLocalization.text("Don\u{2019}t Allow"), role: .cancel)])
         asking[id] = dialog
         let answer: (NSApplication.ModalResponse) -> Void = { [weak self] response in
             guard let self else { return }
             self.asking.removeValue(forKey: id)
             guard response != .abort else { return }  // closed unanswered: ask again next time
-            self.record(MCPAgent(id: id, name: name, via: via, allowed: response == .alertFirstButtonReturn, decided: Date()))
+            self.record(MCPAgent(id: id, name: name, via: via, allowed: response == .alertFirstButtonReturn, decided: Date(),
+                                 path: path, signingID: signingID))
         }
         // A security question waits for the user, so this is the one time MCP brings Cra forward.
         guard let window = app?.mainWindows.first(where: { !$0.isIncognito })?.window else {
@@ -412,7 +427,8 @@ final class MCPServer {
             if let splitWithID {
                 // Without select=true nothing is picked: the window stays on what the user looks at, in
                 // whatever space, and the split shows when they next pick it.
-                guard let pane = app.store.openLinkInSplit(url, from: splitWithID, window: window.windowID, select: select),
+                guard let pane = app.store.openLinkInSplit(url, from: splitWithID, window: window.windowID, select: select,
+                                                                   placement: .afterAnchor),
                       let split = app.store.splitContaining(pane.id) else {
                     completion(MCPProtocol.content("Could not add the page to Split View.", failed: true)); return
                 }
@@ -708,9 +724,16 @@ final class MCPServer {
         lastPillText[window.windowID] = text
         let watched = id.map { window.agentTabIsWatched($0) } ?? false
         let windowID = window.windowID
-        window.showAgentPill(text, tabWatched: watched, lingers: linger.seconds,
+        window.showAgentPill(text, tab: id, tabWatched: watched, lingers: linger.seconds,
                              takeOver: { [weak self] in self?.stopFromPill(session: session) },
                              close: { [weak self] in self?.closePill(session: session, in: windowID) })
+    }
+
+    /// cra://debug?mcpStep=<tool>&tab=<id>: a step of an agent with no connection ("Test agent"), noted as
+    /// a call is (the pill, the face on the tab's row), so a scenario can show the pill without an MCP client.
+    @ObservationIgnored private let debugSession = UUID()
+    func debugStep(tool: String, tab: UUID?) {
+        noteActivity(agent: "Test agent", session: debugSession, tool: tool, arguments: tab.map { ["tabId": $0.uuidString] } ?? [:])
     }
 
     /// The pill's ×: away until this agent's session ends, without stopping it.
@@ -774,6 +797,23 @@ final class MCPServer {
     /// cra://debug?mcpStop=1: the latest pill's Stop.
     func stopLatestPill() {
         if let session = lastPillSession { stopFromPill(session: session) }
+    }
+
+    /// The session of cra://debug?agentWorking, a scenario's agent without a connection.
+    @ObservationIgnored private let debugWorkingSession = UUID()
+
+    /// cra://debug?agentWorking=<url part>|none: the tab whose address holds `part` is worked in, as a call naming it
+    /// makes it (noteActivity), until the linger runs out; `none` stops that agent, as Take Over does.
+    func debugWorking(_ part: String) -> String {
+        guard let app else { return "agent working \(part): no app" }
+        if part == "none" {
+            stopWorking(session: debugWorkingSession)
+            return "agent working none: stopped"
+        }
+        guard let tab = app.store.items.values.first(where: { $0.tab?.url.contains(part) == true }),
+              app.store.mcpTab(tab.id) != nil else { return "agent working \(part): no tab" }
+        noteWorking(tab.id, session: debugWorkingSession)
+        return "agent working \(part): marked"
     }
 
     // MARK: Tools without a tab

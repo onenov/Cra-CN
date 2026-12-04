@@ -72,6 +72,10 @@ final class ShellView: NSView {
     let sidePanelHandle = DevToolsResizeHandle()
     /// The panel's width; 0 = no panel.
     var sidePanelWidth: CGFloat = 0 { didSet { if sidePanelWidth != oldValue { needsLayout = true } } }
+    /// Settings ▸ Extensions ▸ Side panels: the header in the card, or above it as in Dia. The page's area moves with it.
+    var sidePanelLook = ExtensionSidePanelLook.headerInCard {
+        didSet { if sidePanelLook != oldValue { sidePanel.look = sidePanelLook; needsLayout = true } }
+    }
     /// The panel page's area (window coordinates), nil while no panel shows.
     var onSidePanelFrame: ((NSRect?) -> Void)?
     /// Reports the dock area (window coordinates) so the DevTools child window follows it.
@@ -156,6 +160,9 @@ final class ShellView: NSView {
     var sidebarVisible = true { didSet { needsLayout = true } }
     var floatingSidebar = false { didSet { needsLayout = true } }
     var contentFullscreen = false { didSet { needsLayout = true } }
+    /// The tab whose page is in full screen: in a split it takes the whole content area and the other panes are out of
+    /// sight until it leaves (SplitPaneLayout.fullscreenPane, #1111).
+    var contentFullscreenTabID: UUID? { didSet { if oldValue != contentFullscreenTabID { needsLayout = true } } }
     /// Settings ▸ "Pages fill the window edge to edge" (GitHub #24): no margin, square cards.
     var edgeToEdge = false { didSet { needsLayout = true } }
     /// Settings ▸ Tabs ▸ "Rounded corners" (Ideas #582): edge to edge, the cards keep their round.
@@ -683,6 +690,7 @@ final class ShellView: NSView {
         }
         var layout = SplitPaneLayout(panes: panes, orientation: orientation, containerSize: paneArea(in: bounds).size)
         layout.backingScaleFactor = window?.backingScaleFactor ?? 2
+        layout.fullscreenPane = contentFullscreen ? contentFullscreenTabID : nil
         return layout.compute()
     }
 
@@ -1252,6 +1260,9 @@ final class ShellView: NSView {
             if !animatingPanes, let f = layout.frames[c.tabID] {
                 if animated { c.animator().frame = f } else if c.frame != f { c.frame = f }
             }
+            // Out of sight while another pane's page is in full screen (#1111).
+            let hidden = layout.hidden.contains(c.tabID)
+            if c.isHidden != hidden { c.isHidden = hidden }
             c.layoutSubtreeIfNeeded()
         }
         layoutDropRegion(layout, animated: animated)
@@ -1326,6 +1337,19 @@ final class ShellView: NSView {
         // The handle covers the gap and reaches a little into the cards on both sides.
         sidePanelHandle.frame = NSRect(x: f.minX - gap - 3, y: cb.minY, width: gap + 6, height: cb.height)
         onSidePanelFrame?(contentContainer.convert(sidePanel.convert(sidePanel.pageArea.frame, to: contentContainer), to: nil))
+    }
+
+    /// For `cra://debug?sidePanelLook=`: the side panel's look and where its header, card and page are in the content
+    /// area, from its top left (`x,y wxh`), with the card's round and its gap to the panes, e.g. `look=headerAbove
+    /// panel=870,0 360x780 header=870,0 360x40 card=870,40 360x740 page=870,40 360x740 round=6 gap=10`.
+    var sidePanelReadout: String {
+        guard !sidePanel.isHidden else { return "look=\(sidePanelLook.rawValue) shown=0" }
+        let h = contentContainer.bounds.height
+        func box(_ r: NSRect) -> String { String(format: "%.0f,%.0f %.0fx%.0f", r.minX, h - r.maxY, r.width, r.height) }
+        let f = sidePanel.debugFrames(in: contentContainer)
+        let panes = paneCards.filter { !$0.isHidden }.map(\.frame.maxX).max() ?? contentContainer.bounds.minX
+        return "look=\(sidePanelLook.rawValue) panel=\(box(sidePanel.frame)) header=\(box(f.header)) card=\(box(f.card)) "
+            + "page=\(box(f.page)) round=\(String(format: "%.0f", sidePanel.cornerRadius)) gap=\(String(format: "%.0f", sidePanel.frame.minX - panes))"
     }
 
     /// Chrome-style hosting: the status bubble moves into a click-through panel above the
