@@ -629,6 +629,13 @@ enum SpaceMenu {
             MenuItems.add(profiles, BrowserLocalization.text("New Profile…")) { actions.newProfile(id) }
         case .searchEngine:
             addSearchEngines(to: MenuItems.submenu(m, BrowserLocalization.text("Search Engine")), space: space, store: store)
+        case .newFolder where store.settings.folderCards:
+            // On Open folders on cards Dia's New Group: an empty Group N at the top of the space's Today.
+            MenuItems.add(m, action: "newFolder", title: BrowserLocalization.text(TabGroupEdits.commandName("newFolder", name: "New Folder", cards: true)),
+                          enabled: store.newGroupPlace(inSpace: id) != nil) {
+                open()
+                if let group = store.newGroup(inSpace: id) { ui.renamingID = group }
+            }
         case .newFolder:
             MenuItems.add(m, action: "newFolder") {
                 open()
@@ -637,7 +644,11 @@ enum SpaceMenu {
         case .liveFolders:
             SidebarMenus.addLiveFolderPlugins(to: MenuItems.submenu(m, BrowserLocalization.text("Live Folders")), space: id, store: store, window: anchor.window)
         case .export:
-            let title = SpaceMenuTitle.named(space.title, prefix: "Export “", suffix: "” into Folder")
+            let key = store.settings.folderCards ? "Export “%1$@” into Group" : "Export “%1$@” into Folder"
+            let name = SpaceMenuTitle.plain(space.title)
+            let title = SpaceMenuTitle.Value(title: BrowserLocalization.format(key, name.title),
+                                             fullTitle: BrowserLocalization.format(key, name.fullTitle),
+                                             displayedName: name.displayedName)
             let export = MenuItems.submenu(m, title)
             for s in store.orderedSpaces {
                 MenuItems.add(export, SpaceMenuTitle.plain(s.title), enabled: s.id != id) {
@@ -1776,8 +1787,8 @@ struct FavoriteTileModel: Equatable {
     /// An MCP agent works in the favorite's tab or one of its panes: the tile wears the face a row would
     /// (MCPAgentPresence.tileShowsFace).
     var agent = false
-    /// Settings ▸ Agents ▸ Mark in the sidebar (Discussion #1123): with an agent at work, a ring round the tile's icons
-    /// (Ring around the icon) or a rim in Dia's gradient (Tinted row).
+    /// Settings ▸ Agents ▸ Mark in the sidebar (Discussion #1123): with an agent at work, a glow round the tile (Glow
+    /// around the row, Discussion #1227) or a rim in Dia's gradient (Tinted row).
     var agentMark: MCPAgentPresence.SidebarMark = .none
 }
 
@@ -1882,7 +1893,7 @@ enum FavoriteTileMetrics {
 
 /// A favorite tile. Arc 1.170: 13 pt circular corners (re-measured on Arc 1.175, #1048); the active
 /// tile is the hover fill with a 2 pt rim in its icon's main colour at half strength (Arc 1.175, #1048),
-/// darker for an icon without colour; inactive tiles sit ~4.5% darker than the sidebar. A picked tile colour keeps
+/// darker for an icon without colour, over Arc's soft shadow (#1237); inactive tiles sit ~4.5% darker than the sidebar. A picked tile colour keeps
 /// its hue in every state; hover and selection shade it. With the logo outline setting on, the
 /// rim is a Dia-like gradient of the open site's logo colours instead (PR #267).
 final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
@@ -1890,6 +1901,10 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
     private let spaceID: UUID
     private weak var grid: FavoritesGridView?
     private let shade = CALayer()
+    /// The open tile's soft shadow (#1237), cast from the tile's shape on a layer of its own and masked to around the
+    /// tile (FavoriteTileShadow.area): the tile's fill is translucent, so a shadow under it greyed the fill.
+    private let shadowCaster = CALayer()
+    private let shadowArea = CAShapeLayer()
     /// The selected tile's colored rim stays under the keyboard focus ring.
     private let rim = CAGradientLayer()
     private let rimMask = CAShapeLayer()
@@ -1907,24 +1922,27 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
     private let unreadDot = CALayer()
     /// The face of an agent at work in the favorite's tab, made the first time one is.
     private var agentFace: AgentFaceView?
-    /// Mark in the sidebar ▸ Ring around the icon: a ring round each of the tile's icons while an agent works there.
-    private var agentRings: [AgentRingLayer] = []
+    /// Mark in the sidebar ▸ Glow around the row: a glow round the tile while an agent works there (Discussion #1227).
+    private var agentGlow: AgentRowGlowLayer?
 
-    private func syncAgentRings(_ on: Bool) {
-        let wanted = on ? favicons.count : 0
-        while agentRings.count > wanted { agentRings.removeLast().removeFromSuperlayer() }
-        while agentRings.count < wanted {
-            let ring = AgentRingLayer()
-            ring.zPosition = 6
-            layer?.addSublayer(ring)
-            agentRings.append(ring)
+    private func syncAgentGlow(_ on: Bool) {
+        if on, agentGlow == nil {
+            // Under the tile's own layers: its fill covers the glow's middle.
+            let glow = AgentRowGlowLayer()
+            glow.zPosition = -1
+            layer?.insertSublayer(glow, at: 0)
+            agentGlow = glow
+        }
+        if !on, let glow = agentGlow {
+            glow.removeFromSuperlayer()
+            agentGlow = nil
         }
         if on { needsLayout = true }
     }
 
-    /// Scenarios (cra://debug?favoriteAgentFaces=): the tile's mark besides the face, " mark=ring", " mark=rim" or "".
+    /// Scenarios (cra://debug?favoriteAgentFaces=): the tile's mark besides the face, " mark=glow", " mark=rim" or "".
     var agentMarkReadout: String {
-        if !agentRings.isEmpty { return " mark=ring" }
+        if agentGlow != nil { return " mark=glow" + (clipsToBounds ? " clipped" : "") }
         if model?.agent == true, model?.agentMark == .tint, !rim.isHidden { return " mark=rim" }
         return ""
     }
@@ -1953,6 +1971,29 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
             String(format: "#%02X%02X%02X", Int(($0.redComponent * 255).rounded()), Int(($0.greenComponent * 255).rounded()), Int(($0.blueComponent * 255).rounded()))
         }).sorted()
         return String(format: "%@ %.2f", hex.joined(separator: ","), rim.opacity)
+    }
+    /// Scenarios (cra://debug?favoriteShadows=): the shadow the tile casts, "none" or "opacity=0.10 radius=2.0 down=1.0
+    /// clipped=0 under=0" (#1237). `down` is how far below the tile it falls on screen (the layer's flip resolved);
+    /// `clipped` says whether the tile or a view it sits in cuts it off within 4 pt of the tile's edge; `under` whether it
+    /// can show through the tile's own translucent fill (any shadow on the tile's layer, or one not masked to around it).
+    /// On screen a 2x capture checked these values against Arc's pixels (FavoriteTileShadow); a layer-tree render
+    /// draws shadows narrower than the screen does and ignores masks, so it can't read them.
+    var shadowReadout: String {
+        let tileCasts = (layer?.shadowOpacity ?? 0) > 0
+        guard tileCasts || (!shadowCaster.isHidden && shadowCaster.shadowOpacity > 0) else { return "none" }
+        let l = tileCasts ? layer! : shadowCaster
+        let down = l.contentsAreFlipped() ? l.shadowOffset.height : -l.shadowOffset.height
+        var clipped = clipsToBounds || layer?.masksToBounds == true
+        var v: NSView? = superview
+        let reach = bounds.insetBy(dx: -4, dy: -4)
+        while let cur = v, cur !== window?.contentView, !clipped {
+            if cur.clipsToBounds || cur.layer?.masksToBounds == true, !cur.bounds.contains(cur.convert(reach, from: self)) { clipped = true }
+            v = cur.superview
+        }
+        let centre = CGPoint(x: bounds.midX, y: bounds.midY)
+        let masked = !tileCasts && shadowCaster.mask === shadowArea && shadowArea.path?.contains(centre, using: shadowArea.fillRule == .evenOdd ? .evenOdd : .winding) == false
+        return String(format: "opacity=%.2f radius=%.1f down=%.1f clipped=%d under=%d", l.shadowOpacity, l.shadowRadius, down,
+                      clipped ? 1 : 0, masked ? 0 : 1)
     }
     /// Scenarios (cra://debug?favoriteBadges=): the Peek badge's frame in the tile, nil without one (#381).
     var peekBadgeReadout: String? {
@@ -1984,6 +2025,11 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
         super.init(frame: .zero)
         wantsLayer = true
         layer?.cornerRadius = FavoriteTileMetrics.corner
+        shadowCaster.shadowColor = NSColor.black.cgColor
+        shadowArea.fillRule = .evenOdd
+        shadowCaster.mask = shadowArea
+        shadowCaster.isHidden = true
+        layer?.addSublayer(shadowCaster)
         shade.cornerRadius = FavoriteTileMetrics.corner
         layer?.addSublayer(shade)
         rim.type = .conic
@@ -2083,7 +2129,18 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
             rim.opacity = 0.9
         }
         rim.isHidden = !m.selected && !agentRim
-        syncAgentRings(m.agent && m.agentMark == .ring)
+        // Arc's soft shadow under the open tile (#1237), down whichever way the layer is flipped.
+        let shadow = FavoriteTileShadow.arc(selected: m.selected)
+        shadowCaster.isHidden = shadow == nil
+        shadowCaster.shadowOpacity = Float(shadow?.opacity ?? 0)
+        shadowCaster.shadowRadius = shadow?.radius ?? 0
+        shadowCaster.shadowOffset = CGSize(width: 0, height: (shadow?.offsetDown ?? 0) * (shadowCaster.contentsAreFlipped() ? 1 : -1))
+        // It falls past the tile's edges, so the open tile doesn't clip (its contents stay inside it); the others keep
+        // their clipping. While a Peek badge is on (or leaving), the badge puts this back when it goes.
+        // The glow falls past the tile's edges too (Discussion #1227).
+        let glows = m.agent && m.agentMark == .glow
+        if peekBadge != nil || clipsWithoutBadge != nil { clipsWithoutBadge = shadow == nil && !glows } else { clipsToBounds = shadow == nil && !glows }
+        syncAgentGlow(glows)
         var faviconColors = colors
         faviconColors.isDark = dark
         for (f, c) in zip(favicons, m.cells) { f.show(c.icon, flip: c.icon != nil && c.glyphDark == dark, colors: faviconColors) }
@@ -2123,6 +2180,10 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         shade.frame = bounds
+        shadowCaster.frame = bounds
+        shadowCaster.shadowPath = CGPath(roundedRect: bounds, cornerWidth: FavoriteTileMetrics.corner, cornerHeight: FavoriteTileMetrics.corner, transform: nil)
+        shadowArea.frame = bounds
+        shadowArea.path = FavoriteTileShadow.area(tile: bounds, corner: FavoriteTileMetrics.corner)
         rim.frame = bounds
         rimMask.frame = bounds
         let inset = rimMask.lineWidth / 2
@@ -2155,7 +2216,7 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
         unreadDot.frame = CGRect(x: bounds.width - 5 - 6, y: 5, width: 6, height: 6)
         // Clear of every pane's icon on a split favorite (MCPAgentPresence.tileFaceFrame).
         agentFace?.frame = MCPAgentPresence.tileFaceFrame(tile: bounds.size, icons: favicons.map(\.frame))
-        for (ring, icon) in zip(agentRings, favicons) { ring.place(around: icon.frame, radius: 3) }
+        agentGlow?.place(around: bounds, radius: FavoriteTileMetrics.corner)
         countdown.frame = CGRect(x: 4, y: 3, width: bounds.width - 9, height: 12)
         focusRing?.frame = bounds
         CATransaction.commit()

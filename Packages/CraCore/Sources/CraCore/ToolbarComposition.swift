@@ -22,8 +22,21 @@ import Foundation
 public struct ToolbarComposition: Equatable, Sendable {
     public enum Kind: Equatable, Sendable { case noTab, emptyPane, normal, developer }
 
+    /// Reader (#1202, not in Arc): its button while the page has an article (ReaderArticle.offersReader), filled
+    /// while Reader is open, and only with Settings' "Show the Reader button" on (#1253).
+    public enum ReaderButton: Equatable, Sendable {
+        case none, offered, open
+
+        var item: Item? { self == .none ? nil : .reader(open: self == .open) }
+
+        /// The button only with Settings ▸ General ▸ "Show the Reader button" on (#1253), off by default.
+        public func shown(_ setting: Bool) -> ReaderButton { setting ? self : .none }
+    }
+
     public enum Item: Equatable, Sendable {
         case toggleSidebar
+        /// Reader's button (ReaderButton): after the Extensions button and the pinned extensions, before Split View (#1253).
+        case reader(open: Bool)
         case back(enabled: Bool)
         case forward(enabled: Bool)
         /// An ✕ while the page loads.
@@ -55,9 +68,10 @@ public struct ToolbarComposition: Equatable, Sendable {
     /// `hovered`: the pointer is over this bar, which reveals an unfocused pane's controls.
     /// `translatable`: the page offers translation (PageTranslation.offersTranslation).
     /// `blockedPopups`: Chromium holds back pop-ups the page opened (BlockedPopups.waiting).
+    /// `reader`: Reader's button (#1202).
     public init(kind: Kind, inSplit: Bool, sidebarVisible: Bool, sidebarSide: SidebarSide = .left, focusedPane: Bool,
                 hovered: Bool = false, canGoBack: Bool, canGoForward: Bool, isLoading: Bool, pinnedExtensions: [String],
-                translatable: Bool = false, blockedPopups: Bool = false) {
+                translatable: Bool = false, blockedPopups: Bool = false, reader: ReaderButton = .none) {
         // Arc's essential controls only: a split pane that neither has the focus nor the pointer.
         let essentialOnly = inSplit && !focusedPane && !hovered
         // Never in a split pane or an empty one.
@@ -83,6 +97,8 @@ public struct ToolbarComposition: Equatable, Sendable {
             if translatable, kind == .normal || kind == .developer { right.append(.translate) }
             let pins = pinnedExtensions.map(Item.pinnedExtension)
             right += kind == .developer ? [.extensions] + pins : pins + [.extensions]
+            // Reader, Cra's own: between the Extensions button and Split View (#1253), so Arc's buttons keep their places.
+            if let item = reader.item, kind == .normal || kind == .developer { right.append(item) }
             if !inSplit { right.append(.addSplit) }
         }
         reloadMenu = left.contains { if case .reload(_, true) = $0 { true } else { false } }
@@ -96,8 +112,9 @@ public struct ToolbarComposition: Equatable, Sendable {
     /// The sidebar's URL field while the toolbar is hidden, shown on hover over the header: the
     /// pinned extensions while they leave the address its room (else they go in the grid over the
     /// favorites), Copy Link, then the Site Control Center's sliders (Arc 1.171, GitHub #226).
-    public static func urlFieldAccessories(pinnedExtensions: [String], fieldWidth: CGFloat) -> [Item] {
+    /// Reader's button (#1202, not in Arc) comes last while the page has an article (#1253).
+    public static func urlFieldAccessories(pinnedExtensions: [String], fieldWidth: CGFloat, reader: ReaderButton = .none) -> [Item] {
         let pins = PinnedExtensionGrid.fitsInURLField(count: pinnedExtensions.count, fieldWidth: fieldWidth) ? pinnedExtensions : []
-        return pins.map(Item.pinnedExtension) + [.copyURL, .extensions]
+        return pins.map(Item.pinnedExtension) + [.copyURL, .extensions] + (reader.item.map { [$0] } ?? [])
     }
 }

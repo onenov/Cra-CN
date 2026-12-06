@@ -218,6 +218,8 @@ struct TabNavState: Equatable {
     var translation: PageTranslation?
     /// Pop-ups Chromium blocked on the page and not opened yet (#357): the blocked pop-ups button.
     var blockedPopups = 0
+    /// Reader's button (#1202): the page has an article, or Reader is open over it.
+    var reader = ToolbarComposition.ReaderButton.none
 }
 
 /// Where a dragged tab or link would go in the split (Arc: SplitViewControllerLayout.DropTarget).
@@ -235,10 +237,16 @@ final class SidebarActions {
     /// A click on the sidebar's address: Arc's panel hanging from it (#663).
     var openAddressPanel: (CommandBarMode) -> Void = { _ in }
     var closeTab: (UUID) -> Void = { _ in }
+    /// Archive Tab in a Today tab's menu on Open folders on cards, which shows ⌘W's key: what ⌘W does, so the groups whose
+    /// last tab it was go too (MainWindowController.closeTab).
+    var closeTabAsCommandW: (UUID) -> Void = { _ in }
     /// Close Tab in a Favorite's right-click menu: it unloads, where ⌘W only deselects it (CloseSuccessor.pinnedClose).
     var closeTabFromItsMenu: (UUID) -> Void = { _ in }
     /// The row's ✕ on a tab it archives: the page is asked first, as for ⌘W (#944).
     var archiveTab: (UUID) -> Void = { _ in }
+    /// A group's ✕ or Close/Delete on cards (SidebarStore.deleteFolder, `closing` as there): each loaded page in it is
+    /// asked first, as for ⌘W (#944), and Cancel on one keeps the group whole.
+    var closeGroup: (UUID, Bool) -> Void = { _, _ in }
     /// A tab dragged out of every Cra window and let go there (screen point): Arc opens it in a
     /// Blank Window where it was dropped (GitHub #219).
     var tearOffTab: (UUID, NSPoint) -> Void = { _, _ in }
@@ -296,6 +304,8 @@ final class SidebarActions {
     var titleBarDoubleClick: () -> Void = {}
     /// Split view: make a pane the focused one (its toolbar acts on it).
     var focusPane: (UUID) -> Void = { _ in }
+    /// Reader's button (#1202): Reader over that tab's page, or off again (nil: the selected tab).
+    var toggleReader: (UUID?) -> Void = { _ in }
     /// Split view: close one pane (Arc: "Close this Split Pane").
     var closePane: (UUID) -> Void = { _ in }
     /// Split view: move a pane out into its own tab (Arc: "Separate Tab from Split").

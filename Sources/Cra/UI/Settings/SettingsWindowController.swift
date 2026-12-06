@@ -334,7 +334,10 @@ private struct SettingsSearchField: View {
             .strokeBorder(Color.settingsHairline, lineWidth: 1))
         .frame(maxWidth: .infinity)
         .padding(.top, 8)
-        .onAppear { focused = true }
+        .onAppear {
+            // Let the new field join the window before asking it to take keyboard input.
+            DispatchQueue.main.async { focused = true }
+        }
     }
 }
 
@@ -406,7 +409,7 @@ private struct SettingsSearchRow: View {
                     Text(BrowserLocalization.text(entry.title)).font(.system(size: 13))
                     Text(place).font(.system(size: 11)).foregroundStyle(.secondary)
                     if !entry.detail.isEmpty {
-                        Text(BrowserLocalization.text(entry.detail)).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(2)
+                        Text(localizedSettingDetail(entry)).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(2)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -425,5 +428,18 @@ private struct SettingsSearchRow: View {
     private var place: String {
         let tab = entry.tab.displayTitle
         return entry.section.isEmpty ? tab : "\(tab) ▸ \(BrowserLocalization.text(entry.section))"
+    }
+}
+
+
+@MainActor
+private func localizedSettingDetail(_ entry: SettingsEntry) -> String {
+    switch entry.title {
+    case "Show suggestions under the toolbar’s address":
+        return BrowserLocalization.format(entry.detail, KeyBindingRegistry.shared.action("editURL")?.primary?.display ?? "⌘L")
+    case "Show the Reader button":
+        return BrowserLocalization.format(entry.detail, KeyBindingRegistry.shared.action("readerMode")?.primary?.display ?? "⌥⌘R")
+    default:
+        return BrowserLocalization.text(entry.detail)
     }
 }

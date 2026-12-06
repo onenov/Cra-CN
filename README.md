@@ -50,7 +50,7 @@ Cra 用 Swift、AppKit 和 SwiftUI 编写。底层使用 Chrome 的浏览器框�
 两种 Mac 都可以通过 Homebrew 安装上游版：
 
 ```sh
-brew install --cask victorkildahl/tap/cra
+brew install --cask cra
 ```
 
 <a id="coming-from-arc"></a>

@@ -1,4 +1,5 @@
 import CraCore
+import Foundation
 import Testing
 
 /// The sidebar's backdrop layer through activation, fullscreen and Reduce Transparency (GitHub #156).
@@ -259,6 +260,41 @@ struct SidebarBackdropTests {
         // Without it, an active window's sidebar shows what is behind, as Arc's does.
         #expect(resolve(solid: true).source == .blur)
         #expect(SidebarGlass.backdrop(dark: true, fullscreen: false, reduceTransparency: false, tintAvailable: true).source == .blur)
+    }
+}
+
+/// The floating sidebar's edge (GitHub #1219): Arc's dark floating sidebar draws a 1 pt white line just inside its
+/// rounded edge, measured at #696773 over a white page and #5d5864 over black, about 30 %. Cra drew none, so in
+/// dark mode the panel ran into the page with no outline.
+struct FloatingSidebarEdgeTests {
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1219"))
+    func darkFloatingSidebarDrawsArcsOutline() {
+        #expect(SidebarBackdrop.floatingEdgeAlpha(dark: true) == 0.30)
+        #expect(SidebarBackdrop.floatingEdgeWidth == 1)
+    }
+
+    /// Arc's light floating sidebar isn't measured yet, so the light one stays as it was.
+    @Test func lightFloatingSidebarKeepsNoOutline() {
+        #expect(SidebarBackdrop.floatingEdgeAlpha(dark: false) == 0)
+    }
+
+    /// GitHub #1277: the line is now on by default, but it is a line some people do not want around their sidebar.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1277"))
+    func theOutlineCanBeTurnedOff() {
+        #expect(SidebarBackdrop.floatingEdgeAlpha(dark: true, enabled: false) == 0)
+        #expect(SidebarBackdrop.floatingEdgeAlpha(dark: false, enabled: false) == 0)
+    }
+
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1277"))
+    func theSwitchIsOnByDefaultAndOlderSettingsKeepTheLine() throws {
+        #expect(AppSettings().floatingSidebarOutline)
+        let older = try JSONDecoder().decode(AppSettings.self, from: Data("{}".utf8))
+        #expect(older.floatingSidebarOutline)
+
+        var settings = AppSettings()
+        settings.floatingSidebarOutline = false
+        let saved = try JSONDecoder().decode(AppSettings.self, from: JSONEncoder().encode(settings))
+        #expect(saved.floatingSidebarOutline == false)
     }
 }
 

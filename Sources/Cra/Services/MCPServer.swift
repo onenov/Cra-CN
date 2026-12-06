@@ -481,7 +481,9 @@ final class MCPServer {
                 guard splitWithID == nil else {
                     completion(MCPProtocol.content("splitWith cannot be combined with windowless=true.", failed: true)); return
                 }
-                guard agentTabs.count < 8 else { completion(MCPProtocol.content("Eight agent tabs are retained. Use tabs_list and tab_close to release open or timed-out tabs.", failed: true)); return }
+                if let refusal = MCPProtocol.windowlessRefusal(owner: owner, owners: agentTabs.values.map(\.owner)) {
+                    completion(MCPProtocol.content(refusal, failed: true)); return
+                }
                 // In the named space's profile, else the one in front (or, with only some profiles open to agents, the
                 // first space whose profile is).
                 let found = space(named: arguments["space"] as? String, window: window.windowID)
@@ -736,7 +738,7 @@ final class MCPServer {
                     let value = try await cdp.call("Runtime.evaluate", ["expression": expression, "returnByValue": true, "awaitPromise": true, "timeout": 10000], timeout: 15, cleanup: true)
                     result = try MCPCDP.content(value)
                 } else {
-                    result = try await page.run(name, arguments: arguments, cdp: cdp)
+                    result = try await page.run(name, arguments: arguments, cdp: cdp, allowsScripts: allowsScripts)
                 }
                 completion(result)
             } catch {
@@ -835,7 +837,8 @@ final class MCPServer {
         let id = (arguments["tabId"] as? String).flatMap(UUID.init(uuidString:))
         // A call on a tab of a profile closed to agents is refused: no face, card or pill for it (Discussion #1183).
         if let id, profileAccess.isLimited, !allowsTab(id, owner: session, app: app) { return }
-        if let id, agentTabs[id] == nil, app.store.mcpTab(id) != nil { noteWorking(id, session: session) }
+        // Its windowless pages too, for their card (Discussion #1123): they have no row for the face.
+        if let id, agentTabs[id] != nil || app.store.mcpTab(id) != nil { noteWorking(id, session: session) }
         guard !MCPProtocol.readTools.contains(tool), !Self.quietTools.contains(tool), tool != "page_snapshot" else { return }
         guard let window = id.flatMap({ tab in app.mainWindows.first { !$0.isIncognito && $0.browsers.runtime(for: tab) != nil } })
                 ?? app.mainWindows.first(where: { $0.windowID == app.store.lastNormalWindowID && !$0.isIncognito }) else { return }
@@ -927,12 +930,15 @@ final class MCPServer {
     /// What each tab's card says (Settings ▸ Agents ▸ Agent card in the sidebar), while its face shows.
     @ObservationIgnored private var cards: [UUID: MCPAgentPresence.AgentCard] = [:]
 
-    /// Every window's sidebar gets the cards of the tabs it has, and the agents' names for the space's face.
+    /// Every window's sidebar gets the cards of the tabs it has, and of the agents' windowless pages, which are in no
+    /// window (MCPAgentPresence.windowCards, Discussion #1123), and the agents' names for the space's face.
     private func showCards() {
         cards = cards.filter { working[$0.key] != nil }
+        let windowless = Set(agentTabs.keys)
         for window in app?.mainWindows ?? [] {
-            let mine = cards.values.filter { window.browsers.runtime(for: $0.tab) != nil || app?.store.item($0.tab) != nil }
-                .sorted { $0.at < $1.at }
+            let mine = MCPAgentPresence.windowCards(Array(cards.values), windowHas: { [app] tab in
+                window.browsers.runtime(for: tab) != nil || app?.store.item(tab) != nil
+            }, windowless: windowless, privateWindow: window.isIncognito)
             if window.sidebarUI.agentCards != mine { window.sidebarUI.agentCards = mine }
             let names = working.compactMapValues { agentNames[$0.session] }
             if window.sidebarUI.agentNames != names { window.sidebarUI.agentNames = names }
@@ -949,7 +955,7 @@ final class MCPServer {
     private func showWorking() {
         let now = Date()
         working = working.filter { $0.value.until > now }
-        let ids = Set(working.keys)
+        let ids = MCPAgentPresence.faceTabs(working: Set(working.keys), windowless: Set(agentTabs.keys))
         var changed = false
         for window in app?.mainWindows ?? [] where window.sidebarUI.agentTabIDs != ids { window.sidebarUI.agentTabIDs = ids; changed = true }
         if changed { CraLog.note("mcp faces: \(ids.count) tab\(ids.count == 1 ? "" : "s")") }
@@ -969,6 +975,32 @@ final class MCPServer {
         stoppedSessions.insert(session)
         stopWorking(session: session)
         shutdown(client, SHUT_RDWR)
+    }
+
+    /// Whether `tab` is an agent's windowless page (tab_open windowless=true): its card has no page to open.
+    func isWindowless(_ tab: UUID) -> Bool { agentTabs[tab] != nil }
+
+    /// Take Over from a windowless page's card (Discussion #1123): its agent stops, as from its pill. A scenario's agent
+    /// has no connection, so only its marks go.
+    func takeOver(windowless tab: UUID) {
+        guard let session = working[tab]?.session else { return }
+        CraLog.note("agent card: took over")
+        if connections[session] != nil { stopFromPill(session: session) } else { stopWorking(session: session) }
+    }
+
+    /// cra://debug?mcpStep=<tool>&windowless=<url>: a step of a test agent in a windowless page of its own at `url`,
+    /// opened at its first step, as tab_open windowless=true opens one (Discussion #1123).
+    @ObservationIgnored private var debugWindowless: [String: UUID] = [:]
+    func debugWindowlessStep(tool: String, url: String, agent: String = "Test agent") {
+        guard let app else { return }
+        let session = debugSessions[agent] ?? UUID()
+        debugSessions[agent] = session
+        let id = debugWindowless[url] ?? UUID()
+        if debugWindowless[url] == nil {
+            debugWindowless[url] = id
+            agentTabs[id] = (session, CraBrowser(agentURL: url, profilePath: app.store.spaceOrder.first.flatMap { app.store.profilePath(space: $0) }))
+        }
+        noteActivity(agent: agent, session: session, tool: tool, arguments: ["tabId": id.uuidString])
     }
 
     /// cra://debug?mcpStop=1: the latest pill's Stop.
@@ -1091,7 +1123,8 @@ final class MCPServer {
             completion(MCPProtocol.content("tabIds must be tabs from tabs_list that aren't in a split.", failed: true)); return
         }
         let name = String((arguments["name"] as! String).trimmingCharacters(in: .whitespacesAndNewlines).prefix(200))
-        let folder = app.store.createFolder(named: name.isEmpty ? "New Folder" : name, in: space.pinnedContainerID)
+        let folder = app.store.createFolder(named: name.isEmpty ? TabGroupEdits.newName(cards: app.store.settings.folderCards) : name,
+                                            in: space.pinnedContainerID)
         for id in ids {
             if app.store.spaceID(ofItem: id) != found.id { app.store.moveTab(id, toSpace: found.id) }
             app.store.moveItem(id, to: folder.id, index: nil)

@@ -21,6 +21,8 @@ extension BrowserViewController {
             reader.alpha = 0
             self.pageContainer.insertSubview(reader, belowSubview: self.pageDim)
             self.readerView = reader
+            // Where no band shows, the bar and the time take Reader's colours while it is up.
+            self.updateStatusBand()
             UIView.animate(withDuration: 0.22) { reader.alpha = 1 }
         }
     }
@@ -28,6 +30,7 @@ extension BrowserViewController {
     func closeReader() {
         guard let reader = readerView else { return }
         readerView = nil
+        updateStatusBand()
         UIView.animate(withDuration: 0.18) { reader.alpha = 0 } completion: { _ in reader.removeFromSuperview() }
     }
 
@@ -92,11 +95,14 @@ extension BrowserViewController {
             }
             Article.extract(from: page.webView) { article in
                 Task { @MainActor in
-                    let answer = await Summarizer.summarize(title: article?.title ?? model.title, text: article?.text ?? "")
+                    let result = await Summarizer.summarize(title: article?.title ?? model.title, text: article?.text ?? "")
                     withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
-                        model.state = answer.map(SummaryModel.State.done) ?? .failed
+                        switch result {
+                        case .success(let answer): model.state = .done(answer)
+                        case .failure(let failure): model.state = .failed(failure)
+                        }
                     }
-                    if answer != nil { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+                    if case .success = result { UINotificationFeedbackGenerator().notificationOccurred(.success) }
                 }
             }
         }

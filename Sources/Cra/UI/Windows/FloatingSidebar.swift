@@ -18,6 +18,8 @@ final class FloatingSidebarController {
     /// Nothing may send the sidebar away on its own (requestAutomaticHide): a folder's preview beside it
     /// still belongs to it, or the window has no tab (SidebarPresentation.mayRetract, GitHub #483).
     var staysShown: () -> Bool = { false }
+    /// Settings ▸ General ▸ "Floating sidebar outline" (#1277): whether the panel draws its edge line at all.
+    var outline: () -> Bool = { true }
     /// Out whatever the pointer does, for a scenario on screen (cra://debug?floatingSidebar=hold), where
     /// the real pointer is somewhere else and the poll would send the sidebar away.
     var heldOut = false
@@ -60,6 +62,8 @@ final class FloatingSidebarController {
     private var offEdge = FloatingSidebarOffEdge()
     /// The clock the wait runs on; the tests stand one in.
     var now: () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }
+    /// The strip's wait (`FloatingSidebarGeometry.revealWait`): Arc's, or none when the setting says so (#1229).
+    var revealWait: () -> TimeInterval = { FloatingSidebarGeometry.revealDwell }
     /// The mouse buttons held now (a held button keeps the sidebar out, as for a drag). Tests set it: the real one is
     /// whatever another app or test on the Mac is pressing.
     var pressedMouseButtons: () -> Int = { NSEvent.pressedMouseButtons }
@@ -98,6 +102,7 @@ final class FloatingSidebarController {
 
     deinit {
         poll?.invalidate()
+        dwellEnd?.invalidate()
         backgroundMonitors.forEach(NSEvent.removeMonitor)
         activation.forEach(NotificationCenter.default.removeObserver)
         panelMoves.forEach(NotificationCenter.default.removeObserver)
@@ -105,6 +110,9 @@ final class FloatingSidebarController {
     }
 
     private var poll: Timer?
+    /// One look at the pointer when the strip's wait is over (#1229).
+    private var dwellEnd: Timer?
+    private var dwellEndDue: TimeInterval?
     private var backgroundMonitors: [Any] = []
     private var activation: [NSObjectProtocol] = []
     /// Either panel moved or resized while on the window: the shadow and the window's outline follow (#550).
@@ -222,7 +230,11 @@ final class FloatingSidebarController {
                       isOverWindow: pointerHitsWindow(at: screenPoint))
     }
 
+    /// Whether the pointer at a screen point is over this window; the tests stand one in for a window off every screen.
+    var pointerOverWindow: ((CGPoint) -> Bool)?
+
     private func pointerHitsWindow(at screenPoint: CGPoint) -> Bool {
+        if let pointerOverWindow { return pointerOverWindow(screenPoint) }
         // AppKit accounts for windows of other apps and panels that let clicks through.
         let number = NSWindow.windowNumber(at: screenPoint, belowWindowWithWindowNumber: 0)
         return owns(NSApp.window(withWindowNumber: number))
@@ -247,6 +259,7 @@ final class FloatingSidebarController {
                 offEdge.reset()
                 off = .away
             }
+            dwell.wait = revealWait()
             let stripOver = dwell.sample(inStrip: inStrip, at: t)
             wait(atEdge: inStrip || off != .away, over: stripOver || off == .reveal,
                  why: stripOver ? "the edge strip" : "past the window's edge", at: p)
@@ -313,6 +326,23 @@ final class FloatingSidebarController {
     /// Scenarios (`cra://debug?floatingSidebar=restPointer`, #635): the pointer, in screen points, rests where it was then,
     /// whatever the Mac's own mouse does, so a hand on it during a run doesn't stand in for the move a scenario means.
     var debugRestingPointer: CGPoint?
+
+    /// The pointer arrives in the edge strip and rests there, as a hand that pushes it to the edge (#1229): one look
+    /// now, as its last move would bring, then nothing but the timer. The window counts as uncovered there, whatever
+    /// other app is in front during a scenario (the tests cover a covered edge, #82). Returns whether the window
+    /// server put this window under that point.
+    @discardableResult
+    func debugRestAtEdge() -> Bool {
+        let b = shell.bounds
+        let p = CGPoint(x: side == .left ? b.minX + 2 : b.maxX - 2, y: b.midY)
+        let screenPoint = window.convertPoint(toScreen: shell.convert(p, to: nil))
+        pointerOverWindow = nil
+        let uncovered = pointerHitsWindow(at: screenPoint)
+        pointerOverWindow = { _ in true }
+        debugRestingPointer = screenPoint
+        pointerMoved()
+        return uncovered
+    }
     /// Where the pointer is, in screen points: the Mac's, or the one a scenario rests (`debugRestingPointer`).
     private var mouseLocation: CGPoint { debugRestingPointer ?? NSEvent.mouseLocation }
     /// Where the pointer is for the sidebar's decisions (a ⌃Space reveal's hold, #1094).
@@ -437,6 +467,7 @@ final class FloatingSidebarController {
     /// reveal, it held the first frame back ~90 ms. Leaving before the wait is over puts it back.
     func edgeSample(inStrip: Bool) {
         // The wait runs from the sample, not from after the staging: that takes ~90 ms on the main thread.
+        dwell.wait = revealWait()
         wait(atEdge: inStrip, over: dwell.sample(inStrip: inStrip, at: now()), why: "the edge strip", at: pointerInShell)
     }
 
@@ -446,7 +477,35 @@ final class FloatingSidebarController {
         waitingAtEdge = atEdge && !over
         if atEdge, !shell.sidebarDetached { stage() }
         if !atEdge, staged { unstage() }
-        if over { show(why: "\(why), pointer at \(Int(p.x)),\(Int(p.y))") }
+        if over {
+            // How long the strip's wait took, for cra.log: 0.1 s and a hair, not the timer's next look (#1229).
+            let waited = dwell.since.map { ", waited \(Int(((now() - $0) * 1000).rounded())) ms" } ?? ""
+            show(why: "\(why), pointer at \(Int(p.x)),\(Int(p.y))\(waited)")
+        }
+        lookWhenTheWaitEnds()
+    }
+
+    /// The strip's wait ends between two of the timer's looks, up to ~43 ms before the next with its tolerance, and a
+    /// pointer resting in the strip sends nothing in between: look once when it ends, as Arc reacts (#1229).
+    private func lookWhenTheWaitEnds() {
+        guard !activation.isEmpty, waitingAtEdge, let due = dwell.due else {
+            dwellEnd?.invalidate()
+            dwellEnd = nil
+            return
+        }
+        if let dwellEnd, dwellEnd.isValid, dwellEndDue == due { return }
+        dwellEnd?.invalidate()
+        // A millisecond over, as the timer's clock and `now` aren't the same clock.
+        let t = Timer(timeInterval: max(0, due - now()) + 0.001, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.dwellEnd = nil
+                self?.pointerMoved()
+            }
+        }
+        t.tolerance = 0
+        RunLoop.main.add(t, forMode: .common)
+        dwellEnd = t
+        dwellEndDue = due
     }
 
     /// Whether the sidebar waits in its panel, tucked away, for the pointer's wait to end.
@@ -456,7 +515,10 @@ final class FloatingSidebarController {
     /// pointer that comes to rest still finishes its wait, staged or not: back at the edge while a hide
     /// still slides, the panel is still out and nothing stages (#936 review).
     private var waitingAtEdge = false {
-        didSet { if waitingAtEdge != oldValue { refreshPointerTracking() } }
+        didSet {
+            if waitingAtEdge != oldValue { refreshPointerTracking() }
+            if !waitingAtEdge, dwellEnd != nil { lookWhenTheWaitEnds() }
+        }
     }
 
     /// The app's key window (nil while Cra is inactive); the tests stand one in.
@@ -657,6 +719,7 @@ final class FloatingSidebarController {
             s.order(.above, relativeTo: window.windowNumber)
         }
         p.order(.above, relativeTo: s.windowNumber)
+        trafficLights?.adopt()
     }
 
     /// The shadow's panel and the sidebar's, bottom first, while they are on the window.
@@ -700,6 +763,10 @@ final class FloatingSidebarController {
         let content = NSView(frame: p.contentRect(forFrameRect: p.frame))
         content.wantsLayer = true
         p.contentView = content
+        // Square, as the browser window's outline clips it (clipToWindow). A titled panel is cut to macOS's own window
+        // radius, 16 pt on macOS 26, and where the panel ends at the sidebar's edge that cut off the sidebar's 12 pt
+        // corners there, with the outline Arc draws in them (ikoshura on #1219).
+        ChromiumWindowCorners.setSquare(true, for: p)
         slider.wantsLayer = true
         slider.layer?.cornerRadius = cornerRadius
         slider.layer?.cornerCurve = .continuous
@@ -778,11 +845,35 @@ final class FloatingSidebarController {
         let amount = pal.glass ? Self.glassLift(dark: dark)
             : SidebarBackdrop.floatingLift(dark: dark, reduceTransparency: reduce, lift: t.liftActive)
         lift.layer?.backgroundColor = NSColor(white: 1, alpha: amount).cgColor
-        let line = "\(dark ? "dark" : "light") material, lift \(String(format: "%.2f", amount)), text \(pal.isDark ? "light" : "dark")"
+        // Arc's outline just inside the dark panel's edge (#1219). A layer's border draws over its sublayers, so it
+        // stays on top of the material, the lift and the theme, and follows the rounded corners.
+        let edge = SidebarBackdrop.floatingEdgeAlpha(dark: dark, enabled: outline())
+        slider.layer?.borderWidth = edge > 0 ? SidebarBackdrop.floatingEdgeWidth : 0
+        slider.layer?.borderColor = NSColor(white: 1, alpha: edge).cgColor
+        let line = "\(dark ? "dark" : "light") material, lift \(String(format: "%.2f", amount)), "
+            + "text \(pal.isDark ? "light" : "dark"), edge \(outlineReadout)"
         if line != loggedBackdrop {
             loggedBackdrop = line
             CraLog.note("floating sidebar backdrop: " + line)
         }
+    }
+    /// The line the panel's layer draws at its edge, read back from the layer (#1219): "none", or its width and
+    /// white's alpha, e.g. "1@0.30".
+    var outlineReadout: String {
+        guard let l = slider.layer, l.borderWidth > 0, let c = l.borderColor else { return "none" }
+        return "\(Int(l.borderWidth))@\(String(format: "%.2f", c.alpha))"
+    }
+    /// cra://debug?floatingSidebar=corners (#1219): "panel=<pt> sidebar=<pt> edge=<w@alpha|none>", the radius macOS cuts the
+    /// panel's window to, as its frame view reports it, the sidebar's own corner radius, and the outline it draws.
+    var cornersReadout: String {
+        guard let p = panel, let frameView = p.contentView?.superview else { return "no panel" }
+        typealias RadiusIMP = @convention(c) (AnyObject, Selector) -> CGFloat
+        let sel = NSSelectorFromString("_cornerRadius")
+        let panelRadius = class_getInstanceMethod(type(of: frameView), sel).map {
+            unsafeBitCast(method_getImplementation($0), to: RadiusIMP.self)(frameView, sel)
+        }
+        return "panel=\(panelRadius.map { String(format: "%.0f", $0) } ?? BrowserLocalization.text("unknown")) sidebar="
+            + String(format: "%.0f", slider.layer?.cornerRadius ?? 0) + " edge=\(outlineReadout)"
     }
     /// The last backdrop cra.log heard of (#1144).
     private var loggedBackdrop = ""
@@ -869,6 +960,7 @@ final class FloatingSidebarController {
         // did nothing after the sidebar had been out once (#1175). There its buttons are hidden, so it only rides along.
         p.collectionBehavior = Self.collection(p.collectionBehavior, role: TrafficLightLayout.floatingPanelRole(windowFullScreen: windowFullScreen()))
         if let lights = trafficLights {
+            lights.adopt()
             lights.align(in: slider.bounds)
             lights.isHidden = windowFullScreen()
             slider.addSubview(lights, positioned: .above, relativeTo: host)
@@ -966,6 +1058,32 @@ final class FloatingSidebarController {
         return "none"
     }
 
+    /// The panel's own buttons while the sidebar is out (#1205): each "hidden" or its alpha, "+" while it is still in
+    /// the sidebar's row and "!" once AppKit took it back into the panel's title bar; then the close button's centre
+    /// from the sidebar's top left, in points. "none" while the sidebar isn't out.
+    var lightsReadout: String {
+        guard isShown, let p = panel, let lights = trafficLights else { return "none" }
+        let buttons = [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton].compactMap { p.standardWindowButton($0) }
+        let states = buttons.map { b in
+            (b.isHiddenOrHasHiddenAncestor ? "hidden" : String(format: "%.1f", b.alphaValue)) + (b.superview === lights ? "+" : "!")
+        }
+        guard let close = buttons.first, let holder = close.window else { return states.joined(separator: ",") }
+        let c = holder.convertToScreen(close.convert(close.bounds, to: nil))
+        let s = p.convertToScreen(slider.convert(slider.bounds, to: nil))
+        return states.joined(separator: ",") + String(format: "@%.0f,%.0f", c.midX - s.minX, s.maxY - c.midY)
+    }
+
+    /// The browser window's own close button seen from the sidebar that is out (#1205): its centre from the sidebar's
+    /// top left in points, the window that holds it (full screen moves it into a title bar window of its own) and
+    /// whether that window is on screen. "none" while the sidebar isn't out.
+    var windowLightsReadout: String {
+        guard isShown, let p = panel, let close = window.standardWindowButton(.closeButton), let holder = close.window else { return "none" }
+        let c = holder.convertToScreen(close.convert(close.bounds, to: nil))
+        let s = p.convertToScreen(slider.convert(slider.bounds, to: nil))
+        return String(format: "%.0f,%.0f/%@/%@", c.midX - s.minX, s.maxY - c.midY, String(describing: type(of: holder)),
+                      holder.isVisible && holder.occlusionState.contains(.visible) ? "shown" : "unseen")
+    }
+
     /// For `cra://debug?windowState`: where the shadow's body lies against the sidebar on screen, its left,
     /// bottom, right and top edges' distance from the sidebar's (`0,0,0,0` under it), then how far below the
     /// window's top the sidebar rests and its corner radius, e.g. `0,0,0,0 top 5 r12` (#550); `-` while it is in.
@@ -1019,6 +1137,8 @@ final class FloatingTrafficLights: NSView {
     var willAct: () -> Void = {}
 
     private var buttonFrame = NSRect.zero
+    /// Each button with its place in the group and its action, to put it back when AppKit takes it (`adopt`).
+    private var places: [(button: NSButton, origin: NSPoint, action: Selector)] = []
 
     init(panel: NSPanel, browserWindow: NSWindow) {
         self.browserWindow = browserWindow
@@ -1041,8 +1161,23 @@ final class FloatingTrafficLights: NSView {
             addSubview(button)
             button.target = self
             button.action = action
+            places.append((button, button.frame.origin, action))
         }
         autoresizingMask = [.maxXMargin, .minYMargin]
+    }
+
+    /// Puts back into the sidebar's row any button AppKit took into the panel's own title bar. A change to the panel's
+    /// collection behaviour (its full-screen role, #1175) makes AppKit lay its title bar out again with the buttons in
+    /// it: there they showed over the sidebar's top row in full screen, where this row is hidden (GitHub #1205), and at
+    /// AppKit's place instead of this row's in a window after that. Each acts on the browser window again, as AppKit's
+    /// title bar may have pointed it back at the panel.
+    func adopt() {
+        for (button, origin, action) in places where button.superview !== self {
+            addSubview(button)
+            button.setFrameOrigin(origin)
+            button.target = self
+            button.action = action
+        }
     }
 
     required init?(coder: NSCoder) { fatalError() }

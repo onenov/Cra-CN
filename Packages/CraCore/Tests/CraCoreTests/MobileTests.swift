@@ -106,6 +106,20 @@ struct MobileChromeTests {
         #expect(incognito >= MobileSearchSheet.incognitoTrailingInset + 28 + MobileSearchSheet.incognitoLabelGap + 52)
     }
 
+    /// While the field is empty its text area stops short of the mic, so a right-to-left keyboard's
+    /// "Search..." and caret, at the right end, sit left of the mic and the incognito mask rather
+    /// than on them. Once typed, the clear button's 49 pt again.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1243"))
+    func theEmptyFieldsTextStopsShortOfTheMic() {
+        let field = CGRect(x: 0, y: 0, width: 360, height: 48)
+        let mic = MobileSearchSheet.micFrame(field: field)
+        let reserve = MobileSearchSheet.textTrailingReserve(incognitoWordWidth: nil, maskWidth: 28, micShown: true)
+        let textEnd = field.maxX - reserve
+        #expect(textEnd <= mic.midX - MobileSearchSheet.micGlyphHalfWidth - MobileSearchSheet.micTextGap)
+        #expect(textEnd < MobileSearchSheet.incognitoToggleFrame(field: field).minX)
+        #expect(MobileSearchSheet.textTrailingReserve(incognitoWordWidth: nil, maskWidth: 28, micShown: false) == 49)
+    }
+
     /// A drawer pulled up and let go heads for its open place at once instead of waiting where the
     /// finger left it for the keyboard, which froze it for a moment after a flick.
     @Test func aDrawerLetGoHeadsForItsPlaceBeforeTheKeyboardComes() {
@@ -1197,6 +1211,29 @@ struct MobileTabCarouselTests {
         #expect(MobileTabCarousel.restingIndex(position: 2.05, velocity: -400, start: 2, count: 5, in: screen) == 3)
     }
 
+    /// A fast flick from a third of the way in carries 5–6 cards in Arc Search; Cra's coasted
+    /// a tenth of a second at any speed, so it took a long drag from the edge to get there. Up to
+    /// the recording's hardest flick a flick still moves one card.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1218"))
+    func aFastFlickCarriesSeveralCards() {
+        let phone = CGSize(width: 393, height: 852)
+        // From a third of the way between cards 9 and 8 of twelve, towards older tabs.
+        for (speed, least, most) in [(CGFloat(3500), 4, 5), (4000, 5, 6), (5000, 6, 8)] {
+            let index = MobileTabCarousel.restingIndex(position: 8.67, velocity: speed, start: 9, count: 12, in: phone)
+            #expect((least...most).contains(9 - index), "\(speed) pt/s carried \(9 - index) cards")
+        }
+        #expect(MobileTabCarousel.restingIndex(position: 8.67, velocity: 1970, start: 9, count: 12, in: phone) == 8)
+        #expect(MobileTabCarousel.flickReach(speed: -4000) == MobileTabCarousel.flickReach(speed: 4000))
+        // The row starts its coast at the finger's speed and slows into the card without passing it.
+        let pitch = MobileTabCarousel.pitch(in: phone)
+        let from: CGFloat = 8.67, velocity = -4000 / pitch
+        let index = MobileTabCarousel.restingIndex(position: from, velocity: 4000, start: 9, count: 12, in: phone)
+        let coast = MobileTabCarousel.Settle(from: from, velocity: velocity, target: CGFloat(index))
+        let dt = 0.0001
+        #expect(abs((coast.position(after: dt) - from) / dt - velocity) < 0.01, "it starts at the finger's speed")
+        #expect(stride(from: 0.0, to: 4, by: 1.0 / 60).allSatisfy { coast.position(after: $0) >= coast.target })
+    }
+
     /// Let go, Arc Search's row keeps the finger's speed and slows into the card's place by the
     /// same share every frame, never passing it (Pri's recording, 25 Nov 2026, 60 fps). Cra's
     /// stopped dead and started again on a spring from standstill.
@@ -1228,6 +1265,22 @@ struct MobileTabCarouselTests {
         #expect(MobileTabCarousel.closes(translation: -40, velocity: -900))
         #expect(!MobileTabCarousel.closes(translation: -40, velocity: -100))
         #expect(!MobileTabCarousel.closes(translation: 200, velocity: 900))
+    }
+
+    /// A card thrown up leaves at the swipe's own speed and doesn't fade, as Arc Search's: Cra flew every card off in
+    /// 0.28 s from a standstill, easing in and fading, so a fast swipe looked slow (#1218). A slow let-go past the
+    /// distance still leaves briskly.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1218"))
+    func aThrownCardLeavesAtTheSwipesSpeed() {
+        for velocity: CGFloat in [-1500, -3000, -6000] {
+            let duration = MobileTabCarousel.throwDuration(travel: 800, velocity: velocity)
+            #expect(abs(800 / CGFloat(duration) + velocity) < 1, "at \(velocity) pt/s")
+        }
+        #expect(MobileTabCarousel.throwDuration(travel: 800, velocity: -6000) < 0.28, "a fast swipe beats the old 0.28 s")
+        // Let go slowly after dragging it 120 pt or more: the slowest throw.
+        #expect(abs(800 / CGFloat(MobileTabCarousel.throwDuration(travel: 800, velocity: -100)) - MobileTabCarousel.slowestThrow) < 1)
+        #expect(MobileTabCarousel.throwDuration(travel: 800, velocity: 300) > 0, "a card let go moving down still leaves")
+        #expect(!MobileTabCarousel.thrownCardFades)
     }
 }
 
@@ -1714,6 +1767,49 @@ struct MobileSummaryTests {
         #expect(MobileSummary.Answer(overview: " ", sections: []).cleaned == nil)
         #expect(MobileSummary.fakeAnswer(title: "T", text: "One. Two. Three.").sections.map(\.body) == ["Two.", "Three."])
     }
+
+    /// The model refused a CNN Lite politics story ("May contain sensitive content"); asked again for plain
+    /// text under Apple's permissive guardrails it wrote one. Its overview and sections are read back from it.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1294")) func aPlainTextSummaryIsReadBackIntoItsSections() {
+        #expect(MobileSummary.plainInstructions.contains("## "))
+        let plain = """
+        Schumer will retire in 2028.
+        He spoke in New York.
+
+        ## The Decision
+        He chose his own time.
+
+        **Who Comes Next**
+        Schatz is seen as his successor.
+        More may run.
+
+        ### Empty
+
+        """
+        #expect(MobileSummary.answer(fromPlainText: plain) == MobileSummary.Answer(overview: "Schumer will retire in 2028. He spoke in New York.", sections: [
+            .init(title: "The Decision", body: "He chose his own time."),
+            .init(title: "Who Comes Next", body: "Schatz is seen as his successor. More may run."),
+        ]))
+        // No titles at all (measured: the permissive model wrote three paragraphs): the text is the overview.
+        #expect(MobileSummary.answer(fromPlainText: "First part.\n\nSecond part.") == MobileSummary.Answer(overview: "First part.\n\nSecond part.", sections: []))
+        #expect(MobileSummary.answer(fromPlainText: " \n ") == nil)
+        // A title over the opening paragraph too (measured on the CNN story): that paragraph is the overview.
+        #expect(MobileSummary.answer(fromPlainText: "## Schumer to retire\n\nHe retires in 2028.\n\n## Legacy\nMany laws.")
+            == MobileSummary.Answer(overview: "He retires in 2028.", sections: [.init(title: "Legacy", body: "Many laws.")]))
+        // The fake model's plain answer reads back as its typed one, for the UI test.
+        let page = "About Pizza. Dough rests. Ovens are hot. Naples has rules."
+        #expect(MobileSummary.answer(fromPlainText: MobileSummary.fakePlainText(title: "About Pizza", text: page))
+            == MobileSummary.fakeAnswer(title: "About Pizza", text: page).cleaned)
+    }
+
+    /// "Too little text" only when the page has too little text: a refusal said it on a 6,762-character article.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1294")) func onlyAShortPageIsCalledTooShort() {
+        let article = String(repeating: "Words about a thing. ", count: 20)
+        #expect(MobileSummary.Failure(text: "Sign in") == .tooLittleText)
+        #expect(MobileSummary.Failure(text: article) == .notWritten)
+        #expect(MobileSummary.Failure.tooLittleText.message == "This page has too little text to summarize.")
+        #expect(MobileSummary.Failure.notWritten.message == "Apple Intelligence couldn't summarize this page.")
+    }
 }
 
 struct MobileBrowseForMeTests {
@@ -2009,6 +2105,33 @@ struct MobileFavoritesTests {
         let saved = try JSONEncoder().encode(favorites)
         #expect(try JSONDecoder().decode(MobileFavorites.self, from: saved) == favorites)
         #expect(try JSONDecoder().decode(MobileFavorites.self, from: Data("{}".utf8)).sites.isEmpty)
+    }
+
+    /// One site is pinned once, whatever its scheme, "www.", host case, trailing slash or fragment: the same page the
+    /// drawer switches to an open tab for (`MobileSuggestions.pageKey`). Each copy was pinned again, listed in the
+    /// drawer, and needed its own swipe to go.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1212")) func aSiteIsPinnedOnceWhateverItsSpelling() {
+        var favorites = MobileFavorites()
+        favorites.toggle(url: "https://example.com/", title: "Example")
+        for same in ["https://www.example.com/", "http://example.com", "https://EXAMPLE.com/", "https://example.com/#top"] {
+            #expect(favorites.contains(same), "\(same)")
+        }
+        #expect(!favorites.contains("https://example.com/other"))
+        #expect(!favorites.contains("https://example.com/?q=1"))
+        #expect(!favorites.contains("https://sub.example.com/"))
+        // Pin pressed on another spelling unpins the site.
+        let stillPinned = favorites.toggle(url: "https://www.example.com/", title: "Example")
+        #expect(!stillPinned)
+        #expect(favorites.shown().isEmpty)
+        // Another port is another site: two apps on one machine.
+        favorites.toggle(url: "http://localhost:3000/", title: "App")
+        #expect(favorites.contains("http://LOCALHOST:3000"))
+        #expect(!favorites.contains("http://localhost:8080/"))
+        #expect(favorites.contains("https://localhost:3000/"))
+        // A page that isn't on the web keeps its own address as its key.
+        favorites.toggle(url: "file:///tmp/a.html", title: "A")
+        #expect(favorites.contains("file:///tmp/a.html"))
+        #expect(!favorites.contains("file:///tmp/b.html"))
     }
 }
 
@@ -2419,6 +2542,30 @@ struct MobileDownloadsTests {
         #expect(!exceptions.allows("www.self-signed.example"), "a subdomain is another host")
         exceptions.allow("self-signed.example")
         #expect(exceptions.hosts == ["self-signed.example"])
+    }
+
+    /// Continue Anyway in a private tab trusts the host in that tab alone, never in a normal tab; a normal tab's choice
+    /// isn't a private tab's either. Both went in one list for the whole app.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1210"))
+    func aPrivateTabsCertificateExceptionStaysInIt() {
+        var app = MobileCertificateExceptions()
+        var privateTab = MobileCertificateExceptions(), otherPrivateTab = MobileCertificateExceptions()
+        func list(incognito: Bool) -> MobileCertificateExceptions.Keeper { MobileCertificateExceptions.keeper(incognito: incognito) }
+        #expect(list(incognito: false) == .app)
+        #expect(list(incognito: true) == .tab)
+        func allows(_ host: String, _ tab: MobileCertificateExceptions, incognito: Bool) -> Bool {
+            (list(incognito: incognito) == .app ? app : tab).allows(host)
+        }
+        func allow(_ host: String, _ tab: inout MobileCertificateExceptions, incognito: Bool) {
+            if list(incognito: incognito) == .app { app.allow(host) } else { tab.allow(host) }
+        }
+        allow("self-signed.badssl.com", &privateTab, incognito: true)
+        #expect(allows("self-signed.badssl.com", privateTab, incognito: true))
+        #expect(!allows("self-signed.badssl.com", privateTab, incognito: false), "a normal tab still warns")
+        #expect(!allows("self-signed.badssl.com", otherPrivateTab, incognito: true), "another private tab still warns")
+        allow("expired.badssl.com", &privateTab, incognito: false)
+        #expect(!allows("expired.badssl.com", privateTab, incognito: true), "a normal tab's choice isn't a private tab's")
+        #expect(allows("expired.badssl.com", otherPrivateTab, incognito: false))
     }
 }
 
@@ -3034,6 +3181,16 @@ struct MobileRecentTabsTests {
         #expect(rows.map(\.title) == ["New pin", "Old pin", "Never used", "Also never", "Closed", "Closed earlier"])
         #expect(rows.prefix(4).allSatisfy { $0.source == .mac })
         #expect(rows[4].source == .closed(archived[1].id))
+    }
+
+    /// A page open only in a private tab doesn't hide the same closed normal tab: a private tab is a world apart, and
+    /// the closed tab would come back from nowhere else; the gap would also hint at what is open in private.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1213")) func aPrivateTabDoesNotHideAClosedTab() {
+        let open = [Self.tab("https://page.example", "Private", 30, incognito: true), Self.tab("https://normal.example", "Normal", 31)]
+        let archived = [Self.tab("https://page.example", "Closed", 6), Self.tab("https://normal.example", "Closed normal", 5)]
+        let rows = MobileRecentTabs.rows(open: open, archived: archived, mac: nil, limit: 10)
+        #expect(rows.map(\.title) == ["Closed"])
+        #expect(rows.first?.source == .closed(archived[0].id))
     }
 
     /// Enough pinned tabs fill the list on their own (Arc Search with five or six of them showed only those).

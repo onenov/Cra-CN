@@ -9,6 +9,7 @@ struct ShortcutsPane: View {
     let nav: SettingsNavigation
     let actions: SettingsActions
     @Environment(KeyBindingRegistry.self) private var bindings
+    @Environment(SidebarStore.self) private var store
     @State private var query = ""
     @State private var selectedID: String?
 
@@ -62,7 +63,12 @@ struct ShortcutsPane: View {
 
     /// Every action but Help's, by name; the ones the user changed first, as Arc's "Customized Shortcuts".
     private var visible: [(title: String, actions: [KeyAction])] {
-        let all = bindings.actions.filter { $0.section != .help && ShortcutSearch.matches(query, name: $0.name, shortcuts: $0.shortcuts) }
+        // The commands of cards only while Open folders on cards is on (TabGroupEdits.offers).
+        let cards = store.settings.folderCards
+        let all = bindings.actions.filter {
+            $0.section != .help && TabGroupEdits.offers(action: $0.id, cards: cards)
+                && ShortcutSearch.matches(query, name: $0.name, shortcuts: $0.shortcuts)
+        }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         let customized = all.filter { bindings.isOverridden($0.id) }
         let rest = all.filter { !bindings.isOverridden($0.id) }
@@ -71,7 +77,9 @@ struct ShortcutsPane: View {
 
     private func conflicts(of a: KeyAction) -> [KeyAction] {
         guard let s = a.primary else { return [] }
-        return bindings.actions.filter { $0.id != a.id && $0.shortcuts.contains(s) }
+        // A key shared with a command cards hide while they are off is no conflict (TabGroupEdits.offers).
+        let cards = store.settings.folderCards
+        return bindings.actions.filter { $0.id != a.id && $0.shortcuts.contains(s) && TabGroupEdits.offers(action: $0.id, cards: cards) }
     }
 
     private var list: some View {
@@ -308,6 +316,7 @@ enum ShortcutDescriptions {
         ChatGPTCommandBar.actionID: "Compose a ChatGPT message in the Command Bar.",
         "print": "Print the page.",
         "installApp": BrowserLocalization.text("Make the page an app of its own, with its own window and Dock icon."),
+        "notifyMe": BrowserLocalization.text("Have Cra check the page now and then, and tell you when what you described shows up."),
         "copyURL": "Copy the page’s URL.",
         "copyURLMarkdown": "Copy the page’s title and URL as a Markdown link.",
         "pasteAndGo": "Open the copied link as a new tab, or search the copied text. In a text field it just pastes.",
@@ -316,6 +325,7 @@ enum ShortcutDescriptions {
         "findPrevious": "Jump to the previous match.",
         "toggleSidebar": "Show or hide the sidebar.",
         "toggleToolbar": "Show or hide the toolbar above the page.",
+        "readerMode": BrowserLocalization.text("Show the page’s article alone as clean text, or go back to the page."),
         "stop": "Stop loading the page.",
         "reload": "Reload the page.",
         "hardReload": "Reload the page, ignoring cached content.",
@@ -357,7 +367,10 @@ enum ShortcutDescriptions {
         "favoriteTab": "Add the tab to the favorites grid.",
         "renameTab": "Give the tab a name of your own.",
         "duplicateTab": "Open a copy of the tab.",
+        "newGroupWithTab": BrowserLocalization.text("Put the current tab in a new group in its place, with the group’s name ready to type."),
+        "newTabInGroup": BrowserLocalization.text("Open a new tab at the end of the current tab’s group."),
         "resetTab": "Return a pinned tab to its original URL.",
+        "unloadTab": BrowserLocalization.text("Close the open tab’s page to free memory. The tab stays, and loads again when you open it."),
         "muteTab": "Mute or unmute the tab.",
         "pauseAllMedia": "Pause the audio and video playing in every window, space and profile. Sleeping tabs stay asleep, and nothing starts playing again by itself.",
         "goBack": "Go back a page.",

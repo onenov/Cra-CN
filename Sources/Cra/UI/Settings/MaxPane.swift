@@ -9,13 +9,14 @@ import SwiftUI
 struct MaxPane: View {
     @Environment(SidebarStore.self) private var store
     private var service: TidyTabsService { TidyTabsService.shared }
+    private var notifier: PageWatchNotifier { PageWatchNotifier.shared }
     /// Max's mark in Arc's tile: Apple's, or sparkles before macOS 15.1.
     static var glyph: String { SettingsTab.max.symbol }
 
     var body: some View {
         @Bindable var store = store
         let available = service.status == .available
-        let features = [store.settings.tidyTabs, store.settings.tidyTabTitles, store.settings.tidyDownloads, store.settings.tidyGroupNames, store.settings.fiveSecondPreviews, store.settings.askOnPage, store.settings.instantLinks, store.settings.chatGPTInCommandBar]
+        let features = [store.settings.tidyTabs, store.settings.tidyTabTitles, store.settings.tidyDownloads, store.settings.tidyGroupNames, store.settings.groupEmoji, store.settings.groupAutoColor, store.settings.fiveSecondPreviews, store.settings.askOnPage, store.settings.instantLinks, store.settings.chatGPTInCommandBar, store.settings.notifyMe]
         SettingsScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 MaxBanner()
@@ -38,10 +39,13 @@ struct MaxPane: View {
                                 store.settings.tidyTabTitles = on
                                 store.settings.tidyDownloads = on
                                 store.settings.tidyGroupNames = on
+                                store.settings.groupEmoji = on
+                                store.settings.groupAutoColor = on
                                 store.settings.fiveSecondPreviews = on
                                 store.settings.askOnPage = on
                                 store.settings.instantLinks = on
                                 store.settings.chatGPTInCommandBar = on
+                                store.settings.notifyMe = on
                             }
                             .buttonStyle(.borderedProminent)
                             .tint(MaxMasterSwitch.isEmphasised(features) ? Color(.sRGB, red: 0.2, green: 0.22, blue: 0.98) : .gray)
@@ -88,6 +92,35 @@ struct MaxPane: View {
                     TidyGroupNamesPicture()
                 }
                 SettingsCardDivider()
+                // Cra's own, after Dia, beside Tidy Group Names: a group in Today on Open folders on cards gets an emoji
+                // (GroupEmoji).
+                SettingsSwitchRow(BrowserLocalization.text("Add emoji to new tab groups"),
+                                  detail: BrowserLocalization.text("When a tab group in Today first holds tabs from two or more sites, it gets an emoji picked from its tab titles. Works with Open folders on cards."),
+                                  isOn: $store.settings.groupEmoji, enabled: available) {
+                    GroupEmojiPicture()
+                }
+                SettingsCardDivider()
+                // Cra's own, beside Tidy Group Names: a new group on Open folders on cards gets one of Dia's colors from its
+                // pages (GroupAutoColor).
+                SettingsSwitchRow(BrowserLocalization.text("Add color to new tab groups"),
+                                  detail: BrowserLocalization.text("When a tab group first holds tabs from two or more sites, it gets the group color that best fits its pages’ own colors and titles. Works with Open folders on cards."),
+                                  isOn: $store.settings.groupAutoColor, enabled: available) {
+                    GroupAutoColorPicture()
+                }
+                SettingsCardDivider()
+                // Cra's own, after Safari's: pages checked in the background for what you described.
+                SettingsSwitchRow(BrowserLocalization.text("Notify Me"),
+                                  detail: BrowserLocalization.text("Tell Cra what to look for on a page and it checks in the background and notifies you. Pages load unseen, with your sign-ins. Checks run while Cra is open."),
+                                  isOn: $store.settings.notifyMe, enabled: available) {
+                    NotifyMePicture()
+                } below: {
+                    if store.settings.notifyMe, notifier.permission == .denied {
+                        Text(BrowserLocalization.text("Notifications for Cra are turned off in System Settings, so matches will show in Cra only."))
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                SettingsCardDivider()
                 SettingsSwitchRow(BrowserLocalization.text("5-Second Previews"),
                                   detail: BrowserLocalization.text("Instant summaries appear when you hover over links on certain websites (Google results, X and Hacker News). Or hold Shift while hovering to preview any link."),
                                   isOn: $store.settings.fiveSecondPreviews, enabled: available) {
@@ -103,6 +136,9 @@ struct MaxPane: View {
                 }
                     }
                     .padding(.top, 9)
+                    if store.settings.notifyMe, available {
+                        NotifyMeWatchList().padding(.top, 14)
+                    }
             MaxFooter(status: service.status, instantLinks: store.settings.instantLinks, chatGPT: store.settings.chatGPTInCommandBar) { service.openSystemSettings() }
                 .padding(.top, 14)
                 }
@@ -259,6 +295,65 @@ private struct TidyTabTitlesPicture: View {
     }
 }
 
+/// Add emoji to new tab groups' picture: a group's header on its card, with the emoji it got, on amber.
+private struct GroupEmojiPicture: View {
+    var body: some View {
+        ZStack {
+            Color(red: 0.96, green: 0.76, blue: 0.42)
+            HStack(spacing: 3) {
+                Text("✈️").font(.system(size: 7))
+                Text(BrowserLocalization.text("Weekend in Rome")).font(.system(size: 6, weight: .semibold)).foregroundStyle(Color.black.opacity(0.8))
+                    .lineLimit(1).fixedSize()
+                Image(systemName: "chevron.down").font(.system(size: 4, weight: .black)).foregroundStyle(Color.black.opacity(0.35))
+            }
+            .padding(.horizontal, 5).padding(.vertical, 3)
+            .background(RoundedRectangle(cornerRadius: 3.5, style: .continuous).fill(Color.white))
+        }
+    }
+}
+
+/// Add color to new tab groups' picture: three pages' colors, two blue and one amber, and the group's header in Dia's blue
+/// on its card, on light blue.
+private struct GroupAutoColorPicture: View {
+    private let blue = Color(.displayP3, red: 0x32 / 255, green: 0x77 / 255, blue: 0xAC / 255)
+    var body: some View {
+        ZStack {
+            Color(red: 0.72, green: 0.84, blue: 0.95)
+            HStack(spacing: 4) {
+                HStack(spacing: 1.5) {
+                    ForEach(Array([blue, Color(red: 0.89, green: 0.67, blue: 0.22), blue].enumerated()), id: \.offset) { _, c in
+                        Circle().fill(c).frame(width: 4, height: 4)
+                    }
+                }
+                Text(BrowserLocalization.text("Lisbon Trip")).font(.system(size: 6, weight: .semibold)).foregroundStyle(blue).lineLimit(1).fixedSize()
+                Image(systemName: "chevron.down").font(.system(size: 4, weight: .black)).foregroundStyle(blue)
+            }
+            .padding(.horizontal, 5).padding(.vertical, 3)
+            .background(RoundedRectangle(cornerRadius: 3.5, style: .continuous).fill(Color.white))
+        }
+    }
+}
+
+/// Notify Me's picture: a notification banner with a bell, on amber.
+private struct NotifyMePicture: View {
+    private let ink = Color(red: 0.55, green: 0.36, blue: 0.10)
+    var body: some View {
+        ZStack {
+            Color(red: 0.99, green: 0.80, blue: 0.45)
+            HStack(spacing: 4) {
+                Image(systemName: "bell.badge.fill").font(.system(size: 8)).foregroundStyle(ink)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(BrowserLocalization.text("Price dropped")).font(.system(size: 5.5, weight: .semibold)).foregroundStyle(.black).lineLimit(1).fixedSize()
+                    RoundedRectangle(cornerRadius: 1).fill(Color(white: 0.8)).frame(width: 30, height: 2)
+                }
+            }
+            .padding(.horizontal, 5).padding(.vertical, 4)
+            .frame(width: 70)
+            .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Color.white))
+        }
+    }
+}
+
 /// Tidy Group Names' picture: a folder row, "Group 1" struck through and its new name, with sparkles, on green.
 private struct TidyGroupNamesPicture: View {
     private let ink = Color(red: 0.20, green: 0.42, blue: 0.33)
@@ -268,7 +363,7 @@ private struct TidyGroupNamesPicture: View {
             HStack(spacing: 4) {
                 Image(systemName: "folder.fill").font(.system(size: 6.5)).foregroundStyle(ink)
                 Text(BrowserLocalization.text("Group 1")).font(.system(size: 5.5)).strikethrough().foregroundStyle(ink.opacity(0.55)).fixedSize()
-                Text("Lisbon Trip").font(.system(size: 6, weight: .medium)).foregroundStyle(ink).fixedSize()
+                Text(BrowserLocalization.text("Lisbon Trip")).font(.system(size: 6, weight: .medium)).foregroundStyle(ink).fixedSize()
             }
             .padding(.horizontal, 5).padding(.vertical, 3)
             .background(Capsule().fill(Color.white))

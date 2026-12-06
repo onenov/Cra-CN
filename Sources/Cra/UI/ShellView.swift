@@ -146,6 +146,12 @@ final class ShellView: NSView {
             refreshLoadingInk()
         }
     }
+    /// Each tab's Reader (#1202), laid over its page in the card that shows the tab (PaneCardView.reader).
+    var readers: [UUID: NSView] = [:] {
+        didSet {
+            for c in paneCards where c.reader !== readers[c.tabID] { c.reader = readers[c.tabID] }
+        }
+    }
     /// Each tab's toolbar colour ("#RRGGBB"), painted behind its toolbar (PaneCardView.toolbarColor).
     var toolbarColors: [UUID: String] = [:] {
         didSet {
@@ -550,6 +556,7 @@ final class ShellView: NSView {
            (card.tabID == ShellView.noTabID) == (shownIDs[0] == ShellView.noTabID) {
             let id = shownIDs[0]
             card.retarget(to: id)
+            card.reader = readers[id]
             card.pageColor = pageColors[id]
             card.toolbarColor = toolbarColors[id]
             card.hasPage = id != ShellView.noTabID && !empty.contains(id)
@@ -568,6 +575,7 @@ final class ShellView: NSView {
                 card.ground = cardGround
                 card.pageColor = pageColors[id]
                 card.toolbarColor = toolbarColors[id]
+                card.reader = readers[id]
                 card.showToolbar = barsShown(panes: shownIDs.count, fullscreen: contentFullscreen)
                 card.onToolbarHeightChange = { [weak self] in self?.needsLayout = true }
                 contentContainer.addSubview(card, positioned: .below, relativeTo: sidePanel)
@@ -1061,6 +1069,12 @@ final class ShellView: NSView {
     }
 
     /// Scenarios (#694): the first pane's bar colour and the fill its buttons and address show under the pointer.
+    /// Scenarios (#1253): the first pane's right-hand toolbar buttons in order.
+    func toolbarItemsReadout(_ label: String) -> String {
+        layoutSubtreeIfNeeded()
+        return "toolbar items \(label): " + ((paneCards.first?.toolbarHost as? PaneToolbarView)?.debugRightItems ?? "no bar")
+    }
+
     func toolbarHoverReadout(_ label: String) -> String {
         let bar = paneCards.first?.toolbarColor.map { $0.replacingOccurrences(of: "#", with: "") } ?? "white"
         return "toolbar hover \(label): bar=\(bar) " + ((paneCards.first?.toolbarHost as? PaneToolbarView)?.debugHover ?? "no bar")

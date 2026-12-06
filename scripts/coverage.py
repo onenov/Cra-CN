@@ -55,6 +55,10 @@ def run(cmd, **kw):
     return subprocess.run(cmd, cwd=ROOT, check=True, text=True, capture_output=True, **kw).stdout
 
 
+TIMES = os.environ.get("CRA_TEST_TIMES") or os.path.join(ROOT, "build", "test-times.tsv")
+SECONDS = {}  # each harness's time this run, by script, for the next run's order (scripts/suites.py keeps the same file)
+
+
 def suite(name, cmd, failures, **kw):
     """Runs one test suite; a failure is kept with its output and the next suite still runs.
     Safe from several threads: a suite's lines print together, when it ends."""
@@ -65,6 +69,35 @@ def suite(name, cmd, failures, **kw):
         if r.returncode != 0:
             failures.append(name)
             print(f"{r.stdout}{r.stderr}\n{name} failed", file=sys.stderr, flush=True)
+        else:
+            SECONDS[name] = time.monotonic() - start
+
+
+def read_times():
+    times = {}
+    try:
+        with open(TIMES) as f:
+            for line in f:
+                name, _, seconds = line.rstrip("\n").rpartition("\t")
+                try:
+                    times[name] = float(seconds)
+                except ValueError:
+                    pass
+    except OSError:
+        pass
+    return times
+
+
+def write_times():
+    """Merges this run's times into the file scripts/suites.py reads too."""
+    times = read_times()
+    times.update(SECONDS)
+    os.makedirs(os.path.dirname(TIMES), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(TIMES), prefix=".test-times.")
+    with os.fdopen(fd, "w") as f:
+        for name in sorted(times):
+            f.write(f"{name}\t{times[name]:.1f}\n")
+    os.replace(tmp, TIMES)
 
 
 def run_all(tasks, jobs):
@@ -113,21 +146,33 @@ def all_coverage(work, failures):
     """({file: {line: count}} over every harness binary, the same for CraCore's own tests)."""
     keep = os.path.join(work, "bin")
     os.makedirs(keep)
+    # Parallel harnesses each get CRA_SWIFTC_JOBS=1 so N worker threads don't spawn N*N swift-frontend processes
+    # (which caused severe CPU/RAM thrashing on CI runners). LIBRARY builds CraCore once with capped parallelism.
+    build_jobs = str(max(1, min(4, JOBS)))
+    # Harnesses compile through scripts/harness-cache/xcrun: the same inputs as a compile before give back its binary.
     env = dict(os.environ, CRA_TEST_SWIFTC_FLAGS="-profile-generate -profile-coverage-mapping",
-               CRA_TEST_KEEP=keep, LLVM_PROFILE_FILE=os.path.join(work, "%p-%m.profraw"))
+               CRA_TEST_KEEP=keep, LLVM_PROFILE_FILE=os.path.join(work, "%p-%m.profraw"),
+               CRA_SWIFTC_JOBS="1", PATH=os.path.join(ROOT, "scripts", "harness-cache") + os.pathsep + os.environ.get("PATH", ""))
+    lib_env = dict(env, CRA_CRACORE_BUILD_JOBS=build_jobs)
     scripts = sorted(glob.glob(os.path.join(ROOT, "scripts/test-*.sh")) + glob.glob(os.path.join(ROOT, "Tests/test-*.sh")))
     harnesses = [os.path.relpath(s, ROOT) for s in scripts]
     harnesses = [h for h in harnesses if h not in NOT_HARNESSES]
     # CraCore's library once, before the harnesses that link it, so they don't all build it at once.
-    tasks = [("CraCore", lambda: core_coverage(failures), None),
-             (LIBRARY, lambda: suite(LIBRARY, ["bash", "-c", "source scripts/harness-cracore.sh"], failures, env=env), None)]
+    tasks = [("CraCore", lambda: core_coverage(failures, build_jobs), None),
+             (LIBRARY, lambda: suite(LIBRARY, ["bash", "-c", "source scripts/harness-cracore.sh"], failures, env=lib_env), None)]
     tasks += [(h, lambda h=h: suite(h, ["bash", h], failures, env=env), LIBRARY if links_cracore(h) else None)
               for h in harnesses if h not in SERIAL]
-    tasks.sort(key=lambda t: FIRST.index(t[0]) if t[0] in FIRST else len(FIRST))  # stable: the rest stay in order
-    core = run_all(tasks, JOBS)["CraCore"]
+    # FIRST, then the longest by the last run's times (build/test-times.tsv), then those with none, in order.
+    times = read_times()
+    tasks.sort(key=lambda t: (FIRST.index(t[0]), 0) if t[0] in FIRST else (len(FIRST), -times.get(t[0], 0.0)))
+    try:
+        core = run_all(tasks, JOBS)["CraCore"]
+    finally:
+        write_times()
+    serial_env = dict(env, CRA_SWIFTC_JOBS=build_jobs)
     for h in harnesses:
         if h in SERIAL:
-            suite(h, ["bash", h], failures, env=env)
+            suite(h, ["bash", h], failures, env=serial_env)
     raws = glob.glob(os.path.join(work, "*.profraw"))
     binaries = sorted(glob.glob(os.path.join(keep, "*")))
     if not raws or not binaries:
@@ -138,11 +183,12 @@ def all_coverage(work, failures):
     return lcov_lines(run(["xcrun", "llvm-cov", "export", "-format=lcov", "-instr-profile", merged] + objects)), core
 
 
-def core_coverage(failures):
+def core_coverage(failures, build_jobs="4"):
     pkg = os.path.join(ROOT, "Packages/CraCore")
     if not os.path.isdir(pkg):
         return {}
-    suite("CraCore", ["swift", "test", "--package-path", pkg, "--enable-code-coverage"], failures)
+    suite("CraCore", ["swift", "test", "-j", build_jobs, "--disable-index-store",
+                      "--package-path", pkg, "--enable-code-coverage"], failures)
     if "CraCore" in failures:
         return {}
     # Per line, as the harnesses are: the JSON's segments only mark where regions start, so the
