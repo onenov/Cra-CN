@@ -141,7 +141,7 @@ for ARCH in $ARCHS; do
   export CRA_STABLE_VERSION="$STABLE_TARGET"
   if [ "$STABLE_TARGET" = published ]; then
     curl -fsSL -o "$CRA_STABLE_FEED" \
-      "https://browser-update.orevx.com/cra/appcast-stable$SUFFIX_LOWER.xml"
+      "https://io.orevx.com/update/Browser/Cra/current/appcast-stable$SUFFIX_LOWER.xml"
     CRA_STABLE_VERSION="$(python3 - "$CRA_STABLE_FEED" "$CRA_VERSION" <<'PYXML'
 import sys
 from xml.etree import ElementTree as ET
@@ -160,7 +160,7 @@ PYXML
 )"
   elif [ "$CRA_STABLE_VERSION" != "$CRA_VERSION" ]; then
     curl -fsSL -o "$CRA_STABLE_FEED" \
-      "https://browser-update.orevx.com/downloads/cra/$CRA_STABLE_VERSION/appcast$SUFFIX_LOWER.xml"
+      "https://io.orevx.com/update/Browser/Cra/$CRA_STABLE_VERSION/appcast$SUFFIX_LOWER.xml"
   fi
   [ "$CRA_STABLE_VERSION" != "$CRA_VERSION" ] || unset CRA_STABLE_FEED
   # Installed copies update from the zip; the appcast must sign the final one.

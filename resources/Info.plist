@@ -50,7 +50,7 @@
 	<!-- Software updates: Sparkle with Arc's settings (8-hour checks, background downloads).
 	     scripts/build.sh drops SUFeedURL outside release builds. -->
 	<key>SUFeedURL</key>
-	<string>https://browser-update.orevx.com/cra/appcast.xml</string>
+	<string>https://io.orevx.com/update/Browser/Cra/current/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>UAu4KkTPsxd/8gtwhA0eXLUKP+Spxv3a1hUJK4dDeCE=</string>
 	<key>SUEnableAutomaticChecks</key>
