@@ -47,17 +47,20 @@ public enum DownloadMenu {
         }
     }
 
-    public static func title(_ action: Action, kind: Kind?, fileName: String) -> String {
-        let noun = kind?.name ?? { let ext = (fileName as NSString).pathExtension; return ext.isEmpty ? "File" : ext }()
+    public static func title(_ action: Action, kind: Kind?, fileName: String, localize: (String) -> String = { $0 }) -> String {
         switch action {
-        case .open: return "Open \(noun)"
-        case .copy: return "Copy \(noun)"
-        case .showInFinder: return "Show in Finder"
-        case .pause: return "Pause Download"
-        case .resume: return "Resume Download"
-        case .cancel: return "Cancel Download"
-        case .hide: return "Hide from Cra"
-        case .moveToTrash: return "Move to Trash"
+        case .open, .copy:
+            let ext = (fileName as NSString).pathExtension
+            if let noun = kind?.name ?? (ext.isEmpty ? "File" : nil) {
+                return localize(action == .open ? "Open \(noun)" : "Copy \(noun)")
+            }
+            return String(format: localize(action == .open ? "Open %1$@" : "Copy %1$@"), ext)
+        case .showInFinder: return localize("Show in Finder")
+        case .pause: return localize("Pause Download")
+        case .resume: return localize("Resume Download")
+        case .cancel: return localize("Cancel Download")
+        case .hide: return localize("Hide from Cra")
+        case .moveToTrash: return localize("Move to Trash")
         }
     }
 }

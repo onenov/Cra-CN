@@ -48,7 +48,7 @@ enum EaselCards {
         NSColor(white: 0x1B / 255.0, alpha: 1).setFill()
         NSBezierPath(roundedRect: chip, xRadius: 8, yRadius: 8).fill()
         let config = NSImage.SymbolConfiguration(pointSize: 17, weight: .semibold).applying(.init(paletteColors: [NSColor(white: 0.55, alpha: 1)]))
-        if let glyph = NSImage(systemSymbolName: "arrow.up.forward", accessibilityDescription: "Open")?.withSymbolConfiguration(config) {
+        if let glyph = NSImage(systemSymbolName: "arrow.up.forward", accessibilityDescription: BrowserLocalization.text("Open"))?.withSymbolConfiguration(config) {
             glyph.draw(in: NSRect(x: chip.midX - glyph.size.width / 2, y: chip.midY - glyph.size.height / 2, width: glyph.size.width, height: glyph.size.height))
         }
         let style = NSMutableParagraphStyle()
@@ -113,7 +113,7 @@ enum EaselCards {
             case .showScreenshot: ("pause.fill", "Show Screenshot", 9)
             }
             let config = NSImage.SymbolConfiguration(pointSize: size, weight: .semibold).applying(.init(paletteColors: [NSColor(white: 1, alpha: 0.7)]))
-            if let glyph = NSImage(systemSymbolName: symbol, accessibilityDescription: label)?.withSymbolConfiguration(config) {
+            if let glyph = NSImage(systemSymbolName: symbol, accessibilityDescription: BrowserLocalization.text(label))?.withSymbolConfiguration(config) {
                 glyph.draw(in: NSRect(x: chip.midX - glyph.size.width / 2, y: chip.midY - glyph.size.height / 2, width: glyph.size.width, height: glyph.size.height))
             }
         }

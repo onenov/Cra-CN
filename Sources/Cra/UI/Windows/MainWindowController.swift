@@ -350,7 +350,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             if hiddenByResize, !UserDefaults.standard.bool(forKey: Self.hiddenSidebarByDragKey) {
                 UserDefaults.standard.set(true, forKey: Self.hiddenSidebarByDragKey)
                 let keys = KeyBindingRegistry.shared.action("toggleSidebar")?.primary?.display ?? "⌘S"
-                showToast("You can use", keyCap: (keys, "to easily show and hide your Sidebar!"))
+                showToast(BrowserLocalization.text("You can use"), keyCap: (keys, "to easily show and hide your Sidebar!"))
             }
             hiddenByResize = false
             store.prefs.sidebarWidth = Double(shell.sidebarWidth)
@@ -1132,15 +1132,15 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         CraLog.note("\(kind) \(label): \(Self.menuReadout(menu))")
         // Every row, submenus' rows too at any depth (a live folder's Pull Requests ▸ Single Sign-On ▸ Required, #1279).
         func flat(_ m: NSMenu) -> [NSMenuItem] { m.items.flatMap { [$0] + ($0.submenu.map(flat) ?? []) } }
-        for item in flat(menu) where item.title == "Single Sign-On" {
+        for item in flat(menu) where item.title == BrowserLocalization.text("Single Sign-On") {
             if let requests = item.menu { CraLog.note("\(kind) \(label) requests: \(Self.menuReadout(requests))") }
             CraLog.note("\(kind) \(label) \(item.title): " + item.submenu!.items.map { $0.isSeparatorItem ? "──" : $0.title + ($0.state == .on ? " ✓" : "") }
                 .joined(separator: "|"))
         }
         for item in menu.items where item.submenu != nil
-            && (["Edit Pinned Page", "Move to", "Move to Folder", "Move to Group"].contains(item.title) || split) {
+            && (["Edit Pinned Page", "Move to", "Move to Folder", "Move to Group"].map(BrowserLocalization.text).contains(item.title) || split) {
             // Move to Folder's rows with their depth ("› " each) and the folder the tab is in (✓), discussion #987.
-            let rows = item.title == "Move to Folder"
+            let rows = item.title == BrowserLocalization.text("Move to Folder")
                 ? item.submenu!.items.map { $0.isSeparatorItem ? "──" : String(repeating: "› ", count: $0.indentationLevel) + $0.title + ($0.state == .on ? " ✓" : "") }
                     .joined(separator: "|")
                 : Self.menuReadout(item.submenu!)
@@ -1364,7 +1364,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         let page = shell.webContainer.convert(shell.webContainer.bounds, to: nil)
         protectedVideoPromptUp = false
         toast.show(SlowResponseNotice.message(for: url),
-                   action: ShinyToast.Action(title: "Stop Loading") { [weak self] in
+                   action: ShinyToast.Action(title: BrowserLocalization.text("Stop Loading")) { [weak self] in
                        CraLog.note("page \(self?.slowResponseLogHost(id) ?? "") stopped from the notice")
                        self?.browsers.runtime(for: id)?.browser.stopLoading()
                    },
@@ -1534,7 +1534,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     func addSplitPane() {
         guard let current = selectedTabID else { openCommandBar(.newTab); return }
         if store.paneTabIDs(for: current).count >= store.splitPaneLimit {
-            showToast("Cannot Add New Pane")
+            showToast(BrowserLocalization.text("Cannot Add New Pane"))
             return
         }
         // At the end of the split, whichever pane has focus, as in Arc (#1112). The new pane is this window's open one,
@@ -1569,7 +1569,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             let browser = app.runtime(for: id)?.browser ?? currentBrowser
-            if browser?.runChromeCommand("IDC_ROUTE_MEDIA") != true { showToast("Nothing to Cast") }
+            if browser?.runChromeCommand("IDC_ROUTE_MEDIA") != true { showToast(BrowserLocalization.text("Nothing to Cast")) }
         }
     }
 
@@ -1578,7 +1578,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     func openTabInSplit(_ id: UUID) {
         guard let current = selectedTabID, current != id, store.item(current)?.isEmptyTab == false else { return }
         if store.paneTabIDs(for: current).contains(id) { store.selectTab(id, window: windowID); return }
-        guard store.paneTabIDs(for: current).count < store.splitPaneLimit else { showToast("Cannot Add New Pane"); return }
+        guard store.paneTabIDs(for: current).count < store.splitPaneLimit else { showToast(BrowserLocalization.text("Cannot Add New Pane")); return }
         let split = store.splitContaining(current).map { sp in store.addToSplit(sp.id, tabID: id, at: nil); return store.item(sp.id) }
             ?? store.createSplit(with: [current, id], at: current)
         store.selectTab(split.flatMap { store.paneID(for: id, in: $0) } ?? id, window: windowID)
@@ -3080,7 +3080,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         // cra:// is Cra's scripting scheme; a page must not drive it.
         if url.isEmpty || url.lowercased().hasPrefix("cra:") || store.item(tabID) == nil { return }
         guard store.openLinkInSplit(url, from: tabID, window: windowID) != nil else {
-            showToast("Cannot Add New Pane")
+            showToast(BrowserLocalization.text("Cannot Add New Pane"))
             return
         }
         refresh()
@@ -3921,7 +3921,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         case .copy?:
             guard let png else { return }
             PageCommands.copyCapture(png)
-            if let peek { peek.showToast("Screenshot Copied to Clipboard") } else { showToast("Screenshot Copied to Clipboard") }
+            if let peek { peek.showToast(BrowserLocalization.text("Screenshot Copied to Clipboard")) } else { showToast(BrowserLocalization.text("Screenshot Copied to Clipboard")) }
         case .save?:
             if let png { saveCapture(png, over: peek?.window) }
         case .message?:
@@ -5307,7 +5307,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             ?? (shell.sidebarHost as? SidebarView)?.siteControlsButtonFrameOnScreen
         let midX = button.map(\.midX) ?? ((toolbarBottomOnScreen()?.cardMaxX ?? window.frame.maxX) - 40)
         let rect = content.convert(window.convertFromScreen(NSRect(x: midX - 16, y: y + 4, width: 32, height: 28)), from: nil)
-        func told(_ interval: PageWatchInterval) { showToast("Cra will check this page " + interval.title.lowercased()) }
+        func told(_ interval: PageWatchInterval) { showToast(BrowserLocalization.format("Cra will check this page %1$@", BrowserLocalization.text(interval.title).lowercased(with: BrowserLocalization.locale))) }
         var model = NotifyMeModel(host: URL(string: tab.url)?.host(percentEncoded: false) ?? "", pageTitle: item.displayTitle,
                                   watch: existing, notificationsOff: PageWatchNotifier.shared.permission == .denied)
         model.confirm = { lookFor, interval in
@@ -5325,7 +5325,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         model.stopWatching = { [weak self] in
             guard let existing else { return }
             service.remove(id: existing.id)
-            self?.showToast("Cra stopped watching this page")
+            self?.showToast(BrowserLocalization.text("Cra stopped watching this page"))
         }
         notifyMePopover.show(relativeTo: rect, of: content, model: model)
     }
@@ -6002,7 +6002,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     /// with an id, that boost (a Site Control Center row's chevron).
     func openBoostEditor(_ id: UUID? = nil) {
         guard let window, let url = selectedTabID.flatMap({ store.item($0)?.tab?.url }),
-              let boost = id.flatMap(BoostStore.shared.boost) ?? BoostStore.shared.boostForSite(of: url) else { showToast("Boosts Work on Websites"); return }
+              let boost = id.flatMap(BoostStore.shared.boost) ?? BoostStore.shared.boostForSite(of: url) else { showToast(BrowserLocalization.text("Boosts Work on Websites")); return }
         BoostEditorController.shared.open(boost, over: window, page: .init(
             zap: { [weak self] on in self?.setZapping(on) },
             dim: { [weak self] on in self?.zapBrowser?.executeJavaScript(BoostZap.dimExpression(on)) },
@@ -6614,7 +6614,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     private func toastBackgroundTab(_ id: UUID) {
         let space = store.spaceID(ofItem: id)
         guard let text = BackgroundTabToast.text(sidebarVisible: sidebarVisible, tabSpace: space, shownSpace: focusedSpaceID,
-                                                 tabSpaceTitle: space.flatMap { store.space($0)?.title }) else { return }
+                                                 tabSpaceTitle: space.flatMap { store.space($0)?.title }, localize: BrowserLocalization.text) else { return }
         backgroundTabToasts += 1
         CraLog.note("background tab toast \(backgroundTabToasts): \(text)")
         // Still up from the last one: it bumps and now holds this tab too; up with something else, or gone, it starts over.
@@ -6636,7 +6636,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     /// shows (Arc 1.176, 1 Dec 2026: no toast in the picture of the shown tab; on its own it stays 4.85 s).
     private func toastRestoredTab(_ id: UUID) {
         let title = store.spaceID(ofItem: id).flatMap { store.space($0)?.title } ?? ""
-        showToast(TabRestoredToast.text(spaceTitle: title)) { [weak self] in
+        showToast(TabRestoredToast.text(spaceTitle: title, localize: BrowserLocalization.text)) { [weak self] in
             guard let self, let tab = self.store.item(id), tab.isTab else {
                 CraLog.note("restored tab toast clicked: nothing to open")
                 return
@@ -6685,7 +6685,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             }
         }
         guard store.paneTabIDs(for: current).count < store.splitPaneLimit else {
-            showToast("Cannot Add New Pane")
+            showToast(BrowserLocalization.text("Cannot Add New Pane"))
             return true
         }
         if case .switchToTab(let id)? = s?.kind {
@@ -6739,7 +6739,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             self.slowResponseToastTab = nil
             self.protectedVideoPromptUp = false
             self.toast.show("\(service) plays with Safari's engine",
-                            action: ShinyToast.Action(title: "Why?") { [weak self] in self?.showSiteControlsFromTheirButton() },
+                            action: ShinyToast.Action(title: BrowserLocalization.text("Why?")) { [weak self] in self?.showSiteControlsFromTheirButton() },
                             page: page, in: window, theme: self.focusedSpace.theme, onClose: told)
         }
     }

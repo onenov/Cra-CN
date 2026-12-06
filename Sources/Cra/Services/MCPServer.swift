@@ -398,9 +398,9 @@ final class MCPServer {
 
     private func ask(id: String, name: String, via: String, path: String?, signingID: String?) {
         guard asking[id] == nil else { return }
-        let dialog = AppDialog(title: "Let \u{201C}\(name)\u{201D} use Cra?",
-                               message: MCPAgents.approvalMessage(via: via, path: path, signingID: signingID),
-                               actions: [DialogAction("Allow"), DialogAction("Don\u{2019}t Allow", role: .cancel)])
+        let dialog = AppDialog(title: BrowserLocalization.format("Let “%1$@” use Cra?", name),
+                               message: MCPAgents.approvalMessage(via: via, path: path, signingID: signingID, localize: BrowserLocalization.text),
+                               actions: [DialogAction(BrowserLocalization.text("Allow")), DialogAction(BrowserLocalization.text("Don\u{2019}t Allow"), role: .cancel)])
         asking[id] = dialog
         let answer: (NSApplication.ModalResponse) -> Void = { [weak self] response in
             guard let self else { return }

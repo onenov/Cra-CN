@@ -872,7 +872,7 @@ final class FloatingSidebarController {
         let panelRadius = class_getInstanceMethod(type(of: frameView), sel).map {
             unsafeBitCast(method_getImplementation($0), to: RadiusIMP.self)(frameView, sel)
         }
-        return "panel=\(panelRadius.map { String(format: "%.0f", $0) } ?? "unknown") sidebar="
+        return "panel=\(panelRadius.map { String(format: "%.0f", $0) } ?? BrowserLocalization.text("unknown")) sidebar="
             + String(format: "%.0f", slider.layer?.cornerRadius ?? 0) + " edge=\(outlineReadout)"
     }
     /// The last backdrop cra.log heard of (#1144).

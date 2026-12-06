@@ -13,7 +13,7 @@ struct NotifyMeWatchList: View {
         let watches = service.watches.watches
         if !watches.isEmpty {
             VStack(alignment: .leading, spacing: 0) {
-                SettingsHeader("Watched Pages")
+                SettingsHeader(BrowserLocalization.text("Watched Pages"))
                 SettingsCard {
                     // The minute only keeps "2 minutes ago" from going stale; the checks themselves don't depend on it.
                     TimelineView(.periodic(from: .now, by: 30)) { context in
@@ -34,28 +34,28 @@ struct NotifyMeWatchList: View {
         return SettingsCardRow {
             VStack(alignment: .leading, spacing: 2) {
                 Text(PageWatchStatus.name(watch)).font(.system(size: 13)).lineLimit(1).truncationMode(.tail)
-                Text("\(PageWatchStatus.lookFor(watch)) · \(watch.interval.title)")
+                Text("\(watch.watchesAnyChange ? BrowserLocalization.text("Any change") : watch.lookFor) · \(BrowserLocalization.text(watch.interval.title))")
                     .font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(2)
                 if checking {
                     HStack(spacing: 5) {
                         ProgressView().controlSize(.small).scaleEffect(0.6).frame(width: 12, height: 12)
-                        Text("Checking…").font(.system(size: 11)).foregroundStyle(.secondary)
+                        Text(BrowserLocalization.text("Checking…")).font(.system(size: 11)).foregroundStyle(.secondary)
                     }
                 } else {
-                    Text(PageWatchStatus.line(for: watch, now: now))
+                    Text(PageWatchStatus.line(for: watch, now: now, locale: BrowserLocalization.locale, localize: BrowserLocalization.text))
                         .font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(3)
                 }
             }
             .accessibilityElement(children: .combine)
         } trailing: {
             HStack(spacing: 6) {
-                Button("Check Now") { service.checkNow(id: watch.id) }.disabled(checking)
-                Button("Edit") {
+                Button(BrowserLocalization.text("Check Now")) { service.checkNow(id: watch.id) }.disabled(checking)
+                Button(BrowserLocalization.text("Edit")) {
                     draftLookFor = watch.lookFor
                     draftInterval = watch.interval
                     editing = watch.id
                 }
-                Button("Remove") { service.remove(id: watch.id) }
+                Button(BrowserLocalization.text("Remove")) { service.remove(id: watch.id) }
             }
             .controlSize(.small)
         }
@@ -64,21 +64,21 @@ struct NotifyMeWatchList: View {
     private func editor(_ watch: PageWatch) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(PageWatchStatus.name(watch)).font(.system(size: 13)).lineLimit(1).truncationMode(.tail)
-            TextField("What should Cra look for?", text: $draftLookFor)
+            TextField(BrowserLocalization.text("What should Cra look for?"), text: $draftLookFor)
                 .textFieldStyle(.roundedBorder)
                 .onChange(of: draftLookFor) { _, text in
                     if text.count > PageWatch.maximumLookForLength { draftLookFor = String(text.prefix(PageWatch.maximumLookForLength)) }
                 }
                 .onSubmit { save(watch) }
-            Text("Leave empty to be told about any change.").font(.system(size: 11)).foregroundStyle(.secondary)
+            Text(BrowserLocalization.text("Leave empty to be told about any change.")).font(.system(size: 11)).foregroundStyle(.secondary)
             HStack(spacing: 8) {
-                Picker("Frequency", selection: $draftInterval) {
-                    ForEach(PageWatchInterval.allCases, id: \.self) { Text($0.title).tag($0) }
+                Picker(BrowserLocalization.text("Frequency"), selection: $draftInterval) {
+                    ForEach(PageWatchInterval.allCases, id: \.self) { Text(BrowserLocalization.text($0.title)).tag($0) }
                 }
                 .labelsHidden().fixedSize()
                 Spacer(minLength: 8)
-                Button("Cancel") { editing = nil }
-                Button("Done") { save(watch) }.keyboardShortcut(.defaultAction)
+                Button(BrowserLocalization.text("Cancel")) { editing = nil }
+                Button(BrowserLocalization.text("Done")) { save(watch) }.keyboardShortcut(.defaultAction)
             }
         }
         .controlSize(.small)

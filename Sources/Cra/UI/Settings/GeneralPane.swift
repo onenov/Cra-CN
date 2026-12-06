@@ -7,6 +7,7 @@ import SwiftUI
 struct GeneralPane: View {
     let nav: SettingsNavigation
     @Environment(SidebarStore.self) private var store
+    @State private var language = InterfaceLanguage.selection()
     @State private var showsPreviews = false
     private let system = SystemIntegration.shared
 
@@ -15,6 +16,34 @@ struct GeneralPane: View {
         @Bindable var updater = SoftwareUpdater.shared
         SettingsCardPane {
             SettingsCard {
+                SettingsCardRow {
+                    Text("App language").font(.system(size: 13))
+                } trailing: {
+                    Picker("App language", selection: Binding(get: { language }, set: { selected in
+                        InterfaceLanguage.select(selected)
+                        language = selected
+                    })) {
+                        Text("Follow System").tag(InterfaceLanguage.system)
+                        ForEach(languageOptions, id: \.self) { code in
+                            Text(verbatim: InterfaceLanguage.name(code)).tag(code)
+                        }
+                    }
+                    .labelsHidden().fixedSize()
+                }
+                if language != InterfaceLanguage.selectionAtLaunch {
+                    SettingsCardRow {
+                        Text("Restart Cra to apply the change.").font(.system(size: 11)).foregroundStyle(.secondary)
+                    } trailing: {
+                        Button("Restart Cra") {
+                            DispatchQueue.main.async {
+                                guard let app = NSApp.delegate as? AppDelegate else { return }
+                                if DownloadHistory.shared.hasRunningDownloads && !app.confirmQuitCancellingDownloads() { return }
+                                app.relaunch()
+                            }
+                        }
+                    }
+                }
+                SettingsCardDivider()
                 SettingsCardRow {
                     Text("Automatically update Cra").font(.system(size: 13))
                 } trailing: {
@@ -25,7 +54,7 @@ struct GeneralPane: View {
                 SettingsCardDivider()
                 SettingsCardRow {
                     Text("Warn before quitting").font(.system(size: 13))
-                        .help(store.settings.keepInMenuBar ? "⌘Q doesn’t quit Cra while it stays in the menu bar (Advanced)." : "⌘Q asks “Quit Cra?” first.")
+                        .help(store.settings.keepInMenuBar ? BrowserLocalization.text("⌘Q doesn’t quit Cra while it stays in the menu bar (Advanced).") : BrowserLocalization.text("⌘Q asks “Quit Cra?” first."))
                 } trailing: {
                     Toggle("Warn before quitting", isOn: $store.settings.warnBeforeQuitting)
                         .toggleStyle(.arcSwitch).labelsHidden()
@@ -48,25 +77,25 @@ struct GeneralPane: View {
             }
             .padding(.top, 9)
 
-            SettingsHeader("System").padding(.top, 20)
+            SettingsHeader(BrowserLocalization.text("System")).padding(.top, 20)
             SettingsFeatureCard {
-                SettingsPlainRow("Default browser",
+                SettingsPlainRow(BrowserLocalization.text("Default browser"),
                                    detail: system.isDefaultBrowser
-                                       ? "Links you click in other apps open in Cra."
-                                       : "Links you click in other apps open in \(system.defaultBrowserName ?? "another browser"). Cra works best as your default browser.",
+                                       ? BrowserLocalization.text("Links you click in other apps open in Cra.")
+                                       : BrowserLocalization.format("Links you click in other apps open in %1$@. Cra works best as your default browser.", "\(system.defaultBrowserName ?? "another browser")"),
                                    trailing: {
                     if system.isDefaultBrowser {
                         Label("Default", systemImage: "checkmark.circle.fill").font(.system(size: 13)).foregroundStyle(.secondary)
                     } else {
-                        Button(system.isPromptingDefault ? "Confirm in the Dialog…" : "Make Default") {
+                        Button(system.isPromptingDefault ? BrowserLocalization.text("Confirm in the Dialog…") : BrowserLocalization.text("Make Default")) {
                             Task { await system.makeDefaultBrowser() }
                         }
                         .disabled(system.isPromptingDefault)
                     }
                 })
                 SettingsCardDivider()
-                SettingsPlainRow("Dock",
-                                   detail: system.isInDock ? "Cra is in the Dock." : "Keep Cra in the Dock to open it with one click.",
+                SettingsPlainRow(BrowserLocalization.text("Dock"),
+                                   detail: system.isInDock ? BrowserLocalization.text("Cra is in the Dock.") : BrowserLocalization.text("Keep Cra in the Dock to open it with one click."),
                                    trailing: {
                     if system.isInDock {
                         Label("In the Dock", systemImage: "checkmark.circle.fill").font(.system(size: 13)).foregroundStyle(.secondary)
@@ -75,8 +104,8 @@ struct GeneralPane: View {
                     }
                 })
                 SettingsCardDivider()
-                SettingsToggleRow("Open Cra at login",
-                                  detail: "Cra opens by itself when you log in to your Mac.",
+                SettingsToggleRow(BrowserLocalization.text("Open Cra at login"),
+                                  detail: BrowserLocalization.text("Cra opens by itself when you log in to your Mac."),
                                   isOn: Binding(get: { system.launchesAtLogin }, set: { error = system.setLaunchAtLogin($0) }))
             }
             if let error { SettingsFootnote(error).foregroundStyle(.red) }
@@ -84,6 +113,12 @@ struct GeneralPane: View {
         }
         .onAppear { system.refresh() }
         .sheet(isPresented: $showsPreviews) { PreviewsSheet().environment(store) }
+    }
+
+    private var languageOptions: [String] {
+        let packs = InterfaceLanguage.packs()
+        // Preserve a region-specific selection previously made in macOS (such as en-GB).
+        return language.isEmpty || packs.contains(language) ? packs : packs + [language]
     }
 
     @State private var error: String?

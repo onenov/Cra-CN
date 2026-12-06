@@ -227,7 +227,7 @@ private final class LibraryRailView: NSView {
         for b in buttons { b.show(selected: b.page == page, picked: picked, dark: colors.isDark, tones: tones) }
         if back == nil {
             let b = SidebarGlyphButton(symbol: "arrow.left", size: 32, height: 32, iconSize: 15, weight: .regular,
-                                       help: "Exit the Library (Esc)", colors: colors) { [weak self] in self?.onBack() }
+                                       help: BrowserLocalization.text("Exit the Library (Esc)"), colors: colors) { [weak self] in self?.onBack() }
             addSubview(b)
             back = b
         }
@@ -292,7 +292,7 @@ private final class LibraryRailButton: NSView {
             tip?.removeFromSuperview()
             tip = nil
             if !showsLabel {
-                let t = ArcTooltipAnchorView.attach(to: self, help: page.title)
+                let t = ArcTooltipAnchorView.attach(to: self, help: BrowserLocalization.text(page.title))
                 t.delay = LibraryRailTile.tooltipDelay
                 tip = t
             }
@@ -310,10 +310,10 @@ private final class LibraryRailButton: NSView {
         wash.cornerCurve = .continuous
         layer?.addSublayer(wash)
         addSubview(icon)
-        label.stringValue = page.title
+        label.stringValue = BrowserLocalization.text(page.title)
         label.alignment = .center
         addSubview(label)
-        setAccessibilityLabel(page.title)
+        setAccessibilityLabel(BrowserLocalization.text(page.title))
         setAccessibilityRole(.button)
     }
 
@@ -426,7 +426,7 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
     var onEscape: () -> Void = {}
     /// In an incognito window: Downloads lists only that window's kind of download (#899).
     var incognito = false
-    var page: LibraryPage { didSet { if page != oldValue { field.stringValue = ""; query = ""; field.placeholderString = page.searchPrompt; if filtering { filtering = false }; reload(); needsLayout = true } } }
+    var page: LibraryPage { didSet { if page != oldValue { field.stringValue = ""; query = ""; field.placeholderString = BrowserLocalization.text(page.searchPrompt); if filtering { filtering = false }; reload(); needsLayout = true } } }
     var colors = SidebarColors() { didSet { if colors != oldValue { refresh(); table.reloadData() } } }
     /// A boost's switch (Arc: the theme's dark shade, a light knob).
     var switchTint = NSColor.controlAccentColor
@@ -486,7 +486,7 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
         field.drawsBackground = false
         field.focusRingType = .none
         field.font = .systemFont(ofSize: 14)
-        field.placeholderString = page.searchPrompt
+        field.placeholderString = BrowserLocalization.text(page.searchPrompt)
         field.usesSingleLineMode = true
         field.cell?.isScrollable = true
         field.delegate = self
@@ -500,11 +500,11 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
         menuGlyph.frame = NSRect(x: 9, y: 0, width: 18, height: 36)
         menuButton.addSubview(menuGlyph)
         filterLabel.font = .systemFont(ofSize: 14, weight: .medium)
-        filterLabel.stringValue = "Filter"
+        filterLabel.stringValue = BrowserLocalization.text("Filter")
         menuButton.addSubview(filterLabel)
         menuButton.setAccessibilityElement(true)
         menuButton.setAccessibilityRole(.button)
-        menuButton.setAccessibilityLabel("Filter")
+        menuButton.setAccessibilityLabel(BrowserLocalization.text("Filter"))
         addSubview(menuButton)
         let column = NSTableColumn(identifier: .init("row"))
         table.addTableColumn(column)
@@ -594,8 +594,8 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
             let shown = MediaLibrary.shown(all, query: query, hidden: Set(store.settings.mediaHidden))
             out = MediaLibrary.rows(shown).map { .media($0) }
             let state = MediaLibrary.emptyState(scanned: all, query: query)
-            empty.show(symbol: "photo.on.rectangle", title: state.title,
-                       detail: state.explains ? "Screenshots, pictures and videos in the folders you show appear here." : nil)
+            empty.show(symbol: "photo.on.rectangle", title: BrowserLocalization.text(state.title),
+                       detail: state.explains ? BrowserLocalization.text("Screenshots, pictures and videos in the folders you show appear here.") : nil)
         case .downloads:
             // Running, failed and cancelled downloads too, as in the tray (#245).
             let all = DownloadHistory.shared.library(query: "", incognito: incognito)
@@ -608,8 +608,8 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
                 out += entries.map { .download($0) }
             }
             // Arc's words.
-            empty.show(symbol: "arrow.down.circle", title: all.isEmpty ? "Nothing here yet!" : "No matches",
-                       detail: all.isEmpty ? "Come back after you’ve found some cool stuff to save." : nil)
+            empty.show(symbol: "arrow.down.circle", title: all.isEmpty ? BrowserLocalization.text("Nothing here yet!") : BrowserLocalization.text("No matches"),
+                       detail: all.isEmpty ? BrowserLocalization.text("Come back after you’ve found some cool stuff to save.") : nil)
         case .easels:
             let all = EaselFiles.all()
             let shown = needle.isEmpty ? all : all.filter { $0.title.lowercased().contains(needle) }
@@ -617,15 +617,15 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
             let entries = shown.map { EaselEntry(id: $0.id, title: $0.title, edited: $0.edited) }
             out = stride(from: 0, to: entries.count, by: 2).map { .easels(Array(entries[$0..<min($0 + 2, entries.count)])) }
             // Arc's empty Easels page: "Out of ideas!"
-            empty.show(symbol: "pencil.and.scribble", title: all.isEmpty ? "Out of ideas!" : "No matches",
-                       detail: all.isEmpty ? "Choose File ▸ New Easel to create a new Easel." : nil)
+            empty.show(symbol: "pencil.and.scribble", title: all.isEmpty ? BrowserLocalization.text("Out of ideas!") : BrowserLocalization.text("No matches"),
+                       detail: all.isEmpty ? BrowserLocalization.text("Choose File ▸ New Easel to create a new Easel.") : nil)
         case .boosts:
             let all = BoostStore.shared.boosts
             let shown = needle.isEmpty ? all : all.filter { $0.name.lowercased().contains(needle) || $0.host.contains(needle) }
             out = shown.sorted { $0.host < $1.host }.map { .boost($0) }
             // Arc's empty Boosts page.
-            empty.show(symbol: "paintbrush.pointed", title: all.isEmpty ? "Nothing Boosted Yet!" : "No matches",
-                       detail: all.isEmpty ? "Type “New Boost” in the command bar on any site to make your own." : nil)
+            empty.show(symbol: "paintbrush.pointed", title: all.isEmpty ? BrowserLocalization.text("Nothing Boosted Yet!") : BrowserLocalization.text("No matches"),
+                       detail: all.isEmpty ? BrowserLocalization.text("Type “New Boost” in the command bar on any site to make your own.") : nil)
         case .spaces:
             break
         case .archive:
@@ -637,8 +637,8 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
                 out.append(.header(label))
                 out += entries.map { .archived($0) }
             }
-            empty.show(symbol: "archivebox", title: store.archive.isEmpty ? "Nothing here yet!" : "No matches",
-                       detail: store.archive.isEmpty ? "Tabs you close end up here." : nil)
+            empty.show(symbol: "archivebox", title: store.archive.isEmpty ? BrowserLocalization.text("Nothing here yet!") : BrowserLocalization.text("No matches"),
+                       detail: store.archive.isEmpty ? BrowserLocalization.text("Tabs you close end up here.") : nil)
         }
         rows = out
         needsLayout = true
@@ -676,12 +676,14 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
     private static func grouped<T>(_ items: [T], date: KeyPath<T, Date>) -> [(String, [T])] {
         let cal = Calendar.current
         let df = DateFormatter()
+        df.locale = BrowserLocalization.locale
         df.dateStyle = .medium
         var order: [String] = []
         var groups: [String: [T]] = [:]
         for e in items {
             let d = e[keyPath: date]
-            let label = cal.isDateInToday(d) ? "Today" : (cal.isDateInYesterday(d) ? "Yesterday" : df.string(from: d))
+            let label = cal.isDateInToday(d) ? BrowserLocalization.text("Today")
+                : (cal.isDateInYesterday(d) ? BrowserLocalization.text("Yesterday") : df.string(from: d))
             if groups[label] == nil { order.append(label) }
             groups[label, default: []].append(e)
         }
@@ -695,7 +697,7 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
         let w = bounds.width
         menuButton.isHidden = !hasFilter || filtering
         searchBox.isHidden = filtering
-        let fw: CGFloat = 73
+        let fw = max(73, 39 + ceil(filterLabel.intrinsicContentSize.width))
         searchBox.frame = NSRect(x: 7, y: 10, width: max(0, w - 7 - 8 - (hasFilter ? 7 + fw : 0)), height: 36)
         menuButton.frame = NSRect(x: w - 8 - fw, y: 10, width: fw, height: 36)
         filterLabel.frame = NSRect(x: 31, y: (36 - 18) / 2, width: fw - 33, height: 18)
@@ -763,7 +765,7 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
     static func mediaFoldersMenu(_ store: SidebarStore) -> NSMenu {
         let menu = NSMenu()
         menu.autoenablesItems = false
-        let header = NSMenuItem(title: "Show media", action: nil, keyEquivalent: "")
+        let header = NSMenuItem(title: BrowserLocalization.text("Show media"), action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
         for f in MediaLibrary.Folder.allCases {
@@ -774,7 +776,7 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
         }
         if store.settings.mediaLibraryEnabled {
             menu.addItem(.separator())
-            MenuItems.add(menu, "Hide Media") { store.settings.mediaLibraryEnabled = false }
+            MenuItems.add(menu, BrowserLocalization.text("Hide Media")) { store.settings.mediaLibraryEnabled = false }
         }
         return menu
     }
@@ -786,14 +788,14 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
         case .media: return mediaFoldersMenu(store)
         case .downloads:
             let m = NSMenu()
-            MenuItems.add(m, "Open Downloads Folder") {
+            MenuItems.add(m, BrowserLocalization.text("Open Downloads Folder")) {
                 NSWorkspace.shared.open(DownloadDestinations.folder(profileID: DownloadDestinations.profileID(profilePath: profile)))
             }
             return m
         case .archive:
             let m = NSMenu()
             m.autoenablesItems = false
-            MenuItems.add(m, "Clear Archive", enabled: !store.archive.isEmpty) { store.clearArchive() }
+            MenuItems.add(m, BrowserLocalization.text("Clear Archive"), enabled: !store.archive.isEmpty) { store.clearArchive() }
             return m
         default: return nil
         }
@@ -814,23 +816,23 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
         var sections: [LibraryFilterPanel.Section] = []
         if page == .archive {
             let f = archiveFilter
-            sections.append(.init(title: "How was the tab closed?", chips: [
-                Chip(id: "auto", label: "Auto-Closed", on: f.closed.contains(.auto)),
-                Chip(id: "manual", label: "Manually Closed", on: f.closed.contains(.manual)),
+            sections.append(.init(title: BrowserLocalization.text("How was the tab closed?"), chips: [
+                Chip(id: "auto", label: BrowserLocalization.text("Auto-Closed"), on: f.closed.contains(.auto)),
+                Chip(id: "manual", label: BrowserLocalization.text("Manually Closed"), on: f.closed.contains(.manual)),
             ]))
-            var places = [Chip(id: "little", label: "Little Window", on: f.places.contains(.littleWindow))]
+            var places = [Chip(id: "little", label: BrowserLocalization.text("Little Window"), on: f.places.contains(.littleWindow))]
             for id in store.spaceOrder {
                 guard let sp = store.space(id) else { continue }
                 places.append(Chip(id: "space:" + id.uuidString, label: sp.title, icon: sp.emoji.isEmpty ? nil : sp.emoji,
                                    on: f.places.contains(.space(id))))
             }
-            sections.append(.init(title: "Where was the tab?", chips: places))
+            sections.append(.init(title: BrowserLocalization.text("Where was the tab?"), chips: places))
         } else {
             var chips = [Chip(id: "Default", label: store.profileName(nil), on: downloadFilter.profiles.contains("Default"))]
             for p in store.profiles { chips.append(Chip(id: p.directoryName, label: p.name, on: downloadFilter.profiles.contains(p.directoryName))) }
-            sections.append(.init(title: "Profiles", chips: chips))
+            sections.append(.init(title: BrowserLocalization.text("Profiles"), chips: chips))
         }
-        return LibraryFilterPanel(title: page == .archive ? "Filter Archived Tabs" : "Filter Downloads…", sections: sections, width: max(200, bounds.width),
+        return LibraryFilterPanel(title: page == .archive ? BrowserLocalization.text("Filter Archived Tabs") : BrowserLocalization.text("Filter Downloads…"), sections: sections, width: max(200, bounds.width),
                                   dark: colors.isDark, toggle: { [weak self] id in self?.toggleChip(id) },
                                   done: { [weak self] in self?.filtering = false })
     }
@@ -997,20 +999,20 @@ extension LibraryListView: NSMenuDelegate {
         case .boost(let b):
             // Arc 1.172.1: Rename (in place) and Delete.
             let cell = table.view(atColumn: 0, row: row, makeIfNecessary: false) as? BoostRowCell
-            MenuItems.add(menu, "Rename") { cell?.beginRename() }
+            MenuItems.add(menu, BrowserLocalization.text("Rename")) { cell?.beginRename() }
             // Cra's own: the boost's look in a crabrowser.app link (SharedBoost), like Share Folder….
             let toast = actions.showToast
-            MenuItems.add(menu, "Share Boost…", enabled: BoostInstall.canShare(b)) { BoostInstall.share(b, toast: toast) }
-            MenuItems.add(menu, "Delete") { BoostStore.shared.delete(b.id) }
+            MenuItems.add(menu, BrowserLocalization.text("Share Boost…"), enabled: BoostInstall.canShare(b)) { BoostInstall.share(b, toast: toast) }
+            MenuItems.add(menu, BrowserLocalization.text("Delete")) { BoostStore.shared.delete(b.id) }
         case .archived(let e):
             let actions = actions, store = store
-            MenuItems.add(menu, "Restore") { actions.restoreArchived(e.id) }
-            MenuItems.add(menu, "Copy Link") {
+            MenuItems.add(menu, BrowserLocalization.text("Restore")) { actions.restoreArchived(e.id) }
+            MenuItems.add(menu, BrowserLocalization.text("Copy Link")) {
                 NSPasteboard.general.clearContents()
                 NSPasteboard.general.setString(e.item.tab?.url ?? "", forType: .string)
             }
             menu.addItem(.separator())
-            MenuItems.add(menu, "Remove from Archive") { store.removeFromArchive(e.id) }
+            MenuItems.add(menu, BrowserLocalization.text("Remove from Archive")) { store.removeFromArchive(e.id) }
         case .download(let d):
             // Arc's Download Context Menu, the tray's too (#272).
             DownloadRowMenu.fill(menu, for: d)
@@ -1115,7 +1117,7 @@ private final class LibraryItemCell: NSView, NSDraggingSource {
         moreButton.isHidden = true
         moreButton.setAccessibilityElement(true)
         moreButton.setAccessibilityRole(.button)
-        moreButton.setAccessibilityLabel("More")
+        moreButton.setAccessibilityLabel(BrowserLocalization.text("More"))
         moreGlyph.image = NSImage(systemSymbolName: "ellipsis", accessibilityDescription: nil)?.withSymbolConfiguration(.init(pointSize: 14, weight: .semibold))
         moreGlyph.imageScaling = .scaleNone
         moreButton.addSubview(moreGlyph)
@@ -1199,7 +1201,7 @@ private final class LibraryItemCell: NSView, NSDraggingSource {
             } else {
                 image = NSWorkspace.shared.icon(for: UTType(filenameExtension: (l.name as NSString).pathExtension) ?? .data)
             }
-            detail.stringValue = DownloadRow.subtitle(l.row, now: Date())
+            detail.stringValue = DownloadRow.subtitle(l.row, now: Date(), localize: BrowserLocalization.downloadText)
         }
         progressBadge.isHidden = progress == nil
         if let progress { progressBadge.set(progress: progress) }

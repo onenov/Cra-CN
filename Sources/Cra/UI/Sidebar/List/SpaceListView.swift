@@ -451,7 +451,7 @@ final class SpaceListView: NSView, NSDraggingSource {
             case .into(let t)? where t == id:
                 let folder = store.item(id)?.isFolder == true
                 guard !(folder && gapping) else { break }
-                d.badge = folder ? .init(symbol: "folder", label: "Move to Folder") : .init(symbol: "rectangle.split.3x1", label: "Add to Split")
+                d.badge = folder ? .init(symbol: "folder", label: BrowserLocalization.text("Move to Folder")) : .init(symbol: "rectangle.split.3x1", label: BrowserLocalization.text("Add to Split"))
             case .split(let t, let leading)? where t == id:
                 d.combine = .split(leading: leading)
                 d.combineDragged = drop.draggedID
@@ -494,7 +494,7 @@ final class SpaceListView: NSView, NSDraggingSource {
                 let peeked = expanded ? [] : peekedOrLoaded(in: item.id)
                 let tones = palette.folderColors(nil)
                 row.color = GroupColor.drawn(item.id, cards: cards, item: store.item)
-                row.eager = .groupHeader(GroupHeaderRowModel(id: item.id, title: item.title ?? "Untitled", cards: cards, expanded: expanded,
+                row.eager = .groupHeader(GroupHeaderRowModel(id: item.id, title: item.title ?? BrowserLocalization.text("Untitled"), cards: cards, expanded: expanded,
                                                              peeked: !peeked.isEmpty, tint: NSColor(tones.tint), fill: NSColor(tones.fill),
                                                              back: NSColor(tones.back), color: row.color))
                 row.kind = .groupHeader
@@ -555,7 +555,7 @@ final class SpaceListView: NSView, NSDraggingSource {
                                           visible: self.placed(row).intersects(self.scrollView.contentView.bounds)
                                               && store.showsSpace(self.spaceID, in: self, window: window))
                 return .folder(FolderRowModel(
-                    id: item.id, depth: row.depth, title: item.title ?? TabGroupEdits.containerName(cards: cards),
+                    id: item.id, depth: row.depth, title: item.title ?? BrowserLocalization.text(TabGroupEdits.containerName(cards: cards)),
                     renameText: item.title ?? "",
                     editing: renaming == item.id, expanded: row.expanded, peeked: row.folderPeeks, live: item.isLiveFolder,
                     linkGroup: item.isLinkGroup, belowLine: !row.pinned,
@@ -687,7 +687,7 @@ final class SpaceListView: NSView, NSDraggingSource {
 
     /// An easel's glyph, where its row would show a favicon (Arc's EaselCellView): one image for the easel's row and a
     /// group it heads, so cra://debug?groupIcons= can tell the picture the group draws.
-    static let easelGlyph = NSImage(systemSymbolName: "pencil.and.scribble", accessibilityDescription: "Easel")
+    static let easelGlyph = NSImage(systemSymbolName: "pencil.and.scribble", accessibilityDescription: BrowserLocalization.text("Easel"))
 
     /// On cards, a group's icon as a tab's row draws the same key (GroupIcon). A tab's icon not on hand is
     /// asked for as that tab's row asks, `visible` the group's row on screen: a closed group lists no row for its first

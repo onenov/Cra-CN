@@ -13,7 +13,7 @@ struct MCPAgentTiles: View {
                 ForEach(MCPAgentSetup.agents.filter(\.popular)) { MCPAgentCard(agent: $0, installer: installer) }
             }
             HStack(spacing: 8) {
-                Menu("Other Agent") {
+                Menu(BrowserLocalization.text("Other Agent")) {
                     ForEach(MCPAgentSetup.agents.filter { !$0.popular }) { agent in
                         let state = installer.state(agent)
                         Button {
@@ -25,7 +25,7 @@ struct MCPAgentTiles: View {
                     }
                 }
                 .fixedSize()
-                Button("Copy MCP Configuration") {
+                Button(BrowserLocalization.text("Copy MCP Configuration")) {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(MCPServer.shared.configuration, forType: .string)
                 }
@@ -47,12 +47,12 @@ struct MCPAgentTiles: View {
 
 /// The tooltip of an agent's card: what a click does, or why it can't.
 private func tileHelp(_ agent: MCPAgentApp, _ state: MCPEntryState, installed: Bool) -> String {
-    if !installed { return "Cra didn’t find \(agent.name) on this Mac." }
+    if !installed { return BrowserLocalization.format("Cra didn’t find %1$@ on this Mac.", agent.name) }
     switch state {
-    case .current: return "Cra is in \(agent.name)’s MCP settings."
-    case .outdated: return "\(agent.name) has Cra at another location. Click to point it at this Cra."
-    case .unreadable: return "\(agent.name)’s settings file isn’t one Cra can change safely. Copy the configuration and add it by hand."
-    case .absent: return "Add Cra to \(agent.name)’s MCP settings."
+    case .current: return BrowserLocalization.format("Cra is in %1$@’s MCP settings.", agent.name)
+    case .outdated: return BrowserLocalization.format("%1$@ has Cra at another location. Click to point it at this Cra.", agent.name)
+    case .unreadable: return BrowserLocalization.format("%1$@’s settings file isn’t one Cra can change safely. Copy the configuration and add it by hand.", agent.name)
+    case .absent: return BrowserLocalization.format("Add Cra to %1$@’s MCP settings.", agent.name)
     }
 }
 
@@ -98,7 +98,7 @@ private struct MCPAgentCard: View {
             VStack(spacing: 6) {
                 MCPAgentIcon(agent: agent, installer: installer).frame(width: 44, height: 44)
                 Text(agent.name).font(.system(size: 12.5, weight: .semibold)).lineLimit(1)
-                Text(word).font(.system(size: 10.5, weight: state == .current ? .semibold : .regular)).foregroundStyle(color)
+                Text(BrowserLocalization.text(word)).font(.system(size: 10.5, weight: state == .current ? .semibold : .regular)).foregroundStyle(color)
                     .padding(.horizontal, 7).padding(.vertical, 2)
                     .background(Capsule().fill(state == .current ? Color.green.opacity(0.15) : Color.primary.opacity(installed ? 0.07 : 0)))
             }
@@ -119,8 +119,8 @@ private struct MCPAgentCard: View {
         .onHover { hovering = $0 }
         .help(tileHelp(agent, state, installed: installed))
         .contextMenu {
-            if state == .current || state == .outdated { Button("Remove Cra from \(agent.name)") { installer.remove(agent) } }
-            Button("Show Settings File in Finder") { installer.reveal(agent) }
+            if state == .current || state == .outdated { Button(BrowserLocalization.format("Remove Cra from %1$@", agent.name)) { installer.remove(agent) } }
+            Button(BrowserLocalization.text("Show Settings File in Finder")) { installer.reveal(agent) }
         }
         .accessibilityLabel(agent.name)
         .accessibilityValue(tileHelp(agent, state, installed: installed))

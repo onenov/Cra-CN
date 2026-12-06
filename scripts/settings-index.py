@@ -61,6 +61,8 @@ def entries():
         for item in files:
             path, section = item if isinstance(item, tuple) else (item, "")
             src = open(os.path.join(ROOT, path), encoding="utf-8").read()
+            # Read the English key even when a pane resolves its translation before building the row.
+            src = re.sub(r'BrowserLocalization\.text\((' + LIT + r')\)', r'\1', src)
             marks = []
             for m in HEADER.finditer(src):
                 marks.append((m.start(), "header", text(m.group(1)), m.end()))

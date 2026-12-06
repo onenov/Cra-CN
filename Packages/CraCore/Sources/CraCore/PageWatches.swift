@@ -8,11 +8,13 @@ public enum PageWatchAddRefusal: Error, Equatable, Sendable {
     case alreadyWatched
     case notAllowed(PageWatchPolicy.Refusal)
 
-    public var message: String {
+    public var message: String { localizedMessage { $0 } }
+
+    public func localizedMessage(_ text: (String) -> String) -> String {
         switch self {
-        case .limitReached: "You can watch up to \(PageWatches.maximumWatches) pages. Remove one to watch this page."
-        case .alreadyWatched: "Cra is already watching this page."
-        case .notAllowed(let refusal): refusal.message
+        case .limitReached: String(format: text("You can watch up to %1$@ pages. Remove one to watch this page."), String(PageWatches.maximumWatches))
+        case .alreadyWatched: text("Cra is already watching this page.")
+        case .notAllowed(let refusal): text(refusal.message)
         }
     }
 }

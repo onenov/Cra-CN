@@ -1515,7 +1515,7 @@ final class TabRowView: SidebarRowView, ArcTooltipTarget, NSTextFieldDelegate {
     /// Arc's hover subtitle (HoverSubtitleState.reset, ⌘: resetAndSeparate) stands in for the
     /// line under the title while the pointer is on the icon.
     private var shownSubtitle: String? {
-        overIcon ? (separating ? "Separate From Pinned Tab" : "Back to Pinned URL") : fittingSubtitle
+        overIcon ? (separating ? BrowserLocalization.text("Separate From Pinned Tab") : BrowserLocalization.text("Back to Pinned URL")) : fittingSubtitle
     }
 
     /// The row's own line under its title, while the row has room for both inside its fill (#1174).
@@ -1555,7 +1555,7 @@ final class TabRowView: SidebarRowView, ArcTooltipTarget, NSTextFieldDelegate {
         dot.wantsLayer = true
         dot.layer?.cornerRadius = d / 2
         dot.layer?.backgroundColor = NSColor.systemRed.cgColor
-        _ = ArcTooltipAnchorView.attach(to: dot, help: "This tab is using your camera or microphone")
+        _ = ArcTooltipAnchorView.attach(to: dot, help: BrowserLocalization.text("This tab is using your camera or microphone"))
         addSubview(dot)
         return dot
     }()
@@ -1595,7 +1595,7 @@ final class TabRowView: SidebarRowView, ArcTooltipTarget, NSTextFieldDelegate {
     /// wide, 8 pt before the title, in the glyph tone); clicking it mutes or unmutes the tab
     /// (31 Oct 2026, issue #28).
     private lazy var soundButton = SidebarGlyphButton(symbol: Self.soundSymbol, size: 20, iconSize: 13, weight: .regular,
-                                                     help: "Mute Tab", colors: colors) { [weak self] in
+                                                     help: BrowserLocalization.text("Mute Tab"), colors: colors) { [weak self] in
         guard let self, let m = self.model, let list = self.list else { return }
         list.store.setMuted(m.id, !m.muted)
         list.actions.performAction("muteTab:\(m.id)")
@@ -1682,7 +1682,7 @@ final class TabRowView: SidebarRowView, ArcTooltipTarget, NSTextFieldDelegate {
             if soundButton.superview == nil { addSubview(soundButton) }
             soundButton.colors = colors
             soundButton.setSymbol(m.muted ? "speaker.slash" : Self.soundSymbol, iconSize: 13, weight: .regular,
-                                  help: m.muted ? "Unmute Tab" : "Mute Tab")
+                                  help: m.muted ? BrowserLocalization.text("Unmute Tab") : BrowserLocalization.text("Mute Tab"))
         }
         soundButton.isHidden = !sound
         if sound != showsSound { showsSound = sound; needsLayout = true }
@@ -1921,7 +1921,7 @@ final class TabRowView: SidebarRowView, ArcTooltipTarget, NSTextFieldDelegate {
         guard let m = model, let ui = list?.ui else { return nil }
         return TabTooltip.renameHint(for: m.id, renamed: m.customTitle != false, windowHintItem: ui.renameHintItemID)
     }
-    var subtitle: String? { renameHint?.shows == true ? TabTooltip.renameHintText : nil }
+    var subtitle: String? { renameHint?.shows == true ? BrowserLocalization.text(TabTooltip.renameHintText) : nil }
     var optionText: String? { nil }
     var onShow: (() -> Void)? {
         { [weak self] in
@@ -2138,7 +2138,7 @@ final class FolderRowView: SidebarRowView, NSTextFieldDelegate {
             guard let list else { return }
             if removes { list.actions.closeGroup(id, true) } else { list.closeTabGroup(id) }
         }
-        close.setCloseMark(minus: false, help: "Close tab group")
+        close.setCloseMark(minus: false, help: BrowserLocalization.text("Close tab group"))
         return close
     }
 
@@ -2720,7 +2720,7 @@ final class SplitCellView: NSView, ArcTooltipTarget {
         guard let button, let row, let list = row.list else { needsLayout = true; return }
         let id = cellID
         let b = SidebarGlyphButton(symbol: "xmark", size: SplitRowMetrics.button, iconSize: 13, help: button.help,
-                                   optionHelp: "Separate from Split View", colors: row.colors) { [weak list] in
+                                   optionHelp: BrowserLocalization.text("Separate from Split View"), colors: row.colors) { [weak list] in
             // Option-click un-splits instead of closing (Arc flag option-click-split-tab-close-button-to-unsplit).
             if NSEvent.modifierFlags.contains(.option) { list?.store.separateFromSplit(id) } else { list?.actions.closePane(id) }
         }
@@ -3004,7 +3004,7 @@ final class NewTabRowView: SidebarRowView {
         // Arc's plus, fitted pixel by pixel at 1x and 2x.
         plus.image = Self.plusImage
         plus.imageScaling = .scaleNone
-        label.stringValue = "New Tab"
+        label.stringValue = BrowserLocalization.text("New Tab")
         preview.lineBreakMode = .byTruncatingTail
         preview.isHidden = true
         addSubview(plus)
@@ -3012,7 +3012,7 @@ final class NewTabRowView: SidebarRowView {
         addSubview(preview)
         setAccessibilityElement(true)
         setAccessibilityRole(.button)
-        setAccessibilityLabel("New Tab")
+        setAccessibilityLabel(BrowserLocalization.text("New Tab"))
         refreshColors()
     }
 
@@ -3111,7 +3111,7 @@ final class NewTabRowView: SidebarRowView {
         guard p != paste else { return }
         paste = p
         plus.image = p == nil ? Self.plusImage : Self.clipboardImage
-        label.stringValue = p?.title ?? "New Tab"
+        label.stringValue = p?.title ?? BrowserLocalization.text("New Tab")
         preview.stringValue = p?.text?.replacingOccurrences(of: "\n", with: " ") ?? ""
         preview.isHidden = preview.stringValue.isEmpty
         setAccessibilityLabel(label.stringValue)
@@ -3152,7 +3152,7 @@ struct ClipboardPaste: Equatable {
     /// The text itself where it can be read without macOS's paste alert, else nil.
     let text: String?
 
-    var title: String { isAddress ? "Paste and Go" : "Paste and Search" }
+    var title: String { isAddress ? BrowserLocalization.text("Paste and Go") : BrowserLocalization.text("Paste and Search") }
 
     /// What the clipboard holds. Since macOS 15.4 reading it unasked raises an alert unless the user
     /// allowed Cra always; asking what kind of text it is never does.
@@ -3359,7 +3359,7 @@ final class DividerRowView: SidebarRowView {
             arrowMask.contents = Self.arrowImage
             arrow.mask = arrowMask
             layer?.addSublayer(arrow)
-            label.stringValue = "Clear"
+            label.stringValue = BrowserLocalization.text("Clear")
             label.sizeToFit()
             addSubview(label)
             frame.size = fittingSize
@@ -3593,7 +3593,7 @@ final class TidyButton: NSView {
         self.action = action
         super.init(frame: .zero)
         wantsLayer = true
-        label.stringValue = "Tidy"
+        label.stringValue = BrowserLocalization.text("Tidy")
         label.sizeToFit()
         addSubview(label)
         broomMask.contents = BroomGlyph.image
@@ -3605,8 +3605,8 @@ final class TidyButton: NSView {
         frame.size = fittingSize
         setAccessibilityElement(true)
         setAccessibilityRole(.button)
-        setAccessibilityLabel("Tidy")
-        _ = ArcTooltipAnchorView.attach(to: self, help: "Organize Today Tabs")
+        setAccessibilityLabel(BrowserLocalization.text("Tidy"))
+        _ = ArcTooltipAnchorView.attach(to: self, help: BrowserLocalization.text("Organize Today Tabs"))
         tint()
     }
 
@@ -3862,14 +3862,14 @@ final class GroupHeaderRowView: SidebarRowView {
             let id = m.id
             // On cards Create Group, as cards draw the folder it makes as a group (TabGroupEdits.createFolderHelp).
             let folder = SidebarGlyphButton(symbol: "folder.badge.plus", size: 26, iconSize: 13, weight: .regular,
-                                            help: TabGroupEdits.createFolderHelp(cards: m.cards), colors: colors) { [weak list] in
+                                            help: BrowserLocalization.text(TabGroupEdits.createFolderHelp(cards: m.cards)), colors: colors) { [weak list] in
                 guard let list, let f = list.store.folderFromGroup(id) else { return }
                 list.store.setExpanded(f.id, true)
             }
             let close = SidebarGlyphButton(symbol: "xmark", size: 26, iconSize: 13, help: "", colors: colors) { [weak list] in
                 list?.closeTabGroup(id)
             }
-            close.setCloseMark(minus: false, help: "Close tab group")
+            close.setCloseMark(minus: false, help: BrowserLocalization.text("Close tab group"))
             buttons = (header.createFolder ? [folder] : []) + (header.close ? [close] : [])
             buttons.forEach(addSubview)
             needsLayout = true
@@ -4120,7 +4120,7 @@ final class PinPlaceholderRowView: SidebarRowView {
         layer?.addSublayer(border)
         icon.image = SidebarSymbols.image("pin", size: 11, weight: .semibold)
         icon.imageScaling = .scaleNone
-        label.stringValue = "Drop to Pin"
+        label.stringValue = BrowserLocalization.text("Drop to Pin")
         addSubview(icon)
         addSubview(label)
     }

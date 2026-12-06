@@ -3224,9 +3224,9 @@ final class BrowserManager: NSObject, @preconcurrency CraBrowserDelegate, WebKit
     /// card (#371) in the top left corner of the tab's page: both leave the page and the window usable, where Cra's
     /// sheet blocked the whole window until it was answered.
     private func askPermission(_ request: PermissionRequest) {
-        let alert = PermissionPopover(title: PermissionPrompt.message(origin: request.origin, kinds: request.kinds),
-                                      actions: [DialogAction("Allow"), DialogAction("Not Now", role: .cancel)],
-                                      question: PermissionPrompt.question(origin: request.origin, kinds: request.kinds),
+        let alert = PermissionPopover(title: PermissionPrompt.message(origin: request.origin, kinds: request.kinds, localize: BrowserLocalization.text),
+                                      actions: [DialogAction(BrowserLocalization.text("Allow")), DialogAction(BrowserLocalization.text("Not Now"), role: .cancel)],
+                                      question: PermissionPrompt.question(origin: request.origin, kinds: request.kinds, localize: BrowserLocalization.text),
                                       symbol: PermissionPrompt.symbol(kinds: request.kinds))
         guard let window = container.window else { request.completion(false); return }
         permissionSheet = (request, alert)

@@ -17,24 +17,25 @@ public enum PageWatchStatus {
     /// The result of the last check, as a line: "Checked 2 hours ago: no change", "Matched yesterday: $89.00,
     /// was $99.00", "Matched today: In stock - ships within 24 hours", "Changed 3 hours ago, not what you asked for",
     /// "Couldn't load the page 5 minutes ago", "The page asked to sign in 2 hours ago", "Not checked yet".
-    public static func line(for watch: PageWatch, now: Date) -> String {
-        guard let checked = watch.lastCheckedAt else { return "Not checked yet" }
+    public static func line(for watch: PageWatch, now: Date, locale: Locale = Locale(identifier: "en_US"),
+                            localize: (String) -> String = { $0 }) -> String {
+        guard let checked = watch.lastCheckedAt else { return localize("Not checked yet") }
         guard let event = watch.lastEvent else {
             // The first look at a page records no event: it is the baseline later checks are set against.
-            return "Checked \(age(checked, now: now)): now watching"
+            return String(format: localize("Checked %1$@: now watching"), age(checked, now: now, locale: locale, localize: localize))
         }
-        let when = age(event.checkedAt, now: now)
+        let when = age(event.checkedAt, now: now, locale: locale, localize: localize)
         switch event.outcome {
         case .unchanged:
-            return "Checked \(when): no change"
+            return String(format: localize("Checked %1$@: no change"), when)
         case .matched:
             let summary = event.summary.map(PageWatch.oneLine) ?? ""
-            return summary.isEmpty ? "Matched \(when)" : "Matched \(when): \(summary)"
+            return summary.isEmpty ? String(format: localize("Matched %1$@"), when) : String(format: localize("Matched %1$@: %2$@"), when, summary)
         case .changed:
             // Watching for any change, a change that isn't a match was only noise (a date, a rotating teaser).
-            return watch.watchesAnyChange ? "Changed \(when), only in small details" : "Changed \(when), not what you asked for"
+            return watch.watchesAnyChange ? String(format: localize("Changed %1$@, only in small details"), when) : String(format: localize("Changed %1$@, not what you asked for"), when)
         case .failed:
-            return "\(failure(event.reason)) \(when)"
+            return "\(localize(failure(event.reason))) \(when)"
         }
     }
 
@@ -51,10 +52,10 @@ public enum PageWatchStatus {
     }
 
     /// "just now", "5 minutes ago", "yesterday". English whatever the Mac's language, like the rest of Cra's wording.
-    static func age(_ date: Date, now: Date) -> String {
-        if now.timeIntervalSince(date) < 60 { return "just now" }
+    static func age(_ date: Date, now: Date, locale: Locale = Locale(identifier: "en_US"), localize: (String) -> String = { $0 }) -> String {
+        if now.timeIntervalSince(date) < 60 { return localize("just now") }
         let f = RelativeDateTimeFormatter()
-        f.locale = Locale(identifier: "en_US")
+        f.locale = locale
         f.unitsStyle = .full
         f.dateTimeStyle = .named
         return f.localizedString(for: date, relativeTo: now)

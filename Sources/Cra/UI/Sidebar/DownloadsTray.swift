@@ -281,6 +281,13 @@ private final class DownloadsTrayRowView: NSView, NSDraggingSource {
         refreshAge()
     }
 
+    private static let ageFormatter: RelativeDateTimeFormatter = {
+        let formatter = RelativeDateTimeFormatter()
+        formatter.locale = BrowserLocalization.locale
+        formatter.unitsStyle = .full
+        return formatter
+    }()
+
     /// "54 seconds ago", "6 minutes ago"; progress, "Failed to Download" or "Cancelled" (DownloadRow).
     private func refreshAge() {
         guard let listed else { return }
@@ -289,7 +296,7 @@ private final class DownloadsTrayRowView: NSView, NSDraggingSource {
         case .finished(let e): state = .finished(at: e.date)
         case .live(let l): state = l.row
         }
-        let s = DownloadRow.subtitle(state, now: now)
+        let s = DownloadRow.subtitle(state, now: now, ageFormatter: Self.ageFormatter, localize: BrowserLocalization.downloadText)
         if age.stringValue != s { age.stringValue = s }
     }
 

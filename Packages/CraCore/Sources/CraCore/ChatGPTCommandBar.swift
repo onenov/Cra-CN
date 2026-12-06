@@ -20,9 +20,11 @@ public enum ChatGPTCommandBar {
 
     public static let settingsTitle = "ChatGPT in the Command Bar"
     /// Arc's two texts: with a shortcut set for the action it names it, without one it says to type ChatGPT and Tab.
-    public static func settingsDetail(shortcut: String?) -> String {
-        if let shortcut, !shortcut.isEmpty { return "Add ChatGPT to your Search suggestions, or press \(shortcut) to ask any question instantly." }
-        return "Add ChatGPT to your Search suggestions, or start typing ChatGPT, hit Tab, to ask any question instantly."
+    public static func settingsDetail(shortcut: String?, localize: (String) -> String = { $0 }) -> String {
+        if let shortcut, !shortcut.isEmpty {
+            return String(format: localize("Add ChatGPT to your Search suggestions, or press %1$@ to ask any question instantly."), shortcut)
+        }
+        return localize("Add ChatGPT to your Search suggestions, or start typing ChatGPT, hit Tab, to ask any question instantly.")
     }
 
     /// The site searches Tab can offer: Arc's list, and ChatGPT while the switch is on.

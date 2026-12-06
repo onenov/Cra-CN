@@ -6,6 +6,7 @@ import Foundation
 /// the like need them), up to 0.1.27 they were denied without a sheet. Every type has Chrome's
 /// own words, so the sheet says what Allow gives (#137: Calendar's sheet said only "a browser
 /// permission").
+
 public enum PermissionPrompt {
     /// Chrome's wording (its *_PERMISSION_FRAGMENT strings), in the order the sheet lists them.
     public static let requests: [(kind: UInt, wants: String)] = [
@@ -36,31 +37,35 @@ public enum PermissionPrompt {
         (1 << 28, "sign you in automatically"),
     ]
 
-    public static func message(origin: String, kinds: UInt) -> String {
+    public static func message(origin: String, kinds: UInt, localize: (String) -> String = { $0 }) -> String {
         var devices: [String] = []
-        if kinds & 1 != 0 { devices.append("camera") }
-        if kinds & 2 != 0 { devices.append("microphone") }
-        if kinds & 4 != 0 { devices.append("location") }
-        var wants = devices.isEmpty ? [] : ["use your \(list(devices))"]
-        wants += requests.filter { kinds & $0.kind != 0 }.map(\.wants)
-        if kinds & 16 != 0, !wants.isEmpty { wants.append("use another browser permission") }
-        return wants.isEmpty ? "\(origin) is asking for a browser permission"
-                             : "\(origin) wants to \(list(wants))"
+        if kinds & 1 != 0 { devices.append(localize("camera")) }
+        if kinds & 2 != 0 { devices.append(localize("microphone")) }
+        if kinds & 4 != 0 { devices.append(localize("location")) }
+        var wants = devices.isEmpty ? [] : [String(format: localize("use your %1$@"), list(devices, localize: localize))]
+        wants += requests.filter { kinds & $0.kind != 0 }.map { localize($0.wants) }
+        if kinds & 16 != 0, !wants.isEmpty { wants.append(localize("use another browser permission")) }
+        return wants.isEmpty ? String(format: localize("%1$@ is asking for a browser permission"), origin)
+                             : String(format: localize("%1$@ wants to %2$@"), origin, list(wants, localize: localize))
     }
 
     /// Arc 1.174's question in the popover that hangs from the address field's site controls (#943): "Allow
     /// meet.google.com to access your camera, microphone?". The camera, microphone and location are what it
     /// accesses, listed with commas as Arc does; every other kind keeps Chrome's words. The site is its host.
-    public static func question(origin: String, kinds: UInt) -> String {
+    public static func question(origin: String, kinds: UInt, localize: (String) -> String = { $0 }) -> String {
         var devices: [String] = []
-        if kinds & 1 != 0 { devices.append("camera") }
-        if kinds & 2 != 0 { devices.append("microphone") }
-        if kinds & 4 != 0 { devices.append("location") }
-        var wants = devices.isEmpty ? [] : ["access your " + devices.joined(separator: ", ")]
-        wants += requests.filter { kinds & $0.kind != 0 }.map(\.wants)
-        if kinds & 16 != 0, !wants.isEmpty { wants.append("use another browser permission") }
+        if kinds & 1 != 0 { devices.append(localize("camera")) }
+        if kinds & 2 != 0 { devices.append(localize("microphone")) }
+        if kinds & 4 != 0 { devices.append(localize("location")) }
+        var wants = devices.isEmpty ? [] : [
+            String(format: localize("access your %1$@"), devices.joined(separator: localize(", ")))
+        ]
+        wants += requests.filter { kinds & $0.kind != 0 }.map { localize($0.wants) }
+        if kinds & 16 != 0, !wants.isEmpty { wants.append(localize("use another browser permission")) }
         let site = host(origin)
-        return wants.isEmpty ? "Allow \(site) to use a browser permission?" : "Allow \(site) to \(list(wants))?"
+        return wants.isEmpty
+            ? String(format: localize("Allow %1$@ to use a browser permission?"), site)
+            : String(format: localize("Allow %1$@ to %2$@?"), site, list(wants, localize: localize))
     }
 
     /// The site as the popover names it: the origin's host, with its port when it has one.
@@ -79,8 +84,8 @@ public enum PermissionPrompt {
     }
 
     /// "a", "a and b", "a, b and c".
-    private static func list(_ items: [String]) -> String {
+    private static func list(_ items: [String], localize: (String) -> String = { $0 }) -> String {
         guard let last = items.last, items.count > 1 else { return items.first ?? "" }
-        return items.dropLast().joined(separator: ", ") + " and " + last
+        return String(format: localize("%1$@ and %2$@"), items.dropLast().joined(separator: localize(", ")), last)
     }
 }

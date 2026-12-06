@@ -65,14 +65,14 @@ final class NotifyMePopoverView: NSView, NSTextFieldDelegate {
     private static let inset: CGFloat = 10
 
     private let model: NotifyMeModel
-    private let title = NSTextField(labelWithString: "Notify Me")
+    private let title = NSTextField(labelWithString: BrowserLocalization.text("Notify Me"))
     private let page: NSTextField
     private let fieldBox = NSView()
     let field = NSTextField(string: "")
-    private let hint = NSTextField(wrappingLabelWithString: "Leave empty to be told about any change.")
+    private let hint = NSTextField(wrappingLabelWithString: BrowserLocalization.text("Leave empty to be told about any change."))
     let frequency: TranslatePopoverButton
     private let error = NSTextField(wrappingLabelWithString: "")
-    private let notificationsNote = NSTextField(wrappingLabelWithString: "Notifications for Cra are turned off in System Settings, so matches will show in Cra only.")
+    private let notificationsNote = NSTextField(wrappingLabelWithString: BrowserLocalization.text("Notifications for Cra are turned off in System Settings, so matches will show in Cra only."))
     let primary: TranslatePopoverButton
     let stop: TranslatePopoverButton?
     private(set) var interval: PageWatchInterval
@@ -89,8 +89,8 @@ final class NotifyMePopoverView: NSView, NSTextFieldDelegate {
         interval = model.watch?.interval ?? .daily
         page = NSTextField(labelWithString: model.pageTitle.isEmpty ? model.host : model.pageTitle)
         frequency = TranslatePopoverButton(title: Self.frequencyTitle(interval), prominent: false)
-        primary = TranslatePopoverButton(title: model.watch == nil ? "Notify Me" : "Done", prominent: true)
-        stop = model.watch == nil ? nil : TranslatePopoverButton(title: "Stop Watching", prominent: false)
+        primary = TranslatePopoverButton(title: model.watch == nil ? BrowserLocalization.text("Notify Me") : BrowserLocalization.text("Done"), prominent: true)
+        stop = model.watch == nil ? nil : TranslatePopoverButton(title: BrowserLocalization.text("Stop Watching"), prominent: false)
         super.init(frame: NSRect(origin: .zero, size: NSSize(width: Self.width, height: 160)))
         wantsLayer = true
         fieldBox.wantsLayer = true
@@ -115,15 +115,15 @@ final class NotifyMePopoverView: NSView, NSTextFieldDelegate {
         field.cell?.isScrollable = true
         field.stringValue = model.watch?.lookFor ?? ""
         field.delegate = self
-        field.setAccessibilityLabel("What should Cra look for?")
+        field.setAccessibilityLabel(BrowserLocalization.text("What should Cra look for?"))
         field.setAccessibilityIdentifier("notifyMeLookFor")
         fieldBox.addSubview(field)
 
         for v in [title, page, fieldBox, hint, frequency, error, notificationsNote, primary] as [NSView] { addSubview(v) }
         if let stop { addSubview(stop) }
 
-        frequency.setAccessibilityLabel("Frequency")
-        frequency.setAccessibilityValue(interval.title)
+        frequency.setAccessibilityLabel(BrowserLocalization.text("Frequency"))
+        frequency.setAccessibilityValue(BrowserLocalization.text(interval.title))
         frequency.setAccessibilityIdentifier("notifyMeFrequency")
         frequency.action = { [weak self] in self?.showFrequencies() }
         primary.setAccessibilityIdentifier("notifyMeConfirm")
@@ -143,7 +143,7 @@ final class NotifyMePopoverView: NSView, NSTextFieldDelegate {
 
     override var isFlipped: Bool { true }
 
-    private static func frequencyTitle(_ interval: PageWatchInterval) -> String { "Check " + interval.title }
+    private static func frequencyTitle(_ interval: PageWatchInterval) -> String { BrowserLocalization.format("Check %1$@", BrowserLocalization.text(interval.title)) }
 
     // MARK: Looks
 
@@ -162,7 +162,7 @@ final class NotifyMePopoverView: NSView, NSTextFieldDelegate {
         title.textColor = ink.withAlphaComponent(0.88)
         page.textColor = ink.withAlphaComponent(0.55)
         field.textColor = ink.withAlphaComponent(0.88)
-        field.placeholderAttributedString = NSAttributedString(string: "What should Cra look for?", attributes: [
+        field.placeholderAttributedString = NSAttributedString(string: BrowserLocalization.text("What should Cra look for?"), attributes: [
             .font: field.font ?? NSFont.systemFont(ofSize: 13), .foregroundColor: ink.withAlphaComponent(0.4)])
         hint.textColor = ink.withAlphaComponent(0.55)
         notificationsNote.textColor = ink.withAlphaComponent(0.55)
@@ -254,7 +254,7 @@ final class NotifyMePopoverView: NSView, NSTextFieldDelegate {
         let m = NSMenu()
         m.autoenablesItems = false
         for choice in PageWatchInterval.allCases {
-            let item = BlockMenuItem(title: choice.title) { [weak self] in self?.choose(choice) }
+            let item = BlockMenuItem(title: BrowserLocalization.text(choice.title)) { [weak self] in self?.choose(choice) }
             item.state = choice == interval ? .on : .off
             m.addItem(item)
         }
@@ -268,11 +268,11 @@ final class NotifyMePopoverView: NSView, NSTextFieldDelegate {
     func choose(_ choice: PageWatchInterval) {
         interval = choice
         frequency.setTitle(Self.frequencyTitle(choice))
-        frequency.setAccessibilityValue(choice.title)
+        frequency.setAccessibilityValue(BrowserLocalization.text(choice.title))
     }
 
     func confirm() {
-        show(error: model.confirm(field.stringValue, interval)?.message)
+        show(error: model.confirm(field.stringValue, interval)?.localizedMessage(BrowserLocalization.text))
     }
 
     /// For scenarios: what is typed in the field, as if typed.
