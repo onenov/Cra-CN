@@ -22,7 +22,7 @@ struct AgentsPane: View {
                     profilesNote
                     SettingsHeader("Connect an agent").padding(.top, 20)
                     SettingsCard { MCPAgentTiles() }
-                    SettingsHeader("Command line").padding(.top, 20)
+                    SettingsHeader(BrowserLocalization.text("Command line")).padding(.top, 20)
                     SettingsCard { CommandLineRow(server: server) }
                     SettingsHeader("What agents may do").padding(.top, 20)
                     access
@@ -47,13 +47,13 @@ struct AgentsPane: View {
                     .offset(x: 2, y: 1)
             }
             VStack(alignment: .leading, spacing: 3) {
-                Text(on ? "Agents can use Cra" : "Agents can’t use Cra yet").font(.system(size: 17, weight: .semibold))
+                Text(BrowserLocalization.text(on ? "Agents can use Cra" : "Agents can’t use Cra yet")).font(.system(size: 17, weight: .semibold))
                 if server.status.hasPrefix("Could not start") {
                     // The server's own words when it couldn't listen, as the switch row used to show them.
                     Text(server.status).font(.system(size: 12)).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
                 } else {
-                    Text(on ? ((allowed.isEmpty && !server.approvesAgents) ? "Pick your agent below, then ask it to do something in Cra." : "Last tool: \(server.lastTool.isEmpty ? "none yet" : server.lastTool)")
-                            : "Pick your agent below and Cra turns this on.")
+                    Text(on ? ((allowed.isEmpty && !server.approvesAgents) ? BrowserLocalization.text("Pick your agent below, then ask it to do something in Cra.") : BrowserLocalization.format("Last tool: %1$@", server.lastTool.isEmpty ? BrowserLocalization.text("none yet") : server.lastTool))
+                            : BrowserLocalization.text("Pick your agent below and Cra turns this on."))
                         .font(.system(size: 12)).foregroundStyle(.secondary)
                 }
                 AgentProfilesLine(model: AgentProfilesModel(store: store, server: server)).padding(.top, 3)
@@ -66,8 +66,8 @@ struct AgentsPane: View {
                             agentPill { ArtAgentFace(size: 10, rim: nil); Text(name) }
                         }
                         if card.more > 0 {
-                            agentPill { Text("+\(card.more) more").foregroundStyle(.secondary) }
-                                .help("Every agent you answered is listed under What agents may do.")
+                            agentPill { Text(BrowserLocalization.format("+%1$@ more", String(card.more))).foregroundStyle(.secondary) }
+                                .help(BrowserLocalization.text("Every agent you answered is listed under What agents may do."))
                         }
                     }
                     .padding(.top, 3)
@@ -98,9 +98,9 @@ struct AgentsPane: View {
     @ViewBuilder private var profilesNote: some View {
         let access = server.profileAccess
         if access.isLimited && !access.allowsAny(of: [nil] + store.profiles.map(\.id)) {
-            SettingsFootnote("Agents can’t use any profile until you choose one.")
+            SettingsFootnote(BrowserLocalization.text("Agents can’t use any profile until you choose one."))
         } else if access.isLimited {
-            SettingsFootnote("Agents can’t see or use the tabs, history and site notes of the other profiles. Claude in Chrome is paused until All Profiles is checked again; agents connected to Cra keep working.")
+            SettingsFootnote(BrowserLocalization.text("Agents can’t see or use the tabs, history and site notes of the other profiles. Claude in Chrome is paused until All Profiles is checked again; agents connected to Cra keep working."))
         }
     }
 
@@ -116,7 +116,7 @@ struct AgentsPane: View {
             }
             SettingsCardDivider()
             SettingsSwitchRow("Let agents read your history",
-                              detail: "Agents can search the pages you visited in the profiles they can access, not only the tabs that are open.",
+                              detail: BrowserLocalization.text("Agents can search the pages you visited in the profiles they can access, not only the tabs that are open."),
                               isOn: Binding(get: { server.allowsHistory }, set: { server.allowsHistory = $0 }), enabled: on) {
                 AgentsArt.history
             }
@@ -132,7 +132,7 @@ struct AgentsPane: View {
                                detail: "How long the agent’s pill, cursor and face stay after its last step, so they don’t come and go while it thinks.",
                                picture: { AgentsArt.linger }) {
                 Picker("Keep an agent on screen for", selection: Binding(get: { server.linger }, set: { server.linger = $0 })) {
-                    ForEach(MCPAgentPresence.Linger.allCases, id: \.self) { Text($0.title).tag($0) }
+                    ForEach(MCPAgentPresence.Linger.allCases, id: \.self) { Text(BrowserLocalization.text($0.title)).tag($0) }
                 }
                 .labelsHidden().fixedSize().disabled(!on)
             }
@@ -145,23 +145,23 @@ struct AgentsPane: View {
             }
             // Discussion #1123's marks (Toni Biočić), each its own setting, off until turned on: with them off, as before.
             SettingsCardDivider()
-            SettingsSwitchRow("Show the pill only on pages the agent works in",
-                              detail: "Each page an agent works in gets its own pill. Other pages show nothing, not even the agent’s face.",
+            SettingsSwitchRow(BrowserLocalization.text("Show the pill only on pages the agent works in"),
+                              detail: BrowserLocalization.text("Each page an agent works in gets its own pill. Other pages show nothing, not even the agent’s face."),
                               isOn: Binding(get: { server.pillPerPage }, set: { server.pillPerPage = $0 }), enabled: on) {
                 AgentsArt.pillPerPage
             }
             SettingsCardDivider()
-            SettingsSwitchRow("Agent card in the sidebar",
-                              detail: "A card at the bottom of the sidebar says what the agent does while its page isn’t in front. Click it to go there.",
+            SettingsSwitchRow(BrowserLocalization.text("Agent card in the sidebar"),
+                              detail: BrowserLocalization.text("A card at the bottom of the sidebar says what the agent does while its page isn’t in front. Click it to go there."),
                               isOn: Binding(get: { server.agentCard }, set: { server.agentCard = $0 }), enabled: on) {
                 AgentsArt.agentCard
             }
             SettingsCardDivider()
-            SettingsFeatureRow("Mark in the sidebar",
-                               detail: "How the sidebar marks the tabs an agent works in, besides its face.",
+            SettingsFeatureRow(BrowserLocalization.text("Mark in the sidebar"),
+                               detail: BrowserLocalization.text("How the sidebar marks the tabs an agent works in, besides its face."),
                                picture: { AgentsArt.sidebarMark }) {
-                Picker("Mark in the sidebar", selection: Binding(get: { server.sidebarMark }, set: { server.sidebarMark = $0 })) {
-                    ForEach(MCPAgentPresence.SidebarMark.allCases, id: \.self) { Text($0.title).tag($0) }
+                Picker(BrowserLocalization.text("Mark in the sidebar"), selection: Binding(get: { server.sidebarMark }, set: { server.sidebarMark = $0 })) {
+                    ForEach(MCPAgentPresence.SidebarMark.allCases, id: \.self) { Text(BrowserLocalization.text($0.title)).tag($0) }
                 }
                 .labelsHidden().fixedSize().disabled(!on)
             }

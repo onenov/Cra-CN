@@ -125,8 +125,8 @@ private struct FolderIconPlacePicker: View {
 
     var body: some View {
         Picker("", selection: $replaces) {
-            Text("Inside Folder").tag(false)
-            Text("Replace Folder").tag(true)
+            Text(BrowserLocalization.text("Inside Folder")).tag(false)
+            Text(BrowserLocalization.text("Replace Folder")).tag(true)
         }
         .pickerStyle(.segmented)
         .labelsHidden()

@@ -45,7 +45,7 @@ struct ZapShelfView: View {
                             if on { model.hoveredZap = i } else if model.hoveredZap == i { model.hoveredZap = nil }
                         }
                         .help(selector)
-                        .accessibilityLabel("Restore \(selector)")
+                        .accessibilityLabel(BrowserLocalization.format("Restore %1$@", "\(selector)"))
                 }
             }
             .padding(.leading, CGFloat(BoostZap.inset))
@@ -72,7 +72,7 @@ struct ZapShelfView: View {
             // Centred between the shelf's left inset and Done.
             HStack(spacing: 0) {
                 Spacer(minLength: 0)
-                (Text("Click elements on the page to ") + Text("Zap").fontWeight(.bold).foregroundColor(colors.cream) + Text(" them"))
+                Text("Click elements on the page to \(Text("Zap").fontWeight(.bold).foregroundColor(colors.cream)) them")
                     .font(.system(size: 13, weight: .medium)).foregroundStyle(colors.text)
                 Spacer(minLength: 0)
             }

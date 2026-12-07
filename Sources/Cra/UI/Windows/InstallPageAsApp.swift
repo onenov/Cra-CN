@@ -9,7 +9,7 @@ extension PageCommands {
     static func installApp(_ host: PageCommandHost) {
         guard let b = host.commandBrowser, let window = host.commandWindow, let page = host.commandPage else { return }
         guard page.url.hasPrefix("http://") || page.url.hasPrefix("https://") else {
-            host.showCommandToast("Only a Website Installs as an App", action: nil)
+            host.showCommandToast(BrowserLocalization.text("Only a Website Installs as an App"), action: nil)
             return
         }
         b.prepareAppInstall { [weak host, weak window, weak b] info in
@@ -17,7 +17,7 @@ extension PageCommands {
                 guard let host, let window, let b else { return }
                 guard let info else {
                     CraLog.note("install app: the engine can't install \(page.url)")
-                    host.showCommandToast("This Page Can’t Be Installed", action: nil)
+                    host.showCommandToast(BrowserLocalization.text("This Page Can’t Be Installed"), action: nil)
                     return
                 }
                 let read = info["name"] as? String ?? page.title
@@ -28,7 +28,7 @@ extension PageCommands {
                         MainActor.assumeIsolated {
                             guard let name else { return }
                             CraLog.note("install app: \(appID.map { "installed \($0)" } ?? "failed") as \"\(name)\"")
-                            host.showCommandToast(appID == nil ? "Couldn’t Install \(name)" : "Installed \(name)", action: nil)
+                            host.showCommandToast(appID == nil ? BrowserLocalization.format("Couldn’t Install %1$@", name) : BrowserLocalization.format("Installed %1$@", name), action: nil)
                             guard let appID else { return }
                             // Opened at once, as Chrome and Safari open a site they just made an app.
                             _ = CraCEFRuntime.launchApp(appID, profilePath: b.profilePath)
@@ -43,15 +43,15 @@ extension PageCommands {
     /// The sheet: the app's icon, its name to edit, Install and Cancel. `done` gets the cleaned name, or nil.
     private static func ask(name: String, icon: NSImage?, over window: NSWindow, done: @escaping (String?) -> Void) {
         let alert = NSAlert()
-        alert.messageText = "Install Page as App"
-        alert.informativeText = "It opens in a window of its own, with its own icon in the Dock and in Applications ▸ Cra Apps."
+        alert.messageText = BrowserLocalization.text("Install Page as App")
+        alert.informativeText = BrowserLocalization.text("It opens in a window of its own, with its own icon in the Dock and in Applications ▸ Cra Apps.")
         if let icon { alert.icon = icon }
         let field = NSTextField(string: name)
         field.frame = NSRect(x: 0, y: 0, width: 260, height: 22)
-        field.placeholderString = "Name"
+        field.placeholderString = BrowserLocalization.text("Name")
         alert.accessoryView = field
-        let install = alert.addButton(withTitle: "Install")
-        alert.addButton(withTitle: "Cancel")
+        let install = alert.addButton(withTitle: BrowserLocalization.text("Install"))
+        alert.addButton(withTitle: BrowserLocalization.text("Cancel"))
         alert.window.initialFirstResponder = field
         let watcher = NameWatcher(button: install)
         NotificationCenter.default.addObserver(watcher, selector: #selector(NameWatcher.changed(_:)),

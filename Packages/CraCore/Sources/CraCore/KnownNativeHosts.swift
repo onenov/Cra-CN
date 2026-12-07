@@ -91,7 +91,13 @@ public enum KnownNativeHosts {
         paths: ["~/.claude/chrome/chrome-native-host"],
         allowedOrigins: ["chrome-extension://fcoeoabgfenejglbffodgkkbkcdhcgfn/"], needsLocalAgents: true)
 
-    public static let all: [Host] = [onePassword, bitwarden, adGuard, protonPass, claudeCode]
+    /// Prism 1.2.13 registers its bundled helper for the Prism Download Manager Web Store extension.
+    public static let prism = Host(
+        name: "dev.prism.host", description: "Prism download manager browser integration",
+        paths: ["/Applications/Prism.app/Contents/MacOS/prism-native-host"],
+        allowedOrigins: ["chrome-extension://mmcdeiglkbfbicdjboocmhehodogilfl/"])
+
+    public static let all: [Host] = [onePassword, bitwarden, adGuard, protonPass, claudeCode, prism]
 
     /// The manifests Cra writes: each known host whose helper `exists`, unless `linked` (the file names already in
     /// Cra's NativeMessagingHosts folder: linked from a browser, or the person's own) has it, or it needs `localAgents`

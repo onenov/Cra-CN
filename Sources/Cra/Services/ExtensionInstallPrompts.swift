@@ -38,8 +38,8 @@ final class ExtensionInstallPrompts {
         let text = ExtensionInstallDialogText(ask)
         // Arc 1.176.0's 2x capture: its line's caps 149 pt down and the buttons from 178.5 pt, in a sheet 243 pt tall. Dia's:
         // the box's top 12 pt under the title's baseline and the buttons 24.5 pt under the box. Both 30 Nov 2026.
-        return AppDialog(title: text.title, message: text.message ?? "", actions: [DialogAction(ExtensionInstallDialogText.accept), .cancel],
-                         icon: .extensionInstall(icon), list: text.heading.map { AppDialog.ListBox(heading: $0, lines: text.lines) },
+        return AppDialog(title: BrowserLocalization.format("Add the “%1$@” extension to Cra?", ask.name), message: text.message.map(BrowserLocalization.text) ?? "", actions: [DialogAction(BrowserLocalization.text(ExtensionInstallDialogText.accept)), .cancel],
+                         icon: .extensionInstall(icon), list: text.heading.map { AppDialog.ListBox(heading: BrowserLocalization.text($0), lines: text.lines) },
                          messageSpacing: text.heading == nil ? 8 : 8.5, buttonSpacing: text.heading == nil ? 15 : 23.5)
     }
 

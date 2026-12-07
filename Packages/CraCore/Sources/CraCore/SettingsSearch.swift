@@ -38,19 +38,24 @@ public enum SettingsIndex {}
 /// tabs, which rank above details; a title the whole query starts ranks first.
 public enum SettingsSearch {
     public static func results(for query: String, in entries: [SettingsEntry] = SettingsIndex.entries,
-                               limit: Int = 60) -> [SettingsEntry] {
+                               limit: Int = 60, localize: (String) -> String = { $0 }) -> [SettingsEntry] {
         let terms = words(query)
         guard !terms.isEmpty else { return [] }
         let phrase = terms.joined(separator: " ")
         var scored: [(entry: SettingsEntry, score: Int, order: Int)] = []
         for (order, e) in entries.enumerated() {
-            let title = words(e.title), place = words(e.section + " " + e.tab.title), detail = words(e.detail)
+            let title = words(localize(e.title)) + words(e.title)
+            let place = words(localize(e.section)) + words(localize(e.tab.title)) + words(e.section + " " + e.tab.title)
+            let detail = words(localize(e.detail)) + words(e.detail)
             var score = 0
             var all = true
             for t in terms {
-                if title.contains(where: { $0.hasPrefix(t) }) { score += 3 }
-                else if place.contains(where: { $0.hasPrefix(t) }) { score += 2 }
-                else if detail.contains(where: { $0.hasPrefix(t) }) { score += 1 }
+                func matches(_ word: String) -> Bool {
+                    word.hasPrefix(t) || (t.unicodeScalars.contains { (0x3040...0x30ff).contains($0.value) || (0x3400...0x9fff).contains($0.value) || (0xac00...0xd7af).contains($0.value) } && word.contains(t))
+                }
+                if title.contains(where: matches) { score += 3 }
+                else if place.contains(where: matches) { score += 2 }
+                else if detail.contains(where: matches) { score += 1 }
                 else { all = false; break }
             }
             guard all else { continue }

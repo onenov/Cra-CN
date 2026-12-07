@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "Cra";
+"CFBundleName" = "Cra";
+"NSAppDataUsageDescription" = "Cra は、読み込み元として選択したブラウザのスペース、タブ、ブックマーク、パスワード、ログイン情報を読み取ります。また、1Password など、そのブラウザの拡張機能と連携するデスクトップアプリを確認します。これらの情報は Mac の外に送信されません。";
+"NSBluetoothAlwaysUsageDescription" = "アクセスしたサイトが Bluetooth デバイスへの接続を求めることがあります。また、パスキーでのサインインには近くのスマートフォンを使用できます。";
+"NSCameraUsageDescription" = "アクセスしたサイトがカメラの使用を求めることがあります。";
+"NSLocalNetworkUsageDescription" = "ビデオ通話などのウェブサイトが、同じ Wi-Fi 上の相手の端末やルーターの設定ページなど、ローカルネットワーク上の機器に接続することがあります。";
+"NSLocationUsageDescription" = "アクセスしたサイトが位置情報の使用を求めることがあります。";
+"NSMicrophoneUsageDescription" = "アクセスしたサイトがマイクの使用を求めることがあります。";

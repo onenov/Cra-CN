@@ -305,7 +305,7 @@ extension MainWindowController {
     func toastBackgroundTab(_ id: UUID) {
         let space = store.spaceID(ofItem: id)
         guard let text = BackgroundTabToast.text(sidebarVisible: sidebarVisible, tabSpace: space, shownSpace: focusedSpaceID,
-                                                 tabSpaceTitle: space.flatMap { store.space($0)?.title }) else { return }
+                                                 tabSpaceTitle: space.flatMap { store.space($0)?.title }, localize: BrowserLocalization.text) else { return }
         backgroundTabToasts += 1
         CraLog.note("background tab toast \(backgroundTabToasts): \(text)")
         // Still up from the last one: it bumps and now holds this tab too; up with something else, or gone, it starts over.
@@ -327,7 +327,7 @@ extension MainWindowController {
     /// shows (Arc 1.176, 1 Dec 2026: no toast in the picture of the shown tab; on its own it stays 4.85 s).
     func toastRestoredTab(_ id: UUID) {
         let title = store.spaceID(ofItem: id).flatMap { store.space($0)?.title } ?? ""
-        showToast(TabRestoredToast.text(spaceTitle: title)) { [weak self] in
+        showToast(TabRestoredToast.text(spaceTitle: title, localize: BrowserLocalization.text)) { [weak self] in
             guard let self, let tab = self.store.item(id), tab.isTab else {
                 CraLog.note("restored tab toast clicked: nothing to open")
                 return
@@ -371,7 +371,7 @@ extension MainWindowController {
             }
         }
         guard store.paneTabIDs(for: current).count < store.splitPaneLimit else {
-            showToast("Cannot Add New Pane")
+            showToast(BrowserLocalization.text("Cannot Add New Pane"))
             return true
         }
         if case .switchToTab(let id)? = s?.kind {
@@ -425,7 +425,7 @@ extension MainWindowController {
             self.slowResponseToastTab = nil
             self.protectedVideoPromptUp = false
             self.toast.show("\(service) plays with Safari's engine",
-                            action: ShinyToast.Action(title: "Why?") { [weak self] in self?.showSiteControlsFromTheirButton() },
+                            action: ShinyToast.Action(title: BrowserLocalization.text("Why?")) { [weak self] in self?.showSiteControlsFromTheirButton() },
                             page: page, in: window, theme: self.focusedSpace.theme, onClose: told)
         }
     }

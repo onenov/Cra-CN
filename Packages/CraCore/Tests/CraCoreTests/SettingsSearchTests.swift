@@ -7,6 +7,13 @@ import Testing
         SettingsEntry(tab: tab, section: section, title: title, detail: detail, marked: marked)
     }
 
+    @Test func localizedQueryKeepsOriginalNavigationTarget() {
+        let row = entry(.advanced, "Power saving mode")
+        let translations = ["Power saving mode": "启用节能模式"]
+        let matches = SettingsSearch.results(for: "节能", in: [row], localize: { translations[$0] ?? $0 })
+        #expect(matches.map(\.target) == ["Power saving mode"])
+    }
+
     @Test(.bug("https://github.com/VictorKildahl/cra/issues/1089"))
     func everyWordStartsAWord() {
         let rows = [entry(.general, "Switch to Dark Mode"), entry(.advanced, "Bookmarks bar")]

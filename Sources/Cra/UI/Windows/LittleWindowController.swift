@@ -750,7 +750,7 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
         }
         guard let spec else { return }
         tooltipTimer = Timer.scheduledTimer(withTimeInterval: 0.4, repeats: false) { [weak self] _ in
-            Task { @MainActor in self?.showTooltip(spec.0, caps: spec.1, for: h) }
+            Task { @MainActor in self?.showTooltip(BrowserLocalization.text(spec.0), caps: spec.1, for: h) }
         }
     }
 

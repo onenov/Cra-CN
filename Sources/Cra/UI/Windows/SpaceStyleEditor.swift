@@ -56,7 +56,7 @@ struct SpaceStyleEditor: View {
                 .frame(width: 340, height: 340)
                 .padding(.top, 9)
             HStack(spacing: 0) {
-                pageArrow("chevron.left", to: swatchPage - 1, label: "Move to previous preset page.")
+                pageArrow("chevron.left", to: swatchPage - 1, label: BrowserLocalization.text("Move to previous preset page."))
                 HStack(spacing: 5.5) {
                     let page = SpaceColorPresets.pages[swatchPage]
                     ForEach(Array(page.swatches.enumerated()), id: \.offset) { i, colors in
@@ -70,10 +70,10 @@ struct SpaceStyleEditor: View {
                         }
                         .buttonStyle(ColorPillButtonStyle())
                         // Arc: "Set space color to Catalog color: … ColorPickerBrandN".
-                        .accessibilityLabel("Set space color to \(page.name(i))")
+                        .accessibilityLabel(BrowserLocalization.format("Set space color to %1$@", "\(page.name(i))"))
                     }
                 }
-                pageArrow("chevron.right", to: swatchPage + 1, label: "Move to next preset page.")
+                pageArrow("chevron.right", to: swatchPage + 1, label: BrowserLocalization.text("Move to next preset page."))
             }
             .padding(.top, 16.75)
             // With no colour on the pad Arc disables both, and the colourless theme keeps one tint (#1214).
@@ -247,7 +247,7 @@ private struct ColorPad: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 if pad.key.isEmpty {
-                    Text("Tap to pick a color for this space")
+                    Text(BrowserLocalization.text("Tap to pick a color for this space"))
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(ink.opacity(0.85))
                         .allowsHitTesting(false)
@@ -286,10 +286,10 @@ private struct ColorPad: View {
                     Spacer()
                     HStack(spacing: 16) {
                         // − takes the last colour too: an empty pad is Arc's colourless theme (#300).
-                        padButton("minus", label: "Remove a color", enabled: SpaceColorWheel.canRemove(pad.key.count)) {
+                        padButton("minus", label: BrowserLocalization.text("Remove a color"), enabled: SpaceColorWheel.canRemove(pad.key.count)) {
                             pad.key = SpaceColorWheel.removing(from: pad.key, wheel: pad.wheel, held: pad.held)
                         }
-                        padButton("plus", label: "Add a color", enabled: SpaceColorWheel.canAdd(pad.key)) { addColor() }
+                        padButton("plus", label: BrowserLocalization.text("Add a color"), enabled: SpaceColorWheel.canAdd(pad.key)) { addColor() }
                     }
                     .padding(.bottom, 20)
                 }

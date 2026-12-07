@@ -282,7 +282,7 @@ extension LittleWindowController {
             slowResponseShown = true
             let host = browser.isIncognito ? "(incognito)" : CraLog.host(browser.navigatingURL ?? currentURL)
             toast.show(SlowResponseNotice.message(for: browser.navigatingURL ?? currentURL),
-                       action: ShinyToast.Action(title: "Stop Loading") { [weak browser] in
+                       action: ShinyToast.Action(title: BrowserLocalization.text("Stop Loading")) { [weak browser] in
                            CraLog.note("Little Window: page \(host) stopped from the notice")
                            browser?.stopLoading()
                        },

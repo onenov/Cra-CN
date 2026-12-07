@@ -86,7 +86,7 @@ struct LinkHandlersView: View {
                 .frame(width: 18)
             VStack(alignment: .leading, spacing: 1) {
                 Text(site.host).font(.system(size: 13))
-                Text(site.detail).font(.system(size: 11)).foregroundStyle(.secondary)
+                Text(site.localizedDetail(BrowserLocalization.text)).font(.system(size: 11)).foregroundStyle(.secondary)
             }
             Spacer(minLength: 8)
             Button { remove(site, in: group) } label: {
@@ -95,7 +95,7 @@ struct LinkHandlersView: View {
                     .foregroundStyle(.background, .secondary)
             }
             .buttonStyle(.plain)
-            .help(site.blocked ? "Let it ask again" : "Stop it opening these links")
+            .help(BrowserLocalization.text(site.blocked ? "Let it ask again" : "Stop it opening these links"))
             .accessibilityLabel("Remove")
         }
         .padding(.trailing, 8)

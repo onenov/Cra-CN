@@ -247,7 +247,7 @@ extension SettingsSyncService {
         case failed(String)
     }
 
-    static let newerCraError = "Your other Mac syncs with a newer version of Cra. Update Cra on this Mac to keep syncing."
+    static let newerCraError = BrowserLocalization.text("Your other Mac syncs with a newer version of Cra. Update Cra on this Mac to keep syncing.")
 
     /// How often the folder is looked at besides when a watcher fires: a provider may change
     /// a file without a directory event, and the timer is what a test host drives.

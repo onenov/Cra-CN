@@ -77,22 +77,18 @@ public enum SafariEngineRow: Equatable, Sendable {
 
     /// The row's help (its tooltip): what its click changes, and what doesn't carry over to Safari's
     /// engine (#1203). `site` is the page's ("github.com").
-    public func help(site: String) -> String {
+    public func help(site: String, localize: (String) -> String = { $0 }) -> String {
         switch self {
         case .off:
-            "\(site) opens in Safari’s engine from now on. Chrome extensions don’t run there, and a Boost’s colours tint "
-                + "pictures too. \(site)’s own cookies come along, so you stay signed in; sites it signs in through, "
-                + "like Google or Apple, ask once more there."
+            String(format: localize("%1$@ opens in Safari’s engine from now on. Chrome extensions don’t run there, and a Boost’s colours tint pictures too. %1$@’s own cookies come along, so you stay signed in; sites it signs in through, like Google or Apple, ask once more there."), site)
         case .on:
-            "\(site) opens in Chromium again, with your extensions. What you signed into in Safari’s engine stays there: "
-                + "Chromium has the sign-ins it had before."
+            String(format: localize("%1$@ opens in Chromium again, with your extensions. What you signed into in Safari’s engine stays there: Chromium has the sign-ins it had before."), site)
         case .videosOff:
-            "This site’s protected videos open in Safari’s engine from now on, for better quality. Extensions don’t run "
-                + "on those pages; the rest of the site stays in Chromium."
+            localize("This site’s protected videos open in Safari’s engine from now on, for better quality. Extensions don’t run on those pages; the rest of the site stays in Chromium.")
         case .protectedVideos:
-            "This site’s protected videos open in Chromium again, and a video open in Safari’s engine moves back."
+            localize("This site’s protected videos open in Chromium again, and a video open in Safari’s engine moves back.")
         case .thisVideo:
-            "This video opens in Chromium again, with your extensions."
+            localize("This video opens in Chromium again, with your extensions.")
         }
     }
 }

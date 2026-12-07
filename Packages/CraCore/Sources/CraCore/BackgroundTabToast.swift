@@ -16,13 +16,13 @@ public enum BackgroundTabToast {
     ///   - tabSpace: the space the new tab went to.
     ///   - shownSpace: the space the window shows.
     ///   - tabSpaceTitle: `tabSpace`'s name, for a tab in another space.
-    public static func text(sidebarVisible: Bool, tabSpace: UUID?, shownSpace: UUID, tabSpaceTitle: String?) -> String? {
+    public static func text(sidebarVisible: Bool, tabSpace: UUID?, shownSpace: UUID, tabSpaceTitle: String?, localize: (String) -> String = { $0 }) -> String? {
         let elsewhere = tabSpace.map { $0 != shownSpace } ?? false
         if elsewhere, let title = tabSpaceTitle, !title.isEmpty {
-            return "New Tab Created in \(title)"
+            return String(format: localize("New Tab Created in %1$@"), title)
         }
         guard !sidebarVisible || elsewhere else { return nil }
-        return "New Tab Created"
+        return localize("New Tab Created")
     }
 
     /// What a click on the toast opens (#543, gxcodes): the toast is a button in Arc, its

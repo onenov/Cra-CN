@@ -38,8 +38,8 @@ final class SpacesManagerView: NSView {
         b.layer?.cornerRadius = SpacesManagerMetrics.plus / 2
         b.layer?.backgroundColor = accent.fill.cgColor
         b.contentTintColor = accent.ink
-        b.toolTip = "New Space"
-        b.setAccessibilityLabel("New Space")
+        b.toolTip = BrowserLocalization.text("New Space")
+        b.setAccessibilityLabel(BrowserLocalization.text("New Space"))
         return b
     }()
 
@@ -149,7 +149,7 @@ private final class SpaceManagerCard: NSView, NSTextFieldDelegate {
     private let title = NSTextField.sidebarLabel(size: 13, weight: .semibold)
     private let list: SpaceListView
     private lazy var brush: SidebarGlyphButton = SidebarGlyphButton(symbol: "paintbrush.pointed.fill", size: 26, iconSize: 13,
-                                                                    help: "Edit Theme Color", colors: colors) { [weak self] in
+                                                                    help: BrowserLocalization.text("Edit Theme Color"), colors: colors) { [weak self] in
         guard let self, let s = self.store.space(self.spaceID) else { return }
         self.actions.editSpaceThemeBeside(s, self, self.brush)
     }
@@ -357,8 +357,8 @@ private final class SpaceCardIconBox: NSView {
         dash.isHidden = true
         dash.actions = ["strokeColor": NSNull(), "hidden": NSNull(), "path": NSNull(), "bounds": NSNull(), "position": NSNull()]
         layer?.addSublayer(dash)
-        _ = ArcTooltipAnchorView.attach(to: self, help: "Edit Space icon")
-        setAccessibilityLabel("Edit Space icon")
+        _ = ArcTooltipAnchorView.attach(to: self, help: BrowserLocalization.text("Edit Space icon"))
+        setAccessibilityLabel(BrowserLocalization.text("Edit Space icon"))
     }
 
     required init?(coder: NSCoder) { fatalError() }
@@ -399,7 +399,7 @@ private final class SpaceMoveHandle: NSView {
         glyph.imageScaling = .scaleNone
         glyph.autoresizingMask = [.width, .height]
         addSubview(glyph)
-        setAccessibilityLabel("Move Space")
+        setAccessibilityLabel(BrowserLocalization.text("Move Space"))
     }
 
     required init?(coder: NSCoder) { fatalError() }

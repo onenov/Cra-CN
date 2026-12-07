@@ -179,7 +179,7 @@ final class SuggestionEngine {
         if ChatGPTCommandBar.offersAskRow(query: query, enabled: store.settings.chatGPTInCommandBar, looksLikeURL: Self.looksLikeURL(query)) {
             let site = ChatGPTCommandBar.site
             items.insert(Suggestion(id: "askChatGPT", kind: .search, title: query, subtitle: "", url: site.searchURL(query),
-                                    faviconKey: site.host, symbol: "magnifyingglass", trailing: ChatGPTCommandBar.ask, score: 0),
+                                    faviconKey: site.host, symbol: "magnifyingglass", trailing: BrowserLocalization.text(ChatGPTCommandBar.ask), score: 0),
                          at: ChatGPTCommandBar.askRowIndex(rowCount: items.count))
         }
         // Rows are scored without their subtitles; only the ones listed get them (#617). The bar holds
@@ -198,7 +198,7 @@ final class SuggestionEngine {
         let query = rawQuery.trimmingCharacters(in: .whitespaces)
         var result = SuggestionResult(query: query)
         guard !query.isEmpty else { return result }
-        result.items = [Suggestion(id: "typed", kind: .search, title: query, subtitle: site.rowCaption ?? "", url: site.searchURL(query),
+        result.items = [Suggestion(id: "typed", kind: .search, title: query, subtitle: site.rowCaption.map { _ in BrowserLocalization.format("Search %1$@", site.name) } ?? "", url: site.searchURL(query),
                                    faviconKey: nil, symbol: "magnifyingglass", trailing: nil, score: 1000)]
         return result
     }
@@ -277,7 +277,7 @@ final class SuggestionEngine {
                 // The icon its sidebar row draws (GroupIcon): on cards a group's logo or picked icon, and Group under it.
                 let icon = GroupIcon.shown(folder, item: store.item, cards: cards).commandBar
                 rows.append(Suggestion(id: "reveal:\(folder.id)", kind: .revealFolder(folder.id),
-                                       title: folder.displayTitle, subtitle: TabGroupEdits.containerName(cards: cards),
+                                       title: folder.displayTitle, subtitle: BrowserLocalization.text(TabGroupEdits.containerName(cards: cards)),
                                        url: nil, faviconKey: icon.key,
                                        symbol: icon.symbol, trailing: "Show in Sidebar", score: 0))
                 collect(in: folder.id)
@@ -503,11 +503,11 @@ final class SuggestionEngine {
     private func typedRow(query: String) -> Suggestion {
         if Self.looksLikeURL(query) {
             let url = Self.urlFromInput(query)
-            return Suggestion(id: "typed", kind: .navigate, title: query, subtitle: "Open URL", url: url,
+            return Suggestion(id: "typed", kind: .navigate, title: query, subtitle: BrowserLocalization.text("Open URL"), url: url,
                               faviconKey: FaviconKey.sectionKey(for: url), symbol: "globe", trailing: nil, score: 1000)
         }
         let engine = searchEngine
-        return Suggestion(id: "typed", kind: .search, title: query, subtitle: "Search \(engine.name)",
+        return Suggestion(id: "typed", kind: .search, title: query, subtitle: BrowserLocalization.format("Search %1$@", "\(engine.name)"),
                           url: engine.searchURL(query), faviconKey: nil, symbol: "magnifyingglass", trailing: nil, score: 1000)
     }
 
@@ -591,7 +591,7 @@ final class SuggestionEngine {
             let bare = d.hasPrefix("www.") ? String(d.dropFirst(4)) : d
             guard bare.hasPrefix(q) || d.hasPrefix(q) else { continue }
             let url = "https://\(d)/"
-            out.append(Suggestion(id: "top:\(d)", kind: .topDomain, title: bare, subtitle: "Open URL", url: url,
+            out.append(Suggestion(id: "top:\(d)", kind: .topDomain, title: bare, subtitle: BrowserLocalization.text("Open URL"), url: url,
                                   faviconKey: FaviconKey.sectionKey(for: url), symbol: "globe", trailing: nil,
                                   score: 72 - Double(i) * 0.1))
         }
@@ -625,10 +625,10 @@ final class SuggestionEngine {
         for a in bindings.actions where a.inCommandBar && TabGroupEdits.offers(action: a.id, cards: cards) {
             if a.id == PageWatchCommand.id, !PageWatchCommand.offered(url: pageURL, incognito: incognito) { continue }
             // On cards New Folder is New Group (TabGroupEdits.commandName).
-            let name = TabGroupEdits.commandName(a.id, name: a.name, cards: cards)
-            let s = nameScore(name, triggers: a.triggers)
+            let name = BrowserLocalization.text(TabGroupEdits.commandName(a.id, name: a.name, cards: cards))
+            let s = nameScore(name, triggers: a.triggers + [a.name.lowercased()])
             guard s > 0 else { continue }
-            out.append((Suggestion(id: "cmd:\(a.id)", kind: .command(a.id), title: name, subtitle: "Command",
+            out.append((Suggestion(id: "cmd:\(a.id)", kind: .command(a.id), title: name, subtitle: BrowserLocalization.text("Command"),
                                    url: nil, faviconKey: nil, symbol: a.symbol ?? "command", trailing: a.primary?.display, score: s),
                         store.ranking.commandUsage[a.id] ?? 0))
         }
@@ -637,13 +637,14 @@ final class SuggestionEngine {
             let s = nameScore(doc.commandName, triggers: doc.triggers)
             if s > 0 {
                 let id = NewDocumentApp.commandID
-                out.append((Suggestion(id: "cmd:\(id)", kind: .command(id), title: doc.commandName, subtitle: "Command",
+                out.append((Suggestion(id: "cmd:\(id)", kind: .command(id), title: doc.commandName, subtitle: BrowserLocalization.text("Command"),
                                        url: nil, faviconKey: nil, symbol: "doc.badge.plus", trailing: nil, score: s),
                             store.ranking.commandUsage[id] ?? 0))
             }
         }
         // Either engine for the page in front (#1203): the Site Control Center's Safari's Engine switch.
-        if let title = safariEngineCommand() {
+        if let command = safariEngineCommand() {
+            let title = BrowserLocalization.text(command)
             let s = nameScore(title, triggers: SafariEngineCommand.triggers)
             if s > 0 {
                 let id = SafariEngineCommand.id
@@ -659,29 +660,29 @@ final class SuggestionEngine {
             let s = max(nameScore(title, triggers: [space.title.lowercased()]), CommandBarRanking.namesSpace(q, name: space.title) ? 68 : 0)
             if s > 0 && space.id != (spaceShown ?? store.focusedSpaceID) {
                 var row = Suggestion(id: "space:\(space.id)", kind: .switchSpace(space.id), title: title,
-                                     subtitle: "Space", url: nil, faviconKey: nil, symbol: nil, trailing: space.emoji, score: s)
+                                     subtitle: BrowserLocalization.text("Space"), url: nil, faviconKey: nil, symbol: nil, trailing: space.emoji, score: s)
                 row.pillName = space.title
                 out.append((row, 0))
             }
             if currentTabID != nil, space.id != store.focusedSpaceID {
                 let m = nameScore("Move Tab to \(space.title)", triggers: ["move"])
                 if m > 0 {
-                    out.append((Suggestion(id: "move:\(space.id)", kind: .moveToSpace(space.id), title: "Move Tab to \(space.title)",
-                                           subtitle: "Space", url: nil, faviconKey: nil, symbol: "arrow.right.square", trailing: space.emoji, score: m - 5), 0))
+                    out.append((Suggestion(id: "move:\(space.id)", kind: .moveToSpace(space.id), title: BrowserLocalization.format("Move Tab to %1$@", "\(space.title)"),
+                                           subtitle: BrowserLocalization.text("Space"), url: nil, faviconKey: nil, symbol: "arrow.right.square", trailing: space.emoji, score: m - 5), 0))
                 }
             }
         }
         // Arc's "Pin to <space> / <folder path>" (#1040): every folder of every space, nested ones too, found by the start
         // of a word in its own name (not its path, so "Blandet" doesn't list every folder inside it). Group on cards.
         if currentTabID != nil {
-            let kind = TabGroupEdits.containerName(cards: store.settings.folderCards)
+            let kind = BrowserLocalization.text(TabGroupEdits.containerName(cards: store.settings.folderCards))
             let spaces = incognito ? [] : store.orderedSpaces
             for target in FolderMoveTarget.all(in: spaces, children: { self.store.children(of: $0) }) {
                 let name = target.name.lowercased()
                 let m: Double = name.hasPrefix(q) ? 80
                     : name.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).contains { $0.hasPrefix(q) } ? 68 : 0
                 if m > 0 {
-                    out.append((Suggestion(id: "folder:\(target.folderID)", kind: .moveToFolder(target.folderID), title: target.title,
+                    out.append((Suggestion(id: "folder:\(target.folderID)", kind: .moveToFolder(target.folderID), title: BrowserLocalization.format("Pin to %1$@", target.path.joined(separator: " / ")),
                                            subtitle: kind, url: nil, faviconKey: nil, symbol: "folder", trailing: nil, score: m - 5), 0))
                 }
             }
@@ -711,7 +712,7 @@ final class SuggestionEngine {
         for entry in store.archive.lazy.filter({ self.suggests($0, on: self.barProfile) }).prefix(incognito ? 0 : 2) {
             guard let t = entry.item.tab else { continue }
             out.append(Suggestion(id: "arch:\(entry.id)", kind: .archived(entry.id), title: entry.item.displayTitle,
-                                  subtitle: "Archived \(Self.relative(entry.archivedAt))", url: t.url, faviconKey: t.faviconKey,
+                                  subtitle: BrowserLocalization.format("Archived %1$@", "\(Self.relative(entry.archivedAt))"), url: t.url, faviconKey: t.faviconKey,
                                   symbol: nil, trailing: "Restore", score: 0))
         }
         return out
@@ -882,8 +883,8 @@ enum CommandBarScope: Equatable {
 
     /// The hint at the field's end while Tab offers the scope: "Search YouTube", ChatGPT's "Ask ChatGPT" (#828).
     var hint: String {
-        if case .site(let site) = self { return site.hint }
-        return "Search \(name)"
+        if case .site(let site) = self { return site == ChatGPTCommandBar.site ? BrowserLocalization.text(site.hint) : BrowserLocalization.format("Search %1$@", site.name) }
+        return BrowserLocalization.format("Search %1$@", name)
     }
 }
 

@@ -244,8 +244,8 @@ extension LittleWindowController {
     func browser(_ browser: CraBrowser, requestsPermissionForOrigin origin: String, kinds: UInt, completion: @escaping (Bool) -> Void) {
         // The main window's card, in the page's top left corner as in a Little Arc (#371). A quiet
         // notification deny here would save a block for the site that its tabs then hit too (#137).
-        let card = PermissionPopover(title: PermissionPrompt.message(origin: origin, kinds: kinds),
-                                     actions: [DialogAction("Allow"), DialogAction("Not Now", role: .cancel)])
+        let card = PermissionPopover(title: PermissionPrompt.message(origin: origin, kinds: kinds, localize: BrowserLocalization.text),
+                                     actions: [DialogAction(BrowserLocalization.text("Allow")), DialogAction(BrowserLocalization.text("Not Now"), role: .cancel)])
         guard window != nil else { completion(false); return }
         let page = shell.page
         permissionCards.append(card)

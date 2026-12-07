@@ -429,15 +429,15 @@ extension MainWindowController {
         CraLog.note("\(kind) \(label): \(Self.menuReadout(menu))")
         // Every row, submenus' rows too at any depth (a live folder's Pull Requests ▸ Single Sign-On ▸ Required, #1279).
         func flat(_ m: NSMenu) -> [NSMenuItem] { m.items.flatMap { [$0] + ($0.submenu.map(flat) ?? []) } }
-        for item in flat(menu) where item.title == "Single Sign-On" {
+        for item in flat(menu) where item.title == BrowserLocalization.text("Single Sign-On") {
             if let requests = item.menu { CraLog.note("\(kind) \(label) requests: \(Self.menuReadout(requests))") }
             CraLog.note("\(kind) \(label) \(item.title): " + item.submenu!.items.map { $0.isSeparatorItem ? "──" : $0.title + ($0.state == .on ? " ✓" : "") }
                 .joined(separator: "|"))
         }
         for item in menu.items where item.submenu != nil
-            && (["Edit Pinned Page", "Move to", "Move to Folder", "Move to Group"].contains(item.title) || split) {
+            && (["Edit Pinned Page", "Move to", "Move to Folder", "Move to Group"].map(BrowserLocalization.text).contains(item.title) || split) {
             // Move to Folder's rows with their depth ("› " each) and the folder the tab is in (✓), discussion #987.
-            let rows = item.title == "Move to Folder"
+            let rows = item.title == BrowserLocalization.text("Move to Folder")
                 ? item.submenu!.items.map { $0.isSeparatorItem ? "──" : String(repeating: "› ", count: $0.indentationLevel) + $0.title + ($0.state == .on ? " ✓" : "") }
                     .joined(separator: "|")
                 : Self.menuReadout(item.submenu!)
@@ -673,7 +673,7 @@ extension MainWindowController {
         let page = shell.webContainer.convert(shell.webContainer.bounds, to: nil)
         protectedVideoPromptUp = false
         toast.show(SlowResponseNotice.message(for: url),
-                   action: ShinyToast.Action(title: "Stop Loading") { [weak self] in
+                   action: ShinyToast.Action(title: BrowserLocalization.text("Stop Loading")) { [weak self] in
                        CraLog.note("page \(self?.slowResponseLogHost(id) ?? "") stopped from the notice")
                        self?.browsers.runtime(for: id)?.browser.stopLoading()
                    },

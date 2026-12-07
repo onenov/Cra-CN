@@ -25,8 +25,8 @@ struct AnsweredAgentRow: View {
     }
 
     var subtitle: String {
-        let status = agent.allowed ? "Allowed" : "Not allowed"
-        return MCPAgents.launcherDetail(for: agent).map { "\(status) · \($0)" } ?? status
+        let status = BrowserLocalization.text(agent.allowed ? "Allowed" : "Not allowed")
+        return MCPAgents.launcherDetail(for: agent, localize: BrowserLocalization.text).map { "\(status) · \($0)" } ?? status
     }
 
     @discardableResult
@@ -46,7 +46,7 @@ struct AnsweredAgentRow: View {
     var body: some View {
         let row = SettingsCardRow {
             VStack(alignment: .leading, spacing: 2) {
-                Text(agent.via.isEmpty ? agent.name : "\(agent.name) in \(agent.via)").font(.system(size: 13))
+                Text(agent.via.isEmpty ? agent.name : BrowserLocalization.format("%1$@ in %2$@", agent.name, agent.via)).font(.system(size: 13))
                 Text(subtitle)
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
@@ -69,7 +69,7 @@ struct AnsweredAgentRow: View {
     }
 
     @ViewBuilder private func rowWithHelp<Content: View>(_ content: Content) -> some View {
-        if let tip = MCPAgents.tooltip(for: agent) {
+        if let tip = MCPAgents.tooltip(for: agent, localize: BrowserLocalization.text) {
             content.help(tip)
         } else {
             content

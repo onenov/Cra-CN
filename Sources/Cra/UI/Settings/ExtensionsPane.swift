@@ -17,7 +17,7 @@ struct ExtensionsPane: View {
     var body: some View {
         SettingsCardPane {
             if extensions.entries.isEmpty {
-                SettingsHeader("Installed extensions")
+                SettingsHeader(BrowserLocalization.text("Installed extensions"))
                 SettingsCard {
                     SettingsCardRow {
                         Text("No extensions installed. Add one from the Chrome Web Store, a signed .crx file, or an unpacked extension folder (the kind Chrome’s “Load unpacked” takes).")
@@ -30,7 +30,7 @@ struct ExtensionsPane: View {
             // title after the first has 20 pt above it, the gap that Side panels and Live folder plugins get further down
             // the pane; the first has the pane's.
             ForEach(Array(sections.enumerated()), id: \.offset) { index, section in
-                SettingsHeader(section.title)
+                SettingsHeader(BrowserLocalization.text(section.title))
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { Self.titleFrames[index] = $0 }
                     .onDisappear { Self.titleFrames[index] = nil }
                     .padding(.top, index == 0 ? 0 : 20)
@@ -48,20 +48,20 @@ struct ExtensionsPane: View {
             // Three buttons don't fit one row at the window's width: the ways to add one, then Chrome's page.
             VStack(alignment: .leading, spacing: 7.5) {
                 HStack {
-                    Button("Add Unpacked Extension…") { addExtension() }
+                    Button(BrowserLocalization.text("Add Unpacked Extension…")) { addExtension() }
                     // A signed package through Chrome's own installer, which checks it and keeps its updates (#1065).
                     Button("Install from .crx File…") { installCrx() }
                         .disabled(!store.settings.chromeEngine)
                     Spacer()
                 }
-                Button("Open Chrome’s Extension Manager") { actions.openURL("chrome://extensions") }
+                Button(BrowserLocalization.text("Open Chrome’s Extension Manager")) { actions.openURL("chrome://extensions") }
                     .disabled(!store.settings.chromeEngine)
             }
             .padding(.top, 7.5)
             if let error { SettingsFootnote(error).foregroundStyle(.red) }
             SettingsFootnote(store.settings.chromeEngine
-                             ? (extensions.needsRestart ? "Restart Cra to apply the change." : "Extensions load when Cra starts.")
-                             : "Extensions need the Chrome engine (Advanced tab).")
+                             ? (extensions.needsRestart ? BrowserLocalization.text("Restart Cra to apply the change.") : BrowserLocalization.text("Extensions load when Cra starts."))
+                             : BrowserLocalization.text("Extensions need the Chrome engine (Advanced tab)."))
             sidePanels
             // Live Folder plugins have no Arc tab either: they sit under the extensions.
             PluginsPane().settingsNested().padding(.top, 20)
@@ -124,7 +124,7 @@ struct ExtensionsPane: View {
                 Button("Remove…") { confirmRemoveShared(e) }
             case .profile(let folder):
                 if e.fromWebStore && ExtensionStore.canShare {
-                    Button(ExtensionStore.canShareData ? "Share across Profiles…" : "Share…") {
+                    Button(BrowserLocalization.text(ExtensionStore.canShareData ? "Share across Profiles…" : "Share…")) {
                         if ExtensionStore.canShareData { sharing = (e, folder) } else { confirmShare(e) }
                     }
                 }
@@ -193,7 +193,7 @@ struct ExtensionsPane: View {
             }
             Divider()
             // With one profile's data, sharing stops once that profile is the only one left: it keeps its own.
-            Button(canStop ? "Stop Sharing" : "Stop Sharing (uncheck the other profiles first)") { extensions.stopSharing(e) }
+            Button(canStop ? BrowserLocalization.text("Stop Sharing") : BrowserLocalization.text("Stop Sharing (uncheck the other profiles first)")) { extensions.stopSharing(e) }
                 .disabled(!canStop)
         }
         .fixedSize()
@@ -201,11 +201,11 @@ struct ExtensionsPane: View {
 
     private func confirmShare(_ e: ExtensionStore.Entry) {
         guard let window = AppDialog.parentWindow else { return }
-        AppDialog(title: "Share “\(e.name)” with every profile?",
-                  message: "Cra installs it from the Chrome Web Store in each of your profiles, and in profiles you make later. "
-                    + "Each profile keeps its own settings for it.\n\nChrome’s extension manager then shows it as managed by Cra: "
-                    + "choose its profiles or remove it here, in Settings.",
-                  actions: [DialogAction("Share"), .cancel]).present(over: window) { response in
+        AppDialog(title: BrowserLocalization.format("Share “%1$@” with every profile?", "\(e.name)"),
+                  message: BrowserLocalization.text("Cra installs it from the Chrome Web Store in each of your profiles, and in profiles you make later. ")
+                    + BrowserLocalization.text("Each profile keeps its own settings for it.\n\nChrome’s extension manager then shows it as managed by Cra: ")
+                    + BrowserLocalization.text("choose its profiles or remove it here, in Settings."),
+                  actions: [DialogAction(BrowserLocalization.text("Share")), .cancel]).present(over: window) { response in
             if response == .alertFirstButtonReturn { extensions.share(e) }
         }
     }
@@ -253,18 +253,18 @@ struct ExtensionsPane: View {
 
     private func confirmExclude(_ e: ExtensionStore.Entry, profile: (folder: String, name: String)) {
         guard let window = AppDialog.parentWindow else { return }
-        AppDialog(title: "Remove “\(e.name)” from \(profile.name)?",
-                  message: "It will be removed from that profile, with its data there. Its other profiles keep it.",
-                  actions: [DialogAction("Remove", role: .destructive), .cancel]).present(over: window) { response in
+        AppDialog(title: BrowserLocalization.format("Remove “%1$@” from %2$@?", "\(e.name)", "\(profile.name)"),
+                  message: BrowserLocalization.text("It will be removed from that profile, with its data there. Its other profiles keep it."),
+                  actions: [DialogAction(BrowserLocalization.text("Remove"), role: .destructive), .cancel]).present(over: window) { response in
             if response == .alertFirstButtonReturn { extensions.setShared(e, profile: profile.folder, included: false) }
         }
     }
 
     private func confirmRemoveShared(_ e: ExtensionStore.Entry) {
         guard let window = AppDialog.parentWindow else { return }
-        AppDialog(title: "Remove “\(e.name)”?",
+        AppDialog(title: BrowserLocalization.format("Remove “%1$@”?", "\(e.name)"),
                   message: ExtensionRemoval.message(isShared: true, isCraCopy: false, profileCount: e.profiles?.count),
-                  actions: [DialogAction("Remove", role: .destructive), .cancel]).present(over: window) { response in
+                  actions: [DialogAction(BrowserLocalization.text("Remove"), role: .destructive), .cancel]).present(over: window) { response in
             if response == .alertFirstButtonReturn { extensions.removeShared(e) }
         }
     }
@@ -275,8 +275,8 @@ struct ExtensionsPane: View {
         panel.canChooseFiles = true
         panel.allowsMultipleSelection = false
         if let crx = UTType(filenameExtension: "crx") { panel.allowedContentTypes = [crx] }
-        panel.prompt = "Install"
-        panel.message = "Choose a signed extension package (.crx). Cra asks before adding it."
+        panel.prompt = BrowserLocalization.text("Install")
+        panel.message = BrowserLocalization.text("Choose a signed extension package (.crx). Cra asks before adding it.")
         if panel.runModal() == .OK, let url = panel.url { error = actions.installCrx(url) }
     }
 
@@ -285,8 +285,8 @@ struct ExtensionsPane: View {
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false
-        panel.prompt = "Add"
-        panel.message = "Choose an unpacked extension folder (it holds manifest.json)."
+        panel.prompt = BrowserLocalization.text("Add")
+        panel.message = BrowserLocalization.text("Choose an unpacked extension folder (it holds manifest.json).")
         if panel.runModal() == .OK, let url = panel.url {
             do { try extensions.add(folder: url); error = nil } catch { self.error = error.localizedDescription }
         }

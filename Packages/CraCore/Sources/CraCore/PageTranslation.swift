@@ -107,10 +107,12 @@ public struct PageTranslation: Equatable, Sendable {
     }
 
     /// Arc's toast for a step Chromium reached, if it gets one: done or failed.
-    public var toast: String? {
+    public var toast: String? { toast(localize: { $0 }, languageName: Self.name(of:)) }
+
+    public func toast(localize: (String) -> String, languageName: (String) -> String) -> String? {
         switch step {
-        case .translated: return translated ? "Translated to \(Self.name(of: current))" : nil
-        case .error: return "Translation error (\(Self.errorName(error)))"
+        case .translated: return translated ? String(format: localize("Translated to %1$@"), languageName(current)) : nil
+        case .error: return String(format: localize("Translation error (%1$@)"), localize(Self.errorName(error)))
         default: return nil
         }
     }
