@@ -22,7 +22,7 @@ FILES = [
                  "Sources/Cra/UI/Settings/KeepActiveSitesView.swift"]),
     ("profiles", ["Sources/Cra/UI/Settings/ProfilesPane.swift"]),
     ("max", ["Sources/Cra/UI/Settings/MaxPane.swift"]),
-    ("agents", ["Sources/Cra/UI/Settings/AgentsPane.swift", ("Sources/Cra/UI/Settings/AnsweredAgentRow.swift", "Agents that asked"), "Sources/Cra/UI/Settings/MCPAgentTiles.swift"]),
+    ("agents", ["Sources/Cra/UI/Settings/AgentsPane.swift", ("Sources/Cra/UI/Settings/AnsweredAgentRow.swift", "Agents that asked"), "Sources/Cra/UI/Settings/MCPAgentTiles.swift", ("Sources/Cra/UI/Settings/CommandLineRow.swift", "Command line")]),
     ("links", ["Sources/Cra/UI/Settings/LinksPane.swift", "Sources/Cra/UI/Settings/AirTrafficControlView.swift"]),
     ("shortcuts", ["Sources/Cra/UI/Settings/ShortcutsPane.swift"]),
     ("icon", ["Sources/Cra/UI/Settings/AppIconPicker.swift"]),
@@ -39,7 +39,7 @@ HEADER = re.compile(r"\bSettingsHeader\(\s*" + LIT)
 # A row with no title of its own to read (a line in a card) names itself for search: .settingsSearchTarget("…").
 TARGET = re.compile(r"\.settingsSearchTarget\(\s*" + LIT)
 LABEL = re.compile(r"\b(?:Button|Toggle|Picker)\(\s*" + LIT)
-DETAIL = re.compile(r"\bdetail:\s*(?:Text\(\s*)?(" + LIT + r"(?:\s*\+\s*" + LIT + r")*)")
+DETAIL = re.compile(r"\bdetail:\s*(?:Text\(\s*)?(?:BrowserLocalization\.format\(\s*)?(" + LIT + r"(?:\s*\+\s*" + LIT + r")*)")
 # Labels too plain to find anything by.
 PLAIN = {"done", "remove", "remove…", "forget", "cancel", "ok", "add", "edit", "clear", "close", "delete", "reset"}
 

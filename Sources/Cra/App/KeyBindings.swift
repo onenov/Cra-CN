@@ -58,15 +58,30 @@ struct KeyAction: Identifiable, Hashable {
 @MainActor
 @Observable
 final class KeyBindingRegistry {
-    /// The app's one registry (AppDelegate.bindings), for the context menus' shortcut glyphs.
-    static let shared = KeyBindingRegistry()
-
     private(set) var actions: [KeyAction]
+
     @ObservationIgnored private let overridesFile = JSONStore<KeyBindingOverrides>("keybindings.json")
+
     /// The user's shortcuts and who gets each one's keys (#374). Observed, so the Shortcuts pane's
     /// pop-up follows a pick.
     private var overrides: KeyBindingOverrides
+
     @ObservationIgnored private var pluginActions: [KeyAction] = []
+
+    init() {
+        actions = KeyBindingRegistry.defaults
+        overrides = overridesFile.load(or: { KeyBindingOverrides() })
+        apply()
+    }
+
+    /// Whether a command is offered now: the commands of Open folders on cards only while cards are on
+    /// (TabGroupEdits.offers). AppDelegate asks the settings; until it does, every command is.
+    @ObservationIgnored var offers: (String) -> Bool = { _ in true }
+}
+
+extension KeyBindingRegistry {
+    /// The app's one registry (AppDelegate.bindings), for the context menus' shortcut glyphs.
+    static let shared = KeyBindingRegistry()
 
     private var defaultActions: [KeyAction] {
         var defaults = Self.defaults
@@ -80,12 +95,6 @@ final class KeyBindingRegistry {
         actions = defaultActions
         apply()
         NotificationCenter.default.post(name: .craKeyBindingsChanged, object: nil)
-    }
-
-    init() {
-        actions = KeyBindingRegistry.defaults
-        overrides = overridesFile.load(or: { KeyBindingOverrides() })
-        apply()
     }
 
     private func apply() {
@@ -141,10 +150,6 @@ final class KeyBindingRegistry {
         actions = defaultActions
         NotificationCenter.default.post(name: .craKeyBindingsChanged, object: nil)
     }
-
-    /// Whether a command is offered now: the commands of Open folders on cards only while cards are on
-    /// (TabGroupEdits.offers). AppDelegate asks the settings; until it does, every command is.
-    @ObservationIgnored var offers: (String) -> Bool = { _ in true }
 
     /// The action a key press runs: the first one offered whose shortcut it types, else the first one
     /// whose key sits where the press's does (KeyChord.first). A command not offered leaves its keys
@@ -362,6 +367,10 @@ final class KeyBindingRegistry {
             KeyAction(id: "closeLittleWindows", name: "Close Little Windows", section: .window, shortcuts: [], triggers: ["close little"]),
             // App
             KeyAction(id: "settings", name: "Settings…", section: .app, shortcuts: [Shortcut(",", cmd)], triggers: ["preferences", "settings"]),
+            // Arc's app menu: Share Arc, its "Share Arc with a friend" sheet (AppMenu, ShareCra).
+            KeyAction(id: "shareCra", name: ShareCra.menuTitle, section: .app, shortcuts: [],
+                      triggers: ["share cra", "invite", "invite a friend", "gift", "tell a friend", "refer a friend", "share with a friend"],
+                      symbol: "gift"),
             // Arc's app menu shows ⌘♡ beside it, a glyph no key types (see buildMenus).
             KeyAction(id: "setDefaultBrowser", name: "Set as Default Browser", section: .app, shortcuts: [], triggers: ["default browser"]),
             KeyAction(id: "importData", name: "Import from Arc or Dia…", section: .app, shortcuts: [], triggers: ["import", "arc", "dia"]),

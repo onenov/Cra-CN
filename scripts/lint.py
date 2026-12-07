@@ -15,6 +15,14 @@ gains a finding fails, one that loses one is reported so the baseline can come d
       injectable clock (Scheduler), or no test can reach them. UI animation timers are exempt.
   wall-clock-in-decision
       Date() in a file whose decisions run on the clock (store, tab sleep, live folders).
+  wait-until-exit
+      Process.waitUntilExit() in the app or CraCore: it looks for the child's end on a run-loop timer and returned about
+      70 ms after it, every call, which a live folder's plugin paid on each refresh (7 Dec 2026). Use CraCore's
+      ProcessExit, made before run(), which returns as the child ends.
+  noescape-block-in-c-type
+      A @convention(c) function type (a method called through unsafeBitCast) whose @convention(block) parameter isn't
+      @escaping. Objective-C keeps such handlers past the call, and a non-escaping block it kept traps: "closure argument
+      passed as @noescape to Objective-C has escaped" (WebKitBrowser's script without a click, 7 Dec 2026).
   raw-observation-tracking
       withObservationTracking reached directly. The closure must read properties of an
       @Observable class; a struct copied out before it (or a plain class) is never tracked and
@@ -26,6 +34,10 @@ gains a finding fails, one that loses one is reported so the baseline can come d
   app-icon-without-png
       An AppIconManager preset without resources/app-icons/<id>.png (scripts/make-app-icons.swift
       writes them): the picker would show an empty tile and the Dock would keep the old icon.
+  browser-logo-without-png
+      A browser in the import list (Services/Import/BrowserSources.swift) without resources/browsers/<id>.png.
+      A browser that isn't on this Mac shows that logo, dimmed, or else a globe: Phi and Crest did (7 Dec 2026).
+      Safari is always on the Mac, and the bookmarks file shows the HTML file icon.
   app-icon-size
       A resources/app-icons PNG that isn't 512×512 px. The generator once followed the display's
       scale and wrote 256 px icons on a 1x screen, which the Dock would draw blurry.
@@ -33,6 +45,11 @@ gains a finding fails, one that loses one is reported so the baseline can come d
       Packages/CraCore importing AppKit, Cocoa, SwiftUI, UIKit or CraCEF. The core is models and
       decisions that build and test without a window or Chromium (#51); what needs one stays in
       the app, with the pure part in CraCore (Shortcut over KeyChord, FaviconCache over FaviconKey).
+  user-notifications-in-app
+      UserNotifications (UNUserNotificationCenter) anywhere in Sources/Cra. Chromium posts every page banner from Cra's
+      own process through NSUserNotificationCenter, and macOS serves an app one kind of client: once Notify Me had used
+      UNUserNotificationCenter (0.1.65), macOS dropped every page notification ("You can't mix modern clients with
+      legacy clients", GitHub #1310). Cra's own notices go through SystemPageWatchNotificationCenter, on that center.
   perf-no-network
       Networking (URLSession, CFNetwork, Network.framework, sockets) under either Perf folder: the
       performance recorder never sends anything anywhere (#91); the export is the user's to share.
@@ -56,6 +73,12 @@ gains a finding fails, one that loses one is reported so the baseline can come d
       LONG_FUNCTION lines long. The compiler can't skip such a body when it emits the module, which every
       build does, even for one changed line: a typealias in AppDelegate.handleInternalURL (4,238 lines)
       cost each build about 4 s (6 Dec 2026). Declare the type outside the function, or spell its name out.
+  observable-long-body
+      An @Observable class whose body is more than OBSERVABLE_BODY lines. The macro's expansion reads the whole body,
+      and every compile job of a file that looks up one of the class's members expands it again: SidebarStore's
+      4,000-line body cost each such job about 10 G instructions, a second (6 Dec 2026). Keep stored properties and
+      initializers in the body and move methods and computed properties into an extension in the same file, which
+      sees its private members just the same.
   debug-url-part-not-called
       An AppDelegate+DebugURL<n>.swift part that AppDelegate.handleInternalURL's cra://debug case doesn't call, or
       calls out of order. The case was split into parts so that an edit compiles one of them, not 4,000 lines; a part
@@ -85,12 +108,16 @@ PERF_CALLERS = {"App/main.swift", "App/AppDelegate.swift", *(f"App/AppDelegate+D
                 "Services/HitchMonitor.swift", "Services/Diagnostics.swift", "Services/ExtensionActions.swift",
                 "UI/Settings/SettingsWindowController.swift"}
 PERF_NAME = re.compile(r"\b(?:Perf(?:[A-Z]\w*)?|PerformancePane)\b")
+USER_NOTIFICATIONS = re.compile(r"^\s*(?:@\w+\s+)*import\s+(?:\w+\s+)?UserNotifications\b|\bUN\w*Notification\w*\b")
 NETWORK = re.compile(r"\bURLSession\b|\bCFNetwork\b|\bNWConnection\b|\bNWPathMonitor\b|^\s*import\s+Network\b|\bCFSocket\w*|\bCFStream\w*|\bsocket\(")
 CLOCK_FILES = {"Services/SidebarStore.swift", "Services/BrowserManager.swift", "Services/LiveFolderManager.swift",
                "Services/SidebarIntegrity.swift", "App/AppComposition.swift"}
 
 
 LONG_FUNCTION = 200
+OBSERVABLE_BODY = 300
+OBSERVABLE = re.compile(r"^\s*(?:@\w+(?:\([^)]*\))?\s+)*@Observable\b")
+OBSERVABLE_TYPE = re.compile(r"^\s*(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:private|fileprivate|internal|public|final)\s+)*(?:class|struct)\s+\w")
 LOCAL_FUNC = re.compile(r"^\s*(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:private|fileprivate|internal|public|override|static|final|class|"
                         r"nonisolated|convenience|required|mutating)\s+)*(?:func\s|init[(?!<]|deinit\b)")
 LOCAL_TYPE = re.compile(r"^\s*(?:(?:private|fileprivate|final|indirect)\s+)*(?:struct|class|enum|actor|typealias|protocol)\s+\w")
@@ -143,6 +170,29 @@ def long_functions_with_local_types(lines, limit=LONG_FUNCTION):
     return out
 
 
+def observable_long_bodies(lines, limit=OBSERVABLE_BODY):
+    """(line of the type, body length) of each @Observable class or struct whose body is longer than `limit` lines."""
+    out = []
+    for i, line in enumerate(lines):
+        if not OBSERVABLE.match(code(line)):
+            continue
+        j = i
+        while j < len(lines) and j < i + 3 and not OBSERVABLE_TYPE.match(code(lines[j])):
+            j += 1
+        if j >= len(lines) or not OBSERVABLE_TYPE.match(code(lines[j])):
+            continue
+        state, depth, opened, k = {"multi": False}, 0, False, j
+        while k < len(lines):
+            depth += brace_delta(lines[k], state)
+            opened = opened or depth > 0
+            if opened and depth <= 0:
+                break
+            k += 1
+        if k - j - 1 > limit:
+            out.append((j + 1, k - j - 1))
+    return out
+
+
 def debug_url_parts_not_called(parts, app):
     """The debugURL<n> functions of `parts` ({file name: text}) that `app` (AppDelegate.swift) doesn't call, in order."""
     declared = sorted((int(n), name) for text in parts.values() for name, n in re.findall(r"\bfunc (debugURL(\d+))\(", text))
@@ -150,6 +200,19 @@ def debug_url_parts_not_called(parts, app):
     called = re.findall(r"(debugURL\d+)\(", chain.group(1)) if chain else []
     want = [name for _, name in declared]
     return [] if called == want else [name for name in want if name not in called] or want
+
+
+def waits_until_exit(line):
+    """Process.waitUntilExit() called on this line, outside a comment (wait-until-exit)."""
+    return ".waitUntilExit()" in code(line)
+
+
+NOESCAPE_BLOCK = re.compile(r"@convention\(c\).*?(?<!@escaping )@convention\(block\)")
+
+
+def noescape_block_in_c_type(line):
+    """A @convention(c) type on this line with a block parameter that isn't @escaping (noescape-block-in-c-type)."""
+    return bool(NOESCAPE_BLOCK.search(code(line)))
 
 
 def swift_files():
@@ -183,6 +246,8 @@ def findings():
                  for prop in re.findall(r'"(\w+)"\s*:\s*NSNull\(\)', body)}
         for start, _ in long_functions_with_local_types(lines):
             hit("local-type-in-long-function", rel, start)
+        for start, _ in observable_long_bodies(lines):
+            hit("observable-long-body", rel, start)
         for i, raw in enumerate(lines, 1):
             line = code(raw)
             m = FUNC_START.match(line)
@@ -198,6 +263,12 @@ def findings():
                 hit("wall-clock-in-decision", rel, i)
             if "withObservationTracking" in line:
                 hit("raw-observation-tracking", rel, i)
+            if waits_until_exit(raw):
+                hit("wait-until-exit", rel, i)
+            if noescape_block_in_c_type(raw):
+                hit("noescape-block-in-c-type", rel, i)
+            if USER_NOTIFICATIONS.search(line):
+                hit("user-notifications-in-app", rel, i)
             if rel.startswith(PERF_DIRS):
                 if NETWORK.search(line):
                     hit("perf-no-network", rel, i)
@@ -210,6 +281,11 @@ def findings():
             for name in re.findall(r"\benum (\w+)Importer\b", line):
                 if not os.path.isdir(os.path.join(ROOT, "Tests", "Fixtures", name)):
                     hit("importer-without-fixture", f"{rel}:{name}", i)
+            if rel == "Services/Import/BrowserSources.swift":
+                for browser in re.findall(r'\b(?:ImportSource\(id: |chromium\()"([\w-]+)"', line):
+                    if browser not in ("safari", "bookmarks-file") and \
+                            not os.path.isfile(os.path.join(ROOT, "resources", "browsers", f"{browser}.png")):
+                        hit("browser-logo-without-png", f"{rel}:{browser}", i)
             if rel == "Services/AppIconManager.swift":
                 for icon in re.findall(r'\bOption\(id: "([\w-]+)"', line):
                     if not os.path.isfile(os.path.join(ROOT, "resources", "app-icons", f"{icon}.png")):
@@ -237,9 +313,13 @@ def findings():
                     core_lines = f.readlines()
                 for start, _ in long_functions_with_local_types(core_lines):
                     hit("local-type-in-long-function", os.path.relpath(full, ROOT), start)
+                for start, _ in observable_long_bodies(core_lines):
+                    hit("observable-long-body", os.path.relpath(full, ROOT), start)
                 for i, line in enumerate(core_lines, 1):
                     if CORE_IMPORT.match(code(line)):
                         hit("core-platform-import", os.path.relpath(full, ROOT), i)
+                    if waits_until_exit(line):
+                        hit("wait-until-exit", os.path.relpath(full, ROOT), i)
                     if os.path.relpath(full, ROOT).startswith(PERF_CORE) and NETWORK.search(code(line)):
                         hit("perf-no-network", os.path.relpath(full, ROOT), i)
     for folder in ("scripts", "Tests"):

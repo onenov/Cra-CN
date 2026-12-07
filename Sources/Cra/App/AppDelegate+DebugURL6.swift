@@ -71,6 +71,9 @@ extension AppDelegate {
             CraLog.note("floating sidebar \(f): \(main.floatingSidebar?.cornersReadout ?? "no controller")")
             return true
         }
+        // floatingSidebar=retitle: AppKit lays the sidebar panel's title bar out again while it is out, as a screen
+        // recording starting makes it (#1306).
+        if dict["floatingSidebar"] == "retitle" { main.floatingSidebar?.debugRetitle(); return true }
         // floatingSidebar=pressZoom: its green button pressed, as a click does (#1175).
         if dict["floatingSidebar"] == "pressZoom" { main.floatingSidebar?.trafficLights?.debugPressZoom(); return true }
         if dict["floatingSidebar"] == "release" { main.floatingSidebar?.heldOut = false; return true }
@@ -368,6 +371,14 @@ extension AppDelegate {
             if !SearchEngines.shared.setKagiToken(token, profileID: profile, store: store) {
                 CraLog.note("search engine: the profile doesn't search Kagi")
             }
+            return true
+        }
+        // kagiProvider=1: the Kagi Search extension's own provider (keyword @kagi, no token) takes Default's place as
+        // the profile's engine, as installing or updating the extension does (#1297).
+        if dict["kagiProvider"] != nil {
+            var provider = ChromiumSearchEngine(.kagi)
+            provider.keyword = "@kagi"
+            CraLog.note("search engine: Kagi's extension provider \(SearchEngines.shared.setDefault(provider, profilePath: nil) ? "set" : "refused")")
             return true
         }
         // The focused space's own engine by keyword, as its Search Engine menu sets it (#306); empty is Default.

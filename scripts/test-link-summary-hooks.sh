@@ -8,7 +8,7 @@ source scripts/harness-cracore.sh
 xcrun swiftc -swift-version 5 -emit-module -emit-object -parse-as-library -module-name CraCEF \
   Tests/LinkSummarySupport/CraCEF.swift -emit-module-path "$TEST_DIR/CraCEF.swiftmodule" -o "$TEST_DIR/CraCEF.o"
 xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} -I "$TEST_DIR" "$TEST_DIR/CraCEF.o" \
-  "${CRACORE[@]}" Sources/Cra/Perf/Perf.swift \
+  "${CRACORE[@]}" Sources/Cra/BrowserLocalization.swift Sources/Cra/Perf/Perf.swift \
   Sources/Cra/Services/Import/*.swift Sources/Cra/Services/SidebarStore.swift Sources/Cra/Services/SidebarIntegrity.swift \
   Sources/Cra/Services/Persistence.swift Sources/Cra/Services/SettingsSyncService.swift Sources/Cra/Services/EaselFolder.swift Sources/Cra/Services/BundleDirectory.swift \
   Tests/Support/LegacyLiveFolderResults.swift Sources/Cra/Services/FaviconCache.swift Sources/Cra/Services/SafeStorage.swift Sources/Cra/App/EngineFramework.swift \

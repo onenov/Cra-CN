@@ -192,6 +192,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         let startOnNewTab = LaunchStart.startsOnNewTab(enabled: store.settings.startOnNewTab, launch: launch)
         CraLog.note("launch: \(launch)\(startOnNewTab ? ", on a new tab" : "")")
         if startOnNewTab { store.selectTab(nil, window: store.activeWindowID) }
+        if startOnNewTab { logWhatEndsTheNewTabStart() }
         // Before any page is made: an easel's tab opens its canvas.
         EaselBrowser.register()
         CaptureOverlay.easels = { EaselFiles.all().map { CaptureMenuLayout.Destination(id: $0.id, title: $0.title) } }
@@ -822,6 +823,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         case .asking: return .terminateCancel
         case .quitting:
             CraLog.note("quit: already quitting, not asked again")
+            DragPasteboardPromises.dropBeforeQuit()
             return .terminateNow
         }
         if MenuBarMode.outcome(enabled: store.settings.keepInMenuBar, source: quitSource()) == .stayInMenuBar {
@@ -839,6 +841,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
         quitRequests.answered(quit: quits)
         guard quits else { return .terminateCancel }
+        // Before Chromium's NSApplicationWillTerminateNotification, whose AppKit observer would ask a finished drag's
+        // file promise for a file name it no longer has (crash-quit-file-promise).
+        DragPasteboardPromises.dropBeforeQuit()
         // A Web Store install the quit cuts short isn't the store's answer (#491).
         ExtensionStore.shared.isQuitting = true
         // Little Windows are not in the sidebar; keep their pages in the Library.
@@ -977,6 +982,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
     }
 
+    /// Started on a new tab: for the next minute, the log says what makes a window show a tab again, and when, as the
+    /// first frames of Cra's own code (a reporter saw the last tab come back a few seconds after such a start, #1298).
+    private func logWhatEndsTheNewTabStart() {
+        let start = Date()
+        store.onShowsATabAgain = { [weak self] window, tab in
+            guard let self else { return }
+            self.store.onShowsATabAgain = nil
+            let after = Date().timeIntervalSince(start)
+            guard after < 60 else { return }
+            let frames = Thread.callStackSymbols.dropFirst(2).filter { $0.contains(" Cra ") }.prefix(8)
+                .map { $0.split(separator: " ", omittingEmptySubsequences: true).dropFirst(3).first.map(String.init) ?? "?" }
+            CraLog.note("launch: a window shows tab \(tab.uuidString.prefix(8)) \(String(format: "%.1f", after)) s after starting on a new tab, from \(frames.joined(separator: " < "))")
+        }
+    }
+
     func openExternalURL(_ url: String) {
         // A link from another app soon after starting on a new tab: its tab is what the window
         // shows, so the bar that was waiting for a new tab goes.
@@ -1078,8 +1098,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     /// ⌘Q put Cra in the menu bar, and no browser window has been opened since.
     private(set) var inMenuBar = false
 
+    /// A Cra an agent's bridge opened, quitting once no agent is connected (MCPAutoQuit): it is hidden, so it doesn't ask.
+    func quitForAgents() {
+        quittingForAgents = true
+        defer { quittingForAgents = false }
+        NSApp.terminate(nil)
+    }
+    private var quittingForAgents = false
+
     private func quitSource() -> MenuBarMode.QuitSource {
         if isRelaunching { return .relaunch }
+        if quittingForAgents { return .agentsDone }
         if quittingFromMenuBar { return .menuBarItem }
         if let e = NSAppleEventManager.shared().currentAppleEvent,
            e.eventClass == AEEventClass(kCoreEventClass), e.eventID == AEEventID(kAEQuitApplication) { return .appleEvent }
@@ -2513,6 +2542,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         case "nextSplitPane": main.cycleSplitPane(1)
         case "previousSplitPane": main.cycleSplitPane(-1)
         case "settings": showSettingsWindow()
+        // Arc's Share Arc opens "Share Arc with a friend" on the browser window; Cra's opens Share Cra with a Friend on a
+        // normal one (a Little Window or an incognito window has no Library or Settings to share from).
+        case "shareCra":
+            let normal = useNormalWindow()
+            normal.showWindow(nil)
+            normal.showShareCra()
         case "importData": main.showImport()
         case "connectAgent": showSettingsWindow(on: .agents)
         case "rebuildArcProfiles": ArcProfileRebuilder.run(store: store) { [weak self] in self?.relaunch() }
@@ -2702,16 +2737,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         let appMenu = NSMenu(title: BrowserLocalization.text("Cra"))
         appMenu.addItem(withTitle: BrowserLocalization.text("About Cra"), action: #selector(showAbout), keyEquivalent: "").target = self
         appMenu.addItem(.separator())
-        appMenu.addItem(item("settings"))
-        let setDefault = item("setDefaultBrowser")
-        if setDefault.keyEquivalent.isEmpty { setDefault.keyEquivalent = "♡"; setDefault.keyEquivalentModifierMask = .command }
-        appMenu.addItem(setDefault)
-        appMenu.addItem(item("clearBrowsingData"))
-        appMenu.addItem(.separator())
-        appMenu.addItem(item("importData"))
-        appMenu.addItem(item("connectAgent"))
-        appMenu.addItem(item("checkForUpdates"))
-        appMenu.addItem(.separator())
+        // Arc's rows and sections (AppMenu): Settings…, Share Arc, Set as Default Browser, then the import and updates.
+        for section in AppMenu.sections {
+            for id in section {
+                let row = item(id)
+                if id == "setDefaultBrowser", row.keyEquivalent.isEmpty { row.keyEquivalent = "♡"; row.keyEquivalentModifierMask = .command }
+                appMenu.addItem(row)
+            }
+            appMenu.addItem(.separator())
+        }
         appMenu.addItem(std("Hide Cra", #selector(NSApplication.hide(_:)), "h", beforePage: true))
         appMenu.addItem(std("Hide Others", #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option], beforePage: true))
         appMenu.addItem(std("Show All", #selector(NSApplication.unhideAllApplications(_:))))
