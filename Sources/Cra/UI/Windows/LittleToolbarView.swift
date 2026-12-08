@@ -152,13 +152,17 @@ final class LittleToolbarView: NSView {
         profileChip.isHidden = profile == nil
         profileChip.name = profile ?? ""
         profileChip.hovered = hover == .profile
-        let openTitle = SpaceMenuTitle.named(space.title, prefix: "Open in ")
-        let text = NSMutableAttributedString(string: "Open in ", attributes: [.font: NSFont.systemFont(ofSize: 13, weight: .medium),
-                                                                             .foregroundColor: NSColor(tones.label)])
-        text.append(NSAttributedString(string: openTitle.displayedName, attributes: [.font: NSFont.systemFont(ofSize: 13, weight: .bold),
-                                                                         .foregroundColor: NSColor(tones.spaceName)]))
+        let name = SpaceMenuTitle.plain(space.title).displayedName
+        let format = BrowserLocalization.text("Open in %1$@")
+        let parts = format.components(separatedBy: "%1$@")
+        let base: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 13, weight: .medium),
+                                                    .foregroundColor: NSColor(tones.label)]
+        let text = NSMutableAttributedString(string: parts.first ?? "", attributes: base)
+        text.append(NSAttributedString(string: name, attributes: [.font: NSFont.systemFont(ofSize: 13, weight: .bold),
+                                                                  .foregroundColor: NSColor(tones.spaceName)]))
+        text.append(NSAttributedString(string: parts.dropFirst().joined(), attributes: base))
         openLabel.attributedStringValue = text
-        openButton.toolTip = "Open this page in \(space.title) as a tab (⌘O)"
+        openButton.toolTip = BrowserLocalization.format("Open this page in %1$@ as a tab (⌘O)", space.title)
         openPart.layer?.backgroundColor = hover == .open ? NSColor(tones.buttonHover).cgColor : nil
         chevronPart.layer?.backgroundColor = hover == .chevron ? NSColor(tones.buttonHover).cgColor : nil
         chevron.image = SidebarSymbols.image(popupOpen ? "chevron.up" : "chevron.down", size: 10, weight: .bold)
@@ -461,7 +465,7 @@ final class LittleSpacesPopup: NSView, NSTextFieldDelegate {
         field.focusRingType = .none
         field.font = .systemFont(ofSize: 13)
         field.textColor = tones.light ? NSColor(tones.menuTitle) : NSColor.white.withAlphaComponent(0.9)
-        field.placeholderAttributedString = NSAttributedString(string: "Search Spaces...", attributes: [
+        field.placeholderAttributedString = NSAttributedString(string: BrowserLocalization.text("Search Spaces..."), attributes: [
             .font: NSFont.systemFont(ofSize: 13), .foregroundColor: NSColor(tones.menuPlaceholder)])
         field.usesSingleLineMode = true
         field.cell?.isScrollable = true
@@ -485,7 +489,7 @@ final class LittleSpacesPopup: NSView, NSTextFieldDelegate {
         scroll.verticalScrollElasticity = .allowed
         scroll.documentView = listView
         addSubview(scroll)
-        empty.stringValue = "No results"
+        empty.stringValue = BrowserLocalization.text("No results")
         empty.alignment = .center
         empty.textColor = NSColor(tones.menuGlyph)
         addSubview(empty)

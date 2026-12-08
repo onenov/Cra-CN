@@ -39,7 +39,7 @@ HEADER = re.compile(r"\bSettingsHeader\(\s*" + LIT)
 # A row with no title of its own to read (a line in a card) names itself for search: .settingsSearchTarget("…").
 TARGET = re.compile(r"\.settingsSearchTarget\(\s*" + LIT)
 LABEL = re.compile(r"\b(?:Button|Toggle|Picker)\(\s*" + LIT)
-DETAIL = re.compile(r"\bdetail:\s*(?:Text\(\s*)?(" + LIT + r"(?:\s*\+\s*" + LIT + r")*)")
+DETAIL = re.compile(r"\bdetail:\s*(?:Text\(\s*)?(?:BrowserLocalization\.format\(\s*)?(" + LIT + r"(?:\s*\+\s*" + LIT + r")*)")
 # Labels too plain to find anything by.
 PLAIN = {"done", "remove", "remove…", "forget", "cancel", "ok", "add", "edit", "clear", "close", "delete", "reset"}
 
@@ -61,6 +61,8 @@ def entries():
         for item in files:
             path, section = item if isinstance(item, tuple) else (item, "")
             src = open(os.path.join(ROOT, path), encoding="utf-8").read()
+            # Read the English key even when a pane resolves its translation before building the row.
+            src = re.sub(r'BrowserLocalization\.text\((' + LIT + r')\)', r'\1', src)
             marks = []
             for m in HEADER.finditer(src):
                 marks.append((m.start(), "header", text(m.group(1)), m.end()))

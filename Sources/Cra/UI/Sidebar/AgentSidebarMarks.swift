@@ -271,7 +271,7 @@ final class AgentCardView: NSView, NowPlayingCard {
         text = card.text
         label.stringValue = card.text
         setAccessibilityLabel(card.text)
-        setAccessibilityHelp(windowless ? "Offers Take Over: the agent works in a page with no window" : "Opens the page the agent works in")
+        setAccessibilityHelp(windowless ? "Offers Take Over: the agent works in a page with no window" : BrowserLocalization.text("Opens the page the agent works in"))
         needsLayout = true
     }
 

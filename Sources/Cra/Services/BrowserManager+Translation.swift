@@ -19,7 +19,9 @@ extension BrowserManager {
             CraLog.note("page \(browser.isIncognito ? "(incognito)" : CraLog.host(next.url)) translate: \(next.step?.rawValue ?? "state") "
                         + "\(next.source)→\(next.translated ? next.current : next.translateTarget)\(shown.offersTranslation ? "" : ", none")")
         }
-        if let toast = next.toast { delegate?.browserManagerTranslationToast(id, text: toast) }
+        if let toast = next.toast(localize: BrowserLocalization.text, languageName: BrowserLocalization.languageName) {
+            delegate?.browserManagerTranslationToast(id, text: toast)
+        }
         delegate?.browserManagerDidUpdate(id)
     }
 
@@ -72,7 +74,7 @@ extension BrowserManager {
             }
         }
         runTranslation(id, "Cra.revertTranslation", params: "{}") { [weak self] in
-            self?.delegate?.browserManagerTranslationToast(id, text: source.revertedToast)
+            self?.delegate?.browserManagerTranslationToast(id, text: BrowserLocalization.format("Translated back to %1$@", BrowserLocalization.languageName(source.source)))
         }
     }
 
@@ -129,7 +131,7 @@ extension BrowserManager {
         rt.onDeviceTranslation = succeeded ? OnDeviceTranslation.Page(url: page.url, target: page.target, pending: false) : nil
         CraLog.note("page \(rt.browser.isIncognito ? "(incognito)" : CraLog.host(page.url)) translate: "
                     + "\(succeeded ? "translated" : "error") \(chromium.source)→\(page.target) on the Mac")
-        if let toast = state.toast { delegate?.browserManagerTranslationToast(rt.tabID, text: toast) }
+        if let toast = state.toast(localize: BrowserLocalization.text, languageName: BrowserLocalization.languageName) { delegate?.browserManagerTranslationToast(rt.tabID, text: toast) }
         delegate?.browserManagerDidUpdate(rt.tabID)
     }
 

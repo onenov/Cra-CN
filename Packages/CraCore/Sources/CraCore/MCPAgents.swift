@@ -120,33 +120,33 @@ public enum MCPAgents {
         return value
     }
 
-    public static func launcherDetail(for agent: MCPAgent, homeDirectory: String = NSHomeDirectory()) -> String? {
+    public static func launcherDetail(for agent: MCPAgent, homeDirectory: String = NSHomeDirectory(), localize: (String) -> String = { $0 }) -> String? {
         if let path = agent.launcherPath { return abbreviatePath(path, homeDirectory: homeDirectory) }
         if let signingID = normalizedSigningID(agent.signingID) { return signingID }
-        if let teamID = agent.teamID { return "Team \(teamID)" }
+        if let teamID = agent.teamID { return String(format: localize("Team %1$@"), teamID) }
         return nil
     }
 
-    public static func tooltip(for agent: MCPAgent) -> String? {
+    public static func tooltip(for agent: MCPAgent, localize: (String) -> String = { $0 }) -> String? {
         var parts: [String] = []
         if let path = agent.launcherPath { parts.append(path) }
         if let signingID = normalizedSigningID(agent.signingID) { parts.append(signingID) }
-        if let teamID = agent.teamID { parts.append("Team \(teamID)") }
+        if let teamID = agent.teamID { parts.append(String(format: localize("Team %1$@"), teamID)) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
     public static func approvalMessage(via: String, path: String?, signingID: String?,
-                                       homeDirectory: String = NSHomeDirectory()) -> String {
-        let from = via.isEmpty ? "" : " It's asking from \(via)."
+                                       homeDirectory: String = NSHomeDirectory(), localize: (String) -> String = { $0 }) -> String {
+        let from = via.isEmpty ? "" : String(format: localize(" It's asking from %1$@."), via)
         let launcher: String
         if let path, !path.isEmpty {
-            launcher = " Started by \(abbreviatePath(path, homeDirectory: homeDirectory))."
+            launcher = String(format: localize(" Started by %1$@."), abbreviatePath(path, homeDirectory: homeDirectory))
         } else if let cleanSigningID = normalizedSigningID(signingID) {
-            launcher = " Signed as \(cleanSigningID)."
+            launcher = String(format: localize(" Signed as %1$@."), cleanSigningID)
         } else {
             launcher = ""
         }
-        return "While it runs, it can open tabs, read your pages and act in them, signed in as you.\(from)\(launcher) You can take this back in Settings ▸ Agents."
+        return String(format: localize("While it runs, it can open tabs, read your pages and act in them, signed in as you.%1$@ You can take this back in Settings ▸ Agents."), from + launcher)
     }
 
     /// Refreshes display metadata on an existing entry without altering its identity or order.

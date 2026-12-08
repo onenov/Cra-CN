@@ -131,7 +131,7 @@ struct SettingsHeader: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(.system(size: 11)).foregroundStyle(.secondary)
+        Text(BrowserLocalization.text(text)).font(.system(size: 11)).foregroundStyle(.secondary)
             .padding(.leading, SettingsMetrics.cardRowInset)
             .padding(.bottom, 6)
             .settingsSearchTarget(text)
@@ -143,7 +143,7 @@ struct SettingsFootnote: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(.system(size: 11)).foregroundStyle(.secondary)
+        Text(BrowserLocalization.text(text)).font(.system(size: 11)).foregroundStyle(.secondary)
             .padding(.leading, SettingsMetrics.cardRowInset)
             .padding(.top, 6)
             .fixedSize(horizontal: false, vertical: true)
@@ -191,7 +191,7 @@ struct SettingsFeatureRow<Picture: View, Trailing: View, Below: View>: View {
 
     init(_ title: String, detail: String, @ViewBuilder picture: () -> Picture,
          @ViewBuilder trailing: () -> Trailing, @ViewBuilder below: () -> Below = { EmptyView() }) {
-        self.init(title, detail: Text(detail), picture: picture, trailing: trailing, below: below)
+        self.init(title, detail: Text(BrowserLocalization.text(detail)), picture: picture, trailing: trailing, below: below)
     }
 
     private var hasPicture: Bool { Picture.self != EmptyView.self }
@@ -200,7 +200,7 @@ struct SettingsFeatureRow<Picture: View, Trailing: View, Below: View>: View {
         HStack(alignment: .center, spacing: 14) {
             if hasPicture { SettingsPictureFrame { picture } }
             VStack(alignment: .leading, spacing: hasPicture ? 4 : 2) {
-                Text(title).font(.system(size: 13))
+                Text(BrowserLocalization.text(title)).font(.system(size: 13))
                 detail
                     .font(.system(size: 11)).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -282,7 +282,7 @@ struct SettingsSwitchRow<Picture: View, Below: View>: View {
 
     init(_ title: String, detail: String, isOn: Binding<Bool>, enabled: Bool = true,
          @ViewBuilder picture: () -> Picture, @ViewBuilder below: () -> Below = { EmptyView() }) {
-        self.init(title, detail: Text(detail), isOn: isOn, enabled: enabled, picture: picture, below: below)
+        self.init(title, detail: Text(BrowserLocalization.text(detail)), isOn: isOn, enabled: enabled, picture: picture, below: below)
     }
 
     var body: some View {
@@ -308,7 +308,7 @@ struct SettingsInlinePicker<Value: Hashable, Options: View>: View {
     @ViewBuilder let options: Options
     var body: some View {
         HStack(spacing: 6) {
-            Text(label).foregroundStyle(enabled ? .primary : .secondary)
+            Text(BrowserLocalization.text(label)).foregroundStyle(enabled ? .primary : .secondary)
             Picker(label, selection: $selection) { options }
                 .labelsHidden()
                 .fixedSize()
@@ -372,7 +372,7 @@ struct SettingsSwitchLine<Note: View>: View {
     var body: some View {
         SettingsCardRow {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 13))
+                Text(BrowserLocalization.text(title)).font(.system(size: 13))
                 note
             }
         } trailing: {
@@ -394,7 +394,7 @@ struct SettingsBlurb: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(.system(size: 13))
+        Text(BrowserLocalization.text(text)).font(.system(size: 13))
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, SettingsMetrics.cardRowInset)
     }
@@ -453,7 +453,7 @@ struct SettingsTileRow: View {
                 Image(systemName: symbol).font(.system(size: 10, weight: .semibold)).foregroundStyle(.white)
                     .frame(width: 20, height: 20)
                     .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(tile.color))
-                Text(title).font(.system(size: 13))
+                Text(BrowserLocalization.text(title)).font(.system(size: 13))
             }
         } trailing: {
             Toggle(title, isOn: $isOn).toggleStyle(.arcSwitch).labelsHidden()
@@ -500,7 +500,7 @@ struct SettingsPointsSlider: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Slider(value: Binding(get: { clamp(value) }, set: { value = clamp($0) }), in: range, step: 1) { Text(label) }
+            Slider(value: Binding(get: { clamp(value) }, set: { value = clamp($0) }), in: range, step: 1) { Text(BrowserLocalization.text(label)) }
                 .labelsHidden()
                 .controlSize(.small)
                 .frame(width: 120)
@@ -534,14 +534,14 @@ extension View {
 }
 
 /// What a row's anchor in its pane's scroll view is called (SwiftUI `.id`), so a picked result can be scrolled to.
-private func settingsSearchAnchor(_ title: String) -> String { "settings-row:" + title }
+private func settingsSearchAnchor(_ title: String) -> String { "settings-row:" + BrowserLocalization.text(title) }
 
 private struct SettingsSearchTarget: ViewModifier {
     let title: String
     @Environment(\.settingsHighlight) private var highlight
 
     func body(content: Content) -> some View {
-        let lit = highlight == title
+        let lit = highlight.map(BrowserLocalization.text) == BrowserLocalization.text(title)
         content
             .background {
                 RoundedRectangle(cornerRadius: SettingsMetrics.cardCorner, style: .continuous)

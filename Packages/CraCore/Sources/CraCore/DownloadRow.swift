@@ -16,7 +16,8 @@ public enum DownloadRow {
     /// The line under the file name: how far it has got and how long it has left while it runs
     /// ("4.7/24.0 MB · 12s", Arc 1.174.3), Arc's failure text, or how long ago it finished ("54
     /// seconds ago"). Cra showed the speed instead of the time left (#898).
-    public static func subtitle(_ state: State, now: Date) -> String {
+    public static func subtitle(_ state: State, now: Date, ageFormatter: RelativeDateTimeFormatter? = nil,
+                                localize: (String) -> String = { $0 }) -> String {
         switch state {
         case let .downloading(received, total, speed):
             guard total > 0 else { return bytes(received) }
@@ -29,11 +30,11 @@ public enum DownloadRow {
             }
             return s
         // Arc 1.172's "Subtitle copy for a paused download".
-        case .paused: return "Paused"
-        case .failed: return "Failed to Download"
-        case .cancelled: return "Cancelled"
+        case .paused: return localize("Paused")
+        case .failed: return localize("Failed to Download")
+        case .cancelled: return localize("Cancelled")
         // At least a second: a row read just as it finished said "in 0 seconds".
-        case let .finished(at): return age.localizedString(fromTimeInterval: -max(1, now.timeIntervalSince(at)))
+        case let .finished(at): return (ageFormatter ?? age).localizedString(fromTimeInterval: -max(1, now.timeIntervalSince(at)))
         }
     }
 
@@ -76,10 +77,10 @@ public enum DownloadRow {
     /// Cra wrote how long ago it finished there, which read "in 0 seconds" as one finished (#898).
     /// `whereFroms`: the file's kMDItemWhereFroms, which Chromium writes and Arc reads: the download's
     /// address, then the page it was on.
-    public static func libraryDetail(kind: DownloadMenu.Kind?, whereFroms: [String]) -> String {
-        let name = kind?.name ?? "Download"
+    public static func libraryDetail(kind: DownloadMenu.Kind?, whereFroms: [String], localize: (String) -> String = { $0 }) -> String {
+        let name = localize(kind?.name ?? "Download")
         guard let site = whereFroms.lazy.compactMap({ URL(string: $0)?.host }).compactMap(site(ofHost:)).first else { return name }
-        return name + " from " + site
+        return String(format: localize("%1$@ from %2$@"), name, site)
     }
 
     /// The site a host belongs to: its last two labels, or three under a country's "co.", "com." and the

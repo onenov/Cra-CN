@@ -20,10 +20,10 @@ enum SplitLayoutMenu {
         let presets = SplitLayoutPreset.presets(panes: n)
         let current = SplitLayoutPreset.current(ids: split.children, orientation: split.split?.orientation ?? .horizontal,
                                                 stacks: split.split?.stacks)
-        var items = [NSMenuItem.sectionHeader(title: "Layout")]
+        var items = [NSMenuItem.sectionHeader(title: BrowserLocalization.text("Layout"))]
         for preset in presets {
             let target = Target { choose(preset) }
-            let item = NSMenuItem(title: preset.title(panes: n), action: #selector(Target.fire), keyEquivalent: "")
+            let item = NSMenuItem(title: title(preset, panes: n), action: #selector(Target.fire), keyEquivalent: "")
             item.target = target
             item.representedObject = target
             item.image = picture(preset, panes: n)
@@ -31,6 +31,20 @@ enum SplitLayoutMenu {
             items.append(item)
         }
         return Section(items: items, presets: presets, current: current, choose: choose)
+    }
+
+    private static func title(_ preset: SplitLayoutPreset, panes: Int) -> String {
+        let key: String
+        switch preset {
+        case .mainLeft: key = "One Left, %1$@ Stacked"
+        case .mainRight: key = "%1$@ Stacked, One Right"
+        case .mainTop: key = "One on Top, %1$@ Below"
+        case .mainBottom: key = "%1$@ on Top, One Below"
+        default: return BrowserLocalization.text(preset.title(panes: panes))
+        }
+        let template = BrowserLocalization.text(key)
+        guard template != key else { return preset.title(panes: panes) }
+        return String(format: template, String(max(1, panes - 1)))
     }
 
     private final class Target: NSObject {
@@ -55,7 +69,7 @@ enum SplitLayoutMenu {
             return true
         }
         image.isTemplate = true
-        image.accessibilityDescription = preset.title(panes: panes)
+        image.accessibilityDescription = title(preset, panes: panes)
         return image
     }
 

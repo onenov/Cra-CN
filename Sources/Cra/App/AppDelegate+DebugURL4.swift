@@ -309,7 +309,7 @@ extension AppDelegate {
         if let change = dict["spacesMenuChange"] {
             switch change {
             case "add":
-                store.createSpace(title: dict["title"] ?? "Added", emoji: dict["emoji"] ?? "", focus: false)
+                store.createSpace(title: dict["title"] ?? BrowserLocalization.text("Added"), emoji: dict["emoji"] ?? "", focus: false)
             case "moveLastFirst":
                 if let id = store.spaceOrder.last { store.moveSpace(id, to: 0) }
             case "renameFirst":
@@ -332,9 +332,9 @@ extension AppDelegate {
         // menuPress=<menu>/<row>: the row chosen from the menu bar as a click chooses it, once AppKit has validated it
         // (#680: Edit ▸ Redo on an easel; a posted ⇧⌘Z doesn't match the menu as a typed one does).
         if let path = dict["menuPress"]?.split(separator: "/").map(String.init), path.count == 2 {
-            let menu = NSApp.mainMenu?.items.first { $0.title == path[0] }?.submenu
+            let menu = NSApp.mainMenu?.items.first { $0.title == BrowserLocalization.text(path[0]) }?.submenu
             menu?.update()
-            if let menu, let i = menu.items.firstIndex(where: { $0.title == path[1] }), menu.items[i].isEnabled {
+            if let menu, let i = menu.items.firstIndex(where: { $0.title == BrowserLocalization.text(path[1]) }), menu.items[i].isEnabled {
                 menu.performActionForItem(at: i)
             } else {
                 CraLog.note("menu press \(path.joined(separator: "/")): no enabled row")
@@ -342,7 +342,7 @@ extension AppDelegate {
             return true
         }
         if let title = dict["menuRows"] {
-            let menu = NSApp.mainMenu?.items.first { $0.title == title }?.submenu
+            let menu = NSApp.mainMenu?.items.first { $0.title == BrowserLocalization.text(title) }?.submenu
             if let menu { menu.delegate?.menuNeedsUpdate?(menu) }
             menu?.update()
             // A delegate may have inserted new rows after AppKit's validation pass. Validate

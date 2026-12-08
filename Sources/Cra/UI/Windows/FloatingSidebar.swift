@@ -888,7 +888,7 @@ final class FloatingSidebarController {
         let panelRadius = class_getInstanceMethod(type(of: frameView), sel).map {
             unsafeBitCast(method_getImplementation($0), to: RadiusIMP.self)(frameView, sel)
         }
-        return "panel=\(panelRadius.map { String(format: "%.0f", $0) } ?? "unknown") sidebar="
+        return "panel=\(panelRadius.map { String(format: "%.0f", $0) } ?? BrowserLocalization.text("unknown")) sidebar="
             + String(format: "%.0f", slider.layer?.cornerRadius ?? 0) + " edge=\(outlineReadout)"
     }
     /// cra://debug?floatingSidebarColour=<label> (#1304): what the window server shows a quarter of the way up the panel,

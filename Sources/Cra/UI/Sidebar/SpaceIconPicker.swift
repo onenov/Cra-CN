@@ -228,7 +228,7 @@ struct IconPickerSearchField: View {
     var body: some View {
         HStack(spacing: 5) {
             Image(systemName: "magnifyingglass").font(.system(size: 13, weight: .medium)).foregroundStyle(.secondary)
-            TextField("Search", text: $text).textFieldStyle(.plain).font(.system(size: 13)).focused(focused)
+            TextField(BrowserLocalization.text("Search"), text: $text).textFieldStyle(.plain).font(.system(size: 13)).focused(focused)
                 .onSubmit(onSubmit)
         }
         .padding(.horizontal, 8)
@@ -329,7 +329,7 @@ struct SpaceSymbolGrid: View {
                 // first rows (Victor, 20 Nov 2026, PR #638).
                 .scrollIndicatorsFlash(onAppear: true)
                 .overlay {
-                    if results.isEmpty { Text("No Symbols").font(.system(size: 13)).foregroundStyle(.secondary) }
+                    if results.isEmpty { Text(BrowserLocalization.text("No Symbols")).font(.system(size: 13)).foregroundStyle(.secondary) }
                 }
                 .onAppear {
                     if let symbol = FolderIconSuggestion.gridOpensOn(current: current, rowShown: suggestedRow != nil) {
@@ -362,12 +362,12 @@ struct SpaceSymbolGrid: View {
 
     private var scopeMenu: some View {
         Menu {
-            Picker("Symbols", selection: $scope) {
-                Label("Suggested", systemImage: "star").tag(SFSymbolCatalog.Scope.suggested)
-                Label("All Symbols", systemImage: "square.grid.2x2").tag(SFSymbolCatalog.Scope.all)
+            Picker(BrowserLocalization.text("Symbols"), selection: $scope) {
+                Label(BrowserLocalization.text("Suggested"), systemImage: "star").tag(SFSymbolCatalog.Scope.suggested)
+                Label(BrowserLocalization.text("All Symbols"), systemImage: "square.grid.2x2").tag(SFSymbolCatalog.Scope.all)
                 Divider()
                 ForEach(catalog.categories) { c in
-                    Label(c.title, systemImage: c.icon).tag(SFSymbolCatalog.Scope.category(c.id))
+                    Label(BrowserLocalization.text(c.title), systemImage: c.icon).tag(SFSymbolCatalog.Scope.category(c.id))
                 }
             }
             .pickerStyle(.inline)
@@ -380,7 +380,7 @@ struct SpaceSymbolGrid: View {
         .fixedSize()
         .frame(width: 27, height: 27)
         .foregroundStyle(.secondary)
-        .help("Symbol Category")
+        .help(BrowserLocalization.text("Symbol Category"))
     }
 
     private var scopeIcon: String {
@@ -502,11 +502,11 @@ struct SpaceImageTab: View {
                 }
                 return true
             }
-            Button(current == nil ? "Choose Image…" : "Choose Another…") {
+            Button(current == nil ? BrowserLocalization.text("Choose Image…") : BrowserLocalization.text("Choose Another…")) {
                 failed = false
                 SpaceIconImage.choose(completion: onPick)
             }
-            Text(failed ? "That file isn't a picture Cra can read." : "Shown in full colour when the space is open, faded when it isn't.")
+            Text(failed ? BrowserLocalization.text("That file isn't a picture Cra can read.") : BrowserLocalization.text("Shown in full colour when the space is open, faded when it isn't."))
                 .font(.system(size: 11))
                 .foregroundStyle(failed ? Color.red : Color.secondary)
                 .multilineTextAlignment(.center)

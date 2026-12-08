@@ -7,6 +7,15 @@ import Testing
 struct DownloadMenuTests {
     let t0 = Date(timeIntervalSince1970: 1_800_000_000)
 
+    @Test func translatesKnownKindsButPreservesUnknownExtensions() {
+        let translations = ["Copy Disk Image": "复制磁盘映像", "Open %1$@": "打开 %1$@ 文件",
+                            "Open File": "打开文件", "File": "文件"]
+        func lookup(_ key: String) -> String { translations[key] ?? key }
+        #expect(DownloadMenu.title(.copy, kind: .diskImage, fileName: "d.dmg", localize: lookup) == "复制磁盘映像")
+        #expect(DownloadMenu.title(.open, kind: nil, fileName: "test.File", localize: lookup) == "打开 File 文件")
+        #expect(DownloadMenu.title(.open, kind: nil, fileName: "README", localize: lookup) == "打开文件")
+    }
+
     func live(_ id: UInt32, path: String = "/Downloads/big.dmg", received: Int64 = 100, total: Int64 = 400,
               paused: Bool = false, failed: Bool = false, cancelled: Bool = false) -> DownloadList.Live {
         var l = DownloadList.Live(id: id, name: (path as NSString).lastPathComponent, path: path, started: t0,

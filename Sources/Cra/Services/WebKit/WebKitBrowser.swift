@@ -594,7 +594,7 @@ final class WebKitBrowser: CraBrowser, WKNavigationDelegate, WKUIDelegate, WKDow
     private func runAlert(_ message: String, frame: WKFrameInfo, buttons: [String], accessory: NSView? = nil,
                           done: @escaping (NSApplication.ModalResponse) -> Void) {
         let alert = NSAlert()
-        alert.messageText = frame.securityOrigin.host.isEmpty ? "This page says" : "\(frame.securityOrigin.host) says"
+        alert.messageText = frame.securityOrigin.host.isEmpty ? BrowserLocalization.text("This page says") : BrowserLocalization.format("%1$@ says", "\(frame.securityOrigin.host)")
         alert.informativeText = message
         for b in buttons { alert.addButton(withTitle: b) }
         alert.accessoryView = accessory
@@ -1464,10 +1464,10 @@ final class CraWebView: WKWebView {
         super.willOpenMenu(menu, with: event)
         for item in menu.items {
             switch item.identifier?.rawValue {
-            case "WKMenuItemIdentifierOpenLinkInNewWindow": item.title = "Open Link in New Tab"
-            case "WKMenuItemIdentifierOpenImageInNewWindow": item.title = "Open Image in New Tab"
-            case "WKMenuItemIdentifierOpenMediaInNewWindow": item.title = "Open Video in New Tab"
-            case "WKMenuItemIdentifierOpenFrameInNewWindow": item.title = "Open Frame in New Tab"
+            case "WKMenuItemIdentifierOpenLinkInNewWindow": item.title = BrowserLocalization.text("Open Link in New Tab")
+            case "WKMenuItemIdentifierOpenImageInNewWindow": item.title = BrowserLocalization.text("Open Image in New Tab")
+            case "WKMenuItemIdentifierOpenMediaInNewWindow": item.title = BrowserLocalization.text("Open Video in New Tab")
+            case "WKMenuItemIdentifierOpenFrameInNewWindow": item.title = BrowserLocalization.text("Open Frame in New Tab")
             default: break
             }
         }

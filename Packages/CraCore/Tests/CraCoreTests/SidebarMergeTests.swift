@@ -595,7 +595,7 @@ struct SidebarMergeTests {
     /// other Mac's next bundle has its base; a newer one named lets the older go.
     @Test(.bug("https://github.com/VictorKildahl/cra/issues/1199")) func bundlesAnotherMacIsTiedToOutlastTheLimit() throws {
         var history = SyncHistory()
-        let doc = SidebarDocument.fresh
+        func doc() -> SidebarDocument { .fresh() }
         let theirs = UUID(), mine = UUID(), theirsDoc = doc(), mineDoc = doc()
         history.remember(theirs, theirsDoc, from: "user-2")
         history.remember(mine, mineDoc)

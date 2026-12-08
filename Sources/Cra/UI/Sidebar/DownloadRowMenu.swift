@@ -18,7 +18,7 @@ enum DownloadRowMenu {
         for (i, section) in sections.enumerated() {
             if i > 0 { menu.addItem(.separator()) }
             for action in section {
-                MenuItems.add(menu, DownloadMenu.title(action, kind: kind, fileName: row.name)) {
+                MenuItems.add(menu, DownloadMenu.title(action, kind: kind, fileName: row.name, localize: BrowserLocalization.downloadText)) {
                     switch (action, row) {
                     case (.open, _): NSWorkspace.shared.open(url)
                     case (.copy, _):
@@ -40,7 +40,8 @@ enum DownloadRowMenu {
 
     /// Library ▸ Downloads' line under a finished file: its kind and the site it came from (#898).
     static func libraryDetail(for e: DownloadHistory.Entry) -> String {
-        DownloadRow.libraryDetail(kind: kind(of: e.name), whereFroms: DownloadHistory.shared.whereFroms(for: e.path))
+        DownloadRow.libraryDetail(kind: kind(of: e.name), whereFroms: DownloadHistory.shared.whereFroms(for: e.path),
+                                  localize: BrowserLocalization.downloadText)
     }
 
     /// The kind Arc names a file by, from its extension's type.

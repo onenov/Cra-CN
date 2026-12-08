@@ -37,8 +37,8 @@ final class ReaderOverlayView: NSView, WKNavigationDelegate, WKUIDelegate {
         configuration.defaultWebpagePreferences.allowsContentJavaScript = false
         configuration.websiteDataStore = .nonPersistent()
         web = ReaderWebView(frame: .zero, configuration: configuration)
-        aa = ReaderChromeButton(symbol: "textformat.size", help: "Reader Settings")
-        close = ReaderChromeButton(symbol: "xmark", help: "Hide Reader (⌥⌘R)")
+        aa = ReaderChromeButton(symbol: "textformat.size", help: BrowserLocalization.text("Reader Settings"))
+        close = ReaderChromeButton(symbol: "xmark", help: BrowserLocalization.text("Hide Reader (⌥⌘R)"))
         super.init(frame: .zero)
         wantsLayer = true
         web.navigationDelegate = self
@@ -62,7 +62,7 @@ final class ReaderOverlayView: NSView, WKNavigationDelegate, WKUIDelegate {
         }
         setAccessibilityElement(true)
         setAccessibilityRole(.group)
-        setAccessibilityLabel("Reader")
+        setAccessibilityLabel(BrowserLocalization.text("Reader"))
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
@@ -239,7 +239,7 @@ final class ReaderSettingsController: NSViewController {
     override func loadView() {
         font.segmentCount = ReaderSettings.Font.allCases.count
         for (i, f) in ReaderSettings.Font.allCases.enumerated() {
-            font.setLabel(f.title, forSegment: i)
+            font.setLabel(BrowserLocalization.text(f.title), forSegment: i)
             font.setWidth(96, forSegment: i)
         }
         font.target = self
@@ -249,7 +249,7 @@ final class ReaderSettingsController: NSViewController {
                                           (larger, "textformat.size.larger", "Larger Text", #selector(grow))] {
             b.image = NSImage(systemSymbolName: symbol, accessibilityDescription: help)
             b.bezelStyle = .rounded
-            b.toolTip = help
+            b.toolTip = BrowserLocalization.text(help)
             b.target = self
             b.action = action
         }
@@ -262,7 +262,7 @@ final class ReaderSettingsController: NSViewController {
 
         width.segmentCount = ReaderSettings.Width.allCases.count
         for (i, w) in ReaderSettings.Width.allCases.enumerated() {
-            width.setLabel(w.title, forSegment: i)
+            width.setLabel(BrowserLocalization.text(w.title), forSegment: i)
             width.setWidth(63, forSegment: i)
         }
         width.target = self
@@ -270,7 +270,7 @@ final class ReaderSettingsController: NSViewController {
 
         theme.segmentCount = ReaderSettings.Theme.allCases.count
         for (i, t) in ReaderSettings.Theme.allCases.enumerated() {
-            theme.setLabel(t.title, forSegment: i)
+            theme.setLabel(BrowserLocalization.text(t.title), forSegment: i)
             theme.setImage(Self.swatch(t), forSegment: i)
             theme.setImageScaling(.scaleNone, forSegment: i)
             theme.setWidth(66, forSegment: i)
@@ -288,7 +288,7 @@ final class ReaderSettingsController: NSViewController {
             stack.spacing = 6
             return stack
         }
-        let stack = NSStackView(views: [row("Font", font), row("Text Size", size), row("Width", width), row("Page", theme)])
+        let stack = NSStackView(views: [row(BrowserLocalization.text("Font"), font), row(BrowserLocalization.text("Text Size"), size), row(BrowserLocalization.text("Width"), width), row(BrowserLocalization.text("Page"), theme)])
         stack.orientation = .vertical
         stack.alignment = .leading
         stack.spacing = 14

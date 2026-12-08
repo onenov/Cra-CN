@@ -22,6 +22,11 @@ struct SettingsActions {
 }
 
 extension SettingsTab {
+    var displayTitle: String {
+        let label = title(fullName: NSFullUserName())
+        return self == .sync ? label : BrowserLocalization.text(label)
+    }
+
     /// The glyph over the tab's name. Arc draws its own; these are the SF Symbols closest to them.
     var symbol: String {
         switch self {
@@ -129,7 +134,7 @@ final class SettingsWindowController: NSWindowController {
     func debugSearch(_ query: String, pick: Int?) {
         nav.startSearch()
         nav.query = query
-        let found = SettingsSearch.results(for: query)
+        let found = SettingsSearch.results(for: query, localize: BrowserLocalization.text)
         CraLog.note("settings search: \"\(query)\" found \(found.count)" +
                     (found.first.map { ", first \($0.tab.rawValue) / \($0.title)" } ?? ""))
         if let pick, found.indices.contains(pick - 1) { nav.reveal(found[pick - 1]) }
@@ -151,7 +156,7 @@ final class SettingsWindowController: NSWindowController {
         // Opened from a full-screen window, Settings comes over it on that window's Space, as Arc's and Safari's
         // do, instead of macOS swiping back to a Desktop to show it; one shown before follows to the active Space (#431).
         window.collectionBehavior = [.fullScreenAuxiliary, .moveToActiveSpace]
-        let root = SettingsRoot(nav: nav, actions: actions) { [weak window] tab in window?.title = tab.title(fullName: NSFullUserName()) }
+        let root = SettingsRoot(nav: nav, actions: actions) { [weak window] tab in window?.title = tab.displayTitle }
             .environment(store).environment(bindings).environment(sync)
         let host = NSHostingController(rootView: root)
         host.sizingOptions = []
@@ -203,7 +208,7 @@ struct SettingsRoot: View {
         .environment(\.settingsHighlight, nav.highlight)
         // Arc's title, the tab's name, centred and dimmed in the title bar (the system's would sit beside the buttons).
         .overlay(alignment: .top) {
-            Text(nav.searching ? "Search Settings" : nav.tab.title(fullName: NSFullUserName()))
+            Text(nav.searching ? BrowserLocalization.text("Search Settings") : nav.tab.displayTitle)
                 .font(.system(size: 13, weight: .bold)).foregroundStyle(.secondary)
                 .frame(height: 28)
                 .allowsHitTesting(false)
@@ -240,7 +245,7 @@ struct SettingsRoot: View {
             // Performance is Cra's own, in no Arc tab: what the recorder saw, at the foot of Advanced.
             SettingsCardPane {
                 AdvancedPane(actions: actions).settingsNested()
-                SettingsHeader("Performance").padding(.top, 20)
+                SettingsHeader(BrowserLocalization.text("Performance")).padding(.top, 20)
                 PerformancePane(nav: nav, actions: actions).settingsNested()
             }
         case .privacy: PrivacyPane(actions: actions)
@@ -277,7 +282,7 @@ private struct SettingsTabButton: View {
                 Image(systemName: tab.symbol)
                     .font(.system(size: 19))
                     .frame(height: 24)
-                Text(tab.title(fullName: NSFullUserName())).font(.system(size: 12))
+                Text(tab.displayTitle).font(.system(size: 12))
             }
             .foregroundStyle(selected ? Color.settingsBlue : Color.secondary)
             .padding(.horizontal, 5.5)
@@ -294,7 +299,7 @@ private struct SettingsTabButton: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(tab.title(fullName: NSFullUserName()))
+        .accessibilityLabel(tab.displayTitle)
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
@@ -337,7 +342,7 @@ private struct SettingsSearchField: View {
 }
 
 extension SettingsNavigation {
-    var results: [SettingsEntry] { SettingsSearch.results(for: query) }
+    var results: [SettingsEntry] { SettingsSearch.results(for: query, localize: BrowserLocalization.text) }
     var selectedResult: SettingsEntry? {
         let r = results
         return r.indices.contains(selection) ? r[selection] : r.first
@@ -357,9 +362,9 @@ private struct SettingsSearchResults: View {
         let results = nav.results
         Group {
             if nav.query.trimmingCharacters(in: .whitespaces).isEmpty {
-                hint("Type what you’re looking for: a setting, a switch or a tab.")
+                hint(BrowserLocalization.text("Type what you’re looking for: a setting, a switch or a tab."))
             } else if results.isEmpty {
-                hint("No settings match “\(nav.query)”.")
+                hint(BrowserLocalization.format("No settings match “%1$@”.", nav.query))
             } else {
                 ScrollViewReader { proxy in
                     ScrollView(.vertical) {
@@ -401,10 +406,10 @@ private struct SettingsSearchRow: View {
                     .foregroundStyle(Color.settingsBlue)
                     .frame(width: 22, height: 18)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(entry.title).font(.system(size: 13))
+                    Text(BrowserLocalization.text(entry.title)).font(.system(size: 13))
                     Text(place).font(.system(size: 11)).foregroundStyle(.secondary)
                     if !entry.detail.isEmpty {
-                        Text(entry.detail).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(2)
+                        Text(localizedSettingDetail(entry)).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(2)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -421,7 +426,20 @@ private struct SettingsSearchRow: View {
 
     /// "Links ▸ Peek": the tab, and the section when there is one.
     private var place: String {
-        let tab = entry.tab.title(fullName: NSFullUserName())
-        return entry.section.isEmpty ? tab : "\(tab) ▸ \(entry.section)"
+        let tab = entry.tab.displayTitle
+        return entry.section.isEmpty ? tab : "\(tab) ▸ \(BrowserLocalization.text(entry.section))"
+    }
+}
+
+
+@MainActor
+private func localizedSettingDetail(_ entry: SettingsEntry) -> String {
+    switch entry.title {
+    case "Show suggestions under the toolbar’s address":
+        return BrowserLocalization.format(entry.detail, KeyBindingRegistry.shared.action("editURL")?.primary?.display ?? "⌘L")
+    case "Show the Reader button":
+        return BrowserLocalization.format(entry.detail, KeyBindingRegistry.shared.action("readerMode")?.primary?.display ?? "⌥⌘R")
+    default:
+        return BrowserLocalization.text(entry.detail)
     }
 }

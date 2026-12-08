@@ -302,7 +302,7 @@ private final class TabHoverCardPanel: NSPanel {
         let size = TabHoverCardMetrics.buttonSize
         for (slot, x) in zip(slots, TabHoverCard.slotCenters(count: slots.count, width: w)) {
             let b = SidebarGlyphButton(symbol: slot.symbol, size: size, iconSize: TabHoverCardMetrics.glyphSize, weight: .regular,
-                                       help: slot.help, colors: colors) { press(slot.kind) }
+                                       help: BrowserLocalization.text(slot.help), colors: colors) { press(slot.kind) }
             b.takesFirstClick = true
             b.enabled = slot.enabled
             b.tint = Self.color(slot.enabled ? tones.glyph : tones.glyphOff)

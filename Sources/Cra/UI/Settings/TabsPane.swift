@@ -12,7 +12,7 @@ struct TabsPane: View {
         @Bindable var store = store
         SettingsCardPane {
             // #305: onboarding's "Choose where the address bar goes". Arc keeps it in View ▸ Show Toolbar.
-            SettingsHeader("Address bar")
+            SettingsHeader(BrowserLocalization.text("Address bar"))
             SettingsFeatureCard {
                 HStack(spacing: 12) {
                     ForEach(AddressBarPlacement.allCases, id: \.self) { placement in
@@ -23,36 +23,36 @@ struct TabsPane: View {
                 .padding(.bottom, 8)
                 .frame(maxWidth: .infinity)
             }
-            SettingsFootnote("\(KeyBindingRegistry.shared.action("toggleToolbar")?.primary?.display ?? "⇧⌘D") in any window, or the View menu’s Show Toolbar, switches it too.")
+            SettingsFootnote(BrowserLocalization.format("%1$@ in any window, or the View menu’s Show Toolbar, switches it too.", "\(KeyBindingRegistry.shared.action("toggleToolbar")?.primary?.display ?? "⇧⌘D")"))
             SettingsFeatureCard {
                 // GitHub #344, not in Arc: Arc's address opens its address panel on a click (#663).
                 // It applies to the toolbar's address as well (Discord #help, 25 Nov).
-                SettingsToggleRow("Edit the address in place",
-                                  detail: "Clicking the address, at the top of the sidebar or in the toolbar, lets you edit it right there instead of opening the command bar. \(KeyBindingRegistry.shared.action("editURL")?.primary?.display ?? "⌘L") still opens the command bar.",
+                SettingsToggleRow(BrowserLocalization.text("Edit the address in place"),
+                                  detail: BrowserLocalization.format("Clicking the address, at the top of the sidebar or in the toolbar, lets you edit it right there instead of opening the command bar. %1$@ still opens the command bar.", "\(KeyBindingRegistry.shared.action("editURL")?.primary?.display ?? "⌘L")"),
                                   isOn: $store.settings.editAddressInPlace)
                 SettingsCardDivider()
                 // Not in Arc (Zen's and Chrome's address bar; asked on X, Victor 5 Dec 2026): Arc opens the centred bar
                 // from the toolbar's address on ordinary sites (ToolbarAddressPanel).
-                SettingsToggleRow("Show suggestions under the toolbar’s address",
-                                  detail: "With the toolbar on, clicking its address or pressing \(KeyBindingRegistry.shared.action("editURL")?.primary?.display ?? "⌘L") edits the address right where it is, with suggestions dropping down under it. Off, as in Arc, the command bar opens in the middle of the window.",
+                SettingsToggleRow(BrowserLocalization.text("Show suggestions under the toolbar’s address"),
+                                  detail: BrowserLocalization.format("With the toolbar on, clicking its address or pressing %1$@ edits the address right where it is, with suggestions dropping down under it. Off, as in Arc, the command bar opens in the middle of the window.", KeyBindingRegistry.shared.action("editURL")?.primary?.display ?? "⌘L"),
                                   isOn: $store.settings.suggestionsUnderToolbarAddress)
                 SettingsCardDivider()
                 // Not in Arc, which has no Reader on the Mac (#1253): the button is off until asked for.
-                SettingsToggleRow("Show the Reader button",
-                                  detail: "On a page with an article, a Reader button sits in the toolbar after the Extensions button, and in the sidebar’s address field. \(KeyBindingRegistry.shared.action("readerMode")?.primary?.display ?? "⌥⌘R") and View ▸ Show Reader open Reader either way.",
+                SettingsToggleRow(BrowserLocalization.text("Show the Reader button"),
+                                  detail: BrowserLocalization.format("On a page with an article, a Reader button sits in the toolbar after the Extensions button, and in the sidebar’s address field. %1$@ and View ▸ Show Reader open Reader either way.", KeyBindingRegistry.shared.action("readerMode")?.primary?.display ?? "⌥⌘R"),
                                   isOn: $store.settings.showReaderButton)
             }
             .padding(.top, 12)
 
             // Settings that change how Cra looks carry a picture of the change.
-            SettingsHeader("Sidebar").padding(.top, 20)
+            SettingsHeader(BrowserLocalization.text("Sidebar")).padding(.top, 20)
             SettingsFeatureCard {
-                SettingsSwitchRow("New tabs at the top",
-                                  detail: "A new tab goes above your other tabs instead of below them.",
+                SettingsSwitchRow(BrowserLocalization.text("New tabs at the top"),
+                                  detail: BrowserLocalization.text("A new tab goes above your other tabs instead of below them."),
                                   isOn: $store.settings.newTabsAtTop) { SettingsArt.newTabsAtTop }
                 SettingsCardDivider()
-                SettingsSwitchRow("New Tab button above tabs",
-                                  detail: "The + New Tab row sits at the top of the tab list, where you can always reach it.",
+                SettingsSwitchRow(BrowserLocalization.text("New Tab button above tabs"),
+                                  detail: BrowserLocalization.text("The + New Tab row sits at the top of the tab list, where you can always reach it."),
                                   isOn: $store.settings.newTabButtonAtTop) { SettingsArt.newTabButtonAtTop }
                 SettingsCardDivider()
                 // Discussions #637 and SherpaScott on Discord, not in Arc: the sidebar's rows and their titles (TabSize).
@@ -85,26 +85,26 @@ struct TabsPane: View {
                 SettingsCardDivider()
                 // GitHub #971, not in Arc (Dia has it): open folders on cards (SidebarFolderCards).
                 SettingsSwitchRow("Open folders on cards",
-                                  detail: "An open folder and its tabs sit on a rounded card, as in Dia, so you can see where the folder ends. A folder open inside it gets a card of its own. A Tidy Tabs group sits on a card too, and opens and closes as a folder does. A folder’s or group’s name has a chevron after it, and a closed one is a plain row. A folder or group takes one of eight colors, or a color of its own, from the top of its menu.",
+                                  detail: BrowserLocalization.text("An open folder and its tabs sit on a rounded card, as in Dia, so you can see where the folder ends. A folder open inside it gets a card of its own. A Tidy Tabs group sits on a card too, and opens and closes as a folder does. A folder’s or group’s name has a chevron after it, and a closed one is a plain row. A folder or group takes one of eight colors, or a color of its own, from the top of its menu."),
                                   isOn: $store.settings.folderCards) { SettingsArt.folderCards }
                 SettingsCardDivider()
                 // Discussion #1031, not in Arc: Arc keeps only the open tab of a closed folder in sight (FolderPeek.shown).
-                SettingsSwitchRow("Show loaded tabs in closed folders",
-                                  detail: "A closed folder or Tidy Tabs group keeps every tab whose page is loaded in sight under it, not only the tab you’re on. A tab put to sleep to free memory goes back inside. Off, as in Arc, a closed folder shows only the tab you’re on.",
+                SettingsSwitchRow(BrowserLocalization.text("Show loaded tabs in closed folders"),
+                                  detail: BrowserLocalization.text("A closed folder or Tidy Tabs group keeps every tab whose page is loaded in sight under it, not only the tab you’re on. A tab put to sleep to free memory goes back inside. Off, as in Arc, a closed folder shows only the tab you’re on."),
                                   isOn: $store.settings.showLoadedTabsInClosedFolders) { SettingsArt.loadedTabsInClosedFolders }
                 SettingsCardDivider()
                 // Not in Arc (Dia has it): a card beside a resting tab (TabHoverCard).
-                SettingsSwitchRow("Tab card on hover",
-                                  detail: "Rest the pointer on a tab, and a card beside the sidebar shows its full name with buttons to pin it, add it to Favorites and open it in Split View, as in Dia. With Ask on Page on, a fourth asks about the page.",
+                SettingsSwitchRow(BrowserLocalization.text("Tab card on hover"),
+                                  detail: BrowserLocalization.text("Rest the pointer on a tab, and a card beside the sidebar shows its full name with buttons to pin it, add it to Favorites and open it in Split View, as in Dia. With Ask on Page on, a fourth asks about the page."),
                                   isOn: $store.settings.tabHoverCard) { SettingsArt.tabHoverCard }
                 // Discussion #915, not in Arc: emoji, Replace Folder and Apple Intelligence's suggestions in a folder's
                 // Change Icon… (FolderIconLook, FolderIconSuggestion).
-                SettingsSwitchRow("More folder icons",
-                                  detail: "A folder’s Change Icon… offers emoji too, and its icon can take the folder’s place instead of sitting inside it. With Apple Intelligence on, it suggests symbols that fit the folder’s name and tabs.",
+                SettingsSwitchRow(BrowserLocalization.text("More folder icons"),
+                                  detail: BrowserLocalization.text("A folder’s Change Icon… offers emoji too, and its icon can take the folder’s place instead of sitting inside it. With Apple Intelligence on, it suggests symbols that fit the folder’s name and tabs."),
                                   isOn: $store.settings.moreFolderIcons) { SettingsArt.moreFolderIcons }
                 SettingsCardDivider()
-                SettingsSwitchRow("Colorful favorite outline",
-                                  detail: "The open favorite’s rim follows every color in its logo, around the tile, instead of its main color.",
+                SettingsSwitchRow(BrowserLocalization.text("Colorful favorite outline"),
+                                  detail: BrowserLocalization.text("The open favorite’s rim follows every color in its logo, around the tile, instead of its main color."),
                                   isOn: $store.settings.favoriteLogoOutline) { SettingsArt.favoriteLogoOutline }
                 SettingsCardDivider()
                 // Not in Arc (SherpaScott on Discord): no space header at the top of the tabs (SpaceHeaderVisibility).
@@ -114,29 +114,29 @@ struct TabsPane: View {
                 SettingsCardDivider()
                 // Arc's single-space mode ("Hide Space Header" on the space's menu), for people who
                 // don't use spaces.
-                SettingsSwitchRow("Space header with one space",
-                                  detail: "Show the space’s name at the top and its icon at the bottom of the sidebar, even while you have only one space.",
+                SettingsSwitchRow(BrowserLocalization.text("Space header with one space"),
+                                  detail: BrowserLocalization.text("Show the space’s name at the top and its icon at the bottom of the sidebar, even while you have only one space."),
                                   isOn: $store.settings.showSpaceHeaderOnSingleSpace) { SettingsArt.spaceHeader }
                 SettingsCardDivider()
                 // GitHub #1229, not in Arc (Zen's): Arc's hidden sidebar waits 0.1 s at the edge (FloatingSidebarGeometry.revealWait).
-                SettingsToggleRow("Show the hidden sidebar without waiting",
-                                  detail: "With the sidebar hidden, it slides out as soon as the pointer reaches the window’s edge. Off, as in Arc, it waits a tenth of a second there, so brushing past the edge doesn’t bring it out.",
+                SettingsToggleRow(BrowserLocalization.text("Show the hidden sidebar without waiting"),
+                                  detail: BrowserLocalization.text("With the sidebar hidden, it slides out as soon as the pointer reaches the window’s edge. Off, as in Arc, it waits a tenth of a second there, so brushing past the edge doesn’t bring it out."),
                                   isOn: $store.settings.revealHiddenSidebarAtOnce)
                 SettingsCardDivider()
                 // GitHub #464, not in Arc: the window's layout in a mirror (SidebarSide).
-                SettingsSwitchRow("Sidebar on the right",
-                                  detail: "The sidebar, with the window’s close, minimize and zoom buttons, sits on the right of the window. Hidden, it slides in from the right edge.",
+                SettingsSwitchRow(BrowserLocalization.text("Sidebar on the right"),
+                                  detail: BrowserLocalization.text("The sidebar, with the window’s close, minimize and zoom buttons, sits on the right of the window. Hidden, it slides in from the right edge."),
                                   isOn: Binding(get: { store.settings.sidebarSide == .right },
                                                 set: { store.settings.sidebarSide = $0 ? .right : .left })) { SettingsArt.sidebarOnRight }
                 SettingsCardDivider()
                 // Ideas #366, not in Arc: the space's colours thin over a glass (SidebarGlass).
-                SettingsSwitchRow("Translucent sidebar",
+                SettingsSwitchRow(BrowserLocalization.text("Translucent sidebar"),
                                   detail: "The sidebar and the window around your pages turn to glass, so what’s behind the window shows through, darkened on a dark theme. The floating sidebar lets the page under it show through, and the now-playing player turns to glass with it.",
                                   isOn: $store.settings.translucentSidebar) { SettingsArt.translucentSidebar }
                 SettingsCardDivider()
                 // GitHub #1277, not in Arc: opt out of the line drawn by default for #1219.
-                SettingsSwitchRow("Floating sidebar outline",
-                                  detail: "Draw a thin white line just inside the floating sidebar’s rounded edge in dark mode, as in Arc. Off, the dark panel has no line around it.",
+                SettingsSwitchRow(BrowserLocalization.text("Floating sidebar outline"),
+                                  detail: BrowserLocalization.text("Draw a thin white line just inside the floating sidebar’s rounded edge in dark mode, as in Arc. Off, the dark panel has no line around it."),
                                   isOn: $store.settings.floatingSidebarOutline) { SettingsArt.floatingSidebarOutline }
                 SettingsCardDivider()
                 // GitHub #1317, not in Arc: the now-playing player turned off (SidebarPlayerCards).
@@ -145,7 +145,7 @@ struct TabsPane: View {
                                   isOn: $store.settings.sidebarPlayer) { SettingsArt.sidebarPlayer }
                 SettingsCardDivider()
                 // Ideas #366, not in Arc: the now-playing cards in the sidebar's colour (NowPlayingTint).
-                SettingsSwitchRow("Player in the space’s colour",
+                SettingsSwitchRow(BrowserLocalization.text("Player in the space’s colour"),
                                   detail: "The now-playing player at the bottom of the sidebar takes your space’s colour, like a selected tab, instead of Arc’s white or black. With a translucent sidebar it is glass either way.",
                                   isOn: Binding(get: { store.settings.nowPlayingTint == .theme },
                                                 set: { store.settings.nowPlayingTint = $0 ? .theme : .arc })) { SettingsArt.nowPlayingTint }
@@ -157,33 +157,33 @@ struct TabsPane: View {
                                                 set: { store.settings.nowPlayingStyle = $0 ? .island : .arc })) { SettingsArt.nowPlayingIsland }
                 SettingsCardDivider()
                 // Not in Arc: Arc 1.176.0 ignores a click on the page beside the open Library (LibraryClickBeside).
-                SettingsToggleRow("Click beside the Library closes it",
-                                  detail: "With the Library open, a click on the page beside it closes the Library, as its back arrow does, and you can type in the page. The click goes no further, so a link under it doesn’t open.",
+                SettingsToggleRow(BrowserLocalization.text("Click beside the Library closes it"),
+                                  detail: BrowserLocalization.text("With the Library open, a click on the page beside it closes the Library, as its back arrow does, and you can type in the page. The click goes no further, so a link under it doesn’t open."),
                                   isOn: $store.settings.libraryClickBesideCloses)
                     .settingsTextColumn()
             }
 
-            SettingsHeader("Pages").padding(.top, 20)
+            SettingsHeader(BrowserLocalization.text("Pages")).padding(.top, 20)
             SettingsFeatureCard {
                 // Ideas #366, not in Arc: the room round the pages (PageMargin); Edge to edge is its zero.
-                SettingsFeatureRow("Margin",
-                                   detail: "How much room is left around your pages, from 1 pt to Arc’s 10 pt. Edge to edge takes it away.",
+                SettingsFeatureRow(BrowserLocalization.text("Margin"),
+                                   detail: BrowserLocalization.text("How much room is left around your pages, from 1 pt to Arc’s 10 pt. Edge to edge takes it away."),
                                    picture: { SettingsArt.pageMargin(store.settings.pageMargin) },
                                    trailing: { SettingsMarginSlider(margin: $store.settings.pageMargin, enabled: !store.settings.edgeToEdgeContent) })
                 SettingsCardDivider()
-                SettingsSwitchRow("Edge to edge",
-                                  detail: "Pages fill the window, with no margin around them and square corners, unless Rounded corners is on.",
+                SettingsSwitchRow(BrowserLocalization.text("Edge to edge"),
+                                  detail: BrowserLocalization.text("Pages fill the window, with no margin around them and square corners, unless Rounded corners is on."),
                                   isOn: $store.settings.edgeToEdgeContent) { SettingsArt.edgeToEdge }
                 SettingsCardDivider()
                 // Ideas #582, not in Arc: edge to edge keeps the round (CardFill.cornerRadius).
-                SettingsSwitchRow("Rounded corners",
-                                  detail: "Edge to edge, pages keep rounded corners, still with no margin or shadow around them. In a split every page is rounded.",
+                SettingsSwitchRow(BrowserLocalization.text("Rounded corners"),
+                                  detail: BrowserLocalization.text("Edge to edge, pages keep rounded corners, still with no margin or shadow around them. In a split every page is rounded."),
                                   isOn: $store.settings.edgeToEdgeRoundedCorners,
                                   enabled: store.settings.edgeToEdgeContent) { SettingsArt.edgeToEdgeRounded }
                 SettingsCardDivider()
                 // Not in Arc (#404): the toolbar floats over the page (ToolbarAutoHide).
-                SettingsSwitchRow("Hide the toolbar until you need it",
-                                  detail: "The page takes the toolbar’s room. Move the pointer to the top of the page and the toolbar slides in over it.",
+                SettingsSwitchRow(BrowserLocalization.text("Hide the toolbar until you need it"),
+                                  detail: BrowserLocalization.text("The page takes the toolbar’s room. Move the pointer to the top of the page and the toolbar slides in over it."),
                                   isOn: $store.settings.autoHideToolbar,
                                   enabled: store.settings.addressBarPlacement == .toolbar) { SettingsArt.autoHideToolbar }
                 SettingsCardDivider()
@@ -193,16 +193,16 @@ struct TabsPane: View {
                                   isOn: $store.settings.darkenWebsites) { SettingsArt.darkWebsites }
             }
 
-            SettingsHeader("Tabs and Favorites").padding(.top, 20)
+            SettingsHeader(BrowserLocalization.text("Tabs and Favorites")).padding(.top, 20)
             SettingsFeatureCard {
                 // #154: Arc's favorites, one set per profile.
-                SettingsToggleRow("Share Favorites across Spaces",
-                                  detail: "Spaces on the same profile show the same Favorites, as in Arc. Turning it on combines their Favorites; turning it off gives each Space its own copy.",
+                SettingsToggleRow(BrowserLocalization.text("Share Favorites across Spaces"),
+                                  detail: BrowserLocalization.text("Spaces on the same profile show the same Favorites, as in Arc. Turning it on combines their Favorites; turning it off gives each Space its own copy."),
                                   isOn: Binding(get: { store.settings.sharedFavorites }, set: { store.setFavoritesShared($0) }))
                 SettingsCardDivider()
                 // GitHub #601, not in Arc: Arc's ⇧⌘T switches to the space of the tab closed last.
-                SettingsToggleRow("Reopen tabs from this Space only",
-                                  detail: "Restore Last Closed Tab (⇧⌘T) brings back the tab you closed last in the Space you’re in, instead of switching to another Space.",
+                SettingsToggleRow(BrowserLocalization.text("Reopen tabs from this Space only"),
+                                  detail: BrowserLocalization.text("Restore Last Closed Tab (⇧⌘T) brings back the tab you closed last in the Space you’re in, instead of switching to another Space."),
                                   isOn: $store.settings.reopenClosedTabCurrentSpaceOnly)
                 SettingsCardDivider()
                 // Not in Arc: Arc's ⇧⌘T and ⌘Z select whatever they bring back (ReopenClosedTab.Decision.selects).
@@ -221,39 +221,39 @@ struct TabsPane: View {
                                   isOn: $store.settings.fadeUnloadedPinnedTabs)
                 SettingsCardDivider()
                 // Not in Arc (asked on X, Victor 5 Dec 2026): the same fade for Today's tabs (UnloadedTabFade).
-                SettingsToggleRow("Fade Today tabs that aren’t loaded",
-                                  detail: "A tab in Today whose page isn’t open, because it hasn’t loaded since you opened Cra or was put to sleep to free memory, shows its icon and name faded. It loads when you open it. Off, as in Arc, every tab in Today looks the same.",
+                SettingsToggleRow(BrowserLocalization.text("Fade Today tabs that aren’t loaded"),
+                                  detail: BrowserLocalization.text("A tab in Today whose page isn’t open, because it hasn’t loaded since you opened Cra or was put to sleep to free memory, shows its icon and name faded. It loads when you open it. Off, as in Arc, every tab in Today looks the same."),
                                   isOn: $store.settings.fadeUnloadedTodayTabs)
                 SettingsCardDivider()
                 // Not in Arc (Zen's; asked on X, Victor 5 Dec 2026): Arc keeps each pinned tab where it was (PinnedLaunchReset).
-                SettingsToggleRow("Reset pinned tabs when Cra opens",
-                                  detail: "Every pinned tab and Favorite starts on its pinned page each time you open Cra, wherever you had browsed to in it. Off, as in Arc, each opens on the page you left it on.",
+                SettingsToggleRow(BrowserLocalization.text("Reset pinned tabs when Cra opens"),
+                                  detail: BrowserLocalization.text("Every pinned tab and Favorite starts on its pinned page each time you open Cra, wherever you had browsed to in it. Off, as in Arc, each opens on the page you left it on."),
                                   isOn: $store.settings.resetPinnedTabsOnLaunch)
                 SettingsCardDivider()
                 // Not in Arc (asked by a Zen user, GitHub #1283): Arc loads a pinned tab when it's first opened (PinnedLaunchLoad).
-                SettingsToggleRow("Load pinned tabs when Cra opens",
-                                  detail: "Every pinned tab and Favorite loads in the background as soon as you open Cra, so its page is ready when you go to it. Off, as in Arc, each loads the first time you open it.",
+                SettingsToggleRow(BrowserLocalization.text("Load pinned tabs when Cra opens"),
+                                  detail: BrowserLocalization.text("Every pinned tab and Favorite loads in the background as soon as you open Cra, so its page is ready when you go to it. Off, as in Arc, each loads the first time you open it."),
                                   isOn: $store.settings.loadPinnedTabsOnLaunch)
             }
 
-            SettingsHeader("Memory").padding(.top, 20)
+            SettingsHeader(BrowserLocalization.text("Memory")).padding(.top, 20)
             SettingsFeatureCard {
                 // Tab sleeping (GitHub #153): Arc's 4 hours and nothing more unless you ask.
-                SettingsToggleRow("Free memory from unused tabs",
-                                  detail: "A tab you haven’t used for a while is forced out of memory and reloads when you open it.",
+                SettingsToggleRow(BrowserLocalization.text("Free memory from unused tabs"),
+                                  detail: BrowserLocalization.text("A tab you haven’t used for a while is forced out of memory and reloads when you open it."),
                                   isOn: $store.settings.tabSleepTimerEnabled) {
-                    SettingsInlinePicker(label: "After", selection: $store.settings.tabSleepAfter, enabled: store.settings.tabSleepTimerEnabled) {
-                        ForEach(TabSleepThreshold.allCases) { Text($0.label).tag($0) }
+                    SettingsInlinePicker(label: BrowserLocalization.text("After"), selection: $store.settings.tabSleepAfter, enabled: store.settings.tabSleepTimerEnabled) {
+                        ForEach(TabSleepThreshold.allCases) { Text(BrowserLocalization.text($0.label)).tag($0) }
                     }
                 }
                 SettingsCardDivider()
-                SettingsToggleRow("Free memory when the Mac runs short",
-                                  detail: "While macOS is short of memory, the tabs hidden longest are forced out of it, a few at a time.",
+                SettingsToggleRow(BrowserLocalization.text("Free memory when the Mac runs short"),
+                                  detail: BrowserLocalization.text("While macOS is short of memory, the tabs hidden longest are forced out of it, a few at a time."),
                                   isOn: $store.settings.tabSleepOnMemoryPressure)
                 SettingsCardDivider()
                 // #458: Arc's (and Chrome's) list at arc://settings/performance.
-                SettingsPlainRow("Always keep these sites active", detail: keepActiveDetail) {
-                    Button("Sites…") { showsKeepActiveSites = true }
+                SettingsPlainRow(BrowserLocalization.text("Always keep these sites active"), detail: keepActiveDetail) {
+                    Button(BrowserLocalization.text("Sites…")) { showsKeepActiveSites = true }
                 }
             }
             SettingsFootnote(tabSleepNote)
@@ -264,7 +264,7 @@ struct TabsPane: View {
     }
 
     private var keepActiveDetail: String {
-        let lead = "Tabs on these sites stay in memory and keep running, however long they’re hidden."
+        let lead = BrowserLocalization.text("Tabs on these sites stay in memory and keep running, however long they’re hidden.")
         switch store.settings.keepActiveSites.count {
         case 0: return lead
         case 1: return lead + " 1 site listed."
@@ -275,7 +275,7 @@ struct TabsPane: View {
     /// Says which tabs stay in memory, before the user finds out.
     private var tabSleepNote: String {
         let s = store.settings
-        var note = "Tabs playing sound, recording or holding text you typed stay in memory."
+        var note = BrowserLocalization.text("Tabs playing sound, recording or holding text you typed stay in memory.")
         if s.tabSleepTimerEnabled, TabSleepPolicy.timer(s.tabSleepAfter).keepsRecentTabs {
             note += s.tabSleepOnMemoryPressure ? " So do the 10 tabs you used last, unless the Mac is short of memory." : " So do the 10 tabs you used last."
         }
@@ -310,7 +310,7 @@ private struct AddressBarTile: View {
         .contentShape(Rectangle())
         .onTapGesture { withAnimation(.easeOut(duration: 0.15)) { selection = placement } }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(placement.title): the address bar \(placement.detail.lowercased())")
+        .accessibilityLabel(BrowserLocalization.format("%1$@: the address bar %2$@", "\(placement.title)", "\(placement.detail.lowercased())"))
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
         .accessibilityAction { selection = placement }
     }

@@ -144,7 +144,7 @@ extension MainWindowController {
 
     /// Shows a Capture toast on the Little Window when Capture originated there, else on this window (#835).
     func showCaptureToast(_ text: String, in peek: LittleWindowController?) {
-        if let peek { peek.showToast(text) } else { showToast(text) }
+        if let peek { peek.showToast(BrowserLocalization.text(text)) } else { showToast(BrowserLocalization.text(text)) }
     }
 
     /// The focused page on screen, whether its view is embedded in the card or in its own window.

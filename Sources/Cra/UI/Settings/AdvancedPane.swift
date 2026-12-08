@@ -20,63 +20,63 @@ struct AdvancedPane: View {
             // Arc's Advanced (Arc 1.172.2, GitHub #372): three cards of switches on coloured tiles, then buttons.
             // Its Shared Quotes switch isn't in Cra (the links it makes are arc.net's).
             SettingsCard {
-                SettingsTileRow("Play Cra sound effects", symbol: "speaker.wave.2.fill", tile: .blue, isOn: $store.settings.soundEffects)
+                SettingsTileRow(BrowserLocalization.text("Play Cra sound effects"), symbol: "speaker.wave.2.fill", tile: .blue, isOn: $store.settings.soundEffects)
                 SettingsCardDivider()
-                SettingsTileRow("Haptic feedback when reordering tabs", symbol: "hand.tap.fill", tile: .blue, isOn: $store.settings.hapticFeedbackOnReorder)
+                SettingsTileRow(BrowserLocalization.text("Haptic feedback when reordering tabs"), symbol: "hand.tap.fill", tile: .blue, isOn: $store.settings.hapticFeedbackOnReorder)
                 SettingsCardDivider()
                 // GitHub #1003, not in Arc: off, a sideways swipe or wheel over the sidebar (a Magic Mouse's drift) switches nothing.
-                SettingsTileRow("Swipe between spaces in the sidebar", symbol: "hand.draw.fill", tile: .blue, isOn: $store.settings.swipeBetweenSpaces)
+                SettingsTileRow(BrowserLocalization.text("Swipe between spaces in the sidebar"), symbol: "hand.draw.fill", tile: .blue, isOn: $store.settings.swipeBetweenSpaces)
             }
             SettingsCard {
-                SettingsTileRow("When opening Cra, restore windows from previous session", symbol: "macwindow", tile: .green, isOn: $store.settings.restoreWindows)
+                SettingsTileRow(BrowserLocalization.text("When opening Cra, restore windows from previous session"), symbol: "macwindow", tile: .green, isOn: $store.settings.restoreWindows)
                 SettingsCardDivider()
-                SettingsTileRow("Allow window dragging from the top of webpages", symbol: "rectangle.topthird.inset.filled", tile: .green, isOn: $store.settings.pageTopWindowDrag)
+                SettingsTileRow(BrowserLocalization.text("Allow window dragging from the top of webpages"), symbol: "rectangle.topthird.inset.filled", tile: .green, isOn: $store.settings.pageTopWindowDrag)
                 SettingsCardDivider()
-                SettingsTileRow("Show full URL when Toolbar is enabled", symbol: "ellipsis.rectangle", tile: .red, isOn: $store.settings.toolbarShowsFullURL)
+                SettingsTileRow(BrowserLocalization.text("Show full URL when Toolbar is enabled"), symbol: "ellipsis.rectangle", tile: .red, isOn: $store.settings.toolbarShowsFullURL)
             }
             .padding(.top, 9)
             SettingsCard {
-                SettingsTileRow("Enable Picture in Picture when you leave a video tab", symbol: "play.square", tile: .purple, isOn: $store.settings.autoPictureInPicture)
+                SettingsTileRow(BrowserLocalization.text("Enable Picture in Picture when you leave a video tab"), symbol: "play.square", tile: .purple, isOn: $store.settings.autoPictureInPicture)
                 // GitHub #1044, not in Arc: the video follows you to another space too.
                 if store.settings.autoPictureInPicture {
                     SettingsCardDivider()
-                    SettingsTileRow("Also when you switch to another space", symbol: "square.stack", tile: .purple,
+                    SettingsTileRow(BrowserLocalization.text("Also when you switch to another space"), symbol: "square.stack", tile: .purple,
                                     isOn: $store.settings.autoPictureInPictureOnSpaceSwitch)
                 }
                 SettingsCardDivider()
-                SettingsTileRow("Allow websites to get your theme data", symbol: "paintpalette.fill", tile: .purple, isOn: $store.settings.shareThemeWithWebsites)
+                SettingsTileRow(BrowserLocalization.text("Allow websites to get your theme data"), symbol: "paintpalette.fill", tile: .purple, isOn: $store.settings.shareThemeWithWebsites)
                 SettingsCardDivider()
-                SettingsTileRow("Enable Boosts on websites you visit", symbol: "paintbrush.fill", tile: .purple, isOn: $store.settings.boostsEnabled)
+                SettingsTileRow(BrowserLocalization.text("Enable Boosts on websites you visit"), symbol: "paintbrush.fill", tile: .purple, isOn: $store.settings.boostsEnabled)
             }
             .padding(.top, 9)
             HStack(spacing: 16) {
-                Button("More Settings…") { actions.openURL("chrome://settings") }
+                Button(BrowserLocalization.text("More Settings…")) { actions.openURL("chrome://settings") }
                 ResetTranslatedSitesButton(reset: actions.resetTranslatedSitePrompts)
                 Spacer(minLength: 0)
                 // Arc 1.176's Export Data, at the row's trailing edge (GitHub #1200).
-                Button("Export Data") { SidebarExport.runDataExport(store, in: NSApp.keyWindow) }
+                Button(BrowserLocalization.text("Export Data")) { SidebarExport.runDataExport(store, in: NSApp.keyWindow) }
             }
             .padding(.top, 14)
 
-            SettingsHeader("Cra").padding(.top, 20)
+            SettingsHeader(BrowserLocalization.text("Cra")).padding(.top, 20)
             SettingsFeatureCard {
                 // The switch is Arc's General ▸ "Automatically update my Arc".
-                SettingsPlainRow("Updates",
-                                 detail: "Cra downloads new versions in the background and installs them the next time it opens (General).",
+                SettingsPlainRow(BrowserLocalization.text("Updates"),
+                                 detail: BrowserLocalization.text("Cra downloads new versions in the background and installs them the next time it opens (General)."),
                                  trailing: { EmptyView() }) {
                     HStack(spacing: 8) {
-                        Button("Check for Updates…") { updater.checkForUpdates(nil) }
+                        Button(BrowserLocalization.text("Check for Updates…")) { updater.checkForUpdates(nil) }
                             .disabled(!updater.isAvailable)
                         Text(updater.lastCheckSummary).foregroundStyle(.secondary)
                     }
                 }
                 SettingsCardDivider()
                 // GitHub #476, not in Arc: a version that breaks something stays on New until it's fixed.
-                SettingsPlainRow("Update channel",
-                                 detail: "New gets each version of Cra the day it comes out. Stable gets a version once it has held up on New.",
+                SettingsPlainRow(BrowserLocalization.text("Update channel"),
+                                 detail: BrowserLocalization.text("New gets each version of Cra the day it comes out. Stable gets a version once it has held up on New."),
                                  trailing: {
-                                     Picker("Update channel", selection: $updater.channel) {
-                                         ForEach(UpdateChannel.allCases, id: \.self) { Text($0.title).tag($0) }
+                                     Picker(BrowserLocalization.text("Update channel"), selection: $updater.channel) {
+                                         ForEach(UpdateChannel.allCases, id: \.self) { Text($0 == .stable ? BrowserLocalization.text("Stable channel") : BrowserLocalization.text("New channel")).tag($0) }
                                      }
                                      .labelsHidden().fixedSize()
                                      .disabled(!updater.isAvailable)
@@ -84,40 +84,40 @@ struct AdvancedPane: View {
                     // Sparkle never installs an older version: going back to Stable now is a download.
                     if let stable = updater.olderStable, let diskImage = stable.diskImageURL {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("Stable is Cra \(stable.version). This Mac stays on Cra \(Self.version) until Stable passes it, or you can install Stable now.")
+                            Text(BrowserLocalization.format("Stable is Cra %1$@. This Mac stays on Cra %2$@ until Stable passes it, or you can install Stable now.", "\(stable.version)", "\(Self.version)"))
                                 .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                            Button("Download Cra \(stable.version)") { actions.openURL(diskImage) }
+                            Button(BrowserLocalization.format("Download Cra %1$@", "\(stable.version)")) { actions.openURL(diskImage) }
                         }
                     }
                 }
                 .onAppear { updater.lookUpStable() }
                 SettingsCardDivider()
-                SettingsToggleRow("Chrome engine for pages",
-                                  detail: "Pages run on Chromium, with Chrome extensions and Chrome DevTools. Takes effect when Cra restarts.",
+                SettingsToggleRow(BrowserLocalization.text("Chrome engine for pages"),
+                                  detail: BrowserLocalization.text("Pages run on Chromium, with Chrome extensions and Chrome DevTools. Takes effect when Cra restarts."),
                                   isOn: $store.settings.chromeEngine)
                 SettingsCardDivider()
                 // GitHub #1203, not in Arc: Chromium or Safari's engine for any site, set in its Site Control Center.
-                SettingsPlainRow("Sites with their own engine",
-                                 detail: "Sites you set to Safari’s engine, or back to Chromium, from their site controls or the command bar. Safari’s engine has no Chrome extensions.",
-                                 trailing: { Button("Sites…") { showsSiteEngines = true } })
+                SettingsPlainRow(BrowserLocalization.text("Sites with their own engine"),
+                                 detail: BrowserLocalization.text("Sites you set to Safari’s engine, or back to Chromium, from their site controls or the command bar. Safari’s engine has no Chrome extensions."),
+                                 trailing: { Button(BrowserLocalization.text("Sites…")) { showsSiteEngines = true } })
                 SettingsCardDivider()
                 // GitHub #1068, not in Arc: the see-through window's shadow kept macOS redrawing an idle window on some Macs.
-                SettingsPlainRow("Power saving mode",
-                                 detail: "See-through windows go without their shadow, so macOS doesn’t keep redrawing an idle window. On some Macs that saves a few watts. The window loses its outline against what’s behind it. On battery keeps the shadow while the Mac is plugged in.",
+                SettingsPlainRow(BrowserLocalization.text("Power saving mode"),
+                                 detail: BrowserLocalization.text("See-through windows go without their shadow, so macOS doesn’t keep redrawing an idle window. On some Macs that saves a few watts. The window loses its outline against what’s behind it. On battery keeps the shadow while the Mac is plugged in."),
                                  trailing: {
-                                     Picker("Power saving mode", selection: $store.settings.powerSaving) {
-                                         ForEach(PowerSaving.allCases, id: \.self) { Text($0.title).tag($0) }
+                                     Picker(BrowserLocalization.text("Power saving mode"), selection: $store.settings.powerSaving) {
+                                         ForEach(PowerSaving.allCases, id: \.self) { Text(BrowserLocalization.text($0.title)).tag($0) }
                                      }
                                      .labelsHidden().fixedSize()
                                  })
             }
 
             // The search engine and its suggestions are in Profiles, where Arc has them.
-            SettingsHeader("Command bar").padding(.top, 20)
+            SettingsHeader(BrowserLocalization.text("Command bar")).padding(.top, 20)
             SettingsFeatureCard {
                 // GitHub #457, not in Arc: Arc's bar stays neutral, with the site in the pill and a short wash.
-                SettingsSwitchRow("Fill the command bar with the site’s color",
-                                  detail: "When Tab starts a search on a site, like YouTube or GitHub, the command bar takes that site’s color until you leave the search.",
+                SettingsSwitchRow(BrowserLocalization.text("Fill the command bar with the site’s color"),
+                                  detail: BrowserLocalization.text("When Tab starts a search on a site, like YouTube or GitHub, the command bar takes that site’s color until you leave the search."),
                                   isOn: $store.settings.commandBarSiteColor) { SettingsArt.commandBarSiteColor }
                 SettingsCardDivider()
                 // GitHub #1333, not in Arc: Arc's bar lists five recent tabs and fifteen results.
@@ -140,48 +140,48 @@ struct AdvancedPane: View {
                                  })
                 SettingsCardDivider()
                 // GitHub #307, not in Arc: ⌘T finds tabs in the window's space only.
-                SettingsToggleRow("Only this space’s tabs",
-                                  detail: "The command bar finds open tabs in the space you’re in, not in all your spaces.",
+                SettingsToggleRow(BrowserLocalization.text("Only this space’s tabs"),
+                                  detail: BrowserLocalization.text("The command bar finds open tabs in the space you’re in, not in all your spaces."),
                                   isOn: $store.settings.commandBarCurrentSpaceOnly)
                     .settingsTextColumn()
             }
 
-            SettingsHeader("Opening and quitting").padding(.top, 20)
+            SettingsHeader(BrowserLocalization.text("Opening and quitting")).padding(.top, 20)
             SettingsFeatureCard {
                 // Not in Arc (X DM 7 Nov 2026): Arc opens on the tab in use last.
-                SettingsToggleRow("Start on a new tab",
-                                  detail: "When Cra opens, it starts on a new tab instead of the tab you used last.",
+                SettingsToggleRow(BrowserLocalization.text("Start on a new tab"),
+                                  detail: BrowserLocalization.text("When Cra opens, it starts on a new tab instead of the tab you used last."),
                                   isOn: $store.settings.startOnNewTab)
                 SettingsCardDivider()
                 // GitHub #231, not in Arc: ⌘Q puts Cra in the menu bar instead of quitting.
-                SettingsToggleRow("Keep Cra in the menu bar",
-                                  detail: "⌘Q closes Cra’s windows and pages but leaves it running in the menu bar, so \(newLittleWindow) opens a Little Window at once. Quit it from the menu bar.",
+                SettingsToggleRow(BrowserLocalization.text("Keep Cra in the menu bar"),
+                                  detail: BrowserLocalization.format("⌘Q closes Cra’s windows and pages but leaves it running in the menu bar, so %1$@ opens a Little Window at once. Quit it from the menu bar.", "\(newLittleWindow)"),
                                   isOn: $store.settings.keepInMenuBar)
             }
 
-            SettingsHeader("Your data").padding(.top, 20)
+            SettingsHeader(BrowserLocalization.text("Your data")).padding(.top, 20)
             SettingsFeatureCard {
-                SettingsPlainRow("Import from another browser",
+                SettingsPlainRow(BrowserLocalization.text("Import from another browser"),
                                    detail: importDetail,
-                                   trailing: { Button("Import…") { actions.importData() } })
+                                   trailing: { Button(BrowserLocalization.text("Import…")) { actions.importData() } })
                 SettingsCardDivider()
-                SettingsPlainRow("Export spaces and pinned tabs",
-                                   detail: "Save every space’s favorites, pinned tabs and folders as a bookmarks file that Chrome, Safari, Firefox and other browsers can import.",
-                                   trailing: { Button("Export…") { SidebarExport.run(store, in: NSApp.keyWindow) } })
+                SettingsPlainRow(BrowserLocalization.text("Export spaces and pinned tabs"),
+                                   detail: BrowserLocalization.text("Save every space’s favorites, pinned tabs and folders as a bookmarks file that Chrome, Safari, Firefox and other browsers can import."),
+                                   trailing: { Button(BrowserLocalization.text("Export…")) { SidebarExport.run(store, in: NSApp.keyWindow) } })
             }
 
-            SettingsHeader("About").padding(.top, 20)
+            SettingsHeader(BrowserLocalization.text("About")).padding(.top, 20)
             SettingsFeatureCard {
                 HStack(spacing: 14) {
                     BrandMark(size: 48)
                     VStack(alignment: .leading, spacing: 3) {
                         // A click copies the version with its build and engine, for a bug report (GitHub #461).
                         Button(action: actions.copyVersion) {
-                            Text("Cra \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev")")
+                            Text(BrowserLocalization.format("Cra %1$@", "\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev")"))
                                 .font(.system(size: 14, weight: .semibold))
                         }
                         .buttonStyle(.plain)
-                        .help("Copy the Cra version")
+                        .help(BrowserLocalization.text("Copy the Cra version"))
                         .editorPointer(.link)
                         Text(EngineVersion.label(chromium: CraCEFRuntime.chromiumVersion(), cef: CraCEFRuntime.cefVersion()))
                             .font(.system(size: 12)).foregroundStyle(.secondary)
@@ -199,8 +199,8 @@ struct AdvancedPane: View {
     private var importDetail: String {
         let names = ImportSource.allCases.filter { !$0.kind.takesExportedFile && $0.isAvailable }.map(\.name)
         return names.isEmpty
-            ? "Bring bookmarks, open tabs, passwords and sign-ins over from Safari."
-            : "Bring spaces, tabs, folders, favorites, passwords, sign-ins and extensions over from \(names.joined(separator: ", ")), Safari and more."
+            ? BrowserLocalization.text("Bring bookmarks, open tabs, passwords and sign-ins over from Safari.")
+            : BrowserLocalization.format("Bring spaces, tabs, folders, favorites, passwords, sign-ins and extensions over from %1$@, Safari and more.", "\(names.joined(separator: ", "))")
     }
 }
 
@@ -225,10 +225,10 @@ struct SearchEnginePicker: View {
                     Image(systemName: token == nil ? "key" : "key.fill").font(.system(size: 12))
                 }
                 .buttonStyle(.borderless)
-                .help(token.map { "Kagi private session link \(KagiSessionLink.masked($0))" } ?? "Add a Kagi private session link…")
-                .accessibilityLabel("Kagi Private Session Link")
+                .help(token.map { BrowserLocalization.format("Kagi private session link %1$@", KagiSessionLink.masked($0)) } ?? "Add a Kagi private session link…")
+                .accessibilityLabel(BrowserLocalization.text("Kagi Private Session Link"))
             }
-            Picker("Search engine", selection: Binding(get: { selected }, set: pick)) {
+            Picker(BrowserLocalization.text("Search engine"), selection: Binding(get: { selected }, set: pick)) {
                 ForEach(engines, id: \.keyword) { Text($0.name).tag($0.keyword) }
             }
             .labelsHidden()
@@ -260,23 +260,22 @@ struct SearchEnginePicker: View {
     private func askForKagiLink(token: String?) {
         guard let window = NSApp.keyWindow else { return }
         let alert = NSAlert()
-        alert.messageText = "Kagi Private Session Link"
-        alert.informativeText = "Paste the private session link from Kagi's Account settings. Searches from this profile, "
-            + "its incognito spaces included, then use your Kagi account without signing in. Anyone with the link can search as you."
+        alert.messageText = BrowserLocalization.text("Kagi Private Session Link")
+        alert.informativeText = BrowserLocalization.text("Paste the private session link from Kagi's Account settings. Searches from this profile, its incognito spaces included, then use your Kagi account without signing in. Anyone with the link can search as you.")
         let field = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 22))
-        field.placeholderString = token.map { "Set (\(KagiSessionLink.masked($0)))" } ?? "https://kagi.com/search?token=…"
+        field.placeholderString = token.map { BrowserLocalization.format("Set (%1$@)", KagiSessionLink.masked($0)) } ?? "https://kagi.com/search?token=…"
         alert.accessoryView = field
-        alert.addButton(withTitle: "Save")
-        alert.addButton(withTitle: "Cancel")
-        if token != nil { alert.addButton(withTitle: "Remove") }
+        alert.addButton(withTitle: BrowserLocalization.text("Save"))
+        alert.addButton(withTitle: BrowserLocalization.text("Cancel"))
+        if token != nil { alert.addButton(withTitle: BrowserLocalization.text("Remove")) }
         alert.window.initialFirstResponder = field
         alert.beginSheetModal(for: window) { response in
             switch response {
             case .alertFirstButtonReturn:
                 guard let pasted = KagiSessionLink.token(in: field.stringValue) else {
                     let wrong = NSAlert()
-                    wrong.messageText = "That isn't a Kagi session link"
-                    wrong.informativeText = "Copy the private session link from kagi.com ▸ Settings ▸ Account and paste it whole."
+                    wrong.messageText = BrowserLocalization.text("That isn't a Kagi session link")
+                    wrong.informativeText = BrowserLocalization.text("Copy the private session link from kagi.com ▸ Settings ▸ Account and paste it whole.")
                     wrong.beginSheetModal(for: window)
                     return
                 }
@@ -297,7 +296,7 @@ private struct ResetTranslatedSitesButton: View {
     @State private var done = false
 
     var body: some View {
-        Button(done ? "Done" : "Reset Translated-site Prompts") {
+        Button(done ? BrowserLocalization.text("Done") : BrowserLocalization.text("Reset Translated-site Prompts")) {
             reset()
             done = true
             Task { try? await Task.sleep(for: .seconds(2)); done = false }

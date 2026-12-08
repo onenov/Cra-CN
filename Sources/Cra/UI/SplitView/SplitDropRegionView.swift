@@ -8,7 +8,7 @@ final class SplitDropRegionView: NSView {
     var label: String? {
         didSet {
             guard label != oldValue else { return }
-            text.stringValue = label ?? ""
+            text.stringValue = label.map(BrowserLocalization.text) ?? ""
             pill.isHidden = label == nil
             needsLayout = true
         }
