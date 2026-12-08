@@ -143,6 +143,9 @@ public struct SplitData: Codable, Equatable {
     /// A grid split's column and row sizes (Links ▸ "Show four panes as a grid", Discussion #1050; not
     /// in Arc). Nil until a grid divider is dragged: equal shares. Older Cra skips the key.
     public var grid: SplitGridFactors?
+    /// A split whose panes sit in stacks (Links ▸ "Stack panes in a split", not in Arc): its lines and
+    /// their panes, with their sizes (`SplitStacks`). Nil for Arc's one row or column. Older Cra skips the key.
+    public var stacks: SplitStacks?
 
     /// The icon as the picker gives it; `.none` clears it. A picture isn't offered for a split.
     public var icon: SpaceIcon {
@@ -163,6 +166,7 @@ public struct SplitData: Codable, Equatable {
         emoji = try c.decodeIfPresent(String.self, forKey: .emoji)
         symbol = try c.decodeIfPresent(String.self, forKey: .symbol)
         grid = try? c.decodeIfPresent(SplitGridFactors.self, forKey: .grid)
+        stacks = try? c.decodeIfPresent(SplitStacks.self, forKey: .stacks)
     }
 }
 
@@ -674,6 +678,10 @@ public struct AppSettings: Codable, Equatable {
     /// side panel), off by default: the panel's header sits on the window's colour above a card that holds only the
     /// page (`ExtensionSidePanelLook.headerAbove`). Off, the header is inside the card, as Chrome's is.
     public var sidePanelHeaderAbove: Bool = false
+    /// Settings ▸ Extensions ▸ Popups ▸ "Attach popups to their icon" (#1379; not Arc, which shows a popup in a detached
+    /// titled window), off by default: an extension's popup shows as a popover with an arrow pointing at its button
+    /// (`ExtensionPopupStyle.popover`). Off, it is Arc's window.
+    public var extensionPopupsAttachedToIcon: Bool = false
     /// Air Traffic Control's "Default": where links from other apps open when no route
     /// matches. Arc's "Links from other apps open in Little Arc" switch is this set to
     /// Little Arc (on) or the most recent space (off).
@@ -715,6 +723,10 @@ public struct AppSettings: Codable, Equatable {
     /// Cra's own, not in Arc (Discussion #1050), off by default: a split of four or more panes shows
     /// them in a grid, two by two for four, instead of one row or column (`SplitGridLayout`).
     public var splitGrid: Bool = false
+    /// Cra's own, not in Arc (after a split Joyce sent on X, 7 Dec 2026), off by default: a tab dropped on a
+    /// split pane's top or bottom edge (its sides when the split is flipped) is stacked with that pane
+    /// instead of taking its place (`SplitStacks`, `SplitDropProposal`).
+    public var splitStacks: Bool = false
     /// Cra's own, not in Arc (GitHub #498), off by default: a link middle-clicked in a split's pane opens
     /// as a new pane beside it instead of a tab behind the page (`LinkSplitClick.middleClickAddsPane`).
     public var splitMiddleClickAddsPane: Bool = false
@@ -891,6 +903,12 @@ public struct AppSettings: Codable, Equatable {
     /// the same profile never came up as Switch to Tab, only as a history row. Off (#307's switch) finds a
     /// tab in any space. Cra 0.1.38–0.1.54 had it off by default.
     public var commandBarCurrentSpaceOnly: Bool = true
+    /// GitHub #1333, not in Arc: rows the ⌘T bar holds with nothing typed, its recent tabs (Arc's five, all in
+    /// view) and, past five, a scroll away (CommandBarRowWindow.recentRows).
+    public var commandBarRecentRows: Int = CommandBarRowWindow.visibleRows
+    /// GitHub #1333, not in Arc: rows it holds once something is typed, Arc's fifteen (#805) by default
+    /// (CommandBarRowWindow.rows).
+    public var commandBarRows: Int = CommandBarRowWindow.maxSuggestions
     /// settings.json from before #716 had the switch off for everyone, by the old default: without this
     /// mark it is turned on once, to Arc's behaviour.
     public var commandBarScopeMigrated: Bool = true
@@ -953,6 +971,9 @@ public struct AppSettings: Codable, Equatable {
     /// Ideas #366, not in Arc: the room round the page card in a window, 1 to 10 pt (PageMargin). Arc's 10 by
     /// default; edge to edge (`edgeToEdgeContent`) is its zero and wins while on.
     public var pageMargin: Double = PageMargin.arc
+    /// Discussion #751, not in Arc: while websites are dark, a page with no dark look of its own is drawn dark too
+    /// (DarkWebsites). Off by default.
+    public var darkenWebsites: Bool = false
     /// Ideas #366, not in Arc: the sidebar and the window's ground are a thin glass over what is behind
     /// the window, and the floating sidebar over the page it covers (SidebarGlass). Off by default.
     public var translucentSidebar: Bool = false
@@ -979,12 +1000,16 @@ public struct AppSettings: Codable, Equatable {
     /// Settings ▸ Tabs ▸ "Fit more in a narrow sidebar" (Discussions #988, tronic1983; not in Arc), off by default:
     /// four favorites per row, pinned extensions closer together and every space's icon in the dock (TabSize.narrow).
     public var narrowSidebar: Bool = false
+    /// Settings ▸ Tabs ▸ Favorites per row (Discord #help, Abid, 8 Dec 2026; not in Arc): Arc's 4 by default, up to 8
+    /// (FavoritesLayout, TabSize.favoritesPerRow).
+    public var favoritesPerRow: Int = FavoritesLayout.arcPerRow
     /// Settings ▸ General ▸ "Show the hidden sidebar without waiting", Cra's own, not in Arc (GitHub #1229, as in Zen), off by
     /// default: the hidden sidebar comes out the moment the pointer reaches the edge strip
     /// (`FloatingSidebarGeometry.revealWait`). Off is Arc's 0.1 s wait, so an edge brushed in passing shows nothing (#293).
     public var revealHiddenSidebarAtOnce: Bool = false
     /// The three as the sidebar draws them.
-    public var tabSize: TabSize { TabSize(height: tabHeight, text: tabTextSize, narrow: narrowSidebar) }
+    public var tabSize: TabSize { TabSize(height: tabHeight, text: tabTextSize, narrow: narrowSidebar,
+                                                    favoritesPerRow: favoritesPerRow) }
     /// Settings ▸ Tabs ▸ "Click beside the Library closes it" (not in Arc), off by default: a left click on the page
     /// beside the open Library leaves it, as its back arrow does, and goes no further (LibraryClickBeside).
     public var libraryClickBesideCloses: Bool = false
@@ -1305,6 +1330,7 @@ extension AppSettings {
         ignoreCacheHosts = try c.decodeIfPresent(Set<String>.self, forKey: .ignoreCacheHosts) ?? []
         chromeEngine = try c.decodeIfPresent(Bool.self, forKey: .chromeEngine) ?? true
         sidePanelHeaderAbove = try c.decodeIfPresent(Bool.self, forKey: .sidePanelHeaderAbove) ?? false
+        extensionPopupsAttachedToIcon = try c.decodeIfPresent(Bool.self, forKey: .extensionPopupsAttachedToIcon) ?? false
         autoPictureInPicture = try c.decodeIfPresent(Bool.self, forKey: .autoPictureInPicture) ?? true
         autoPictureInPictureOnSpaceSwitch = try c.decodeIfPresent(Bool.self, forKey: .autoPictureInPictureOnSpaceSwitch) ?? false
         autoPictureInPictureSites = (try? c.decodeIfPresent([String: Bool].self, forKey: .autoPictureInPictureSites)) ?? [:]
@@ -1343,6 +1369,7 @@ extension AppSettings {
         openLinksInForeground = try c.decodeIfPresent(Bool.self, forKey: .openLinksInForeground) ?? false
         splitMorePanes = try c.decodeIfPresent(Bool.self, forKey: .splitMorePanes) ?? false
         splitGrid = try c.decodeIfPresent(Bool.self, forKey: .splitGrid) ?? false
+        splitStacks = try c.decodeIfPresent(Bool.self, forKey: .splitStacks) ?? false
         splitMiddleClickAddsPane = try c.decodeIfPresent(Bool.self, forKey: .splitMiddleClickAddsPane) ?? false
         groupCommandClickedLinks = try c.decodeIfPresent(Bool.self, forKey: .groupCommandClickedLinks) ?? false
         optionShiftClickOpensTabInGroup = try c.decodeIfPresent(Bool.self, forKey: .optionShiftClickOpensTabInGroup) ?? false
@@ -1398,6 +1425,8 @@ extension AppSettings {
             commandBarCurrentSpaceOnly = try c.decodeIfPresent(Bool.self, forKey: .commandBarCurrentSpaceOnly) ?? true
         }
         reopenClosedTabCurrentSpaceOnly = try c.decodeIfPresent(Bool.self, forKey: .reopenClosedTabCurrentSpaceOnly) ?? false
+        commandBarRecentRows = (try? c.decodeIfPresent(Int.self, forKey: .commandBarRecentRows)) ?? CommandBarRowWindow.visibleRows
+        commandBarRows = (try? c.decodeIfPresent(Int.self, forKey: .commandBarRows)) ?? CommandBarRowWindow.maxSuggestions
         reopenClosedTabKeepsSelection = try c.decodeIfPresent(Bool.self, forKey: .reopenClosedTabKeepsSelection) ?? false
         fadeUnloadedPinnedTabs = try c.decodeIfPresent(Bool.self, forKey: .fadeUnloadedPinnedTabs) ?? false
         fadeUnloadedTodayTabs = try c.decodeIfPresent(Bool.self, forKey: .fadeUnloadedTodayTabs) ?? false
@@ -1414,6 +1443,7 @@ extension AppSettings {
         edgeToEdgeContent = try c.decodeIfPresent(Bool.self, forKey: .edgeToEdgeContent) ?? false
         edgeToEdgeRoundedCorners = try c.decodeIfPresent(Bool.self, forKey: .edgeToEdgeRoundedCorners) ?? false
         pageMargin = (try? c.decodeIfPresent(Double.self, forKey: .pageMargin)) ?? PageMargin.arc
+        darkenWebsites = try c.decodeIfPresent(Bool.self, forKey: .darkenWebsites) ?? false
         translucentSidebar = try c.decodeIfPresent(Bool.self, forKey: .translucentSidebar) ?? false
         floatingSidebarOutline = try c.decodeIfPresent(Bool.self, forKey: .floatingSidebarOutline) ?? true
         nowPlayingTint = (try? c.decodeIfPresent(NowPlayingTint.self, forKey: .nowPlayingTint)) ?? .arc
@@ -1424,6 +1454,7 @@ extension AppSettings {
         tabHeight = (try? c.decodeIfPresent(Double.self, forKey: .tabHeight)) ?? sidebarDensity.tabHeight
         tabTextSize = (try? c.decodeIfPresent(Double.self, forKey: .tabTextSize)) ?? TabSize.arcText
         narrowSidebar = try c.decodeIfPresent(Bool.self, forKey: .narrowSidebar) ?? false
+        favoritesPerRow = FavoritesLayout.clampedPerRow((try? c.decodeIfPresent(Int.self, forKey: .favoritesPerRow)) ?? FavoritesLayout.arcPerRow)
         revealHiddenSidebarAtOnce = try c.decodeIfPresent(Bool.self, forKey: .revealHiddenSidebarAtOnce) ?? false
         libraryClickBesideCloses = try c.decodeIfPresent(Bool.self, forKey: .libraryClickBesideCloses) ?? false
         readerFont = (try? c.decodeIfPresent(ReaderSettings.Font.self, forKey: .readerFont)) ?? .serif

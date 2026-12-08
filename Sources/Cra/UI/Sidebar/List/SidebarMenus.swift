@@ -119,7 +119,9 @@ enum SidebarMenus {
                         if let made = store.newGroup(inside: id) { ui.renamingID = made }
                     }
                 case .separateTabs: add(menu, BrowserLocalization.text("Separate Tabs")) { store.separateTabs(id) }
-                case .duplicate: add(menu, BrowserLocalization.text("Duplicate")) { store.duplicateGroup(id, window: ui.windowID) }
+                case .duplicate:
+                    let favicons = list.favicons
+                    add(menu, BrowserLocalization.text("Duplicate")) { store.duplicateGroup(id, window: ui.windowID, copyIcon: favicons.copyCustomIcon) }
                 case .copyAllLinks:
                     let urls = store.tabs(under: id).compactMap { $0.tab?.url }
                     add(menu, BrowserLocalization.text("Copy All Links"), enabled: !urls.isEmpty) {
@@ -716,7 +718,12 @@ enum SidebarMenus {
             add(menu, BrowserLocalization.text("Reset Name and Icon")) { store.resetSplitNameAndIcon(id) }
         }
         if let changeIcon { add(menu, BrowserLocalization.text("Change Icon…")) { changeIcon() } }
-        add(menu, BrowserLocalization.text("Rename…")) { ui.renamingID = id }
+        // A favorite split's tile has no name to edit in place: Arc's Rename Tab… dialog (#1372).
+        if TabRenameDialog.asks(isFavorite: store.isFavorite(id)) {
+            add(menu, BrowserLocalization.text("Rename…")) { actions.performAction("renameFavorite:\(id.uuidString)") }
+        } else {
+            add(menu, BrowserLocalization.text("Rename…")) { ui.renamingID = id }
+        }
         menu.addItem(.separator())
         add(menu, BrowserLocalization.text("Duplicate")) { store.duplicateSplit(id, window: ui.windowID) }
         let spaces = submenu(menu, BrowserLocalization.text("Move to"))

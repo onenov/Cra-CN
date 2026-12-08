@@ -525,6 +525,13 @@ built release app with a test profile. Note anything that fails in the release's
     (`page-share-screen-native-picker` shares through Chromium's fake picker: macOS's own needs a human.)
   - web feature: passkey with Touch ID. On webauthn.io, Register and then Authenticate each show the
     passkey sheet over the page and take Touch ID.
+  - iCloud Keychain passkeys (web-browser.public-key-credential, Apple approved it 8 Dec 2026;
+    scripts/check-entitlements.sh stops a release without it): on webauthn.io, Register offers to save the
+    passkey in iCloud Keychain (macOS asks once to let Cra use passkeys from iCloud Keychain); it then shows in the
+    Passwords app, Authenticate signs in with it, and a site where the Mac already has an iCloud passkey (saved
+    from Safari) signs in with that one. Needs Touch ID and the user's iCloud account.
+  - #188: the iCloud Passwords extension (Chrome Web Store) connects to the Passwords app: it asks for the
+    6-digit code, then fills a saved password. Needs the user's iCloud account.
   - web feature: client certificate. On a site that asks for one (badssl.com's client certificate
     page), the certificate picker shows over the page, and Cancel shows the site's error.
   - web feature: Bluetooth chooser. On a Web Bluetooth demo (googlechrome.github.io/samples/web-bluetooth),
@@ -608,6 +615,10 @@ built release app with a test profile. Note anything that fails in the release's
   shows "Synced" on both and never asks which sidebar to keep after the first answer. Needs
   real iCloud: the harness only stands in for a file that is still downloading.
 - **PR #289:** the same with a folder in Dropbox, OneDrive or a similar service instead of iCloud.
+- **#1368:** with the signed release installed over one that showed a "Cra" folder in iCloud Drive, and Sync with iCloud
+  on: Finder's iCloud Drive no longer lists "Cra" (after Cra has launched once), System Settings ▸ Apple Account ▸
+  iCloud ▸ Manage lists Cra, and a tab opened on this Mac still shows on a Mac running the previous release and in the
+  iPhone's Spaces from your Mac. Needs real iCloud and the Developer ID profile.
 - **Easels in sync:** with a signed build on two Macs and Sync with iCloud on, an easel with a
   few pictures and captures made on one Mac opens on the other with every picture, within about
   a minute; a title changed on each Mac shows on both; deleting it in Library ▸ Easels removes it

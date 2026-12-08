@@ -168,6 +168,14 @@ extension AppDelegate {
             CraLog.note("stale file promise: on the drag pasteboard, delegate \(gone ? "gone" : "still there")")
             return true
         }
+        // prewarmCopy=whole|refused: a clone of this app run as a staged update is (UpdatePrewarmer), whole or with an
+        // empty Cra Framework that can't load. A whole copy must come out warm with its files kept, a refused one with
+        // its files swapped for fresh ones, as a staged update macOS refused is before Sparkle installs it
+        // (crash-update-relaunch-library-denied).
+        if let kind = dict["prewarmCopy"] {
+            debugPrewarmCopy(emptyFramework: kind == "refused", label: kind)
+            return true
+        }
         // Settings ▸ Privacy sharing now, not in 30 s or tomorrow (only with CRA_SHARING_ENDPOINT
         // in a test copy): stats sends the usage report, checkin the daily install check-in,
         // crash looks for new crash reports, on and off tick and untick onboarding's
@@ -379,6 +387,16 @@ extension AppDelegate {
             // themeEditor=appearance:light|dark|auto: the sun, the moon or Auto pressed (#1144).
             if parts.count == 2, parts[0] == "appearance" {
                 NotificationCenter.default.post(name: SpaceStyleTick.debugSet, object: nil, userInfo: ["appearance": parts[1]])
+                return true
+            }
+            // themeEditor=glyphs: which of Auto, the sun and the moon moves on its own, and how (#1220).
+            if parts == ["glyphs"] {
+                NotificationCenter.default.post(name: SpaceStyleTick.debugSet, object: nil, userInfo: ["glyphs": true])
+                return true
+            }
+            // themeEditor=look: what the slider and the dial draw, lit or Arc's empty no-colour look (#1214).
+            if parts == ["look"] {
+                NotificationCenter.default.post(name: SpaceStyleTick.debugSet, object: nil, userInfo: ["look": true])
                 return true
             }
             // themeEditor=hoverToggle:light|dark|auto|none: the pointer on the sun, the moon or Auto, or off them (#1220).
@@ -683,6 +701,14 @@ extension AppDelegate {
             CraLog.note("sidebar menus \(label): bar=\(menus?.bar.joined(separator: ";") ?? "-") field=\(menus?.field.joined(separator: ";") ?? "-")")
             return true
         }
+        // sidebarMore=<label>[&open=1]: the rows of the narrow sidebar header's ••• for the selected tab, and with open=1
+        // the ••• opened as a click opens it, for a snapshot (Discussion #1336).
+        if let label = dict["sidebarMore"] {
+            let sidebar = main.shell.sidebarHost as? SidebarView
+            let opened = dict["open"] != nil ? " opened=\(sidebar?.debugOpenMore() == true ? 1 : 0)" : ""
+            CraLog.note("sidebar more \(label): \(sidebar?.debugMoreRows.joined(separator: ";") ?? "-")\(opened)")
+            return true
+        }
         // devRefresh=<label>[&pick=reload|hardReload]: a row picked in Developer Mode's ⌄ menu as a click picks it (it
         // sticks to the site), then the menu's checked row and the sidebar's ↻ (#942).
         if let label = dict["devRefresh"] {
@@ -764,7 +790,9 @@ extension AppDelegate {
         if let step = dict["spaceCreation"] { main.debugSpaceCreation(step); return true }
         if let g = dict["swipe"]?.split(separator: ",").compactMap({ Double($0) }), g.count == 2 {
             // &releaseStall=<ms>: the main thread held that long after the release, as a busy space switch holds it (#613).
-            main.debugSpaceSwipe(dx: g[0], steps: Int(g[1]), stall: Int(dict["releaseStall"] ?? "") ?? 0)
+            main.debugSpaceSwipe(dx: g[0], steps: Int(g[1]), stall: Int(dict["releaseStall"] ?? "") ?? 0,
+                                 dockRelease: dict["dockRelease"],
+                                 interruptVeil: Int(dict["interruptVeil"] ?? ""))
             return true
         }
         // libraryReveal=<reveal>: the Library held that far in from a docked sidebar, and where it, the space's
@@ -782,5 +810,29 @@ extension AppDelegate {
         if let label = dict["wheelPages"] { CraLog.note("wheel pages \(label): \(main.debugWheelPages)"); return true }
         if let label = dict["swipeTicks"] { CraLog.note("swipe ticks \(label): \(SidebarSwipeTick.count)"); return true }
         return false
+    }
+
+    /// For the prewarmCopy hook: clones the running app into a temporary folder, empties its Cra Framework or not,
+    /// warms it up as a staged update and logs how that ended.
+    private func debugPrewarmCopy(emptyFramework: Bool, label: String) {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("cra-prewarm-\(label)-\(getpid())")
+        let copy = dir.appendingPathComponent(Bundle.main.bundleURL.lastPathComponent).path
+        let framework = copy + "/Contents/Frameworks/Cra Framework.framework/Cra Framework"
+        try? FileManager.default.removeItem(at: dir)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        guard clonefile(Bundle.main.bundlePath, copy, UInt32(CLONE_NOFOLLOW)) == 0,
+              !emptyFramework || (try? Data().write(to: URL(fileURLWithPath: framework).resolvingSymlinksInPath())) != nil else {
+            CraLog.note("prewarm \(label) copy: couldn't make the copy")
+            return
+        }
+        let real = URL(fileURLWithPath: framework).resolvingSymlinksInPath().path
+        let before = StagedUpdateFiles.fileNumber(real)
+        let prewarmer = UpdatePrewarmer(clock: LiveScheduler.shared)
+        prewarmer.prewarm(copy) { outcome, renewed in
+            let fresh = StagedUpdateFiles.fileNumber(real).map { $0 != before } ?? false
+            CraLog.note("prewarm \(label) copy: outcome=\(outcome.rawValue) renewed=\(renewed) fresh files=\(fresh)")
+            withExtendedLifetime(prewarmer) {}
+            try? FileManager.default.removeItem(at: dir)
+        }
     }
 }

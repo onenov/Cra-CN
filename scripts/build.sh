@@ -375,8 +375,18 @@ if [ -n "${CRA_PROVISIONING_PROFILE:-}" ] && [ "$IDENTITY" != "-" ]; then
   cp "$ROOT/resources/Cra.entitlements" "$APP_ENTITLEMENTS"
   $PB -c "Add :com.apple.application-identifier string $APP_ID" \
       -c "Add :com.apple.developer.team-identifier string ${APP_ID%%.*}" "$APP_ENTITLEMENTS"
+  # The keychain groups Chrome's own signature claims, under Cra's app id (the engine's branding names Cra's team
+  # and bundle id): Touch ID passkeys (.webauthn, webauthn-keychain-access-group.patch), Google Password Manager
+  # passkeys' device keys (.webauthn-uvk, EnclaveManager), device-bound sign-in keys (.unexportable-keys) and
+  # Secure Payment Confirmation (.secure-payment-confirmation). Without them those parts of Chromium fail on the
+  # keychain. Ardia claims the same; the profile grants "<team>.*".
   if $PB -c "Print :Entitlements:keychain-access-groups" "$PROFILE" >/dev/null 2>&1; then
-    $PB -c "Add :keychain-access-groups array" -c "Add :keychain-access-groups:0 string $APP_ID.webauthn" "$APP_ENTITLEMENTS"
+    $PB -c "Add :keychain-access-groups array" "$APP_ENTITLEMENTS"
+    i=0
+    for group in webauthn webauthn-uvk unexportable-keys secure-payment-confirmation; do
+      $PB -c "Add :keychain-access-groups:$i string $APP_ID.$group" "$APP_ENTITLEMENTS"
+      i=$((i + 1))
+    done
   fi
   if [ "$($PB -c "Print :Entitlements:com.apple.developer.web-browser.public-key-credential" "$PROFILE" 2>/dev/null)" = true ]; then
     $PB -c "Add :com.apple.developer.web-browser.public-key-credential bool true" "$APP_ENTITLEMENTS"
@@ -385,7 +395,8 @@ if [ -n "${CRA_PROVISIONING_PROFILE:-}" ] && [ "$IDENTITY" != "-" ]; then
   fi
   # iCloud sync (Settings ▸ General ▸ Sync) needs the container entitlements the profile grants
   # once iCloud Documents is on for the App ID. The first container is also named in Info.plist,
-  # so the folder shows in iCloud Drive as "Cra".
+  # as app data: not a "Cra" folder in iCloud Drive, as Arc's and Crest's sync isn't (#1368).
+  # The container is the same one, so older copies of Cra and the iPhone still sync with it.
   if CONTAINER="$($PB -c "Print :Entitlements:com.apple.developer.ubiquity-container-identifiers:0" "$PROFILE" 2>/dev/null)"; then
     for key in com.apple.developer.ubiquity-container-identifiers com.apple.developer.icloud-container-identifiers; do
       $PB -c "Add :$key array" "$APP_ENTITLEMENTS"
@@ -402,7 +413,7 @@ if [ -n "${CRA_PROVISIONING_PROFILE:-}" ] && [ "$IDENTITY" != "-" ]; then
       $PB -c "Add :com.apple.developer.icloud-container-environment string Production" "$APP_ENTITLEMENTS"
     fi
     $PB -c "Add :NSUbiquitousContainers dict" -c "Add :NSUbiquitousContainers:$CONTAINER dict" \
-        -c "Add :NSUbiquitousContainers:$CONTAINER:NSUbiquitousContainerIsDocumentScopePublic bool true" \
+        -c "Add :NSUbiquitousContainers:$CONTAINER:NSUbiquitousContainerIsDocumentScopePublic bool false" \
         -c "Add :NSUbiquitousContainers:$CONTAINER:NSUbiquitousContainerName string Cra" \
         -c "Add :NSUbiquitousContainers:$CONTAINER:NSUbiquitousContainerSupportedFolderLevels string Any" "$APP/Contents/Info.plist"
   else

@@ -68,6 +68,16 @@ struct TabsPane: View {
                                    trailing: { SettingsPointsSlider("Text size", value: $store.settings.tabTextSize,
                                                                     range: TabSize.textRange, clamp: TabSize.clampedText) })
                 SettingsCardDivider()
+                // Discord #help (Abid, 8 Dec 2026), not in Arc, which stops at four (FavoritesLayout, TabSize.favoritesPerRow).
+                SettingsFeatureRow("Favorites per row",
+                                   detail: "How many favorites can sit side by side at the top of the sidebar, from 4 to 8. Arc’s is 4. Past 4 they turn into small squares, and only as many fit as the sidebar is wide enough for, so widen it to fit more.",
+                                   picture: { SettingsArt.favoritesPerRow(store.settings.favoritesPerRow) },
+                                   trailing: { SettingsPointsSlider("Favorites per row",
+                                                                    value: Binding(get: { Double(store.settings.favoritesPerRow) },
+                                                                                   set: { store.settings.favoritesPerRow = FavoritesLayout.clampedPerRow(Int($0.rounded())) }),
+                                                                    range: Double(FavoritesLayout.perRowRange.lowerBound)...Double(FavoritesLayout.perRowRange.upperBound),
+                                                                    clamp: { Double(FavoritesLayout.clampedPerRow(Int($0.rounded()))) }, unit: "") })
+                SettingsCardDivider()
                 // Discussions #988 (tronic1983), not in Arc: denser favorites, pinned extensions and space dock (TabSize.narrow).
                 SettingsSwitchRow("Fit more in a narrow sidebar",
                                   detail: "Favorites stay four to a row as small squares, pinned extensions sit closer together, and the spaces at the bottom of the sidebar show their icons, smaller, instead of turning into dots. Made for a sidebar under 200 pt wide.",
@@ -176,6 +186,11 @@ struct TabsPane: View {
                                   detail: BrowserLocalization.text("The page takes the toolbar’s room. Move the pointer to the top of the page and the toolbar slides in over it."),
                                   isOn: $store.settings.autoHideToolbar,
                                   enabled: store.settings.addressBarPlacement == .toolbar) { SettingsArt.autoHideToolbar }
+                SettingsCardDivider()
+                // Discussion #751, not in Arc: Chromium darkens pages with no dark look of their own (DarkWebsites).
+                SettingsSwitchRow("Dark websites",
+                                  detail: "While websites are dark, those with only a light look are shown dark too. Sites with a dark mode of their own keep it.",
+                                  isOn: $store.settings.darkenWebsites) { SettingsArt.darkWebsites }
             }
 
             SettingsHeader(BrowserLocalization.text("Tabs and Favorites")).padding(.top, 20)

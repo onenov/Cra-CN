@@ -71,6 +71,8 @@ final class FloatingSidebarController {
     private let slider = NSView()
     private let blur = NSVisualEffectView()
     private let lift = NSView()
+    /// The docked sidebar's ground under a one-colour space or a dark gradient on macOS Dark (#1304).
+    private let ground = FloatingSidebarGround()
     private let makeBackground: () -> NSView
     private var gradientHost: NSView?
     private(set) var trafficLights: FloatingTrafficLights?
@@ -784,6 +786,8 @@ final class FloatingSidebarController {
         lift.wantsLayer = true
         lift.autoresizingMask = [.width, .height]
         slider.addSubview(lift)
+        ground.autoresizingMask = [.width, .height]
+        slider.addSubview(ground)
         let g = makeBackground()
         g.autoresizingMask = [.width, .height]
         slider.addSubview(g)
@@ -830,9 +834,17 @@ final class FloatingSidebarController {
         guard panel != nil else { return }
         let pal = palette()
         let t = CraTuning.shared
-        for v in [blur, lift, gradientHost as NSView?].compactMap({ $0 }) { v.frame = slider.bounds }
-        blur.isHidden = !pal.vibrant
-        lift.isHidden = !pal.vibrant
+        for v in [blur, lift, ground, gradientHost as NSView?].compactMap({ $0 }) { v.frame = slider.bounds }
+        let reduce = ReduceTransparency.shared.isOn
+        // A one-colour space or a dark gradient on macOS Dark lies on the docked sidebar's ground, active or not, as
+        // Arc's floating sidebar does (#1304); everything else keeps the panel's material.
+        let docked = SidebarBackdrop.floatingGround(
+            solid: pal.solid, glass: pal.glass, active: shell.windowActive, reduceTransparency: reduce,
+            lightMaterial: pal.lightMaterial, darkGradient: pal.darkGradient, oneColour: pal.oneColour, macOSDark: pal.macOSDark
+        ).flatMap { ground.canDraw($0) ? $0 : nil }
+        ground.draw(docked)
+        blur.isHidden = !pal.vibrant || docked != nil
+        lift.isHidden = !pal.vibrant || docked != nil
         // Translucent sidebar (#366): the HUD material, which lets the page under the panel through;
         // underWindowBackground is close to opaque.
         // A theme over the material takes the light or dark one its Light or Dark picks, as the docked sidebar does
@@ -844,7 +856,6 @@ final class FloatingSidebarController {
             blur.material = dark ? .underWindowBackground : t.material
             blur.appearance = NSAppearance(named: t.darkBlur ? .darkAqua : .aqua)
         }
-        let reduce = ReduceTransparency.shared.isOn
         // Translucent sidebar (#366): the page under the panel shows through, darkened rather than greyed.
         let amount = pal.glass ? Self.glassLift(dark: dark)
             : SidebarBackdrop.floatingLift(dark: dark, reduceTransparency: reduce, lift: t.liftActive)
@@ -856,6 +867,7 @@ final class FloatingSidebarController {
         slider.layer?.borderColor = NSColor(white: 1, alpha: edge).cgColor
         let line = "\(dark ? "dark" : "light") material, lift \(String(format: "%.2f", amount)), "
             + "text \(pal.isDark ? "light" : "dark"), edge \(outlineReadout)"
+            + (docked.map { ", ground \($0.logLine(active: shell.windowActive, reduceTransparency: reduce))" } ?? "")
         if line != loggedBackdrop {
             loggedBackdrop = line
             CraLog.note("floating sidebar backdrop: " + line)
@@ -878,6 +890,15 @@ final class FloatingSidebarController {
         }
         return "panel=\(panelRadius.map { String(format: "%.0f", $0) } ?? BrowserLocalization.text("unknown")) sidebar="
             + String(format: "%.0f", slider.layer?.cornerRadius ?? 0) + " edge=\(outlineReadout)"
+    }
+    /// cra://debug?floatingSidebarColour=<label> (#1304): what the window server shows a quarter of the way up the panel,
+    /// over the bottom of the list (an empty patch in a short space), "RRGGBB", with the ground drawn under the colour.
+    var colourReadout: String {
+        let at = NSView(frame: NSRect(x: 0, y: slider.bounds.height * 0.25 - 1, width: slider.bounds.width, height: 2))
+        slider.addSubview(at)
+        defer { at.removeFromSuperview() }
+        let ground = self.ground.drawn.map { "\($0.source.rawValue) \(String(format: "%.0f", 255 * $0.liftTop))" } ?? "material"
+        return "\(WindowColourProbe.colour(at: at) ?? "none") ground=\(ground)"
     }
     /// The last backdrop cra.log heard of (#1144).
     private var loggedBackdrop = ""
@@ -1117,6 +1138,30 @@ final class FloatingSidebarController {
     }
 
     /// Window moved or resized while floating.
+    /// The window went into full screen or came out with the sidebar staged or out. Staging set the panel's buttons,
+    /// its full-screen role and its place for the window as it was then. A new window from one in full screen opens
+    /// empty with its sidebar held out (#483) and, since 0.1.68, goes into full screen a moment later (#1289), so its
+    /// buttons showed on the toggle in full screen, and on macOS 27 the sidebar stayed where the window had been, in the
+    /// middle of the screen (GitHub #1318).
+    func windowFullScreenChanged() {
+        guard let p = panel, p.parent === window else { return }
+        let full = windowFullScreen()
+        let role = Self.collection(p.collectionBehavior, role: TrafficLightLayout.floatingPanelRole(windowFullScreen: full))
+        if p.collectionBehavior != role { p.collectionBehavior = role }
+        if let lights = trafficLights, lights.isHidden != full {
+            lights.isHidden = full
+            CraLog.note("floating sidebar: buttons \(full ? "hidden for full screen" : "back for the window")")
+        }
+        p.setFrame(panelFrame, display: true)
+        shadowPanel?.setFrame(shadowPanelFrame, display: true)
+        clipToWindow()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        slider.frame = slideFrame(shown: isShown)
+        CATransaction.commit()
+        placeShadow()
+    }
+
     func reposition() {
         guard isShown, let p = panel else { return }
         p.setFrame(panelFrame, display: true)

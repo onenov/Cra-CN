@@ -249,6 +249,16 @@ extension AppDelegate {
             else if let id = UUID(uuidString: profile) { MCPServer.shared.setProfile(id, allowed: on == "on") }
             return true
         }
+        // mcpSettings=<label>: what mcp.json loaded as, "mcp settings <label>: profiles=all|<keys> scripts=0|1 history=0|1
+        // approves=0|1 agents=<ids>" (#1361: one damaged value no longer throws the rest away).
+        if let label = dict["mcpSettings"] {
+            let s = MCPServer.shared
+            let profiles = s.profileAccess.allowed.map { $0.sorted().joined(separator: ",") } ?? "all"
+            let agents = s.agents.map(\.id).joined(separator: ",")
+            CraLog.note("mcp settings \(label): profiles=\(profiles) scripts=\(s.allowsScripts ? 1 : 0) history=\(s.allowsHistory ? 1 : 0) "
+                        + "approves=\(s.approvesAgents ? 1 : 0) agents=\(agents.isEmpty ? "none" : agents)")
+            return true
+        }
         // mcpPageGlow=on|off: Settings ▸ Agents ▸ Glow on the page an agent controls.
         if let glow = dict["mcpPageGlow"] { MCPServer.shared.pageGlow = glow == "on"; return true }
         // agentCards=<label>: the agent cards at the bottom of the sidebar, front first, "agent cards <label>: 'words', …" or
@@ -465,6 +475,12 @@ extension AppDelegate {
         if dict["freeWhileZoneMoves"] != nil {
             let result = CraCEFRuntime.responds(to: #selector(CraCEFRuntime.debugFreeWhileDefaultZoneMoves)) ? CraCEFRuntime.debugFreeWhileDefaultZoneMoves() : "unknown"
             CraLog.note("free while zone moves: \(result)")
+            return true
+        }
+        // fileStreamCloseDropped=1: a file stream's close task deleted unrun, as at quit (crash-quit-file-guard).
+        if dict["fileStreamCloseDropped"] != nil {
+            let result = CraCEFRuntime.responds(to: #selector(CraCEFRuntime.debugFileStreamCloseDropped)) ? CraCEFRuntime.debugFileStreamCloseDropped() : "unknown"
+            CraLog.note("file stream close dropped: \(result)")
             return true
         }
         // pageHostTabAnimations=<label>: tab animations started in Chrome's (never shown) page-host windows since launch
@@ -685,6 +701,9 @@ extension AppDelegate {
         // closeLeavesFullScreenFirst=1 (#1238): a window closed in full screen leaves it first and closes once out, as on
         // macOS 27, where closing it on its Space left the Space behind ("full screen close: …" lines).
         if let v = dict["closeLeavesFullScreenFirst"] { MainWindowController.closeLeavesFullScreenFirstForTests = v == "1"; return true }
+        // failFullScreenEntry=<n> (#1289): AppKit fails the next n of Cra's own full-screen entries, as macOS 27 failed
+        // ⌘N's window from a window in full screen ("full screen: failed to enter, trying once more").
+        if let v = dict["failFullScreenEntry"], let n = Int(v) { MainWindowController.failFullScreenEntryForTests = max(0, n); return true }
         if let spec = dict["snapshot"], let out = dict["out"] { ViewSnapshot.write(spec, in: main.window, to: out); return true }
         // newTabRow=<label> (#788): "new tab row <label>: fill=… ink=… lifted=… hovered=…", how the sidebar's New Tab
         // row draws now (NewTabRowView.debugLook).
