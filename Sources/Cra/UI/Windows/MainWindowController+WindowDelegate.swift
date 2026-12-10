@@ -83,7 +83,7 @@ extension MainWindowController {
 
     /// A page handed over by a window that is closing.
     func takePage(_ rt: TabRuntime) {
-        browsers.adopt(rt.browser, for: rt.tabID, from: "another window's")
+        browsers.adopt(rt)
         refresh()
     }
 
@@ -103,10 +103,18 @@ extension MainWindowController {
         // (#807): that closes it, however soon after ⌘T.
         let click = NSApp.currentEvent.map { [.leftMouseDown, .rightMouseDown, .otherMouseDown].contains($0.type) && $0.window !== commandPanel } ?? false
         let open = Date().timeIntervalSince(commandBarOpenedAt)
-        CraLog.note(String(format: "command bar lost the keys %.2f s after opening%@", open, click ? " to a click" : ""))
+        CraLog.note(String(format: "command bar lost the keys %.2f s after opening%@%@", open, click ? " to a click" : "",
+                           NSApp.isActive ? "" : ", Cra not active"))
         if CommandBarClosing.takesKeysBack(secondsOpen: open, byClick: click) {
             DispatchQueue.main.async { [weak self] in
                 guard let self, self.commandBar.isOpen else { return }
+                // ⌘T, then ⌘Tab away: by now Cra isn't the active app, and the other app keeps the keys. The
+                // non-activating panel would take them from it, and what's typed there went into the bar (#1427).
+                guard CommandBarClosing.takesKeysBack(secondsOpen: open, byClick: click, craActive: NSApp.isActive) else {
+                    CraLog.note("command bar: another app took the keys as it opened; it waits for Cra")
+                    self.commandBarLostTheKeys()
+                    return
+                }
                 self.commandPanel.makeKeyAndOrderFront(nil)
             }
             return
@@ -117,11 +125,15 @@ extension MainWindowController {
     // The sidebar header's toggle moves into the traffic lights' place while they are gone (Arc).
     func windowWillEnterFullScreen(_ notification: Notification) {
         CraLog.note("full screen: entering")
+        fullScreenTransitioning = true
         updateFullscreenLayout(.willEnter)
         (window as? CraWindow)?.fullScreenChanged()
     }
     func windowWillExitFullScreen(_ notification: Notification) {
-        CraLog.note("full screen: leaving")
+        toast.windowWillLeaveFullScreen()
+        // Whether a toast is still over the window as macOS starts drawing its way out (#1398).
+        CraLog.note("full screen: leaving, toast \(toast.isShown ? "shown" : "none")")
+        fullScreenTransitioning = true
         updateFullscreenLayout(.willExit)
         (window as? CraWindow)?.fullScreenWillExit()
     }
@@ -133,6 +145,12 @@ extension MainWindowController {
             let fills = FullScreenEntry.fills(window: w.frame, screen: screen, topInset: w.screen?.safeAreaInsets.top ?? 0)
             CraLog.note(String(format: "full screen: in, window %.0fx%.0f on a %.0fx%.0f screen (%@)", w.frame.width, w.frame.height,
                                screen.width, screen.height, fills ? "fills it" : "doesn't fill it"))
+            // Whether macOS still shows the title bar a moment later (#1394: on macOS 15 a launch into full screen left
+            // the lights over the sidebar's toggle until the pointer went to the top). Only the pointer up there shows it.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
+                guard let self, let w = self.window, w.styleMask.contains(.fullScreen) else { return }
+                CraLog.note("full screen: title bar \(Self.fullScreenTitleBarReadout(w)) 2 s in")
+            }
         }
         updateFullscreenLayout(.didEnter)
         (window as? CraWindow)?.fullScreenChanged()
@@ -140,17 +158,28 @@ extension MainWindowController {
         floatingSidebar?.windowFullScreenChanged()
         // Remembered for the next launch (#426), unless a page's video took the window there.
         if !pageFullscreenWindow.enteredForPage { store.updateWindow(windowID) { $0.fullScreen = true } }
+        fullScreenTransitioning = false
+        windowFullscreenEscape.reset()
+        let restored = restoringFullScreen
+        restoringFullScreen = false
         if let toast = pendingNoticeToast {
             pendingNoticeToast = nil
             showNoticeToast(toast)
+        } else if let toast = WindowFullscreenEscape.entryToast(enteredForPage: pageFullscreenWindow.enteredForPage, restored: restored) {
+            // The user's own full screen (#1398): Arc says how to leave it, as for a page's.
+            CraLog.note("window notice: \(toast.text)")
+            showToast(toast.text)
         }
         runAfterFullScreen()
+        holdSidebarOpenIfEmpty()
     }
     // AppKit can announce an entry and then fail it, as when the window goes back into full screen at launch (#426)
     // behind a locked screen: the toggle and the lights go back to the window's places, and a video that took the
     // window there leaves its full screen too, as in Chrome, rather than fill a window that stayed one.
     func windowDidFailToEnterFullScreen(_ window: NSWindow) {
         CraLog.note("full screen: failed to enter")
+        fullScreenTransitioning = false
+        restoringFullScreen = false
         updateFullscreenLayout(.didFailToEnter)
         (self.window as? CraWindow)?.fullScreenChanged()
         floatingSidebar?.windowFullScreenChanged()
@@ -161,6 +190,7 @@ extension MainWindowController {
     }
     func windowDidFailToExitFullScreen(_ window: NSWindow) {
         CraLog.note("full screen: failed to leave")
+        fullScreenTransitioning = false
         updateFullscreenLayout(.didFailToExit)
         (self.window as? CraWindow)?.fullScreenChanged()
         // Asked to close (#1238): it closes all the same.
@@ -168,6 +198,7 @@ extension MainWindowController {
     }
     func windowDidExitFullScreen(_ notification: Notification) {
         CraLog.note("full screen: left")
+        fullScreenTransitioning = false
         (window as? CraWindow)?.showLightsAsAppKitDoes()
         updateFullscreenLayout(.didExit)
         (window as? CraWindow)?.fullScreenChanged()
@@ -181,6 +212,7 @@ extension MainWindowController {
         floatingSidebar?.sidebarVisibilityChanged()
         floatingSidebar?.windowFullScreenChanged()
         pageFullscreenWindow.windowLeftFullScreen()
+        windowFullscreenEscape.reset()
         shell.needsLayout = true
         // Out of full screen to close (#1238): now it closes, after AppKit has finished with the way out.
         if leavingFullScreenToClose { DispatchQueue.main.async { [weak self] in self?.closeAfterLeavingFullScreen() } }
@@ -188,6 +220,16 @@ extension MainWindowController {
 
     /// The sidebar header's toggle, the card and the glass follow WindowFullscreenLayout, which reads the style mask
     /// at every call but the two that start a transition.
+    /// In full screen the lights live in a title bar window of their own that macOS slides down while the pointer is at the
+    /// top: "hidden", "shown, pointer at the top" (as it should) or "shown, pointer below" (#1394).
+    static func fullScreenTitleBarReadout(_ window: NSWindow) -> String {
+        guard let bar = window.standardWindowButton(.closeButton)?.window, bar !== window else { return "none" }
+        guard bar.isVisible, bar.alphaValue > 0.01 else { return "hidden" }
+        let top = (window.screen ?? NSScreen.main)?.frame.maxY ?? .greatestFiniteMagnitude
+        let pointerAtTop = NSEvent.mouseLocation.y >= top - bar.frame.height - 40
+        return pointerAtTop ? "shown, pointer at the top" : "shown, pointer below"
+    }
+
     private func updateFullscreenLayout(_ event: WindowFullscreenLayout.Event) {
         fullscreenLayout.window(event, styleMaskFullscreen: window?.styleMask.contains(.fullScreen) ?? false)
         let fullscreen = fullscreenLayout.fullscreen
@@ -376,7 +418,7 @@ extension MainWindowController {
 
     /// The active displays' bounds, in CGWindowList's coordinates: only the part of a window on them can be seen
     /// (AeroSpace parks the windows of a workspace left in a corner, 1 pt of them showing).
-    private static func activeDisplayBounds() -> [CGRect] {
+    static func activeDisplayBounds() -> [CGRect] {
         var count: UInt32 = 0
         guard CGGetActiveDisplayList(0, nil, &count) == .success, count > 0 else { return [] }
         var ids = [CGDirectDisplayID](repeating: 0, count: Int(count))
@@ -389,6 +431,17 @@ extension MainWindowController {
     func windowCoverageReadout() -> String {
         guard let window else { return "window coverage: no window" }
         return "window coverage: \(Self.coverage(of: window).summary)"
+    }
+
+    /// Where `park` puts a window: the display's bottom-right corner with 1 pt of it showing, or its bottom-left when
+    /// another display lies to the right, as AeroSpace picks the corner that reaches into no other display. Parked into a
+    /// neighbouring display, the window showed there (on a Mac with three displays side by side), and no longer counted
+    /// as parked.
+    static func debugParkOrigin(for size: NSSize, on screen: NSRect) -> NSPoint {
+        let y = screen.minY - size.height + 1
+        let right = NSRect(x: screen.maxX - 1, y: y, width: size.width, height: size.height)
+        let reachesAnother = NSScreen.screens.contains { $0.frame != screen && $0.frame.intersects(right.insetBy(dx: 1, dy: 0)) }
+        return reachesAnother ? NSPoint(x: screen.minX - size.width + 1, y: y) : right.origin
     }
 
     /// `cra://debug?coverWindow=<mode>`: what takes this window out of sight, or doesn't, for the
@@ -407,7 +460,7 @@ extension MainWindowController {
         // when its workspace was left); unpark keeps the cover window, and the keys, where they are.
         if mode == "park", debugCover != nil, let screen = window.screen?.frame {
             debugParkedFrame = window.frame
-            window.setFrameOrigin(NSPoint(x: screen.maxX - 1, y: screen.minY - window.frame.height + 1))
+            window.setFrameOrigin(Self.debugParkOrigin(for: window.frame.size, on: screen))
             return CraLog.note("cover window: parked at \(NSStringFromRect(window.frame)) on \(NSStringFromRect(screen)), this window \(window.isKeyWindow ? "key" : "not key")")
         }
         if mode == "unpark" {
@@ -439,7 +492,7 @@ extension MainWindowController {
             // park: AeroSpace focuses a window of the workspace switched to and moves this one to a corner, 1 pt showing.
             if mode == "park", let screen = window.screen?.frame {
                 debugParkedFrame = window.frame
-                window.setFrameOrigin(NSPoint(x: screen.maxX - 1, y: screen.minY - window.frame.height + 1))
+                window.setFrameOrigin(Self.debugParkOrigin(for: window.frame.size, on: screen))
                 CraLog.note("cover window: parked at \(NSStringFromRect(window.frame)) on \(NSStringFromRect(screen))")
             }
             // late (#1043): beside the window as it takes key, over all of it a second later, as an app that orders its
@@ -569,7 +622,8 @@ extension MainWindowController {
     /// relaunch. It waits for the window to be on screen and for a space swipe to land; a tab ends it,
     /// and the pointer then sends the sidebar in as before.
     func holdSidebarOpenIfEmpty() {
-        guard let floatingSidebar, window?.isVisible == true, sidebarUI.spaceSwipe == 0,
+        // On its way into full screen the panel waits: it was one more window for macOS 27 to place (#1318).
+        guard let floatingSidebar, window?.isVisible == true, sidebarUI.spaceSwipe == 0, fullScreenEntry.letsSidebarOut,
               sidebarPresentation.mode == .heldOpen, !floatingSidebar.isShown else { return }
         floatingSidebar.showInPlace()
     }
@@ -581,6 +635,7 @@ extension MainWindowController {
         dismissTransientUI()
         sidePanel.closeAll()
         for p in peeks { p.closeWindow() }
+        closeVideoSpaces()
         browsers.closeAll()
         guard let window else { return }
         // Out of full screen first: a full-screen window ordered out leaves its Space behind.
@@ -605,9 +660,21 @@ extension MainWindowController {
     func bringBack() {
         guard isPutAway else { return }
         isPutAway = false
+        // Called as the window is about to show (browserWindowWillShow). One that was in full screen goes there first, before
+        // the refresh's page window takes it on screen windowed, in a Space macOS 27 then leaves behind (#1467).
+        if enterFullScreenBeforeShowing() { return refresh() }
         refresh()
-        // Called as the window is about to show (browserWindowWillShow).
         DispatchQueue.main.async { [weak self] in self?.enterSavedFullScreen() }
+    }
+
+    /// Toggles full screen on a window not on screen yet that is meant to be there, so AppKit puts it straight in its
+    /// full-screen Space when anything orders it in (#1318, #1467). False: nothing to do, or an entry is under way.
+    func enterFullScreenBeforeShowing() -> Bool {
+        guard !isTornDown, let window, !window.isVisible, asksBeforeShowing(window) else { return false }
+        CraLog.note("full screen ask: entering before the window shows")
+        restoringFullScreen = true
+        window.toggleFullScreen(nil)
+        return true
     }
 
     /// A window that was in full screen when Cra quit (or went to the menu bar) goes back into it
@@ -648,9 +715,49 @@ extension MainWindowController {
                     self.windowDidFailToEnterFullScreen(window)
                     return
                 }
+                self.restoringFullScreen = true
                 window.toggleFullScreen(nil)
             }
         }
+    }
+
+    /// A new window from one in full screen (#528), or one quit in full screen (#426, #1467), goes there before it is shown, so it comes up in its full-screen Space
+    /// at once, as in Safari and Chrome. Shown windowed first, on macOS 27.2.1 it got a Space of its own that the entry
+    /// half a second later left behind ("Fullscreen" in Mission Control), with a two-step animation (GitHub #1318). `then`
+    /// runs once it is there (⌘N's command bar). An entry AppKit fails is tried again with the window shown (#1289).
+    func showInFullScreen(then: (() -> Void)? = nil) {
+        guard !isTornDown, let window, !window.isVisible, asksBeforeShowing(window) else {
+            if store.window(windowID).fullScreen, let window, !window.styleMask.contains(.fullScreen), !fullScreenEntry.entering {
+                // cra.log says why a window meant for full screen shows first (#1467).
+                CraLog.note("full screen ask: shows first (\(window.isVisible ? "already on screen" : "torn down"))")
+            }
+            showWindow(nil)
+            enterSavedFullScreen(then: then)
+            return
+        }
+        CraLog.note("full screen ask: entering before the window shows")
+        afterFullScreen = then
+        if Self.failFullScreenEntryForTests > 0 {
+            // Scenarios: AppKit fails the entry, as it did on macOS 27 (#1289).
+            Self.failFullScreenEntryForTests -= 1
+            showWindow(nil)
+            DispatchQueue.main.async { [weak self] in
+                guard let self, !self.isTornDown, let window = self.window else { return }
+                self.windowDidFailToEnterFullScreen(window)
+            }
+            return
+        }
+        restoringFullScreen = true
+        window.toggleFullScreen(nil)
+        showWindow(nil)
+        CraLog.note("full screen: window shown \(window.styleMask.contains(.fullScreen) ? "in full screen" : "windowed")")
+    }
+
+    /// Whether the window, not on screen yet, goes into full screen before it shows: it is meant to be there (a new window
+    /// from one in full screen, one quit or put away in full screen) and no entry is under way.
+    private func asksBeforeShowing(_ window: NSWindow) -> Bool {
+        fullScreenEntry.askBeforeShowing(wantsFullScreen: store.window(windowID).fullScreen,
+                                         inFullScreen: window.styleMask.contains(.fullScreen))
     }
 
     /// Scenarios (#1289): how many of Cra's own full-screen entries AppKit fails, as macOS 27 failed ⌘N's
@@ -674,6 +781,7 @@ extension MainWindowController {
             let then = afterFullScreen
             afterFullScreen = nil
             then?()
+            holdSidebarOpenIfEmpty()
             return
         }
         CraLog.note("full screen: failed to enter, trying once more")
@@ -696,6 +804,7 @@ extension MainWindowController {
         dismissTransientUI()
         sidePanel.closeAll()
         for p in peeks { p.closeWindow() }
+        closeVideoSpaces()
         // A page another window shows behind its blurred stand-in moves there with its history
         // and state; closed with this window, that window loaded it again from scratch.
         for id in Array(browsers.runtimes.keys) {

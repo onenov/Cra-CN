@@ -1303,19 +1303,29 @@ struct MobileTabCarouselTests {
         #expect(!MobileTabCarousel.closes(translation: 0, velocity: 4000))
     }
 
-    /// A card thrown up leaves at the swipe's own speed and doesn't fade, as Arc Search's: Cra flew every card off in
-    /// 0.28 s from a standstill, easing in and fading, so a fast swipe looked slow (#1218). A slow let-go past the
-    /// distance still leaves briskly.
+    /// A thrown card leaves at Arc Search's speed whatever the swipe's, slowing evenly to a stop off the top, and
+    /// doesn't fade (#1218). Cra first took 0.28 s from a standstill, easing in and fading; then it left at the swipe's
+    /// own speed, so a card let go slowly past the distance crept off at 1,200 pt a second where Arc's shoots off.
     @Test(.bug("https://github.com/VictorKildahl/cra/issues/1218"))
-    func aThrownCardLeavesAtTheSwipesSpeed() {
-        for velocity: CGFloat in [-1500, -3000, -6000] {
-            let duration = MobileTabCarousel.throwDuration(travel: 800, velocity: velocity)
-            #expect(abs(800 / CGFloat(duration) + velocity) < 1, "at \(velocity) pt/s")
+    func aThrownCardLeavesAtArcSearchsSpeed() {
+        #expect(MobileTabCarousel.throwSpeed == 5400)
+        // Starting at the curve's slope at 0 (2 for 2t - t²) times the average speed.
+        for travel: CGFloat in [250, 800] {
+            let duration = CGFloat(MobileTabCarousel.throwDuration(travel: travel))
+            #expect(abs(2 * travel / duration - MobileTabCarousel.throwSpeed) < 1, "over \(travel) pt")
         }
-        #expect(MobileTabCarousel.throwDuration(travel: 800, velocity: -6000) < 0.28, "a fast swipe beats the old 0.28 s")
-        // Let go slowly after dragging it 120 pt or more: the slowest throw.
-        #expect(abs(800 / CGFloat(MobileTabCarousel.throwDuration(travel: 800, velocity: -100)) - MobileTabCarousel.slowestThrow) < 1)
-        #expect(MobileTabCarousel.throwDuration(travel: 800, velocity: 300) > 0, "a card let go moving down still leaves")
+        // A card let go high up has less way to go and lands sooner, at the same start speed.
+        #expect(MobileTabCarousel.throwDuration(travel: 250) < MobileTabCarousel.throwDuration(travel: 800))
+        #expect(MobileTabCarousel.throwDuration(travel: 800) < 0.3)
+        #expect(MobileTabCarousel.throwDuration(travel: -20) == 0)
+        // The curve: way done = 2t - t², so it leaves fast and comes to rest at the end.
+        let (c1, c2) = MobileTabCarousel.throwCurve
+        for t in stride(from: 0.0, through: 1.0, by: 0.125) {
+            let s = CGFloat(t), u = 1 - s
+            let x = 3 * u * u * s * c1.x + 3 * u * s * s * c2.x + s * s * s
+            let y = 3 * u * u * s * c1.y + 3 * u * s * s * c2.y + s * s * s
+            #expect(abs(x - s) < 0.0001 && abs(y - (2 * s - s * s)) < 0.0001, "at \(t)")
+        }
         #expect(!MobileTabCarousel.thrownCardFades)
     }
 }
@@ -2987,12 +2997,88 @@ struct MobileBrowseFollowUpTests {
 
 /// The Spaces sheet's colour and text.
 struct MobileSpacesSheetTests {
-    @Test func darkSpacesGetWhiteTextAndLightOnesDark() {
-        let phantom = MobileSpaces.sheetStyle(colors: ["#181818", "#262626"])
-        #expect(phantom == .init(fill: "#696969", lightText: true))
-        #expect(MobileSpaces.sheetStyle(colors: ["#8A57B5"])?.lightText == true, "a purple like Arc Search's")
-        #expect(MobileSpaces.sheetStyle(colors: ["#C7CAFF", "#FFE5E5"])?.lightText == false)
-        #expect(MobileSpaces.sheetStyle(colors: []) == nil)
+    /// In light mode the sheet is the colour the Mac's sidebar shows, not the first colour washed toward white:
+    /// a punchy red on the Mac came out pale on the phone (#1446).
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1446"))
+    func lightSheetIsTheMacsSidebarColour() {
+        // A one-colour red at full intensity on Light: 74 % of the red over Arc's light material (96.5 % white),
+        // as the Mac draws it. The old wash gave #EE7E80, and an opaque theme at full intensity a third paler than on the Mac.
+        var red = SpaceTheme(colors: ["#E5383B"], intensity: 1, noise: 0, appearance: "light")
+        red.solid = true
+        let style = MobileSpaces.sheetStyle(theme: red)
+        #expect(style.fill == "#E9696C")
+        #expect(!style.lightText)
+        // Its text and folder are the Mac's: Arc's ink and Arc's folder tones of the red.
+        let tones = FolderTones(themeColor: "#E5383B", dark: false)
+        #expect(style.text == SpaceTheme.ink("#E5383B").hex)
+        #expect([style.folderEdge, style.folderFront, style.folderBack] == [tones.outline.hex, tones.front.hex, tones.back.hex])
+        // Lower, it is paler, as on the Mac.
+        red.intensity = 0.2
+        #expect(MobileSpaces.sheetStyle(theme: red).fill == "#F1BDBE")
+        // An opaque light preset at half intensity: pulled 30 % toward white, as the Mac's sidebar is.
+        #expect(MobileSpaces.sheetStyle(theme: SpaceTheme(colors: ["#C7CAFF", "#FFE5E5"], intensity: 0.5, noise: 0, appearance: "light")).fill == "#D8DAFF")
+        // A dark one stays dark, with white text and the Mac's white-over-sidebar folder.
+        let phantom = MobileSpaces.sheetStyle(theme: SpaceTheme(colors: ["#181818", "#262626"], intensity: 0.9, noise: 0, appearance: "dark"))
+        #expect(phantom.fill == "#171717")
+        #expect(phantom.lightText)
+        #expect(phantom.folderEdge == "#DCDCDC")
+        // Auto shows its light half, as macOS Light does.
+        let auto = SpaceTheme(light: SpaceTheme(colors: ["#F8D558"], intensity: 1, noise: 0, appearance: "light"),
+                              dark: SpaceTheme(colors: ["#010220"], intensity: 1, noise: 0, appearance: "dark"))
+        #expect(MobileSpaces.sheetStyle(theme: auto).fill == "#F8D558")
+    }
+
+    /// A folder's icon from Change Icon… reaches the phone, inside the folder or in its place, as the Mac draws it
+    /// under its "More folder icons" (#1446).
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1446"))
+    func folderRowsCarryTheMacsIcon() throws {
+        var document = SidebarDocument.fresh()
+        let space = document.spaces[0]
+        var star = SidebarItem.folder("Star", parent: space.pinnedContainerID)
+        star.folderSymbol = .star
+        var gem = SidebarItem.folder("Gem", parent: space.pinnedContainerID)
+        gem.folderEmoji = "💎"
+        gem.folderIconReplaces = true
+        var plain = SidebarItem.folder("Plain", parent: space.pinnedContainerID)
+        plain.folderIcon = .white
+        var code = SidebarItem.folder("Code", parent: space.pinnedContainerID)
+        code.folderSystemSymbol = "chevron.left.forwardslash.chevron.right"
+        document.items += [star, gem, plain, code]
+        if let i = document.items.firstIndex(where: { $0.id == space.pinnedContainerID }) {
+            document.items[i].children = [star.id, gem.id, plain.id, code.id]
+        }
+        func looks(_ more: Bool) throws -> [String: MobileSpaces.FolderLook] {
+            let rows = try #require(MobileSpaces.spaces(in: document, moreFolderIcons: more).first).rows
+            return Dictionary(uniqueKeysWithValues: rows.compactMap { row in row.folder.map { (row.title, $0) } })
+        }
+        let on = try looks(true)
+        #expect(on["Star"] == .init(icon: .init(pick: .arc(.star), replacesFolder: false), style: nil))
+        #expect(on["Gem"] == .init(icon: .init(pick: .emoji("💎"), replacesFolder: true), style: nil))
+        #expect(on["Plain"] == .init(icon: .init(pick: nil, replacesFolder: false), style: .white))
+        #expect(on["Code"]?.icon.pick == .system("chevron.left.forwardslash.chevron.right"))
+        // With the Mac's switch off an emoji isn't drawn there, and an icon sits inside the folder.
+        let off = try looks(false)
+        #expect(off["Gem"]?.icon == .init(pick: nil, replacesFolder: false))
+        #expect(off["Star"]?.icon.pick == .arc(.star))
+        #expect(MobileSpaces.spaces(in: document).first?.theme == space.theme)
+    }
+
+    /// The Mac's "More folder icons" from its synced settings.json; while that file isn't on the phone, the
+    /// sidebar's own picks show (only a Mac with the switch on writes an emoji or Replace Folder).
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1446"))
+    func theMacsMoreFolderIconsSwitchIsRead() {
+        #expect(MobileSpaces.macMoreFolderIcons(settings: Data(#"{"moreFolderIcons":true,"other":1}"#.utf8)))
+        #expect(!MobileSpaces.macMoreFolderIcons(settings: Data(#"{"moreFolderIcons":false}"#.utf8)))
+        #expect(!MobileSpaces.macMoreFolderIcons(settings: Data("{}".utf8)), "a Mac that never turned it on")
+        #expect(MobileSpaces.macMoreFolderIcons(settings: nil))
+        #expect(MobileSpaces.macMoreFolderIcons(settings: Data("not json".utf8)))
+    }
+
+    /// Arc's 24 folder glyphs are characters of the Ionicons font both apps carry.
+    @Test func everyArcFolderGlyphHasItsIonicon() {
+        let characters = FolderSymbol.allCases.map(\.ionicon)
+        #expect(Set(characters).count == FolderSymbol.allCases.count)
+        #expect(FolderSymbol.star.ionicon == "\u{f53b}")
     }
 
     /// In dark mode Arc Search draws a Space's sheet in shades of its colour at fixed perceived
@@ -3237,6 +3323,67 @@ struct MobileRecentTabsTests {
         #expect(MobileRecentTabs.rows(open: [Self.tab("https://www.EXAMPLE.com:443/", "A", 9)],
                                       archived: [Self.tab("http://example.com:80", "B", 5),
                                                  Self.tab("https://example.com/#x", "C", 4)], mac: nil, limit: 10).isEmpty)
+    }
+
+    /// A row swiped away under the empty field (Remove, as Arc Search's links there could be swiped away, #1407) leaves
+    /// the list and the next one fills its place. The same page under another scheme, "www." or fragment goes with it.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1407")) func aSwipedAwayRowLeavesTheList() {
+        let document = Self.sidebar(pinned: [Self.mac("https://pin.example", "Pin", 8)])
+        let archived = [Self.tab("https://a.example", "A", 6), Self.tab("https://b.example", "B", 5)]
+        let before = MobileRecentTabs.rows(open: [], archived: archived, mac: document, limit: 2)
+        #expect(before.map(\.title) == ["Pin", "A"])
+        var dismissed = MobileRecentTabs.dismissing(before[0], at: Date(timeIntervalSince1970: 10), from: [:])
+        #expect(MobileRecentTabs.rows(open: [], archived: archived, mac: document, dismissed: dismissed, limit: 2).map(\.title) == ["A", "B"])
+        dismissed = MobileRecentTabs.dismissing(before[1], at: Date(timeIntervalSince1970: 11), from: dismissed)
+        #expect(MobileRecentTabs.rows(open: [], archived: archived, mac: document, dismissed: dismissed, limit: 2).map(\.title) == ["B"])
+        let sameA = [Self.tab("http://www.a.example/#top", "A again", 6)]
+        #expect(MobileRecentTabs.rows(open: [], archived: sameA, mac: nil, dismissed: dismissed, limit: 4).isEmpty)
+    }
+
+    /// A page swiped away comes back once it is used again: a Mac pinned tab picked on the Mac after the swipe, a phone
+    /// tab closed again after it. One never used since stays away, a never-used Mac pin included.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1407")) func aSwipedAwayPageComesBackWhenUsedAgain() {
+        let swiped = Date(timeIntervalSince1970: 100)
+        let dismissed = ["https://pin.example": swiped, "https://never.example": swiped, "https://closed.example": swiped]
+            .reduce(into: [String: Date]()) { $0[MobileSuggestions.pageKey($1.key)] = $1.value }
+        let stale = Self.sidebar(pinned: [Self.mac("https://pin.example", "Pin", 50), Self.mac("https://never.example", "Never", nil)])
+        #expect(MobileRecentTabs.rows(open: [], archived: [Self.tab("https://closed.example", "Closed", 90)], mac: stale,
+                                      dismissed: dismissed, limit: 4).isEmpty)
+        let used = Self.sidebar(pinned: [Self.mac("https://pin.example", "Pin", 150), Self.mac("https://never.example", "Never", nil)])
+        #expect(MobileRecentTabs.rows(open: [], archived: [Self.tab("https://closed.example", "Closed", 120)], mac: used,
+                                      dismissed: dismissed, limit: 4).map(\.title) == ["Pin", "Closed"])
+    }
+
+    /// What was swiped away is kept for the newest `maxDismissed` pages only, so the list can't grow without end.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1407")) func onlyTheNewestSwipesAreKept() {
+        var dismissed: [String: Date] = [:]
+        for i in 0..<(MobileRecentTabs.maxDismissed + 5) {
+            let row = MobileRecentTabs.Row(title: "\(i)", url: "https://p\(i).example", source: .mac, lastUsed: nil)
+            dismissed = MobileRecentTabs.dismissing(row, at: Date(timeIntervalSince1970: Double(i)), from: dismissed)
+        }
+        #expect(dismissed.count == MobileRecentTabs.maxDismissed)
+        #expect(dismissed[MobileSuggestions.pageKey("https://p0.example")] == nil)
+        #expect(dismissed[MobileSuggestions.pageKey("https://p\(MobileRecentTabs.maxDismissed + 4).example")] != nil)
+    }
+
+    /// The swiped-away pages are kept in settings.json; a file from before #1407 has none.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1407")) func swipedAwayPagesAreSavedWithTheSettings() throws {
+        var settings = MobileSettings()
+        settings.dismissedRecentTabs = ["https://a.example/": Date(timeIntervalSince1970: 1_000)]
+        let decoded = try JSONDecoder().decode(MobileSettings.self, from: JSONEncoder().encode(settings))
+        #expect(decoded.dismissedRecentTabs == settings.dismissedRecentTabs)
+        let old = try JSONDecoder().decode(MobileSettings.self, from: Data(#"{"hasSearched":true}"#.utf8))
+        #expect(old.dismissedRecentTabs.isEmpty && old.hasSearched)
+    }
+
+    /// Clear History forgets the swiped-away pages too: they are pages visited.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1407")) func clearHistoryForgetsTheSwipedAwayPages() {
+        var settings = MobileSettings()
+        settings.hasSearched = true
+        settings.dismissedRecentTabs = ["https://a.example/": Date(timeIntervalSince1970: 1_000)]
+        settings.forgetHistory()
+        #expect(settings.dismissedRecentTabs.isEmpty)
+        #expect(settings.hasSearched, "only history goes")
     }
 
     static func mac(_ url: String, _ title: String, _ date: Double?) -> SidebarItem {

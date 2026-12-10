@@ -22,12 +22,26 @@ extension MainWindowController {
             _ = SystemAppearance.shared.isDark
             _ = TidyTabsService.shared.modelAvailable
             _ = PowerSource.shared.onBattery
+            _ = PowerSource.shared.lowBattery
         } onChange: { [weak self] in
             Task { @MainActor in
                 self?.refresh()
                 self?.observeStore()
             }
         }
+    }
+
+    /// Advanced ▸ Power saving mode: a see-through window without the system shadow, always, on battery (#1068) or on a
+    /// battery at 20% or lower (#1483).
+    /// See-through is the window's own opacity, which also follows the window going inactive (ShellView.onOpacityChange).
+    func refreshShadow() {
+        guard let w = window else { return }
+        let saving = store.settings.powerSaving.isActive(onBattery: PowerSource.shared.onBattery,
+                                                         batteryLevel: PowerSource.shared.batteryLevel)
+        let shadow = WindowShadow.casts(seeThrough: !w.isOpaque, powerSaving: saving)
+        if w.hasShadow != shadow { w.hasShadow = shadow }
+        // The loading bar holds still in a window behind while power saving is active (LoadingIndicator.animates).
+        shell.loadingIndicator.powerSaving = saving
     }
 
     func refresh() {
@@ -79,19 +93,10 @@ extension MainWindowController {
             // The command bar follows macOS (#187); only its selected row and info badge take the
             // space's palette, also when the space changes under an open bar.
             commandBar.theme = space.theme.shown
-            // Vibrant themes see through to the desktop like Arc; others are opaque.
-            shell.vibrancy.isHidden = !palette.vibrant
-            shell.vibrancyLift.isHidden = !palette.vibrant
-            shell.setTheme(vibrantDark: palette.vibrant && palette.isDark, vibrantLight: palette.vibrant && !palette.isDark, solid: palette.solid,
-                           lightMaterial: palette.lightMaterial, darkGradient: palette.darkGradient, glass: palette.glass,
-                           oneColour: palette.oneColour, macOSDark: palette.macOSDark)
-            shell.setSpaceWindowBackground(palette.vibrant ? nil : NSColor(palette.gradientColors.first ?? .gray))
+            shell.setSpaceTheme(palette)
         }
 
-        // Advanced ▸ Power saving mode: a see-through window without the system shadow, always or on battery (#1068).
-        let saving = store.settings.powerSaving.isActive(onBattery: PowerSource.shared.onBattery)
-        let shadow = WindowShadow.casts(seeThrough: palette.vibrant, powerSaving: saving)
-        if let w = window, w.hasShadow != shadow { w.hasShadow = shadow }
+        refreshShadow()
 
         let ring = NSColor(space.theme.shadedDark)
         if shell.focusRingColor != ring { shell.focusRingColor = ring }
@@ -133,8 +138,9 @@ extension MainWindowController {
         let liveFocus = selected.flatMap { elsewhere.contains($0) ? nil : $0 }
         for c in shell.paneCards {
             c.showsElsewhere = elsewhere.contains(c.tabID)
-            c.elsewhereSnapshot = c.showsElsewhere ? app.runtime(for: c.tabID)?.snapshot : nil
+            c.elsewhereSnapshot = c.showsElsewhere || c.videoAway != nil ? app.runtime(for: c.tabID)?.snapshot : nil
         }
+        syncVideoSpaceStandIns()
         sidebarUI.splitPaneIDs = panes.count > 1 ? panes : []
         // Arc keeps the find bar with the tab it was opened on: it goes when you switch away (before
         // browsers.show, so the old page stops finding) and comes back when you return.
@@ -158,6 +164,7 @@ extension MainWindowController {
         // One pill per window (#579): the whole pill only over the agent's tab, from the moment it is in front.
         followAgentPill()
         shell.layoutContentChildren()
+        floatingSidebar?.finishMaterialHandoff(to: space.id)
         // A pill per page (#1123), after the layout: each agent tab's pill over its pane as the panes now lie, or away.
         followAgentPills()
         // The glow on the page an agent controls: only while a tab an agent works in is in front, in or out at once.
@@ -263,11 +270,18 @@ extension MainWindowController {
         let parts = pick.split(separator: ":", maxSplits: 1).map(String.init)
         let icon: SpaceIcon = parts.first == "emoji" && parts.count == 2 ? .emoji(parts[1])
             : parts.first == "symbol" && parts.count == 2 ? .symbol(parts[1]) : .none
-        TabIconPicker.apply(icon, to: group.id, store: store, favicons: app.favicons)
+        // folder and logo: Tab's Logo | Folder under the picker (#1426).
+        if pick == "folder" || pick == "logo" {
+            TabIconPicker.choose(pick == "folder" ? .folder : .logo, for: group.id, store: store, favicons: app.favicons)
+            TabIconPicker.shown?.performClose(nil)
+        } else {
+            TabIconPicker.apply(icon, to: group.id, store: store, favicons: app.favicons)
+        }
         let key = store.item(group.id)?.groupIconKey
         let prefix = key.map { k in ["custom-emoji-", "custom-symbol-", "custom-"].first { k.hasPrefix($0) } ?? k } ?? "none"
         let image = key.flatMap { app.favicons.image(forKey: $0) } != nil ? 1 : 0
-        CraLog.note("group icon \(title) \(pick): key=\(prefix) image=\(image)")
+        let folder = store.item(group.id)?.groupShowsFolder == true ? " folder=1" : ""
+        CraLog.note("group icon \(title) \(pick): key=\(prefix) image=\(image)\(folder)")
     }
 
     /// `cra://debug?dragEnd`: a drag of a row of this window's list let go at a screen point
@@ -374,11 +388,13 @@ extension MainWindowController {
 
     /// For test hooks: a menu's rows, "|" between rows, "──" for a separator, "▸" after a submenu,
     /// " (off)" after a dimmed row, " ⌥" after a row ⌥ shows in place of the one before it.
-    static func menuReadout(_ menu: NSMenu) -> String {
+    static func menuReadout(_ menu: NSMenu, icons: Bool = false) -> String {
         menu.items.map { item -> String in
             if item.isSeparatorItem { return "──" }
             if let swatches = item.view as? GroupColorSwatches { return swatches.debugReadout }
-            return item.title + (item.submenu != nil ? " ▸" : "") + (item.isEnabled ? "" : " (off)") + (item.isAlternate ? " ⌥" : "")
+            let icon = icons && item.requestsVisibleImage ? "[icon]" : ""
+            let title = icon + item.title + (item.submenu != nil ? " ▸" : "")
+            return title + (item.isEnabled ? "" : " (off)") + (item.isAlternate ? " ⌥" : "")
         }.joined(separator: "|")
     }
 
@@ -389,7 +405,7 @@ extension MainWindowController {
     /// name in edit if the row opened one. `group`: the n-th Tidy Tabs header's menu. `run=Color <name>` picks a color
     /// from a group's swatches (Open folders on cards), as a click on it does; `run=Color custom` presses the ring after
     /// them, which opens its picker beside the group.
-    func testTabMenu(_ n: Int, label: String, run: String?, split: Bool = false, folder: Bool = false, group: Bool = false) {
+    func testTabMenu(_ n: Int, label: String, run: String?, icons: Bool = false, split: Bool = false, folder: Bool = false, group: Bool = false) {
         let kind = group ? "group menu" : folder ? "folder menu" : split ? "split menu" : "tab menu"
         func rows(in v: NSView) -> [SidebarRowView] {
             if let r = v as? TabRowView, !split, !folder, !group { return [r] }
@@ -443,7 +459,7 @@ extension MainWindowController {
             let rows = item.title == BrowserLocalization.text("Move to Folder")
                 ? item.submenu!.items.map { $0.isSeparatorItem ? "──" : String(repeating: "› ", count: $0.indentationLevel) + $0.title + ($0.state == .on ? " ✓" : "") }
                     .joined(separator: "|")
-                : Self.menuReadout(item.submenu!)
+                : Self.menuReadout(item.submenu!, icons: icons)
             CraLog.note("\(kind) \(label) \(item.title): \(rows)")
         }
         let all = menu.items + menu.items.flatMap { $0.submenu.map(flat) ?? [] }

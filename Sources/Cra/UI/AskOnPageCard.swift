@@ -327,8 +327,8 @@ struct AskOnPageView: View {
                     .lineLimit(1).truncationMode(.middle)
                     .help(countLabel).accessibilityLabel(countLabel)
                 if matches > 0 {
-                    iconButton("arrow.up", label: "Previous") { controller?.onFind(overlay.findQuery, false) }
-                    iconButton("arrow.down", label: "Next") { controller?.onFind(overlay.findQuery, true) }
+                    iconButton("arrow.up", label: BrowserLocalization.text("Previous")) { controller?.onFind(overlay.findQuery, false) }
+                    iconButton("arrow.down", label: BrowserLocalization.text("Next")) { controller?.onFind(overlay.findQuery, true) }
                 }
             }
             // Arc shows Ask with the field still empty (the reporter's capture); it asks once there is text.

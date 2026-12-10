@@ -16,6 +16,15 @@ enum FloatingSidebarTests {
         // the switch back to the Mac.
         ReduceTransparency.shared.force(false)
         groundFollowsTheWindow()
+        groundKeepsItsBlurWhileTheGroupResolves()
+        opaqueCoverSurvivesPaletteChanges()
+        nativeLightMaterialSurvivesSpaceSwipe()
+        equivalentLightMaterialsDoNotNeedACover()
+        backdropReconcilesAfterPageHandoff()
+        sharedGroundFollowsAndSettles()
+        mixedGroundFinishesAndCancels()
+        hiddenSidebarForgetsTheSwipe()
+        tintHandoffAndColourProbe()
         ReduceTransparency.shared.force(nil)
         let window = ButtonWindow(contentRect: NSRect(x: -10000, y: -10000, width: 1400, height: 880),
                               styleMask: [.borderless], backing: .buffered, defer: false)
@@ -1056,6 +1065,18 @@ enum FloatingSidebarTests {
         if waited { RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05)) }
     }
 
+    // promise: #1461
+    /// The ground's capture shares the window's backdrop group. When the window's blur changed shape as a swipe settled
+    /// (4 strips around a page card to 1), the window server re-resolved the group and the ground drew AppKit's flat
+    /// substitute grey meanwhile: on a busy Mac the floating sidebar went from 3E3B3A to 636261 for seconds. Its capture
+    /// keeps the blur instead (the window's own capture, ShellView's, still swaps the colour in while it isn't live, #83).
+    @MainActor
+    static func groundKeepsItsBlurWhileTheGroupResolves() {
+        let ground = FloatingSidebarGround(frame: NSRect(x: 0, y: 0, width: 300, height: 800))
+        expect(ground.substitutesWhileResolving == false,
+               "the floating sidebar's ground keeps its blur while the group resolves (\(String(describing: ground.substitutesWhileResolving)))")
+    }
+
     private static func expect(_ condition: @autoclosure () -> Bool, _ message: String) {
         guard condition() else { fatalError(message) }
         checks += 1
@@ -1063,6 +1084,135 @@ enum FloatingSidebarTests {
 }
 
 extension FloatingSidebarTests {
+    // promise: #1404
+    @MainActor
+    static func opaqueCoverSurvivesPaletteChanges() {
+        let window = ButtonWindow(contentRect: NSRect(x: -10000, y: -10000, width: 1400, height: 880),
+                                  styleMask: [.borderless], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        let shell = ShellView(frame: NSRect(origin: .zero, size: window.frame.size))
+        window.contentView = shell
+        var palette = SpacePalette(vibrant: true, isDark: true, solid: true, oneColour: true, macOSDark: true)
+        let sidebar = FloatingSidebarController(shell: shell, window: window, palette: { palette }, makeBackground: { NSView() })
+        sidebar.pressedMouseButtons = { 0 }
+        sidebar.sidebarHidden = { true }
+        sidebar.show()
+        let opaque = "cover 1.00, page blur off"
+        let darkGround = palette
+        let lightGround = SpacePalette(vibrant: true)
+        let resting = "cover 0.00, page blur off"
+        expect(sidebar.backdropOpacityReadout == resting, "at rest the calibrated ground has no extra backing")
+        for (from, to) in [(darkGround, lightGround), (lightGround, darkGround)] {
+            palette = from
+            sidebar.followSpaceGround(from: from, to: to, progress: 0.5, tracking: true, settling: false, velocity: 0)
+            expect(sidebar.backdropOpacityReadout == opaque, "the cover is opaque when the calibrated ground is mixed")
+            palette = darkGround
+            sidebar.followSpaceGround(from: darkGround, to: darkGround, progress: 0, tracking: true, settling: false, velocity: 0)
+            expect(sidebar.backdropOpacityReadout == resting, "the calibrated ground is alone after the swipe ends")
+        }
+        let darkMaterial = SpacePalette(vibrant: true, isDark: true)
+        let flatTint = SpacePalette()
+        palette = darkMaterial
+        sidebar.refreshBackdrop()
+        expect(sidebar.backdropOpacityReadout == resting, "a vibrant dark palette without a calibrated ground keeps its native material at rest")
+        let blur = sidebar.panelWindow.flatMap { FloatingSidebarTests.shell_slider($0) }?
+            .subviews.compactMap { $0 as? NSVisualEffectView }.first
+        expect(blur?.isHidden == false && blur?.material == .underWindowBackground, "the native dark material draws instead of a flat cover")
+        for (from, to) in [(darkMaterial, flatTint), (flatTint, darkMaterial)] {
+            palette = from
+            sidebar.followSpaceGround(from: from, to: to, progress: 0.5, tracking: true, settling: false, velocity: 0)
+            expect(sidebar.backdropOpacityReadout == opaque, "two uncalibrated grounds still have an opaque cover while swiping")
+            palette = darkMaterial
+            sidebar.followSpaceGround(from: darkMaterial, to: darkMaterial, progress: 0, tracking: false, settling: true, velocity: 0)
+            expect(sidebar.backdropOpacityReadout == opaque, "the cover survives release until the tint has settled")
+            let deadline = Date(timeIntervalSinceNow: 2)
+            while sidebar.backdropOpacityReadout != resting, Date() < deadline {
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.025))
+            }
+            expect(sidebar.backdropOpacityReadout == resting, "the native dark material returns after the settle")
+            let panelLayers = sidebar.panelWindow.flatMap { FloatingSidebarTests.shell_slider($0) }?.layer?.sublayers ?? []
+            expect(panelLayers.contains { $0.animation(forKey: "spaceCoverFade") != nil },
+                   "the outgoing opaque backing fades instead of disappearing in one frame")
+        }
+        palette = flatTint
+        sidebar.refreshBackdrop()
+        expect(sidebar.backdropOpacityReadout == opaque, "the non-vibrant palette still needs the opaque cover at rest")
+        palette = lightGround
+        sidebar.refreshBackdrop()
+        expect(sidebar.backdropOpacityReadout == resting, "the vibrant light palette keeps its native material at rest")
+        palette.glass = true
+        sidebar.refreshBackdrop()
+        expect(sidebar.backdropOpacityReadout.hasPrefix("cover 0.") && sidebar.backdropOpacityReadout.hasSuffix("page blur on"),
+               "glass explicitly lets the page through")
+        ReduceTransparency.shared.force(true)
+        sidebar.refreshBackdrop()
+        expect(sidebar.backdropOpacityReadout == opaque, "Reduce Transparency restores the opaque cover")
+        ReduceTransparency.shared.force(false)
+        sidebar.hide(animated: false)
+        expect(sidebar.backdropOpacityReadout == "no visible cover", "a hidden sidebar does not report a cover")
+        window.close()
+    }
+
+    // promise: #1420
+    @MainActor
+    private static func nativeLightMaterialSurvivesSpaceSwipe() {
+        let f = SwipeFixture()
+        defer { f.close() }
+        let light = SpacePalette(vibrant: true, solid: true, lightMaterial: true, macOSDark: true)
+        let opaque = f.opaque
+        let live = "cover 0.00, page blur off"
+        let flat = "cover 1.00, page blur off"
+        f.palette = light
+        f.sidebar.refreshBackdrop()
+        expect(f.sidebar.backdropOpacityReadout == live, "a Light theme starts with the native backing")
+        f.track(light, opaque, at: 0.08)
+        expect(f.sidebar.backdropOpacityReadout == live, "departing a Light theme never shows a replacement floor on the first frame")
+        f.track(light, light, at: 0)
+        expect(f.sidebar.backdropOpacityReadout == live, "cancelling the swipe restores the original native material")
+        f.track(light, opaque, at: 0.6)
+        f.land(on: opaque)
+        expect(f.sidebar.backdropOpacityReadout == live, "the native material remains behind a tint still settling to opaque")
+        f.sidebar.finishMaterialHandoff(to: UUID())
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.85))
+        expect(f.sidebar.backdropOpacityReadout == flat, "an opaque destination returns to its resting backing")
+        f.track(opaque, light, at: 0.5)
+        expect(f.sidebar.backdropOpacityReadout == live, "the incoming native material is staged behind the opaque preview")
+        f.land(on: light)
+        f.sidebar.finishMaterialHandoff(to: UUID())
+        expect(f.sidebar.backdropOpacityReadout == live, "landing on Light does not swap the prepared native material")
+    }
+
+    // promise: #1420
+    @MainActor
+    private static func equivalentLightMaterialsDoNotNeedACover() {
+        let f = SwipeFixture()
+        defer { f.close() }
+        // A Space can have dark ink rules yet use the same light material as
+        // its neighbour via the editor's appearance. Match the backing, not the ink.
+        let a = SpacePalette(vibrant: true, solid: true, lightMaterial: true, macOSDark: true)
+        let b = SpacePalette(vibrant: true, isDark: true, solid: true, lightMaterial: true, macOSDark: true)
+        let native = "cover 0.00, page blur off"
+        for (start, end) in [(a, b), (b, a)] {
+            f.palette = start
+            f.sidebar.refreshBackdrop()
+            for progress in [0.02, 0.5, 0.95] {
+                f.track(start, end, at: progress)
+                expect(f.sidebar.backdropOpacityReadout == native, "one live light material stays on during the swipe")
+            }
+            f.land(on: end)
+            expect(f.sidebar.backdropOpacityReadout == native, "the release does not add a timed cover")
+            f.sidebar.finishMaterialHandoff(to: UUID())
+            expect(f.sidebar.backdropOpacityReadout == native, "there is no second backing change when the page arrives")
+        }
+        f.track(b, a, at: 0.5)
+        f.track(b, b, at: 0)
+        expect(f.sidebar.backdropOpacityReadout == native, "reversing a swipe leaves the same material in place")
+        ReduceTransparency.shared.force(true)
+        f.track(a, b, at: 0.5)
+        expect(f.sidebar.backdropOpacityReadout.hasPrefix("cover 1.00"), "the accessibility setting keeps the opaque floor")
+        ReduceTransparency.shared.force(false)
+    }
+
     // promise: #1304
     /// #1304: a one-colour space on macOS Dark lies on the docked sidebar's ground in the floating panel, flat while the
     /// window is inactive and through the capture while it is active, instead of the panel's material under 15 % white.
@@ -1093,6 +1243,205 @@ extension FloatingSidebarTests {
         expect(sidebar.colourReadout.hasSuffix("ground=material"), "and the readout says so (\(sidebar.colourReadout))")
         sidebar.hide(animated: false)
         window.close()
+    }
+}
+
+extension FloatingSidebarTests {
+    /// The offscreen panel uses the real controller and its actual backing layers. Only the palette and
+    /// the capture source are supplied by the harness, not the blend or the hide animation.
+    @MainActor
+    private final class SwipeFixture {
+        let solid = SpacePalette(vibrant: true, isDark: true, solid: true, oneColour: true, macOSDark: true)
+        let dark = SpacePalette(vibrant: true, isDark: true, macOSDark: true)
+        let light = SpacePalette(vibrant: true, lightMaterial: true, macOSDark: true)
+        let opaque = SpacePalette()
+        var palette: SpacePalette
+        let window: ButtonWindow
+        let shell: ShellView
+        let tint = TintProbe(frame: .zero)
+        lazy var sidebar = FloatingSidebarController(shell: shell, window: window, palette: { [unowned self] in palette },
+                                                     makeBackground: { [unowned self] in tint })
+
+        init() {
+            palette = solid
+            window = ButtonWindow(contentRect: NSRect(x: -10000, y: -10000, width: 1400, height: 880),
+                                  styleMask: [.borderless], backing: .buffered, defer: false)
+            shell = ShellView(frame: NSRect(origin: .zero, size: window.frame.size))
+            window.isReleasedWhenClosed = false
+            window.contentView = shell
+            sidebar.pressedMouseButtons = { 0 }
+            sidebar.sidebarHidden = { true }
+            sidebar.show()
+        }
+
+        var ground: FloatingSidebarGround {
+            let slider = sidebar.panelWindow.flatMap { FloatingSidebarTests.shell_slider($0) }
+            return slider!.subviews.compactMap { $0 as? FloatingSidebarGround }.first!
+        }
+
+        func track(_ from: SpacePalette, _ to: SpacePalette, at progress: Double) {
+            sidebar.followSpaceGround(from: from, to: to, progress: progress, tracking: true, settling: false, velocity: 0)
+        }
+
+        func land(on palette: SpacePalette) {
+            self.palette = palette
+            sidebar.followSpaceGround(from: palette, to: palette, progress: 0, tracking: false, settling: true, velocity: 0)
+        }
+
+        func close() {
+            sidebar.hide(animated: false)
+            window.close()
+        }
+    }
+
+    private final class TintProbe: NSView, FloatingSidebarTint {
+        let tintCoverage = "fixture"
+        var handedOff: UUID?
+        func finishMaterialHandoff(to spaceID: UUID) { handedOff = spaceID }
+    }
+
+    // promise: #1404
+    @MainActor
+    private static func backdropReconcilesAfterPageHandoff() {
+        let f = SwipeFixture()
+        defer { f.close() }
+        // The synthetic destination uses the calibrated ground with no vibrant material.
+        var directPalette = f.solid
+        directPalette.vibrant = false
+        f.palette = directPalette
+        f.sidebar.refreshBackdrop()
+        let direct = f.ground.drawn
+        // Model the colour/material being updated by the destination after the release, not while tracking.
+        f.palette = f.opaque
+        f.sidebar.refreshBackdrop()
+        f.track(f.opaque, f.dark, at: 0.6)
+        expect(f.ground.layer?.opacity == 1 && f.sidebar.backdropOpacityReadout == "cover 0.00, page blur off",
+               "a full-strength capture stays on the same backing tree as direct opening, without a second cover beneath it")
+        f.land(on: f.dark)
+        expect(f.ground.drawn != direct, "the release initially uses the pre-handoff shade")
+        f.palette = directPalette
+        f.sidebar.finishMaterialHandoff(to: UUID())
+        expect(f.ground.drawn == direct && f.sidebar.backdropOpacityReadout == "cover 0.00, page blur off",
+               "the real page handoff selects the same ground as opening the destination directly")
+
+        // A late timer must not make a second material selection after the page handoff.
+        // Model the transient vibrant/ground selection from the macOS 26 review.
+        let landed = f.ground.drawn
+        f.palette = f.dark
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 1.25))
+        expect(f.ground.drawn == landed && f.sidebar.backdropOpacityReadout == "cover 0.00, page blur off",
+               "the old gesture cannot replace the resting ground after handing off the page")
+    }
+
+    // promise: #1420
+    @MainActor
+    private static func sharedGroundFollowsAndSettles() {
+        let f = SwipeFixture()
+        defer { f.close() }
+        let start = f.ground.drawn!
+        expect(start == .solidActiveDarkOneColour, "a solid dark Space starts on its calibrated ground")
+        f.sidebar.tintTransmission = { $0.solid ? 0.25 : 0.75 }
+        f.track(f.solid, f.dark, at: 0.5)
+        let held = f.ground.drawn!
+        expect(f.sidebar.spaceGroundReadout == "mixing" && held.source == start.source,
+               "two dark backgrounds keep one capture under the fingers")
+        expect(abs(held.liftTop - (0.25 * start.liftTop + 0.75 * 0.287)) < 0.001,
+               "the more opaque tint contributes less to the visible shade")
+        f.land(on: f.dark)
+        let arrived = f.ground.drawn!
+        expect(f.sidebar.spaceGroundReadout == "resting" && abs(arrived.dim - 0.804) < 0.001
+               && abs(arrived.liftTop - 0.287) < 0.001, "release restores the selected Space's native dark shade")
+        expect(f.ground.layer!.sublayers!.filter { !($0.animationKeys() ?? []).isEmpty }.count == 2,
+               "the darkening and white lift both settle without replacing the capture")
+        f.track(f.dark, f.solid, at: 0.3)
+        f.track(f.dark, f.dark, at: 0)
+        expect(f.sidebar.spaceGroundReadout == "resting" && f.ground.drawn == arrived,
+               "pulling the gesture back to zero drops its shade immediately")
+    }
+
+    // promise: #1420
+    @MainActor
+    private static func mixedGroundFinishesAndCancels() {
+        let f = SwipeFixture()
+        defer { f.close() }
+        let resting = f.ground.drawn!
+        f.track(f.solid, f.light, at: 0.4)
+        expect(f.ground.drawn == resting && abs(f.ground.layer!.opacity - 0.6) < 0.001,
+               "the outgoing calibrated ground recedes as an uncalibrated theme comes in")
+        f.land(on: f.light)
+        expect(f.sidebar.spaceGroundReadout == "mixing" && f.ground.layer!.opacity == 0
+               && f.ground.layer!.animationKeys()?.contains("spaceGround") == true,
+               "release starts the final fade to the incoming native material")
+        let deadline = Date(timeIntervalSinceNow: 3)
+        while f.sidebar.spaceGroundReadout == "mixing", Date() < deadline {
+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.025))
+        }
+        expect(f.sidebar.spaceGroundReadout == "resting" && f.ground.drawn == nil && f.ground.layer!.opacity == 1,
+               "settle retires the captured ground and resets its layer for the next Space")
+
+        f.track(f.light, f.solid, at: 0.25)
+        expect(f.ground.drawn == resting && abs(f.ground.layer!.opacity - 0.25) < 0.001,
+               "the calibrated ground installs early in the reverse direction")
+        f.land(on: f.solid)
+        f.sidebar.hide(animated: false)
+        f.sidebar.show()
+        expect(f.sidebar.spaceGroundReadout == "resting" && f.ground.drawn == resting && f.ground.layer!.opacity == 1,
+               "a pending settle cannot keep running after an old panel hides")
+        drainAnimations()
+        expect(f.ground.drawn == resting, "the retired spring cannot alter the newly revealed Space")
+
+        f.track(f.solid, f.opaque, at: 0.5)
+        expect(f.sidebar.spaceGroundReadout == "mixing" && f.ground.layer!.opacity == 1,
+               "the ground stays under a non-vibrant tint until that tint finishes covering it")
+        f.land(on: f.solid)
+        expect(f.sidebar.spaceGroundReadout == "resting" && f.ground.drawn == resting,
+               "cancelling an already calibrated blend does not start a pointless fade")
+    }
+
+    // promise: #1420
+    @MainActor
+    private static func hiddenSidebarForgetsTheSwipe() {
+        let f = SwipeFixture()
+        defer { f.close() }
+        let original = f.ground.drawn!
+        for reopenDuringHide in [false, true] {
+            f.track(f.solid, f.dark, at: 0.5)
+            expect(f.sidebar.spaceGroundReadout == "mixing" && f.ground.drawn != original,
+                   "the sidebar really holds a different mid-swipe shade")
+            f.sidebar.hide(animated: true)
+            if !reopenDuringHide { drainAnimations() }
+            expect(f.shell.sidebarDetached == reopenDuringHide,
+                   "exercise both a detached panel and a reveal that reverses a hide in flight")
+            f.land(on: f.solid)
+            f.sidebar.show()
+            expect(f.sidebar.spaceGroundReadout == "resting" && f.ground.drawn == original,
+                   "both ways of reopening discard the old Space blend and restore the selected Space's model")
+            drainAnimations()
+            expect(f.sidebar.isShown && f.ground.drawn == original, "the old hide cannot affect the new reveal")
+        }
+    }
+
+    // promise: #1420
+    @MainActor
+    private static func tintHandoffAndColourProbe() {
+        let f = SwipeFixture()
+        defer { f.close() }
+        let spaceID = UUID()
+        expect(f.sidebar.tintCoverageReadout == f.tint.tintCoverage, "the floating controller exposes the hosted tint's coverage")
+        f.sidebar.finishMaterialHandoff(to: spaceID)
+        expect(f.tint.handedOff == spaceID, "the page's handoff reaches the floating tint for the same Space")
+        expect(WindowColourProbe.channelDistance("39546E", "36586F") == 4, "a gradual tint step is small")
+        expect(WindowColourProbe.channelDistance("365870", "60798F") == 42, "a visible jump is not averaged away")
+        expect(WindowColourProbe.channelDistance("none", "60798F") == 255, "a missing sample cannot look like a colour match")
+        f.sidebar.captureColourReference()
+        f.sidebar.recordColour("static-fixture", seconds: 0.25, verifyTransition: true)
+        let line = "floating sidebar transition static-fixture: "
+        let deadline = Date(timeIntervalSinceNow: 3)
+        while !CraLog.notes.contains(where: { $0.hasPrefix(line) }), Date() < deadline {
+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.025))
+        }
+        expect(CraLog.notes.contains(where: { $0.hasPrefix(line + "fail") }),
+               "a stationary or unavailable window sample must never pass as a crossfade")
     }
 }
 
@@ -1142,7 +1491,13 @@ final class ResizeHandleView: NSView {
 
 final class ShellView: NSView {
     /// A stand-in for the behind-window capture, so the floating ground can draw its active look (#1304).
-    static func makeBehindWindowCapture() -> CALayer? { CALayer() }
+    /// As ShellView's: a CABackdropLayer that allows the substitute colour (#83), so the ground's own choice shows (#1461).
+    static func makeBehindWindowCapture() -> CALayer? {
+        guard let backdrop = NSClassFromString("CABackdropLayer") as? CALayer.Type else { return CALayer() }
+        let b = backdrop.init()
+        b.setValue(true, forKey: "allowsSubstituteColor")
+        return b
+    }
     var windowActive = true
     let sidebarHost = NSView()
     let resizeHandle = ResizeHandleView()

@@ -19,6 +19,8 @@ extension AppDelegate {
         if let g = dict["boostDrag"]?.split(separator: ",").compactMap({ Double($0) }), g.count == 2 {
             BoostEditorController.shared.debugDrag(x: g[0], y: g[1]); return true
         }
+        // boostHeader=<name>: the boost renamed, then where the header's Done and Undo sit in the panel.
+        if let n = dict["boostHeader"] { BoostEditorController.shared.debugHeader(name: n); return true }
         // boostFonts=1: how far each font cell's "Aa" sits from the cell's middle (#478).
         if dict["boostFonts"] != nil { BoostFontCell.debugMeasure(); return true }
         // portraitCapture=<label>: "portrait capture <label>: shown=… background=… watermark=… image=WxH", Capture in
@@ -531,8 +533,9 @@ extension AppDelegate {
                     main.sidebarUI.spaceSwipe = swipe
                     main.sidebarUI.spaceSwipeTracking = wasTracking
                 } else if dict["release"] == "1" {
-                    main.sidebarUI.spaceSwipe = 0
+                    // As a lifted swipe does: tracking ends, then the swipe returns to rest (endSpaceSwipe).
                     main.sidebarUI.spaceSwipeTracking = false
+                    main.sidebarUI.spaceSwipe = 0
                 }
                 return true
             }
@@ -809,6 +812,19 @@ extension AppDelegate {
             tiles.sort { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) }
             let rims = tiles.enumerated().compactMap { i, t in t.rimReadout.map { "tile\(i + 1) \($0)" } }
             NSLog("Cra favorite rims %@: %@", label, rims.isEmpty ? "none" : rims.joined(separator: ", "))
+            return true
+        }
+        // favoriteFills=<label>: the open favorite tiles' fills (colour and opacity), in grid order (#1396).
+        if let label = dict["favoriteFills"] {
+            var tiles: [FavoriteTileView] = []
+            func collect(_ v: NSView) {
+                if let t = v as? FavoriteTileView, !t.isHiddenOrHasHiddenAncestor { tiles.append(t) }
+                v.subviews.forEach(collect)
+            }
+            main.window?.contentView.map(collect)
+            tiles.sort { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) }
+            let fills = tiles.enumerated().compactMap { i, t in t.fillReadout.map { "tile\(i + 1) \($0)" } }
+            NSLog("Cra favorite fills %@: %@", label, fills.isEmpty ? "none" : fills.joined(separator: ", "))
             return true
         }
         // favoriteShadows=<label>: the shadow each favorite tile casts, in grid order (#1237).

@@ -55,6 +55,42 @@ extension MainWindowController {
         return true
     }
 
+    /// Esc in the window the user made full screen, as in Arc (WindowFullscreenEscape, #1398): a press the page left
+    /// alone, or that reached the window, shows "[⎋] again to exit fullscreen", and one more while that shows leaves
+    /// full screen; the Library over a page closes first, and with no page open its Esc leaves at once. A press on its
+    /// way to the page (`.reachingPage`) only notes that the page has it. `inLibrary`: the Library's own view or its
+    /// search field had the press, which Arc's Library leaves full screen with when no page is open, field or not.
+    /// `true`: the press is used up.
+    @discardableResult
+    func escapeLeavesWindowFullscreen(_ event: NSEvent?, origin: WindowFullscreenEscape.Origin, from: String,
+                                      inLibrary: Bool = false) -> Bool {
+        guard let window, let event, event.type == .keyDown,
+              PeekEscapePresses.isEscape(keyCode: event.keyCode, modifiers: event.modifierFlags.rawValue) else { return false }
+        let shown = WindowFullscreenEscape.Window(fullscreen: window.styleMask.contains(.fullScreen),
+                                                  pageFullscreen: contentFullscreenTab != nil || pageFullscreenWindow.enteredForPage,
+                                                  libraryShown: libraryInOrComing, pageShown: browsers.visibleTabID != nil,
+                                                  transitioning: fullScreenTransitioning, editingText: !inLibrary && ownFieldHasKeys,
+                                                  hintShown: toast.isShown && toast.keyCap?.after == WindowFullscreenEscape.againText)
+        switch windowFullscreenEscape.press(at: event.timestamp, offerTime: ShinyToast.visibleFor, isRepeat: event.isARepeat,
+                                            origin: origin, window: shown) {
+        case .notMine:
+            return false
+        case .ignore:
+            CraLog.note("window escape: ignored on the way in or out of full screen, \(from)")
+            return true
+        case .offerAgain:
+            CraLog.note("window notice: \(WindowFullscreenEscape.againKeys) \(WindowFullscreenEscape.againText), \(from)")
+            showToast("", keyCap: (WindowFullscreenEscape.againKeys, WindowFullscreenEscape.againText))
+            return true
+        case .exitFullscreen:
+            CraLog.note("window escape: leaves full screen, \(from)")
+            // The hint goes with full screen, at once as the window starts out (windowWillExitFullScreen): it would
+            // stay a few seconds where the full-screen window's corner was.
+            window.toggleFullScreen(nil)
+            return true
+        }
+    }
+
     /// A page's shortcut (⇧⌘J, View Media…): that page, or the Library closed when it shows that page
     /// already, as Arc's toggles do (LibraryShortcut, #649).
     func toggleLibrary(_ page: LibraryPage) {
@@ -230,8 +266,9 @@ extension MainWindowController {
         let f = FloatingSidebarController(shell: shell, window: window, palette: { [weak self] in
             self?.focusedSpace.theme.palette ?? SpaceTheme.presets[0].palette
         }, makeBackground: { [store, sidebarUI] in
-            SpaceBackgroundView(store: store, ui: sidebarUI)
+            SpaceBackgroundView(store: store, ui: sidebarUI, floating: true)
         })
+        f.tintTransmission = SpaceBackground.transmission
         // GitHub #1277: the line around a dark floating panel can be turned off.
         f.outline = { [weak self] in self?.store.settings.floatingSidebarOutline ?? true }
         // Settings ▸ General ▸ "Show the hidden sidebar without waiting" (#1229): no wait at the edge.
@@ -554,9 +591,14 @@ extension MainWindowController {
     /// The page an asked-for Library page is in this window: an incognito window's Library has three (#942).
     private func offeredLibraryPage(_ page: LibraryPage) -> LibraryPage { LibraryPage.shown(page, incognito: isIncognito) }
 
-    private func performSwipeHaptic() {
+    /// A sidebar swipe's tick: a page detent (`.alignment`) or the new-space ring filling or emptying (`.generic`).
+    /// Settings' "Haptic feedback when switching spaces" off, none (#1392).
+    /// `lifted`: asked for once the fingers are off the trackpad, which then can't tap (#1392).
+    private func performSwipeHaptic(_ pattern: NSHapticFeedbackManager.FeedbackPattern = .alignment, lifted: Bool = false) {
+        guard store.settings.hapticFeedbackOnSpaceSwipe else { return }
         SidebarSwipeTick.count += 1
-        NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
+        if lifted { SidebarSwipeTick.lifted += 1 }
+        NSHapticFeedbackManager.defaultPerformer.perform(pattern, performanceTime: .now)
     }
 
     // MARK: Swiping into the Library (LibrarySwipe)
@@ -792,7 +834,7 @@ extension MainWindowController {
         let width = sidebarUI.libraryRevealWidth
         let velocity = LibrarySwipe.velocity(samples: swipeSamples, width: width)
         let target = LibrarySwipe.target(reveal: r, velocity: velocity)
-        if swipeHaptics.land(on: LibrarySwipe.detentPage(reveal: target)) { performSwipeHaptic() }
+        if swipeHaptics.land(on: LibrarySwipe.detentPage(reveal: target)) { performSwipeHaptic(lifted: true) }
         settleLibrary(from: r, velocity: velocity, to: target)
     }
 
@@ -1017,18 +1059,20 @@ extension MainWindowController {
 
     /// A space swipe of `steps` trackpad samples `dx` apart, 8 ms apart (cra://debug?swipe=).
     /// `stall` holds the main thread that many milliseconds right after the release, as a busy space switch does (#613).
-    func debugSpaceSwipe(dx: CGFloat, steps: Int, stall: Int = 0, dockRelease: String? = nil, interruptVeil: Int? = nil) {
+    func debugSpaceSwipe(dx: CGFloat, steps: Int, stall: Int = 0, dockRelease: String? = nil, interruptVeil: Int? = nil, hold: Int = 0) {
         beginSpaceSwipe()
         for i in 1...max(1, steps) {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.008 * Double(i)) { [weak self] in
                 self?.trackSpaceSwipe(by: dx, at: ProcessInfo.processInfo.systemUptime)
             }
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.008 * Double(steps + 1)) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.008 * Double(steps + 1) + Double(hold) / 1000) { [weak self] in
             self?.endSpaceSwipe()
             if let dockRelease, let self {
                 // Before the store observer's queued dock sync: the frame the render server can see during a stall.
                 CraLog.note("space dock ink release \(dockRelease): \(SpaceDockView.debugInk(ui: self.sidebarUI) ?? "none")")
+                let source = self.shell.drawnBackdrop?.source.rawValue ?? "hidden"
+                CraLog.note("space backdrop release \(dockRelease): source=\(source) opaque=\(self.window?.isOpaque == true ? 1 : 0)")
                 if let veil = self.shell.debugEmptyCardVeilSettle {
                     CraLog.note("empty card veil settle \(dockRelease): \(veil)")
                 }
@@ -1043,6 +1087,9 @@ extension MainWindowController {
             if stall > 0 {
                 self?.shell.layoutSubtreeIfNeeded()
                 Thread.sleep(forTimeInterval: Double(min(stall, 2000)) / 1000)
+                if let dockRelease, let panel = self?.floatingSidebar, panel.isShown {
+                    CraLog.note("floating tint during release-stall \(dockRelease): \(panel.tintCoverageReadout)")
+                }
             }
         }
     }
@@ -1060,6 +1107,8 @@ extension MainWindowController {
         let velocity = sidebarUI.spaceSettleVelocity
         shell.followSpaceBackdrop(from: theme.palette, to: target.palette,
                                   progress: progress, settling: settling, velocity: velocity)
+        floatingSidebar?.followSpaceGround(from: theme.palette, to: target.palette,
+                                           progress: progress, tracking: tracking, settling: settling, velocity: velocity)
         shell.followEmptyCard(from: theme, to: target, progress: progress,
                               tracking: tracking, settling: settling, velocity: velocity)
     }
@@ -1088,8 +1137,9 @@ extension MainWindowController {
         }
         setNewSpacePull(overscroll)
         sidebarUI.spaceSwipe = pages
-        // Arc's performsPageDetentHaptics: a tick each time the nearest page changes.
-        if swipeHaptics.track(position: pages, pages: Int(first)...Int(last)) { performSwipeHaptic() }
+        // One tick as the swipe sets off toward a space, while the fingers are surely on the trackpad (#1392), then
+        // Arc's performsPageDetentHaptics past half.
+        if swipeHaptics.trackSpaceSwipe(position: pages, pages: Int(first)...Int(last)) { performSwipeHaptic() }
     }
 
     /// The list is `overscroll` points past the last space: Arc's tick as the ring fills, and as it
@@ -1098,7 +1148,7 @@ extension MainWindowController {
         let was = NewSpaceSwipe.isActivated(overscroll: sidebarUI.newSpacePull)
         let full = NewSpaceSwipe.isActivated(overscroll: overscroll)
         sidebarUI.newSpacePull = overscroll
-        if full != was { NSHapticFeedbackManager.defaultPerformer.perform(.generic, performanceTime: .now) }
+        if full != was { performSwipeHaptic(.generic) }
         if !full { newSpaceFullSince = nil } else if newSpaceFullSince == nil { newSpaceFullSince = CACurrentMediaTime() }
     }
 
@@ -1333,11 +1383,10 @@ extension MainWindowController {
         // Pages per second; a lone sample carries no timing, so treat it as a slow lift.
         let velocity = span > 0.004 ? -moved / CGFloat(span) / width : 0
         let index = swipeSpaces.index
-        var step = 0
-        if abs(velocity) > 0.8 { step = velocity > 0 ? 1 : -1 } else if abs(pages) > 0.5 { step = pages > 0 ? 1 : -1 }
-        if !(0..<swipeSpaces.count).contains(index + step) { step = 0 }
-        // A flick lands on a page it never dragged past half of: the tick comes now (#260).
-        if swipeHaptics.land(on: step) { performSwipeHaptic() }
+        let step = SpaceSwipeLanding.step(position: pages, velocity: velocity, pages: -index...max(-index, swipeSpaces.count - 1 - index))
+        // The swipe ticked as it set off (#1392), so this one comes only when the lift lands elsewhere (a swipe given
+        // up goes home), and a lifted finger may not feel it.
+        if swipeHaptics.land(on: step) { performSwipeHaptic(lifted: true) }
         let remaining = CGFloat(step) - pages
         sidebarUI.spaceSettleVelocity = abs(remaining) > 0.001 ? Double(max(-4, min(12, velocity / remaining))) : 0
         // The new space becomes the strip's page at once and the swipe returns to rest; the space
@@ -1353,7 +1402,8 @@ extension MainWindowController {
                 sidebarUI.spaceSwipe = pages - CGFloat(step)
             }
         }
-        sidebarUI.spaceSwipe = 0
+        // A fully held drag already wrote zero when it rebased to the new Space.
+        if step == 0 || sidebarUI.spaceSwipe != 0 { sidebarUI.spaceSwipe = 0 }
         // The strip's and the tint's springs reach the render server now, before the new space's tab is shown:
         // that can hold the main thread for several frames, and a settle that waited for it stood still (#1069).
         CATransaction.flush()

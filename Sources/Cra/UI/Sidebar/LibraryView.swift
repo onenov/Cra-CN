@@ -52,7 +52,7 @@ final class LibraryView: NSView {
         rail.onBack = { actions.closeLibrary() }
         rail.onGift = { actions.shareCra() }
         rail.pageMenu = { [store, weak self] p in LibraryListView.pageMenu(p, store: store, profile: (self?.window?.windowController as? MainWindowController)?.profileDirectoryName) }
-        list.onEscape = { actions.closeLibrary() }
+        list.onEscape = { [weak self] in self?.escapeInLibrary() }
         addSubview(rail)
         addSubview(list)
         apply()
@@ -76,6 +76,9 @@ final class LibraryView: NSView {
 
     /// Scenarios (#649): see LibraryListView.debugDownloadMore.
     func debugDownloadMore() -> String { list.debugDownloadMore() }
+
+    /// Scenarios: see LibraryListView.debugTipStays.
+    func debugTipStays(_ done: @escaping (String) -> Void) { list.debugTipStays(done) }
 
     /// Scenarios: see LibraryListView.debugRestore.
     func debugRestore(_ text: String) -> String { list.debugRestore(text) }
@@ -138,7 +141,15 @@ final class LibraryView: NSView {
         "pages=\(rail.pages.map(\.rawValue).joined(separator: ",")) wash x=\(Int(rail.washFrame.minX.rounded())) w=\(Int(rail.washFrame.width.rounded()))"
     }
 
-    override func cancelOperation(_ sender: Any?) { actions.closeLibrary() }
+    override func cancelOperation(_ sender: Any?) { escapeInLibrary() }
+
+    /// Esc in the Library (its view, or its search field): it leaves the Library, and with no page open in the user's
+    /// full screen Arc's leaves full screen at once instead (#1398).
+    private func escapeInLibrary() {
+        if (window?.windowController as? MainWindowController)?.escapeLeavesWindowFullscreen(NSApp.currentEvent, origin: .window,
+                                                                                              from: "the Library", inLibrary: true) == true { return }
+        actions.closeLibrary()
+    }
 
     override func layout() {
         super.layout()
@@ -418,6 +429,15 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
         case boost(Boost)
         case download(DownloadHistory.Listed)
         case archived(ArchivedItem)
+
+        /// The row as ListRefresh names it: a header by its text, a download by its id. Other rows rebuild the list.
+        var refreshKey: String? {
+            switch self {
+            case .header(let label): return "h:" + label
+            case .download(let e): return "d:" + e.id
+            default: return nil
+            }
+        }
     }
 
     private let store: SidebarStore
@@ -455,6 +475,22 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
         let shown = cell.debugHoverMore()
         let items = cell.downloadMenu()?.items.map { $0.isSeparatorItem ? "|" : $0.title } ?? []
         return "more=\(shown ? 1 : 0) menu=\(items.joined(separator: ", ")) tip=\(cell.debugTip) icon=\(cell.debugIcon)"
+    }
+
+    /// Scenarios (#1172): over 2.5 s of a running download, how many tip anchors left the window (each one restarts the
+    /// hovered row's wait, so a tip that waits 1.6 s never showed) and how many reloads kept the rows in place.
+    func debugTipStays(_ done: @escaping (String) -> Void) {
+        guard rows.contains(where: { if case .download(.live) = $0 { return true } else { return false } }) else { return done("no running download") }
+        let detaches = ArcTooltipAnchorView.debugDetaches, inPlace = Self.debugInPlaceRefreshes
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in
+            let tip = self?.firstDownloadCell?.debugTip ?? "none"
+            done("detached=\(ArcTooltipAnchorView.debugDetaches - detaches) inPlace=\(Self.debugInPlaceRefreshes - inPlace) tip=\(tip)")
+        }
+    }
+
+    private var firstDownloadCell: LibraryItemCell? {
+        guard let i = rows.firstIndex(where: { if case .download = $0 { return true } else { return false } }) else { return nil }
+        return table.view(atColumn: 0, row: i, makeIfNecessary: false) as? LibraryItemCell
     }
 
     /// Scenarios: the archived row whose address holds `text`, its Restore pressed as the button's click sends it.
@@ -640,13 +676,28 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
             empty.show(symbol: "archivebox", title: store.archive.isEmpty ? BrowserLocalization.text("Nothing here yet!") : BrowserLocalization.text("No matches"),
                        detail: store.archive.isEmpty ? BrowserLocalization.text("Tabs you close end up here.") : nil)
         }
+        let inPlace = ListRefresh.inPlace(old: rows.map(\.refreshKey), new: out.map(\.refreshKey))
         rows = out
         needsLayout = true
         empty.isHidden = !out.isEmpty || (page == .media && !store.settings.mediaLibraryEnabled)
         scroll.isHidden = out.isEmpty
-        table.reloadData()
+        // A running download's progress keeps its rows: they show the new numbers in place, so the hovered
+        // row keeps its view and its speed tip (#1172). A rebuild took every row out of the window.
+        if inPlace { refreshVisibleRows() } else { table.reloadData() }
         refresh()
     }
+
+    private func refreshVisibleRows() {
+        let visible = table.rows(in: table.visibleRect)
+        for i in visible.location..<(visible.location + visible.length) where rows.indices.contains(i) {
+            guard case .download(let e) = rows[i], let v = table.view(atColumn: 0, row: i, makeIfNecessary: false) as? LibraryItemCell else { continue }
+            v.showDownload(e, colors: colors)
+        }
+        Self.debugInPlaceRefreshes += 1
+    }
+
+    /// For scenarios (#1172): how many reloads refreshed the rows in place.
+    static var debugInPlaceRefreshes = 0
 
     private func refresh() {
         let ink: NSColor = colors.isDark ? .white : .black
@@ -823,7 +874,7 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
             var places = [Chip(id: "little", label: BrowserLocalization.text("Little Window"), on: f.places.contains(.littleWindow))]
             for id in store.spaceOrder {
                 guard let sp = store.space(id) else { continue }
-                places.append(Chip(id: "space:" + id.uuidString, label: sp.title, icon: sp.emoji.isEmpty ? nil : sp.emoji,
+                places.append(Chip(id: "space:" + id.uuidString, label: sp.title, icon: SpaceMenuIcon.image(for: sp),
                                    on: f.places.contains(.space(id))))
             }
             sections.append(.init(title: BrowserLocalization.text("Where was the tab?"), chips: places))
