@@ -2818,9 +2818,11 @@
 #1309  Packages/CraCore/Tests/CraCoreTests/PictureInPictureOneAtATimeTests.swift::aVideoFromTheOtherEngineTakesTheWindow  e5bab3cfc6c0
 #1309  Packages/CraCore/Tests/CraCoreTests/PictureInPictureOneAtATimeTests.swift::webKitKeepsOneAndChromiumReplacesItsOwn  470058a6ac0f
 #1309  Tests/Scenarios/pip-one-across-engines.scenario  fc0e2ba2bebb
+#1310  Packages/CraCore/Tests/CraCoreTests/ChromiumStartFeaturesTests.swift::pageBannersUseTheModernNotificationCenterOnEveryMac  a92b075a4f3e
 #1310  Packages/CraCore/Tests/CraCoreTests/TabSleepPolicyTests.swift::notificationPermissionKeepsAPageAwake  f17c57556c17
-#1310  Tests/PageWatchServiceTests.swift::notifyMeAndPageBannersShareOneCenter  2dcc80306cb9
+#1310  Tests/PageWatchServiceTests.swift::notifyMeAndPageBannersShareOneCenter  d88047be5109
 #1310  Tests/Scenarios/page-notification-center.scenario  81f266edb472
+#1310  Tests/Scenarios/page-notification-delivered.scenario  940c5f80358e
 #1310  Tests/Scenarios/tab-sleep-notifications.scenario  b2a2da9efa25
 #1311  Packages/CraCore/Tests/CraCoreTests/OnDeviceTranslationTests.swift::translateWithGoogleSendsEveryPageToChromium  4f3ce66d178d
 #1311  Packages/CraCore/Tests/CraCoreTests/TranslationFlushTests.swift::theFirstTranslationIsWrittenAtOnce  3b7fd96e5cb2
@@ -2966,6 +2968,7 @@ crash-code-sign-clone-cleanup-after-update Tests/Scenarios/code-sign-clone-off.s
 crash-date-compare-27-2-beta Packages/CraCore/Tests/CraCoreTests/DateComparisonTests.swift::craCoreDoesNotCallFoundationsNewDateOperators  6e84c54a16dc
 crash-date-compare-27-2-beta Packages/CraCore/Tests/CraCoreTests/DateComparisonTests.swift::sameAnswersAsLessOrEqual  f96304d548b2
 crash-deleted-profile-launch Tests/Scenarios/deleted-profile-launch.scenario  d7f012c9cd01
+crash-dialog-closed-frame-gone Tests/Scenarios/dialog-closed-frame-gone.scenario  c647bc1d1876
 crash-download-stalled-time-left Packages/CraCore/Tests/CraCoreTests/DownloadRowTests.swift::aStalledDownloadShowsNoTimeLeft  9d5b00d816de
 crash-download-stalled-time-left Packages/CraCore/Tests/CraCoreTests/DownloadRowTests.swift::timeLeftTakesAnyNumber  1d84bfbb64e9
 crash-download-stalled-time-left Tests/Scenarios/download-stalled-time-left.scenario  e4917df95fca
