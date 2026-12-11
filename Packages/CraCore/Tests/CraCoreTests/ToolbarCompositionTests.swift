@@ -4,6 +4,31 @@ import Testing
 
 /// The toolbar's buttons (Arc 1.170/1.171). A split pane's bar follows focus and hover (GitHub #178).
 struct ToolbarCompositionTests {
+    /// An empty pane's bar reads "Search or Enter URL…" in medium, as Arc's does, like the sidebar's "Search..."
+    /// (#1400). Measured on the 2x capture in PR #1451: the strokes are 9.8 px wide in Arc, 8.2 in Cra's regular and
+    /// 9.6 in medium, and the line as long as Arc's in medium (537 against 536 px; regular 524).
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1400"))
+    func theEmptyBarsPlaceholderIsMedium() {
+        #expect(ToolbarComposition.placeholder == "Search or Enter URL…")
+        #expect(ToolbarComposition.placeholderIsMedium)
+    }
+
+    /// The bar's ← → and ↻ read a little heavier than its other glyphs: 15.5 pt medium, where Cra drew them 15 pt
+    /// regular, and 16 pt semibold read too big and 17 pt heavy too bold (Victor's eye on 9 Dec 2026, #1400). The
+    /// sidebar's header draws the same, and its toggle and the site's lock stay regular.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1400"))
+    func theNavigationGlyphsAreBiggerAndHeavier() {
+        #expect(ToolbarComposition.navigationGlyphPointSize == 15.5)
+        #expect(ToolbarComposition.navigationGlyphWeight == .medium)
+        // A narrow sidebar's are smaller with their 28 pt boxes, as Arc's are (#1400).
+        #expect(ToolbarComposition.narrowNavigationGlyphPointSize == 13.5)
+        #expect(ToolbarComposition.narrowNavigationGlyphPointSize < ToolbarComposition.navigationGlyphPointSize)
+        // Its ••• take the same size but more weight than its arrows (Victor, 9 Dec 2026).
+        #expect(ToolbarComposition.narrowNavigationGlyphWeight == .semibold)
+        #expect(ToolbarComposition.narrowMoreGlyphWeight == .bold)
+        #expect(ToolbarComposition.navigationGlyphWeight == .medium)
+    }
+
     typealias T = ToolbarComposition
 
     private func bar(_ kind: T.Kind, split: Bool = false, sidebar: Bool = false, focused: Bool = true, hovered: Bool = false,

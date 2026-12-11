@@ -42,6 +42,16 @@ struct SidebarHeaderLayoutTests {
         #expect(SidebarHeaderLayout.navButtons(width: 164).map(\.size) == [28, 28, 28])
     }
 
+    /// A narrow floating sidebar sets ← → ••• 4 pt in, 2 pt nearer the edge than a docked one, short of the 3 pt Arc's
+    /// floating sidebar shows (#1400): 3 and 4.5 pt in read too far right by eye, 5 and 5.5 pt a little too far left.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1400"))
+    func aFloatingSidebarsNavSitsCloserToTheEdge() {
+        #expect(SidebarHeaderLayout.navButtons(width: 164).map(\.x) == [74, 102, 130])
+        #expect(SidebarHeaderLayout.navButtons(width: 164, floating: true).map(\.x) == [76, 104, 132])
+        // A docked sidebar keeps Arc's 6 pt, and the regular layout is the same either way.
+        #expect(SidebarHeaderLayout.navButtons(width: 328, floating: true).map(\.x) == [222, 256, 290])
+    }
+
     /// The ••• popover's tones from Arc's "Lab" theme (shadedDark 0.437, 0.336, −0.080):
     /// fill (17, 13, 0) and hovered row (81, 70, 26), within a channel step.
     @Test(.bug("https://github.com/VictorKildahl/cra/issues/287"))

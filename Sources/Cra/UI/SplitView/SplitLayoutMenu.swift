@@ -26,9 +26,7 @@ enum SplitLayoutMenu {
             let item = NSMenuItem(title: title(preset, panes: n), action: #selector(Target.fire), keyEquivalent: "")
             item.target = target
             item.representedObject = target
-            item.image = picture(preset, panes: n)
-            // macOS 27 hides a menu item's image unless the item asks for it: the rows were bare names there (Joyce on X, 8 Dec).
-            if #available(macOS 27, *) { item.preferredImageVisibility = .visible }
+            item.setVisibleImage(picture(preset, panes: n))
             item.state = preset == current ? .on : .off
             items.append(item)
         }
@@ -47,13 +45,6 @@ enum SplitLayoutMenu {
         let template = BrowserLocalization.text(key)
         guard template != key else { return preset.title(panes: panes) }
         return String(format: template, String(max(1, panes - 1)))
-    }
-
-    /// Whether `item` shows its picture: on macOS 27 and later only when it asks for it (`preferredImageVisibility`).
-    static func showsPicture(_ item: NSMenuItem) -> Bool {
-        guard item.image != nil else { return false }
-        if #available(macOS 27, *) { return item.preferredImageVisibility == .visible }
-        return true
     }
 
     private final class Target: NSObject {

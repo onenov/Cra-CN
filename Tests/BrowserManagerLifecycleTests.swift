@@ -123,6 +123,35 @@ enum BrowserManagerLifecycleTests {
         handedOff?.browser.close()
     }
 
+    // promise: #1425
+    @MainActor
+    private static func askedPageCloseCase() {
+        let store = SidebarStore()
+        let manager = BrowserManager(store: store, favicons: FaviconCache(), container: NSView())
+        let id = store.createTab(url: "https://example.test/asked").id
+        manager.show(id, focus: false)
+        let page = manager.runtime(for: id)!.browser
+        let snapshot = manager.runtime(for: id)!.snapshotWork!
+        store.updateTab(id, title: "Loading failed", errorPage: true)
+        var closed: [UUID] = []
+        manager.pageClosed = { closed.append($0) }
+        var outcome: PageCloseAsk.Outcome?
+        _ = manager.askBeforeClosing(id) { outcome = $0 }
+        page.finishClose()
+        expect(outcome == .closed && manager.runtime(for: id) == nil && snapshot.isCancelled,
+               "a page permitting close retires its runtime and cancels its pending work")
+        expect(closed == [id] && !page.closeRequested,
+               "a page permitting close clears its extension action state without requesting another engine close")
+        expect(store.errorPageTitles[id] == nil, "a closed page leaves no error title on the tab")
+        manager.unload(id)
+        manager.show(id, focus: false)
+        store.updateTab(id, title: "Replacement error", errorPage: true)
+        page.finishClose()
+        expect(closed == [id] && store.errorPageTitles[id] == "Replacement error",
+               "a late close cannot clear the replacement page's state")
+        manager.closeAll()
+    }
+
     /// A page's full screen ends when its tab goes out of sight, as in Arc and Chrome: ⌘T and Return from a video in
     /// full screen opens the new page out of full screen, and the video goes to Picture in Picture. The window stayed
     /// full screen with the new page in it and the sidebar hidden, because nothing told the page or the window.
@@ -160,11 +189,90 @@ enum BrowserManagerLifecycleTests {
         manager.closeAll()
     }
 
+    /// Settings ▸ Advanced ▸ "Full-screen videos in their own Space" (Discord #ideas, 9 Dec 2026, not in Arc): the video's
+    /// page goes into a window of its own and stays there, playing, while other tabs and spaces are shown in the
+    /// browser window; Esc brings it back into its tab, and ⌘W on its tab closes its Space. The decision is
+    /// FullscreenVideoSpacesTests; the scenario half is fullscreen-video-own-space.
+    @MainActor
+    private static func fullscreenVideoOwnSpaceCase() {
+        let store = SidebarStore()
+        let pane = NSView()
+        let container = NSView()
+        let manager = BrowserManager(store: store, favicons: FaviconCache(), container: container)
+        manager.paneHost = { _ in pane }
+        let observer = Observer()
+        manager.delegate = observer
+        store.settings.autoPictureInPicture = true
+        store.settings.fullscreenVideosOwnSpace = true
+        let video = store.createTab(url: "https://example.test/video").id
+        manager.show(video, focus: false)
+        let page = manager.runtime(for: video)!.browser
+        manager.browser(page, didChangeFullscreen: true)
+        expect(observer.videoSpaces.map(\.opens) == [true] && observer.fullscreenChanges.isEmpty,
+               "the video's page goes into a Space of its own, and the browser window doesn't go full screen")
+        expect(page.containerView.superview === observer.videoSpaceHost, "the page is in its Space's window")
+
+        let other = store.createTab(url: "https://example.test/other").id
+        manager.show(other, focus: false)
+        expect(page.exitFullscreenRequests == 0 && observer.fullscreenChanges.isEmpty,
+               "another tab shown in the browser window leaves the video full screen in its Space")
+        expect(!page.hasPending("Runtime.evaluate"), "and asks it for no Picture in Picture: it is on screen")
+        expect(page.containerView.superview === observer.videoSpaceHost && !page.containerView.isHidden,
+               "its page stays in its Space's window, shown")
+        manager.show([other], focused: other, focus: false, autoPictureInPicture: false)
+        manager.windowVisibilityChanged(covered: true)
+        expect(page.exitFullscreenRequests == 0 && !page.hasPending("Runtime.evaluate"),
+               "a space switch, or its Space covering the browser window, leaves it there too")
+        manager.windowVisibilityChanged(covered: false)
+
+        manager.show(video, focus: false)
+        expect(page.containerView.superview === observer.videoSpaceHost,
+               "its tab shown again doesn't take the page out of its Space: the card stands in for it")
+
+        // Esc or the player's button: the page leaves its full screen and comes back into its shown tab.
+        manager.browser(page, didChangeFullscreen: false)
+        expect(observer.videoSpaces.last.map { !$0.opens && $0.tab == video && $0.pageStays } == true,
+               "its Space closes as the page leaves its full screen")
+        manager.bringPageHome(video)
+        expect(page.containerView.superview === pane && !page.containerView.isHidden, "and the page is back in its tab's pane")
+
+        // Its Space's window left full screen another way (its green button): the page leaves its full screen too.
+        manager.browser(page, didChangeFullscreen: true)
+        manager.show(other, focus: false)
+        manager.videoSpaceLeft(video)
+        expect(page.exitFullscreenRequests == 1, "leaving the Space's full screen takes the page out of its own")
+        expect(page.containerView.superview === container && page.containerView.isHidden,
+               "and the page goes back into its hidden tab")
+
+        // ⌘W on its tab: the Space closes with it.
+        manager.show(video, focus: false)
+        manager.browser(page, didChangeFullscreen: true)
+        manager.show(other, focus: false)
+        _ = manager.release(video)
+        expect(observer.videoSpaces.last.map { !$0.opens && $0.tab == video && !$0.pageStays } == true
+               && observer.fullscreenChanges.isEmpty,
+               "a tab closed or moved away closes its video's Space, and the browser window is left as it was")
+        page.close()
+
+        // Off, as in Arc: the browser window takes the page full screen.
+        store.settings.fullscreenVideosOwnSpace = false
+        let arc = store.createTab(url: "https://example.test/arc").id
+        manager.show(arc, focus: false)
+        let arcPage = manager.runtime(for: arc)!.browser
+        let spaces = observer.videoSpaces.count
+        manager.browser(arcPage, didChangeFullscreen: true)
+        expect(observer.videoSpaces.count == spaces && observer.fullscreenChanges.last.map { $0.fullscreen && $0.tab == arc } == true,
+               "with the setting off the window goes full screen with the page")
+        manager.closeAll()
+    }
+
     @MainActor
     static func main() async {
         mainDocumentLoadingCase()
+        fullscreenVideoOwnSpaceCase()
         downloadSourceAdoptionCase()
         fullscreenTabClosedCase()
+        askedPageCloseCase()
         fullscreenTabLeftCase()
         await sparePagesCase()
         await tabFaviconsCase()
@@ -241,9 +349,15 @@ enum BrowserManagerLifecycleTests {
                "the active page's own close still removes its runtime and reports the tab close")
 
         embeddedPageHandoffCase()
+        unloadWhileAskingCase(profileChanged: false)
+        unloadWhileAskingCase(profileChanged: true)
+        moveWhileAskingCase(explicitHandoff: false)
+        moveWhileAskingCase(explicitHandoff: true)
+        splitCopyWhileAskingCase()
         await snapshotCase()
         loadingTabCase()
         themeDataCase()
+        keptLightCase()
         boostAfterLateAddressCase()
         boostAfterRedirectCase()
         await sleepCase("an unchanged idle page sleeps", shouldSleep: true) { _, _ in }
@@ -335,6 +449,7 @@ enum BrowserManagerLifecycleTests {
         await pageProbeCase()
         await pageEngineCase()
         await protectedVideoCase()
+        closedVideoStateCase()
         await widevineFailureCase()
         await backgroundTabToastCase()
         backgroundTabsBelowCurrentCase()
@@ -881,6 +996,84 @@ enum BrowserManagerLifecycleTests {
         }
     }
 
+    // promise: #1423
+    @MainActor
+    private static func unloadWhileAskingCase(profileChanged: Bool) {
+        let store = SidebarStore()
+        let manager = BrowserManager(store: store, favicons: FaviconCache(), container: NSView())
+        let id = store.createTab(url: "https://example.test/draft").id
+        let old = manager.ensureRuntime(for: id)!.browser
+        var answers = 0
+        _ = manager.askBeforeClosing(id) { _ in answers += 1 }
+        let deliverOldEvent = old.devToolsEventHandler
+        deliverOldEvent?("Page.javascriptDialogOpening", #"{"type":"beforeunload"}"#)
+        if profileChanged {
+            store.profilePaths[id] = "/different-profile"
+            manager.pruneMissingTabs()
+        } else {
+            manager.unload(id)
+        }
+        expect(!manager.isAskingBeforeClosing(id), "unloading a page with a Leave dialog releases its pending question")
+        let next = manager.ensureRuntime(for: id)!.browser
+        _ = manager.askBeforeClosing(id) { _ in answers += 1 }
+        deliverOldEvent?("Page.javascriptDialogClosed", #"{"result":false}"#)
+        old.finishClose()
+        expect(answers == 0 && manager.isAskingBeforeClosing(id), "a retired page cannot answer a reopened tab's question")
+        next.finishClose()
+        expect(answers == 1, "the reopened tab handles its own close once")
+    }
+
+    // promise: #1423
+    @MainActor
+    private static func moveWhileAskingCase(explicitHandoff: Bool) {
+        let store = SidebarStore()
+        let source = BrowserManager(store: store, favicons: FaviconCache(), container: NSView())
+        let destination = BrowserManager(store: store, favicons: FaviconCache(), container: NSView())
+        let id = store.createTab(url: "https://example.test/draft").id
+        let page = source.ensureRuntime(for: id)!.browser
+        var outcome: PageCloseAsk.Outcome?
+        _ = source.askBeforeClosing(id) { outcome = $0 }
+        if explicitHandoff {
+            destination.adopt(source.release(id)!)
+        } else {
+            destination.takeRuntimeFromOtherWindow = { source.release($0) }
+            _ = destination.ensureRuntime(for: id)
+        }
+        expect(!source.isAskingBeforeClosing(id) && destination.isAskingBeforeClosing(id),
+               "a pending close follows its live page to the new window")
+        page.finishClose()
+        expect(outcome == .closed && destination.runtime(for: id) == nil,
+               "the new window handles the page's close and completes the original request")
+    }
+
+    // promise: #1423
+    @MainActor
+    private static func splitCopyWhileAskingCase() {
+        let store = SidebarStore()
+        let manager = BrowserManager(store: store, favicons: FaviconCache(), container: NSView())
+        let pinned = store.createTab(url: "https://example.test/draft").id
+        manager.show(pinned, focus: false)
+        var split = TestItem(id: UUID(), tab: nil, isSplit: true)
+        var copy = store.createTab(url: "https://example.test/draft")
+        copy.tab?.activeTabBeforeCreationID = pinned
+        copy.parentID = split.id
+        store.items[copy.id] = copy
+        let empty = store.createTab(url: "").id
+        store.items[empty]?.parentID = split.id
+        split.children = [copy.id, empty]
+        store.items[split.id] = split
+
+        let original = manager.runtime(for: pinned)!.browser
+        var answer: PageCloseAsk.Outcome?
+        _ = manager.askBeforeClosing(pinned) { answer = $0 }
+        manager.show([copy.id, empty], focused: empty, focus: false)
+        expect(manager.runtime(for: pinned)?.browser === original && manager.runtime(for: copy.id)?.browser !== original,
+               "a split copy leaves a page with a pending close in its original tab")
+        original.finishClose()
+        expect(answer == .closed && manager.runtime(for: copy.id) != nil, "closing the original preserves the split copy")
+        manager.closeAll()
+    }
+
     // promise: #543
     /// Every tab a page opens behind it reaches the window, which toasts it while the sidebar is hidden
     /// (BackgroundTabToast): a ⌘-click or middle click (Chromium's new page, popupHostForURL) and Open
@@ -1393,6 +1586,26 @@ enum BrowserManagerLifecycleTests {
         manager.closeAll()
     }
 
+    // promise: #1424
+    @MainActor
+    private static func closedVideoStateCase() {
+        let store = SidebarStore()
+        let manager = BrowserManager(store: store, favicons: FaviconCache(), container: NSView())
+        let film = "https://www.youtube.com/watch?v=film"
+        let archived = store.createTab(url: film).id
+        let kept = store.createTab(url: film).id
+        for id in [archived, kept] {
+            manager.show(id, focus: false)
+            _ = PageEngines.videoPages.switching(tab: id, url: film, how: .once, sites: PageEngines.sites)
+            manager.unload(id)
+        }
+        store.items[archived] = nil
+        manager.pruneMissingTabs()
+        expect(PageEngines.videoPages.switched[archived] == nil && PageEngines.videoPages.switched[kept] != nil,
+               "archiving after unload forgets the video's engine choice while a surviving tab keeps its choice")
+        PageEngines.videoPages.forget(tab: kept)
+    }
+
     // promise: #2 #4
     /// A tab open in another window moves its page over without reloading it (#2), and back to the
     /// first window when that one is used again (#4): the same runtime, its views reattached.
@@ -1556,6 +1769,41 @@ enum BrowserManagerLifecycleTests {
                "a link's popup on a boosted site gets the boost")
     }
 
+
+    /// Dark websites' sites kept light (#1452): a committed page on a listed site gets the stylesheet that opts it out
+    /// of force dark; a page on another site gets nothing; the list or the switch changing puts it on or takes it off
+    /// the open pages, live, and a page that never had it isn't touched.
+    // promise: #1452
+    @MainActor
+    private static func keptLightCase() {
+        let store = SidebarStore()
+        let manager = BrowserManager(store: store, favicons: FaviconCache(), container: NSView())
+        let listed = manager.ensureRuntime(for: store.createTab(url: "https://light.test/a").id)!
+        let other = manager.ensureRuntime(for: store.createTab(url: "https://other.test/b").id)!
+        let sheets = { (rt: TabRuntime) in rt.browser.isolatedParams.filter { $0.contains("__craKeptLight") } }
+        store.settings.darkenWebsites = true
+        store.settings.keptLightHosts = ["light.test"]
+        manager.browser(listed.browser, didChangeCommittedLoad: true)
+        manager.browser(other.browser, didChangeCommittedLoad: true)
+        expect(sheets(listed).count == 1 && sheets(listed)[0].contains("only light"), "a committed page on a kept-light site gets the stylesheet")
+        expect(sheets(other).isEmpty, "a page on another site gets nothing")
+        expect(manager.keptLightHosts == ["light.test"], "the readout names the page that has it")
+        // The site leaves the list: the open page's sheet is emptied, live; the other page still isn't touched.
+        store.settings.keptLightHosts = []
+        manager.refreshKeptLight()
+        expect(sheets(listed).count == 2 && !sheets(listed)[1].contains("only light"), "leaving the list empties the page's sheet")
+        expect(sheets(other).isEmpty && manager.keptLightHosts.isEmpty, "and pages that never had it stay untouched")
+        manager.refreshKeptLight()
+        expect(sheets(listed).count == 2, "once emptied, a refresh runs nothing more")
+        // Back on the list, then the switch off: on, then off again.
+        store.settings.keptLightHosts = ["light.test"]
+        manager.refreshKeptLight()
+        expect(sheets(listed).count == 3 && sheets(listed)[2].contains("only light"), "joining the list puts it on the open page")
+        store.settings.darkenWebsites = false
+        manager.refreshKeptLight()
+        expect(sheets(listed).count == 4 && !sheets(listed)[3].contains("only light"), "Dark websites off takes it off")
+        manager.closeAll()
+    }
 
     /// Arc's "Allow websites to get your theme data" (on by default): each page that commits gets the
     /// space's palette as `--arc-palette-*` variables from Cra's world; off, pages get none.
@@ -4615,6 +4863,15 @@ private final class Observer: BrowserManagerDelegate {
     var fullscreenChanges: [(fullscreen: Bool, tab: UUID)] = []
     func browserManager(fullscreen: Bool, tabID: UUID) { fullscreenChanges.append((fullscreen, tabID)) }
     func browserManager(exclusiveAccessToast toast: ExclusiveAccessNotice.Toast, tabID: UUID) {}
+    var videoSpaces: [(opens: Bool, tab: UUID, pageStays: Bool)] = []
+    /// Where the window puts a page that goes into its own Space.
+    let videoSpaceHost = NSView()
+    func browserManager(videoSpaceOpens tabID: UUID, page: NSView) {
+        videoSpaces.append((true, tabID, true))
+        page.removeFromSuperview()
+        videoSpaceHost.addSubview(page)
+    }
+    func browserManager(videoSpaceCloses tabID: UUID, pageStays: Bool) { videoSpaces.append((false, tabID, pageStays)) }
     func browserManagerDevToolsHost(for tabID: UUID) -> NSView? { nil }
     func browserManagerDevToolsChanged() {}
     var devToolsKeys: [UUID] = []

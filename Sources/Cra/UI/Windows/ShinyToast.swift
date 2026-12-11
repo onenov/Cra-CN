@@ -97,7 +97,8 @@ final class ShinyToast {
     private var buttonTint = NSColor.black
     /// What show(…) was given besides the text, for follow(page:in:) to lay the toast out again in a window that
     /// cuts it more or less, and the toast's width before the window cuts it.
-    private var keyCap: (keys: String, after: String)?
+    /// The key cap the toast shows now, with the words after it (WindowFullscreenEscape's "again" hint, #1398).
+    private(set) var keyCap: (keys: String, after: String)?
     private var colors: Colors?
     private var wantedWidth: CGFloat = 0
 
@@ -515,6 +516,20 @@ final class ShinyToast {
         pill.add(group, forKey: "fade")
         setOpacity(0)
         CATransaction.commit()
+    }
+
+    /// The window is about to leave full screen: a toast that goes on its time goes now, with no fade, and a toast
+    /// that stays (onClose) stays. macOS draws the window's way out with the child windows it still has, and a
+    /// toast in the middle of dismiss()'s fade showed as a small dark square where the hint was (#1398).
+    func windowWillLeaveFullScreen() {
+        guard isShown, !persistent else { return }
+        hide?.cancel()
+        hide = nil
+        onTap = nil
+        pill.removeAllAnimations()
+        setOpacity(0)
+        panel.parent?.removeChildWindow(panel)
+        panel.orderOut(nil)
     }
 
     /// Arc builds it from the space's background (ShinyToastBackgroundBasedPalette): the theme's hue,

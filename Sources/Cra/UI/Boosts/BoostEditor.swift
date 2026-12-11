@@ -386,7 +386,7 @@ private struct BoostEditorView: View {
                         .frame(width: 40, height: 40).contentShape(Rectangle())
                 }
             }
-            .buttonStyle(.plain).help("Done")
+            .buttonStyle(.plain).help(BrowserLocalization.text("Done"))
             Spacer(minLength: 0)
             Menu {
                 Button(BrowserLocalization.text("Rename this Boost…")) { rename() }

@@ -189,6 +189,13 @@ public struct ProtectedVideoPages: Equatable, Sendable {
     /// moves Once, so its site isn't written to disk.
     public static func rowSwitch(incognito: Bool) -> SwitchedPage.How { incognito ? .once : .always }
 
+    /// A tab may already have unloaded its page when it is archived. Keep choices for tabs that
+    /// still exist, including sleeping tabs that need their engine choice when they wake.
+    public mutating func forgetMissingTabs(exists: (UUID) -> Bool) {
+        let tracked = Set(switched.keys).union(asked.keys).union(waiting.keys).union(declined.keys)
+        for tab in tracked where !exists(tab) { forget(tab: tab) }
+    }
+
     /// The tab closed.
     public mutating func forget(tab: UUID) {
         switched[tab] = nil
@@ -243,8 +250,12 @@ public struct ProtectedVideoPages: Equatable, Sendable {
 /// Verified Media Path refuse Cra's Chromium at the licence (Spotify's 403, Disney+'s error 83).
 /// A key session counts as failed when its keys went to a `<video>` or `<audio>` element
 /// (`setMediaKeys`) and then the licence was refused (`update` rejected), every key came back
-/// `output-restricted` or `internal-error`, or a licence request went unanswered for
-/// `answerWithin` while the session stayed open. Only playback fails: a page that only asks for
+/// `output-restricted` or `internal-error`, a licence request went unanswered for
+/// `answerWithin` while the session stayed open, or the page closed the session before its licence
+/// came while no licence had worked in that frame yet (SoundCloud, #1447: its licence server's 403
+/// never reaches the session; the player takes the keys off, closes it and tries the next track).
+/// Once a licence has worked, a session closed unanswered is a track skipped, not a refusal.
+/// Only playback fails: a page that only asks for
 /// Widevine (a fingerprinting script) or plays in Chromium tells nothing. Told once per session,
 /// to the top frame the same way as a request.
 public enum WidevineSignal {
@@ -265,6 +276,7 @@ public enum WidevineSignal {
           const watched = \(systems), watches = k => watched.some(p => String(k).startsWith(p));
           const keysWatched = new WeakSet(), attached = new WeakSet();
           const keysOf = new WeakMap(), asked = new WeakMap(), failed = new WeakSet();
+          let licensed = false;
           const wrap = (o, name, f) => {
             const old = o?.[name];
             if (typeof old !== 'function') return;
@@ -302,7 +314,10 @@ public enum WidevineSignal {
             keysOf.set(s, this);
             const n = { asked: 0, answered: 0, closed: false };
             asked.set(s, n);
-            then(s.closed, () => { n.closed = true; });
+            then(s.closed, () => {
+              n.closed = true;
+              if (!licensed && n.answered < n.asked) fail(s);
+            });
             s.addEventListener('message', e => {
               if (e.messageType && e.messageType !== 'license-request') return;
               const mine = ++n.asked;
@@ -319,7 +334,7 @@ public enum WidevineSignal {
             const n = asked.get(this);
             if (n) n.answered = n.asked;
             const r = old.apply(this, a);
-            if (n && r && typeof r.then === 'function') r.then(null, () => fail(this));
+            if (n && r && typeof r.then === 'function') r.then(() => { licensed = true; }, () => fail(this));
             return r;
           });
         })();

@@ -5,9 +5,21 @@ import AppKit
 /// filters, the black dim and the white lift as ShellView's, or only the dim and the lift for the flat inactive look.
 /// The panel's own material showed through instead, kept active, and came out about 10 levels lighter than Arc's.
 final class FloatingSidebarGround: NSView {
-    private let capture = ShellView.makeBehindWindowCapture()
+    /// No substitute colour (#1461): this capture shares the window's backdrop group, and when the window's blur changed
+    /// shape as a swipe settled (strips around a page card to one), the window server re-resolved the group and the ground
+    /// drew AppKit's flat grey meanwhile, for seconds on a busy Mac (3E3B3A to 636261). Without it the ground keeps its blur.
+    /// The window's own capture keeps the substitute colour, which it needs while it isn't live (#83).
+    private let capture: CALayer? = {
+        let c = ShellView.makeBehindWindowCapture()
+        c?.setValue(false, forKey: "allowsSubstituteColor")
+        return c
+    }()
     private let dim = CALayer()
     private let lift = CALayer()
+    /// Whether its capture draws AppKit's flat substitute colour while the window server resolves it (#1461); nil without one.
+    var substitutesWhileResolving: Bool? {
+        capture.map { ($0.value(forKey: "allowsSubstituteColor") as? Bool) ?? false }
+    }
     /// What it draws now, for cra.log and the readout.
     private(set) var drawn: SidebarBackdrop?
 
@@ -26,6 +38,7 @@ final class FloatingSidebarGround: NSView {
     func canDraw(_ backdrop: SidebarBackdrop) -> Bool { backdrop.source == .none || capture != nil }
 
     func draw(_ backdrop: SidebarBackdrop?) {
+        guard drawn != backdrop else { return }
         drawn = backdrop
         isHidden = backdrop == nil
         CATransaction.begin()
@@ -41,6 +54,33 @@ final class FloatingSidebarGround: NSView {
             capture?.removeFromSuperlayer()
         }
         CATransaction.commit()
+    }
+
+    private static let shadeKey = "spaceShade"
+
+    func cancelShadeAnimation() {
+        for layer in [dim, lift] { layer.removeAnimation(forKey: Self.shadeKey) }
+    }
+
+    /// The material is already the destination in the layer model. Settle only
+    /// the black and white shades, without swapping the live blur source.
+    func settleShade(from: SidebarBackdrop, velocity: Double) {
+        cancelShadeAnimation()
+        guard let to = drawn, from.source == to.source, from != to else { return }
+        func add(_ layer: CALayer, key: String, from: Any, to: Any) {
+            let spring = CASpringAnimation(perceptualDuration: LibrarySwipe.response, bounce: 0)
+            spring.initialVelocity = velocity
+            spring.duration = spring.settlingDuration
+            spring.keyPath = key
+            spring.fromValue = from
+            spring.toValue = to
+            layer.add(spring, forKey: Self.shadeKey)
+        }
+        if from.dim != to.dim { add(dim, key: "opacity", from: from.dim, to: to.dim) }
+        if from.liftTop != to.liftTop {
+            add(lift, key: "backgroundColor", from: NSColor(white: 1, alpha: from.liftTop).cgColor,
+                to: NSColor(white: 1, alpha: to.liftTop).cgColor)
+        }
     }
 
     override func layout() {

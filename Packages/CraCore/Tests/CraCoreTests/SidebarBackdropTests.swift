@@ -4,6 +4,22 @@ import Testing
 
 /// The sidebar's backdrop layer through activation, fullscreen and Reduce Transparency (GitHub #156).
 struct SidebarBackdropTests {
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1404"))
+    func floatingCoverIsOpaqueUnlessGlassIsEnabled() {
+        let regular = SidebarBackdrop.floatingCover(dark: true, glass: false, reduced: false, lift: 0.15)
+        let glass = SidebarBackdrop.floatingCover(dark: true, glass: true, reduced: false, lift: 0)
+        let reduced = SidebarBackdrop.floatingCover(dark: true, glass: true, reduced: true, lift: 0)
+        #expect(regular.alpha == 1)
+        #expect(regular.white > 0.20 && regular.white < 1)
+        #expect(glass.alpha < regular.alpha && glass.alpha > 0)
+        #expect(reduced.alpha == 1)
+        for dark in [false, true] {
+            for lift in [0.0, 0.15, 0.35] {
+                #expect(SidebarBackdrop.floatingCover(dark: dark, glass: false, reduced: false, lift: lift).alpha == 1)
+            }
+        }
+    }
+
     let vibrant = SidebarBackdrop.Vibrant(dim: 0.36, liftTop: 0.35, liftBottom: 0.37, dimInactive: 1, liftInactive: 0.28)
 
     func resolve(solid: Bool, active: Bool = true, fullscreen: Bool = false, reduce: Bool = false, tint: Bool = true) -> SidebarBackdrop {
@@ -50,6 +66,31 @@ struct SidebarBackdropTests {
         // Full screen swaps the capture for the desktop tint on either material.
         #expect(SidebarBackdrop.resolve(solid: true, active: true, fullscreen: true, reduceTransparency: false,
                                         tintAvailable: true, vibrant: vibrant, lightMaterial: true).source == .desktopTint)
+    }
+
+    /// A light pastel one-colour space at full intensity, "Translucent sidebar" off, macOS Light: the wallpaper still
+    /// shows faintly through the sidebar (a red shape behind it read as a pink blob), as it does in Arc. Arc's sidebar is
+    /// its NSVisualEffectView with the colour over it at solidAlpha(1) = 0.742, over the light material that passes
+    /// 0.315 of what is behind the window (offline Arc, 17 Nov 2026, pastel among the colours), so about 8 % of the
+    /// wallpaper's contrast comes through at the slider's end; Cra draws the same. Only Accessibility ▸ Display ▸ Reduce
+    /// transparency makes Arc's sidebar opaque (#156), and Cra's with it.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1390"))
+    func lightOneColourAtFullIntensityPassesArcsShareOfTheWallpaper() {
+        func light(reduce: Bool) -> SidebarBackdrop {
+            SidebarBackdrop.resolve(solid: true, active: true, fullscreen: false, reduceTransparency: reduce,
+                                    tintAvailable: true, vibrant: vibrant, lightMaterial: true)
+        }
+        let alpha = SpaceTheme.solidAlpha(intensity: 1)
+        #expect(abs(alpha - 0.742) < 0.005, "the slider's end is Arc's 0.742, not 1")
+        // The reporter's wallpaper: a red shape (green 80) on light blue (green 225), seen through a pastel pink.
+        func seen(_ b: SidebarBackdrop, over wallpaper: Double) -> Double { alpha * 0xD5 + (1 - alpha) * material(b, over: wallpaper) }
+        let passed = seen(light(reduce: false), over: 225) - seen(light(reduce: false), over: 80)
+        #expect(abs(passed - (1 - alpha) * 0.315 * 145) < 1.5, "Arc's share of the wallpaper: about 12 levels")
+        #expect(passed > 8)
+        // Reduce transparency: flat, nothing of the wallpaper.
+        let reduced = light(reduce: true)
+        #expect(reduced.source == .none)
+        #expect(abs(seen(reduced, over: 225) - seen(reduced, over: 80)) < 0.001)
     }
 
     /// An inactive window on macOS Dark: Arc 1.174.3 (offline, 27 Nov 2026, macOS 26.7 on Dark, View ▸ Appearance on

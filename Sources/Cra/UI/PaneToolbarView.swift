@@ -97,7 +97,7 @@ final class PaneToolbarView: NSView {
     private var left: [ToolbarGlyphButton] = []
     private var right: [NSView] = []
     private let urlButton = ToolbarURLButton()
-    private let placeholderLabel = NSTextField.sidebarLabel(size: 13)
+    private let placeholderLabel = NSTextField.sidebarLabel(size: 13, weight: ToolbarComposition.placeholderIsMedium ? .medium : .regular)
     private let hairline = NSView()
     private let devDivider = NSView()
     /// Arc's rule between Capture and Console (#1295).
@@ -108,6 +108,8 @@ final class PaneToolbarView: NSView {
     /// Arc lifts the whole developer bar ~9% toward white while its address field is edited.
     private let editVeil = NSView()
     private var press = WindowDragGesture(source: "toolbar")
+    /// A pane's bar dragged in a split moves the pane (Arc reorders panes by their toolbar), not the window (#1417).
+    fileprivate var paneMove = PaneMoveGesture()
     /// Not store state: the tracking area sets it and syncs.
     private var hovered = false {
         didSet { if hovered != oldValue { sync() } }
@@ -127,7 +129,7 @@ final class PaneToolbarView: NSView {
         devTrailingDivider.wantsLayer = true
         stripes.isHidden = true
         addSubview(stripes)
-        placeholderLabel.stringValue = BrowserLocalization.text("Search or Enter URL…")
+        placeholderLabel.stringValue = BrowserLocalization.text(ToolbarComposition.placeholder)
         urlButton.action = { [weak self] in self?.editURL() }
         urlButton.onCopy = { [weak self] in self?.copyURL() }
         urlButton.onSiteControls = { [weak self] in
@@ -438,11 +440,12 @@ final class PaneToolbarView: NSView {
     }
 
     private func glyph(_ key: String, _ symbol: String, help: String, enabled: Bool = true, width: CGFloat = 26, iconSize: CGFloat = 13,
-                       tint: NSColor? = nil, animated: Bool = false, history: BackForwardMenu.Direction? = nil,
+                       weight: NSFont.Weight = .regular, tint: NSColor? = nil, animated: Bool = false,
+                       history: BackForwardMenu.Direction? = nil,
                        action: @escaping (PaneToolbarView) -> Void) -> ToolbarGlyphButton {
         let b = button(key) { ToolbarGlyphButton() }
-        b.configure(symbol: symbol, image: nil, help: help, enabled: enabled, width: width, iconSize: iconSize, tint: tint ?? model.fgDim,
-                    hover: model.hover, animated: animated)
+        b.configure(symbol: symbol, image: nil, help: help, enabled: enabled, width: width, iconSize: iconSize, weight: weight,
+                    tint: tint ?? model.fgDim, hover: model.hover, animated: animated)
         b.action = { [weak self] in if let self { action(self) } }
         b.secondaryAction = history.map { direction in
             { [weak self] view in if let self { self.actions.showBackForwardMenu(self.paneTabID, direction, view) } }
@@ -476,6 +479,9 @@ final class PaneToolbarView: NSView {
                                      blockedPopups: m.blockedPopups > 0, reader: m.reader)
         // The no-tab bar and an empty pane show navigation that does nothing (Arc greys it out).
         let wide = m.kind == .noTab || m.kind == .emptyPane
+        // Arc's ← → and ↻ are heavier and a little larger than the bar's other glyphs (#1400).
+        let navSize = CGFloat(ToolbarComposition.navigationGlyphPointSize)
+        let navWeight = ToolbarComposition.navigationGlyphWeight.nsWeight
         // Arc's right-hand boxes: 32 pt, 4 pt apart (layout); 28 pt edge to edge on the developer bar.
         let rightBox: CGFloat = m.kind == .developer ? 28 : 32
         func view(_ item: ToolbarComposition.Item) -> NSView {
@@ -485,15 +491,15 @@ final class PaneToolbarView: NSView {
                 return glyph("toggle", m.sidebarSide.toggleSymbol, help: m.sidebarVisible ? BrowserLocalization.text("Hide Sidebar (⌘S)") : BrowserLocalization.text("Show Sidebar (⌘S)"),
                              width: m.sidebarSide == .right ? rightBox : 37, iconSize: 15.5) { $0.actions.toggleSidebar() }
             case .back(let enabled):
-                return glyph("back", "arrow.left", help: wide ? "" : BrowserLocalization.text("Go Back (⌘[)"), enabled: enabled, width: 37, iconSize: 15,
-                             history: wide ? nil : .back) { if !wide { $0.navigate("goBack") } }
+                return glyph("back", "arrow.left", help: wide ? "" : BrowserLocalization.text("Go Back (⌘[)"), enabled: enabled, width: 37, iconSize: navSize,
+                             weight: navWeight, history: wide ? nil : .back) { if !wide { $0.navigate("goBack") } }
             case .forward(let enabled):
-                return glyph("forward", "arrow.right", help: wide ? "" : BrowserLocalization.text("Go Forward (⌘])"), enabled: enabled, width: 37, iconSize: 15,
-                             history: wide ? nil : .forward) { if !wide { $0.navigate("goForward") } }
+                return glyph("forward", "arrow.right", help: wide ? "" : BrowserLocalization.text("Go Forward (⌘])"), enabled: enabled, width: 37, iconSize: navSize,
+                             weight: navWeight, history: wide ? nil : .forward) { if !wide { $0.navigate("goForward") } }
             case .reload(let loading, let enabled):
                 let b = glyph("reload", loading ? "xmark" : m.reloadIgnoresCache ? SidebarSymbols.ignoreCacheReload : "arrow.clockwise",
-                              help: enabled ? (m.reloadIgnoresCache ? "Refresh (Ignore Cache) (⌘R)" : BrowserLocalization.text("Refresh (⌘R)")) : "", enabled: enabled, width: 37,
-                              iconSize: 15, animated: enabled) { if !wide { $0.navigate("reload") } }
+                              help: enabled ? (m.reloadIgnoresCache ? BrowserLocalization.text("Refresh (Ignore Cache) (⌘R)") : BrowserLocalization.text("Refresh (⌘R)")) : "", enabled: enabled, width: 37,
+                              iconSize: navSize, weight: navWeight, animated: enabled) { if !wide { $0.navigate("reload") } }
                 // A right-click (or ⌃-click) shows the reload menu: Force Refresh, Clear Cookies, Clear Cache and the
                 // developer items, with Clear Site Data while this bar's site is in Developer Mode (a split pane's
                 // too, though its bar stays the plain one). Its commands act on the focused page, so a split pane's
@@ -826,14 +832,53 @@ final class PaneToolbarView: NSView {
         guard let id = paneTabID, let view else { return }
         // A hovered pane's options act on that pane: Copy Link and Flip read the focused one.
         actions.focusPane(id)
+        splitMenu(for: id).popUp(positioning: nil, at: NSPoint(x: 0, y: view.bounds.height + 4), in: view)
+    }
+
+    /// A drag on the bar in a split of two or more: the pane follows the pointer, trading places with the pane it
+    /// crosses. True when it took the drag (the window must not move).
+    fileprivate func dragPane(_ event: NSEvent) -> Bool {
+        guard let id = paneTabID, (store.splitContaining(id)?.children.count ?? 0) >= 2 else { return false }
+        return paneMove.drag(event, began: { [weak self] in
+            self?.actions.focusPane(id)
+            NSCursor.closedHand.push()
+            CraLog.note("pane drag from toolbar")
+        }, move: { [weak self] point in self?.actions.movePane(id, point) })
+    }
+
+    /// The press that ends was a pane drag: true, and the hand cursor goes.
+    fileprivate func endPaneMove() -> Bool {
+        guard paneMove.finish() else { return false }
+        NSCursor.pop()
+        return true
+    }
+
+    /// The pane's Split View Options menu (scenarios read it through `debug?paneSplitMenu`).
+    func splitMenu(for id: UUID) -> NSMenu {
         let menu = NSMenu()
         // Links ▸ "Stack panes in a split" (not in Arc): the layouts first, this pane the big one in a main layout.
         if let layouts = SplitLayoutMenu.section(store: store, pane: id, choose: { [weak self] in self?.actions.applySplitLayout($0, id) }) {
             layouts.items.forEach(menu.addItem)
             menu.addItem(.separator())
         }
+        menu.addItem(ToolbarMenuAction.item(BrowserLocalization.text("Separate Tab from Split"), shortcut: "separateFromSplit", { [weak self] in self?.actions.separatePane(id) }))
+        // Two panes trade places (#1417): the old layout picker did it for a split of two, by making this pane the big one.
+        switch SplitPaneSwap.menuEntry(pane: id, children: store.splitContaining(id)?.children ?? []) {
+        case .swap(let other)?:
+            menu.addItem(ToolbarMenuAction.item(BrowserLocalization.text(SplitPaneSwap.swapTitle), { [weak self] in self?.actions.swapPanes(id, other) }))
+        case .swapWith(let others)?:
+            let item = NSMenuItem(title: BrowserLocalization.text(SplitPaneSwap.swapWithTitle), action: nil, keyEquivalent: "")
+            let sub = NSMenu(title: BrowserLocalization.text(SplitPaneSwap.swapWithTitle))
+            for other in others {
+                let title = store.item(other)?.displayTitle ?? BrowserLocalization.text("Untitled")
+                sub.addItem(ToolbarMenuAction.item(title.isEmpty ? BrowserLocalization.text("Untitled") : title, { [weak self] in self?.actions.swapPanes(id, other) }))
+            }
+            item.submenu = sub
+            menu.addItem(item)
+        case nil:
+            break
+        }
         let items: [(String, String, () -> Void)?] = [
-            (BrowserLocalization.text("Separate Tab from Split"), "separateFromSplit", { [weak self] in self?.actions.separatePane(id) }),
             (BrowserLocalization.text("Flip Split View Orientation"), "flipSplitOrientation", { [weak self] in self?.actions.performAction("flipSplitOrientation") }),
             nil,
             (BrowserLocalization.text("Copy Link"), "copyURL", { [weak self] in self?.actions.performAction("copyURL") }),
@@ -844,7 +889,7 @@ final class PaneToolbarView: NSView {
             guard let (title, shortcut, run) = entry else { menu.addItem(.separator()); continue }
             menu.addItem(ToolbarMenuAction.item(title, shortcut: shortcut, run))
         }
-        menu.popUp(positioning: nil, at: NSPoint(x: 0, y: view.bounds.height + 4), in: view)
+        return menu
     }
 
     // Arc 1.170 opens the command bar from the address only (ToolbarURLButton) or the no-tab
@@ -852,9 +897,10 @@ final class PaneToolbarView: NSView {
     // drag moves the window.
     override var mouseDownCanMoveWindow: Bool { false }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { takesClickFromChildWindow }
-    override func mouseDown(with event: NSEvent) { press.begin(event) }
-    override func mouseDragged(with event: NSEvent) { press.drag(event) }
+    override func mouseDown(with event: NSEvent) { press.begin(event); paneMove.begin(event) }
+    override func mouseDragged(with event: NSEvent) { if !dragPane(event) { press.drag(event) } }
     override func mouseUp(with event: NSEvent) {
+        if endPaneMove() { _ = press.finish(); return }
         guard press.finish() else { return }
         if !placeholderLabel.isHidden, placeholderLabel.frame.contains(convert(event.locationInWindow, from: nil)) {
             editURL()
@@ -916,7 +962,7 @@ final class ToolbarGlyphButton: NSView {
     /// Arc turns the refresh arrow while it is pressed (NSImageView.pressTurn).
     private var turnsOnPress = false
     private var hovering = false { didSet { if hovering != oldValue { refreshFill() } } }
-    private var shown: (String?, NSImage?, CGFloat, NSColor, Bool)?
+    private var shown: (String?, NSImage?, CGFloat, NSColor, Bool, NSFont.Weight)?
     /// The symbol it shows, for scenarios.
     var debugSymbol: String { shown?.0 ?? "-" }
     /// Scenarios: whether a click does something (a dimmed button's doesn't).
@@ -975,17 +1021,19 @@ final class ToolbarGlyphButton: NSView {
     }
 
     /// `animated` swaps another symbol in the way Arc swaps refresh and stop.
-    func configure(symbol: String?, image: NSImage?, help: String, enabled: Bool, width: CGFloat, iconSize: CGFloat, tint: NSColor,
+    func configure(symbol: String?, image: NSImage?, help: String, enabled: Bool, width: CGFloat, iconSize: CGFloat,
+                   weight: NSFont.Weight = .regular, tint: NSColor,
                    hover: NSColor = .white.withAlphaComponent(0.1), animated: Bool = false) {
         self.width = width
         self.enabled = enabled
         self.hover = hover
-        if shown == nil || shown!.0 != symbol || shown!.1 !== image || shown!.2 != iconSize || shown!.3 != tint || shown!.4 != enabled {
+        if shown == nil || shown!.0 != symbol || shown!.1 !== image || shown!.2 != iconSize || shown!.3 != tint || shown!.4 != enabled
+            || shown!.5 != weight {
             let was = shown?.0
-            shown = (symbol, image, iconSize, tint, enabled)
+            shown = (symbol, image, iconSize, tint, enabled, weight)
             if let symbol {
                 imageView.imageScaling = .scaleNone
-                let glyph = SidebarSymbols.image(symbol, size: iconSize)
+                let glyph = SidebarSymbols.image(symbol, size: iconSize, weight: weight)
                 if animated, was != nil, was != symbol { imageView.swapSymbol(glyph) } else { imageView.image = glyph }
                 turnsOnPress = animated && symbol == "arrow.clockwise"
                 imageView.contentTintColor = enabled ? tint : tint.withAlphaComponent(tint.alphaComponent * 0.4)
@@ -1095,6 +1143,12 @@ final class ToolbarURLButton: NSView, NSTextFieldDelegate {
     private var url = ""
     private var ink = NSColor.white
     private var press = WindowDragGesture(source: "toolbar address")
+    /// The pane's bar: a drag on the address moves the pane in a split as the bar's does (#1417).
+    private var bar: PaneToolbarView? {
+        var v = superview
+        while let view = v, !(view is PaneToolbarView) { v = view.superview }
+        return v as? PaneToolbarView
+    }
     private var contextClick = false
     private let content = NSView()
     private let icon = NSImageView()
@@ -1390,9 +1444,11 @@ final class ToolbarURLButton: NSView, NSTextFieldDelegate {
         contextClick = event.modifierFlags.contains(.control)
         if contextClick { if let menu = menu(for: event) { NSMenu.popUpContextMenu(menu, with: event, for: self) }; return }
         press.begin(event)
+        bar?.paneMove.begin(event)
     }
-    override func mouseDragged(with event: NSEvent) { if !contextClick { press.drag(event) } }
+    override func mouseDragged(with event: NSEvent) { if !contextClick, bar?.dragPane(event) != true { press.drag(event) } }
     override func mouseUp(with event: NSEvent) {
+        if bar?.endPaneMove() == true { _ = press.finish(); return }
         guard !contextClick, press.finish() else { return }
         switch region(at: event) {
         case .copy: copyFromGlyph()
@@ -1438,5 +1494,50 @@ final class DeveloperStripesView: NSView {
         }
         NSColor.white.withAlphaComponent(0.02).setFill()
         path.fill()
+    }
+}
+
+/// A press on a split pane's bar that may become a pane drag: past `SplitPaneSwap.dragThreshold`, each drag step
+/// reports the pointer in screen coordinates (#1417).
+@MainActor
+struct PaneMoveGesture {
+    private var start: NSPoint?
+    private(set) var moving = false
+
+    static func screenPoint(_ event: NSEvent) -> NSPoint? { event.window?.convertPoint(toScreen: event.locationInWindow) }
+
+    mutating func begin(_ event: NSEvent) {
+        start = Self.screenPoint(event)
+        moving = false
+    }
+
+    mutating func drag(_ event: NSEvent, began: () -> Void, move: (NSPoint) -> Void) -> Bool {
+        guard let start, let p = Self.screenPoint(event) else { return false }
+        if !moving {
+            guard hypot(p.x - start.x, p.y - start.y) > SplitPaneSwap.dragThreshold else { return true }
+            moving = true
+            began()
+        }
+        move(p)
+        return true
+    }
+
+    /// True when the press was a pane drag.
+    mutating func finish() -> Bool {
+        defer { start = nil; moving = false }
+        return moving
+    }
+}
+
+extension ToolbarComposition.GlyphWeight {
+    /// The AppKit weight the toolbar's and the sidebar header's ← → ↻ are drawn in (#1400).
+    var nsWeight: NSFont.Weight {
+        switch self {
+        case .regular: .regular
+        case .medium: .medium
+        case .semibold: .semibold
+        case .bold: .bold
+        case .heavy: .heavy
+        }
     }
 }

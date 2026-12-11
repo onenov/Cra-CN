@@ -92,6 +92,7 @@ final class SidebarView: NSView {
     func debugURLFieldClick() -> String { topBar.debugURLFieldClick() }
     var debugURLFieldState: String { topBar.debugURLFieldState }
     var debugURLFieldShows: String { topBar.debugURLFieldShows }
+    var debugURLFieldLook: String { topBar.debugURLFieldLook }
     /// The URL field edited in place puts the address back (#344).
     func endAddressEditing() { topBar.endAddressEditing() }
     /// The URL field is being edited in place (#344).
@@ -121,6 +122,11 @@ final class SidebarView: NSView {
     private var libraryHost: LibraryView?
     /// Scenarios (#649): the Library's first download row hovered, its ••• and menu.
     var debugLibraryDownloadMore: String { libraryHost?.debugDownloadMore() ?? "no library" }
+    /// cra://debug?libraryTipStays=<label>: see LibraryListView.debugTipStays.
+    func debugLibraryTipStays(_ done: @escaping (String) -> Void) {
+        guard let libraryHost else { return done("no library") }
+        libraryHost.debugTipStays(done)
+    }
     /// cra://debug?libraryRestore=<text>: see LibraryListView.debugRestore.
     func debugLibraryRestore(_ text: String) -> String { libraryHost?.debugRestore(text) ?? "no library" }
     /// cra://debug?libraryRail=<page>: see LibraryRailView.debug.
@@ -717,6 +723,12 @@ final class SidebarTopBarView: NSView {
     /// Scenarios (#1148): what the field reads.
     var debugURLFieldShows: String { pill.isHidden ? "hidden" : pill.shownText }
 
+    /// Scenarios (#1400): the field as drawn, "text=Search... glass=17.5 textX=34 fits=1 weight=medium ink=white 0.30".
+    var debugURLFieldLook: String {
+        layoutSubtreeIfNeeded()
+        return pill.isHidden ? "hidden" : pill.debugLook
+    }
+
     /// Scenarios (#648): the address row as it stands, "url=<the field's address> back=1 forward=0".
     var debugAddressRow: String {
         let back = buttons["back"] ?? buttons["nback"], forward = buttons["forward"] ?? buttons["nforward"]
@@ -797,6 +809,16 @@ final class SidebarTopBarView: NSView {
         return b
     }
 
+    /// Arc's ← → and ↻ are the same size and weight in the header as in the toolbar (#1400), and smaller in the narrow
+    /// header's 28 pt boxes, as Arc's are.
+    private func navIconSize(narrow: Bool) -> CGFloat {
+        CGFloat(narrow ? ToolbarComposition.narrowNavigationGlyphPointSize : ToolbarComposition.navigationGlyphPointSize)
+    }
+    private var navWeight: NSFont.Weight { ToolbarComposition.navigationGlyphWeight.nsWeight }
+    /// The narrow header's arrows are semibold and its ••• bold.
+    private var narrowNavWeight: NSFont.Weight { ToolbarComposition.narrowNavigationGlyphWeight.nsWeight }
+    private var narrowMoreWeight: NSFont.Weight { ToolbarComposition.narrowMoreGlyphWeight.nsWeight }
+
     private func apply() {
         let wasCompact = compact
         let wasHeight = preferredHeight
@@ -830,18 +852,19 @@ final class SidebarTopBarView: NSView {
             : button("toggle", symbol: store.settings.sidebarSide.toggleSymbol, help: help, size: 32, height: 32, iconSize: 15.5, active: active) { [weak self] in self?.actions.toggleSidebar() }
         var shown = narrow ? [] : [toggle]
         if narrow {
-            shown.append(button("nback", symbol: "arrow.left", help: BrowserLocalization.text("Go Back (⌘[)"), size: 28, height: 28, iconSize: 15, active: active, enabled: canGoBack, history: .back) { [weak self] in self?.actions.goBack() })
-            shown.append(button("nforward", symbol: "arrow.right", help: BrowserLocalization.text("Go Forward (⌘])"), size: 28, height: 28, iconSize: 15, active: active, enabled: canGoForward, history: .forward) { [weak self] in self?.actions.goForward() })
-            shown.append(button("more", symbol: morePanel == nil ? "ellipsis" : "xmark", help: BrowserLocalization.text("More options"), size: 28, height: 28, iconSize: 15,
-                                weight: .semibold, active: active) { [weak self] in self?.toggleMorePanel() })
+            shown.append(button("nback", symbol: "arrow.left", help: BrowserLocalization.text("Go Back (⌘[)"), size: 28, height: 28, iconSize: navIconSize(narrow: true), weight: narrowNavWeight, active: active, enabled: canGoBack, history: .back) { [weak self] in self?.actions.goBack() })
+            shown.append(button("nforward", symbol: "arrow.right", help: BrowserLocalization.text("Go Forward (⌘])"), size: 28, height: 28, iconSize: navIconSize(narrow: true), weight: narrowNavWeight, active: active, enabled: canGoForward, history: .forward) { [weak self] in self?.actions.goForward() })
+            // The ••• shrink with the arrows they sit beside, and stay heavier than them (#1400).
+            shown.append(button("more", symbol: morePanel == nil ? "ellipsis" : "xmark", help: BrowserLocalization.text("More options"), size: 28, height: 28,
+                                iconSize: navIconSize(narrow: true), weight: narrowMoreWeight, active: active) { [weak self] in self?.toggleMorePanel() })
         } else if compact {
-            shown.append(button("back", symbol: "arrow.left", help: BrowserLocalization.text("Go Back (⌘[)"), size: 32, height: 32, iconSize: 15, active: active, enabled: canGoBack, history: .back) { [weak self] in self?.actions.goBack() })
-            shown.append(button("forward", symbol: "arrow.right", help: BrowserLocalization.text("Go Forward (⌘])"), size: 32, height: 32, iconSize: 15, active: active, enabled: canGoForward, history: .forward) { [weak self] in self?.actions.goForward() })
-            shown.append(button("reload", symbol: reloadSymbol, help: BrowserLocalization.text("Refresh (⌘R)"), size: 32, height: 32, iconSize: 15, active: active, animated: true) { [weak self] in self?.actions.reload() })
+            shown.append(button("back", symbol: "arrow.left", help: BrowserLocalization.text("Go Back (⌘[)"), size: 32, height: 32, iconSize: navIconSize(narrow: false), weight: navWeight, active: active, enabled: canGoBack, history: .back) { [weak self] in self?.actions.goBack() })
+            shown.append(button("forward", symbol: "arrow.right", help: BrowserLocalization.text("Go Forward (⌘])"), size: 32, height: 32, iconSize: navIconSize(narrow: false), weight: navWeight, active: active, enabled: canGoForward, history: .forward) { [weak self] in self?.actions.goForward() })
+            shown.append(button("reload", symbol: reloadSymbol, help: BrowserLocalization.text("Refresh (⌘R)"), size: 32, height: 32, iconSize: navIconSize(narrow: false), weight: navWeight, active: active, animated: true) { [weak self] in self?.actions.reload() })
         } else if devNav {
-            shown.append(button("dback", symbol: "arrow.left", help: BrowserLocalization.text("Go Back (⌘[)"), size: 34, height: 28, iconSize: 15, active: nil, enabled: ui.canGoBack, history: .back) { [weak self] in self?.actions.goBack() })
-            shown.append(button("dforward", symbol: "arrow.right", help: BrowserLocalization.text("Go Forward (⌘])"), size: 34, height: 28, iconSize: 15, active: nil, enabled: ui.canGoForward, history: .forward) { [weak self] in self?.actions.goForward() })
-            shown.append(button("dreload", symbol: reloadSymbol, help: BrowserLocalization.text("Refresh (⌘R)"), size: 24, height: 24, iconSize: 15, active: nil, animated: true) { [weak self] in self?.actions.reload() })
+            shown.append(button("dback", symbol: "arrow.left", help: BrowserLocalization.text("Go Back (⌘[)"), size: 34, height: 28, iconSize: navIconSize(narrow: false), weight: navWeight, active: nil, enabled: ui.canGoBack, history: .back) { [weak self] in self?.actions.goBack() })
+            shown.append(button("dforward", symbol: "arrow.right", help: BrowserLocalization.text("Go Forward (⌘])"), size: 34, height: 28, iconSize: navIconSize(narrow: false), weight: navWeight, active: nil, enabled: ui.canGoForward, history: .forward) { [weak self] in self?.actions.goForward() })
+            shown.append(button("dreload", symbol: reloadSymbol, help: BrowserLocalization.text("Refresh (⌘R)"), size: 24, height: 24, iconSize: navIconSize(narrow: false), weight: navWeight, active: nil, animated: true) { [weak self] in self?.actions.reload() })
         }
         for (k, b) in buttons where !shown.contains(where: { $0 === b }) {
             b.removeFromSuperview()
@@ -866,8 +889,7 @@ final class SidebarTopBarView: NSView {
         if compact, let peek {
             // The Peek's page, with Copy Link only: the pins and the Site Control Center are the tab's (PeekAddress).
             let host = IDNDisplay.host(URL(string: peek.url)?.host ?? "")
-            let text = peek.url.isEmpty ? BrowserLocalization.text("Search or Enter URL…")
-                : host.isEmpty ? SuggestionEngine.humanURL(peek.url) : host.replacingOccurrences(of: "www.", with: "")
+            let text = host.isEmpty ? SuggestionEngine.humanURL(peek.url) : host.replacingOccurrences(of: "www.", with: "")
             pill.show(text: text, url: peek.url, hasTab: !peek.url.isEmpty, colors: colors, active: active, pinned: [], tabID: peek.id,
                       editInPlace: store.settings.editAddressInPlace, peek: true)
             pill.onTranslate = {}
@@ -875,7 +897,8 @@ final class SidebarTopBarView: NSView {
             let url = tab?.tab?.url ?? ""
             // The host as people read it: Cyrillic, not Punycode (IDNDisplay, #1148).
             let host = IDNDisplay.host(URL(string: url)?.host ?? "")
-            let text = tab == nil ? BrowserLocalization.text("Search or Enter URL…") : (host.isEmpty ? SuggestionEngine.humanURL(url) : host.replacingOccurrences(of: "www.", with: ""))
+            // With no tab the field reads its placeholder instead (SidebarAddressField).
+            let text = host.isEmpty ? SuggestionEngine.humanURL(url) : host.replacingOccurrences(of: "www.", with: "")
             let ext = ExtensionStore.shared
             let profile = tab.map { store.profileDirectoryName(item: $0.id) }
                 ?? store.profileDirectoryName(space: store.focusedSpaceID(window: ui.windowID))
@@ -900,7 +923,9 @@ final class SidebarTopBarView: NSView {
                       reader: (tab.map { ui.navState(for: $0.id).reader } ?? .none).shown(store.settings.showReaderButton),
                       tabID: tab?.id,
                       // An empty split pane has no address: the bar's "Search or Enter URL…" fills it.
-                      editInPlace: store.settings.editAddressInPlace && tab?.isEmptyTab != true)
+                      editInPlace: store.settings.editAddressInPlace && tab?.isEmptyTab != true,
+                      // ⌃Space gave the field the keys: it reads its search placeholder (SidebarKeyRing, #1387).
+                      searching: ui.keyRing != nil)
             let tabID = tab?.id
             pill.onTranslate = { [weak self] in
                 guard let self, let tabID else { return }
@@ -931,8 +956,10 @@ final class SidebarTopBarView: NSView {
             let size = t.size.width
             t.frame = NSRect(x: afterLights, y: CraMetrics.titleRowCenter - size / 2, width: size, height: size)
         }
+        // A narrow floating sidebar sets ← → ••• 2 pt nearer the edge, toward Arc's 3 (#1400).
+        let floating = window is FloatingSidebarPanel
         if narrow {
-            for (b, box) in zip(nav, SidebarHeaderLayout.navButtons(width: Double(w))) {
+            for (b, box) in zip(nav, SidebarHeaderLayout.navButtons(width: Double(w), floating: floating)) {
                 b.frame = NSRect(x: box.x, y: CraMetrics.titleRowCenter - box.size / 2, width: box.size, height: box.size)
             }
         }
@@ -1119,6 +1146,9 @@ final class SidebarURLPill: NSView, NSTextFieldDelegate {
     var pinsProfile = "Default"
     var showAccessories = false { didSet { if showAccessories != oldValue { refreshAccessories(animated: true) } } }
     private let label = NSTextField.sidebarLabel(size: 13)
+    /// The magnifier before "Search..." while there's no page (#1400).
+    private let glass = SidebarFieldGlass()
+    private var textLeading: CGFloat = 12
     private let tip: ArcTooltipAnchorView
     private var accessories: [NSView] = []
     /// What each of `accessories` is, in order.
@@ -1131,6 +1161,20 @@ final class SidebarURLPill: NSView, NSTextFieldDelegate {
     var shownURL: String { url }
     /// What the field reads, for scenarios (#1148).
     var shownText: String { label.stringValue }
+    /// Scenarios (#1400): the text, the magnifier's middle ("-" without one), where the text starts, whether it
+    /// is drawn whole, and its ink.
+    var debugLook: String {
+        layoutSubtreeIfNeeded()
+        let fmt = { (v: CGFloat) in String(format: "%g", Double(v)) }
+        let drawn = (label.stringValue as NSString).size(withAttributes: [.font: label.font ?? .systemFont(ofSize: 13)]).width
+        let ink = label.textColor?.usingColorSpace(.sRGB)
+        let weights: [(String, NSFont.Weight)] = [("regular", .regular), ("medium", .medium), ("semibold", .semibold), ("bold", .bold)]
+        let font = label.font ?? NSFont.systemFont(ofSize: 13)
+        let weight = weights.first { NSFont.systemFont(ofSize: font.pointSize, weight: $0.1) == font }?.0 ?? "other"
+        return "text=\(label.stringValue) glass=\(glass.isHidden ? "-" : fmt(glass.frame.midX)) textX=\(fmt(label.frame.minX + SidebarText.inset)) "
+            + "fits=\(drawn <= label.frame.width - 2 * SidebarText.inset ? 1 : 0) weight=\(weight) "
+            + "ink=\((ink?.redComponent ?? 0) > 0.5 ? "white" : "black") \(String(format: "%.2f", Double(ink?.alphaComponent ?? 0)))"
+    }
     private var tabID: UUID?
     /// Settings ▸ Tabs "Edit the address in place" (#344): a click edits in place.
     private var editInPlace = false
@@ -1176,6 +1220,8 @@ final class SidebarURLPill: NSView, NSTextFieldDelegate {
         layer?.cornerCurve = .continuous
         label.lineBreakMode = .byTruncatingMiddle
         addSubview(label)
+        glass.isHidden = true
+        layer?.addSublayer(glass)
         translateLine.isHidden = true
         tip.followsCursor = true
         tip.autoresizingMask = [.width, .height]
@@ -1211,7 +1257,7 @@ final class SidebarURLPill: NSView, NSTextFieldDelegate {
     func show(text: String, url: String, hasTab: Bool, colors: SidebarColors, active: Bool,
               pinned: [(String, String, NSImage?)], protectedMedia: String? = nil, translate: String? = nil,
               reader: ToolbarComposition.ReaderButton = .none,
-              tabID: UUID? = nil, editInPlace: Bool = false, peek: Bool = false) {
+              tabID: UUID? = nil, editInPlace: Bool = false, peek: Bool = false, searching: Bool = false) {
         // Another tab, or the option turned off, ends the edit; the same tab loading keeps it. A Peek
         // passes its own id, so the field going over to it, or back to the tab, ends an edit too (#648).
         if field != nil, tabID != editingTab || !editInPlace { endEditing(commit: false) }
@@ -1229,9 +1275,21 @@ final class SidebarURLPill: NSView, NSTextFieldDelegate {
         self.colors = colors
         self.hasTab = hasTab
         tip.text = url
-        label.stringValue = text
-        // With the translate line the address takes the field's secondary ink (Arc, #942).
-        label.textColor = !hasTab ? colors.textTertiary : translate != nil && TranslateURLLine.addressIsSecondary ? colors.textSecondary : colors.textPrimary
+        let reads = SidebarAddressField.reads(address: text, hasPage: hasTab, searching: searching)
+        label.stringValue = reads.showsGlass ? BrowserLocalization.text(reads.text) : reads.text
+        label.font = .systemFont(ofSize: 13, weight: reads.textIsMedium ? .medium : .regular)
+        textLeading = CGFloat(reads.textLeading)
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        glass.isHidden = !reads.showsGlass
+        effectiveAppearance.performAsCurrentDrawingAppearance { glass.strokeColor = colors.textTertiary.cgColor }
+        CATransaction.commit()
+        let tone = SidebarTones.addressPlaceholder(dark: colors.isDark)
+        let placeholder = (tone.white ? NSColor.white : NSColor.black).withAlphaComponent(tone.alpha)
+        // A page's address is dim on a dark space, as Arc's (#1397); with the translate line it takes the field's
+        // secondary ink (Arc, #942).
+        let address = SidebarTones.address(dark: colors.isDark).map { (($0.white ? NSColor.white : NSColor.black)).withAlphaComponent($0.alpha) }
+        label.textColor = !hasTab || searching ? placeholder : translate != nil && TranslateURLLine.addressIsSecondary ? colors.textSecondary : address ?? colors.textPrimary
         model = (pinned, active)
         refreshAccessories(animated: false)
         refreshFill()
@@ -1326,7 +1384,13 @@ final class SidebarURLPill: NSView, NSTextFieldDelegate {
             right -= 28
             v.frame = NSRect(x: right, y: (h - 28) / 2, width: 28, height: 28)
         }
-        let x: CGFloat = 12
+        let x = textLeading
+        let box = CGFloat(SidebarAddressField.glassBox), centre = CGFloat(SidebarAddressField.glassCentre)
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        glass.frame = backingAlignedRect(NSRect(x: centre - box / 2, y: (h - box) / 2, width: box, height: box), options: .alignAllEdgesNearest)
+        glass.contentsScale = window?.backingScaleFactor ?? 2
+        CATransaction.commit()
         let lh = label.intrinsicContentSize.height
         let labelY = translateLine.isHidden ? (h - lh) / 2 : CGFloat(TranslateURLLine.addressBaseline) - label.firstBaselineOffsetFromTop
         label.frame = NSRect(x: x - SidebarText.inset, y: labelY, width: max(0, right - x) + 2 * SidebarText.inset, height: lh)
@@ -1450,6 +1514,24 @@ final class SidebarURLPill: NSView, NSTextFieldDelegate {
         }
         return true
     }
+}
+
+/// The URL field's magnifier (#1400): Arc's short-handled magnifier (SidebarAddressField), stroked in the field's
+/// tertiary ink. A layer, not a view, so a click on it is a click on the field.
+private final class SidebarFieldGlass: CAShapeLayer {
+    override init() {
+        super.init()
+        // SidebarAddressField measures from the top left, as the pill's flipped layer does.
+        let side = CGFloat(SidebarAddressField.glassBox)
+        path = ArcGlassImage.path(side: side)
+        fillColor = nil
+        lineWidth = ArcGlassImage.stroke(side: side)
+        lineCap = .round
+    }
+
+    override init(layer: Any) { super.init(layer: layer) }
+
+    required init?(coder: NSCoder) { fatalError() }
 }
 
 /// The URL field's "Translation Available" line (#310): plain text, Arc's 80 % ink, underlined while

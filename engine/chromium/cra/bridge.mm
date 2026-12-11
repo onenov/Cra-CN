@@ -1216,13 +1216,18 @@ CraBrowser* DownloadPage(download::DownloadItem* item) {
   return it == LastPages().end() ? nil : it->second;
 }
 
-// A download's progress, for the page that started it (the CEF bridge's OnDownloadUpdated).
-void ReportDownload(download::DownloadItem* item) {
+// A download's progress, for the page that started it (the CEF bridge's OnDownloadUpdated), and its leaving
+// Chrome's list (`removed`, GitHub #1382).
+void ReportDownload(download::DownloadItem* item, bool removed) {
   CraBrowser* browser = DownloadPage(item);
   if (!browser) {
     return;
   }
   if (browser.isAgent) {
+    // An agent's download is its own to finish; the cancel before a removal already reached it.
+    if (removed) {
+      return;
+    }
     [browser agentDownloadItem:item];
     return;
   }
@@ -1247,6 +1252,9 @@ void ReportDownload(download::DownloadItem* item) {
       break;
     default:
       info.state = CraDownloadStateInProgress;
+  }
+  if (removed) {
+    info.state = CraDownloadStateRemoved;
   }
   [browser.delegate browser:browser didUpdateDownload:info];
 }
@@ -2296,14 +2304,29 @@ class CraNavigationThrottle : public content::NavigationThrottle {
         [page.delegate browser:page opensPeekForURL:url shiftClick:NO newTab:NO]) {
       return CANCEL_AND_IGNORE;
     }
-    if ([page.delegate respondsToSelector:@selector(browser:handsOffNavigationToURL:method:)] &&
-        [page.delegate browser:page handsOffNavigationToURL:url method:handle->IsPost() ? @"POST" : @"GET"]) {
-      return CANCEL_AND_IGNORE;
+    return HandsOff(handle, url) ? CANCEL_AND_IGNORE : PROCEED;
+  }
+
+  // A server's redirect to a page Cra shows in WebKit (spotify.com sends a typed address on to open.spotify.com, #1437):
+  // it moves there before the redirected request goes out, as a link to it does. Chromium asked only at the start, and
+  // Spotify's player then stayed in Chromium, where its licence server turns Widevine away and every track skips.
+  ThrottleCheckResult WillRedirectRequest() override {
+    content::NavigationHandle* handle = navigation_handle();
+    if (!handle->IsInPrimaryMainFrame()) {
+      return PROCEED;
     }
-    return PROCEED;
+    return HandsOff(handle, NS(handle->GetURL().spec())) ? CANCEL_AND_IGNORE : PROCEED;
   }
 
   const char* GetNameForLogging() override { return "CraNavigationThrottle"; }
+
+ private:
+  // The page's tab takes the navigation to the other engine (ProtectedMediaSites.handoff): true when it did.
+  bool HandsOff(content::NavigationHandle* handle, NSString* url) {
+    CraBrowser* page = BrowserFor(handle->GetWebContents());
+    return page && [page.delegate respondsToSelector:@selector(browser:handsOffNavigationToURL:method:)] &&
+           [page.delegate browser:page handsOffNavigationToURL:url method:handle->IsPost() ? @"POST" : @"GET"];
+  }
 };
 
 void AddNavigationThrottles(content::NavigationThrottleRegistry& registry) {

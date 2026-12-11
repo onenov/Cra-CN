@@ -32,13 +32,15 @@
 #   budget rss=<MB> maxstall=<ms> stalls50=<n> launchstall=<ms> perfcpu=<% of a core>
 #     stalls16=<n> (dropped frames: stalls over 16 ms; no budget unless a scenario sets one)
 #     (stalls count from the first command; start-up has its own launchstall budget)
-#   helpers baseline | helpers settle [slack]
+#   helpers baseline | helpers settle [slack] [seconds]
 #   renderers <max>             at most that many renderer processes (within 5 s)
 #   relaunch [<cra:// command>] cra://debug?relaunch=1 (or that command, which restarts Cra), then follow the new
 #                               process
 #   expect-log <regex>          a line Cra logged (cra.log, the engine's chromium.log or stdout), ${WS}'s "ws open" /
 #                               "ws closed", or a request the fixture server answered ("GET /page.html?n=1 HTTP/1.1")
 #   expect-file <file> <regex>  a line in a file written to the scenario's data folder
+#   until-log <cra://…>… <regex>  sends those commands (no spaces in them) every half second until a line logged since
+#                               matches, as for expect-log, for 30 s: a readout of work that takes longer on a slow Mac
 #   reject-log <regex>          no such line logged so far
 #   snapshot <View[,n]> <name>  the nth visible view of that class drawn to PNG and compared with
 #                               Tests/Snapshots/<name>.png (CRA_SNAPSHOT_RECORD=1 records it)
@@ -55,7 +57,7 @@
 #   hold-fds                    Cra starts with descriptors 3 and 4 already open (/dev/null), as a launcher that leaks
 #                               them, or macOS's own files opened before Chromium starts, leave them: where Chrome's
 #                               --remote-debugging-pipe has to go (#752)
-#   home                        a throwaway home folder, so downloads stay out of ~/Downloads
+#   home                        a throwaway home folder (every run downloads into its Downloads, with or without it)
 #   data-symlink                Cra's data folder given as a symbolic link to it (a folder moved to another disk, #906)
 #   crash-report <file>         copied into the throwaway home's Library/Logs/DiagnosticReports
 #                               before launch, as macOS leaves one (needs home)
@@ -65,6 +67,8 @@
 #                               (scripts/cover-window/cover.m); ${COVER} is its pid, for cra://debug?yieldTo=${COVER}
 #   cover at <x,y,w,h>          the same app, its window at that frame (as cra://debug?littleFrame=) instead, clear of
 #                               the browser window: Slack beside it, the app the user was in over it (bystander) (#659)
+#   cover front                 the same app, its window over the browser window and right above the front one of Cra's
+#                               windows, so every one of them is behind it (Settings too, #1411)
 #   cover link                  that app, once in front, brings Cra forward, as for a link clicked in it (#607)
 #   bystander                   a second app's window over the browser window, as `cover`, that nothing brings forward:
 #                               the app in use on the browser window's display while a link comes from Slack (#659)
@@ -83,6 +87,7 @@
 #   click toolbar-button <key>  a real click the same way on the focused page's toolbar button <key>, e.g. captureWindow (#1295)
 #   click sidebar-empty         a real click the same way on the docked sidebar's empty space, under its rows (#722)
 #   click pane <n>              a real click the same way on the middle of the n-th split pane's page, from 1 (#1226)
+#   click pip                   a real click the same way on the Picture in Picture window, clear of its buttons (#1411)
 #   click row <id> [move]       a real click the same way on the middle of the sidebar row (or favorite) for that item; with `move`
 #                               the pointer only moves there, as a hand rests it on the row (#743)
 #   click member-card <x>,<y> [move]  the same at that point of Settings' member card (its flat 240 × 360 points, from
@@ -112,6 +117,7 @@
 #   requires real-mac <why>    can't pass on GitHub's virtual Mac (its GPU, display or timing): skipped where
 #                               CRA_SCENARIO_VM=1 (the Nightly), run on a Mac
 #   requires layer-backdrop <why>  reads what only the CABackdropLayer path draws: skipped with CRA_FLAGS=backdrop=material
+#   requires alone <why>       runs by itself after the others in `all`, never beside them (runs_in_lane)
 #   port <n>                   serve ${PAGE} on a fixed port (snapshots show the address)
 # The fixture server answers an address with ?delay=<s> (or &delay=<s>) that many seconds late, and /auth with an
 # HTTP sign-in (401 Basic) until the browser sends a user name and password, and /redirect?to=<path> with a 302 there.
@@ -174,28 +180,41 @@ if [ "${1:-}" = "all" ]; then
     i=$((i + 1))
     [ $(((i - 1) % n)) -eq $((k - 1)) ] || continue
     name="$(basename "$f" .scenario)"
-    if [ "${CRA_LANES:-1}" -gt 1 ] && ! grep -qE '^(requires screen|port |snapshot)' "$f"; then quiet+=("$name"); else alone+=("$name"); fi
+    if [ "${CRA_LANES:-1}" -gt 1 ] && runs_in_lane "$f"; then quiet+=("$name"); else alone+=("$name"); fi
   done
   if [ ${#quiet[@]} -gt 0 ]; then
     mkdir -p build/scenarios
     RESULTS="$(mktemp /tmp/cra-scenarios.XXXXXX)"
     CRA_LAUNCH_DIR="$(mktemp -d /tmp/cra-launch-slots.XXXXXX)"
     export CRA_LAUNCH_DIR
+    source scripts/scenario-wedge.sh
     lane_one() {
-      "$1" "$2" > "build/scenarios/$2.out" 2>&1; local code=$?
+      local code=1 why
+      if why="$(wedge_reason "$CRA_LAUNCH_DIR")"; then echo "$2: $why" > "build/scenarios/$2.out"
+      else "$1" "$2" > "build/scenarios/$2.out" 2>&1; code=$?; wedge_note "$CRA_LAUNCH_DIR" "build/scenarios/$2.out"; fi
       until mkdir "$CRA_LAUNCH_DIR/print" 2>/dev/null; do sleep 0.05; done
       cat "build/scenarios/$2.out"; echo "$2 $code" >> "$3"
       rmdir "$CRA_LAUNCH_DIR/print"
     }
-    export -f lane_one
+    export -f lane_one wedge_note wedge_reason
+    export WEDGE_AFTER
     printf '%s\n' "${quiet[@]}" | xargs -P "$CRA_LANES" -I{} bash -c 'lane_one "$0" "$1" "$2"' "$0" {} "$RESULTS"
     while read -r name code; do [ "$code" = 0 ] || failed+=("$name"); done < "$RESULTS"
+    # The count goes on into the screen ones below.
+    WEDGE_DIR="$(mktemp -d /tmp/cra-wedge.XXXXXX)"
+    cp "$CRA_LAUNCH_DIR"/no-start "$CRA_LAUNCH_DIR"/wedged "$WEDGE_DIR/" 2>/dev/null || true
     rm -rf "$RESULTS" "$CRA_LAUNCH_DIR"
     unset CRA_LAUNCH_DIR
   fi
+  source scripts/scenario-wedge.sh
+  WEDGE_DIR="${WEDGE_DIR:-$(mktemp -d /tmp/cra-wedge.XXXXXX)}"
   for name in ${alone[@]+"${alone[@]}"}; do
-    "$0" "$name" || failed+=("$name")
+    if why="$(wedge_reason "$WEDGE_DIR")"; then echo "$name: $why"; failed+=("$name"); continue; fi
+    mkdir -p build/scenarios
+    "$0" "$name" 2>&1 | tee "build/scenarios/$name.out"; [ "${PIPESTATUS[0]}" = 0 ] || failed+=("$name")
+    wedge_note "$WEDGE_DIR" "build/scenarios/$name.out"
   done
+  rm -rf "$WEDGE_DIR"
   [ ${#failed[@]} -eq 0 ] && { echo "All scenarios passed"; exit 0; }
   echo "Failed: ${failed[*]}"; exit 1
 fi
@@ -321,11 +340,14 @@ LOG="$DATA/cra.log"
 STARTED="$OUT/started"
 touch "$STARTED"
 # The scenario's own data files, environment and home folder.
-app_env=(env)
+# Downloads land in the data folder's home/Downloads in every run, not only with `home`: a test copy never saves into
+# the real ~/Downloads of whoever runs it (DownloadsFolder in CraCore; away.bin and here.bin, 9 Dec 2026). A scenario's
+# own `env CRA_TEST_DOWNLOADS_DIR=` comes later and wins.
+mkdir -p "$DATA/home/Downloads"
+app_env=(env CRA_TEST_DOWNLOADS_DIR="$DATA/home/Downloads")
 while read -r _ seed json; do echo "$json" > "$DATA/$seed"; done < <(grep '^seed ' "$FILE")
 while read -r _ kv; do app_env+=("$kv"); done < <(grep '^env ' "$FILE")
 if grep -q '^home$' "$FILE"; then
-  mkdir -p "$DATA/home/Downloads"
   app_env+=(CFFIXED_USER_HOME="$DATA/home")
 fi
 # data-symlink: Cra is given a symbolic link to its data folder, as when the folder was moved to another disk and a
@@ -621,7 +643,15 @@ ready() {
   for _ in $(seq 1 600); do grep -q "pid $1 reads commands" "$DATA"/cra*.log 2>/dev/null && return 0; sleep 0.05; done
   return 1
 }
-ready "$PID" || problem "Cra did not start reading commands in 30 s"
+# Where a Cra that doesn't start or quit is stuck (on 10 Dec 2026 one hung and none started after it), for the logs.
+where_stuck() {
+  sample "$PID" 2 -file "$OUT/$1" > /dev/null 2>&1 || return 0
+  echo "  where it was: $OUT/$1"
+  # The main thread's deepest frames: where it waits.
+  awk '/com\.apple\.main-thread/ { on = 1; next } on && (/^    [0-9]+ Thread_/ || /^ *$/) { exit } on' "$OUT/$1" | tail -8 |
+    sed -E 's/^ +/    /' | cut -c1-160
+}
+ready "$PID" || { problem "Cra did not start reading commands in 30 s"; where_stuck sample-start.txt; }
 sleep 2
 [ -n "$LAUNCH_SLOT" ] && rmdir "$LAUNCH_SLOT" 2>/dev/null; LAUNCH_SLOT=""
 
@@ -665,9 +695,9 @@ while IFS= read -r raw || [ -n "$raw" ]; do
     helpers)
       if [ "$2" = "baseline" ]; then BASELINE=$(helpers); echo "  helpers: baseline $BASELINE"
       else
-        slack="${3:-1}"; now=$(helpers)
-        for _ in $(seq 1 25); do now=$(helpers); [ "$now" -le $((BASELINE + slack)) ] && break; sleep 0.2; done
-        [ "$now" -le $((BASELINE + slack)) ] || problem "helper processes: $now, baseline $BASELINE (+$slack) after 5 s"
+        slack="${3:-1}"; secs="${4:-5}"; now=$(helpers)
+        for _ in $(seq 1 $((secs * 5))); do now=$(helpers); [ "$now" -le $((BASELINE + slack)) ] && break; sleep 0.2; done
+        [ "$now" -le $((BASELINE + slack)) ] || problem "helper processes: $now, baseline $BASELINE (+$slack) after $secs s"
       fi ;;
     renderers)
       now=$(renderers)
@@ -695,6 +725,20 @@ while IFS= read -r raw || [ -n "$raw" ]; do
       # chromium.log has the engine's own LOG lines (bridge hooks and patches; the app's go to stdout.log).
       for _ in $(seq 1 150); do grep -Eq "$re" "$DATA"/cra*.log "$DATA/chromium.log" "$OUT/stdout.log" "$OUT/ws.log" "$OUT/server.log" 2>/dev/null && { found=1; break; }; sleep 0.2; done
       [ -n "$found" ] || problem "no log line matching: $re" ;;
+    until-log)
+      shift; cmds=()
+      while [[ "${1:-}" == cra://* ]]; do cmds+=("$1"); shift; done
+      re="$*"; found=""
+      # Only what is logged from here on: an earlier readout with the same label must not answer for this one.
+      files=("$DATA"/cra*.log "$DATA/chromium.log" "$OUT/stdout.log" "$OUT/ws.log" "$OUT/server.log"); sizes=()
+      for f in "${files[@]}"; do sizes+=("$(stat -f %z "$f" 2>/dev/null || echo 0)"); done
+      for _ in $(seq 1 60); do
+        for c in "${cmds[@]}"; do send "$c"; done; sleep 0.5
+        for k in "${!files[@]}"; do
+          tail -c +$((sizes[k] + 1)) "${files[k]}" 2>/dev/null | grep -Eq "$re" && { found=1; break 2; }
+        done
+      done
+      [ -n "$found" ] || problem "no log line matching: $re (after ${cmds[*]} every half second for 30 s)" ;;
     reject-log)
       shift; re="$*"
       ! grep -Eq "$re" "$DATA"/cra*.log "$OUT/stdout.log" "$OUT/ws.log" "$OUT/server.log" 2>/dev/null || problem "a log line matching: $re" ;;
@@ -736,6 +780,7 @@ while IFS= read -r raw || [ -n "$raw" ]; do
       if [ ! -x "$OUT/cover" ]; then problem "the cover window did not build (cover-build.log)"
       else
         if [ "${2:-}" = "at" ]; then "$OUT/cover" "$PID" "$3" >"$OUT/cover.log" 2>&1 & COVER=$!
+        elif [ "${2:-}" = "front" ]; then "$OUT/cover" "$PID" front >"$OUT/cover.log" 2>&1 & COVER=$!
         else "$OUT/cover" "$PID" >"$OUT/cover.log" 2>&1 & COVER=$!; fi
         for _ in $(seq 1 50); do grep -q '^covering' "$OUT/cover.log" && break; sleep 0.2; done
         if grep -q '^covering' "$OUT/cover.log"; then
@@ -772,6 +817,7 @@ while IFS= read -r raw || [ -n "$raw" ]; do
         sidebar-empty) ask="sidebarEmpty=point"; mark="sidebar empty point:" ;;
         pane) ask="paneMiddle=${3:-}"; mark="pane middle point:" ;;
         row) ask="rowPoint=${3:-}"; mark="row point:" ;;
+        pip) ask="pipPoint=1"; mark="pip point:" ;;
         member-card) ask="memberCardPoint=${3:-}"; mark="member card point:" ;;
         bar-delete) ask="commandBarDelete=${3:-}"; mark="command bar delete point:" ;;
         toolbar-button) ask="toolbarButton=${3:-}"; mark="toolbar button point:" ;;
@@ -955,7 +1001,7 @@ fi
 if alive; then
   send "cra://debug?quit=1"
   for _ in $(seq 1 400); do alive || break; sleep 0.05; done
-  alive && problem "Cra did not quit within 20 s"
+  alive && { problem "Cra did not quit within 20 s"; where_stuck sample-quit.txt; }
 fi
 # How the Cra this script started ended: a crash on the way out (#227) shows here at once, while
 # ReportCrash can take longer than the wait below to write its report. A relaunched Cra isn't
