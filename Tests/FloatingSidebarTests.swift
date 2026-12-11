@@ -40,10 +40,12 @@ enum FloatingSidebarTests {
         sidebar.show()
         expect(sidebar.isShown && shell.sidebarDetached, "show attaches the sidebar to its panel")
         let panel = window.childWindows!.first { $0 is FloatingSidebarPanel }!
+        spaceMenuHoldsTheFloatingSidebar(window: window, sidebar: sidebar, panel: panel as! FloatingSidebarPanel)
         windowButtonGroup(panel: panel, window: window, sidebar: sidebar)
         lightsFollowTheBrowserWindow(panel: panel, window: window)
         buttonsOutliveTheirWindow()
         arcsReveal(window: window, sidebar: sidebar, panel: panel)
+        clicksFocusTheWindow(panel: panel, window: window)
 
         sidebar.hide(animated: true)
         expect(!sidebar.isShown && shell.sidebarDetached, "animated hide remains in flight before completion")
@@ -153,6 +155,7 @@ enum FloatingSidebarTests {
         sidebar.install()
         expect(!sidebar.isPolling, "an inactive app installs no pointer timer")
         anExposedEdgeRevealsWithoutFocus(sidebar: sidebar)
+        theDocksBarDoesNotCoverTheEdge(window: window, sidebar: sidebar)
         NotificationCenter.default.post(name: NSApplication.didBecomeActiveNotification, object: NSApp)
         expect(sidebar.isPolling, "becoming active starts the pointer timer")
         NotificationCenter.default.post(name: NSApplication.didResignActiveNotification, object: NSApp)
@@ -174,6 +177,44 @@ enum FloatingSidebarTests {
         NotificationCenter.default.post(name: NSApplication.didResignActiveNotification, object: NSApp)
         window.close()
         print("Floating sidebar: \(checks) checks passed")
+    }
+
+    /// The native menu lives outside the panel's hit region. It owns the sidebar during
+    /// tracking, then briefly hands off to the selected action before pointer rules resume.
+    @MainActor
+    private static func spaceMenuHoldsTheFloatingSidebar(window: NSWindow, sidebar: FloatingSidebarController,
+                                                         panel: FloatingSidebarPanel) {
+        let menu = NSMenu(title: "Space")
+        let unrelated = NSMenu(title: "Unrelated")
+        let pointerOnPage = CGPoint(x: window.frame.width - 80, y: window.frame.height / 2)
+        let originalClock = sidebar.now
+        var time: TimeInterval = 100
+        sidebar.now = { time }
+        defer {
+            sidebar.now = originalClock
+            sidebar.show()
+            drainAnimations()
+        }
+
+        panel.spaceMenuWillOpen(menu)
+        sidebar.pointerSample(at: pointerOnPage)
+        expect(sidebar.isShown, "a Space menu keeps the floating sidebar out when the pointer leaves the panel")
+
+        panel.spaceMenuDidClose(unrelated, at: time)
+        time += 1
+        sidebar.pointerSample(at: pointerOnPage)
+        expect(sidebar.isShown, "another menu closing cannot cancel Space menu tracking")
+
+        panel.spaceMenuDidClose(menu, at: time)
+        time += 0.10
+        sidebar.pointerSample(at: pointerOnPage)
+        expect(sidebar.isShown, "the menu action still has time to open its editor after native tracking ends")
+
+        time += 0.10
+        sidebar.pointerSample(at: pointerOnPage)
+        expect(!sidebar.isShown, "a cancelled Space menu releases the sidebar after the handoff")
+        drainAnimations()
+        expect(!panel.isVisible, "the sidebar panel actually retracts after the handoff")
     }
 
     /// At a page margin narrower than Arc's 5 pt (Ideas #366) the sidebar rests on the page card's edge, with
@@ -394,6 +435,56 @@ enum FloatingSidebarTests {
         sidebar.debugRestingPointer = nil
         sidebar.pointerOverWindow = nil
         NotificationCenter.default.post(name: NSApplication.didResignActiveNotification, object: NSApp)
+    }
+
+    // promise: #1528
+    /// With the Dock hidden on the sidebar's side, pushing the pointer to the screen's edge brings the Dock up over the
+    /// strip. Arc's sidebar still comes out, under the Dock; Cra's saw the Dock's window under the pointer, counted the
+    /// edge as covered (#82) and waited until the Dock went away. The Dock's bar is seen through; what lies under it
+    /// decides, so another app's window there still covers the edge, and so does Mission Control.
+    @MainActor
+    private static func theDocksBarDoesNotCoverTheEdge(window: NSWindow, sidebar: FloatingSidebarController) {
+        let bounds = sidebar.shell.bounds
+        var clock: TimeInterval = 5000
+        sidebar.now = { clock }
+        sidebar.shell.sidebarSide = .left
+        let edge = window.convertPoint(toScreen: sidebar.shell.convert(CGPoint(x: bounds.minX + 2, y: bounds.midY), to: nil))
+        let dockBar = 900_001, missionControl = 900_002, other = 900_003
+        var stack: [Int] = []
+        sidebar.windowNumberAt = { point, below in
+            guard point == edge else { return 0 }
+            guard below != 0 else { return stack.first ?? 0 }
+            return stack.firstIndex(of: below).flatMap { $0 + 1 < stack.count ? stack[$0 + 1] : 0 } ?? 0
+        }
+        sidebar.isDockBar = { $0 == dockBar }
+        sidebar.pointerOverWindow = nil
+        sidebar.debugRestingPointer = edge
+        let wasVisible = window.isVisible
+        if !wasVisible { window.orderBack(nil) }
+        func look(_ windows: [Int]) -> Bool {
+            stack = windows
+            sidebar.lookAtPointer()
+            let waiting = sidebar.staged
+            stack = []
+            sidebar.debugRestingPointer = window.convertPoint(toScreen: sidebar.shell.convert(CGPoint(x: bounds.midX, y: bounds.midY), to: nil))
+            sidebar.lookAtPointer()
+            sidebar.debugRestingPointer = edge
+            clock += 1
+            return waiting
+        }
+        expect(look([window.windowNumber]), "an uncovered edge starts the wait")
+        expect(look([dockBar, window.windowNumber]), "the Dock's bar over the edge starts the wait, as Arc's sidebar comes out under it")
+        expect(!look([dockBar, other, window.windowNumber]), "another app's window under the Dock still covers the edge (#82)")
+        expect(!look([missionControl, window.windowNumber]), "the Dock's other windows (Mission Control) still cover the edge")
+        expect(!look([other, window.windowNumber]), "another app's window covers the edge (#82)")
+        // The real look: the browser window is no Dock's bar, nor is a window number that names no window.
+        expect(window.windowNumber > 0 && !FloatingSidebarController.isDockBar(window.windowNumber), "Cra's own window is not the Dock's bar")
+        expect(!FloatingSidebarController.isDockBar(0), "no window is not the Dock's bar")
+        sidebar.isDockBar = FloatingSidebarController.isDockBar
+        sidebar.windowNumberAt = { NSWindow.windowNumber(at: $0, belowWindowWithWindowNumber: $1) }
+        sidebar.debugRestingPointer = nil
+        if !wasVisible { window.orderOut(nil) }
+        sidebar.now = { ProcessInfo.processInfo.systemUptime }
     }
 
     // promise: #82
@@ -1075,6 +1166,47 @@ enum FloatingSidebarTests {
         let ground = FloatingSidebarGround(frame: NSRect(x: 0, y: 0, width: 300, height: 800))
         expect(ground.substitutesWhileResolving == false,
                "the floating sidebar's ground keeps its blur while the group resolves (\(String(describing: ground.substitutesWhileResolving)))")
+    }
+
+    /// GitHub #1491: a click in the floating sidebar of a window in the background brings that window into use, as
+    /// in Arc; the panel doesn't activate the app, and clicks there left it unfocused. Right-clicks too (a context
+    /// menu), not the traffic lights, not once Cra is in use.
+    // promise: #1491
+    @MainActor
+    private static func clicksFocusTheWindow(panel: NSWindow, window: NSWindow) {
+        var focused: [NSWindow] = [], active = false
+        let savedFocus = FloatingSidebarPanel.focusBrowserWindow, savedActive = FloatingSidebarPanel.craIsActive
+        FloatingSidebarPanel.focusBrowserWindow = { focused.append($0) }
+        FloatingSidebarPanel.craIsActive = { active }
+        defer { FloatingSidebarPanel.focusBrowserWindow = savedFocus; FloatingSidebarPanel.craIsActive = savedActive }
+        func press(_ type: NSEvent.EventType, at p: NSPoint) {
+            let e = NSEvent.mouseEvent(with: type, location: p, modifierFlags: [], timestamp: 0, windowNumber: panel.windowNumber,
+                                       context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!
+            panel.sendEvent(e)
+        }
+        let middle = NSPoint(x: panel.frame.width / 2, y: panel.frame.height / 2)
+        press(.leftMouseDown, at: middle)
+        press(.leftMouseUp, at: middle)
+        expect(focused.count == 1 && focused.first === window, "a click in the background sidebar focuses its browser window (#1491)")
+        expect((panel as? FloatingSidebarPanel)?.craWasActiveAtPress == false,
+               "the press remembers Cra was behind, for a row's click from behind (#1070)")
+        press(.rightMouseDown, at: middle)
+        press(.rightMouseUp, at: middle)
+        expect(focused.count == 2, "a right-click (its context menu) focuses the window too (#1491)")
+        press(.mouseMoved, at: middle)
+        expect(focused.count == 2, "moving over the sidebar doesn't (#1491)")
+        if let close = panel.standardWindowButton(.closeButton), let frame = close.superview {
+            let p = frame.convert(NSPoint(x: close.frame.midX, y: close.frame.midY), to: nil)
+            let frameView = panel.contentView!.superview!
+            var v = frameView.hitTest(frameView.convert(p, from: nil))
+            while let x = v, !(x is FloatingTrafficLights) { v = x.superview }
+            expect(v != nil, "the close button sits in the floating traffic lights")
+        }
+        active = true
+        press(.leftMouseDown, at: middle)
+        press(.leftMouseUp, at: middle)
+        expect(focused.count == 2, "a click once Cra is in use leaves the windows as they are (#1491)")
+        expect((panel as? FloatingSidebarPanel)?.craWasActiveAtPress == true, "and remembers Cra was in use")
     }
 
     private static func expect(_ condition: @autoclosure () -> Bool, _ message: String) {

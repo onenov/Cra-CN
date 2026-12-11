@@ -458,34 +458,20 @@ final class SidebarGlyphButton: NSView {
 
     override func mouseEntered(with event: NSEvent) { hovering = true }
     override func mouseExited(with event: NSEvent) { hovering = false }
-    /// A repeated press (clickCount > 1) that AppKit sent here although another view is under it now, and that view.
-    private weak var passedOn: NSView?
-
-    /// AppKit sends the second and later presses of a multi-click to the view that took its first, without hitting
-    /// again. A row's × that faded out on the first press got them, and closed nothing: the next tab's × had slid under
-    /// the pointer, as in Arc, where each rapid click archives the tab under it (#1347). Such a press goes on to the
-    /// view under it now.
-    private func viewUnder(_ event: NSEvent) -> NSView? {
-        guard event.clickCount > 1, let frameView = window?.contentView?.superview,
-              let hit = frameView.hitTest(frameView.convert(event.locationInWindow, from: nil)), hit !== self else { return nil }
-        return hit
-    }
+    /// A repeated press that belongs to the view under the pointer now (#1347), and one that came back from it.
+    private let repeatPress = RepeatPress()
 
     override func mouseDown(with event: NSEvent) {
-        passedOn = viewUnder(event)
-        if let passedOn { return passedOn.mouseDown(with: event) }
+        if repeatPress.down(event, owner: self) { return }
         if hold.down(event, enabled: enabled, secondary: secondaryAction.map { f in { [weak self] in if let self { f(self) } } }) { return }
         if turnsOnPress, enabled { glyph.pressTurn(true) }
     }
     override func mouseDragged(with event: NSEvent) {
-        if let passedOn { return passedOn.mouseDragged(with: event) }
+        if repeatPress.dragged(event) { return }
         if turnsOnPress, enabled { glyph.pressTurn(hitArea.contains(convert(event.locationInWindow, from: nil))) }
     }
     override func mouseUp(with event: NSEvent) {
-        if let view = passedOn {
-            passedOn = nil
-            return view.mouseUp(with: event)
-        }
+        if repeatPress.up(event) { return }
         if turnsOnPress { glyph.pressTurn(false) }
         if hold.up() { return }
         if enabled, hitArea.contains(convert(event.locationInWindow, from: nil)) { action() }
@@ -1049,6 +1035,10 @@ class SidebarRowView: NSView {
         return rep
     }
 
+    /// A stack's floating row names its picked tabs in its title's place (SidebarDragGap.stackTitle): the row shows
+    /// `title` and gives back the title it showed, to put back after its shots. nil for a row with no title to swap.
+    func swapTitle(_ title: String) -> String? { nil }
+
     func applyDecor(_ d: DropDecor, animated: Bool) {
         guard d != decor else { return }
         let old = decor
@@ -1115,10 +1105,11 @@ class SidebarRowView: NSView {
         // The click that brought Cra forward from behind another app only does that, as Arc's does (#1015). macOS made
         // Cra active before or after handing it over, so it switched the tab on most such clicks and not on others.
         // Settings ▸ Tabs ▸ "Switch tabs from behind other apps" opens the row on that click too.
-        if event.type == .leftMouseDown, window is FloatingSidebarPanel, !TestGesture.posted(event) {
+        if event.type == .leftMouseDown, let panel = window as? FloatingSidebarPanel, !TestGesture.posted(event) {
             // The floating sidebar's panel never makes Cra active itself: its click while another app is in front goes as
-            // on the docked sidebar, bringing Cra forward and opening the row only with the setting on (#1070).
-            let click = PageFirstClick.floatingSidebarClick(craIsActive: NSApp.isActive, switchFromBehind: switchesFromBehind)
+            // on the docked sidebar, bringing Cra forward and opening the row only with the setting on (#1070). The panel
+            // brings Cra forward on the press now (#1491), so the row asks whether Cra was in use before it did.
+            let click = PageFirstClick.floatingSidebarClick(craIsActive: panel.craWasActiveAtPress, switchFromBehind: switchesFromBehind)
             if click.bringsCraForward {
                 window?.parent?.makeKeyAndOrderFront(nil)
                 NSApp.activate(ignoringOtherApps: true)
@@ -1317,6 +1308,12 @@ final class TabRowView: SidebarRowView, ArcTooltipTarget, NSTextFieldDelegate {
     var tidyTitleLayout: TidyTitleLayout {
         layoutSubtreeIfNeeded()
         return TidyTitleLayout(label: titleLabel, inset: SidebarText.inset)
+    }
+
+    override func swapTitle(_ title: String) -> String? {
+        let shown = titleLabel.stringValue
+        titleLabel.stringValue = title
+        return shown
     }
 
     func apply(_ m: TabRowModel) {
@@ -2111,6 +2108,9 @@ final class FolderRowView: SidebarRowView, NSTextFieldDelegate {
     private var renameField: NSTextField?
     private var accessory: NSView?
     private var header = TabGroupCards.header(.folder, expanded: false, cards: false)
+    private var group = TabGroupCards.Group.folder
+    /// Arc's − "Close This Folder" shows under the pointer (TabGroupCards.closesTabsInSight, #1493).
+    private var closesInSight = false
     /// On cards, a group's icon in the glyph's place (GroupIcon), made when a group first shows one.
     private var favicon: SidebarFaviconView?
     /// The name's weight as drawn: Arc's medium, or Dia's semibold on cards.
@@ -2145,8 +2145,8 @@ final class FolderRowView: SidebarRowView, NSTextFieldDelegate {
         let toggled = model.map { $0.id == m.id && $0.expanded != m.expanded } ?? false
         model = m
         if toggled, m.expanded { FolderPreviewController.shared.folderDidExpand(m.id) }
-        header = TabGroupCards.header(m.live ? .liveFolder : m.linkGroup ? .linkGroup : .folder, expanded: m.expanded, cards: m.cards,
-                                      belowLine: m.belowLine)
+        group = m.live ? .liveFolder : m.linkGroup ? .linkGroup : .folder
+        header = TabGroupCards.header(group, expanded: m.expanded, cards: m.cards, belowLine: m.belowLine)
         let emblem: FolderEmblem? = m.live
             ? m.liveIcon.map { FolderEmblem(image: $0, coloring: .template) }
             : m.symbol.flatMap { pick in
@@ -2217,10 +2217,12 @@ final class FolderRowView: SidebarRowView, NSTextFieldDelegate {
 
     /// A live folder's refresh button (spinner while it runs, warning after a failure);
     /// a ⌘-click group's ✕ on hover, Tidy's, which closes its tabs (Discussion #1104);
-    /// a closed folder's tab count on hover, which Dia's header doesn't have.
+    /// Arc's − on a closed folder that keeps tabs in sight (#1493); a closed folder's tab count on hover, which Dia's
+    /// header doesn't have.
     private func rebuildAccessory() {
         accessory?.removeFromSuperview()
         accessory = nil
+        closesInSight = false
         guard let m = model, let list else { return }
         let id = m.id
         let hover = isHovered && !m.editing
@@ -2250,6 +2252,9 @@ final class FolderRowView: SidebarRowView, NSTextFieldDelegate {
             }
         } else if hover && header.close {
             accessory = closeButton(id, removes: m.cards && !m.linkGroup, list: list)
+        } else if hover && TabGroupCards.closesTabsInSight(group, expanded: m.expanded, cards: m.cards, inSight: m.peeked) {
+            accessory = closeInSightButton(id, list: list)
+            closesInSight = true
         } else if hover && !m.expanded && header.countOnHover {
             let l = NSTextField.sidebarLabel(size: 11, weight: .medium)
             l.stringValue = "\(m.tabCount)"
@@ -2277,12 +2282,23 @@ final class FolderRowView: SidebarRowView, NSTextFieldDelegate {
         return close
     }
 
-    /// cra://debug?pressGroupClose=: the ✕ under the pointer pressed, as a click on it does. False when the row has none.
+    /// Arc's − on a closed folder, "Close This Folder" (#1493): a tab's 24 pt close button with its − mark, in the place a
+    /// tab's − takes; the tabs the folder keeps in sight close as each one's − would (SpaceListView.closeTabsInSight).
+    private func closeInSightButton(_ id: UUID, list: SpaceListView) -> SidebarGlyphButton {
+        let close = SidebarGlyphButton(symbol: "minus", size: 24, iconSize: 13, help: "", colors: colors) { [weak list] in
+            list?.closeTabsInSight(of: id)
+        }
+        close.setCloseMark(minus: true, help: BrowserLocalization.text("Close This Folder"))
+        return close
+    }
+
+    /// cra://debug?pressGroupClose=: the ✕ (or Arc's −, #1493) under the pointer pressed, as a click on it does. False when
+    /// the row has none.
     func debugPressClose() -> Bool {
         let resting = isHovered
         isHovered = true
         let button = accessory as? SidebarGlyphButton
-        let pressed = header.close && button != nil
+        let pressed = (header.close || closesInSight) && button != nil
         if pressed { button?.action() }
         isHovered = resting
         return pressed
@@ -2300,9 +2316,9 @@ final class FolderRowView: SidebarRowView, NSTextFieldDelegate {
         var right = bounds.width
         if let a = accessory {
             let s = a.frame.size
-            // A live folder's button and a ⌘-click group's ✕ are centred over its tabs' unread dots and close buttons
-            // (17 pt in).
-            right -= (m.live || header.close ? 4 : 8) + s.width
+            // A live folder's button, a ⌘-click group's ✕ and Arc's − (#1493, 24 pt as a tab's) are centred over its
+            // tabs' unread dots and close buttons (17 pt in).
+            right -= (m.live || header.close ? 4 : closesInSight ? 5 : 8) + s.width
             a.frame = NSRect(x: right, y: (h - s.height) / 2, width: s.width, height: s.height)
             right -= 11
         }
@@ -4247,8 +4263,8 @@ final class GroupChevronView: NSView {
 /// cra://debug?groupIcons=: "<title>=<icon>", a folder header's icon named from the picture its row draws, not from the
 /// rule that chose it (GroupIcon), so a scenario checks what shows: "folder" for Arc's glyph, "empty" for an empty
 /// group's slot, "globe" for the globe drawn while no picture is on hand, "picked:<emoji|symbol|image>" for the picture of
-/// the icon picked for the group, "tab:<title>" for the picture a tab's own row draws (the tab a ⌘-click group's links
-/// came from, else the first tab in the group with that picture), and "other" for a picture of none of them.
+/// the icon picked for the group, "tab:<title>" for the picture a tab's own row draws (the first tab in the group with
+/// that picture), and "other" for a picture of none of them.
 @MainActor
 enum GroupIconReadout {
     static func line(_ title: String, group: UUID, glyph: NSView, favicon: SidebarFaviconView?, row: NSView,
@@ -4263,8 +4279,7 @@ enum GroupIconReadout {
             let kinds = [(TabCustomIcon.emojiPrefix, "emoji"), (TabCustomIcon.symbolPrefix, "symbol")]
             return "\(title)=picked:" + (kinds.first { key.hasPrefix($0.0) }?.1 ?? "image")
         }
-        let source = item.isLinkGroup ? item.linkGroupSource.flatMap { list.store.item($0) } : nil
-        for tab in (source.map { [$0] } ?? []) + list.store.tabs(under: group) {
+        for tab in list.store.tabs(under: group) {
             guard let t = tab.tab else { continue }
             let drawn: NSImage?
             switch GroupIcon.row(tab.id, t) {

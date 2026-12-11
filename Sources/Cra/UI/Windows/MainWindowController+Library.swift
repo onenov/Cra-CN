@@ -64,8 +64,8 @@ extension MainWindowController {
     @discardableResult
     func escapeLeavesWindowFullscreen(_ event: NSEvent?, origin: WindowFullscreenEscape.Origin, from: String,
                                       inLibrary: Bool = false) -> Bool {
-        guard let window, let event, event.type == .keyDown,
-              PeekEscapePresses.isEscape(keyCode: event.keyCode, modifiers: event.modifierFlags.rawValue) else { return false }
+        // Arc's Exit, ⎋ unless the user gave it other keys (#1512).
+        guard let window, let event, event.type == .keyDown, app.bindings.isExit(event) else { return false }
         let shown = WindowFullscreenEscape.Window(fullscreen: window.styleMask.contains(.fullScreen),
                                                   pageFullscreen: contentFullscreenTab != nil || pageFullscreenWindow.enteredForPage,
                                                   libraryShown: libraryInOrComing, pageShown: browsers.visibleTabID != nil,
@@ -79,8 +79,11 @@ extension MainWindowController {
             CraLog.note("window escape: ignored on the way in or out of full screen, \(from)")
             return true
         case .offerAgain:
-            CraLog.note("window notice: \(WindowFullscreenEscape.againKeys) \(WindowFullscreenEscape.againText), \(from)")
-            showToast("", keyCap: (WindowFullscreenEscape.againKeys, WindowFullscreenEscape.againText))
+            let keys = app.bindings.exitKeys ?? WindowFullscreenEscape.againKeys
+            CraLog.note("window notice: \(keys) \(WindowFullscreenEscape.againText), \(from)")
+            // Arc's accessory under the hint opens Settings ▸ Shortcuts on Exit (#1512).
+            let edit = ShinyToast.Action(title: BrowserLocalization.text(ExitShortcut.editTitle)) { [weak self] in self?.app.showShortcutSettings(ExitShortcut.id) }
+            showToast("", keyCap: (keys, WindowFullscreenEscape.againText), accessory: edit)
             return true
         case .exitFullscreen:
             CraLog.note("window escape: leaves full screen, \(from)")
@@ -107,6 +110,7 @@ extension MainWindowController {
         sidebarUI.lastLibraryPage = page
         let opening = sidebarUI.libraryPage == nil
         let resize = !opening && sidebarUI.libraryPage.map(libraryWidth) != libraryWidth(page)
+        if sidebarUI.libraryPage != page { dismissSpaceStyleEditor() }
         withAnimation(.easeOut(duration: 0.05)) { sidebarUI.libraryPage = page }
         if resize {
             shell.sidebarWidth = libraryWidth(page)
@@ -142,6 +146,7 @@ extension MainWindowController {
 
     func closeLibrary() {
         guard sidebarUI.libraryPage != nil else { return }
+        dismissSpaceStyleEditor()
         withAnimation(.easeOut(duration: 0.1)) { sidebarUI.libraryPage = nil }
         shell.sidebarResizable = true
         let width = CGFloat(store.prefs.sidebarWidth)
@@ -286,7 +291,7 @@ extension MainWindowController {
             // While a space is being made in it (Arc's Create a Space page), it stays.
             if self?.sidebarUI.spaceCreation != nil { return true }
             // And while Edit Theme Color… is open beside it, whose changes it shows (#1144).
-            if self?.window?.childWindows?.contains(where: { $0 is StyleEditorPanel && $0.isVisible }) == true { return true }
+            if self?.window?.childWindows?.contains(where: { ($0 as? StyleEditorPanel).map { !$0.isClosing && $0.isVisible } == true }) == true { return true }
             // Its address being edited keeps it too: Arc's panel hanging from it (#691), or in place (#692).
             let addressOpen = (self?.commandBar.isOpen == true && self?.commandBar.compact == true)
                 || (self?.shell.sidebarHost as? SidebarView)?.isEditingAddress == true
@@ -297,7 +302,13 @@ extension MainWindowController {
                                               popupAwaitedUntil: self?.floatingSidebarPopupHold,
                                               revealedByKey: FloatingSidebarKeepOut.revealHolds(since: self?.floatingRevealedAt, now: Date(),
                                                                                                 pointer: f?.pointer ?? NSEvent.mouseLocation,
-                                                                                                panelFrame: f?.panelWindow?.frame))
+                                                                                                panelFrame: f?.panelWindow?.frame),
+                                              // A popover from it (Change Space Icon…'s picker) lies partly beside it (#1487).
+                                              popoverOpen: f?.panelWindow?.childWindows?.contains {
+                                                  $0.isVisible && NSStringFromClass(type(of: $0)) == "_NSPopoverWindow"
+                                              } == true,
+                                              // A sheet on the window (Delete Live Folder's confirmation) keeps it under the dim (#1519).
+                                              sheetOpen: f?.sheetUp == true)
             if keep.revealedByKey == false { self?.floatingRevealedAt = nil }
             if keep.popupArrived { self?.floatingSidebarPopupHold = nil }
             // And while a swipe is bringing the Library in under it.
@@ -309,7 +320,9 @@ extension MainWindowController {
             // Keep the find bar above the floating sidebar.
             self?.raiseOverlayPanels()
         }
-        f.didHide = { [weak self] in
+        f.didHide = { [weak self, weak f] in
+            // A folder's preview hanging from it goes with it, not back with the next reveal (#1527).
+            FolderPreviewController.shared.hostGoesAway(f?.panelWindow)
             self?.floatingOpenedByKey = false
             self?.floatingRevealedAt = nil
         }
@@ -671,6 +684,7 @@ extension MainWindowController {
     /// Landed from a hidden sidebar: the floating sidebar is out of sight by now, so the sidebar goes
     /// home and docks with the Library in it, where the swipe left it. Leaving it hides the sidebar again.
     private func landLibraryFromHidden(_ view: LibraryView, page: LibraryPage, width: CGFloat) {
+        dismissSpaceStyleEditor()
         var instant = Transaction()
         instant.disablesAnimations = true
         floatingSidebar?.hide(animated: false)
@@ -854,6 +868,10 @@ extension MainWindowController {
     }
 
     private func settleLibrary(from r: CGFloat, velocity: CGFloat, to target: CGFloat) {
+        // Arc begins pulling in the editor on a committed release, while the Library is still
+        // moving. Waiting for finishLibrarySwipe left it full-size over an almost-open Library.
+        // A release back to the same surface (a cancelled swipe) keeps the editor.
+        if (target >= 1) != (sidebarUI.libraryPage != nil) { dismissSpaceStyleEditor() }
         libraryMaskTrailFrames = 0
         librarySettleFrames = 0
         let clock = SettleClock(started: CACurrentMediaTime())
@@ -923,6 +941,7 @@ extension MainWindowController {
         if target >= 1 {
             let page = sidebarUI.libraryPage ?? sidebarUI.libraryRevealPage
             if sidebarUI.libraryPage == nil {
+                dismissSpaceStyleEditor()
                 sidebarUI.lastLibraryPage = page
                 sidebarUI.downloadsListOpen = false
                 commandBar.close()
@@ -933,6 +952,7 @@ extension MainWindowController {
             width = libraryWidth(page)
         } else {
             if sidebarUI.libraryPage != nil {
+                dismissSpaceStyleEditor()
                 withTransaction(instant) { sidebarUI.libraryPage = nil }
                 shell.sidebarResizable = true
                 currentBrowser?.setFocused(true)
@@ -1265,7 +1285,7 @@ extension MainWindowController {
 
     /// The theme editor and the icon picker the page opened.
     func closeCreationPanels() {
-        window?.childWindows?.first(where: { $0 is StyleEditorPanel })?.close()
+        window?.childWindows?.compactMap { $0 as? StyleEditorPanel }.first(where: { !$0.isClosing })?.close()
         (shell.sidebarHost as? SidebarView)?.closeSpaceCreationPopovers()
     }
 

@@ -11,7 +11,17 @@ extension AppDelegate {
         // selectTab=<tab id, or text in the tab's address>: that tab selected in the front window.
         if let v = dict["selectTab"] {
             let t = UUID(uuidString: v) ?? store.allTabs().first { $0.tab?.url.contains(v) == true }?.id
-            if let t { store.selectTab(t, window: main.windowID) } else { CraLog.note("selectTab: no tab \(v)") }
+            // window=<n> (oldest first): that browser window's selection instead of the front one's (#1499).
+            let target = dict["window"] != nil ? debugWindow(dict) : main!
+            if let t { store.selectTab(t, window: target.windowID) } else { CraLog.note("selectTab: no tab \(v)") }
+            return true
+        }
+        // pagesElsewhere=<label> (#1499): each browser window (oldest first), the pages it shows live and those it shows
+        // as a blurred snapshot because another window has them: "pages elsewhere <label>: w0 live=n=one blurred=- | w1 …",
+        // each page by its address's query.
+        if let label = dict["pagesElsewhere"] {
+            let line = mainWindows.enumerated().map { i, w in "w\(i) \(w.debugPagesElsewhere)" }.joined(separator: " | ")
+            CraLog.note("pages elsewhere \(label): \(line)")
             return true
         }
         // closeRow=<tab id, or text in the tab's address>: what a click on the ✕ of that tab's row in the front
@@ -121,6 +131,9 @@ extension AppDelegate {
             return true
         }
         if let v = dict["mediaLibraryOn"] { store.settings.mediaLibraryEnabled = v == "1"; return true }
+        // screenshotQuery=<label>: "screenshot query <label>: scope=<folders> values=<attributes> results=<n> read=<n>",
+        // where Spotlight looks for screenshots, the dates it gathers with its results, and how many of them the list read.
+        if let label = dict["screenshotQuery"] { ScreenshotWatcher.shared.logQuery(label); return true }
         // libraryDownloads=<label>: Library ▸ Downloads' finished rows, newest first, as "name: line under it" (#898).
         if let label = dict["libraryDownloads"] {
             // &incognito=1: an incognito window's list (#899).
@@ -376,6 +389,11 @@ extension AppDelegate {
                       e.hasNext ? 1 : 0, e.hasVideo ? 1 : 0, np.pictureInPicture.contains(e.id) ? 1 : 0, call)
             }
             if np.entries.isEmpty { NSLog("Cra nowPlaying%@ none", label) }
+            if op == "lastHiddenFill" {
+                NSLog("Cra nowPlaying%@ last-hidden-fill=%@", label,
+                      (main.shell.sidebarHost as? SidebarView)?.debugPlayerLastHiddenFill ?? "none")
+                return true
+            }
             // The cards' colour: "Cra nowPlaying[<label>] tint=<arc|theme> fill=#RRGGBB" (Ideas #366).
             NSLog("Cra nowPlaying%@ tint=%@ fill=%@", label, store.settings.nowPlayingTint.rawValue,
                   (main.shell.sidebarHost as? SidebarView)?.debugPlayerFill ?? "none")
@@ -497,6 +515,12 @@ extension AppDelegate {
                     CraLog.note("press row \(label): released picks=\(ui.multiSelection.count) open=\(open())")
                 }
             }
+            return true
+        }
+        // picks=<label>: "picks <label>: <n>[ <url>, …]", the tabs picked with ⌘/⇧-click now, by address (PicksAfterDrop).
+        if let label = dict["picks"] {
+            let urls = main.sidebarUI.multiSelection.compactMap { store.item($0)?.tab?.url }.sorted()
+            CraLog.note("picks \(label): \(urls.count)" + (urls.isEmpty ? "" : " " + urls.joined(separator: ", ")))
             return true
         }
         // clickRow=<id>&mods=<modifier bits>: a click on the middle of that item's sidebar row through the event
@@ -658,13 +682,16 @@ extension AppDelegate {
             return true
         }
         // reorder=<label>&drag=<id>&path=<row id>:<f>,…[&hold=<s>][&apply=1]: the row dragged over each row f of the
-        // way down, as a drag would, resting `hold` seconds at each (Arc's split wait unless given; 0 passes over
-        // without stopping, #942); "reorder <label>: ticks=<n> places=<…>" (#883). apply=1 drops it on the last place;
+        // way down (gap:<f>: f of the way down Dia's gap as drawn, on Open folders on cards), as a drag would, resting
+        // `hold` seconds at each (Arc's split wait unless given; 0 passes over without stopping, #942);
+        // "reorder <label>: ticks=<n> places=<…>" (#883). apply=1 drops it on the last place;
         // option=1 as with ⌥ held, which copies a tab there (#1067). keep=1 holds it over the last place, drawn as a drag
         // over it is, until dragDrop=<label> lets go there: "drag drop <label>: <place>|none|nothing kept".
         // dragGap=<label>: "drag gap <label>: gap <pitch> d<depth> after <row> before <row> moved=<row><dy>,…
-        // [box=<folder> <h> <color> slide=<s>] float=l<left> r<right> h<height> [fill=<fill> [key=row|icon|rows=<drawn>/<rows>
-        // kept=<views>]] line=none" for Dia's gap on Open folders on cards, or "none line=shown|none".
+        // [box=<folder> <h> <color> slide=<s>] float=l<left> r<right> h<height> [fill=<fill> [stack=<count> cards=<n>
+        // badge=red|clear|other [title="<words>"]] [key=row|icon|rows=<drawn>/<rows> kept=<views>]] line=none" for Dia's gap
+        // on Open folders on cards, or "none line=shown|none". stack= is picked tabs' stack with their count, and title= the
+        // words its row shows in its title's place.
         if let label = dict["dragDrop"] {
             CraLog.note("drag drop \(label): \(SpaceListView.debugDropKept(ui: main.sidebarUI))")
             return true
@@ -675,8 +702,10 @@ extension AppDelegate {
         }
         // dragOver=<label>&drag=<id>&path=<row id>:<f>: the kept drag goes on over the shown list of the window in use,
         // another Space's or another window's, onto that row f of the way down: "drag over <label>: <place>|none|no row".
-        // dragItem=<label>: "drag item <label>: l<left> r<right> h<height> key=<key> space=<title> window=this|other",
-        // the frame the kept drag's item was last given, from the left and right of the list that gave it, or "none".
+        // dragItem=<label>: "drag item <label>: l<left> r<right> h<height> key=<key> space=<title> window=this|other
+        // [stack=<count> cards=<n> badge=red|clear|other [title="<words>"]]", the frame the kept drag's item was last
+        // given, from the left and right of the list that gave it, or "none". stack= is picked tabs' stack off Open
+        // folders on cards.
         if let label = dict["dragOver"] {
             let step = (dict["path"] ?? "").split(separator: ":")
             guard let id = dict["drag"].flatMap(UUID.init(uuidString:)), step.count == 2,
@@ -692,9 +721,11 @@ extension AppDelegate {
             return true
         }
         if let label = dict["reorder"] {
-            let path = (dict["path"] ?? "").split(separator: ",").compactMap { step -> (row: UUID, f: CGFloat)? in
+            let path = (dict["path"] ?? "").split(separator: ",").compactMap { step -> (row: UUID?, f: CGFloat)? in
                 let parts = step.split(separator: ":")
-                guard parts.count == 2, let id = UUID(uuidString: String(parts[0])), let f = Double(parts[1]) else { return nil }
+                guard parts.count == 2, let f = Double(parts[1]) else { return nil }
+                if parts[0] == "gap" { return (nil, CGFloat(f)) }
+                guard let id = UUID(uuidString: String(parts[0])) else { return nil }
                 return (id, CGFloat(f))
             }
             guard let id = dict["drag"].flatMap(UUID.init(uuidString:)),
@@ -711,6 +742,11 @@ extension AppDelegate {
             let open = FolderPreviewController.shared.isOpen ? FolderPreviewController.shared.folderID?.uuidString ?? "none" : "none"
             NSLog("Cra folderPreview %@: open=%@", label, open)
             FolderPreviewController.shared.preview?.debugLogTones(label)
+            return true
+        }
+        // folderPreviewPanel=<label>: "Cra folderPreview <label>: open=<0|1> attached=<0|1> visible=<0|1>" (#1527).
+        if let label = dict["folderPreviewPanel"] {
+            NSLog("Cra folderPreview %@: %@", label, FolderPreviewController.shared.debugPanelState)
             return true
         }
         if let f = dict["folderPreview"] {

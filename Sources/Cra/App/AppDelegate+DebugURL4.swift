@@ -212,7 +212,7 @@ extension AppDelegate {
         // themeEditorShown=<label>: whether the theme editor (Edit Theme Color…) is open on the front window, and
         // for which space: "yes <title>" or "no".
         if let label = dict["themeEditorShown"] {
-            let panel = main.window?.childWindows?.lazy.compactMap { $0 as? StyleEditorPanel }.first
+            let panel = main.window?.childWindows?.lazy.compactMap { $0 as? StyleEditorPanel }.first(where: { !$0.isClosing })
             CraLog.note("theme editor shown \(label): \(panel.map { "yes \(store.space($0.spaceID ?? UUID())?.title ?? "?")" } ?? "no")")
             return true
         }
@@ -525,6 +525,9 @@ extension AppDelegate {
         if let what = dict["pipPoke"] { PictureInPictureChrome.shared.debugPoke(what); return true }
         if let edge = dict["pipDrop"] { PictureInPictureChrome.shared.debugDrop(edge); return true }
         if let share = dict["pipSize"].flatMap(Double.init) { PictureInPictureChrome.shared.debugSize(CGFloat(share)); return true }
+        if let corner = dict["pipPinchCorner"].flatMap(PictureInPictureThrow.Corner.init(rawValue:)) {
+            PictureInPictureChrome.shared.debugPinchCorner(corner); return true
+        }
         if let steps = dict["pipPinch"] { PictureInPictureChrome.shared.debugPinch(steps.split(separator: ",").compactMap { Double($0) }.map { CGFloat($0) }); return true }
         // peekShown=<label>: the page behind a Peek in each window, faded and drawn back or whole (PR #221).
         if let label = dict["peekShown"] {

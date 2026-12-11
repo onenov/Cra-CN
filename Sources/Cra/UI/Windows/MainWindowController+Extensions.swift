@@ -551,6 +551,8 @@ extension MainWindowController {
         // The window's saved choice and what Toggle Sidebar's row says it does next (#1171).
         CraLog.note("floating sidebar \(step) saved: \(sidebarVisible ? "docked" : "hidden"), "
                     + "page fullscreen=\(shell.contentFullscreen ? 1 : 0), menu: \(sidebarToggle.shows ? "Show" : "Hide") Sidebar")
+        // Under a sheet on the window: dimmed, and a click on it reaches the cover, not a row (#1519).
+        CraLog.note("floating sidebar \(step) sheet: \(floatingSidebar?.sheetCoverReadout ?? "no controller")")
     }
 
     func debugSiteControlsRead(label: String = "1") { siteControlCenter.debugRead(label: label) }
@@ -633,6 +635,16 @@ extension MainWindowController {
         }
         if step == "shows" {
             CraLog.note("url field shows: " + (sidebar?.debugURLFieldShows ?? "none"))
+            return
+        }
+        if step == "fade" {
+            // #1489: "fade=<start>-<end> room=<room>" from the text's left edge, or "fade=none".
+            CraLog.note("url field fade: " + (sidebar?.debugURLFieldFade ?? "none"))
+            return
+        }
+        if step == "slides" {
+            // #1492: "<start offset>/<seconds>" per slide since the last readout, or "none".
+            CraLog.note("url field slides: " + (sidebar?.debugTakeURLFieldSlides() ?? "none"))
             return
         }
         if step == "look" {
