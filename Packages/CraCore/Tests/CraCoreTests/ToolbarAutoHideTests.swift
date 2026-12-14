@@ -25,6 +25,29 @@ struct ToolbarAutoHideTests {
         #expect(saved == settings)
     }
 
+    @Test func theRevealCanSkipTheWait() throws {
+        #expect(!AppSettings().revealToolbarAtOnce)
+        let older = try JSONDecoder().decode(AppSettings.self, from: Data("{}".utf8))
+        #expect(!older.revealToolbarAtOnce)
+        #expect(ToolbarAutoHide.revealWait(atOnce: false) == ToolbarAutoHide.revealDwell)
+        #expect(ToolbarAutoHide.revealWait(atOnce: true) == 0)
+        #expect(ToolbarAutoHide.revealDuration(atOnce: true) < ToolbarAutoHide.revealDuration)
+        #expect(ToolbarAutoHide.hideDuration(atOnce: true) < ToolbarAutoHide.hideDuration)
+        #expect(ToolbarAutoHide.hideDelay(atOnce: false) == ToolbarAutoHide.hideDelay)
+        #expect(ToolbarAutoHide.hideDelay(atOnce: true) == 0)
+        #expect(ToolbarAutoHide.revealInside == 6, "both reveal settings keep Arc's strip")
+        var settings = AppSettings()
+        settings.revealToolbarAtOnce = true
+        let saved = try JSONDecoder().decode(AppSettings.self, from: JSONEncoder().encode(settings))
+        #expect(saved.revealToolbarAtOnce)
+        var tracker = ToolbarAutoHideTracker()
+        tracker.revealWait = ToolbarAutoHide.revealWait(atOnce: true)
+        tracker.hideDelay = ToolbarAutoHide.hideDelay(atOnce: true)
+        tracker.sample(.strip, at: 10)
+        #expect(tracker.shown)
+        #expect(UsageStats.reportedSettings.contains("revealToolbarAtOnce"))
+    }
+
     @Test func onlyAShownToolbarHides() {
         var settings = AppSettings()
         settings.autoHideToolbar = true
@@ -157,6 +180,19 @@ struct ToolbarAutoHideTests {
         #expect(tracker.shown)
     }
 
+    /// A fresh sample starts the wait over: a scenario can ask what one pointer sample at a point does.
+    @Test func aFreshArrivalStartsTheWaitAgain() {
+        var tracker = ToolbarAutoHideTracker()
+        #expect(tracker.arrive(.strip, at: 10) == 10 + ToolbarAutoHide.revealDwell)
+        #expect(!tracker.shown)
+        #expect(tracker.arrive(.strip, at: 20) == 20 + ToolbarAutoHide.revealDwell)
+        #expect(!tracker.shown)
+        // Without the wait the same fresh sample brings it out at once.
+        tracker.revealWait = ToolbarAutoHide.revealWait(atOnce: true)
+        #expect(tracker.arrive(.strip, at: 30) == nil)
+        #expect(tracker.shown)
+    }
+
     @Test func aPointerPassingOverTheEdgeBringsNothingOut() {
         var tracker = ToolbarAutoHideTracker()
         tracker.sample(.strip, at: 10)
@@ -181,6 +217,23 @@ struct ToolbarAutoHideTests {
         #expect(look == 31 + ToolbarAutoHide.hideDelay)
         #expect(tracker.shown)
         tracker.tick(at: 31 + ToolbarAutoHide.hideDelay)
+        #expect(!tracker.shown)
+    }
+
+    /// With "show the toolbar without waiting" the bar goes on the very sample that leaves it;
+    /// only the quick slide remains. A scenario's single fresh sample hides it just the same.
+    @Test func withTheOptionOnItGoesAsThePointerLeaves() {
+        var tracker = ToolbarAutoHideTracker()
+        tracker.revealWait = ToolbarAutoHide.revealWait(atOnce: true)
+        tracker.hideDelay = ToolbarAutoHide.hideDelay(atOnce: true)
+        tracker.sample(.strip, at: 10)
+        #expect(tracker.shown)
+        tracker.sample(.bar, at: 10.01)
+        #expect(tracker.shown)
+        #expect(tracker.sample(.away, at: 10.02) == nil)
+        #expect(!tracker.shown)
+        tracker.bringOut()
+        #expect(tracker.arrive(.away, at: 20) == nil)
         #expect(!tracker.shown)
     }
 
@@ -326,6 +379,16 @@ struct ToolbarAutoHideTests {
         tracker.reset()
         #expect(!tracker.shown)
         #expect(tracker == ToolbarAutoHideTracker())
+    }
+
+    /// The option's waits come from the setting: a bar that stopped floating keeps them next time.
+    @Test func resetKeepsTheRevealWait() {
+        var tracker = ToolbarAutoHideTracker()
+        tracker.revealWait = ToolbarAutoHide.revealWait(atOnce: true)
+        tracker.hideDelay = ToolbarAutoHide.hideDelay(atOnce: true)
+        tracker.reset()
+        #expect(tracker.revealWait == 0)
+        #expect(tracker.hideDelay == 0)
     }
 }
 

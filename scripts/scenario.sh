@@ -86,6 +86,7 @@
 #                               about what the pointer outside it does (#531)
 #   click toolbar-button <key>  a real click the same way on the focused page's toolbar button <key>, e.g. captureWindow (#1295)
 #   click sidebar-empty         a real click the same way on the docked sidebar's empty space, under its rows (#722)
+#   click sidebar-sliders       a real click the same way on the sidebar address field's Site Control Center button (#1514)
 #   click pane <n>              a real click the same way on the middle of the n-th split pane's page, from 1 (#1226)
 #   click pip                   a real click the same way on the Picture in Picture window, clear of its buttons (#1411)
 #   click row <id> [move]       a real click the same way on the middle of the sidebar row (or favorite) for that item; with `move`
@@ -120,7 +121,8 @@
 #   requires alone <why>       runs by itself after the others in `all`, never beside them (runs_in_lane)
 #   port <n>                   serve ${PAGE} on a fixed port (snapshots show the address)
 # The fixture server answers an address with ?delay=<s> (or &delay=<s>) that many seconds late, and /auth with an
-# HTTP sign-in (401 Basic) until the browser sends a user name and password, and /redirect?to=<path> with a 302 there.
+# HTTP sign-in (401 Basic) until the browser sends a user name and password, and /redirect?to=<path> with a 302 there,
+# and /fresh with a page titled "fresh <n>", n the times the server has answered it, that a browser must ask about again.
 # ${FIXTURES}, ${ORIGIN} (that server's http://127.0.0.1:<port>, which also answers a POST with 204,
 # logs it to server.log and keeps its body in posts/), ${PAGE} (Tests/Fixtures/Pages/page.html from a local server, so it has a host
 # for developer mode and tab sleep), ${WEBKIT} (that server as http://localhost:<port>, a host the
@@ -135,7 +137,8 @@
 # (Tests/Fixtures/TabsQueryExtension) and ${CAPTURE_EXTENSION_ID} (Tests/Fixtures/CaptureExtension) and
 # ${POPUP_CONTEXT_EXTENSION_ID} (Tests/Fixtures/PopupContextExtension) and ${COMMANDS_EXTENSION_ID}
 # (Tests/Fixtures/CommandsExtension) and ${POPUP_ALERT_EXTENSION_ID} (Tests/Fixtures/PopupAlertExtension) and
-# ${UNLOCK_POPUP_EXTENSION_ID} (Tests/Fixtures/UnlockPopupExtension) and ${POPUP_LAYOUT_EXTENSION_ID}
+# ${UNLOCK_POPUP_EXTENSION_ID} (Tests/Fixtures/UnlockPopupExtension) and ${SLOW_POPUP_EXTENSION_ID}
+# (Tests/Fixtures/SlowPopupExtension) and ${POPUP_LAYOUT_EXTENSION_ID}
 # (Tests/Fixtures/PopupLayoutExtension) expand,
 # and ${STALL}, an address on 127.0.0.1 that takes connections and never answers (a download
 # that never ends), and ${TRICKLE}, one that answers with a 10 MB file to save, sends the first
@@ -164,6 +167,7 @@ POPUP_LAYOUT_EXTENSION_ID="$(cat "$FIXTURES/PopupLayoutExtension/ID")"
 COMMANDS_EXTENSION_ID="$(cat "$FIXTURES/CommandsExtension/ID")"
 POPUP_ALERT_EXTENSION_ID="$(cat "$FIXTURES/PopupAlertExtension/ID")"
 UNLOCK_POPUP_EXTENSION_ID="$(cat "$FIXTURES/UnlockPopupExtension/ID")"
+SLOW_POPUP_EXTENSION_ID="$(cat "$FIXTURES/SlowPopupExtension/ID")"
 
 if [ "${1:-}" = "all" ]; then
   # CRA_SCENARIO_SHARD=k/n runs every n-th scenario from the k-th (1-based), so n jobs share the list: one job
@@ -347,6 +351,11 @@ mkdir -p "$DATA/home/Downloads"
 app_env=(env CRA_TEST_DOWNLOADS_DIR="$DATA/home/Downloads")
 while read -r _ seed json; do echo "$json" > "$DATA/$seed"; done < <(grep '^seed ' "$FILE")
 while read -r _ kv; do app_env+=("$kv"); done < <(grep '^env ' "$FILE")
+# Hover follows a resting pointer (#1546), so wherever the real one rests on this Mac would hover the copy's toolbar
+# into a snapshot. A scenario that never moves it (no click or drag) gives the copy none; hoverPointer= still places one.
+# One that takes the screen (requires screen) drives the real pointer and keys by its own hooks (dividerCursor=, space
+# previous) and keeps it: ignoring it dropped split-divider-cursor's mouse events (hover=arrow, #1417).
+grep -qE '^(click|drag|requires screen)( |$)' "$FILE" || app_env+=(CRA_TEST_IGNORE_POINTER=1)
 if grep -q '^home$' "$FILE"; then
   app_env+=(CFFIXED_USER_HOME="$DATA/home")
 fi
@@ -419,6 +428,36 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             body = f"<title>signed in as {html.escape(user)}</title>ok".encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/html")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        # /picture: a picture host as Reddit's preview.redd.it is (#1545): asked with the page it was clicked on as the
+        # referrer, the picture; asked with none (an address loaded afresh), a redirect to the comment it's in.
+        if self.path.startswith("/picture"):
+            ref = self.headers.get("Referer", "")
+            print(f"picture: referred by {ref}" if ref else "picture: no referrer", flush=True)
+            if not ref:
+                self.send_response(302)
+                self.send_header("Location", "/page.html?n=comment-page")
+                self.end_headers()
+                return
+            body = b"<title>the picture</title><img alt=picture>"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        # /fresh: a page that changes on the server, as an inbox does, that browsers keep but must ask about again
+        # (no-cache): titled with how many times the server has answered it, so a scenario sees whether a page
+        # came from the server or from the cache; tall enough to scroll.
+        if self.path.startswith("/fresh"):
+            Handler.fresh = getattr(Handler, "fresh", 0) + 1
+            body = f"<title>fresh {Handler.fresh}</title>answer {Handler.fresh}<div style=height:5000px></div>".encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")
+            self.send_header("Cache-Control", "no-cache")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -548,7 +587,7 @@ WS_SERVER=$!
 disown "$WS_SERVER"
 for _ in $(seq 1 250); do WS_PORT=$(head -1 "$OUT/ws.log"); [ -n "$WS_PORT" ] && break; sleep 0.02; done
 WS="ws://127.0.0.1:${WS_PORT:?WebSocket server did not start}"
-expand() { local s="$1"; s="${s//\$\{FIXTURES\}/$FIXTURES}"; s="${s//\$\{ORIGIN\}/$ORIGIN}"; s="${s//\$\{PAGE\}/$PAGE}"; s="${s//\$\{WEBKIT\}/$WEBKIT}"; s="${s//\$\{MUSIC\}/$MUSIC}"; s="${s//\$\{WATCHED\}/$WATCHED}"; s="${s//\$\{LOCALNET\}/$LOCALNET}"; s="${s//\$\{IDN\}/$IDN}"; s="${s//\$\{IDN_UNICODE\}/$IDN_UNICODE}"; s="${s//\$\{STALL\}/$STALL}"; s="${s//\$\{TRICKLE\}/$TRICKLE}"; s="${s//\$\{WS\}/$WS}"; s="${s//\$\{COVER\}/${COVER:-}}"; s="${s//\$\{EXTENSION_ID\}/$EXTENSION_ID}"; s="${s//\$\{SIDE_PANEL_EXTENSION_ID\}/$SIDE_PANEL_EXTENSION_ID}"; s="${s//\$\{SIDE_PANEL_TABS_EXTENSION_ID\}/$SIDE_PANEL_TABS_EXTENSION_ID}"; s="${s//\$\{DOWNLOAD_EXTENSION_ID\}/$DOWNLOAD_EXTENSION_ID}"; s="${s//\$\{WEB_STORE_COPY_ID\}/$WEB_STORE_COPY_ID}"; s="${s//\$\{STORE_COPY_EXTENSION_ID\}/$STORE_COPY_EXTENSION_ID}"; s="${s//\$\{TABS_CREATE_EXTENSION_ID\}/$TABS_CREATE_EXTENSION_ID}"; s="${s//\$\{TABS_QUERY_EXTENSION_ID\}/$TABS_QUERY_EXTENSION_ID}"; s="${s//\$\{CAPTURE_EXTENSION_ID\}/$CAPTURE_EXTENSION_ID}"; s="${s//\$\{POPUP_CONTEXT_EXTENSION_ID\}/$POPUP_CONTEXT_EXTENSION_ID}"; s="${s//\$\{COMMANDS_EXTENSION_ID\}/$COMMANDS_EXTENSION_ID}"; s="${s//\$\{POPUP_ALERT_EXTENSION_ID\}/$POPUP_ALERT_EXTENSION_ID}"; s="${s//\$\{UNLOCK_POPUP_EXTENSION_ID\}/$UNLOCK_POPUP_EXTENSION_ID}"; s="${s//\$\{POPUP_LAYOUT_EXTENSION_ID\}/$POPUP_LAYOUT_EXTENSION_ID}"; printf '%s' "$s"; }
+expand() { local s="$1"; s="${s//\$\{FIXTURES\}/$FIXTURES}"; s="${s//\$\{ORIGIN\}/$ORIGIN}"; s="${s//\$\{PAGE\}/$PAGE}"; s="${s//\$\{WEBKIT\}/$WEBKIT}"; s="${s//\$\{MUSIC\}/$MUSIC}"; s="${s//\$\{WATCHED\}/$WATCHED}"; s="${s//\$\{LOCALNET\}/$LOCALNET}"; s="${s//\$\{IDN\}/$IDN}"; s="${s//\$\{IDN_UNICODE\}/$IDN_UNICODE}"; s="${s//\$\{STALL\}/$STALL}"; s="${s//\$\{TRICKLE\}/$TRICKLE}"; s="${s//\$\{WS\}/$WS}"; s="${s//\$\{COVER\}/${COVER:-}}"; s="${s//\$\{EXTENSION_ID\}/$EXTENSION_ID}"; s="${s//\$\{SIDE_PANEL_EXTENSION_ID\}/$SIDE_PANEL_EXTENSION_ID}"; s="${s//\$\{SIDE_PANEL_TABS_EXTENSION_ID\}/$SIDE_PANEL_TABS_EXTENSION_ID}"; s="${s//\$\{DOWNLOAD_EXTENSION_ID\}/$DOWNLOAD_EXTENSION_ID}"; s="${s//\$\{WEB_STORE_COPY_ID\}/$WEB_STORE_COPY_ID}"; s="${s//\$\{STORE_COPY_EXTENSION_ID\}/$STORE_COPY_EXTENSION_ID}"; s="${s//\$\{TABS_CREATE_EXTENSION_ID\}/$TABS_CREATE_EXTENSION_ID}"; s="${s//\$\{TABS_QUERY_EXTENSION_ID\}/$TABS_QUERY_EXTENSION_ID}"; s="${s//\$\{CAPTURE_EXTENSION_ID\}/$CAPTURE_EXTENSION_ID}"; s="${s//\$\{POPUP_CONTEXT_EXTENSION_ID\}/$POPUP_CONTEXT_EXTENSION_ID}"; s="${s//\$\{COMMANDS_EXTENSION_ID\}/$COMMANDS_EXTENSION_ID}"; s="${s//\$\{POPUP_ALERT_EXTENSION_ID\}/$POPUP_ALERT_EXTENSION_ID}"; s="${s//\$\{UNLOCK_POPUP_EXTENSION_ID\}/$UNLOCK_POPUP_EXTENSION_ID}"; s="${s//\$\{SLOW_POPUP_EXTENSION_ID\}/$SLOW_POPUP_EXTENSION_ID}"; s="${s//\$\{POPUP_LAYOUT_EXTENSION_ID\}/$POPUP_LAYOUT_EXTENSION_ID}"; printf '%s' "$s"; }
 # AppKit asks "reopen windows?" after a test copy was killed, and that modal blocks every command;
 # Cra restores its own windows from windows.json, so AppKit's restoration is off.
 app_args=(-ApplePersistenceIgnoreState YES)
@@ -815,6 +854,7 @@ while IFS= read -r raw || [ -n "$raw" ]; do
         toolbar-empty) ask="toolbarDoubleClick=point"; mark="toolbar empty point:" ;;
         page-top) ask="pageTop=point"; mark="page top point:" ;;
         sidebar-empty) ask="sidebarEmpty=point"; mark="sidebar empty point:" ;;
+        sidebar-sliders) ask="sidebarSliders=point"; mark="sidebar sliders point:" ;;
         pane) ask="paneMiddle=${3:-}"; mark="pane middle point:" ;;
         row) ask="rowPoint=${3:-}"; mark="row point:" ;;
         pip) ask="pipPoint=1"; mark="pip point:" ;;

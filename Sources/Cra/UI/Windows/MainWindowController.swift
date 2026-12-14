@@ -95,6 +95,29 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     var commandBarOverDeveloperBar = false
     /// The empty split pane the open bar is filling (Add Split View): it closes with the bar when nothing is picked (#1226).
     var commandBarEmptyPane: UUID?
+    /// The home page (CraCore HomePage), made the first time a card shows it.
+    lazy var homePage: HomePageView = makeHomePage()
+    /// Whether a card shows the home page now.
+    var homeShown = false
+    /// The New Tab ⌘T made for the home page, until it gets a page or closes.
+    var homeTabID: UUID?
+    /// The bar is open in the home page, its field and rows drawn there, not in the middle of the window.
+    var commandBarOnHome = false
+    /// What the home page's sites were worked out for (space, history size, hidden sites).
+    var homeSitesKey = ""
+    /// The home page's extras between showings: Today's Tabs' line and how often the page showed (the tip).
+    let homeExtrasState = HomeExtrasState()
+    /// The tabs (and "none") the home page has played in for: it plays in once each.
+    var homeIntroSeen: Set<String> = []
+    /// Set while the home page's own box or a key opens its search (not ⌘T).
+    var homeSearchFromPage = false
+    /// What a ⌘T with New tab opens ▸ Home Page still has to do once its New Tab's bar is open a turn later (⌥⌘G's
+    /// ChatGPT scope, cra://commandbar's query).
+    var afterHomeTabBar: (() -> Void)?
+    /// Set from openHomeTab until its New Tab's bar opens, the turn after: only then does what's asked of the bar wait.
+    var homeTabBarPending = false
+    /// The home page's extras as last gathered: the space and choices they were for (they gather again on a change).
+    var homeExtrasKey = ""
     var commandBarClosingClick = DismissingClick()
     /// The window that took the keys from the bar and closed it (#429); nil when the bar closed itself.
     var commandBarLostKeysTo: CommandBarClosing.KeyHolder?
@@ -142,7 +165,8 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     /// How this window presents its sidebar now, from what it shows (CraCore SidebarPresentation).
     var sidebarPresentation: SidebarPresentation {
         SidebarPresentation(sidebarVisible: sidebarVisible, hasSelectedTab: selectedTabID != nil,
-                            folderPreviewOpen: FolderPreviewController.shared.isOpen, pageFullscreen: shell.contentFullscreen)
+                            folderPreviewOpen: FolderPreviewController.shared.isOpen, pageFullscreen: shell.contentFullscreen,
+                            homePageFillsWindow: HomePage.fillsEmptyWindow(opens: store.settings.newTabOpens))
     }
     var selectedTab: SidebarItem? { store.selectedTab(window: windowID) }
     var sidebarVisible: Bool {
@@ -153,7 +177,9 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     /// A new window's size with nothing to go by.
     static let defaultSize = CGSize(width: 1400, height: 880)
 
-    init(app: AppDelegate, session: WindowSession) {
+    /// `restoring`: a window brought back by a launch, which goes into full screen before anything of it shows if it was
+    /// quit there (#1467).
+    init(app: AppDelegate, session: WindowSession, restoring: Bool = false) {
         self.app = app
         windowID = session.id
         isIncognito = session.isIncognito
@@ -216,6 +242,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         shell.sidebarVisible = sidebarVisible
         shell.showToolbar = store.settings.showsBar(above: selectedTabID.flatMap { store.item($0)?.tab?.url })
         shell.autoHideToolbar = store.settings.hidesToolbar(above: selectedTabID.flatMap { store.item($0)?.tab?.url })
+        shell.revealToolbarAtOnce = store.settings.revealToolbarAtOnce
         shell.edgeToEdge = store.settings.edgeToEdgeContent
         shell.edgeToEdgeRoundedCorners = store.settings.edgeToEdgeRoundedCorners
         shell.pageMargin = store.settings.pageMargin
@@ -322,9 +349,10 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             guard let self, id != self.selectedTabID else { return }
             let space = self.focusedSpaceID
             self.store.selectTab(id, window: self.windowID)
-            // Arc rings a tab chosen from the keyboard only when it had to change space to show
-            // it; within a space the selection alone marks it (issue #12).
-            if self.focusedSpaceID != space { self.sidebarUI.keyboardFocusID = id }
+            // Arc 1.177 shows a switcher pick from another space only as selected (#1526); the setting brings back
+            // the keyboard ring Cra drew on it before (issue #12's ring).
+            if TabSwitcherRing.rings(changedSpace: self.focusedSpaceID != space,
+                                     ringsAcrossSpaces: self.store.settings.tabSwitcherRingsAcrossSpaces) { self.sidebarUI.keyboardFocusID = id }
         }
         tabSwitcher.direction = { [weak app] event in
             switch app?.bindings.action(for: event)?.id {
@@ -404,6 +432,9 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         observePressesThatClose()
         installFloatingSidebar()
         observeStore()
+        // Before the first refresh: the open tab's page window, ordered in as a child of this one, takes it on screen with
+        // it, windowed, ahead of the launch's showWindow (#1467).
+        if restoring { _ = enterFullScreenBeforeShowing() }
         refresh()
         shell.onDevToolsFrame = { [weak self] rect in
             guard let self, let id = self.browsers.visibleTabID else { return }
@@ -446,6 +477,8 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             guard let self else { return }
             self.sidebarUI.windowActive = self.shell.windowActive
             self.floatingSidebar?.refreshBackdrop()
+            // The system's shadow is smaller round a window not in use; so is the drawn one.
+            self.refreshShadow()
         }
         shell.onOpacityChange = { [weak self] in self?.refreshShadow() }
         NotificationCenter.default.addObserver(forName: DownloadHistory.hidRow, object: nil, queue: .main) { [weak self] note in
@@ -489,6 +522,8 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     required init?(coder: NSCoder) { fatalError() }
 
     var offScreenTimer: Timer?
+    /// A see-through window's shadow, drawn once under it (refreshShadow).
+    var drawnShadow: DrawnWindowShadow?
 
     var offScreenWait = WindowCoverage.OffScreenWait()
 
@@ -535,7 +570,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     /// gone when its time is up, Take Over or its ×.
     var agentPills: [UUID: AgentPill] = [:]
 
-    /// The soft glow at the edges of the page an agent controls (Settings ▸ Agents, off by default), made the first
+    /// The soft glow at the edges of the page an agent controls (Settings ▸ AI ▸ Agents, off by default), made the first
     /// time it shows, so with its switch off nothing is added to the window.
     var agentGlow: AgentGlow?
 
@@ -738,6 +773,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         sidebarActions.closeTabAsCommandW = { [weak self] id in self?.closeTab(id, asking: true, commandW: true) }
         sidebarActions.closeTabFromItsMenu = { [weak self] id in self?.closeTab(id, fromItsMenu: true, asking: true) }
         sidebarActions.archiveTab = { [weak self] id in self?.archiveTabAsking(id) }
+        sidebarActions.clearToday = { [weak self] space in self?.clearToday(space, fromSidebar: true) }
         sidebarActions.closeGroup = { [weak self] id, closing in self?.closeGroupAsking(id, closing: closing) }
         sidebarActions.moveBlankWindow = { [weak self] space in
             guard let self else { return }
@@ -901,11 +937,19 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             let inBar = button.map { self.isInPaneBar($0) } ?? false
             self.runExtensionAction(id, buttonRightX: button?.maxX ?? NSEvent.mouseLocation.x + 17,
                                     buttonBottomY: inBar ? self.toolbarBottomOnScreen()?.y
-                                        : self.store.settings.showToolbar == false ? button?.minY : nil)
+                                        : self.store.settings.showToolbar == false ? button?.minY : nil,
+                                    triggerFrame: button)
         }
         sidebarActions.showExtensionsMenu = { [weak self] in self?.showToolbarExtensionsMenu() }
         sidebarActions.showTranslate = { [weak self] id, anchor in self?.showTranslate(id, from: anchor) }
         sidebarActions.showBlockedPopups = { [weak self] id, anchor in self?.showBlockedPopups(id, from: anchor) }
+        // A press on the sidebar's empty space closes the Site Control Center itself (#1514): reported as staying open
+        // on macOS 27, where only a click on the page closed it; AppKit's transient close did it on 26.
+        sidebarActions.pressEmptySpace = { [weak self] in
+            guard let self, self.siteControlCenter.isShown else { return }
+            CraLog.note("site controls closed by a press on the sidebar's empty space")
+            self.siteControlCenter.close()
+        }
         sidebarActions.paneRunExtension = { [weak self] pane, id in
             guard let self else { return }
             self.focusPaneNow(pane)
@@ -938,7 +982,13 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         }
         // Chromium's install and removal prompts come without a parent window (#349): they hang
         // over the browser window in use, where a sheet does.
-        ChromiumDialogs.start { [weak app] in app?.main?.window }
+        // Chrome's toolbar bubbles (a device chooser, "Save password?") go centred on the page in use, as Arc's (#1513).
+        ChromiumDialogs.start(owner: { [weak app] in app?.main?.window }, page: { [weak app] window in
+            guard let app else { return nil }
+            let view = app.mainWindows.first { $0.window === window }?.currentBrowser?.containerView
+                ?? app.littleWindows.first { $0.window === window }?.browser?.containerView
+            return view.flatMap { v in v.window.map { $0.convertToScreen(v.convert(v.bounds, to: nil)) } }
+        })
         ExtensionActions.shared.watchActions { [weak app] in
             app?.mainWindows.flatMap { $0.browsers.runtimes.values.map { (tab: $0.tabID, browser: $0.browser) } } ?? []
         }
@@ -991,7 +1041,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         commandBar.onOpenInSplit = { [weak self] s, typed in self?.openInSplit(s, typed: typed) ?? false }
         commandBar.onInstantLinks = { [weak self] phrase, engine in self?.runInstantLinks(phrase, engine: engine) }
         commandBar.onClose = { [weak self] in self?.hideCommandPanel() }
-        commandBar.onNoticeSettings = { [weak self] in self?.app.showSettingsWindow(on: .profiles) }
+        commandBar.onNoticeSettings = { [weak self] in self?.app.showSettingsWindow(on: SettingsPlace(.profiles)) }
         commandBar.onNoticeLearnMore = { [weak self] in self?.openTab(Self.privacyPage) }
     }
 
@@ -1359,6 +1409,14 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         overlay.findActiveMatch = state.activeMatch
     }
 
+    /// A link loaded another page under the open find bar: the bar searches it for its words, as typing them would.
+    func browserManager(findPageLoaded tabID: UUID) {
+        guard FindAfterLoad.searchesAgain(loaded: tabID, barShown: overlay.findVisible, barTab: findTabID,
+                                          shownTab: browsers.visibleTabID, query: overlay.findQuery,
+                                          findsWhileTyping: askOnPage.findsWhileTyping) else { return }
+        find(overlay.findQuery, forward: true)
+    }
+
     func browserManager(findAction action: CraFindAction) {
         if debugFindResults { CraLog.note("find nativeAction=\(action.rawValue)") }
         switch action {
@@ -1370,10 +1428,15 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     }
 
     func browserManager(download: CraDownloadInfo) {
+        let sourceTab = browsers.downloadSourceTab
+        let sourceBrowser = sourceTab.flatMap { browsers.runtime(for: $0)?.browser }
         if download.state == .removed {
             // Chrome dropped it from its own list: an extension took it over (Free Download Manager cancels and erases
             // each download it takes) or chrome://downloads removed it. Its row goes, and so does the bin over the
             // Library button unless it holds a file that finished (#1382). Ids only, never the file.
+            if !isIncognito, let sourceTab, let sourceBrowser, !sourceBrowser.isIncognito, !sourceBrowser.isAgent {
+                MCPServer.shared.noteDownload(id: download.identifier, state: .removed, firstReport: false, tabID: sourceTab, browser: sourceBrowser)
+            }
             CraLog.note("Download \(download.identifier) removed from Chrome's list")
             DownloadHistory.shared.removedByChrome(id: download.identifier)
             TidyDownloadsService.shared.cancel(download.identifier, window: windowID)
@@ -1384,7 +1447,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         }
         let name = (download.fullPath as NSString).lastPathComponent.isEmpty ? download.suggestedName : (download.fullPath as NSString).lastPathComponent
         if download.state == .inProgress, !finishedDownloads.contains(download.identifier),
-           let tab = browsers.downloadSourceTab, let item = store.item(tab), let t = item.tab {
+           let tab = sourceTab, let item = store.item(tab), let t = item.tab {
             TidyDownloadsService.shared.noteSource(download.identifier, window: windowID, tabID: tab, tab: t,
                 referrer: t.referrerID.flatMap { store.item($0)?.tab })
         }
@@ -1396,9 +1459,24 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         } else if download.state == .cancelled || download.state == .interrupted, known?.running == true {
             CraLog.note("Download \(download.identifier) \(download.state == .cancelled ? "cancelled" : "failed"): \(download.receivedBytes) of \(download.totalBytes) bytes")
         }
-        if windowDownloads.insert(download.identifier).inserted {
+        let inserted = windowDownloads.insert(download.identifier).inserted
+        if inserted {
             ChromeDownloadAnimation.suppress()
             showDownloadInSidebar(download, name: name)
+        }
+        if !isIncognito, let sourceTab, let sourceBrowser, !sourceBrowser.isIncognito, !sourceBrowser.isAgent, !sourceBrowser.isClosed {
+            let state: MCPDownloadObservation.State = switch download.state {
+            case .inProgress: .inProgress
+            case .complete: download.fullPath.isEmpty ? .interrupted : .complete
+            case .cancelled: .cancelled
+            case .interrupted: .interrupted
+            case .removed: .removed
+            @unknown default: .interrupted
+            }
+            let firstReport = inserted && known == nil
+            if firstReport || state == .cancelled || state == .interrupted || state == .removed {
+                MCPServer.shared.noteDownload(id: download.identifier, state: state, firstReport: firstReport, tabID: sourceTab, browser: sourceBrowser)
+            }
         }
         // Progress and failures show in the downloads list, as in Arc (it has no download toast).
         DownloadHistory.shared.report(id: download.identifier, name: name, path: download.fullPath, received: download.receivedBytes,
@@ -1902,6 +1980,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
 
     /// Close whatever transient UI is up (used by cra://dismiss for scripting).
     func dismissTransientUI() {
+        if let window { ExtensionPageWindow.dismiss(owner: window) }
         LinkSummaryPreviewController.shared.stop(windowID: windowID)
         cancelSpaceCreation()
         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }

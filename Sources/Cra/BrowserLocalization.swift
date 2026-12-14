@@ -20,6 +20,13 @@ enum BrowserLocalization {
         return String(format: template, who, String(tabs), space)
     }
 
+    static func stackTitle(_ titles: [String]) -> String? {
+        guard SidebarDragGap.folds(titles.count), let first = titles.first else {
+            return SidebarDragGap.stackTitle(titles)
+        }
+        return format("%1$@ and %2$@ more", first, String(titles.count - 1))
+    }
+
     static func downloadText(_ english: String) -> String {
         Bundle.main.localizedString(forKey: english, value: english, table: "Downloads")
     }

@@ -162,9 +162,13 @@ extension MainWindowController {
     /// Dia's Extensions menu. The popup hangs under the toolbar, its right edge at `buttonRightX`
     /// (screen x of the clicked button; nil = the extension's toolbar button or the card's right end),
     /// its top at `buttonBottomY` (nil = under the URL bar).
-    func runExtensionAction(_ id: String, buttonRightX: CGFloat? = nil, buttonBottomY: CGFloat? = nil) {
+    func runExtensionAction(_ id: String, buttonRightX: CGFloat? = nil, buttonBottomY: CGFloat? = nil,
+                            triggerFrame: NSRect? = nil) {
+        if let window, ExtensionPageWindow.closeIfShowing(id: id, owner: window) { return }
+        (NSApp.delegate as? AppDelegate)?.noteExtensionUse(profile: profileDirectoryName)
         let bar = toolbarBottomOnScreen()
         let browser = currentBrowser
+        let actualTrigger = triggerFrame ?? (shell.focusedCard?.toolbarHost as? PaneToolbarView)?.extensionButtonFrameOnScreen(id)
         let anchor = bar.map { bar in
             // Under the URL bar, or under a grid pin lower down.
             buttonRightX.map { x in NSPoint(x: x, y: buttonBottomY ?? urlBarBottomOnScreen() ?? bar.y) } ?? extensionPopupAnchor(id) ?? NSPoint(x: bar.cardMaxX - 8, y: bar.y)
@@ -179,10 +183,21 @@ extension MainWindowController {
             Task {
                 if await !ExtensionActions.shared.run(id, on: browser, anchor: anchor, inDefaultProfile: inDefaultProfile),
                    let e = available.first(where: { $0.id == id }) {
-                    self.perform(ExtensionLaunch.fallback(e), anchor: anchor)
+                    self.perform(ExtensionLaunch.fallback(e), anchor: anchor, triggerFrame: actualTrigger)
                 }
             }
-        case let fallback: perform(fallback, anchor: anchor)
+        case let fallback: perform(fallback, anchor: anchor, triggerFrame: actualTrigger)
+        }
+    }
+
+    /// The command bar's "Extension: <name>" rows (ExtensionCommand, #1580): every extension installed in the focused page's
+    /// profile, with whether it is turned on there; each one's toolbar icon is kept for its row.
+    var extensionCommandItems: [ExtensionCommand.Item] {
+        let profile = profileDirectoryName, incognito = pageIsIncognito
+        return ExtensionStore.shared.entries.filter { $0.isInstalled(inProfile: profile) }.map { e in
+            let key = ExtensionCommand.iconKey(e.extensionID)
+            if let icon = e.icon, app.favicons.storedImage(key) == nil { app.favicons.store(icon, forKey: key, persist: false) }
+            return ExtensionCommand.Item(extensionID: e.extensionID, name: e.name, enabled: e.isEnabled(inProfile: profile, incognito: incognito))
         }
     }
 
@@ -228,16 +243,18 @@ extension MainWindowController {
     /// No page for Chrome's popup to attach to (no tab open, no DevTools pipe, a page it
     /// cannot reach): ExtensionLaunch picks the popup page in a popup-sized window under the
     /// button, else the options page, else Chrome's details page for the extension.
-    private func perform(_ launch: ExtensionLaunch, anchor: NSPoint?) {
+    private func perform(_ launch: ExtensionLaunch, anchor: NSPoint?, triggerFrame: NSRect?) {
         switch launch {
         case .nothing, .runAction: break
         case .popupWindow(let url):
+            guard let window else { return }
             CraLog.note("extension popup page in its own window")
-            let fallback = window.map { NSPoint(x: $0.frame.maxX - 16, y: $0.frame.maxY - CraMetrics.toolbarHeight) } ?? .zero
-            // In the focused page's profile, where the extension keeps its sign-in (a space may have its own). Never
-            // off the record: an extension's pages live in the regular profile, also for an incognito window.
-            ExtensionPageWindow.open(url: url, anchor: anchor ?? fallback, app: app,
-                                     profilePath: ExtensionStore.profilePath(profileDirectoryName))
+            let fallback = NSPoint(x: window.frame.maxX - 16, y: window.frame.maxY - CraMetrics.toolbarHeight)
+            // The extension's own origin and the profile it was opened from.
+            ExtensionPageWindow.open(url: url, anchor: anchor ?? fallback, app: app, owner: window,
+                                     profilePath: ExtensionStore.profilePath(profileDirectoryName),
+                                     triggerFrame: triggerFrame,
+                                     showOnFirstFrame: selectedTabID == nil)
         case .openTab(let url):
             app.openExtensionPage(url, window: windowID)
         }
@@ -283,14 +300,16 @@ extension MainWindowController {
         CraLog.note("command bar key: sent")
     }
 
-    /// `cra://debug?switcher` (`=all`: ⌃⌥Tab's, #467).
-    func debugTabSwitcher(allSpaces: Bool = false, held: NSEvent.ModifierFlags = []) {
+    /// `cra://debug?switcher`: ⌃Tab's cards (every space's unless "⌃Tab stays in the current Space", #1526);
+    /// `=all`: ⌃⌥Tab's, #467.
+    func debugTabSwitcher(action: String = "recentTab", held: NSEvent.ModifierFlags = []) {
+        let allSpaces = TabSwitcherScope.allSpaces(action: action, inCurrentSpace: store.settings.recentTabsInCurrentSpace)
         let theme = focusedSpace.theme
         let dark = NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
         tabSwitcher.isDark = dark
         tabSwitcher.highlight = theme.switcherHighlight(dark: dark)
         tabSwitcher.palette = theme.palette
-        let items = tabSwitcherItems(allSpaces: allSpaces)
+        let items = tabSwitcherItems(allSpaces: allSpaces, labelsSpaces: TabSwitcherScope.labelsSpaces(action: action))
         // The cards, for a scenario: a tab by its title, a split as its panes' titles (#554).
         let cards = items.map { $0.panes.isEmpty ? $0.title : "split(" + $0.panes.map(\.title).joined(separator: " | ") + ")" }
         CraLog.note("tab switcher: \(items.count) cards: \(cards.joined(separator: ", "))")
@@ -540,6 +559,7 @@ extension MainWindowController {
     /// Scenario hook (#1379): "extension page window <label>: closed", "window", or "popover, tip over <id>".
     func debugExtensionPageWindow(_ label: String) {
         guard let w = ExtensionPageWindow.shown else { return CraLog.note("extension page window \(label): closed") }
+        CraLog.note("extension page window \(label) owner: " + (w.parent === window ? "main" : "other"))
         guard let tip = w.popoverTip else { return CraLog.note("extension page window \(label): window") }
         CraLog.note("extension page window \(label): popover, tip \(debugButton(under: tip)), "
                     + "top=\(Int((w.frame.maxY - tip.y).rounded())) movable=\(w.isMovable ? 1 : 0)")
@@ -551,6 +571,8 @@ extension MainWindowController {
         // The window's saved choice and what Toggle Sidebar's row says it does next (#1171).
         CraLog.note("floating sidebar \(step) saved: \(sidebarVisible ? "docked" : "hidden"), "
                     + "page fullscreen=\(shell.contentFullscreen ? 1 : 0), menu: \(sidebarToggle.shows ? "Show" : "Hide") Sidebar")
+        // Under a sheet on the window: dimmed, and a click on it reaches the cover, not a row (#1519).
+        CraLog.note("floating sidebar \(step) sheet: \(floatingSidebar?.sheetCoverReadout ?? "no controller")")
     }
 
     func debugSiteControlsRead(label: String = "1") { siteControlCenter.debugRead(label: label) }
@@ -633,6 +655,16 @@ extension MainWindowController {
         }
         if step == "shows" {
             CraLog.note("url field shows: " + (sidebar?.debugURLFieldShows ?? "none"))
+            return
+        }
+        if step == "fade" {
+            // #1489: "fade=<start>-<end> room=<room>" from the text's left edge, or "fade=none".
+            CraLog.note("url field fade: " + (sidebar?.debugURLFieldFade ?? "none"))
+            return
+        }
+        if step == "slides" {
+            // #1492: "<start offset>/<seconds>" per slide since the last readout, or "none".
+            CraLog.note("url field slides: " + (sidebar?.debugTakeURLFieldSlides() ?? "none"))
             return
         }
         if step == "look" {

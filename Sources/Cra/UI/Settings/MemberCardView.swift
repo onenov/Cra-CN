@@ -6,6 +6,7 @@ import SwiftUI
 /// Arc has the account and Sync Sidebar, then "Share Cra with a Friend" where Arc has "Gift Arc to a Friend".
 struct SyncPane: View {
     @Bindable var nav: SettingsNavigation
+    let actions: SettingsActions
     private let system = SystemIntegration.shared
 
     var body: some View {
@@ -23,6 +24,9 @@ struct SyncPane: View {
                     VStack(alignment: .leading, spacing: 0) {
                         SyncSection()
                         ShareCraCard { nav.sharing = true }.padding(.top, 20)
+                        // Bringing your data in and taking it out, beside sync (Pacct's mockups, 11 Dec 2026; it was at the
+                        // foot of Advanced).
+                        YourDataSection(actions: actions).padding(.top, 20)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -34,6 +38,39 @@ struct SyncPane: View {
         .scrollIndicators(.automatic)
         .onAppear { system.refresh() }
         .sheet(isPresented: $nav.sharing) { ShareCraSheet() }
+    }
+}
+
+/// Your data: import from another browser, and the two exports (bookmarks, and Arc 1.176's Export Data).
+private struct YourDataSection: View {
+    let actions: SettingsActions
+    @Environment(SidebarStore.self) private var store
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SettingsHeader("Your data")
+            SettingsFeatureCard {
+                SettingsPlainRow("Import from another browser",
+                                 detail: importDetail,
+                                 trailing: { Button("Import…") { actions.importData() } })
+                SettingsCardDivider()
+                SettingsPlainRow("Export spaces and pinned tabs",
+                                 detail: "Save every space’s favorites, pinned tabs and folders as a bookmarks file that Chrome, Safari, Firefox and other browsers can import.",
+                                 trailing: { Button("Export…") { SidebarExport.run(store, in: NSApp.keyWindow) } })
+                SettingsCardDivider()
+                // Arc 1.176's Export Data (GitHub #1200).
+                SettingsPlainRow("Export spaces and tabs as text",
+                                 detail: "Save every space, with its favorites, pinned tabs, folders and Today tabs, as one Markdown file, as Arc’s Export Data does.",
+                                 trailing: { Button("Export Data") { SidebarExport.runDataExport(store, in: NSApp.keyWindow) } })
+            }
+        }
+    }
+
+    private var importDetail: String {
+        let names = ImportSource.allCases.filter { !$0.kind.takesExportedFile && $0.isAvailable }.map(\.name)
+        return names.isEmpty
+            ? "Bring bookmarks, open tabs, passwords and sign-ins over from Safari."
+            : BrowserLocalization.format("Bring spaces, tabs, folders, favorites, passwords, sign-ins and extensions over from %1$@, Safari and more.", String(names.joined(separator: ", ")))
     }
 }
 
@@ -64,10 +101,14 @@ private struct DefaultBrowserBanner: View {
 /// The card and Arc's three buttons under it: share it, save it as a picture, copy it. The card turns toward the
 /// pointer and lights its art there, as Arc's does (MemberCardTilt); the buttons and the picture they make stay flat.
 private struct MemberCardColumn: View {
+    @Environment(SidebarStore.self) private var store
     @State private var copied = false
+    @State private var showingNameEditor = false
 
     private var card: MemberCard {
-        MemberCard(fullName: NSFullUserName(), since: Self.joined, now: Date())
+        let c = MemberCard(fullName: store.settings.memberName ?? NSFullUserName(), since: Self.joined, now: Date())
+        MemberCardHover.shared.name = c.name
+        return c
     }
 
     /// The day Cra's data folder was made: the first time Cra ran on this Mac with this profile.
@@ -91,6 +132,14 @@ private struct MemberCardColumn: View {
                     .help("Save your card as a picture")
                 Button { copy(card) } label: { Image(systemName: copied ? "checkmark" : "doc.on.doc") }
                     .help("Copy your card")
+                // Discussion #1585: a name of your own for the card, outside the card with the other actions.
+                Button { showingNameEditor = true } label: { Image(systemName: "pencil") }
+                    .help("Edit the name on your card")
+                    .popover(isPresented: $showingNameEditor) {
+                        MemberNameEditor(name: Binding(get: { store.settings.memberName },
+                                                       set: { store.settings.memberName = $0 }),
+                                         showing: $showingNameEditor)
+                    }
             }
             .buttonStyle(.plain)
             .font(.system(size: 16))
@@ -121,6 +170,44 @@ private struct MemberCardColumn: View {
         NSPasteboard.general.writeObjects([image])
         copied = true
         Task { try? await Task.sleep(for: .seconds(2)); copied = false }
+    }
+}
+
+/// A small editor for the name on the card: Done trims it, "Reset" clears it, and an empty name
+/// means the macOS name too (Discussion #1585).
+private struct MemberNameEditor: View {
+    @Binding var name: String?
+    @Binding var showing: Bool
+    @State private var draft: String
+    private let macName = NSFullUserName()
+
+    init(name: Binding<String?>, showing: Binding<Bool>) {
+        self._name = name
+        self._showing = showing
+        _draft = State(initialValue: name.wrappedValue ?? "")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Name on your card").font(.headline)
+            TextField("Full name", text: $draft, prompt: Text(macName))
+                .textFieldStyle(.roundedBorder)
+                .frame(width: 240)
+            HStack {
+                Button("Reset") { name = nil; showing = false }
+                    .help("Use your macOS full name")
+                Spacer()
+                Button("Cancel") { showing = false }
+                Button("Done") {
+                    let trimmed = draft.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+                    name = trimmed.isEmpty ? nil : trimmed
+                    showing = false
+                }
+                .buttonStyle(.borderedProminent)
+            }
+        }
+        .padding(16)
+        .frame(width: 280)
     }
 }
 
@@ -400,6 +487,8 @@ final class MemberCardHover {
     @ObservationIgnored var shown = MemberCardTilt.flat
     /// The share pictures MemberCardColumn.render drew since the last readout: none for a pointer move.
     @ObservationIgnored var pictures = 0
+    /// The name the card last drew, for the scenario readout (`cra://debug?memberCardName=`).
+    @ObservationIgnored var name = ""
 
     static func move(_ value: String) {
         let xy = value.split(separator: ",").compactMap { Double($0) }

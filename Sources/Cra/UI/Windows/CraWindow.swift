@@ -185,6 +185,15 @@ final class CraWindow: NSWindow {
         // sees it, and the page would make it Escape before the menu's Stop Loading.
         if event.type == .keyDown, AgentPill.isTakeOverKey(event),
            (windowController as? MainWindowController)?.takeOverFromAgent() == true { return }
+        // The open tab switcher (⌃Tab held) has every key, a page's too, which reach here past the app's monitors (#1611).
+        if event.type == .keyDown, (windowController as? MainWindowController)?.tabSwitcher.takesKey(event) == true { return }
+        // ⌥⌘⌫ in the home page's search deletes the selected visited page, as the ⌘T bar's panel does (#779): the field
+        // editor never turns it into a command.
+        if event.type == .keyDown, SuggestionDeletion.isShortcut(keyCode: event.keyCode, modifiers: event.modifierFlags.rawValue),
+           let main = windowController as? MainWindowController, main.homeShown, main.homePage.searching, main.commandBar.isOpen {
+            _ = main.commandBar.delete()
+            return
+        }
         // Esc or a click outside a sidebar ⌃Space slid out sends it back (#1094); a click goes on to what it hit.
         if [.keyDown, .leftMouseDown, .rightMouseDown, .otherMouseDown].contains(event.type),
            (windowController as? MainWindowController)?.endKeyRevealIfAsked(by: event) == true { return }
@@ -231,12 +240,15 @@ final class CraWindow: NSWindow {
     struct DockedLibraryControls: Equatable {
         var offset: CGFloat
         var opacity: CGFloat
+        // Nil when the native buttons belong to the incoming Library rail, which has no toggle.
+        var outgoingToggleShift: CGFloat? = nil
     }
 
     var dockedLibraryControls: DockedLibraryControls? {
         didSet {
             guard dockedLibraryControls != oldValue else { return }
             positionTrafficLights()
+            ((contentView as? ShellView)?.sidebarHost as? SidebarView)?.followDockedLibraryControls(dockedLibraryControls)
             guard !styleMask.contains(.fullScreen), !leavingFullScreen else { return }
             let opacity = dockedLibraryControls?.opacity ?? (appliedTrafficLightsHidden ? 0 : 1)
             for type in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
