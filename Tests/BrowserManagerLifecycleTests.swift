@@ -371,6 +371,7 @@ enum BrowserManagerLifecycleTests {
         loadingTabCase()
         themeDataCase()
         keptLightCase()
+        keptLightSkippedWhenEngineHandlesAdaptiveDarkCase()
         boostAfterLateAddressCase()
         boostAfterRedirectCase()
         await sleepCase("an unchanged idle page sleeps", shouldSleep: true) { _, _ in }
@@ -455,6 +456,7 @@ enum BrowserManagerLifecycleTests {
         frameLoadKeepsReadingCase()
         captureAfterAGonePageCase()
         failedReadingReadsAgainCase()
+        uncommittedLoadSkipsCapturesCase()
         pageColoursCase()
         await toolbarSampleCase()
         await toolbarLiveAppearanceCase()
@@ -466,6 +468,7 @@ enum BrowserManagerLifecycleTests {
         await protectedVideoCase()
         closedVideoStateCase()
         await widevineFailureCase()
+        liveTabOpenerCase()
         await backgroundTabToastCase()
         backgroundTabsBelowCurrentCase()
         tidyGroupLinkCase()
@@ -499,10 +502,18 @@ enum BrowserManagerLifecycleTests {
         let browser = manager.visibleRuntime!.browser
         manager.find("link", forward: true)
         expect(manager.findState.request != nil, "the bar searches the page")
-        manager.browser(browser, didChangeLoading: true, canGoBack: true, canGoForward: false)
+        // An ad or a widget loading again and again in a frame is the same page: the search and its count stand, and
+        // nothing is searched again as each of those loads ends.
+        browser.setFrameLoading(true)
+        browser.setFrameLoading(false)
+        browser.setFrameLoading(true)
+        browser.setFrameLoading(false)
+        expect(manager.findState.request != nil, "a frame's load leaves the bar's search running")
+        expect(observer.findPagesLoaded.isEmpty, "and asks for no search again")
+        browser.setLoading(true)
         expect(manager.findState.request == nil, "a load in the bar's tab ends its search (#440)")
         expect(observer.findPagesLoaded.isEmpty, "nothing is searched while the new page loads")
-        manager.browser(browser, didChangeLoading: false, canGoBack: true, canGoForward: false)
+        browser.setLoading(false)
         expect(observer.findPagesLoaded == [tab], "once the page has loaded, the window is told to search it again")
         manager.browser(browser, didChangeLoading: false, canGoBack: true, canGoForward: false)
         expect(observer.findPagesLoaded == [tab], "a frame that ends loading again asks for no more searches")
@@ -1114,6 +1125,62 @@ enum BrowserManagerLifecycleTests {
         original.finishClose()
         expect(answer == .closed && manager.runtime(for: copy.id) != nil, "closing the original preserves the split copy")
         manager.closeAll()
+    }
+
+    @MainActor
+    private static func liveTabOpenerCase() {
+        let store = SidebarStore()
+        let manager = BrowserManager(store: store, favicons: FaviconCache(), container: NSView())
+        defer { manager.closeAll() }
+        let url = "https://example.test/same"
+        let source = store.createTab(url: url).id
+        let other = store.createTab(url: url).id
+        manager.show(source, focus: false)
+        let page = manager.runtime(for: source)!.browser
+        manager.show(other, focus: false)
+        let popup = manager.browser(page, popupHostForURL: url, inBackground: false)!
+        let child = manager.tabID(of: popup)!
+        let observer = Observer()
+        manager.delegate = observer
+        manager.browser(page, requestsNewTabWithURL: url, inBackground: true)
+        let link = observer.backgroundTabs.last!
+        func opener(_ id: UUID) -> UUID? {
+            manager.runtime(for: id)?.liveOpener(in: store, runtime: manager.runtime(for:))
+        }
+        expect(opener(child) == source, "the popup keeps its actual source even with identical URLs")
+        expect(opener(link) == source, "the background link keeps its page's source")
+        expect(opener(other) == nil, "an unrelated tab has no opener")
+        store.profilePaths[source] = "/tmp/other-profile"
+        expect(opener(child) == nil, "a profile change hides the relationship before the old page unloads")
+        store.profilePaths[source] = nil
+        let old = manager.runtime(for: source)!
+        old.discarded = true
+        expect(opener(link) == nil, "a discarded page cannot be a live source")
+        old.discarded = false
+        expect(opener(link) == nil, "reloading a discarded source cannot restore the relationship")
+        manager.browser(page, requestsNewTabWithURL: url, inBackground: true)
+        let fresh = observer.backgroundTabs.last!
+        expect(opener(fresh) == source, "a reloaded source can open new links")
+        let newLink = manager.runtime(for: fresh)!
+        newLink.discarded = true
+        newLink.discarded = false
+        expect(opener(fresh) == nil, "reloading a discarded child cannot restore the relationship")
+        manager.browser(page, requestsNewTabWithURL: url, inBackground: true)
+        let surviving = observer.backgroundTabs.last!
+        expect(opener(surviving) == source, "a new link still names its source before unload")
+        manager.unload(child)
+        manager.show(child, focus: false)
+        expect(opener(child) == nil, "restoring a page does not recreate its opener")
+        manager.unload(source)
+        manager.show(source, focus: false)
+        withExtendedLifetime(old) {
+            expect(opener(surviving) == nil, "a restored source is a different page even if the original still exists")
+        }
+        let secret = store.createTab(url: url).id
+        store.incognitoItems.insert(secret)
+        manager.show(secret, focus: false)
+        manager.browser(manager.runtime(for: secret)!.browser, requestsNewTabWithURL: url, inBackground: true)
+        expect(opener(observer.backgroundTabs.last!) == nil, "a private page is never a source")
     }
 
     // promise: #543
@@ -1856,6 +1923,23 @@ enum BrowserManagerLifecycleTests {
         store.settings.darkenWebsites = false
         manager.refreshKeptLight()
         expect(sheets(listed).count == 4 && !sheets(listed)[3].contains("only light"), "Dark websites off takes it off")
+        manager.closeAll()
+    }
+
+    @MainActor
+    private static func keptLightSkippedWhenEngineHandlesAdaptiveDarkCase() {
+        let store = SidebarStore()
+        let manager = BrowserManager(store: store, favicons: FaviconCache(), container: NSView())
+        manager.engineHandlesAdaptiveDark = true
+        let listed = manager.ensureRuntime(for: store.createTab(url: "https://light.test/a").id)!
+        let sheets = { (rt: TabRuntime) in rt.browser.isolatedParams.filter { $0.contains("__craKeptLight") } }
+        store.settings.darkenWebsites = true
+        store.settings.keptLightHosts = ["light.test"]
+        manager.browser(listed.browser, didChangeCommittedLoad: true)
+        expect(sheets(listed).isEmpty, "engine-level adaptive dark injects no stylesheet into the page DOM")
+        expect(manager.keptLightHosts.isEmpty, "no page holds a kept-light stylesheet when the engine handles it")
+        manager.refreshKeptLight()
+        expect(sheets(listed).isEmpty, "refreshing still injects nothing")
         manager.closeAll()
     }
 
@@ -4416,6 +4500,62 @@ enum BrowserManagerLifecycleTests {
         rt.browser.setFrameLoading(false)
         expect(captures() == 1, "a failed reading is taken again at the next load end")
         rt.browser.reply(to: "Page.captureScreenshot", with: screenshot(header: (0x20, 0x30, 0x40), below: (0x20, 0x30, 0x40)))
+        manager.closeAll()
+    }
+
+    // promise: #1554
+    /// An uncommitted navigation (such as an initial download or HTTP 204 response) must not invoke
+    /// `Page.captureScreenshot`, which leaves Chromium's `"Capturing"` display-sleep assertion stuck.
+    @MainActor
+    private static func uncommittedLoadSkipsCapturesCase() {
+        let clock = ManualScheduler()
+        let store = SidebarStore()
+        let manager = BrowserManager(store: store, favicons: FaviconCache(), container: NSView(), clock: clock)
+        let id = store.createTab(url: "https://example.test/download.bin").id
+        let rt = manager.ensureRuntime(for: id)!
+        func captures() -> Int { rt.browser.replies.filter { $0.method == "Page.captureScreenshot" }.count }
+
+        rt.browser.hasCommittedLoad = false
+        manager.browser(rt.browser, didChangeCommittedLoad: false)
+        manager.show(id, focus: false)
+        rt.browser.setLoading(true)
+        rt.browser.setLoading(false)
+        clock.advance(by: 3)
+        manager.captureSnapshot(id) {}
+        expect(captures() == 0 && !rt.toolbarSamplePending,
+               "an initial uncommitted load skips toolbar sampling and thumbnails")
+
+        var explicitError: String?
+        rt.browser.captureScreenshot(params: "{}") { _, error in explicitError = error }
+        expect(captures() == 0 && explicitError != nil,
+               "explicit capture rejects an uncommitted document without asking Chromium")
+
+        rt.browser.hasCommittedLoad = true
+        manager.browser(rt.browser, didChangeCommittedLoad: true)
+        rt.browser.setLoading(true)
+        rt.browser.setLoading(false)
+        expect(captures() == 1, "a committed load still samples its toolbar colour")
+        rt.browser.reply(to: "Page.captureScreenshot", with: screenshot(header: (0x20, 0x30, 0x40), below: (0x20, 0x30, 0x40)))
+
+        rt.browser.hasCommittedLoad = false
+        manager.browser(rt.browser, didChangeCommittedLoad: false)
+        rt.browser.setLoading(true)
+        rt.browser.setLoading(false)
+        clock.advance(by: 3)
+        manager.captureSnapshot(id) {}
+        expect(captures() == 0, "a subsequent uncommitted download skips automatic thumbnail and toolbar captures")
+
+        var priorDocError: String? = "unexpected"
+        rt.browser.captureScreenshot(params: "{}") { _, error in priorDocError = error }
+        expect(captures() == 1,
+               "an already-committed page still allows explicit captures after a subsequent download")
+        var queuedError: String?
+        rt.browser.captureScreenshot(params: "{}") { _, error in queuedError = error }
+        rt.browser.isClosed = true
+        rt.browser.reply(to: "Page.captureScreenshot", with: screenshot(header: (0x20, 0x30, 0x40), below: (0x20, 0x30, 0x40)))
+        expect(priorDocError == nil, "explicit capture completes cleanly once Chromium answers")
+        expect(captures() == 0 && queuedError == PageCaptureReadiness.message(for: .closed),
+               "a queued capture whose page closed while waiting fails without calling Chromium")
         manager.closeAll()
     }
 

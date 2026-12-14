@@ -27,6 +27,7 @@ suite "Shipped-issue tests" scripts/promises.py
 suite "Shipped-issue lock" python3 Tests/test_promises.py
 suite "Engine element checks" python3 Tests/test_element_checks.py
 suite "Engine patches apply again" python3 Tests/test_apply_patches.py
+suite "Adaptive dark mode engine" python3 Tests/test_adaptive_dark_engine.py
 suite "Chromium filter worker and loader" Tests/test-filter-worker.sh
 suite "Filter list scriptlets (#845)" node --test Tests/ScriptletTests.js
 suite "Engine security check" python3 Tests/test_engine_security.py
@@ -59,6 +60,7 @@ if [ "${1:-}" != core ]; then
   suite "Ask on Page quote scripts" scripts/test-ask-on-page-quotes.sh
   suite "Ask on Page service" scripts/test-ask-on-page-service.sh
   suite "Ask on Page lifecycle" scripts/test-ask-on-page-lifecycle.sh
+  suite "Live Calendar lifecycle" scripts/test-live-calendar-lifecycle.sh
   suite "iOS popup ownership" scripts/test-mobile-popup.sh
   suite "iPhone SDK check" scripts/test-ios-sdk-check.sh
   suite "CraCore for iPhone" scripts/test-cracore-ios.sh

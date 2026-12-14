@@ -85,6 +85,8 @@ public struct TabData: Codable, Equatable {
     /// A pinned tab's own page title (Arc: resetTabTitle), last reported while the tab was on it.
     /// Going back to the pinned page shows it again before the page loads (GitHub #139).
     public var homeTitle: String?
+    /// The tab container its pages load in (TabContainer, #1535); nil loads them in the space's profile.
+    public var containerID: UUID?
 
     public var iconKey: String? { customIconKey ?? faviconKey }
 
@@ -482,6 +484,8 @@ public struct SidebarDocument: Codable, Equatable {
     /// Arc's favorites per profile (topApps{profile}), with AppSettings.sharedFavorites on: the
     /// list each profile's spaces show. A list outlives its spaces, as in Arc (#154).
     public var profileFavorites: [ProfileFavorites]?
+    /// The tab containers (#1535), in the order menus list them; missing until the first one is made.
+    public var tabContainers: [TabContainer]?
 
     public init(version: Int = 1, spaceOrder: [UUID], spaces: [Space], favoritesContainerID: UUID? = nil, items: [SidebarItem],
                 profiles: [BrowserProfile]? = nil, profileFavorites: [ProfileFavorites]? = nil, defaultProfileName: String? = nil) {
@@ -530,9 +534,12 @@ public struct ArchivedItem: Codable, Identifiable, Equatable {
     /// the command bar suggests it on that profile only. nil for a tab closed in a space, and for a Little Window's
     /// page archived before Cra kept it, which is suggested everywhere as before.
     public var sourceProfile: String? = nil
+    /// A single Clear invocation. Undo restores its surviving entries together.
+    public var clearBatchID: UUID? = nil
 
     public init(archivedAt: Date, reason: ArchiveReason, sourceSpaceID: UUID?, wasPinned: Bool, item: SidebarItem,
-                fromLittleWindow: Bool? = nil, sourceFolderID: UUID? = nil, sourceIndex: Int? = nil, sourceProfile: String? = nil) {
+                fromLittleWindow: Bool? = nil, sourceFolderID: UUID? = nil, sourceIndex: Int? = nil, sourceProfile: String? = nil,
+                clearBatchID: UUID? = nil) {
         self.archivedAt = archivedAt
         self.reason = reason
         self.sourceSpaceID = sourceSpaceID
@@ -542,6 +549,7 @@ public struct ArchivedItem: Codable, Identifiable, Equatable {
         self.sourceFolderID = sourceFolderID
         self.sourceIndex = sourceIndex
         self.sourceProfile = sourceProfile
+        self.clearBatchID = clearBatchID
     }
 }
 
@@ -656,10 +664,17 @@ public struct AppSettings: Codable, Equatable {
     /// Arc's "Show Full URL" on the toolbar address's menu (toolbarShowFullURLsEnabledPreference):
     /// the normal bar shows the host and the dimmer path. Off like Arc, which shows the host only.
     public var toolbarShowsFullURL: Bool = false
+    /// Settings ▸ Account ▸ the pencil under the member card (GitHub Discussion #1585): a name chosen for
+    /// that card only. nil or empty keeps macOS's full name, so nothing changes for anyone who does not set it.
+    /// Personal and local: never sent in anonymous stats.
+    public var memberName: String? = nil
     /// Settings ▸ Tabs ▸ "Hide the toolbar until the pointer reaches the top of the page" (not in
     /// Arc; Zen's compact toolbar): the toolbar floats over the page and comes out when the pointer
     /// is at the card's top edge (ToolbarAutoHide). Only means something while `showToolbar` is on.
     public var autoHideToolbar: Bool = false
+    /// Like `revealHiddenSidebarAtOnce`, but for the floating toolbar: show it as soon as the pointer
+    /// reaches the top of the page, without Arc's 0.1 s wait (`ToolbarAutoHide.revealWait`). Off by default.
+    public var revealToolbarAtOnce: Bool = false
     /// Settings ▸ Links ▸ "Hide the Little Window toolbar until you need it" (not in Arc, GitHub #435):
     /// a Little Window's page takes its toolbar's room, and the toolbar slides in over the page's top
     /// when the pointer rests there (`ToolbarAutoHide.littleWindowFloats`). ⌘L still edits the address.
@@ -765,6 +780,14 @@ public struct AppSettings: Codable, Equatable {
     /// click on a sidebar row that brings Cra forward from behind another app opens the row too
     /// (`PageFirstClick.sidebarRowTakesClick`). Arc's only brings it forward.
     public var switchTabsFromBehind: Bool = false
+    /// Settings ▸ Tabs & Links ▸ Behavior ▸ "⌃Tab stays in the current Space" (GitHub #1526), off by default:
+    /// ⌃Tab lists only the space on screen's recent tabs. Off, as in Arc 1.177, it lists every space's
+    /// (`TabSwitcherScope`). Before #1526 this was Cra's only ⌃Tab.
+    public var recentTabsInCurrentSpace: Bool = false
+    /// Settings ▸ Tabs & Links ▸ Behavior ▸ "Ring tabs the tab switcher brings from another Space" (GitHub #1526),
+    /// off by default: a switcher pick that changed space wears the keyboard ring. Off, as in Arc 1.177, it shows
+    /// only as selected (`TabSwitcherRing`). Before #1526 Cra always rang it.
+    public var tabSwitcherRingsAcrossSpaces: Bool = false
     /// Settings ▸ Tabs ▸ "Tab card on hover", Cra's own, not in Arc (after Dia), off by default: a pointer resting on a tab
     /// row opens a card beside the sidebar with the tab's full name and buttons (`TabHoverCard`).
     public var tabHoverCard: Bool = false
@@ -899,8 +922,8 @@ public struct AppSettings: Codable, Equatable {
     /// Cra opens on the tab in use last, as Arc does (LaunchStart).
     public var startOnNewTab: Bool = false
     /// Settings ▸ Tabs ▸ "New tab opens" (Victor, 4 Dec 2026, after Dia; not in Arc): ⌘T opens Arc's command bar over
-    /// the page, or a New Tab that shows the home page (HomePage). The command bar by default, as in Arc. A window with
-    /// no tab shows the home page either way.
+    /// the page, or a New Tab that shows the home page (HomePage). The command bar by default, as in Arc. Only Home Page shows
+    /// the page, then also in a window with no tab; Command Bar leaves Arc's blank card (Victor, 12 Dec 2026).
     public var newTabOpens: NewTabOpens = .commandBar
     /// The sites a person took off the home page's row (its tile's Hide), by host (FrequentSites.hostKey).
     public var homeHiddenSites: [String] = []
@@ -1021,9 +1044,15 @@ public struct AppSettings: Codable, Equatable {
     /// Sites Dark websites leaves light (#1452): the Site Control Center's Dark Website row and Settings' Sites Kept
     /// Light (DarkWebsites). nil while none, so settings saved before the list are written as they were.
     public var lightWebsites: [KeepActiveSite]?
+    /// Per-site Adaptive Dark Mode overrides (host -> on/off): lets individual sites opt into dark mode even when
+    /// global `darkenWebsites` is off. nil while none, so existing settings.json files are unchanged.
+    public var adaptiveDarkSites: [String: Bool]?
     /// Ideas #366, not in Arc: the sidebar and the window's ground are a thin glass over what is behind
     /// the window, and the floating sidebar over the page it covers (SidebarGlass). Off by default.
     public var translucentSidebar: Bool = false
+    /// Not in Arc: the sidebar and the window's ground take the colour the toolbar takes from the front page, as
+    /// Safari's bar does (PageTint). Off by default.
+    public var sidebarFollowsPage: Bool = false
     /// GitHub #1219 draws a white hairline inside the dark floating sidebar; GitHub #1277 asks to turn it off.
     /// On by default so the line stays as it is until someone changes the setting.
     public var floatingSidebarOutline: Bool = true
@@ -1371,7 +1400,9 @@ extension AppSettings {
             showToolbar = try c.decodeIfPresent(Bool.self, forKey: .showToolbar) ?? false
         }
         toolbarShowsFullURL = try c.decodeIfPresent(Bool.self, forKey: .toolbarShowsFullURL) ?? false
+        memberName = try? c.decode(String.self, forKey: .memberName)
         autoHideToolbar = try c.decodeIfPresent(Bool.self, forKey: .autoHideToolbar) ?? false
+        revealToolbarAtOnce = try c.decodeIfPresent(Bool.self, forKey: .revealToolbarAtOnce) ?? false
         autoHideLittleWindowToolbar = try c.decodeIfPresent(Bool.self, forKey: .autoHideLittleWindowToolbar) ?? false
         autoHidePeekToolbar = try c.decodeIfPresent(Bool.self, forKey: .autoHidePeekToolbar) ?? false
         hasSeenImportPrompt = try c.decodeIfPresent(Bool.self, forKey: .hasSeenImportPrompt) ?? false
@@ -1434,6 +1465,8 @@ extension AppSettings {
         recentGroupColors = (try? c.decodeIfPresent([String].self, forKey: .recentGroupColors))?
             .compactMap(GroupColor.init(rawValue:)) ?? []
         switchTabsFromBehind = try c.decodeIfPresent(Bool.self, forKey: .switchTabsFromBehind) ?? false
+        recentTabsInCurrentSpace = try c.decodeIfPresent(Bool.self, forKey: .recentTabsInCurrentSpace) ?? false
+        tabSwitcherRingsAcrossSpaces = try c.decodeIfPresent(Bool.self, forKey: .tabSwitcherRingsAcrossSpaces) ?? false
         tabHoverCard = try c.decodeIfPresent(Bool.self, forKey: .tabHoverCard) ?? false
         backgroundTabsBelowCurrent = try c.decodeIfPresent(Bool.self, forKey: .backgroundTabsBelowCurrent) ?? false
         folderPreviews = try c.decodeIfPresent(Bool.self, forKey: .folderPreviews) ?? true
@@ -1506,7 +1539,10 @@ extension AppSettings {
         pageMargin = (try? c.decodeIfPresent(Double.self, forKey: .pageMargin)) ?? PageMargin.arc
         darkenWebsites = try c.decodeIfPresent(Bool.self, forKey: .darkenWebsites) ?? false
         lightWebsites = try? c.decodeIfPresent([KeepActiveSite].self, forKey: .lightWebsites)
+        adaptiveDarkSites = (try? c.decodeIfPresent([String: Bool].self, forKey: .adaptiveDarkSites))
+            .flatMap(AdaptiveDarkPolicy.normalizedSites)
         translucentSidebar = try c.decodeIfPresent(Bool.self, forKey: .translucentSidebar) ?? false
+        sidebarFollowsPage = try c.decodeIfPresent(Bool.self, forKey: .sidebarFollowsPage) ?? false
         floatingSidebarOutline = try c.decodeIfPresent(Bool.self, forKey: .floatingSidebarOutline) ?? true
         nowPlayingTint = (try? c.decodeIfPresent(NowPlayingTint.self, forKey: .nowPlayingTint)) ?? .arc
         nowPlayingStyle = (try? c.decodeIfPresent(NowPlayingStyle.self, forKey: .nowPlayingStyle)) ?? .arc
@@ -1637,6 +1673,7 @@ extension TabData {
         liveGoneAt = try c.decodeIfPresent(Date.self, forKey: .liveGoneAt)
         themeColor = try c.decodeIfPresent(String.self, forKey: .themeColor)
         homeTitle = try c.decodeIfPresent(String.self, forKey: .homeTitle)
+        containerID = try c.decodeIfPresent(UUID.self, forKey: .containerID)
     }
 }
 

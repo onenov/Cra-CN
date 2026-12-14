@@ -61,7 +61,7 @@ struct ExtensionsPane: View {
             if let error { SettingsFootnote(error).foregroundStyle(.red) }
             SettingsFootnote(store.settings.chromeEngine
                              ? (extensions.needsRestart ? BrowserLocalization.text("Restart Cra to apply the change.") : BrowserLocalization.text("Extensions load when Cra starts."))
-                             : BrowserLocalization.text("Extensions need the Chrome engine (Advanced tab)."))
+                             : BrowserLocalization.text("Extensions need System ▸ Environment ▸ Chrome extensions and DevTools."))
             popups
             sidePanels
             // Live Folder plugins have no Arc tab either: they sit under the extensions.

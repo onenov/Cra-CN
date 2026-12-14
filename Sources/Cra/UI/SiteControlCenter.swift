@@ -197,7 +197,7 @@ final class SiteControlCenterView: NSView {
         }
         do {
             // Extensions: a 4-column grid of tiles, then "+".
-            let ext = SiteSectionView(title: BrowserLocalization.text("Extensions"), hoverText: "Manage", colors: colors, onHeaderClick: actions.manageExtensions)
+            let ext = SiteSectionView(title: BrowserLocalization.text("Extensions"), hoverText: BrowserLocalization.text("Manage"), colors: colors, onHeaderClick: actions.manageExtensions)
             extensionTiles = [:]
             var tiles: [NSView] = orderedExtensions.map { e in
                 let off = protectedMedia.flatMap { ExtensionStore.runsOnWebKitPage(e) ? nil : ExtensionStore.offOnProtectedMedia($0) }
@@ -230,7 +230,7 @@ final class SiteControlCenterView: NSView {
         // Boosts: the site's own, on or off.
         let boosts = Boost.onSite(of: url, from: BoostStore.shared.boosts)
         if !boosts.isEmpty, actions.newBoost != nil {
-            let section = SiteSectionView(title: BrowserLocalization.text("Boosts"), hoverText: "Manage", colors: colors, onHeaderClick: actions.manageBoosts)
+            let section = SiteSectionView(title: BrowserLocalization.text("Boosts"), hoverText: BrowserLocalization.text("Manage"), colors: colors, onHeaderClick: actions.manageBoosts)
             for (i, b) in boosts.enumerated() {
                 let row = SiteSettingRow(symbol: BoostGlyph.symbol, title: b.name, subtitle: b.enabled ? BrowserLocalization.text("Enabled") : BrowserLocalization.text("Disabled"), active: b.enabled,
                                          colors: colors, action: { [actions] in actions.toggleBoost(b.id) },
@@ -258,14 +258,18 @@ final class SiteControlCenterView: NSView {
         // WebKit pages block with the same lists (WebKitContentBlocking), so the switch is on both engines.
         if let host = AppSettings.filterHost(url) {
             let active = store.settings.pausedFilterHosts?.contains(host) != true
-            rowsSpec.insert(("shield.fill", "Ad Blocking", active ? "On" : BrowserLocalization.text("Off · Reload page"),
+            rowsSpec.insert(("shield.fill", BrowserLocalization.text("Ad Blocking"), active ? BrowserLocalization.text("On") : BrowserLocalization.text("Off · Reload page"),
                              active, { store.settings.toggleFilters(on: host) }), at: 1)
         }
-        // Dark websites on (#1452, asked on Discord, not in Arc): whether this site is drawn dark, or kept light as the
-        // site draws it. Settings ▸ General ▸ Pages lists the sites kept light. WebKit pages aren't darkened.
-        if store.settings.darkenWebsites, protectedMedia == nil, AppSettings.filterHost(url) != nil {
-            let dark = !store.settings.keepsLight(url: url)
-            rowsSpec.append(("moon.fill", "Dark Website", dark ? "On" : "Off", dark, { store.settings.toggleDarkWebsite(url: url) }))
+        // Adaptive Dark Mode / Dark websites (#1452): whether this site is drawn dark or kept light.
+        // Shown in dark mode on non-WebKit http(s) pages (even when global Dark websites is off if the
+        // engine supports per-WebContents adaptive dark mode, so sites can opt in with one click).
+        let pagesDark = store.settings.websiteAppearance.pagesDark(macDark: SystemAppearance.shared.macOSDark)
+        let showsDarkWebsiteRow = protectedMedia == nil && AppSettings.filterHost(url) != nil
+            && (store.settings.darkenWebsites || (pagesDark && DarkWebsitesSetting.engineSupportsAdaptiveDark))
+        if showsDarkWebsiteRow {
+            let dark = store.settings.darkensSite(url: url)
+            rowsSpec.append(("moon.fill", "Dark Website", dark ? "On" : "Off", dark, { store.settings.toggleAdaptiveDarkWebsite(url: url) }))
         }
         // A page that plays DRM, or one in WebKit: which engine plays this site, or for a mixed
         // site (YouTube) its protected videos or just this one (docs/protected-media.md).

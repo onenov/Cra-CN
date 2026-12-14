@@ -30,6 +30,8 @@ final class LittleWindowState {
     /// The profile the page loads in (nil = Default). Arc's LittleBrowser.State.profile: set
     /// when the window opens and kept, whichever space "Open in" names later (#172).
     var profileID: UUID?
+    /// The tab container the page loads in (#1535): its tab's, or its opener's; nil for none.
+    var containerID: UUID?
     var popupOpen = false
     /// Pointer hover, tracked by AppKit (SwiftUI's onHover sleeps while the
     /// Chrome page window, a child, is the key window).
@@ -427,7 +429,7 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
                 self?.commandBarCraCameBack()
             }
         }
-        commandBar.onNoticeSettings = { [weak self] in self?.app.showSettingsWindow(on: .profiles) }
+        commandBar.onNoticeSettings = { [weak self] in self?.app.showSettingsWindow(on: SettingsPlace(.profiles)) }
         commandBar.onNoticeLearnMore = { [weak self] in self?.app.openInNormalWindow(MainWindowController.privacyPage) }
 
         // The page's sign-ins (#172). Arc's Little Arc takes the profile of the space it opens into
@@ -436,8 +438,14 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
         // hosts a popup in its opener's profile. nil is the Default profile.
         if let opener {
             state.profileID = app.store.profileID(path: opener.profilePath)
+            // A container tab's pop-up is in its folder (#1535); the chip names the tab's profile.
+            if let c = app.store.tabContainers.first(where: { app.store.containerPath($0) == opener.profilePath }) {
+                state.containerID = c.id
+                state.profileID = fromTab.flatMap { app.store.profileID(item: $0) }
+            }
         } else if let fromTab, app.store.item(fromTab) != nil {
             state.profileID = app.store.profileID(item: fromTab)
+            state.containerID = app.store.container(ofItem: fromTab)?.id
         } else {
             let sid = state.targetSpaceID
             state.profileID = app.store.isIncognito(space: sid) ? nil : app.store.profile(app.store.space(sid)?.profileID)?.id
@@ -449,7 +457,8 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
         }
         // Chromium, or WebKit for a DRM service; a popup host takes its opener's engine.
         // Incognito: the off-the-record profile of the tab's, as the incognito window's own pages (#907).
-        let profilePath = isIncognito ? fromTab.flatMap { app.store.profilePath(item: $0) } : app.store.profilePath(profile: state.profileID)
+        let profilePath = isIncognito ? fromTab.flatMap { app.store.profilePath(item: $0) }
+            : app.store.container(state.containerID).map(app.store.containerPath) ?? app.store.profilePath(profile: state.profileID)
         let b = PageEngines.makeBrowser(frame: shell.page.bounds, url: url.map { $0.isEmpty ? "about:blank" : $0 }, delegate: self,
                                         incognito: isIncognito, profilePath: profilePath, opener: opener)
         attach(b)
@@ -734,8 +743,7 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
             ctx.duration = LittleCard.fadeDuration
             window.animator().alphaValue = 0
         } completionHandler: { [weak self] in
-            guard let self else { return }
-            self.closeWindow()
+            MainActor.assumeIsolated { self?.closeWindow() }
         }
     }
 
@@ -882,7 +890,8 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
         // Held: closing this window can make another browser window key, which changes app.main.
         let target = alternate ?? app.useNormalWindow(forSpace: sid)
         store.activeWindowID = target.windowID
-        let tab = store.createTab(url: b.currentURL, title: b.currentTitle, in: sid, select: true, window: target.windowID)
+        let tab = store.createTab(url: b.currentURL, title: b.currentTitle, in: sid, select: true, window: target.windowID,
+                                  container: state.containerID)
         if let favicon, let key = FaviconKey.key(for: b.currentURL) { app.favicons.store(favicon, forKey: key, persist: !isIncognito) }
         movedToTab = true
         movePage(b, to: tab.id, in: target)
@@ -895,9 +904,15 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
         promoted = true
         endDevTools(of: page)
         browser = nil
+        let fullscreen = pageFullscreen
         destination.browsers.adopt(page, for: tab)
         ExtensionActions.shared.watchVideoFrames(in: page)
         window?.close()
+        // Chromium says only when the page's full screen changes, so a page that comes full screen is the new
+        // window's to take full screen, once it shows the tab; or Esc had nothing to leave (#1642).
+        if fullscreen {
+            DispatchQueue.main.async { [weak destination] in destination?.browsers.browser(page, didChangeFullscreen: true) }
+        }
     }
 
     // MARK: Find in page (#577)
@@ -932,6 +947,13 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
         guard let window else { return }
         pageFullscreen = fullscreen
         if !fullscreen { keyboardLockEscape.reset() }
+        // A Peek is a card over its browser window and can't be full screen itself: the page leaves it for a Today
+        // tab, as Expand does, and the window takes it full screen as any tab's (#1642: it was held in the card).
+        // After Chromium's call returns: the page moves to another window.
+        if isPeek {
+            if fullscreen { DispatchQueue.main.async { [weak self] in self?.promote(to: nil) } }
+            return
+        }
         syncFloatingBar()
         // Only a full-screen-primary window gets a full-screen Space of its own (#277: not while it opens).
         if fullscreen, !isPeek {
