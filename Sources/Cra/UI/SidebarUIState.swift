@@ -284,7 +284,7 @@ extension SidebarUIState {
     /// ⌘-click toggles a tab, ⇧-click adds the run of rows from the anchor.
     /// The open tab counts as picked when a selection starts (Finder-style).
     func pick(_ id: UUID, range: Bool, in store: SidebarStore) {
-        let order = store.listedTabIDs(in: store.focusedSpaceID(window: windowID))
+        let order = store.listedTabIDs(in: store.focusedSpaceID(window: windowID), window: windowID)
         let open = store.selectedTabID(window: windowID)
         if multiSelection.isEmpty, let open, order.contains(open) { multiSelection = [open] }
         if range, let a = order.firstIndex(of: selectionAnchor ?? open ?? id), let b = order.firstIndex(of: id) {
@@ -301,7 +301,7 @@ extension SidebarUIState {
     func group(for id: UUID, in store: SidebarStore) -> [UUID] {
         guard multiSelection.count > 1, multiSelection.contains(id) else { return [id] }
         let space = store.spaceID(ofItem: id) ?? store.focusedSpaceID(window: windowID)
-        return store.listedTabIDs(in: space).filter { multiSelection.contains($0) }
+        return store.listedTabIDs(in: space, window: windowID).filter { multiSelection.contains($0) }
     }
 
     func clearPicks(anchor: UUID? = nil) {
@@ -450,6 +450,9 @@ final class SidebarActions {
     /// first, so the action and the Site Control Center describe its page (GitHub #178).
     var paneRunExtension: (UUID, String) -> Void = { _, _ in }
     var paneExtensionsMenu: (UUID) -> Void = { _ in }
+    /// The developer bar's address edited in place changed: the suggestions panel over the bar takes the text, its caret
+    /// where it was (Arc, #1736).
+    var editDeveloperAddress: (String, Int) -> Void = { _, _ in }
     /// The developer bar's address field: a typed URL or search, in the selected tab.
     var loadTyped: (String) -> Void = { _ in }
     /// The sidebar URL field edited in place (#344): Return with what was typed, in the selected

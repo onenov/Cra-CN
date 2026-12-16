@@ -24,6 +24,17 @@ extension AppDelegate {
             CraLog.note("active window \(label): w\(mainWindows.firstIndex { $0.windowID == store.activeWindowID }.map(String.init) ?? "-")")
             return true
         }
+        // elsewhereCard=<label> (Discord, Abid): each browser window's "Open in another window" cards, "elsewhere card <label>:
+        // w0 cards=n=one | w1 cards=-". `&here=<n>` first presses Show Here in window n, as a click on the button does.
+        if let label = dict["elsewhereCard"] {
+            if let n = dict["here"].flatMap(Int.init), mainWindows.indices.contains(n) { mainWindows[n].showPageHere() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+                guard let self else { return }
+                let line = self.mainWindows.enumerated().map { i, w in "w\(i) \(w.debugElsewhereCards)" }.joined(separator: " | ")
+                CraLog.note("elsewhere card \(label): \(line)")
+            }
+            return true
+        }
         if let label = dict["pagesElsewhere"] {
             let line = mainWindows.enumerated().map { i, w in "w\(i) \(w.debugPagesElsewhere)" }.joined(separator: " | ")
             CraLog.note("pages elsewhere \(label): \(line)")
@@ -381,6 +392,23 @@ extension AppDelegate {
             for rt in main.browsers.runtimes.values { (rt.browser as? WebKitBrowser)?.debugPressPictureInPictureBackToTab() }
             return true
         }
+        // nowPlayingHits=<label>: what a click on the front island's artwork, title, artist, times and bottom edge lands on,
+        // "island hits <label>: cover=NowPlayingCoverView title=card artist=card times=card edge=card moves=0" when the card
+        // takes every click its controls don't (#1657). nowPlayingClick=<spot>: a click on one of those spots through the
+        // event queue, as clickAt's.
+        if let label = dict["nowPlayingHits"] {
+            CraLog.note("island hits \(label): \((main.shell.sidebarHost as? SidebarView)?.debugIslandHits ?? "none")")
+            return true
+        }
+        if let spot = dict["nowPlayingClick"] {
+            guard let sidebar = main.shell.sidebarHost as? SidebarView, let w = sidebar.window, let p = sidebar.debugIslandSpot(spot) else {
+                CraLog.note("island click \(spot): no island")
+                return true
+            }
+            CraLog.note("island click \(spot) at \(Int(p.x)),\(Int(p.y))")
+            TestGesture.click(at: p, in: w)
+            return true
+        }
         // The sidebar player without the pointer: play/pause/next/previous/pip on the newest
         // card ("state" only logs), then its cards: "Cra nowPlaying[<label>] <host> playing=… prev=… next=… video=… pip=…".
         if let op = dict["nowPlaying"], let np = main.browsers.nowPlaying {
@@ -703,8 +731,11 @@ extension AppDelegate {
         }
         // rowLook=<id>&label=<label> (#831): "row look <label>: fill=<selected|hover|clear|box|other> lifted=<0|1>
         // panel=<floating|docked>", what that item's sidebar row draws now, or "none" where no row shows it.
+        // corner=1 also reports the fill layer's corner in points.
         if let r = dict["rowLook"] {
-            let look = UUID(uuidString: r).flatMap { SpaceListView.debugRowLook($0, ui: main.sidebarUI) }
+            let look = UUID(uuidString: r).flatMap {
+                SpaceListView.debugRowLook($0, ui: main.sidebarUI, includeFillCorner: dict["corner"] == "1")
+            }
             CraLog.note("row look \(dict["label"] ?? r): \(look ?? "none")")
             return true
         }
@@ -912,6 +943,20 @@ extension AppDelegate {
                 CraLog.note("dev extensions \(label):\(did) symbol=\(bar?.debugExtensionsSymbol ?? "no bar") "
                     + "popover=\(main?.developerExtensions.debugReadout ?? "-") barPins=\(pins.isEmpty ? "none" : pins)")
             }
+            return true
+        }
+        // developerBar=<label>: the focused pane's developer bar: its glyph, the hover it shows with the pointer on it, the
+        // URL's font size and its tooltip (#1731).
+        if let label = dict["developerBar"] {
+            let bar = main.shell.focusedCard?.toolbarHost as? PaneToolbarView
+            CraLog.note("developer bar \(label): \(bar?.debugDeveloperBar() ?? "no bar")")
+            return true
+        }
+        // devHeader=<label>: a Developer Mode site's title row in the sidebar, ← → ↻ ⌄ as x,width,height from the sidebar's
+        // left edge, and whether the ⌄ shows its hover fill (#1730).
+        if let label = dict["devHeader"] {
+            let sidebar = main.shell.sidebarHost as? SidebarView
+            CraLog.note("dev header \(label): \(sidebar?.debugDevHeader ?? "no sidebar")")
             return true
         }
         if let label = dict["developerGlyph"] {

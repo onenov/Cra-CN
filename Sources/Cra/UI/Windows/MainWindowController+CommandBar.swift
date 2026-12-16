@@ -64,6 +64,9 @@ extension MainWindowController {
         // On the home page the bar opens on its box (CraCore HomePage), except from the sidebar's address, and except ⌘T from
         // a folder's + row: Arc's bar over it (the page's own box and keys still open its search).
         let arcBarOverPage = mode == .newTab && !homeSearchFromPage && newTab == .bar
+        // A window just shown (an incognito or Blank Window with Home Page) asks for the bar before its page is laid out:
+        // the box has no frame yet, and Arc's bar floated over the page (Victor, 15 Dec 2026). Lay it out first.
+        if homeShown, homePage.boxOnScreen == nil { window.contentView?.layoutSubtreeIfNeeded() }
         commandBarOnHome = homeShown && !fromSidebarAddress && !commandBarOverDeveloperBar && homePage.boxOnScreen != nil && !arcBarOverPage
         // One presentation at a time. The panel takes over from the page's own search when that is open: left open, the
         // panel's close went to it and the panel stayed on screen over the page that loaded (Victor, 11 Dec 2026; scenario
@@ -71,6 +74,7 @@ extension MainWindowController {
         // then ⌘T or ⌘L): the panel goes.
         if !commandBarOnHome, homePage.searching { homePage.endSearch() }
         if commandBarOnHome, commandPanel?.isVisible == true { orderOutCommandPanel() }
+        if commandBarOnHome { homeSearchWaits = false }
         commandBar.developer = commandBarOverDeveloperBar ? devBar.map {
             CommandBarDeveloperInput(glyphCenterX: $0.glyphCenterX - $0.bar.minX, textX: $0.textX - $0.bar.minX, glyph: $0.glyph,
                                      glyphTint: $0.tint, topRadius: $0.cardRadius, inputHeight: $0.bar.height, font: $0.font)
@@ -171,6 +175,11 @@ extension MainWindowController {
 
     func hideCommandPanel() {
         defer { homeBarClosed(escaped: commandBar.closingByEscape, typed: commandBar.query) }
+        // Over the developer bar: a click into the page leaves what was typed on the bar, as Arc's does (#1736).
+        if commandBarOverDeveloperBar, let bar = shell.focusedCard?.toolbarHost as? PaneToolbarView {
+            let ending: DeveloperAddressEdit.Ending = commandBar.closing == .pick ? .commit : commandBar.closingByEscape ? .cancel : .blur
+            bar.developerPanelClosed(ending, text: commandBar.query)
+        }
         sidebarUI.newTabPlaceholderActive = false
         if homePage.searching {
             homePage.endSearch()
@@ -202,7 +211,16 @@ extension MainWindowController {
     /// below the other app's windows rather than floating over them.
     private func commandBarWaitsForCra() {
         if NSApp.isActive { commandPanel.makeKeyAndOrderFront(nil); return }
-        commandPanel.level = .normal
+        commandPanel.waitsBehindOtherApps(over: window)
+    }
+
+    /// Cra stopped being the active app with the bar open: it waits under the app now in front (#551), whatever became
+    /// of its keys. Waiting hung on the panel losing them, and at times it didn't, or took them back as Cra left (the
+    /// 0.6 s grace after ⌘T): the bar stayed floating over the other app (Discord, nyx).
+    func commandBarCraLeft() {
+        guard commandBar.isOpen, let panel = commandPanel, panel.isVisible, panel.level != .normal else { return }
+        CraLog.note("command bar: Cra left with the bar open; it waits for Cra")
+        panel.waitsBehindOtherApps(over: window)
     }
 
     /// Cra is in front again: the bar that waited takes the keys back. A click that brought Cra back
@@ -324,7 +342,7 @@ extension MainWindowController {
             if let ext = ExtensionCommand.extensionID(commandID: id) {
                 store.recordCommandUse(id)
                 CraLog.note("command bar: extension \(ext) runs its action")
-                runExtensionAction(ext, shownBefore: popupUnderCommandBar)
+                runExtensionAction(ext, shownBefore: popupUnderCommandBar, withoutButton: true)
             } else {
                 app.perform(id)
             }
@@ -334,8 +352,8 @@ extension MainWindowController {
             if let t = selectedTabID { store.moveTabAndFollow(t, toSpace: id, window: windowID) }
         case .revealFolder(let id):
             guard store.spaceID(ofItem: id) == focusedSpaceID else { return }
-            store.revealInSidebar(id)
-            store.setExpanded(id, true)
+            store.revealInSidebar(id, window: windowID)
+            store.setExpanded(id, true, window: windowID)
             if sidebarUI.libraryPage != nil { closeLibrary() }
             if !sidebarVisible { toggleSidebar() }
             sidebarUI.keyboardFocusID = id

@@ -208,6 +208,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         // Saved page histories of tabs that are gone, other than the latest closed (PageHistory, #273).
         PageHistoryStore.shared.prune(keeping: PageHistory.kept(
             sidebarTabs: Set(store.allTabs().map(\.id)), archive: store.archive.map(\.id)))
+        // Home page pictures (#1684) that no space keeps any more.
+        HomeBackgroundFiles.removeUnused(spaces: Array(store.spaces.values))
         // Arc's "When opening Arc, restore windows from previous session", off: one window comes back.
         if !store.settings.restoreWindows { store.keepOnlyActiveWindow() }
         // Settings ▸ Advanced "When opening Cra, start on a new tab": the window in front opens on
@@ -236,7 +238,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                     boosts.map(\.js).filter { !$0.isEmpty }.joined(separator: ";\n"),
                     boosts.compactMap(\.tint?.engineString).last)
         }
-        BoostStore.changed = { [weak self] host in for m in self?.mainWindows ?? [] { m.browsers.reapplyBoosts(host: host) } }
+        BoostStore.changed = { [weak self] host in
+            for m in self?.mainWindows ?? [] { m.browsers.reapplyBoosts(host: host) }
+            for l in self?.littleWindows ?? [] { l.reapplyBoost(host: host) }
+        }
         // A window quit in full screen goes back there before it is on screen, as ⌘N's new window does (#1318). Shown
         // windowed first, it got a Space of its own on macOS 27 that the entry then left behind: a black "Cra" in Mission
         // Control for each such window, every launch (#1467).
@@ -250,8 +255,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             isOnboarding = true
             main.showImport(firstRun: true)
         } else {
-            // The window in use last comes up in front.
-            for w in mainWindows.reversed() { w.showWindow(nil) }
+            // The window in use last comes up in front; a background test copy orders straight to the back
+            // in front-to-back order so the first window stays above the rest without flashing over other apps.
+            for step in TestScreen.launchPresentation(windowCount: mainWindows.count, background: HitchMonitor.background) {
+                mainWindows[step.index].showWindow(step.presentation)
+            }
             for w in mainWindows { w.enterSavedFullScreen() }
             loadPinnedTabsAtLaunch()
             // As ⌘T: the command bar makes the new tab, Esc leaves the window empty.
@@ -280,10 +288,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         store.attributeHistoryProfiles()
         // A restart into an update while the user was away leaves the front app alone, and a Cra an agent's bridge
         // opened stays hidden (MCPAgentLaunch.activatesAtLaunch, #1570).
-        if HitchMonitor.background {
-            // Measured behind whatever is in front; still on screen, so pages keep drawing.
-            for w in mainWindows { w.window?.orderBack(nil) }
-        }
         if MCPAgentLaunch.activatesAtLaunch(environment: ProcessInfo.processInfo.environment, measured: HitchMonitor.background,
                                             autoUpdate: SoftwareUpdater.shared.launchedByAutoUpdate) {
             NSApp.activate(ignoringOtherApps: true)
@@ -358,7 +362,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 switch ExtensionTabWindow.place(offTheRecord: profile == nil, openerWindow: openerWindow.map { ($0.windowID, $0.isIncognito) },
                                                 incognitoWindows: incognito.map(\.windowID)) {
                 case .normal:
-                    opened = self.openExtensionPage(url, window: self.useNormalWindow().windowID, profile: profile, select: !background)
+                    let window = self.useNormalWindow()
+                    // From a container's tab (1Password's open-and-fill on it): the page opens in that container, a tab
+                    // of its own that loads it in the container's folder. Chrome's page, made in the space's profile with
+                    // its sign-ins, goes (TabContainerRule.forExtensionTab).
+                    let inUse = self.store.selectedTabID(window: window.windowID).map {
+                        (container: self.store.container(ofItem: $0)?.id, profile: self.store.profileDirectoryName(item: $0))
+                    }
+                    if let container = TabContainerRule.forExtensionTab(extensionProfile: profile, inUse: inUse, in: self.store.tabContainers) {
+                        let tab = self.store.createTab(url: url, select: !background, window: window.windowID, container: container)
+                        // An extension running in the container itself made the page in its folder: the tab keeps it, and
+                        // the extension its tab id (#292). One of the space's profile made it there: it goes, and the tab
+                        // loads the address in the container.
+                        if self.store.container(container)?.directoryName == profile {
+                            CraLog.note("extension tab in a container: stays in it")
+                            opened = (tab.id, window.windowID)
+                        } else {
+                            CraLog.note("extension tab from a container's tab: opens in the container")
+                            if !background {
+                                window.browsers.show(tab.id, focus: true)
+                                window.showWindow(nil)
+                            }
+                            return nil
+                        }
+                    } else {
+                        opened = self.openExtensionPage(url, window: window.windowID, profile: profile, select: !background)
+                    }
                 case .incognito(let id):
                     CraLog.note("extension tab off the record: its incognito window")
                     opened = (self.store.createTab(url: url, select: !background, window: id).id, id)
@@ -454,6 +483,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
         BlockLists.shared.hidingChanged = { [weak self] in
             for window in self?.mainWindows ?? [] { window.browsers.refreshElementHiding() }
+            for little in self?.littleWindows ?? [] { little.refreshElementHiding() }
         }
         observeChanges(of: { [store] in store.settings.activePersonalFilters }) {
             BlockLists.shared.setPersonal($0)
@@ -488,6 +518,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         // …and its sites kept light (#1452): the open pages on them take the stylesheet or lose it.
         observeChanges(of: { [store] in [store.settings.darkenWebsites ? "on" : "off"] + (store.settings.lightWebsites ?? []).map(\.host) }) { [weak self] _ in
             for window in self?.mainWindows ?? [] { window.browsers.refreshKeptLight() }
+            for little in self?.littleWindows ?? [] { little.refreshKeptLight() }
         }
         // Chromium's Mode in chrome://settings/appearance is the same setting, saved as Cra's so the
         // next launch keeps it (#630).
@@ -614,6 +645,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         audioServiceBeforeSleep = nil
         for w in mainWindows { w.browsers.systemDidWake() }
         sleepIdleTabs()
+        MCPServer.shared.expireDueSessions()
     }
 
     /// Settings ▸ Tabs ▸ Tab Cleanup, read every minute so a change counts from the next pass.
@@ -1108,6 +1140,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             EaselShare.offer(url, over: main.window, from: "another app")
             return
         }
+        // A page in a named tab container (`ext+container:`, the Firefox extension's format, #1716): asked about first.
+        if ContainerLink.isLink(url) {
+            let normal = useNormalWindow()
+            normal.showWindow(nil)
+            if !HitchMonitor.background { NSApp.activate(ignoringOtherApps: true) }
+            ContainerLinkOpen.offer(url, over: normal.window, from: "another app")
+            return
+        }
         if let u = URL(string: url), u.scheme?.lowercased() == "cra" {
             if Self.isUserFacing(u) || UserDefaults.standard.bool(forKey: "scriptingURLs") {
                 handleInternalURL(u)
@@ -1397,6 +1437,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         return main
     }
 
+    /// Settings ▸ Containers ▸ Clear Data… (#1535): Chrome's Delete browsing data in a new tab in that container, in a
+    /// normal window, as Clear Browsing Data opens it for the space's profile. The tab's row shows the container's colour.
+    func openContainerClearData(_ id: UUID) {
+        let normal = useNormalWindow()
+        _ = store.createTab(url: TabContainerRule.clearDataPage, select: true, container: id)
+        normal.showWindow(nil)
+    }
+
     /// The normal window a page sent to `spaceID` opens in (SpaceWindow): one already showing
     /// the space, else the one in use last, which then switches to it.
     @discardableResult
@@ -1448,16 +1496,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
 
     /// `then` runs once the window is in full screen with `inFullScreen`, else once it is shown.
+    /// The window number of the browser window nearest the front, for a background test copy's new window.
+    private func frontmostBrowserWindowNumber() -> Int? {
+        let existing = Set(mainWindows.compactMap(\.window))
+        return NSApp.orderedWindows.first(where: { existing.contains($0) && $0.isVisible })?.windowNumber
+            ?? mainWindows.compactMap(\.window).first(where: \.isVisible)?.windowNumber
+    }
+
     @discardableResult
     private func showNewWindow(_ session: WindowSession, inFullScreen: Bool = false,
                                then: ((MainWindowController) -> Void)? = nil) -> MainWindowController {
+        // A background test copy (CRA_TEST_BACKGROUND) opens the window just above its frontmost sibling; only it needs
+        // to know which that is.
+        let existingFrontmost = HitchMonitor.background ? frontmostBrowserWindowNumber() : nil
         let c = MainWindowController(app: self, session: session)
         mainWindows.append(c)
         store.activeWindowID = c.windowID
         if inFullScreen {
             c.showInFullScreen(then: then.map { then in { [weak c] in if let c { then(c) } } })
         } else {
-            c.showWindow(nil)
+            c.showWindow(TestScreen.newWindowPresentation(background: HitchMonitor.background,
+                                                          existingFrontmostWindowNumber: existingFrontmost))
         }
         // A background test instance (CRA_TEST_BACKGROUND) never comes to the front.
         if !HitchMonitor.background { NSApp.activate(ignoringOtherApps: true) }
@@ -1582,16 +1641,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
 
     /// Creates a little window without showing it (`url` nil = popup host).
-    func makeLittleWindow(url: String?, opener: CraBrowser? = nil, space: UUID? = nil) -> LittleWindowController {
+    func makeLittleWindow(url: String?, opener: CraBrowser? = nil, space: UUID? = nil, fromTab: UUID? = nil) -> LittleWindowController {
         leaveMenuBarForWindow()
-        let w = LittleWindowController(app: self, url: url, opener: opener, space: space)
+        let w = LittleWindowController(app: self, url: url, opener: opener, fromTab: fromTab, space: space)
         littleWindows.append(w)
         return w
     }
 
+    func makeHandoffLittleWindow(adopting browser: CraBrowser, handoff: AgentHandoffSession, space: UUID? = nil) -> LittleWindowController {
+        let w = LittleWindowController(app: self, url: nil, space: space, adopting: browser, handoff: handoff)
+        littleWindows.append(w)
+        return w
+    }
+
+    /// `fromTab`: the tab a link came from, whose profile and container the window takes (a container's ⌥⌘-click, #1751).
     @discardableResult
     func openLittleWindow(url: String, activate: Bool = true, opener: CraBrowser? = nil, space: UUID? = nil,
-                          fromOtherApp: Bool = false) -> LittleWindowController {
+                          fromOtherApp: Bool = false, fromTab: UUID? = nil) -> LittleWindowController {
         // The browser windows stay where they were (#607): for a link, where they were before Cra came forward for it.
         // They go back at once, before the Little Window is made, and again as it comes up.
         var behind = BrowserWindowsBehind.none
@@ -1600,7 +1666,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             behind = BrowserWindowsBehind(mainWindows.compactMap(\.window), stack: before ?? StackedWindow.onScreen())
             behind.putBack(clickedIfKey: false)
         }
-        let w = makeLittleWindow(url: url, opener: opener, space: space)
+        let w = makeLittleWindow(url: url, opener: opener, space: space, fromTab: fromTab)
         // Opened over another app (a link from it, the shortcut pressed in it): it goes back there (#430).
         if activate {
             w.focusReturn = LittleWindowReturn(app: frontmostApps.returnApp(at: store.clock.now))
@@ -1651,7 +1717,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         let open = Set(littleWindows.map(ObjectIdentifier.init))
         littleWindowLastUsed = littleWindowLastUsed.filter { open.contains($0.key) }
         // A Peek belongs to its tab; only Little Windows of their own are archived (Arc).
-        for w in littleWindows where !w.isPeek {
+        for w in littleWindows where !w.isPeek && !w.isHandoff {
             let id = ObjectIdentifier(w), isKey = w.window?.isKeyWindow == true
             if isKey || littleWindowLastUsed[id] == nil { littleWindowLastUsed[id] = now; continue }
             if rule.expired(lastUsed: littleWindowLastUsed[id]!, now: now, isKey: isKey) {
@@ -1867,7 +1933,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             return state.enabled
         }
         switch item.representedObject as? String {
-        case "collapsePinned": return !main.isStandalone
+        // Not while the space's header is hidden: the pinned tabs show then (#1715).
+        case "collapsePinned": return !main.isStandalone && store.canCollapsePinned(main.focusedSpaceID)
         // A Little Window in front answers for itself (#333).
         case "stayOnTop": item.state = (keyLittleWindow?.staysOnTop ?? main.staysOnTop) ? .on : .off
         case "allowAppleEventsJavaScript": item.state = store.settings.allowAppleEventsJavaScript ? .on : .off
@@ -2206,7 +2273,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             return sent
         }
         CraLog.note("extension command \(binding.extensionID.prefix(8)): opens its popup")
-        main.runExtensionAction(binding.extensionID)
+        main.runExtensionAction(binding.extensionID, withoutButton: true)
         return true
     }
 
@@ -2496,8 +2563,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 if let group = store.newGroup(inSpace: store.focusedSpace.id) { main.sidebarUI.renamingID = group } else { NSSound.beep() }
                 break
             }
-            let f = store.createFolder(named: "New Folder", in: store.focusedSpace.pinnedContainerID, index: 0)
-            main.sidebarUI.renamingID = f.id
+            // Arc's New Folder: an empty folder at the end of Pinned, its name ready to type (#1649).
+            if let f = store.newFolder(inSpace: store.focusedSpace.id) { main.sidebarUI.renamingID = f.id }
         case "newSpace": main.beginSpaceCreation()
         case "newProfile": if !main.isIncognito, let w = main.window { main.showNewProfileDialog(over: w) }
         case "share": main.shareSelectedPage()
@@ -2539,7 +2606,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             // Arc: "Copy the current tab's URL without trackers"; with tabs picked in the sidebar,
             // every picked tab's, one per line ("Copied item links", #322).
             let ids = CleanURL.tabsToCopy(picked: main.sidebarUI.multiSelection,
-                                          listed: store.listedTabIDs(in: main.focusedSpaceID), open: current)
+                                          listed: store.listedTabIDs(in: main.focusedSpaceID, window: main.windowID), open: current)
             let urls = ids.compactMap { store.item($0)?.tab?.url }
             if urls.count > 1 {
                 copy(CleanURL.links(urls))
@@ -2565,8 +2632,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         case "collapsePinned": if !main.isStandalone { store.togglePinnedCollapsed(main.focusedSpaceID) }
         case "revealTab": main.revealCurrentTab()
         case "resetSpaceTabs": main.resetAllPinnedTabs()
-        case "collapseAllFolders": store.setAllFoldersExpanded(false, inSpace: main.focusedSpaceID)
-        case "expandAllFolders": store.setAllFoldersExpanded(true, inSpace: main.focusedSpaceID)
+        case "collapseAllFolders": store.setAllFoldersExpanded(false, inSpace: main.focusedSpaceID, window: main.windowID)
+        case "expandAllFolders": store.setAllFoldersExpanded(true, inSpace: main.focusedSpaceID, window: main.windowID)
         case "openExtensions":
             // From the keyboard with ⌘ held: Arc's picker (#709). The command bar's Return and a click carry no ⌘.
             let held = NSApp.currentEvent.map { $0.type == .keyDown && $0.modifierFlags.contains(.command) } ?? false
@@ -2855,6 +2922,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                     window.showWindow(nil)
                 },
                 installCrx: { [weak self] url in self?.installCrx(url) },
+                clearContainerData: { [weak self] id in
+                    guard let self else { return }
+                    self.openContainerClearData(id)
+                    self.settingsWindow?.close()
+                },
                 exportDiagnostics: { [weak self] in self?.exportDiagnostics() },
                 newProfile: { [weak self] in
                     guard let self, let w = self.settingsWindow else { return }

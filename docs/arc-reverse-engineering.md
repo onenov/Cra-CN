@@ -53,6 +53,15 @@ Legend: [O] observed in shipped artifact or data file, [I] inference, [U] unknow
 ## Window state (StorableWindows.json)
 - [O] sidebarWidth 328, sidebarMode "anchored" (binary also has floating, hidden, collapsed), focusedSpaceID, lastFocusedSpaceID,
   expandedItems (folder expansion, per window), itemLastActiveDates, itemCreatedDates, splitViewState, windowContents.
+- [O 14 Dec 2026, Arc 1.177.0, offline copy, AX] Folders open and close per window (GitHub #1664). Tourr opened over AX
+  (AXDisclosing) in window 1, then File ▸ New Window: the new window lists Tourr open too, and both windows save
+  `expandedItems: [Tourr, {"expanded": {}}]`, so a new window copies the expansion of the window it came from. Closing
+  Tourr in the new window leaves it open in window 1; the new window saves `expandedItems: []`. The binary has
+  SharedWindowFeature/WindowData+Expansion.swift. Edits to expandedItems in the fake home's StorableWindows.json are
+  thrown away at launch (a new window id). [U] Whether a folder made in one window starts open in the others (Cra: open
+  in every window, as none has closed it). Cra: WindowSession.folders (FolderState), WindowPrefs.changeFolders(in:);
+  the top-level expandedFolders/collapsedTabGroups/peekedFolders stay, written as the window changed last, for builds
+  from before. Tests: WindowFoldersTests, StoreTests.foldersArePerWindow, scenario folder-per-window.
 
 ## Spaces
 - [O] SidebarDock = space switcher at the bottom (icons/emoji, tooltip), SidebarPagingContainer = horizontal paging between spaces,
@@ -117,6 +126,17 @@ Legend: [O] observed in shipped artifact or data file, [I] inference, [U] unknow
   what the user picked, i.e. it learns), typeTravelUsage (frequency + last 15 executions), siteEngagementScore,
   fuzzySearchConfidence, hotWords match %, title/url match % and position, recency, importance, customTitlePrefix boost,
   veryRecentTabOrDocumentBoost, derankCurrentItemURL, dedupByTitleAndHostList (figma, notion, github, zoom...).
+- [O] StorableCommandBarAdditionalRanking.json on disk (Dec 2026, a real profile's file, field names and types only, no
+  values kept): `{"version": 1, "dataByProfile": [profile, data, …]}`, the profile `{"default": true}` or
+  `{"custom": {"_0": {"directoryBasename": "Profile 2", …}}}` (an object keyed by name reads too). A profile's data:
+  `queriesToSelectedArchetype`, typed text → `{"archetype": {"type", "associatedValues"}, "selectedAt"}` in seconds
+  since 2001; `recentlySwitchedToTabs`, `[tabID, {"maxSize", "elements": [seconds…]}, …]`; `typeTravelUsage`. The
+  picked row is `associatedValues.associatedValue0`: its `type` is a `chromiumArchetype`'s subtype, its address
+  `url` (else its own `associatedValues.url`, else `originalURL`), and a `tab` adds Arc's `tabID`;
+  `searchWhatYouTyped` holds only `associatedValues.search`. Cra: CraCore ImportedCommandBarPicks (#1726) brings the
+  `topDomain`, `chromiumHistory`, `chromiumNavigate*` and `tab` picks with a web address into commandbar.json's
+  queriesToSelected; searches, `recentlySwitchedToTabs` (Arc's tab ids) and `typeTravelUsage` (Arc's command keys)
+  stay behind.
 - [O] Type-travel triggers e.g. "Go to Sidebar Item 3" / "3. tab" / "3. item".
 - [U] Weights of the ranking model (a CoreML tensor, CommandBarRankingTensor) are not recoverable statically.
 - [O] Site Search (29 Oct, Little Arc driven by keys posted to its pid, 2x captures): Arc seeds 19 sites into
@@ -186,6 +206,9 @@ Legend: [O] observed in shipped artifact or data file, [I] inference, [U] unknow
   turns with the front panel and sits under the front shading. Arc's other fields there: `frontContainerLayer`,
   `frontPathLayer`, `_frontMaskLayer`, `frontShadingLayer`, `backLayer`, `_backMaskLayer`,
   `backShadingMaskLayer`, `backShadingLayer`, `_badgeLayer`, `_ellipsisLayer`.
+  The top edge of the front panel stays continuous through opening and closing (12 Dec recordings, 68 × 64 px
+  crops, checked frame by frame). Cra composites the tilted front in its own flat layer above the masked back
+  to keep the back from covering the stroke as the front tips.
 - [O] Folder glyph colours (4 Nov, offline Arc 1.171, 2x window captures in sRGB of the default dark theme, a
   dark gold and a light blue, folders opened over AX `AXDisclosing`): every panel is opaque and comes from the
   theme's primaryColorPalette. Back = midTone on every theme. Light themes: front tintedLight (#E4F2F8 exact),
@@ -2528,6 +2551,16 @@ Arc's popup this time, so geometry is not measured.
   `onWindowWillMove:`; autosave name `.browserExtensionWindowAutosaveFrame`).
   [I] The popup is a separate window under the toolbar that the user can drag; once moved, its frame is remembered.
   Every popup takes this path, whatever opened it (toolbar click, keyboard command, `chrome.action.openPopup()`).
+- [O, Arc 1.177.0, 15 Dec 2026, live, GitHub #1703] Where a popup opened by the extension's keyboard command (Ahrefs'
+  "Activate the extension", ⌃⌘S, posted to Arc's pid) opens: its titled window's top left is 40 pt right and 10 pt down
+  of the browser window's top left, over the sidebar (or over the toolbar with the sidebar hidden). Measured in a Blank
+  Window 1280 × 1084 at x 43 and, after Window ▸ Centre, at x 224: the popup (720 × 540 with its title bar) was at x 83
+  and x 264, y 10 under the window's top, both times; the same with View ▸ Hide Sidebar. Arc writes the frame to
+  `NSWindow Frame Optional("company.thebrowser.Browser").browserExtensionWindowAutosaveFrame` when it quits even when
+  nobody moved it; the measurement ran with that key removed first and put back after. [U] A popup from a toolbar or
+  sidebar button: the toolbar's extension buttons have no AX names, so it wasn't pressed. Cra
+  (`ExtensionPopupCorner`): the shortcut and ⌘T's "Extension:" row open the popup at that corner; a button still hangs
+  it under the button. Scenario `extension-popup-corner`.
 - [O] Windows an extension creates: ArcCore `createPopupBrowser:withDelegate:` / `didCreateNewBrowser:`,
   `ChromiumBrowser.browserType: BrowserType {normal, popup, pictureInPicture}` and `OpenDisposition.popup`. Popup-type
   browsers stay popups; Arc's tabs live in normal Chrome windows.
@@ -3572,6 +3605,20 @@ curves fitted per frame. "p" = Library reveal progress, 0 = space, 1 = Library o
 - [O] On the first space, fingers moving right (positive scrollingDeltaX) pull the Library in; on any other space
   the same gesture goes to the previous space. Fingers moving left inside the Library take it back out. Only over
   the sidebar (the page area was not tried).
+- [O, Arc 1.177.0, Victor's own Arc, 14 Dec 2026] Remeasured on every page (Media, Easels, Spaces, Boosts, Archived
+  Tabs, Downloads): a new window of his (1400 × 880 pt on the 120 Hz built-in display), synthetic HID swipes (a
+  `mayBegin` touch-down, then a `began` that already moves, then `changed` every 8 ms; Arc ignores a swipe without
+  the touch-down or with a still `began`), recorded per window with ScreenCaptureKit and tracked by matching a patch
+  (the page card's edge, the Filter button) frame by frame. Slow drags of 600 points: the reveal is travel / 836 on
+  every page (833–839, rms under 0.004), the 744 pt Spaces page (two spaces: the cards fit) included, so it sweeps
+  in at 0.89 pt a point where the others move 0.5. The sidebar width is base + (page − base) × p within 0.2 pt.
+  The settle is the critically damped ω 30.6 spring on every page: normalised, the frames read 0.90, 0.72, 0.53, 0.38,
+  0.27, 0.18, 0.12 … at 60 Hz, starting one frame after the lift. Pushed past the open Library the Library and the
+  page edge go on together by 185 × (1 − 1 / (0.08 × travel / 185 + 1)) pt (81 frames, rms 0.5 pt). Leaving the
+  Library on Boosts and swiping back in brings Media; every other page comes back as it was left. The space's
+  faded tab list shows through the Library (no clip at its edge), and its window buttons recede and fade with it
+  while the Library's ride its rail in from the window's edge. Cra: `LibrarySwipe.travelPerReveal`, `overshoot`,
+  `releaseSamples`, `LibraryPage.remembered`. Recordings and scripts: session 249647838424's scratchpad `arcm/`.
 - [O] Tracking is linear: the Library content slides in from the left as one piece (rail + list, full opacity),
   its offset = p × Library width, p ≈ px / 834 (so 0.50 pt per px for the 417 pt Library, ~1.2–1.3 pt per px for a
   1044 pt Spaces page; measured 1/834, 1/870, 1/808). A space-to-space swipe measured 0.49 pt per px (one take).
@@ -3646,6 +3693,9 @@ curves fitted per frame. "p" = Library reveal progress, 0 = space, 1 = Library o
 - [U] Whether the page column has a minimum when the window is narrower than 500 pt; the width rule once all
   cards fit on a wider display.
 - Frames: `arc/rec/b1.png` (1100 pt window), `arc/rec/b3-main.png` (theme editor), `arc/rec/t10.mov`, `t12.mov`.
+- [Cra, 14 Dec 2026] Victor asked for Arc's swipe 1:1 after all, on every page: Cra's Library now follows the
+  fingers at Arc's pace (836 points for the whole way), rubber-bands as Arc's and decides the release as Arc does.
+  What follows is the 1 Nov choice it replaces.
 - [Cra, 1 Nov 2026] Victor found Arc's half-speed, sidebar-widening drag "way too slow / laggy" and asked for the
   space swipe's animation instead. Cra's `LibrarySwipe` (CraCore) treats the Library as the page before the first
   space, its right edge 1:1 under the fingers, with the space swipe's rubber band, release rule (> 0.8 pages/s or
@@ -3777,6 +3827,24 @@ was frontmost, 1x region captures and 100 fps recordings; test tabs archived aft
   (JYSK space) it is dark with white text: 43/24/102 → 33/19/79, outline 26/15/62, i.e. the same hue at
   saturation 0.76, brightness 0.40 → 0.31 (outline 0.24); the light one is saturation 0.19 → 0.25, brightness
   0.89 → 0.85 (outline 0.61) in the theme's hue. Cra: ShinyToast.
+- [O static + O] Arc 1.177.0 (14 Dec 2026, #1531, objdump of the arm64 slice + `__swift5_fieldmd` + objc stub selectors,
+  then offline captures of Edit ▸ Copy URL's toast on 11 themes) draws the toast differently from the 1.171 numbers
+  above. ShinyToastView's pill: `RoundedRectangle(cornerRadius: 12, style: .continuous)`, padding 12 h / 10 v. Its colour
+  (ToastColors.swift): each of the theme's colours (`baseColors`, or a one-colour theme's colour) is converted to Display
+  P3 and moved in HSL (Arc's own getter and setter, standard HSL, not HSB): saturation +0.4 under 0.3, +0.2 under 0.7,
+  none under 0.1; lightness +0.3 (grey, s < 0.2) or +0.15 under 0.1, −0.05 under 0.45 or over 0.95, +0.1 under 0.8,
+  −0.25 from 0.8 to 0.95 (the constant is `#-0x4030000000000000`, 0xBFD0… = −0.25). The P3 components that come out are
+  kept and later read as sRGB (`colorWithRed:…`), and `averageColor` averages them channel by channel. That fill is drawn
+  at `.opacity(0.8)`; measured, the page under it shows lightened as by white at 30 % (origin not found). Over it a
+  top-to-bottom `LinearGradient`: black 0.2 → 0.4 when dark, white 0.4 → 0.2 when light, dark meaning the fill's P3 HSL
+  lightness < 0.45. A `strokeBorder` of black 0.3, one device pixel. Text: the fill blended 30 % toward black (dark) or
+  white (light), white when that is under 0.45: white on dark, black on light; semibold. A flag in the palette swaps the
+  fill for Arc's background view drawn with the moved colours (not followed). Measured against this model, top → bottom
+  over each page: #1A1A1A 28 → 22 (model 28 → 21), the reporter's capture 24 → 18.5 over 31 (24 → 18), the default dark
+  theme 47/21/88 → 35/17/67, #1E3A8A/#3B2A7A 39/41/106 → 30/32/81, the default light theme 202/176/215 → 186/153/202,
+  #C8CAFF, #FFE5E5, #F0D060, #9AD0F5, the yellow/green preset and #600000: every channel within 8/255, most within 4.
+  Very dark colours come out vivid (the default dark theme's near-black pair turns deep purple) and pale ones deeper.
+  ARCUI.BrightnessPalette (15 CIELAB tones) exists but its callers weren't found. Cra: CraCore ToastTones, ShinyToast.
 - [O static + live] Arc 1.173.1 (18 Nov 2026, issue #543): the toast isn't the command bar's own. A tab made in the
   background posts `Arc_ShowBackgroundTabAffordance` ("Invalid NSNotification for showing BackgroundTabAffordance"),
   which `BackgroundTabAffordanceController` (BackgroundTabAffordanceView.swift, `BackgroundTabNotificationContent`)
@@ -6191,7 +6259,8 @@ page and pressed with posted Return / ⇧⌘Return / ⌘Return, beacons to a loc
   target=_blank (selected), window.open('', '') from a click (selected, `window.opener` set), ⇧⌘-click (selected),
   ⌘-click (background). Going back to the page in between didn't restart the run. Cra (#1106):
   LinkTabPlacement.popupSlots puts a tab in front below its source after its earlier links whatever "Open background
-  tabs below the current tab" says; ⌘-click and middle click follow that setting (off by default, Victor's #532 call).
+  tabs below the current tab" says; ⌘-click and middle click follow that setting (on by default, as Arc has none; off by
+  default by Victor's #532 call before).
 - [O live] ⌘Q with a page holding a typed draft (beforeunload): "Leave site? Changes that you made may not be saved."
   Cancel / OK. Cancel kept Arc running; a second ⌘Q with no input in between asked again (beforeunload ran again),
   and Arc ▸ Quit Arc a third time too; OK quit. Cra (#1090): the quit keeps Chrome's DevTools pipe and asks again.
@@ -6227,3 +6296,70 @@ available), opened in a Little Arc window and the field clicked with the real po
   from another device", with the popup's arrow at the click. Arc does not hide it. On Victor's Arc, 1Password takes the
   request over and shows its own bar instead, so that Arc shows no Chrome entry: the extension's doing, not Arc's.
   Cra: keeps Chrome's entry (docs/release-checklist.md, #1435).
+
+## Sidebar hover fades (Arc 1.177.0, 15 Dec 2026)
+
+Measured the rendered pixels of the sidebar on a 2x display at 120 Hz, with the pointer
+entering and leaving each control and crossing directly between Favorites. For the Library,
+the sample stays below the animated glyph so its glow doesn't enter the fill measurement.
+
+- The address field, its buttons, and unselected Favorites ease out on entry and exit.
+- Sidebar, Back, Forward, Reload, Library and plus have a slower start. The Library
+  glyph has its own motion above the fill.
+- A normal-width Space cell's fill and the inactive icon's ink fade together. Switching
+  Spaces by swiping is a separate interaction.
+- A separate timing check puts the hover transition at about 150 ms across these controls,
+  including the Space icons. The captures show how the easing differs between controls.
+- Cra uses Core Animation's presentation values when a hover reverses while still fading.
+  The address buttons give up their hit area on exit and finish fading in the old position.
+  Reduce Motion applies the new state immediately.
+
+## Sidebar corner curves (Arc 1.177.0, 15 Dec 2026)
+
+- [O code] The arm64 slice sets a 12 pt continuous corner on the address field
+  (`CommandBarPlaceholderView`), each favorite tile (`AppTrayItemBackgroundView`), and
+  the ordinary tab selection fill (`CellSelectionStateView`). The tile sets its own
+  corner independently of the grid. The 2x captures cover three favorites in one row
+  and nine over three rows.
+- [O code] The folder header (`ListHeaderCellView`) owns a `CellSelectionStateView`, and the split row inherits
+  one from `SelectableCellView`. In 2x captures, the folder's outer hover outline matches the 36 pt tab fill.
+  Cra uses `TabSize.tabFillCorner` on all three outer fills. The inner pane highlights use a separate corner rule.
+- [O code] The Space dock hover layer (`SidebarDockItemView`) uses a 6 pt continuous corner.
+- [O capture] The Sidebar toggle, Library and plus have 6 pt continuous hover corners.
+  Their 2x outlines were compared with Core Animation's circular and continuous curves
+  rendered at the same scale. The Library's upper-left corner was measured clear of the
+  glyph's glow and tooltip.
+- [I] Back, Forward and Reload use the same `TranslucentButton` component as the Sidebar
+  toggle in `BrowserNavigationButtons`. The three navigation buttons were not measured
+  individually in the hover captures.
+- Cra uses 12 pt on the address field, favorites and the default 36 pt tab fill, and 6 pt
+  on the header and dock controls. Cra scales the tab fill's radius with its custom
+  tab heights.
+
+## Folder expansion timing (Arc 1.177.0, 15 Dec 2026)
+
+- [M] Tracked the row beneath a folder in 2x, 120 Hz captures of ordinary pinned folders with 4, 8 and 11 tabs.
+  It travelled 164, 328 and 451 pt. Fitting the position to Core Animation curves, with input latency fitted
+  separately, gave about 200 ms with ease-out on opening and 250 ms with the default curve on closing at every height.
+- Cra shares one duration and curve between the moving rows, the animated folder glyph and the optional folder card.
+- [M] Closing the 8- and 11-tab folders with the same emblems in Arc and Cra showed matching front-panel motion.
+  At 1x and 2x, Arc had already removed the folder's tabs on the first frames of the upward slide. Cra's old fade
+  still drew the tabs over the rows sliding up underneath. Cra now removes only the rows hidden by the folder closing
+  before that slide.
+
+## What Little Arc's page gets: boosts, blocking, theme data (Arc 1.177.0, 15 Dec 2026, Paul's Arc)
+
+A probe page (an EasyList `.ad--300x250`, a OneTrust `#onetrust-banner-sdk`, `--arc-palette-background` read on
+its root) loaded in a tab, then opened from Terminal (`open -a Arc <url>`), which Arc showed in Little Arc ("Open in
+Space 1 ⌘O"). The page reported what it saw to the server that served it.
+- [O] Element hiding: on `127-0-0-1.nip.io` both hid the ad; on `127.0.0.1` neither did (Arc's lists skip a bare IP).
+- [O] Cookie banners (Arc's Block Cookie Banners is its CookieMonster and AdGuard Cookie Notices lists in
+  `BlockList.json`'s `enabledBlockLists`): with them on, both hid the banner.
+- [O] Theme data: Little Arc's page had the "Open in" space's palette (`#0A0D4BFF`, the tab's). On nip.io Arc left it
+  off in some loads of both kinds, so not every load gets it.
+- [S] Boosts: `BoostsClient.applyToAllWebContents` and `WebContentState+Boosts.swift` put a boost on every web
+  contents (tab, Little Arc, Peek), loaded from `arc://boost/v2/css|js/`. [U] Not seen live: New Boost from the command
+  bar opened no editor on 1.177.0.
+- Cra (#1739): a Little Window's or Peek's page gets the same as a tab's (`PageStyle`): the boost, the lists' element
+  hiding, the cookie banner rules, Dark websites' kept-light sheet and the theme data of the space "Open in" names (a
+  Peek's: its tab's space). "Open in" hands the page's PageStyle to the tab, so the boost's script doesn't run twice.

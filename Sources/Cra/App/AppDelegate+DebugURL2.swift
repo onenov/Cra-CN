@@ -21,6 +21,11 @@ extension AppDelegate {
         }
         // boostHeader=<name>: the boost renamed, then where the header's Done and Undo sit in the panel.
         if let n = dict["boostHeader"] { BoostEditorController.shared.debugHeader(name: n); return true }
+        // boostsOn=1|0: every boost of the user's switched on or off, as Library ▸ Boosts' switch does.
+        if let on = dict["boostsOn"] {
+            for var b in BoostStore.shared.boosts where !BuiltInBoosts.isBuiltIn(b.id) { b.enabled = on == "1"; BoostStore.shared.update(b) }
+            CraLog.note("boosts on: \(on)"); return true
+        }
         // boostFonts=1: how far each font cell's "Aa" sits from the cell's middle (#478).
         if dict["boostFonts"] != nil { BoostFontCell.debugMeasure(); return true }
         // portraitCapture=<label>: "portrait capture <label>: shown=… background=… watermark=… image=WxH", Capture in
@@ -92,6 +97,20 @@ extension AppDelegate {
         if let wait = dict["easelLive"].flatMap(Double.init), let canvas = (main.currentBrowser as? EaselBrowser)?.canvasView {
             canvas.debugLive(after: wait); return true
         }
+        // easelLiveEval=<label>&js=<expression>: the expression's value in an open easel's live page, run as from a click on
+        // its card (the user's own click reaches that page): "easel live eval <label>: <value>" (#1659).
+        if let label = dict["easelLiveEval"], let js = dict["js"] {
+            guard let page = EaselLivePage.anyLive else { CraLog.note("easel live eval \(label): no page"); return true }
+            let params = (try? JSONSerialization.data(withJSONObject: ["expression": js, "returnByValue": true, "userGesture": true]))
+                .flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
+            page.sendDevToolsMethod("Runtime.evaluate", params: params) { result, error in
+                let value = result.flatMap { $0.data(using: .utf8) }
+                    .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+                    .flatMap { ($0["result"] as? [String: Any])?["value"] }
+                CraLog.note("easel live eval \(label): \(value.map { "\($0)" } ?? error ?? "none")")
+            }
+            return true
+        }
         // easelCaptureButton=<showLive|showScreenshot|->: a click on that button of the open easel's first capture's hover
         // bar, through the canvas's mouse handling; cra.log says the bar's buttons and whether the card is live (#1168).
         if let name = dict["easelCaptureButton"], let canvas = (main.currentBrowser as? EaselBrowser)?.canvasView {
@@ -124,6 +143,24 @@ extension AppDelegate {
         if let at = dict["libraryButtonClick"] {
             let done = (main.sidebarUI.libraryAnchor as? LibraryButtonView)?.debugClick(onBin: at == "bin") ?? false
             CraLog.note("library button click \(at): \(done ? "clicked" : "nothing there")")
+            return true
+        }
+        // libraryBinHover=<label> (#1718): the hover checks see the pointer on the download bin's top right, outside the
+        // Library button (as hoverPointer), and half a second later "library bin hover <label>: hovered=<0|1> list=<open|closed>"
+        // says whether the button took it and the downloads list opened. The real pointer comes back after.
+        if let label = dict["libraryBinHover"] {
+            guard let library = main.sidebarUI.libraryAnchor as? LibraryButtonView, let w = library.window,
+                  let p = library.debugBinCornerInWindow() else { CraLog.note("library bin hover \(label): no bin"); return true }
+            PointerHover.pointer = { win in win === w ? p : win.convertPoint(fromScreen: w.convertPoint(toScreen: p)) }
+            PointerHover.sweep(window: w)
+            let ui = main.sidebarUI
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                MainActor.assumeIsolated {
+                    CraLog.note("library bin hover \(label): hovered=\(ui.libraryHovered ? 1 : 0) list=\(ui.downloadsListOpen ? "open" : "closed")")
+                    PointerHover.pointer = PointerHover.realPointer
+                    PointerHover.sweep(window: w)
+                }
+            }
             return true
         }
         // libraryHover=1|0: the pointer on the sidebar's Library button, or gone; cra.log says where its
@@ -306,6 +343,11 @@ extension AppDelegate {
         if let label = dict["mcpGlow"] { CraLog.note("mcp glow \(label): \(main.agentGlowState)"); return true }
         // mcpStop=1: the latest pill's Stop (that agent disconnects, MCP stays on).
         if dict["mcpStop"] != nil { MCPServer.shared.stopLatestPill(); return true }
+        if let action = dict["handoffAction"] {
+            let tab = dict["tab"].flatMap(UUID.init(uuidString:))
+            CraLog.note(MCPServer.shared.debugHandoff(action: action, tab: tab))
+            return true
+        }
         // mcpPill=close|takeover: a click on the × of the pill over the focused tab, or ⌘. there.
         if let part = dict["mcpPill"] { main.pressAgentPill(part); return true }
         // mcpShowsWork=on|off: Settings ▸ AI ▸ Agents ▸ Show what agents do (#1557). mcpOpen=<url>[&windowless=1][&select=1]:
@@ -389,6 +431,9 @@ extension AppDelegate {
         if let label = dict["memberCard"] { CraLog.note(MemberCardHover.readout(label)); return true }
         // memberCardName=<label>: the name on the card last drawn, for the custom-name scenario.
         if let label = dict["memberCardName"] { CraLog.note("member card name \(label): \(MemberCardHover.shared.name)"); return true }
+        // settingsTitle=<label>: the Settings window's title as macOS has it (Window menu, Mission Control), which
+        // names the tab in front: "settings title <label>: <title>" (Discussion #1585).
+        if let label = dict["settingsTitle"] { CraLog.note("settings title \(label): \(settingsWindow?.title ?? "none")"); return true }
         if let v = dict["memberCardPoint"] {
             CraLog.note(MemberCardHover.screenPoint(v, in: debugSettingsPane == SettingsTab.sync.rawValue ? settingsWindow : nil))
             return true
@@ -517,7 +562,9 @@ extension AppDelegate {
         // other profiles shows it really ran there (#621's scenarios ran on Default while their seed didn't load).
         if let label = dict["currentSpace"] {
             let space = main.focusedSpace
-            CraLog.note("current space \(label): \(space.title) profile=\(main.store.profileName(space.profileID))")
+            // Focus changes before the sidebar finishes moving. Report both when a scenario asks.
+            let motion = dict["settled"] == "1" ? " settled=\(!main.sidebarUI.spaceSettling)" : ""
+            CraLog.note("current space \(label): \(space.title) profile=\(main.store.profileName(space.profileID))\(motion)")
             return true
         }
         // extensionMenu=<id>: the toolbar's right-click menu for that pinned extension (#695); press=<row> chooses one,
@@ -741,15 +788,31 @@ extension AppDelegate {
         }
         // hover=TabRowView,1: that sidebar row hovered as if the pointer were on it (snapshots of
         // hover-only controls, #243) until the pointer moves or the sidebar changes. The URL pill
-        // and favorite tiles take it too (#293), and the space dock's cells (#252).
+        // and favorite tiles take it too (#293), and the space dock's cells (#252). hoverOff leaves the view.
+        // hoverFade=<label> reports the actual layer animations queued for that hover.
         if let spec = dict["hover"] {
-            switch ViewSnapshot.find(spec, in: main.window) {
+            let view = ViewSnapshot.find(spec, in: main.window)
+            let on = dict["hoverOff"] != "1"
+            switch view {
             case let row as SidebarRowView: row.list?.debugHover(row)
-            case let pill as SidebarURLPill: pill.debugHover()
-            case let tile as FavoriteTileView: tile.debugHover()
-            case let cell as SpaceCellView: (cell.superview as? SpaceDockView)?.debugHover(cell)
+            case let pill as SidebarURLPill: pill.debugHover(on)
+            case let tile as FavoriteTileView: tile.debugHover(on)
+            case let cell as SpaceCellView: (cell.superview as? SpaceDockView)?.debugHover(on ? cell : nil)
+            case let button as SidebarGlyphButton: button.pointerHoverChecked(on)
+            case let library as LibraryButtonView: library.pointerHoverChecked(on)
             case let header as SpaceHeaderView: header.debugHover()
             default: CraLog.note("hover: no visible \(spec)")
+            }
+            if let label = dict["hoverFade"] {
+                func fades(_ layer: CALayer) -> [String] {
+                    let current: [String] = layer.animation(forKey: SidebarHoverFade.key).map { animation in
+                        let property = animation is CAAnimationGroup ? "ink" : "fill"
+                        return ["\(property)=\(Int((animation.duration * 1000).rounded()))"]
+                    } ?? []
+                    return current + (layer.sublayers ?? []).flatMap(fades)
+                }
+                let result = view?.layer.map(fades)?.sorted().joined(separator: " ") ?? ""
+                CraLog.note("sidebar hover fade \(label): \(result.isEmpty ? "none" : result)")
             }
             return true
         }

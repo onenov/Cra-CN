@@ -27,6 +27,23 @@ struct DownloadBinTests {
         #expect(DownloadBin.flies(asksWhereToSave: false, hasFileName: true))
     }
 
+    /// GitHub #1718 (Chandraprakash-Darji, 0.1.71 on macOS 27): hovering the download's thumbnail over the Library button
+    /// didn't open the downloads list; only the button under it did. The thumbnail hangs up and to the right of the
+    /// button and takes its clicks as the button's once it has a file (#491), so its hover is the button's too: the list
+    /// opens wherever a click would open the Library. Without a file it leaves the button beside it alone, as its clicks do.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1718"))
+    func theThumbnailOpensTheListOnHoverAsTheButtonDoes() {
+        // A 28 pt button, its 32 pt bin 9 pt right and 12 pt up (a flipped view: y down), as LibraryButtonView lays them.
+        let button = CGRect(x: 0, y: 0, width: 28, height: 28)
+        let bin = CGRect(x: 7, y: -14, width: 32, height: 32)
+        let area = DownloadBin.hoverArea(button: button, bin: bin, binHasFile: true)
+        #expect(area.contains(CGPoint(x: 30, y: -8)), "the thumbnail's top right, outside the button")
+        #expect(area.contains(CGPoint(x: 14, y: 14)), "the button")
+        #expect(area.contains(bin) && area.contains(button))
+        #expect(DownloadBin.hoverArea(button: button, bin: bin, binHasFile: false) == button)
+        #expect(DownloadBin.hoverArea(button: button, bin: nil, binHasFile: true) == button)
+    }
+
     /// A click on the indicator opens Downloads, never a Finder window; without a download up, the page last shown.
     @Test(.bug("https://github.com/VictorKildahl/cra/issues/1172"))
     func aClickOnTheIndicatorOpensDownloads() {
@@ -60,5 +77,18 @@ struct DownloadBinTests {
         #expect(!DownloadBin.hidingTakesBin(.live(cancelled), binID: 8, binPath: "/d/other.zip"))
         #expect(!DownloadBin.hidingTakesBin(.finished(file), binID: 3, binPath: "/d/b.pdf"))
         #expect(!DownloadBin.hidingTakesBin(.finished(DownloadList.Entry(id: UUID(), path: "", date: now)), binID: 3, binPath: ""))
+    }
+
+    /// A Little Window's download lands on the main window's Library button. With that window full screen on another
+    /// Space, Cra still threw the glyph at it: the flight's panel, a child window, brought the window into view for a
+    /// moment. The glyph only flies at a window on the Space in front with its Library button shown.
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1459"))
+    func theGlyphFliesOnlyAtAWindowOnTheSpaceInFront() {
+        #expect(DownloadBin.flies(windowVisible: true, onActiveSpace: true, libraryShown: true))
+        // Full screen on another Space: visible to AppKit, but not in front.
+        #expect(!DownloadBin.flies(windowVisible: true, onActiveSpace: false, libraryShown: true))
+        // Minimised or hidden, or the sidebar (and its Library button) out of sight.
+        #expect(!DownloadBin.flies(windowVisible: false, onActiveSpace: false, libraryShown: true))
+        #expect(!DownloadBin.flies(windowVisible: true, onActiveSpace: true, libraryShown: false))
     }
 }

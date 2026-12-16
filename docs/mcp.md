@@ -200,14 +200,14 @@ extension's frame inside a page (a password manager's menu) are refused too.
 | --- | --- |
 | `tabs_list` | Your tabs in sidebar order, plus this connection's windowless pages |
 | `tabs_search` | Search open tabs by title and URL; optionally filter by space, folder and section |
-| `tab_open` | Open an HTTP(S) page in the background, optionally beside a tab in Split View (`space`, `splitWith`, `select`, `activate`, `windowless`, `captureNetwork`); a windowless page can be sized (`width`, `height`, `deviceScaleFactor`, `mobile`), set its colour scheme (`colorScheme`) and open in an empty profile (`clean`) |
+| `tab_open` | Open an HTTP(S) page in the background, optionally beside a tab in Split View (`space`, `splitWith`, `select`, `activate`, `windowless`, `handoffCapable`, `captureNetwork`); a windowless page can be sized (`width`, `height`, `deviceScaleFactor`, `mobile`), set its colour scheme (`colorScheme`), open in an empty profile (`clean`), or opt into `handoffCapable=true` |
 | `page_viewport` | Change a windowless page's size or colour scheme (`colorScheme`), or `reset=true` back to 1280×800 and the browser's appearance |
 | `tab_show` | Select a tab in its window; `activate=true` also brings Cra forward |
 | `tab_close` | Close a today tab or this connection's own split pane |
 | `page_read` | Visible text in pages of up to 20,000 UTF-16 units, and up to 50 links; optional `selector` scopes to one renderable HTML container; with `ref`, only text added since first touching a field |
-| `page_snapshot` | Accessibility tree with stable refs, including same-site iframes and open shadow roots; `rootRef`, `viewport`, `interactive` and `query` narrow it, `maxElements` caps elements per page (1–600), and `offset`/`nextOffset` paginate matching elements |
+| `page_snapshot` | Accessibility tree with stable refs, including same-site iframes and open shadow roots; `rootRef` or `selector`, `viewport`, `interactive` and `query` narrow it, `maxElements` caps elements per page (1–600), and `offset`/`nextOffset` paginate matching elements |
 | `page_screenshot` | Screenshot of any tab, hidden ones included: viewport JPEG (at most 1280 px, with its size for x/y) by default, or `fullPage`, `ref`/`selector`, `format` (`jpeg`/`png`), and opt-in `nativeResolution=true` (unscaled backing pixels, PNG by default, bounded by 16,384 px / 16 MP and the inline payload limit); nothing is written to disk |
-| `page_navigate`, `page_history`, `page_wait` | Navigate (optionally starting `captureNetwork`), back/forward/reload, wait for a URL, text or element state |
+| `page_navigate`, `page_history`, `page_wait` | Navigate (optionally starting `captureNetwork`), back/forward/reload, wait for a URL, title, text (or its absence) or element state |
 | `page_click` | Click a ref, selector or x/y; `button` left/right/middle, `clickCount` 1–3, `modifiers` |
 | `page_hover`, `page_scroll` | Pointer moves and wheel scrolling at a ref, selector or x/y |
 | `page_type` | Type text, into a target or wherever focus is (rich editors, iframes) |
@@ -227,6 +227,7 @@ extension's frame inside a page (a password manager's menu) are refused too.
 | `page_download`, `download_status`, `download_cancel` | Signed-in downloads in a windowless tab |
 | `page_evaluate` | JavaScript, only with **Let agents run JavaScript in pages** on (off by default) |
 | `page_mock` | Mock or fail matching HTTP(S) requests on a loopback tab without hitting the network, only with **Let agents run JavaScript in pages** on (off by default) |
+| `tab_handoff` | Hand a `handoffCapable` windowless page to the user in a non-focus-stealing Little Window (`start`), poll read-only state (`status`), consume explicit user return once (`resume`), or cancel and destroy it (`cancel`); requires a persistent MCP connection |
 
 Arguments are checked before anything happens, and a refused call says why (`page_click needs
 a target: ref, selector or x/y.`).
@@ -260,6 +261,10 @@ Pass `rootRef` to restrict `page_snapshot` to a known node and its descendants b
 and editable-value suppression keep their usual rules). A stale, removed, hidden, cross-page, or
 wrong-tab `rootRef` fails rather than falling back to the whole page, and taking a scoped
 snapshot leaves other live refs on the page valid.
+
+`selector` does the same from a CSS selector that matches exactly one HTML element in the main document
+(not with `rootRef`). Unlike `rootRef` it may name a plain container (a `div` with no role of its own);
+a target hidden from the accessibility tree or inside an editable field fails.
 
 Anything else (a cross-site iframe, a canvas, a custom widget without a name) is reached by
 position: take an inline viewport `page_screenshot`, then pass `x`/`y` in pixels of that image to
@@ -309,9 +314,11 @@ without the user's draft.
 ### Waiting for a page
 
 `page_wait` checks for a pending navigation to advance, `document.readyState` to be
-`complete`, then any requested exact URL, body text and CSS selector state, in that order.
-A timeout keeps the tool error and adds `structuredContent.wait.unmet`. It names the first
-unmet condition on the final poll (`navigation`, `readyState`, `url`, `text` or `selector`).
+`complete`, then any requested exact URL, `title` (a substring of `document.title`), body
+`text`, `notText` (body text that must be gone, such as "Loading…") and CSS selector state, in
+that order. A timeout keeps the tool error and adds `structuredContent.wait.unmet`. It names the
+first unmet condition on the final poll (`navigation`, `readyState`, `url`, `title`, `text`,
+`notText` or `selector`).
 `unavailable` means Cra lost the inspection context during navigation. Later conditions
 may not have been checked. The field contains no URL, text or selector. A timeout cannot
 tell you whether a submission succeeded. Check the page before sending another input.
@@ -362,6 +369,14 @@ held 8–25 ms with 6–30 ms gaps.
 - **Dialogs**: while a JavaScript dialog is open the page waits for it, so every other tool on
   that tab returns at once with the dialog's text, and `tabs_list` shows it. The click or key
   that opened one returns `dialog_opened`. Answer it with `page_dialog`.
+- **Prompts only the user answers**: a permission card (camera, notifications…), an "Open <app>?"
+  question or a Chrome bubble (device chooser, Save password?) on a tab is reported as `blocker` in
+  `tabs_list` and in the result of the action that raised it: `kind` (`permission`, `external_app`,
+  `bubble`), `state` (`waiting` while it is up; allowed or opened, it goes; Not Now or Cancel leaves `denied` or
+  `cancelled` until the tab loads another page) and, for a permission, the kinds asked for (`detail`, e.g.
+  `camera,microphone`). An agent can't answer these: wait, or tell the user. A windowless page never hands a link to another app
+  to macOS: it reports `{"kind": "external_app", "state": "blocked", "scheme": "mailto:"}`, the scheme
+  alone, never the address (#1659, #1660).
 
 An error may follow input that partly happened; the result says so ("Input may be partial").
 Read the page before trying again; never replay blindly. If the page navigates during input,
@@ -527,6 +542,15 @@ Chromium keeps a loaded profile's files open until it quits, so the folders (`Ag
 in the data folder's `Chromium` folder) are removed at the next launch, before Chromium starts
 (`MCPCleanProfile`, `ProfileCleanup`).
 
+### Human handoff
+
+A `windowless=true` tab opened with `handoffCapable=true` (and without `clean=true`) can be handed to the user and returned to the same background document without reloading (`tab_handoff`):
+
+- `tab_handoff` requires a persistent MCP connection and refuses short-lived `_meta.craSession` CLI sessions. It needs Cra's Chromium engine: a `CRA_ENGINE=cef` build draws a windowless page off screen for good and refuses `start`.
+- `start` adopts the live background browser into a prepared Little Window without auto-popping or stealing focus (`shownToUser: false`, `needsUserOpen: true`), pins a card in the sidebar bottom tray (**Open Handoff Window** / **Take Over (`⌘.`)**), clears active mocks, pauses and wipes network and console buffers, and blocks all page tools until the page returns to `.background`.
+- Opening the window shows a non-dismissible risk banner (**Controlled by … earlier — not isolated for sensitive passwords**) with **Return to Agent** (`returned_by_user`, consumed once by the original connection via `resume`), `⌘O` (**Open in Personal**, promoting the live tab to Today where it survives disconnect: from then on it is an ordinary tab, not muted, its downloads, permission prompts and app links the user's, as any tab's), and terminal close (`×`/`Esc`/`⌘W`, destroying the page without archiving to Library).
+- `cancel`, `⌘.`, profile revocation, and caller disconnect immediately tear down unpromoted handoff windows and pages.
+
 ### Files
 
 `page_upload` takes 1–8 absolute paths of regular files (not symlinks), copies them into private
@@ -641,10 +665,11 @@ For an agent that runs commands but may not add MCP servers (some companies allo
 work from a shell. Each command is one MCP session on the same socket, so everything above applies: the
 **Allow local agents to control Cra** switch, the approval prompt, profiles, tools turned off in Settings.
 Cra doesn't have to be open either: like the bridge, `cra` opens it hidden and it quits again when agents are done
-(a kept session counts as an agent until its 30 seconds are over).
+(a kept session counts as an agent until its time is over: 30 seconds, or what `--keep` asked for).
 
     cra tools                                  # every tool this Cra offers
     cra help page_read                         # one tool's arguments
+    cra schema page_read                       # its full JSON schema: each argument's description, choices, limits
     cra doctor --mcp                           # passive local MCP preflight (never opens Cra)
     cra --json doctor --mcp                    # preflight as one JSON object
     cra tab_open url=https://example.com       # prints {"tabId": …}
@@ -702,6 +727,18 @@ windowless page, closes its pane and reads the logs. The session belongs to the 
 start time, read from the socket, not from the client) plus the name: `--session NAME`, or `CRA_SESSION`, keeps
 independent work apart, and another program can't join an agent's session by naming it. The pill's Stop and Take
 Over end a kept session at once. Ardia's `ardia browse` keeps a daemon per session for the same reason.
+
+`--keep S` (or `CRA_SESSION_KEEP`) keeps the session S seconds instead of 30, up to 1800; `0` ends it with the
+command. The session keeps that time for its later commands until one asks for another. One program keeps at most 16
+sessions: past that its own least recently used one ends (never one with a download running, and never another
+program's), and when Cra already keeps 32 the closing one ends instead.
+
+    cra sessions                 # this program's sessions: open or kept, seconds left, its pages and panes
+    cra keepalive research 600   # keep "research" at least 600 more seconds (never shortens; no name: the default one)
+    cra close research           # end a kept session now: its windowless pages close (not while a command or a download runs)
+
+These are JSON-RPC methods of their own (`_cra/sessions`, `_cra/keepalive`, `_cra/close`), not tools, so they never
+show in `tools/list`, and they only ever see the calling program's sessions.
 
 **Who runs it.** The prompt asks for **Cra CLI**, and the approval is for the program above the shell that ran the
 command (Claude Code, Codex…): the system's shells in between (`/bin`, `/usr/bin`) are skipped, for `Cra --mcp` too, so
@@ -763,6 +800,7 @@ python3 Tests/mcp_agent.py --app build/Cra.app         # hidden tabs, editors, f
 python3 Tests/mcp_profiles.py --app build/Cra.app      # Profiles agents can access: tabs, spaces, history, notes, revoking, Claude in Chrome
 python3 Tests/mcp_cli.py --app build/Cra.app           # cra: approval past the shell, kept sessions, --session, the agent on the pill, exit statuses
 python3 Tests/mcp_windowless.py --app build/Cra.app    # windowless sizes and colour scheme (page_viewport), clean profiles, a Cra the bridge opens and that quits
+python3 Tests/mcp_handoff.py --app build/Cra.app       # same-document tab_handoff, Little Window adoption, Return/Promote/Cancel/Take Over/disconnect cleanup
 ```
 
 `mcp_extended.py --with-pip` also checks Document Picture in Picture, which floats a window over

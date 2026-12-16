@@ -242,8 +242,8 @@ extension LittleWindowController {
 
     /// Archive the page to the Library (Arc keeps closed Little Arcs there too).
     func archivePage() {
-        // A Peek is a look at a link, not a page to keep.
-        guard hasPage, !promoted, !isPeek else { return }
+        // A Peek is a look at a link, not a page to keep. Agent handoff pages stay out of the user's Library too.
+        guard hasPage, !promoted, !isPeek, !isHandoff else { return }
         store.archiveLittleWindowPage(url: currentURL, title: browser?.currentTitle ?? state.title, profile: state.profileID)
         if let favicon, let key = FaviconKey.key(for: currentURL) { app.favicons.store(favicon, forKey: key) }
         promoted = true  // archived once; a later close must not archive again
@@ -275,7 +275,9 @@ extension LittleWindowController {
         case "clearCache": browser?.clearSiteDataAndReload(.cache)
         case "clearCookies": browser?.clearSiteDataAndReload(.cookies)
         case "clearSiteData": browser?.clearSiteDataAndReload(.siteData)
-        case "stop": browser?.stopLoading()
+        case "stop":
+            if takeOverHandoff() { return true }
+            browser?.stopLoading()
         case "zoomIn": if let label = browser?.zoomStep(in: true) { showToast(label) }
         case "zoomOut": if let label = browser?.zoomStep(in: false) { showToast(label) }
         case "resetZoom": if let label = browser?.resetZoomShowing() { showToast(label) }
@@ -501,7 +503,7 @@ extension LittleWindowController {
                                cardImage: PeekTransition.picture(of: shell, page: closingPicture, pageRect: shell.page.frame),
                                column: controls.map { pw.convertFromScreen($0.frame) } ?? .zero,
                                columnImage: controls?.contentView.flatMap { PeekTransition.picture(of: $0) },
-                               source: source, sourceImage: nil)
+                               source: source)
         closingPicture = nil
         transition = t
         let peek = peekID

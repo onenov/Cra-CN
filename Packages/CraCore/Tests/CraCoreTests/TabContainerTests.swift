@@ -108,4 +108,39 @@ struct TabContainerTests {
         #expect(SettingsPage.containers.title == "Containers")
         #expect(SettingsSearch.results(for: "container").contains { $0.page == .containers })
     }
+
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1535"))
+    func aContainersDataClearsWithoutRemovingIt() {
+        // The issue asks to clear a container's site data in Settings; Remove alone threw the container away. Clear Data…
+        // opens Chrome's Delete browsing data in a tab in the container, which deletes that container's folder's data.
+        #expect(TabContainerRule.clearDataPage == "chrome://settings/clearBrowserData")
+        #expect(TabContainerRule.clearDataPage == BrowsingDataClear.pageURL)
+        // History ticked there leaves Cra's own history alone: it isn't kept per container, so clearing it would empty
+        // the command bar of every space. The same dialog outside a container still clears it.
+        #expect(!TabContainerRule.clearsCommandBarHistory(inContainer: work))
+        #expect(TabContainerRule.clearsCommandBarHistory(inContainer: nil))
+    }
+
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1535"))
+    func aTabAnExtensionOpensFromAContainerStaysInIt() {
+        let list = [work, bank]
+        // 1Password's popup on a Work tab opens the site's sign-in: it goes in Work, not in a tab of the space's own
+        // profile that is already signed in as someone else (Victor 15 Dec 2026).
+        #expect(TabContainerRule.forExtensionTab(extensionProfile: "Default", inUse: (work.id, "Default"), in: list) == work.id)
+        #expect(TabContainerRule.forExtensionTab(extensionProfile: "Profile A", inUse: (bank.id, "Profile A"), in: list) == bank.id)
+        // Not from a tab outside a container, nor from no tab at all.
+        #expect(TabContainerRule.forExtensionTab(extensionProfile: "Default", inUse: (nil, "Default"), in: list) == nil)
+        #expect(TabContainerRule.forExtensionTab(extensionProfile: "Default", inUse: nil, in: list) == nil)
+        // An extension of another profile opens in a space on its own profile (ExtensionPagePlacement), so the tab in use
+        // and its container aren't its.
+        #expect(TabContainerRule.forExtensionTab(extensionProfile: "Profile B", inUse: (work.id, "Default"), in: list) == nil)
+        // Off the record it stays in incognito (ExtensionTabWindow); a removed container is no container.
+        #expect(TabContainerRule.forExtensionTab(extensionProfile: nil, inUse: (work.id, "Default"), in: list) == nil)
+        #expect(TabContainerRule.forExtensionTab(extensionProfile: "Default", inUse: (work.id, "Default"), in: [bank]) == nil)
+        // An extension loaded in every profile runs in Work's own folder too: what it opens from there stays in Work,
+        // whatever tab is in use; a removed container's folder is no container.
+        #expect(TabContainerRule.forExtensionTab(extensionProfile: work.directoryName, inUse: (nil, "Default"), in: list) == work.id)
+        #expect(TabContainerRule.forExtensionTab(extensionProfile: work.directoryName, inUse: nil, in: list) == work.id)
+        #expect(TabContainerRule.forExtensionTab(extensionProfile: work.directoryName, inUse: nil, in: [bank]) == nil)
+    }
 }

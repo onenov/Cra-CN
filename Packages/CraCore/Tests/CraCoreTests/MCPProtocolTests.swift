@@ -268,7 +268,7 @@ struct MCPProtocolTests {
         #expect((networkTool["description"] as? String)?.contains("tab_open") == true && (networkTool["description"] as? String)?.contains("page_navigate") == true)
         #expect(MCPProtocol.validate(name: "tab_show", arguments: ["tabId": "id", "activate": true]))
         #expect(MCPProtocol.readTools.contains("page_console") && MCPProtocol.readTools.contains("page_styles") && MCPProtocol.readTools.contains("tabs_search") && !MCPProtocol.readTools.contains("page_dialog") && !MCPProtocol.readTools.contains("page_mock"))
-        #expect(MCPProtocol.tools.count == 37)
+        #expect(MCPProtocol.tools.count == 38)
         let searchTool = try #require(MCPProtocol.tools.first { $0["name"] as? String == "tabs_search" })
         let annotations = try #require(searchTool["annotations"] as? [String: Bool])
         #expect(annotations["readOnlyHint"] == true && annotations["destructiveHint"] == false)
@@ -524,5 +524,22 @@ struct MCPProtocolTests {
         #expect(MCPProtocol.validate(name: "page_snapshot", arguments: ["tabId": "id", "viewport": true, "interactive": true, "query": "save", "offset": 10]))
         #expect(MCPProtocol.problem(name: "page_snapshot", arguments: ["tabId": "id", "viewport": "true"]) == "viewport must be true or false.")
         #expect(MCPProtocol.problem(name: "page_snapshot", arguments: ["tabId": "id", "viewport": 1]) == "viewport must be true or false.")
+    }
+
+    @Test func waitNotTextTitleAndSnapshotSelectorValidation() throws {
+        let snap = try #require(MCPProtocol.tools.first { $0["name"] as? String == "page_snapshot" })
+        let snapProps = try #require((snap["inputSchema"] as? [String: Any])?["properties"] as? [String: [String: Any]])
+        #expect(snapProps["selector"]?["type"] as? String == "string")
+        #expect(MCPProtocol.validate(name: "page_snapshot", arguments: ["tabId": "id", "selector": "#panel"]))
+        #expect(MCPProtocol.problem(name: "page_snapshot", arguments: ["tabId": "id", "selector": ""]) == "selector must be 1–2048 bytes.")
+        #expect(MCPProtocol.problem(name: "page_snapshot", arguments: ["tabId": "id", "selector": "#panel", "rootRef": "e-1"]) == "Give one scope: rootRef or selector.")
+
+        let wait = try #require(MCPProtocol.tools.first { $0["name"] as? String == "page_wait" })
+        let waitProps = try #require((wait["inputSchema"] as? [String: Any])?["properties"] as? [String: [String: Any]])
+        #expect(waitProps["notText"]?["type"] as? String == "string")
+        #expect(waitProps["title"]?["type"] as? String == "string")
+        #expect(MCPProtocol.validate(name: "page_wait", arguments: ["tabId": "id", "notText": "Loading...", "title": "Dashboard"]))
+        #expect(MCPProtocol.problem(name: "page_wait", arguments: ["tabId": "id", "notText": ""]) == "notText must not be empty.")
+        #expect(MCPProtocol.problem(name: "page_wait", arguments: ["tabId": "id", "title": ""]) == "title must not be empty.")
     }
 }

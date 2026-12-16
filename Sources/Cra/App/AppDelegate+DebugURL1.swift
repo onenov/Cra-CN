@@ -193,6 +193,8 @@ extension AppDelegate {
         }
         // homePageLightSlow=<factor>: the page's light plays that many times slower (1 for its own speed).
         if let v = dict["homePageLightSlow"].flatMap(Double.init), v > 0 { HomePowerUp.debugSlowdown = v; return true }
+        // homePageCaret=<label>: the colour the page search's caret draws in ("system" for macOS's own).
+        if let label = dict["homePageCaret"] { CraLog.note("home page caret \(label): \(main.debugHomeCaret)"); return true }
         // homePageGround=<label>: the home card's dark veil with New Tab ▸ Home Page, the page's light, the card's fill.
         if let label = dict["homePageGround"] { CraLog.note("home page ground \(label): \(main.debugHomeGround)"); return true }
         // homePageCards=<label>: the cards laid out, those that can't be seen, and the row's offset from the bar's middle.
@@ -239,6 +241,14 @@ extension AppDelegate {
             CraLog.note("home page menu \(path): \(main.homeShown ? main.homePage.debugPressMenu(path.components(separatedBy: "/")) : "not shown")")
             return true
         }
+        // homePageBackground=<label>: the space's home page background (#1684), saved and drawn. homePageBackgroundFile=<path>:
+        // Background ▸ Choose a Picture… with that file picked (Background ▸ <name> through homePageMenu=Background/<name>).
+        if let label = dict["homePageBackground"] { CraLog.note("home page background \(label): \(main.debugHomeBackground)"); return true }
+        if let path = dict["homePageBackgroundFile"] {
+            let ok = main.useHomeBackgroundPicture(URL(fileURLWithPath: path))
+            CraLog.note("home page background file: \(ok ? "copied" : "not a picture")")
+            return true
+        }
         if let label = dict["homePageLook"] {
             let s = main.homePage.debugSummary
             let look = ["greeting", "tip", "whatsNew", "defaultBar", "markWidth", "extrasOn", "tipText"].map { "\($0)=\(s[$0] ?? "-")" }
@@ -268,6 +278,7 @@ extension AppDelegate {
         if let label = dict["toolbarColor"] { CraLog.note(main.shell.toolbarColorReadout(label)); return true }
         if let label = dict["toolbarHover"] { CraLog.note(main.shell.toolbarHoverReadout(label)); return true }
         if let label = dict["toolbarItems"] { CraLog.note(main.shell.toolbarItemsReadout(label)); return true }
+        if let label = dict["toolbarSiteControls"] { CraLog.note(main.shell.toolbarSiteControlsReadout(label)); return true }
         // findBar=<label>[&window=<n>]: that browser window's find bar (debugWindow), else the one in use's.
         if let label = dict["findBar"] { CraLog.note(debugWindow(dict).debugFindBar(label)); return true }
         // findBarHit=<label>&dx=<pt>&dy=<pt>[&press=1]: what a click that far from the ✕'s centre (y down) hits in the bar,
@@ -323,6 +334,7 @@ extension AppDelegate {
         }
         if let label = dict["rowTitle"], let part = dict["row"] { CraLog.note(main.rowTitleReadout(label, row: part)); return true }
         if let label = dict["fadedRows"] { CraLog.note(main.fadedRowsReadout(label)); return true }
+        if let label = dict["fadedFavorites"] { CraLog.note(main.fadedFavoritesReadout(label)); return true }
         // rowCloses=<label>: "row closes <label>: <address> minus "Close and Keep Pinned" | …", the button under the pointer
         // at each shown tab row's end (SidebarClose: minus keeps a pinned tab, xmark archives).
         if let label = dict["rowCloses"] { CraLog.note(main.rowClosesReadout(label)); return true }
@@ -333,6 +345,13 @@ extension AppDelegate {
         if let label = dict["containers"] {
             let folders = store.chromiumFolders.filter { $0.hasPrefix("Container ") }.count
             CraLog.note("containers \(label): \(store.tabContainers.map(\.name).joined(separator: ",")) saved=\(store.document.tabContainers == nil ? 0 : 1) folders=\(folders)")
+            return true
+        }
+        // clearContainerData=<container name>: Settings ▸ Containers ▸ Clear Data… for it (#1535).
+        if let name = dict["clearContainerData"] {
+            guard let c = store.tabContainers.first(where: { $0.name == name }) else { CraLog.note("clear container data: no \(name)"); return true }
+            openContainerClearData(c.id)
+            CraLog.note("clear container data: \(name)")
             return true
         }
         // rowContainer=<label>&row=<text in its address>[&move=<container name>|none]: its tab container (#1535).
@@ -358,6 +377,9 @@ extension AppDelegate {
         if let label = dict["windowManagers"] {
             CraLog.note(WindowManagers.readout(label, main: main.window, little: littleWindows.compactMap(\.window))); return true
         }
+        // pageHostEdges=<label> (#1711): where the engine's never-seen page windows ride on Cra's windows, and whether
+        // they leave those windows' resize edges free (PageHostWindows.edgesReadout).
+        if let label = dict["pageHostEdges"] { CraLog.note(PageHostWindows.edgesReadout(label)); return true }
         if let g = dict["screenshotPick"]?.split(separator: ",").compactMap({ Double($0) }), g.count == 2 {
             let little = dict["target"] == "little"
             let window = little ? littleWindows.last?.window : main.window
@@ -616,6 +638,8 @@ extension AppDelegate {
         if let v = dict["tabSwitcherRingsAcrossSpaces"] { store.settings.tabSwitcherRingsAcrossSpaces = v == "on"; return true }
         // fadeUnloadedTodayTabs=on|off: Settings ▸ General ▸ "Fade Today tabs that aren’t loaded" switched.
         if let v = dict["fadeUnloadedTodayTabs"] { store.settings.fadeUnloadedTodayTabs = v == "on"; return true }
+        // fadeUnloadedFavorites=on|off: Settings ▸ Tabs & Links ▸ "Fade tabs that aren’t loaded" ▸ Favorites ticked (#1715).
+        if let v = dict["fadeUnloadedFavorites"] { store.settings.fadeUnloadedFavorites = v == "on"; return true }
         // loadPinnedTabsOnLaunch=on|off: Settings ▸ General ▸ "Load pinned tabs when Cra opens" switched (#1283).
         if let v = dict["loadPinnedTabsOnLaunch"] { store.settings.loadPinnedTabsOnLaunch = v == "on"; return true }
         // resetPinnedTabsOnLaunch=on|off: Settings ▸ General ▸ "Reset pinned tabs when Cra opens" switched.
@@ -630,6 +654,16 @@ extension AppDelegate {
         if let v = dict["editAddressInPlace"] { store.settings.editAddressInPlace = v == "on"; return true }
         // pageMarginSetting=<points>: Settings ▸ Pages ▸ Margin moved to that value, as the slider does (Ideas #366).
         if let v = dict["pageMarginSetting"].flatMap(Double.init) { store.settings.pageMargin = v; return true }
+        if let v = dict["liquidGlassSidebarControls"] { store.settings.liquidGlassSidebarControls = v == "on"; return true }
+        if let v = dict["sidebarGlassActiveOnly"] { store.settings.sidebarGlassActiveOnly = v == "on"; return true }
+        if let value = dict["sidebarGlassOpacity"].flatMap(Double.init) {
+            store.settings.sidebarGlassOpacity = AppSettings.clampedSidebarGlassOpacity(value)
+            return true
+        }
+        if let label = dict["sidebarControlMaterials"] {
+            main.readSidebarControlMaterials(label, row: dict["row"], countTiles: dict["tiles"] != nil, onscreen: dict["onscreen"] != nil)
+            return true
+        }
         // edgeToEdgeSetting=on|off: Settings ▸ General ▸ Pages ▸ Edge to edge (#1521's slimmest split gap).
         if let v = dict["edgeToEdgeSetting"] { store.settings.edgeToEdgeContent = v == "on"; return true }
         // translucentSidebar=on|off: Settings ▸ Tabs ▸ "Translucent sidebar" switched (Ideas #366).

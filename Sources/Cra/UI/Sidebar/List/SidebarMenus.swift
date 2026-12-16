@@ -151,7 +151,7 @@ enum SidebarMenus {
         guard let item = store.item(id), let tab = item.tab else { return menu }
         let open = store.isSelected(id, window: ui.windowID)
         add(menu, action: "copyURL", BrowserLocalization.text("Copy Link")) { copy(CleanURL.withoutTrackers(tab.url)) }
-        let web = URL(string: CleanURL.withoutTrackers(tab.url)).flatMap { $0.scheme?.hasPrefix("http") == true ? $0 : nil }
+        let web = SerializedURL.parse(CleanURL.withoutTrackers(tab.url)).flatMap { $0.scheme?.hasPrefix("http") == true ? $0 : nil }
         if let web { SharePicker.addMenu(to: menu, url: web) }
         // Arc's Share on an easel copied an arc.net link; Cra's carries the easel after its # (EaselShare).
         if let easel = Easel.id(fromURL: tab.url) {
@@ -499,7 +499,7 @@ enum SidebarMenus {
         add(menu, BrowserLocalization.text("Rename…")) { ui.renamingID = id }
         add(menu, BrowserLocalization.text("New Folder Inside")) {
             let f = store.createFolder(named: "New Folder", in: id, index: 0)
-            store.setExpanded(id, true)
+            store.setExpanded(id, true, window: ui.windowID)
             ui.renamingID = f.id
         }
         iconColor(menu, item, list: list)
@@ -783,7 +783,7 @@ enum SidebarMenus {
         // No shortcut glyphs: every pane has this submenu, and the keys act on the focused one.
         add(menu, BrowserLocalization.text("Separate from Split View")) { store.separateFromSplit(id) }
         menu.addItem(.separator())
-        if let url = URL(string: CleanURL.withoutTrackers(tab.url)), url.scheme?.hasPrefix("http") == true {
+        if let url = SerializedURL.parse(CleanURL.withoutTrackers(tab.url)), url.scheme?.hasPrefix("http") == true {
             SharePicker.addMenu(to: menu, url: url)
         }
         add(menu, BrowserLocalization.text(tab.muted ? "Unmute" : "Mute"), enabled: tab.muted || ui.audibleTabIDs.contains(id)) {
