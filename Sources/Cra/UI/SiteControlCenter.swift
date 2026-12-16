@@ -395,7 +395,7 @@ private class SiteHoverView: NSView {
     }
 }
 
-/// A titled section; hovering it shows `hoverText` at the header's right end (Arc: BrowserLocalization.text("Manage")).
+/// A titled section; hovering it shows `hoverText` at the header's right end (Arc: "Manage").
 private final class SiteSectionView: SiteHoverView {
     private let manage: NSTextField?
     private let onHeaderClick: () -> Void
