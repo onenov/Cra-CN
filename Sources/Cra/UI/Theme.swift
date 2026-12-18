@@ -986,6 +986,10 @@ enum CraMetrics {
     static var rowCorner: CGFloat { SidebarDensitySetting.current.rowCorner }
     /// A tab's fill, its hover regions and the rings round it: Arc 1.177's 12 pt continuous at 40 (TabSize.tabFillCorner).
     static var tabFillCorner: CGFloat { SidebarDensitySetting.current.tabFillCorner }
+    /// Settings ▸ Design ▸ Sidebar ▸ Tab size ▸ Corners (Cra's own, not in Arc): Cra's own corners as a share of Arc's.
+    static var roundness: CornerRoundness { SidebarDensitySetting.current.roundness }
+    /// A favorite tile's continuous corner: Arc 1.177's 12 pt, times the roundness (TabSize.tileCorner).
+    static var tileCorner: CGFloat { SidebarDensitySetting.current.tileCorner }
     /// A tab, folder, split or New Tab row's title: Arc's 14 pt, Settings ▸ Tabs ▸ Text size makes it smaller.
     static var titleSize: CGFloat { SidebarDensitySetting.current.textSize }
     static let favicon: CGFloat = 16
@@ -997,14 +1001,13 @@ enum CraMetrics {
     static let rowLeading: CGFloat = 10
     static let contentInset: CGFloat = 10
     static let contentCornerRadius: CGFloat = 6
-    static let toolbarHeight: CGFloat = 32
-    /// Arc's developer-mode bar is taller (Arc 1.170 at 2x: 80 px against 64).
-    static let developerToolbarHeight: CGFloat = 40
+    static let toolbarHeight = CGFloat(PaneBar.height)
+    static let developerToolbarHeight = CGFloat(PaneBar.developerHeight)
     /// Traffic lights, sidebar toggle and nav buttons share this centre line.
     static let titleRowCenter: CGFloat = 24
     static let titleAreaHeight: CGFloat = 44
     static let commandBarWidth: CGFloat = 766
-    static let findBarSize = NSSize(width: 300, height: 38)
+    static let findBarSize = NSSize(width: FindBarLayout.size.width, height: FindBarLayout.size.height)
     /// Gap between the find bar and the page's top and trailing edges.
     static let findBarInset: CGFloat = 10
 }

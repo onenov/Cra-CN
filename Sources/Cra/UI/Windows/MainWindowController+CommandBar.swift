@@ -297,13 +297,13 @@ extension MainWindowController {
             if entered { store.recordTyped(url: url, profile: store.profileID(space: destination.space(focused: focusedSpaceID))) }
             switch destination {
             case .selectedTab: loadInSelectedTab(url)
-            case .routed(let space): store.createTab(url: url, in: space, window: windowID)
+            case .routed(let space): store.createTab(url: url, in: space, window: windowID, fresh: true)
             case .newTab:
-                let tab = store.createTab(url: url, window: windowID)
+                let tab = store.createTab(url: url, window: windowID, fresh: true)
                 if !isStandalone { browsers.beginRedirectRouting(for: tab.id, space: focusedSpaceID) }
             case .group(let id):
                 let tab = store.createTab(url: url, in: store.spaceID(ofItem: id), parent: id, index: store.item(id)?.children.count,
-                                          window: windowID)
+                                          window: windowID, fresh: true)
                 if !isStandalone { browsers.beginRedirectRouting(for: tab.id, space: focusedSpaceID) }
             }
         }
@@ -316,20 +316,15 @@ extension MainWindowController {
         switch s.kind {
         case .switchToTab(let id):
             store.recordQuerySelection(query: query, url: s.url ?? "")
-            // Filling Add Split View's new pane, an open tab comes into the split, as in Arc (#645).
-            let empty = selectedTab?.isEmptyTab == true ? selectedTabID : nil
-            let sameProfile = empty.map { store.profileDirectoryName(item: $0) == store.profileDirectoryName(item: id) } ?? false
-            switch SplitPanePick.of(picked: id, emptyPane: empty, panes: empty.map { store.paneTabIDs(for: $0) } ?? [], sameProfile: sameProfile) {
-            case .switchTo:
-                store.selectTab(id, window: windowID)
-            case .selectPane(let empty):
-                store.selectTab(id, window: windowID)
-                closeSplitPane(empty)
-            case .join(let empty):
-                fillEmptyPane(empty, with: id)
-            }
+            showPickedTab(id)
         case .archived(let id):
-            store.restoreArchived(id)
+            // Filling a split's empty pane, the closed tab comes back into the split: restored behind, then picked as an
+            // open tab is. Selected by the restore, it left the split and its empty pane behind.
+            if selectedTab?.isEmptyTab == true, selectedTabID.flatMap({ store.splitContaining($0) }) != nil {
+                if store.restoreArchived(id, select: false) != nil { showPickedTab(id) }
+            } else {
+                store.restoreArchived(id)
+            }
         case .navigate:
             let address = TypedURL.navigation(typed: typed, rowURL: s.url, rowIsForTyped: typed == commandBar.query)
             open(address ?? commandBar.engine.searchURL(typed), address: address != nil)
@@ -360,7 +355,26 @@ extension MainWindowController {
             let ui = sidebarUI, space = focusedSpaceID
             DispatchQueue.main.async { SpaceListView.jumpToFolder(id, for: ui, space: space) }
         case .moveToFolder(let id):
-            if let t = selectedTabID { store.moveTabToFolder(t, folder: id, window: windowID) }
+            // Arc's toast says which folder took it, as ⌘D's says which space (#1503).
+            if let t = selectedTabID, store.moveTabToFolder(t, folder: id, window: windowID) {
+                showToast(PinTabToast.text(folderTitle: store.item(id)?.title ?? ""))
+            }
+        }
+    }
+
+    /// An open tab picked in the bar: filling Add Split View's new pane it comes into the split, as in Arc (#645);
+    /// otherwise the window switches to it.
+    private func showPickedTab(_ id: UUID) {
+        let empty = selectedTab?.isEmptyTab == true ? selectedTabID : nil
+        let sameProfile = empty.map { store.profileDirectoryName(item: $0) == store.profileDirectoryName(item: id) } ?? false
+        switch SplitPanePick.of(picked: id, emptyPane: empty, panes: empty.map { store.paneTabIDs(for: $0) } ?? [], sameProfile: sameProfile) {
+        case .switchTo:
+            store.selectTab(id, window: windowID)
+        case .selectPane(let empty):
+            store.selectTab(id, window: windowID)
+            closeSplitPane(empty)
+        case .join(let empty):
+            fillEmptyPane(empty, with: id)
         }
     }
 
@@ -377,7 +391,7 @@ extension MainWindowController {
     func openInBackground(_ s: Suggestion?, typed: String) -> Bool {
         guard let url = pageURL(s, typed: typed) else { return false }
         store.recordQuerySelection(query: commandBar.query, url: url)
-        let tab = store.createTab(url: url, select: false, window: windowID)
+        let tab = store.createTab(url: url, select: false, window: windowID, fresh: true)
         store.markUnread(tab.id, false)  // Arc saves these read, unlike a link opened in the background
         // Creating the page takes key from the bar; it takes key back and stays open, as while
         // opening (windowDidResignKey).
@@ -440,6 +454,17 @@ extension MainWindowController {
     /// cra://debug?clickToast=1: a click on the toast up now, as the pointer's.
     func clickToastForTest() {
         if !toast.testClick() { CraLog.note("toast click: no toast to click") }
+    }
+
+    /// cra://debug?stickyToast=<text>&toastAction=<title>: a toast that stays until its ✕, with one button that does
+    /// nothing, as Cra's toasts that wait for an answer are (toast-width-cap).
+    func showStickyToastForTest(_ text: String, action: String) {
+        guard let window else { return }
+        let page = shell.webContainer.convert(shell.webContainer.bounds, to: nil)
+        protectedVideoPromptUp = false
+        toast.show(text, action: ShinyToast.Action(title: action) {}, page: page, in: window, theme: focusedSpace.theme,
+                   onClose: {})
+        CraLog.note("sticky toast shown: \(text)")
     }
 
     /// cra://debug?toastShown=<label>: whether a toast is up in this window.
@@ -513,7 +538,6 @@ extension MainWindowController {
                 return
             }
             let page = self.shell.webContainer.convert(self.shell.webContainer.bounds, to: nil)
-            self.slowResponseToastTab = nil
             self.protectedVideoPromptUp = false
             self.toast.show("\(service) plays with Safari's engine",
                             action: ShinyToast.Action(title: BrowserLocalization.text("Why?")) { [weak self] in self?.showSiteControlsFromTheirButton() },
@@ -527,7 +551,6 @@ extension MainWindowController {
                    accessory: ShinyToast.Action? = nil, onTap: (() -> Void)? = nil) {
         guard let window else { return }
         let page = shell.webContainer.convert(shell.webContainer.bounds, to: nil)
-        slowResponseToastTab = nil
         protectedVideoPromptUp = false
         toast.show(text, keyCap: keyCap, action: action, accessory: accessory, page: page, in: window, theme: focusedSpace.theme, onTap: onTap)
     }

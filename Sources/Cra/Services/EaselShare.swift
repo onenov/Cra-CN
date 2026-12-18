@@ -92,7 +92,7 @@ enum EaselShare {
         dialog.present(over: window) { response in
             guard response == .alertFirstButtonReturn else { return }
             guard let added = add(received) else {
-                AppDialog(title: BrowserLocalization.text("Cra Couldn’t Add This Easel"), message: BrowserLocalization.text("Nothing on it could be read.")).present(over: window) { _ in }
+                AppDialog(title: BrowserLocalization.text("Cra Couldn’t Add This Easel"), message: BrowserLocalization.text("The Easel couldn’t be read or saved on this Mac.")).present(over: window) { _ in }
                 return
             }
             let controller = app.mainWindows.first { $0.window === window } ?? app.main
@@ -124,11 +124,7 @@ enum EaselShare {
             default: return item
             }
         }
-        guard !easel.items.isEmpty else {
-            try? FileManager.default.removeItem(at: folder)
-            return nil
-        }
-        EaselFiles.store(easel.id).saveNow(easel)
+        guard EaselFolder.saveShared(easel, to: EaselFiles.store(easel.id), pictures: folder) else { return nil }
         EaselFiles.listChanged()
         return easel
     }

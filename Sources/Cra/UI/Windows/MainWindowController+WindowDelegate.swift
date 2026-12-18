@@ -36,7 +36,7 @@ extension MainWindowController {
         // The hop from windowDidResize does not wait for AppKit's layout, and the page's frame is set only when its card
         // is laid out (PaneCardView.layout): a toast placed on the frame from before the resize stayed there.
         shell.layoutSubtreeIfNeeded()
-        if peekVeil.isOn { applyPeekVeil(duration: 0) }
+        if peekVeil.isOn { applyPeekVeil(animated: false) }
         toast.follow(page: shell.webContainer.convert(shell.webContainer.bounds, to: nil), in: window)
     }
 
@@ -97,6 +97,7 @@ extension MainWindowController {
         updateFullscreenLayout(.becameKey)
         if let host = browsers.visibleRuntime?.hostWindow { ChromiumPageFocus.focus(host) }
         refreshMaterialActive()
+        raiseOverlayPanelsIfBack()
         // Cra came forward for a press on Picture in Picture's window only (#741): this window is still behind the app in
         // use, and an automatic Picture in Picture's video stays out.
         if !PictureInPictureChrome.shared.isInFrontForWindow { browsers.windowVisibilityChanged(covered: false) }
@@ -130,6 +131,7 @@ extension MainWindowController {
 
     func windowDidResignKey(_ notification: Notification) {
         if (notification.object as? NSWindow) === window {
+            browsers.clearLinkStatus()
             if let host = browsers.visibleRuntime?.hostWindow { ChromiumPageFocus.blur(host) }
             leaveIfCovered()
             startCoverageRecheck()
@@ -310,22 +312,25 @@ extension MainWindowController {
     }
 
     /// What the title bar that slides down in full screen draws behind the lights: "solid" (macOS's own fill), "clear"
-    /// (what is under it shows through, #1651), or "-" out of full screen; then the middle pixel of the bar's own
-    /// window, "RRGGBBAA" (AA 00 where it draws nothing).
+    /// (what is under it shows through, #1651), or "-" out of full screen; whether Cra's own opaque backing is behind
+    /// the lights, over macOS's fill (FullScreenTitleBarBacking.readout); then the middle pixel of the bar's own window,
+    /// "RRGGBBAA" (AA 00 where it draws nothing).
     static func fullScreenTitleBarFill(_ window: NSWindow) -> String {
         guard window.styleMask.contains(.fullScreen) else { return "-" }
         guard let bar = window.standardWindowButton(.closeButton)?.window, bar !== window else { return "none" }
-        return (window.titlebarAppearsTransparent ? "clear" : "solid") + " pixel=" + (WindowColourProbe.ownPixel(bar) ?? "-")
+        return (window.titlebarAppearsTransparent ? "clear" : "solid") + " backing=" + FullScreenTitleBarBacking.readout(window)
+            + " pixel=" + (WindowColourProbe.ownPixel(bar) ?? "-")
             + " shown=" + (bar.isVisible ? WindowColourProbe.shownPixel(middleOf: bar) ?? "-" : "-")
     }
 
     /// The bar that slides down in full screen: solid over a page in its own full screen, clear over Cra's own top (#1651).
     func updateTitleBarFill() {
         guard let window else { return }
-        let transparent = FullScreenTitleBar.transparent(
-            windowFullScreen: window.styleMask.contains(.fullScreen) && !fullScreenTransitioning,
-            pageFullscreen: shell.contentFullscreen)
+        let windowFullScreen = window.styleMask.contains(.fullScreen) && !fullScreenTransitioning
+        let transparent = FullScreenTitleBar.transparent(windowFullScreen: windowFullScreen, pageFullscreen: shell.contentFullscreen)
         if window.titlebarAppearsTransparent != transparent { window.titlebarAppearsTransparent = transparent }
+        FullScreenTitleBarBacking.update(window, backed: FullScreenTitleBar.backed(
+            windowFullScreen: windowFullScreen, pageFullscreen: shell.contentFullscreen))
     }
 
     private func updateFullscreenLayout(_ event: WindowFullscreenLayout.Event) {
@@ -342,6 +347,15 @@ extension MainWindowController {
         leaveIfCovered()
         startCoverageRecheck()
         comeHomeIfBackInSight()
+        raiseOverlayPanelsIfBack()
+    }
+
+    /// ChildWindowRaise (#1774): the panels that waited while the window was on another Space go back on top once it is
+    /// in sight again (seen, or made key), each in its place.
+    func raiseOverlayPanelsIfBack() {
+        guard overlayRaiseWaits, let window, window.isOnActiveSpace else { return }
+        CraLog.note("window back on the Space in front: its panels go back on top")
+        raiseOverlayPanels()
     }
 
     /// AeroSpace put a window it had parked off the displays back in its tile (WindowCoverage.Leaving): the video comes
@@ -770,6 +784,7 @@ extension MainWindowController {
         sidePanel.closeAll()
         for p in peeks { p.closeWindow() }
         closeVideoSpaces()
+        for rt in browsers.runtimes.values { rt.browser.endCaptureFreeze() }
         browsers.closeAll()
         guard let window else { return }
         // Out of full screen first: a full-screen window ordered out leaves its Space behind.
@@ -952,6 +967,7 @@ extension MainWindowController {
         sidePanel.closeAll()
         for p in peeks { p.closeWindow() }
         closeVideoSpaces()
+        for rt in browsers.runtimes.values { rt.browser.endCaptureFreeze() }
         // A page another window shows behind its blurred stand-in moves there with its history
         // and state; closed with this window, that window loaded it again from scratch.
         for id in Array(browsers.runtimes.keys) {

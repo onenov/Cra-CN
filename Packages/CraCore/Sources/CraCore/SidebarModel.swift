@@ -409,6 +409,9 @@ public struct Space: Identifiable, Codable, Equatable {
     /// A picture the user gave as the space's icon (PNG bytes, already scaled small), shown instead
     /// of `emoji` and `symbol` (then empty). Not in Arc.
     public var iconImage: Data? = nil
+    /// Drawn as a template, in the theme's ink as a symbol is (SpaceIconTint); nil draws `iconImage` in its
+    /// own colours. Kept beside the picture, so changing the picture (`icon`) clears it.
+    public var iconImageTinted: Bool? = nil
     /// The largest `iconImage` a sidebar.json may carry. The app stores a 96 px PNG, at most ~37 KB.
     public static let maxIconImageBytes = 256 * 1024
     /// The Blank Window this space belongs to (Arc: a `standalone` sidebar container keyed by its
@@ -419,6 +422,9 @@ public struct Space: Identifiable, Codable, Equatable {
     public var searchEngine: String? = nil
     /// #1684, not in Arc: the picture behind the space's home page (HomeBackground); nil draws none, as before.
     public var homeBackground: HomeBackground? = nil
+    /// Discussion #1749, not in Arc: the tab container new tabs in this space open in (SpaceContainerRule.newTab); nil opens
+    /// them in none, as before. Only a space on Default uses it; missing from sidebar.json until one is picked.
+    public var defaultContainerID: UUID? = nil
 
     public init(id: UUID, title: String, emoji: String, theme: SpaceTheme, favoritesContainerID: UUID, pinnedContainerID: UUID,
                 todayContainerID: UUID, createdAt: Date, profileID: UUID? = nil, symbol: String? = nil, standaloneWindowID: UUID? = nil,
@@ -737,9 +743,12 @@ public struct AppSettings: Codable, Equatable {
     public var littleWindowShortcutEverywhere: Bool = true
     /// Arc's "Open Little Arc when clicking on links with ⌥⌘ held" (optionCommandClickLittleArcEntryPointEnabled,
     /// on in the Arc 1.172.2 measured on 11 Nov 2026): a link clicked with both keys down opens in a Little Window
-    /// (LittleWindowTrigger). Off in Cra, unlike Arc: since 0.1.38 a ⌘⌥-click opens Split View (#298,
-    /// Chromium 156's own split view click), and this switch takes that click over.
-    public var littleWindowOnOptionCommandClick: Bool = false
+    /// (LittleWindowTrigger). On by default, as Arc's (Victor, #1771); off, a ⌘⌥-click is Chromium 156's own split view
+    /// click, Split View (#298), as ⌥ alone is.
+    public var littleWindowOnOptionCommandClick: Bool = true
+    /// Cra saved `littleWindowOnOptionCommandClick` off for everyone while it was off by default (#373 to #1771);
+    /// settings without this mark turn it on once.
+    public var littleWindowOnOptionCommandClickDefaultMigrated: Bool = true
     /// A page's "Open Link in New Tab" switches to the tab it opens (LinkMenu). Off as in Arc, whose
     /// item leaves the page in front and the tab loading behind it (GitHub #276). A new key: #183's
     /// openLinksInBackground was off (switch) in every settings.json that never turned it on.
@@ -987,6 +996,8 @@ public struct AppSettings: Codable, Equatable {
     /// settings.json from before #716 had the switch off for everyone, by the old default: without this
     /// mark it is turned on once, to Arc's behaviour.
     public var commandBarScopeMigrated: Bool = true
+    /// Discussion #1807: closing a Today tab follows the visible rows before links or recent tabs.
+    public var followSidebarOrderOnClose: Bool = false
     /// GitHub #601, not in Arc: ⇧⌘T reopens the tab closed last in the window's space and stays
     /// there (`ReopenClosedTab.next(isInCurrentSpace:)`). Off is Arc's, which switches to the space
     /// the tab closed last was in.
@@ -1067,6 +1078,15 @@ public struct AppSettings: Codable, Equatable {
     public var translucentSidebar: Bool = false
     /// Native Liquid Glass behind the sidebar’s Favorites and address field.
     public var liquidGlassSidebarControls: Bool = false
+    /// Settings ▸ Design ▸ Sidebar ▸ Glass style (not in Arc): Tinted, the glass as it shipped, or Clear (ClearGlass).
+    public var glassStyle: GlassStyle = .tinted
+    /// Settings ▸ Design ▸ Sidebar ▸ Selected tab glow (not in Arc): the open tab's row lit with a hairline and a glow
+    /// (SelectedTabLook). Off, Arc's row, by default.
+    public var selectedTabGlow: SelectedTabGlow = .off
+    /// Clear glass is on and macOS can draw it: the sidebar's controls wear it, and the tab rows wear none.
+    public func clearGlass(supported: Bool, reduceTransparency: Bool) -> Bool {
+        supported && liquidGlassSidebarControls && glassStyle == .clear && !reduceTransparency
+    }
     /// Limit the material to the selected sidebar item and the address field during in-place editing.
     public var sidebarGlassActiveOnly: Bool = false
     /// Use the selected tab's neutral fill for a Favorite wearing active-only glass.
@@ -1117,6 +1137,9 @@ public struct AppSettings: Codable, Equatable {
     }
     /// Settings ▸ Tabs ▸ Text size (not in Arc): the sidebar rows' titles, 11 to Arc's 14 pt (TabSize).
     public var tabTextSize: Double = TabSize.arcText
+    /// Settings ▸ Design ▸ Sidebar ▸ Tab size ▸ Corners (Cra's own, not in Arc, Ideas #1755): Cra's own corners as a share of Arc's,
+    /// in whole percent, 0 (square) to 200 (CornerRoundness). Arc's 100 by default.
+    public var cornerRoundness: Double = CornerRoundness.arcPercent
     /// Settings ▸ Tabs ▸ "Fit more in a narrow sidebar" (Discussions #988, tronic1983; not in Arc), off by default:
     /// four favorites per row, pinned extensions closer together and every space's icon in the dock (TabSize.narrow).
     public var narrowSidebar: Bool = false
@@ -1132,7 +1155,8 @@ public struct AppSettings: Codable, Equatable {
     public var revealHiddenSidebarAtOnce: Bool = false
     /// The sidebar's sizes as it draws them.
     public var tabSize: TabSize { TabSize(height: tabHeight, text: tabTextSize, narrow: narrowSidebar,
-                                          favoritesPerRow: favoritesPerRow, stretchLastFavoritesRow: stretchLastFavoritesRow) }
+                                          favoritesPerRow: favoritesPerRow, stretchLastFavoritesRow: stretchLastFavoritesRow,
+                                          roundness: CornerRoundness(percent: cornerRoundness)) }
     /// Settings ▸ Tabs ▸ "Click beside the Library closes it" (not in Arc), off by default: a left click on the page
     /// beside the open Library leaves it, as its back arrow does, and goes no further (LibraryClickBeside).
     public var libraryClickBesideCloses: Bool = false
@@ -1182,7 +1206,7 @@ public struct AppSettings: Codable, Equatable {
     /// emoji), off by default: on Open folders on cards, a group in Today that first holds tabs from two or more sites
     /// gets one emoji that the Mac's Apple Intelligence model picks from its tab titles (`GroupEmoji`).
     public var groupEmoji: Bool = false
-    /// Arc Max's 5-Second Previews (fiveSecondPreviewsEnabled / fiveSecondPreviews): hover or Shift-hover
+    /// Arc Max's 5-Second Previews (hoverCardsEnabled, Arc's hover cards): hover or Shift-hover
     /// on a link generates a summary of the webpage using the Mac's Apple Intelligence model.
     /// Off by default, like Arc Max.
     public var fiveSecondPreviews: Bool = false
@@ -1495,7 +1519,9 @@ extension AppSettings {
         peekExpandInSourceTab = try c.decodeIfPresent(Bool.self, forKey: .peekExpandInSourceTab) ?? false
         peekOnShiftClick = try c.decodeIfPresent(Bool.self, forKey: .peekOnShiftClick) ?? true
         littleWindowShortcutEverywhere = try c.decodeIfPresent(Bool.self, forKey: .littleWindowShortcutEverywhere) ?? true
-        littleWindowOnOptionCommandClick = try c.decodeIfPresent(Bool.self, forKey: .littleWindowOnOptionCommandClick) ?? false
+        if try c.decodeIfPresent(Bool.self, forKey: .littleWindowOnOptionCommandClickDefaultMigrated) == true {
+            littleWindowOnOptionCommandClick = try c.decodeIfPresent(Bool.self, forKey: .littleWindowOnOptionCommandClick) ?? true
+        }
         openLinksInForeground = try c.decodeIfPresent(Bool.self, forKey: .openLinksInForeground) ?? false
         splitMorePanes = try c.decodeIfPresent(Bool.self, forKey: .splitMorePanes) ?? false
         splitGrid = try c.decodeIfPresent(Bool.self, forKey: .splitGrid) ?? false
@@ -1567,6 +1593,7 @@ extension AppSettings {
         if try c.decodeIfPresent(Bool.self, forKey: .commandBarScopeMigrated) == true {
             commandBarCurrentSpaceOnly = try c.decodeIfPresent(Bool.self, forKey: .commandBarCurrentSpaceOnly) ?? true
         }
+        followSidebarOrderOnClose = try c.decodeIfPresent(Bool.self, forKey: .followSidebarOrderOnClose) ?? false
         reopenClosedTabCurrentSpaceOnly = try c.decodeIfPresent(Bool.self, forKey: .reopenClosedTabCurrentSpaceOnly) ?? false
         commandBarRecentRows = (try? c.decodeIfPresent(Int.self, forKey: .commandBarRecentRows)) ?? CommandBarRowWindow.visibleRows
         commandBarRows = (try? c.decodeIfPresent(Int.self, forKey: .commandBarRows)) ?? CommandBarRowWindow.maxSuggestions
@@ -1594,6 +1621,8 @@ extension AppSettings {
             .flatMap(AdaptiveDarkPolicy.normalizedSites)
         translucentSidebar = try c.decodeIfPresent(Bool.self, forKey: .translucentSidebar) ?? false
         liquidGlassSidebarControls = try c.decodeIfPresent(Bool.self, forKey: .liquidGlassSidebarControls) ?? false
+        glassStyle = (try? c.decodeIfPresent(GlassStyle.self, forKey: .glassStyle)) ?? .tinted
+        selectedTabGlow = (try? c.decodeIfPresent(SelectedTabGlow.self, forKey: .selectedTabGlow)) ?? .off
         sidebarGlassActiveOnly = try c.decodeIfPresent(Bool.self, forKey: .sidebarGlassActiveOnly) ?? false
         sidebarGlassMonochromeTint = try c.decodeIfPresent(Bool.self, forKey: .sidebarGlassMonochromeTint) ?? false
         sidebarGlassOpacity = Self.clampedSidebarGlassOpacity((try? c.decode(Double.self, forKey: .sidebarGlassOpacity)) ?? Self.defaultSidebarGlassOpacity)
@@ -1606,6 +1635,7 @@ extension AppSettings {
         // Cra 0.1.60 saved only the switch: Compact tabs on loads as a 32 pt Tab height.
         tabHeight = (try? c.decodeIfPresent(Double.self, forKey: .tabHeight)) ?? sidebarDensity.tabHeight
         tabTextSize = (try? c.decodeIfPresent(Double.self, forKey: .tabTextSize)) ?? TabSize.arcText
+        cornerRoundness = (try? c.decodeIfPresent(Double.self, forKey: .cornerRoundness)) ?? CornerRoundness.arcPercent
         narrowSidebar = try c.decodeIfPresent(Bool.self, forKey: .narrowSidebar) ?? false
         favoritesPerRow = FavoritesLayout.clampedPerRow((try? c.decodeIfPresent(Int.self, forKey: .favoritesPerRow)) ?? FavoritesLayout.arcPerRow)
         stretchLastFavoritesRow = (try? c.decodeIfPresent(Bool.self, forKey: .stretchLastFavoritesRow)) ?? false
@@ -1713,10 +1743,12 @@ extension Space {
         // A picture is a small PNG the app made (SpaceIconImage). Bytes far past that size came from
         // somewhere else (a hand-edited or synced file) and are dropped rather than decoded.
         iconImage = try c.decodeIfPresent(Data.self, forKey: .iconImage).flatMap { $0.count <= Space.maxIconImageBytes ? $0 : nil }
+        iconImageTinted = try c.decodeIfPresent(Bool.self, forKey: .iconImageTinted)
         standaloneWindowID = try c.decodeIfPresent(UUID.self, forKey: .standaloneWindowID)
         searchEngine = try c.decodeIfPresent(String.self, forKey: .searchEngine)
         // Not one Cra wrote (a hand edit): no picture, and the rest of the sidebar loads.
         homeBackground = (try? c.decodeIfPresent(HomeBackground.self, forKey: .homeBackground)) ?? nil
+        defaultContainerID = try? c.decodeIfPresent(UUID.self, forKey: .defaultContainerID)
         // Edit Space… → Save in 0.1.31 and older wrote 🌱 beside a space's symbol, and the sidebar
         // drew both stacked (#205). The symbol was the space's icon, so the emoji beside it goes.
         if symbol?.isEmpty == false { emoji = "" }

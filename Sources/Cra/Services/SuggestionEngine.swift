@@ -33,6 +33,8 @@ struct Suggestion: Identifiable, Equatable {
     var fromSearchEngine = false
     /// A space's row: the space's name, drawn in a pill after "Focus on" with its icon, as Arc does.
     var pillName: String? = nil
+    /// A command whose name the typed text starts (CraCore CommandBarRanking.namedCommand lifts it over the pages, #1775).
+    var startsName = false
     /// A site the user may never have been to, whose icon is not asked for (SiteIconQueue): anything but
     /// one of the user's tabs, archived tabs or visited pages.
     var isPresetSite: Bool {
@@ -45,6 +47,14 @@ struct Suggestion: Identifiable, Equatable {
     var tabID: UUID? {
         if case .switchToTab(let id) = kind { return id }
         return nil
+    }
+    /// A row that opens a page (a tab, an archived tab, history, an address, a top site), not a search or a command:
+    /// what ⇧⌘C copies with the bar open (CraCore CopyURL, #1758).
+    var isPage: Bool {
+        switch kind {
+        case .switchToTab, .archived, .history, .navigate, .topDomain: return true
+        default: return false
+        }
     }
 }
 
@@ -103,7 +113,10 @@ final class SuggestionEngine {
         }
 
         var items: [Suggestion] = []
-        let typed = typedRow(query: query)
+        // A site search with no %s typed out in full ("ghcra" for github.com/VictorKildahl/cra) goes to its address
+        // on Return, above the search of the text, as in Chromium's omnibox (#1785).
+        let shortcut = ChromiumSearchEngine.shortcut(for: query, among: engines.keywords)
+        let typed = shortcut.map(shortcutRow) ?? typedRow(query: query)
         // One clock reading for the keystroke, not two per matching row (#617).
         now = Date()
         items.append(contentsOf: tabSuggestions(q, excluding: currentTabID))
@@ -135,8 +148,12 @@ final class SuggestionEngine {
         let endsInSpace = rawQuery.hasSuffix(" ")
         // Arc 1.171 lists a command the text names above it too: "sett" → Settings,
         // "clear" → Clear Cache and Refresh, "clear cook" → Clear Cookies and Refresh.
-        let namedCommand: Bool
-        if let top = items.first, case .command = top.kind, top.score >= 68 { namedCommand = true } else { namedCommand = false }
+        // And one whose name the text starts, over the pages that outrank it: "dar" → Extension: Dark Reader (#1775).
+        let namedCommandID = CommandBarRanking.namedCommand(q, in: items, named: { row in
+            if case .command = row.kind { return row.score >= 68 }
+            return false
+        }, startsName: \.startsName).map { items[$0].id }
+        let namedCommand = namedCommandID != nil
         // A space the text names, from wherever it ranked: "finan" → Focus on FINANCE (CraCore CommandBarRanking.firstRow).
         func spaceTitle(_ row: Suggestion) -> String? {
             if case .switchSpace(let id) = row.kind { return store.space(id)?.title }
@@ -146,8 +163,15 @@ final class SuggestionEngine {
         // A trailing space rejects the site's completion, as in Arc: the site stays listed, but Return searches.
         // A space the text names still leads with the completing row one down (#911).
         if endsInSpace, space == nil { completion = nil }
-        switch CommandBarRanking.firstRow(rawQuery, space: space, completion: completion.flatMap { c in items.firstIndex { $0.id == c.candidateID } },
-                                          command: namedCommand) {
+        if shortcut != nil { completion = nil }
+        let first = shortcut != nil ? .typed : CommandBarRanking.firstRow(rawQuery, space: space, completion: completion.flatMap { c in items.firstIndex { $0.id == c.candidateID } },
+                                               command: namedCommand)
+        func liftNamedCommand() {
+            guard let slot = CommandBarRanking.namedCommandSlot(first), let id = namedCommandID,
+                  let at = items.firstIndex(where: { $0.id == id }), at != slot else { return }
+            items.insert(items.remove(at: at), at: min(slot, items.count - 1))
+        }
+        switch first {
         case .space(let lead):
             // The row that completed the text goes one row down, and the field completes nothing: Return goes to the space.
             let focus = items.remove(at: lead)
@@ -157,10 +181,17 @@ final class SuggestionEngine {
         case .completion(let idx):
             items.insert(items.remove(at: idx), at: 0)
             items.insert(typed, at: 1)
+            liftNamedCommand()
         case .command:
+            liftNamedCommand()
             items.insert(typed, at: 1)
         case .typed:
             items.insert(typed, at: 0)
+            if let shortcut {
+                // Its page from history or the top sites would only repeat the row; an open tab still offers to switch.
+                items.removeAll { ($0.kind == .history || $0.kind == .topDomain) && $0.url == shortcut.url }
+                items.insert(typedRow(query: query, id: "typedSearch"), at: 1)
+            }
         }
         if case .newTab = mode, let folderSpace, let space = store.space(folderSpace) {
             // The bar shows `maxRows` rows: a folder named as typed comes first, and otherwise at most one
@@ -175,7 +206,14 @@ final class SuggestionEngine {
             items.insert(contentsOf: ranked, at: exact ? 0 : min(items.count, 2))
             if exact { completion = nil }
         }
-        if store.settings.searchSuggestions {
+        // An exact alias wins even over a named folder or an already open tab. Keep search one arrow away.
+        if let url = store.quickActions.url(for: rawQuery) {
+            let action = Suggestion(id: "quickAction", kind: .navigate, title: query, subtitle: url, url: url,
+                                    faviconKey: FaviconKey.sectionKey(for: url), symbol: "globe", trailing: BrowserLocalization.text("Quick Action"), score: 0)
+            items.removeAll { $0.id == typed.id }
+            items.insert(contentsOf: [action, typed], at: 0)
+            completion = nil
+        } else if store.settings.searchSuggestions {
             let at = items.firstIndex(where: \.loose) ?? items.count
             if at < Self.maxRows {
                 items.insert(contentsOf: searchSuggestions(query, after: items).prefix(Self.maxRows - at), at: at)
@@ -389,10 +427,24 @@ final class SuggestionEngine {
     }
 
     /// Arc's Delete Suggestion (#779): a visited page's row leaves the bar's profile's history, Cra's and Chromium's.
-    /// false for a row that isn't a visited page's (CraCore SuggestionDeletion).
+    /// An archived tab's row leaves the archive, with every archived copy of its page this bar suggests, and its page
+    /// leaves the history the same way, so nothing brings it back (#779 follow-up). false for any other row
+    /// (CraCore SuggestionDeletion).
     @discardableResult
     func delete(_ s: Suggestion) -> Bool {
-        guard !incognito, let url = SuggestionDeletion.page(rowID: s.id) else { return false }
+        guard !incognito else { return false }
+        let url: String
+        if let page = SuggestionDeletion.page(rowID: s.id) {
+            url = page
+        } else if let archived = SuggestionDeletion.archivedTab(rowID: s.id),
+                  let page = store.archive.first(where: { $0.id == archived })?.item.tab?.url {
+            let suggested = store.archive.filter { suggests($0, on: barProfile) }.compactMap { e in e.item.tab.map { (id: e.id, url: $0.url) } }
+            store.removeFromArchive(SuggestionDeletion.archivedCopies(of: archived, in: suggested))
+            url = page
+            CraLog.note("command bar deleted an archived tab")
+        } else {
+            return false
+        }
         store.deleteHistoryPage(url, profile: barProfile)
         let deleted = CraCEFRuntime.deleteHistoryURL(url, profilePath: store.profilePath(profile: barProfile))
         CraLog.note("command bar deleted a visited page\(deleted ? "" : " (Chromium's history not loaded)")")
@@ -463,7 +515,7 @@ final class SuggestionEngine {
     /// Asks the search engine about `rawQuery`; `done` runs when its answer is in, to list again.
     func fetchSearchSuggestions(for rawQuery: String, done: @escaping @MainActor () -> Void) {
         let query = rawQuery.trimmingCharacters(in: .whitespaces)
-        guard store.settings.searchSuggestions, !query.isEmpty, !query.contains("://") else { return }
+        guard store.settings.searchSuggestions, !query.isEmpty, !query.contains("://"), store.quickActions.url(for: rawQuery) == nil else { return }
         remote.fetch(query, engine: searchEngine, done: done)
     }
 
@@ -508,15 +560,21 @@ final class SuggestionEngine {
 
     static func urlFromInput(_ s: String) -> String { TypedURL.fromInput(s) }
 
-    private func typedRow(query: String) -> Suggestion {
+    private func typedRow(query: String, id: String = "typed") -> Suggestion {
         if Self.looksLikeURL(query) {
             let url = Self.urlFromInput(query)
-            return Suggestion(id: "typed", kind: .navigate, title: query, subtitle: BrowserLocalization.text("Open URL"), url: url,
+            return Suggestion(id: id, kind: .navigate, title: query, subtitle: BrowserLocalization.text("Open URL"), url: url,
                               faviconKey: FaviconKey.sectionKey(for: url), symbol: "globe", trailing: nil, score: 1000)
         }
         let engine = searchEngine
-        return Suggestion(id: "typed", kind: .search, title: query, subtitle: BrowserLocalization.format("Search %1$@", "\(engine.name)"),
+        return Suggestion(id: id, kind: .search, title: query, subtitle: BrowserLocalization.format("Search %1$@", engine.name),
                           url: engine.searchURL(query), faviconKey: nil, symbol: "magnifyingglass", trailing: nil, score: 1000)
+    }
+
+    /// The typed row for a keyword shortcut: its name and its address, as Chromium's omnibox lists one (#1785).
+    private func shortcutRow(_ engine: ChromiumSearchEngine) -> Suggestion {
+        Suggestion(id: "typed", kind: .navigate, title: engine.name, subtitle: Self.humanURL(engine.url), url: engine.url,
+                   faviconKey: FaviconKey.sectionKey(for: engine.url), symbol: "globe", trailing: nil, score: 1000)
     }
 
     // MARK: Sources
@@ -606,6 +664,9 @@ final class SuggestionEngine {
         return out
     }
 
+    /// A command's name score when the typed text starts its name (`nameScore`, ExtensionCommand.score).
+    static let startsNameScore: Double = 80
+
     private func commandSuggestions(_ q: String, currentTabID: UUID?, spaceShown: UUID?) -> [Suggestion] {
         guard q.count >= 2 else { return [] }
         return actionRows(q, currentTabID: currentTabID, spaceShown: spaceShown).map { row in
@@ -637,7 +698,8 @@ final class SuggestionEngine {
             let s = nameScore(name, triggers: a.triggers + [a.name.lowercased()])
             guard s > 0 else { continue }
             out.append((Suggestion(id: "cmd:\(a.id)", kind: .command(a.id), title: name, subtitle: BrowserLocalization.text("Command"),
-                                   url: nil, faviconKey: nil, symbol: a.symbol ?? "command", trailing: a.primary?.display, score: s),
+                                   url: nil, faviconKey: nil, symbol: a.symbol ?? "command", trailing: a.primary?.display, score: s,
+                                   startsName: s >= Self.startsNameScore),
                         store.ranking.commandUsage[a.id] ?? 0))
         }
         // The profile's "New documents" app as one command, "New Google Doc" (Arc, #375); none while it's "——".
@@ -646,7 +708,8 @@ final class SuggestionEngine {
             if s > 0 {
                 let id = NewDocumentApp.commandID
                 out.append((Suggestion(id: "cmd:\(id)", kind: .command(id), title: doc.commandName, subtitle: BrowserLocalization.text("Command"),
-                                       url: nil, faviconKey: nil, symbol: "doc.badge.plus", trailing: nil, score: s),
+                                       url: nil, faviconKey: nil, symbol: "doc.badge.plus", trailing: nil, score: s,
+                                       startsName: s >= Self.startsNameScore),
                             store.ranking.commandUsage[id] ?? 0))
             }
         }
@@ -657,7 +720,8 @@ final class SuggestionEngine {
             if s > 0 {
                 let id = SafariEngineCommand.id
                 out.append((Suggestion(id: "cmd:\(id)", kind: .command(id), title: title, subtitle: "Command",
-                                       url: nil, faviconKey: nil, symbol: "safari", trailing: nil, score: s),
+                                       url: nil, faviconKey: nil, symbol: "safari", trailing: nil, score: s,
+                                       startsName: s >= Self.startsNameScore),
                             store.ranking.commandUsage[id] ?? 0))
             }
         }
@@ -668,7 +732,8 @@ final class SuggestionEngine {
             if s > 0 {
                 let cid = ReplacePinCommand.id
                 out.append((Suggestion(id: "cmd:\(cid)", kind: .command(cid), title: ReplacePinCommand.title, subtitle: "Command",
-                                       url: nil, faviconKey: nil, symbol: ReplacePinCommand.symbol, trailing: nil, score: s),
+                                       url: nil, faviconKey: nil, symbol: ReplacePinCommand.symbol, trailing: nil, score: s,
+                                       startsName: s >= Self.startsNameScore),
                             store.ranking.commandUsage[cid] ?? 0))
             }
         }
@@ -682,7 +747,7 @@ final class SuggestionEngine {
                 let id = ExtensionCommand.commandID(e.extensionID)
                 out.append((Suggestion(id: "cmd:\(id)", kind: .command(id), title: title, subtitle: "Extension", url: nil,
                                        faviconKey: ExtensionCommand.iconKey(e.extensionID), symbol: "puzzlepiece.extension",
-                                       trailing: nil, score: s),
+                                       trailing: nil, score: s, startsName: s >= Self.startsNameScore),
                             store.ranking.commandUsage[id] ?? 0))
             }
         }
@@ -706,14 +771,13 @@ final class SuggestionEngine {
             }
         }
         // Arc's "Pin to <space> / <folder path>" (#1040): every folder of every space, nested ones too, found by the start
-        // of a word in its own name (not its path, so "Blandet" doesn't list every folder inside it). Group on cards.
+        // of a word in its own name (not its path, so "Blandet" doesn't list every folder inside it), or by the row's own
+        // words, "pin to rel" (#1832; FolderMoveTarget.score). Group on cards.
         if currentTabID != nil {
             let kind = BrowserLocalization.text(TabGroupEdits.containerName(cards: store.settings.folderCards))
             let spaces = incognito ? [] : store.orderedSpaces
             for target in FolderMoveTarget.all(in: spaces, children: { self.store.children(of: $0) }) {
-                let name = target.name.lowercased()
-                let m: Double = name.hasPrefix(q) ? 80
-                    : name.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).contains { $0.hasPrefix(q) } ? 68 : 0
+                let m = target.score(query: q)
                 if m > 0 {
                     out.append((Suggestion(id: "folder:\(target.folderID)", kind: .moveToFolder(target.folderID), title: BrowserLocalization.format("Pin to %1$@", target.path.joined(separator: " / ")),
                                            subtitle: kind, url: nil, faviconKey: nil, symbol: "folder", trailing: nil, score: m - 5, spaceID: target.spaceID), 0))

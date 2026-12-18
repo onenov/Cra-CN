@@ -89,6 +89,7 @@ final class SettingsNavigation {
     var shortcut: String?
     /// The first tab's Share Cra with a Friend sheet is up.
     var sharing = false
+    var quickActions = false
 
     // Search (Discussion #1089, not in Arc): the field takes the tabs' place and the results the pane's.
     var searching = false
@@ -142,6 +143,11 @@ final class SettingsWindowController: NSWindowController {
     }
 
     func show(_ place: SettingsPlace) { nav.show(place) }
+    func showQuickActions() {
+        nav.endSearch()
+        nav.show(SettingsPlace(.commandBar))
+        nav.quickActions = true
+    }
     /// Shortcuts with `action` chosen.
     func showShortcut(_ action: String) {
         nav.shortcut = action
@@ -211,8 +217,9 @@ final class SettingsWindowController: NSWindowController {
 }
 
 /// Takes neither the keyboard nor main while Cra comes forward for a press on Picture in Picture's window, as the
-/// browser windows do (#1411): AppKit raised it then, over the app the user was in. The covered one is out of sight
-/// meanwhile (BrowserWindowsBehind); this keeps AppKit from picking one that isn't, such as one on another Space.
+/// browser windows do (#1411): AppKit raised it then, over the app the user was in. The covered one goes back behind
+/// that app as the activation lands (BrowserWindowsBehind); this keeps AppKit from picking one that isn't covered, such
+/// as one on another Space.
 final class SettingsWindow: NSWindow {
     override var canBecomeKey: Bool { !CraWindow.stayBehindWhileComingForward && super.canBecomeKey }
     override var canBecomeMain: Bool { !CraWindow.stayBehindWhileComingForward && super.canBecomeMain }
@@ -220,7 +227,7 @@ final class SettingsWindow: NSWindow {
 
 /// The tabs over the pane of the chosen one.
 struct SettingsRoot: View {
-    let nav: SettingsNavigation
+    @Bindable var nav: SettingsNavigation
     let actions: SettingsActions
     let titleChanged: (SettingsTab) -> Void
     @Environment(SidebarStore.self) private var store
@@ -269,7 +276,7 @@ struct SettingsRoot: View {
         .overlay(alignment: .topTrailing) {
             Button { nav.searching ? nav.endSearch() : nav.startSearch() } label: {
                 Image(systemName: "magnifyingglass").font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(nav.searching ? Color.settingsBlue : Color.secondary)
+                    .foregroundStyle(nav.searching ? Color.settingsAccent : Color.secondary)
                     .frame(width: 28, height: 28)
                     .contentShape(Rectangle())
             }
@@ -280,6 +287,7 @@ struct SettingsRoot: View {
             .padding(.trailing, 8)
         }
         .ignoresSafeArea(.container, edges: .top)
+        .sheet(isPresented: $nav.quickActions) { QuickActionsView().environment(store) }
         .onChange(of: nav.tab) { _, tab in titleChanged(tab) }
         // A name chosen on the first tab's card renames that tab, and the window's title with it (Discussion #1585).
         .onChange(of: store.settings.memberName) { _, _ in titleChanged(nav.tab) }
@@ -394,7 +402,7 @@ private struct SettingsTabButton: View {
                     .frame(height: 24)
                 Text(tab.displayTitle(fullName: store.memberFullName)).font(.system(size: 12))
             }
-            .foregroundStyle(selected ? Color.settingsBlue : Color.secondary)
+            .foregroundStyle(selected ? Color.settingsAccent : Color.secondary)
             .padding(.horizontal, 5.5)
             .frame(minWidth: SettingsMetrics.tabMinWidth, minHeight: SettingsMetrics.tabPillHeight)
             .background {
@@ -455,13 +463,14 @@ extension SettingsNavigation {
     private static let entriesWithoutMonochromeTint = SettingsIndex.entries.filter {
         $0.page != .sidebar || $0.title != "Monochrome tint on glass"
     }
-    private static let entriesWithoutGlassTweaks = entriesWithoutMonochromeTint.filter {
+    /// Clear glass has no opacity, active-only or monochrome tweaks of its own: they are Tinted's.
+    private static let entriesWithoutTintedTweaks = entriesWithoutMonochromeTint.filter {
         $0.page != .sidebar || !["Glass on active items only", "Glass opacity"].contains($0.title)
     }
-
     var results: [SettingsEntry] {
         let glassEnabled = store.settings.liquidGlassSidebarControls && SidebarControlGlass.isSupported
-        guard glassEnabled else { return SettingsSearch.results(for: query, in: Self.entriesWithoutGlassTweaks, localize: BrowserLocalization.text) }
+        guard glassEnabled else { return SettingsSearch.results(for: query, in: Self.entriesWithoutTintedTweaks, localize: BrowserLocalization.text) }
+        if store.settings.glassStyle == .clear { return SettingsSearch.results(for: query, in: Self.entriesWithoutTintedTweaks, localize: BrowserLocalization.text) }
         return SettingsSearch.results(for: query, in: store.settings.sidebarGlassActiveOnly ? SettingsIndex.entries : Self.entriesWithoutMonochromeTint, localize: BrowserLocalization.text)
     }
     var selectedResult: SettingsEntry? {
@@ -525,7 +534,7 @@ private struct SettingsSearchRow: View {
         Button(action: pick) {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: entry.tab.symbol).font(.system(size: 14))
-                    .foregroundStyle(Color.settingsBlue)
+                    .foregroundStyle(Color.settingsAccent)
                     .frame(width: 22, height: 18)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(BrowserLocalization.text(entry.title)).font(.system(size: 13))
@@ -539,7 +548,7 @@ private struct SettingsSearchRow: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 7)
             .background(RoundedRectangle(cornerRadius: SettingsMetrics.cardCorner, style: .continuous)
-                .fill(Color.settingsBlue.opacity(selected ? 0.16 : hovered ? 0.08 : 0)))
+                .fill(Color.settingsAccent.opacity(selected ? 0.16 : hovered ? 0.08 : 0)))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

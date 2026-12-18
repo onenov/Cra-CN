@@ -35,3 +35,4 @@
 "Failed to Download" = "下载失败";
 "Download" = "下载文件";
 "%1$@ from %2$@" = "%1$@，来自 %2$@";
+"Cancelled · from %1$@" = "已取消 · 来自 %1$@";

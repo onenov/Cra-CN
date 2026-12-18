@@ -16,6 +16,11 @@ final class PaneCardView: NSView {
     /// Chrome's bars over the page, which Cra draws for the Chromium engine (PageInfoBar): above the page, which
     /// gets the rest of the web area.
     let infoBarStrip = InfoBarStrip()
+    /// Per-pane MCP `browser_headers` override banner and collapsed 6 pt strip.
+    let headerBannerView = HeaderOverrideBannerView()
+    let headerStripView = HeaderOverrideStripView()
+    private(set) var headerBannerSummary: BrowserHeaders.BannerSummary?
+    private(set) var headerBannerDismissed = false
     /// Hairline under the toolbar when the pane has no page (Arc draws it on the tinted card).
     private let hairline = NSView()
     /// The card behind the toolbar, in the toolbar's colour. A card with a page paints nothing else:
@@ -25,6 +30,10 @@ final class PaneCardView: NSView {
     /// page window's corners are anti-aliased, so a fill reaching the card's edge showed through
     /// them as a light rim in every rounded corner.
     private let pageBackground = PagePlace()
+    /// The same fill between the rounded corners, edge to edge like the toolbar above it: the page's straight
+    /// edges have no anti-aliased pixels to show a rim through, and an inset there left a 1 pt strip of sidebar
+    /// down both sides until the page painted (PageFill).
+    private let pageSides = PagePlace()
     var showToolbar = true { didSet { needsLayout = true } }
     /// Settings ▸ Tabs ▸ "Hide the toolbar until the pointer reaches the top of the page"
     /// (ToolbarAutoHide): the bar takes no room above the page. It floats over the page's top
@@ -44,6 +53,35 @@ final class PaneCardView: NSView {
     var toolbarIsFloating: Bool { floatsToolbar && showToolbar && hasPage }
     /// What the bar takes from the top of the card: its height, or nothing while it floats or is hidden.
     var barInset: CGFloat { showToolbar && !toolbarIsFloating ? toolbarHeight : 0 }
+    /// What this pane's header override banner (or collapsed strip) takes from the top of its card for a given size.
+    func headerBannerHeight(forCardSize size: NSSize, topBarInset: CGFloat) -> CGFloat {
+        guard headerBannerSummary != nil, hasPage, tabID != ShellView.noTabID else { return 0 }
+        let available = max(0, size.height - topBarInset - bottomBarHeight)
+        if !headerBannerDismissed, size.width >= 120, available >= HeaderOverrideBannerView.height + 40 {
+            return HeaderOverrideBannerView.height
+        }
+        if headerBannerDismissed, size.width >= 120, available >= HeaderOverrideStripView.height + 40 {
+            return HeaderOverrideStripView.height
+        }
+        return 0
+    }
+    var headerBannerInset: CGFloat { headerBannerHeight(forCardSize: bounds.size, topBarInset: barInset) }
+
+    func updateHeaderOverrideBanner(summary: BrowserHeaders.BannerSummary?, dismissed: Bool) {
+        let oldInset = headerBannerInset
+        let changed = (headerBannerSummary != summary) || (headerBannerDismissed != dismissed)
+        headerBannerSummary = summary
+        headerBannerDismissed = dismissed
+        if let summary {
+            headerBannerView.configure(with: summary)
+            headerStripView.configure(with: summary)
+        }
+        if changed || headerBannerInset != oldInset {
+            needsLayout = true
+            onToolbarHeightChange?()
+            layoutSubtreeIfNeeded()
+        }
+    }
     /// A line under the floating bar, which has the page behind it instead of an edge of its own.
     private let floatingEdge = NSView()
     var toolbarHeight: CGFloat = CraMetrics.toolbarHeight {
@@ -114,7 +152,12 @@ final class PaneCardView: NSView {
     /// Whether a card with no page is drawn light: Arc's appearance (the space's Light or Dark, macOS on Auto), as
     /// the empty card's veil follows it (#669).
     var emptyCardIsLight: Bool {
-        SpaceTheme.isLight(ground.appearance, systemDark: SystemAppearance.shared.isDark, forcedDark: SystemAppearance.shared.forcedDark)
+        IncognitoLook.cardLight(ground.appearance, systemDark: SystemAppearance.shared.isDark,
+                                forcedDark: SystemAppearance.shared.forcedDark, incognito: incognito)
+    }
+    /// A card in an Incognito window: with no page it stays dark under View ▸ Appearance ▸ Light, as Arc's (#1702).
+    var incognito = false {
+        didSet { if incognito != oldValue { refreshBackground() } }
     }
     /// The dark veil the home page's card takes with New Tab ▸ Home Page on a dark appearance (CraCore
     /// HomePage.dimsCard): how much #121212 lies over the space's colour. Nil keeps Arc's empty card.
@@ -136,10 +179,11 @@ final class PaneCardView: NSView {
     private var swipedNoTabVeil: CGFloat?
     private static let veilSettleKey = "spaceVeilSettle"
 
-    static func noTabVeil(for ground: (appearance: String, lightness: Double)) -> CGFloat {
-        CGFloat(CardVeil.noTabCard(light: SpaceTheme.isLight(ground.appearance,
-                                                            systemDark: SystemAppearance.shared.isDark,
-                                                            forcedDark: SystemAppearance.shared.forcedDark),
+    static func noTabVeil(for ground: (appearance: String, lightness: Double), incognito: Bool) -> CGFloat {
+        CGFloat(CardVeil.noTabCard(light: IncognitoLook.cardLight(ground.appearance,
+                                                                 systemDark: SystemAppearance.shared.isDark,
+                                                                 forcedDark: SystemAppearance.shared.forcedDark,
+                                                                 incognito: incognito),
                                   groundLightness: ground.lightness))
     }
 
@@ -156,7 +200,7 @@ final class PaneCardView: NSView {
 
     func settleNoTabVeil(to ground: (appearance: String, lightness: Double), velocity: Double) {
         guard let last = swipedNoTabVeil else { return }
-        let target = Self.noTabVeil(for: ground)
+        let target = Self.noTabVeil(for: ground, incognito: incognito)
         // Update the ground while the swipe still owns the visible veil. The later window refresh
         // sees this same ground, so it cannot change the brightness a second time.
         CATransaction.begin()
@@ -178,7 +222,7 @@ final class PaneCardView: NSView {
             refreshBackground()
             return
         }
-        let target = Self.noTabVeil(for: ground)
+        let target = Self.noTabVeil(for: ground, incognito: incognito)
         let shown = layer.presentation()?.backgroundColor?.alpha ?? start
         CATransaction.begin()
         CATransaction.setDisableActions(true)
@@ -345,6 +389,7 @@ final class PaneCardView: NSView {
     /// card and toolbar follow it.
     func retarget(to id: UUID) {
         tabID = id
+        PageCaptures.clearFreeze(in: webArea)
         (toolbarHost as? PaneToolbarView)?.paneTabID = id == ShellView.noTabID ? nil : id
         frozenWebBounds = nil
         videoAway = nil
@@ -366,6 +411,7 @@ final class PaneCardView: NSView {
         webArea.autoresizesSubviews = false
         pageBackground.wantsLayer = true
         pageBackground.layer?.cornerCurve = .continuous
+        pageSides.wantsLayer = true
         toolbarBackground.wantsLayer = true
         hairline.wantsLayer = true
         hairline.isHidden = true
@@ -376,10 +422,16 @@ final class PaneCardView: NSView {
         elsewhereView.layer?.cornerCurve = .continuous
         elsewhereView.layer?.masksToBounds = true
         elsewhereView.isHidden = true
+        addSubview(pageSides)
         addSubview(pageBackground)
         addSubview(elsewhereView)
         addSubview(webArea)
         addSubview(infoBarStrip)
+        headerBannerView.isHidden = true
+        headerStripView.isHidden = true
+        headerStripView.fillsEdgeToEdge = true
+        addSubview(headerBannerView)
+        addSubview(headerStripView)
         addSubview(toolbarBackground)
         addSubview(hairline)
         addSubview(floatingEdge)
@@ -405,7 +457,7 @@ final class PaneCardView: NSView {
         let noTab = tabID == ShellView.noTabID || homeView != nil
         // With no tab Arc's card follows its appearance (the space's Light or Dark, macOS on Auto), not how dark the
         // theme reads: white on Light, faint on Dark, a light theme too (#669).
-        let veil = noTab ? swipedNoTabVeil ?? Self.noTabVeil(for: ground)
+        let veil = noTab ? swipedNoTabVeil ?? Self.noTabVeil(for: ground, incognito: incognito)
             : CGFloat(CardVeil.white(noTab: false, dark: isDark))
         setCardVeil(veil)
         let bar = developerBar ?? toolbarColor.map { NSColor(Color(hex: $0)) } ?? .white
@@ -415,6 +467,7 @@ final class PaneCardView: NSView {
         // "clear": a page of Cra's own that lets the window's backdrop through (an Easel, as in Arc).
         let page = pageColor == "clear" ? NSColor.clear : pageColor.map { NSColor(Color(hex: $0)) } ?? CraBrowser.pageCanvasColor
         pageBackground.layer?.backgroundColor = (hasPage ? page : NSColor.clear).cgColor
+        pageSides.layer?.backgroundColor = pageBackground.layer?.backgroundColor
         hairline.isHidden = hasPage || noTab || !showToolbar
         hairline.layer?.backgroundColor = NSColor(white: isDark ? 1 : 0, alpha: 0.08).cgColor
         floatingEdge.layer?.backgroundColor = NSColor(white: 0, alpha: 0.14).cgColor
@@ -439,6 +492,11 @@ final class PaneCardView: NSView {
         }, completionHandler: { [weak self] in
             MainActor.assumeIsolated { self?.needsLayout = true }
         })
+    }
+
+    /// `cra://debug?paneBars`: the bar's height and how far below the card's top edge the page starts (#1829).
+    var debugBarReadout: String {
+        String(format: "bar=%.0f page=%.0f", toolbarInSight ? toolbarHost.frame.height : 0, bounds.height - webArea.frame.maxY)
     }
 
     /// Whether the bar can be seen: shown, and inside the card (not put away above it).
@@ -473,21 +531,37 @@ final class PaneCardView: NSView {
         hairline.frame = NSRect(x: 0, y: b.height - th - 1, width: b.width, height: 1)
         hairline.isHidden = hasPage || tabID == ShellView.noTabID || homeView != nil || th == 0
         let bh = bottomBarHeight
-        webArea.frame = NSRect(x: 0, y: bh, width: b.width, height: max(0, b.height - th - bh))
+        let hh = headerBannerInset
+        let bannerTop = b.height - th
+        if hh > 0 && !headerBannerDismissed {
+            headerBannerView.frame = NSRect(x: 0, y: bannerTop - hh, width: b.width, height: hh)
+            headerBannerView.isHidden = false
+            headerStripView.isHidden = true
+        } else if hh > 0 && headerBannerDismissed {
+            headerStripView.frame = NSRect(x: 0, y: bannerTop - hh, width: b.width, height: hh)
+            headerBannerView.isHidden = true
+            headerStripView.isHidden = false
+        } else {
+            headerBannerView.isHidden = true
+            headerStripView.isHidden = true
+        }
+        let topInset = th + hh
+        webArea.frame = NSRect(x: 0, y: bh, width: b.width, height: max(0, b.height - topInset - bh))
         homeView?.frame = webArea.frame
         bottomBar?.frame = NSRect(x: 0, y: 0, width: b.width, height: bh)
         // The page window rounds the card's corners itself. Its stand-in fill keeps 1 pt clear of
         // every rounded edge: the same radius on the inset rect stays at least 1 pt inside the
         // page's curve, so the page's edge pixels only ever blend with the gradient behind the card.
+        // Between the corners it meets the card's edges (PageFill).
         let rounded = cornerRadius > 0
-        let inset: CGFloat = rounded ? 1 : 0
-        var fill = webArea.frame.insetBy(dx: inset, dy: 0)
-        fill.origin.y += inset
-        fill.size.height = max(0, fill.height - (th == 0 ? 2 * inset : inset))
+        let fills = PageFill.frames(page: webArea.frame, cornerRadius: cornerRadius, toolbar: topInset > 0)
+        let fill = fills.round
         pageBackground.frame = fill
+        pageSides.isHidden = fills.sides == nil
+        pageSides.frame = fills.sides ?? .zero
         pageBackground.layer?.cornerRadius = rounded ? cornerRadius : 0
-        pageBackground.layer?.maskedCorners = th == 0 ? [.layerMinXMinYCorner, .layerMaxXMinYCorner, .layerMinXMaxYCorner, .layerMaxXMaxYCorner]
-                                                      : [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+        pageBackground.layer?.maskedCorners = topInset == 0 ? [.layerMinXMinYCorner, .layerMaxXMinYCorner, .layerMinXMaxYCorner, .layerMaxXMaxYCorner]
+                                                            : [.layerMinXMinYCorner, .layerMaxXMinYCorner]
         elsewhereView.frame = fill
         videoAway?.frame = fill
         elsewhereCard?.frame = fill

@@ -37,6 +37,9 @@ final class PageStyle {
     private var canvasNeedsFallback: Bool?
     /// Whether the fallback stylesheet is currently on this page.
     private var canvasFallbackOn = false
+    /// Whether the page's boost has a filter now: a probe answered after the boost went off or lost its filter adds
+    /// nothing (#1741).
+    private var canvasWanted = false
     /// Counts the page's documents, so a probe answered after the next page committed is dropped.
     private var document = 0
     /// The stylesheet last adopted for this page's Boost, so live edits with unchanged CSS don't repaint.
@@ -50,6 +53,7 @@ final class PageStyle {
         canvasNeedsFallback = nil
         document += 1
         canvasFallbackOn = false
+        canvasWanted = false
         boostCSS = ""
         hasProceduralHiding = false
         keptLight = false
@@ -131,10 +135,10 @@ final class PageStyle {
 
     /// The page's boost: its stylesheet adopted like the theme data, its script run in the page.
     /// An emptied boost clears what an earlier one adopted. On Cra's Chromium engine its colours go to the engine,
-    /// which draws every colour but the page's images through them, as in Arc (#602); WebKit and CEF pages keep the
+    /// which draws every colour but the page's images through them, as in Arc (#602); WebKit pages keep the
     /// stylesheet's filter.
     func applyBoost(to browser: CraBrowser, clearing: Bool = true) {
-        let engineTints = Boost.engineDrawsTint(chromiumEngine: EngineFramework.isChromiumEngine, webKitPage: browser is WebKitBrowser)
+        let engineTints = Boost.engineDrawsTint(webKitPage: browser is WebKitBrowser)
         let boost = BrowserManager.boostFor?(browser.currentURL, engineTints)
         // A new document has nothing adopted: no call unless there is a boost to put on it.
         guard boost != nil || clearing else { return }
@@ -147,7 +151,9 @@ final class PageStyle {
         }
         applyCanvasFallback(css.contains("filter:"), in: browser)
         if engineTints { browser.setBoostTint(boost?.tint) }
-        if let js = boost?.js, !js.isEmpty { browser.executeJavaScript(js) }
+        // Only on the site it is for, by the page's own address: at a redirect's commit Cra can still hold the linking
+        // site's (#1740).
+        if let js = boost?.js, !js.isEmpty { browser.executeJavaScript(Boost.script(js, forPageAt: browser.currentURL)) }
     }
 
     /// The page gets its boost again when it is on `host` (the editor's changes, live).
@@ -162,6 +168,7 @@ final class PageStyle {
     /// and is left alone (#846).
     private func applyCanvasFallback(_ needed: Bool, in browser: CraBrowser) {
         guard !(browser is NativePage), PageEngines.engine(of: browser) == .chromium else { return }
+        canvasWanted = needed
         guard needed else {
             if canvasFallbackOn {
                 Self.adopt("", as: "__craBoostCanvas", in: browser)
@@ -196,7 +203,8 @@ final class PageStyle {
                       let answer = BrowserManager.stringResult(result) else { return }
                 let needs = answer == "yes"
                 self.canvasNeedsFallback = needs
-                if needs {
+                // Kept for the document either way; put on only while the boost still has its filter (#1741).
+                if needs, self.canvasWanted, !self.canvasFallbackOn {
                     Self.adopt("html { background-color: Canvas !important; }", as: "__craBoostCanvas", in: browser)
                     self.canvasFallbackOn = true
                 }
