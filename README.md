@@ -26,7 +26,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/cra.jpg" alt="Cra 界面：侧栏中有收藏、空间、固定标签页和文件夹，窗口中并排显示两个网页" width="760">
+  <a href="https://youtu.be/6S7i6Ilytaw"><img src="docs/screenshots/cra-1-0-video.jpg" alt="一分钟了解 Cra 1.0" width="760"></a><br>
+  <sub><a href="https://youtu.be/6S7i6Ilytaw">观看 Cra 1.0 介绍视频</a></sub>
 </p>
 
 本仓库维护 Cra 的 macOS 简体中文语言包。在本版的“设置 → 通用 → 界面语言”中可以选择跟随系统，或手动选择简体中文、English、日本語、한국어、français 或 русский。点按“重新启动 Cra”后生效。网站语言可以在“个人资料”中单独设置。
@@ -73,6 +74,7 @@ brew install --cask cra
 | 链接分流（Air Traffic Control） | ✅ |
 | 实时文件夹 | ✅ |
 | 个人资料 | ✅ |
+| iCloud 密码与通行密钥 | 可通过“iCloud 密码”扩展填充密码。上游版支持 iCloud 钥匙串通行密钥，中文分支仍在等待 Apple 授权。 |
 | 无痕窗口 | ✅ |
 | Arc 键盘快捷键 | ✅ |
 | 从 Arc 导入 | ✅ |
@@ -130,6 +132,12 @@ Cra 沿用 Arc 的默认快捷键，可在“设置 › 快捷键”中逐项修
 | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>I</kbd> | 开发者工具 |
 
 与 Chrome 一样，Cra 会让网页优先处理浏览器未保留的快捷键。例如，在 Google 文档里按 ⌘F 会打开文档内查找。[完整快捷键列表](https://crabrowser.app/shortcuts)
+
+<a id="how-cra-is-built-and-tested"></a>
+
+## 上游如何构建和测试 Cra
+
+上游要求每项修复都附上能复现问题的测试。发布后，这些测试会记录在 [Tests/promises.lock](Tests/promises.lock) 中，任何一项失败都会阻止上游发版。上游对每次改动运行单元测试、界面测试和端到端场景，发布前还会检查文件上传、打印、对话框和权限提示等[网页功能](docs/web-features.md)。用户可以自愿提交崩溃报告，开发者按崩溃编号跟踪修复。详见[上游测试规则](docs/testing.md)。
 
 <a id="privacy-and-security"></a>
 

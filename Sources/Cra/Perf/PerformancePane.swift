@@ -184,7 +184,7 @@ struct PerformancePane: View {
             SettingsCardRow {
                 Text("Hide site names").font(.system(size: 13))
             } trailing: {
-                Toggle("Hide site names", isOn: hideSites).toggleStyle(.arcSwitch).labelsHidden()
+                Toggle("Hide site names", isOn: hideSites).settingsSwitch().labelsHidden()
             }
         }
         SettingsFootnote(BrowserLocalization.text("Sites in the exported files become site-1, site-2… in every file, logs included. Without it they keep their host name (never the full address), as Cra's logs always have."))

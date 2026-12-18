@@ -127,9 +127,10 @@ struct DesignSidebarPage: View {
 
             SettingsHeader("Tabs").padding(.top, 20)
             SettingsFeatureCard {
-                // Discussions #637 and SherpaScott on Discord, not in Arc: the sidebar's rows and their titles (TabSize).
+                // Discussions #637 and SherpaScott on Discord, not in Arc: the sidebar's rows and their titles (TabSize). Corners,
+                // Ideas #1755, not in Arc, sits with them (Victor, 16 Dec): every corner Cra draws as a share of Arc's (CornerRoundness).
                 SettingsFeatureRow("Tab size",
-                                   detail: "Height: how tall tabs and folders are in the sidebar, from 28 to 44 pt (Arc’s is 40). Text size: how large their names are, from 11 to 16 pt (Arc’s is 14). Lower fits more before the sidebar scrolls.",
+                                   detail: "Height: how tall tabs and folders are in the sidebar, from 28 to 44 pt (Arc’s is 40). Text size: how large their names are, from 11 to 16 pt (Arc’s is 14). Lower fits more before the sidebar scrolls. Corners: how round tabs, favorites, folders, the address field and the page are, from square to round; at 100% every corner is Arc’s. The window’s own corners and menus stay as macOS draws them.",
                                    picture: { SettingsArt.tabSize(store.settings.tabSize) },
                                    trailing: {
                                        VStack(alignment: .trailing, spacing: 6) {
@@ -140,6 +141,11 @@ struct DesignSidebarPage: View {
                                            sliderLine("Text") {
                                                SettingsPointsSlider("Text size", value: $store.settings.tabTextSize,
                                                                     range: TabSize.textRange, clamp: TabSize.clampedText)
+                                           }
+                                           sliderLine("Corners") {
+                                               SettingsPointsSlider("Corners", value: $store.settings.cornerRoundness,
+                                                                    range: CornerRoundness.percentRange, clamp: CornerRoundness.clampedPercent,
+                                                                    unit: "%", step: CornerRoundness.percentStep)
                                            }
                                        }
                                    })
@@ -231,7 +237,7 @@ struct DesignSidebarPage: View {
         }
     }
 
-    /// One of Tab size's two sliders, named in front of it.
+    /// One of Tab size's three sliders (Height, Text, Corners), named in front of it.
     private func sliderLine<Slider: View>(_ name: String, @ViewBuilder slider: () -> Slider) -> some View {
         HStack(spacing: 6) {
             Text(BrowserLocalization.text(name)).font(.system(size: 11)).foregroundStyle(.secondary)
