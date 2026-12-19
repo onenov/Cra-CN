@@ -11,14 +11,14 @@ struct PrivacyPane: View {
             SettingsHeader(BrowserLocalization.text("Content blocking"))
             SettingsFeatureCard {
                 SettingsToggleRow(BrowserLocalization.text("Block ads and trackers"),
-                                  detail: BrowserLocalization.text("Requests to known ad and tracker domains are cancelled, unless the domain belongs to the site you’re on. To let one site load everything, turn it off in that site’s menu in the address bar."),
+                                  detail: "Blocks known ad and tracker domains. Turn it off per site.",
                                   isOn: $store.settings.blocksAdsAndTrackers)
                 if store.settings.blocksAdsAndTrackers {
                     SettingsCardDivider()
                     SettingsPlainRow(BrowserLocalization.text("Blocking"),
                                        detail: store.settings.adBlockingLevel == .strict
-                                           ? BrowserLocalization.text("Strict also blocks the ads and trackers EasyList and EasyPrivacy know about. It catches more, and now and then a page needs ads turned off for it.")
-                                           : BrowserLocalization.text("Standard blocks well-known ad and tracker servers and YouTube’s ads, and rarely gets in a page’s way."),
+                                           ? "Adds EasyList and EasyPrivacy. Catches more, breaks a page now and then."
+                                           : "Well-known ad servers and YouTube ads. Rarely breaks a page.",
                                        trailing: {
                         Picker("Blocking", selection: $store.settings.adBlockingLevel) {
                             Text("Standard").tag(AdBlockingLevel.standard)
@@ -30,12 +30,12 @@ struct PrivacyPane: View {
                 SettingsCardDivider()
                 // Arc: Settings ▸ General "Block Cookie Banners", off by default.
                 SettingsToggleRow(BrowserLocalization.text("Block cookie banners"),
-                                  detail: BrowserLocalization.text("Cookie banners from the common consent tools are hidden. Pages load again with the change."),
+                                  detail: "Hides cookie banners from common consent tools.",
                                   isOn: $store.settings.blockCookieBanners)
                 SettingsCardDivider()
                 // Not in Arc: Cra's Chromium (fingerprinting-protection.patch).
                 SettingsToggleRow(BrowserLocalization.text("Fingerprinting protection"),
-                                  detail: BrowserLocalization.text("Sites that tell browsers apart by reading back drawings, 3D graphics or sound get faint noise in what they read, different for each site and each time Cra opens. Sites also see 8 processor cores."),
+                                  detail: "Adds faint noise to what fingerprinting sites read.",
                                   isOn: $store.settings.fingerprintingProtection)
                 SettingsCardDivider()
                 SettingsPlainRow(BrowserLocalization.text("Block lists"),
@@ -47,7 +47,7 @@ struct PrivacyPane: View {
             SettingsHeader(BrowserLocalization.text("Connection security")).padding(.top, 20)
             SettingsFeatureCard {
                 SettingsToggleRow(BrowserLocalization.text("Always use secure connections"),
-                                  detail: BrowserLocalization.text("Pages load over HTTPS. Before opening a public site that doesn’t support it, Cra warns you first. Addresses on your own network, such as 192.168… or a .local name, load as they are."),
+                                  detail: "Load pages over HTTPS, with a warning when a site can’t.",
                                   isOn: $store.settings.httpsOnly)
                 SettingsCardDivider()
                 SecureDNSRows(error: $dnsError, footnote: dnsFootnote)
@@ -78,19 +78,19 @@ struct PrivacyPane: View {
             SettingsHeader(BrowserLocalization.text("Translation")).padding(.top, 20)
             SettingsFeatureCard {
                 SettingsToggleRow(BrowserLocalization.text("Translate with Google"),
-                                  detail: BrowserLocalization.text("Translate pages with Google Translate, which is faster on long pages but sends the page’s text to Google. Off, pages are translated on this Mac by Apple, and Google is used only for a language Apple can’t translate."),
+                                  detail: "Faster, but sends the page’s text to Google.",
                                   isOn: $store.settings.translateWithGoogle)
             }
 
             SettingsHeader(BrowserLocalization.text("Data")).padding(.top, 20)
             SettingsFeatureCard {
                 SettingsPlainRow(BrowserLocalization.text("Clear browsing data"),
-                                   detail: BrowserLocalization.text("Delete history, cookies and cached files for the current space’s profile. History you delete also leaves the command bar."),
+                                   detail: "Delete history, cookies and cache for this space’s profile.",
                                    trailing: { Button(BrowserLocalization.text("Clear…")) { actions.openURL(BrowsingDataClear.pageURL) } })
                 SettingsCardDivider()
                 // Discussion #1282: one switch that stops everything Cra itself sends.
                 SettingsToggleRow(BrowserLocalization.text("Send anonymous data to Cra"),
-                                  detail: BrowserLocalization.text("Once a day, Cra sends a random ID made for this copy, with Cra’s version and the kind of chip, so we know how many people use Cra. Turn this off and Cra sends nothing about itself: no daily count, no usage stats and no crash reports. Checking for updates still works."),
+                                  detail: "A daily anonymous count. Off, Cra sends nothing about itself.",
                                   isOn: $store.settings.sendAnonymousData) {
                     HStack(spacing: 12) {
                         Button(BrowserLocalization.text("Show What’s Sent")) { SharingService.shared.showCheckIn() }
@@ -99,14 +99,14 @@ struct PrivacyPane: View {
                 }
                 SettingsCardDivider()
                 SettingsToggleRow(BrowserLocalization.text("Share anonymous usage stats"),
-                                  detail: BrowserLocalization.text("Once a day: your Cra and macOS versions, the kind of Mac, rough counts of spaces, tabs and extensions, and which settings you changed. Never the sites you visit, what you search or anything on a page. Each report has a new random ID, so reports can’t be tied together or to you."),
+                                  detail: "Daily rough counts and changed settings. Never sites or searches.",
                                   isOn: $store.settings.shareUsageStats, enabled: store.settings.sendAnonymousData) {
                     Button(BrowserLocalization.text("Show What’s Sent")) { SharingService.shared.showStats() }
                         .disabled(!store.settings.sendAnonymousData)
                 }
                 SettingsCardDivider()
                 SettingsPlainRow(BrowserLocalization.text("Crash reports"),
-                                   detail: BrowserLocalization.text("A report shows what Cra was doing when it crashed, without your name, file paths or anything that identifies this Mac."),
+                                   detail: "What Cra was doing when it crashed, with nothing that identifies you.",
                                    trailing: { EmptyView() }) {
                     // While sending is off this reads Never send (what happens) and keeps the choice underneath.
                     Picker(BrowserLocalization.text("Crash reports"), selection: Binding(get: { store.settings.crashReportsInEffect },
@@ -131,7 +131,7 @@ struct PrivacyPane: View {
     private var dnsFootnote: String? {
         let dns = SecureDNSSetting.shared
         guard let summary = dns.inEffect?.summary, !summary.isEmpty else { return nil }
-        return dns.isManaged ? BrowserLocalization.text("Your organization sets secure DNS. ") + summary : summary
+        return dns.isManaged ? "Set by your organization. " + summary : summary
     }
 }
 
@@ -172,11 +172,11 @@ private struct BlockListRows: View {
         VStack(alignment: .leading, spacing: 0) {
             SettingsHeader(BrowserLocalization.text("Built-in lists"))
             SettingsFeatureCard {
-                SettingsToggleRow(BrowserLocalization.text("AdAway"), detail: BrowserLocalization.text("Built in. Blocks third-party ad and tracker domains, including in-app advertising networks."), isOn: $store.settings.adAwayEnabled) {
+                SettingsToggleRow(BrowserLocalization.text("AdAway"), detail: "Built in. Ad and tracker domains, in-app ads included.", isOn: $store.settings.adAwayEnabled) {
                     RuleCountLine(count: lists.builtInCounts["adaway"])
                 }
                 SettingsCardDivider()
-                SettingsToggleRow(BrowserLocalization.text("Anudeep’s Blacklist"), detail: BrowserLocalization.text("Built in. Blocks third-party connections to known advertising and tracking servers."), isOn: $store.settings.anudeepEnabled) {
+                SettingsToggleRow(BrowserLocalization.text("Anudeep’s Blacklist"), detail: "Built in. Known advertising and tracking servers.", isOn: $store.settings.anudeepEnabled) {
                     RuleCountLine(count: lists.builtInCounts["anudeep"])
                 }
             }
@@ -190,7 +190,7 @@ private struct BlockListRows: View {
                     }
                 }.padding(.bottom, 6)
             }
-            SettingsFootnote(BrowserLocalization.text("These lists block connections to third-party domains on pages you visit. Opening a listed address directly does not show a warning."))
+            SettingsFootnote("Lists block third-party domains on the pages you visit.")
             HStack {
                 SettingsHeader(BrowserLocalization.text("Manage lists"))
                 Spacer()
@@ -210,7 +210,7 @@ private struct BlockListRows: View {
             }
             if let failure = lists.networkFailure { SettingsFootnote(failure).foregroundStyle(.red) }
             if let error { SettingsFootnote(error).foregroundStyle(.red) }
-            SettingsFootnote(BrowserLocalization.text("Enabled lists update automatically. Downloads contact each list’s host, which can see your IP address. Filtering happens on this Mac."))
+            SettingsFootnote("Lists update by themselves from their hosts. Filtering stays on this Mac.")
             SettingsHeader(BrowserLocalization.text("Custom filters")).padding(.top, 14)
             SettingsFeatureCard {
                 SettingsToggleRow(BrowserLocalization.text("Use my filters"), detail: BrowserLocalization.text("Apply your saved rules."), isOn: $store.settings.personalFiltersEnabled)
@@ -326,7 +326,7 @@ private struct SecureDNSRows: View {
 
     var body: some View {
         SettingsPlainRow(BrowserLocalization.text("DNS over HTTPS"),
-                         detail: BrowserLocalization.text("Before a page loads, the site’s address is looked up over an encrypted connection, so the network you’re on can’t see or change it.") + (footnote.map { " " + $0 } ?? ""),
+                         detail: footnote ?? "Encrypted lookups of site addresses.",
                          trailing: { EmptyView() }) {
             DNSProviderMenu(choice: choice)
             .fixedSize()

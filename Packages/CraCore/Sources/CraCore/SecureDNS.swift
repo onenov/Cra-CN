@@ -43,15 +43,15 @@ extension SecureDNS {
         let to = servers.joined(separator: ", ")
         switch mode {
         case "": return ""
-        case "off": return NSLocalizedString("Hostnames are looked up in plain text by the network’s own resolver.", comment: "")
+        case "off": return NSLocalizedString("Lookups go in plain text to the network’s resolver.", comment: "")
         case "secure":
-            if servers.isEmpty { return NSLocalizedString("No provider is set, so hostnames can’t be looked up. Choose one above.", comment: "") }
-            return String(format: NSLocalizedString("Hostnames are looked up over an encrypted connection to %@. If it can’t be reached, pages don’t load.", comment: ""), to)
+            if servers.isEmpty { return NSLocalizedString("No provider set, so pages can’t load. Choose one.", comment: "") }
+            return String(format: NSLocalizedString("Encrypted through %1$@. If it’s down, pages don’t load.", comment: ""), to)
         default:
             if servers.isEmpty {
-                return NSLocalizedString("System DNS uses the network’s own resolver, encrypted when it supports it. Names only a work network knows keep working.", comment: "")
+                return NSLocalizedString("System DNS uses the network’s own resolver, encrypted when it can.", comment: "")
             }
-            return String(format: NSLocalizedString("Hostnames are looked up over an encrypted connection to %@ when it answers, else by the network’s own resolver.", comment: ""), to)
+            return String(format: NSLocalizedString("Encrypted through %1$@ when it answers, else the network’s resolver.", comment: ""), to)
         }
     }
 }

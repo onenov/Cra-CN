@@ -65,7 +65,7 @@ struct GeneralPage: View {
                 .frame(maxWidth: .infinity)
             }
             .settingsSearchTarget("Address bar")
-            SettingsFootnote(BrowserLocalization.format("%1$@ in any window, or the View menu’s Show Toolbar, switches it too. Design ▸ Address bar has the rest.", KeyBindingRegistry.shared.action("toggleToolbar")?.primary?.display ?? "⇧⌘D"))
+            SettingsFootnote(BrowserLocalization.format("%1$@ switches it too.", String(KeyBindingRegistry.shared.action("toggleToolbar")?.primary?.display ?? "⇧⌘D")))
 
             // Victor, 4 Dec 2026, after Dia (not in Arc): what ⌘T opens (CraCore HomePage). Only Home Page shows the page, in
             // a window with no tab too; Command Bar is Arc throughout (Victor, 12 Dec 2026).
@@ -80,7 +80,7 @@ struct GeneralPage: View {
                 .padding(.bottom, 8)
                 .frame(maxWidth: .infinity)
             }
-            SettingsFootnote("With Home Page, a window or space with no tab shows the home page too: a search that works as the command bar does. Right-click the page to add your own sites under it. With Command Bar, a window with no tab stays empty, as in Arc.")
+            SettingsFootnote("Right-click the Home Page to add your own sites.")
 
             SettingsHeader("Browsing").padding(.top, 20)
             SettingsFeatureCard {
@@ -103,13 +103,13 @@ struct GeneralPage: View {
                 // profile's; Profiles sets the others'.
                 SettingsPlainRow("Search engine",
                                  detail: store.profiles.isEmpty
-                                     ? "What the command bar searches with when you type something that isn’t an address."
-                                     : BrowserLocalization.format("What the command bar searches with in your %1$@ profile. Profiles sets each other profile’s.", store.defaultProfileName ?? "Default"),
+                                     ? "What the command bar searches with."
+                                     : BrowserLocalization.format("What %1$@ searches with. Profiles sets the rest.", String(store.defaultProfileName ?? "Default")),
                                  trailing: { SearchEnginePicker(store: store, profileID: nil) })
                 SettingsCardDivider()
                 SettingsPlainRow("Web engine", detail: webEngine == .chromium
-                                     ? "Pages open in Chromium. Streaming sites like Netflix and Spotify open in WebKit to play protected video."
-                                     : "Pages open in WebKit, Safari’s engine. Extensions don’t run there.",
+                                     ? "Chromium, with WebKit for protected video like Netflix."
+                                     : "Safari’s engine. Extensions don’t run there.",
                                  trailing: {
                     WebEngineMenu(engine: Binding(get: { webEngine }, set: { webEngine = $0; PageEngines.setDefaultEngine($0) }))
                         .fixedSize()
@@ -124,7 +124,7 @@ struct GeneralPage: View {
                 SettingsCardDivider()
                 // Arc's Advanced ▸ "When opening Arc, restore windows from previous session".
                 SettingsToggleRow("Restore windows from the last session",
-                                  detail: "When Cra opens, every window you had open when you quit comes back. Off, only the window you used last opens.",
+                                  detail: "Reopen every window you had open when you quit.",
                                   isOn: $store.settings.restoreWindows)
                 SettingsCardDivider()
                 // Not in Arc (X DM 7 Nov 2026): Arc opens on the tab in use last.

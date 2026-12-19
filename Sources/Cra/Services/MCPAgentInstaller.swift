@@ -69,7 +69,10 @@ extension MCPAgentInstaller {
             for file in targets(agent) {
                 try edit(file) { try MCPAgentSetup.adding(entry, to: $0, format: file.format) }
             }
-            say(BrowserLocalization.format("Cra is added to %1$@. %2$@ Cra asks before it’s used the first time.", agent.name, BrowserLocalization.text(agent.afterAdding)))
+        let message = MCPServer.shared.approvesAgents
+            ? "Cra is added to %1$@. %2$@"
+            : "Cra is added to %1$@. %2$@ Cra asks before it’s used the first time."
+        say(BrowserLocalization.format(message, agent.name, BrowserLocalization.text(agent.afterAdding)))
             added = true
         } catch let failure as Failure {
             say(BrowserLocalization.format("Cra couldn’t change %1$@, so it left the file as it was. Copy the configuration and add it by hand.", failure.path), error: true)
