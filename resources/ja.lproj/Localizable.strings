@@ -2557,3 +2557,6 @@
 "Turn it off in all profiles to search with %1$@. You can turn it on again in Extensions." = "すべてのプロファイルで無効にすると%1$@で検索できます。「拡張機能」で再度有効にできます。";
 "Turn it off to search with %1$@. You can turn it on again in Extensions." = "無効にすると%1$@で検索できます。「拡張機能」で再度有効にできます。";
 "Cra is added to %1$@. %2$@" = "%1$@にCraを追加しました。%2$@";
+"Open Little Window when I press … in any app" = "… を押したときにアプリケーションの小さなウィンドウを開く";
+"… opens a Little Window from anywhere." = "どこからでも…で小窓を開けます。";
+"Download Cra …" = "Cra … をダウンロード";

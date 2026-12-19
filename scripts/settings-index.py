@@ -82,6 +82,10 @@ def entries():
                 src = src[start:start + 1 + nxt.start()] if nxt else src[start:]
             # Read the English key even when a pane resolves its translation before building the row.
             src = re.sub(r'BrowserLocalization\.text\((' + LIT + r')\)', r'\1', src)
+            # Index simple runtime values like Swift interpolations. SettingsWindowController
+            # formats the keyboard shortcuts backed by KeyBindingRegistry at display time.
+            src = re.sub(r'BrowserLocalization\.format\((' + LIT + r'),\s*(?:String\([\w.]+\)|[\w.]+)\)',
+                         lambda match: re.sub(r'%\d+\$@', '…', match.group(1)), src)
             marks = []
             for m in HEADER.finditer(src):
                 marks.append((m.start(), "header", text(m.group(1)), m.end()))

@@ -2557,3 +2557,6 @@
 "Turn it off in all profiles to search with %1$@. You can turn it on again in Extensions." = "모든 프로필에서 끄면 %1$@ 검색을 사용할 수 있습니다. 확장 프로그램에서 다시 켤 수 있습니다.";
 "Turn it off to search with %1$@. You can turn it on again in Extensions." = "끄면 %1$@ 검색을 사용할 수 있습니다. 확장 프로그램에서 다시 켤 수 있습니다.";
 "Cra is added to %1$@. %2$@" = "%1$@에 Cra를 추가했습니다. %2$@";
+"Open Little Window when I press … in any app" = "어떤 앱에서든 …을 눌렀을 때 작은 창을 엽니다.";
+"… opens a Little Window from anywhere." = "어디서나 … 키로 작은 창을 엽니다.";
+"Download Cra …" = "Cra … 다운로드";

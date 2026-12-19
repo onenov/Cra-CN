@@ -2559,3 +2559,6 @@
 "Turn it off in all profiles to search with %1$@. You can turn it on again in Extensions." = "在所有个人资料中停用此扩展，即可使用 %1$@ 搜索。你可以在“扩展”中重新启用它。";
 "Turn it off to search with %1$@. You can turn it on again in Extensions." = "停用此扩展即可使用 %1$@ 搜索。你可以在“扩展”中重新启用它。";
 "Cra is added to %1$@. %2$@" = "已将 Cra 添加到 %1$@。%2$@";
+"Open Little Window when I press … in any app" = "在任意应用中按 … 打开小窗";
+"… opens a Little Window from anywhere." = "在任何位置按 … 即可打开小窗。";
+"Download Cra …" = "下载 Cra …";

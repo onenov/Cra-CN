@@ -2557,3 +2557,6 @@
 "Turn it off in all profiles to search with %1$@. You can turn it on again in Extensions." = "Отключите расширение во всех профилях для поиска через %1$@. Его можно вернуть в разделе «Расширения».";
 "Turn it off to search with %1$@. You can turn it on again in Extensions." = "Отключите расширение для поиска через %1$@. Его можно вернуть в разделе «Расширения».";
 "Cra is added to %1$@. %2$@" = "Cra добавлен в %1$@. %2$@";
+"Open Little Window when I press … in any app" = "Открыть маленькое окно, когда я нажимаю … в любом приложении";
+"… opens a Little Window from anywhere." = "… открывает малое окно откуда угодно.";
+"Download Cra …" = "Скачать Cra …";

@@ -2557,3 +2557,6 @@
 "Turn it off in all profiles to search with %1$@. You can turn it on again in Extensions." = "Désactivez cette extension dans tous les profils pour utiliser %1$@. Vous pourrez la réactiver dans Extensions.";
 "Turn it off to search with %1$@. You can turn it on again in Extensions." = "Désactivez cette extension pour utiliser %1$@. Vous pourrez la réactiver dans Extensions.";
 "Cra is added to %1$@. %2$@" = "Cra a été ajouté à %1$@. %2$@";
+"Open Little Window when I press … in any app" = "Ouvrir la petite fenêtre lorsque j'appuie sur … dans n'importe quelle application";
+"… opens a Little Window from anywhere." = "… ouvre une petite fenêtre où que vous soyez.";
+"Download Cra …" = "Télécharger Cra …";
