@@ -28,11 +28,7 @@ final class PasswordSavePrompts {
 
     /// The sheet for `prompt`, not shown yet.
     static func sheet(for prompt: PasswordSavePrompt) -> AppDialog {
-        let title = prompt.host.isEmpty ? BrowserLocalization.text(prompt.title)
-            : BrowserLocalization.format("Save password for %1$@?", prompt.host)
-        let actions = PasswordSavePrompt.actions.map { DialogAction(BrowserLocalization.text($0.title), role: $0.role) }
-        return AppDialog(title: title, message: BrowserLocalization.text(PasswordSavePrompt.message),
-                         actions: actions, icon: .passwordKey)
+        AppDialog(title: prompt.title, message: PasswordSavePrompt.message, actions: PasswordSavePrompt.actions, icon: .passwordKey)
     }
 
     /// For `cra://debug?passwordSave=`: the title, the buttons and where the sheet is; "none" without one.

@@ -59,14 +59,14 @@ enum MCPCommandLineSetup {
         let shown = { (url: URL) in url.path.replacingOccurrences(of: home.path, with: "~") }
         switch MCPCommandLineInstall.scriptState(contents(scriptURL), executable: executable) {
         case .unreadable:
-            left.append(BrowserLocalization.format("%1$@ is another program, so Cra left it", shown(scriptURL)))
+            left.append("\(shown(scriptURL)) is another program, so Cra left it")
         case .current:
             done.append(shown(scriptURL))
         case .absent, .outdated:
             if replace(scriptURL, with: MCPCommandLineInstall.script(executable: executable), mode: 0o755) {
                 done.append(shown(scriptURL))
             } else {
-                left.append(BrowserLocalization.format("Cra couldn’t write %1$@", shown(scriptURL)))
+                left.append("Cra couldn’t write \(shown(scriptURL))")
             }
         }
         var agents: [String] = []
@@ -74,29 +74,24 @@ enum MCPCommandLineSetup {
             let file = home.appendingPathComponent(folder.path).appendingPathComponent("SKILL.md")
             switch MCPCommandLineInstall.skillState(contents(file), skill: skill) {
             case .unreadable:
-                left.append(BrowserLocalization.format("%1$@ is another skill, so Cra left it", shown(file.deletingLastPathComponent())))
+                left.append("\(shown(file.deletingLastPathComponent())) is another skill, so Cra left it")
             case .current:
                 agents.append(folder.agent)
             case .absent, .outdated:
-                if replace(file, with: skill, mode: 0o644) { agents.append(folder.agent) } else { left.append(BrowserLocalization.format("Cra couldn’t write %1$@", shown(file))) }
+                if replace(file, with: skill, mode: 0o644) { agents.append(folder.agent) } else { left.append("Cra couldn’t write \(shown(file))") }
             }
         }
-        var parts: [String] = []
-        if !done.isEmpty {
-            parts.append(BrowserLocalization.format("Installed %1$@.", done.joined(separator: ", ")))
-        }
+        var message = done.isEmpty ? "" : "Installed \(done.joined(separator: ", "))"
         if !agents.isEmpty {
-            let formatter = ListFormatter()
-            formatter.locale = BrowserLocalization.locale
-            let names = formatter.string(from: agents) ?? agents.joined(separator: ", ")
-            parts.append(BrowserLocalization.format("Installed the skill for %1$@.", names))
+            message += (message.isEmpty ? "Installed" : " and") + " the skill for " + ListFormatter.localizedString(byJoining: agents) + "."
+        } else if !message.isEmpty {
+            message += "."
         }
-        if !left.isEmpty { parts.append(left.joined(separator: ". ") + ".") }
-        var message = parts.joined(separator: " ")
+        if !left.isEmpty { message += (message.isEmpty ? "" : " ") + left.joined(separator: ". ") + "." }
         let path = ProcessInfo.processInfo.environment["PATH"] ?? ""
         let bin = home.appendingPathComponent(MCPCommandLineInstall.binFolder).path
         if !done.isEmpty, !path.split(separator: ":").contains(Substring(bin)) {
-            message += " " + BrowserLocalization.format("If your shell can’t find %1$@, add %2$@ to your PATH.", command, "~/\(MCPCommandLineInstall.binFolder)")
+            message += " If your shell can’t find \(command), add ~/\(MCPCommandLineInstall.binFolder) to your PATH."
         }
         let ok = left.isEmpty
         if ok, agentsEnabled == false {

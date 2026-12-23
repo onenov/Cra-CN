@@ -71,9 +71,9 @@ enum CredentialImportError: LocalizedError {
     case primaryPassword(String)
     var errorDescription: String? {
         switch self {
-        case .keychainDenied(let s): return BrowserLocalization.format("macOS did not unlock %1$@'s data.", "\(s)")
-        case .unreadable(let s): return BrowserLocalization.format("Could not read %1$@'s passwords and cookies.", "\(s)")
-        case .primaryPassword(let s): return BrowserLocalization.format("%1$@ is protected by a primary password; turn it off in %2$@ to import passwords.", "\(s)", "\(s)")
+        case .keychainDenied(let s): return "macOS did not unlock \(s)'s data."
+        case .unreadable(let s): return L10n.tr("Could not read \(s)'s passwords and cookies.")
+        case .primaryPassword(let s): return "\(s) is protected by a primary password; turn it off in \(s) to import passwords."
         }
     }
 }
@@ -209,6 +209,37 @@ final class SQLiteSnapshot {
 }
 
 enum SQLite {
+    /// Writes `pages` into a new SQLite file at `file`, the shape WholeHistoryImport's engine query reads (#2108):
+    /// under another name first, as SQLiteSnapshot.copy does, so a half-written file is never taken for a finished one.
+    static func write(_ pages: [WholeHistoryImport.Page], to file: URL) -> Bool {
+        let fm = FileManager.default
+        let part = file.appendingPathExtension("part")
+        try? fm.removeItem(at: part)
+        var db: OpaquePointer?
+        guard sqlite3_open_v2(part.path, &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK else {
+            sqlite3_close(db)
+            try? fm.removeItem(at: part)
+            return false
+        }
+        var stmt: OpaquePointer?
+        var written = sqlite3_exec(db, WholeHistoryImport.createPages, nil, nil, nil) == SQLITE_OK
+            && sqlite3_exec(db, "BEGIN", nil, nil, nil) == SQLITE_OK
+            && sqlite3_prepare_v2(db, WholeHistoryImport.insertPage, -1, &stmt, nil) == SQLITE_OK
+        for page in pages where written {
+            sqlite3_reset(stmt)
+            bind(stmt, [page.url, page.title, page.visitCount, page.lastVisitTime])
+            written = sqlite3_step(stmt) == SQLITE_DONE
+        }
+        sqlite3_finalize(stmt)
+        written = written && sqlite3_exec(db, "COMMIT", nil, nil, nil) == SQLITE_OK
+        sqlite3_close(db)
+        guard written, (try? fm.moveItem(at: part, to: file)) != nil else {
+            try? fm.removeItem(at: part)
+            return false
+        }
+        return true
+    }
+
     static func rows(_ db: OpaquePointer?, _ sql: String) -> [[String: Any]] {
         var stmt: OpaquePointer?
         guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return [] }

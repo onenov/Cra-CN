@@ -9,7 +9,7 @@ struct CommandLineRow: View {
     @State private var report: MCPCommandLineSetup.Report?
 
     var body: some View {
-        SettingsPlainRow(BrowserLocalization.text("The cra command"),
+        SettingsPlainRow("The cra command",
                          detail: "Lets agents without MCP drive Cra from the shell.") {
             Button(word) { install() }
                 .disabled(state == .current)
@@ -27,9 +27,9 @@ struct CommandLineRow: View {
 
     private var word: String {
         switch state {
-        case .current: return BrowserLocalization.text("Installed")
-        case .outdated: return BrowserLocalization.text("Update")
-        case .absent, .unreadable: return BrowserLocalization.text("Install")
+        case .current: return L10n.tr("Installed")
+        case .outdated: return L10n.tr("Update")
+        case .absent, .unreadable: return L10n.tr("Install")
         }
     }
 
@@ -37,7 +37,7 @@ struct CommandLineRow: View {
         var result = MCPCommandLineSetup.install()
         if result.ok, !server.enabled {
             server.setEnabled(true)
-            if server.enabled { result.message += " " + BrowserLocalization.text("Allow local agents to control Cra is on now.") }
+            if server.enabled { result.message = L10n.tr("\(result.message) Allow local agents to control Cra is on now.") }
         }
         report = result
         state = MCPCommandLineSetup.state()

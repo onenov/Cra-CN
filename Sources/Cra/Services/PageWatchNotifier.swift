@@ -79,9 +79,7 @@ final class PageWatchNotifier {
 
     /// `watch` matched: Cra shows it, and the system too unless notifications are off.
     func deliver(_ watch: PageWatch, answer: PageWatchAnswer) {
-        let message = PageWatchNotification.content(for: watch, answer: answer)
-        let body = [PageWatchAnswer.changedSummary, PageWatchAnswer.matchedSummary].contains(message.body) ? BrowserLocalization.text(message.body) : message.body
-        let content = PageWatchNotification.Content(title: message.title, body: body)
+        let content = PageWatchNotification.content(for: watch, answer: answer)
         deliveredCount += 1
         lastDelivered = content
         inApp(watch, content)
@@ -95,8 +93,7 @@ final class PageWatchNotifier {
 
     /// `watch` keeps failing (`PageWatchNotification.broken`): said the way a match is, so the page's row gets its dot
     /// and a click opens the page, where the person can sign in again or see what became of it.
-    func tellBroken(_ watch: PageWatch, content message: PageWatchNotification.Content) {
-        let content = PageWatchNotification.Content(title: message.title, body: BrowserLocalization.text(message.body))
+    func tellBroken(_ watch: PageWatch, content: PageWatchNotification.Content) {
         brokenCount += 1
         lastBroken = content
         inApp(watch, content)

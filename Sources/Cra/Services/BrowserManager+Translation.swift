@@ -19,9 +19,7 @@ extension BrowserManager {
             CraLog.note("page \(browser.isIncognito ? "(incognito)" : CraLog.host(next.url)) translate: \(next.step?.rawValue ?? "state") "
                         + "\(next.source)→\(next.translated ? next.current : next.translateTarget)\(shown.offersTranslation ? "" : ", none")")
         }
-        if let toast = next.toast(localize: BrowserLocalization.text, languageName: BrowserLocalization.languageName) {
-            delegate?.browserManagerTranslationToast(id, text: toast)
-        }
+        if let toast = next.toast { delegate?.browserManagerTranslationToast(id, text: toast) }
         delegate?.browserManagerDidUpdate(id)
     }
 
@@ -42,7 +40,7 @@ extension BrowserManager {
                                                     chromiumTranslated: state.translated, google: self.store.settings.translateWithGoogle)
             CraLog.note("page \(rt.browser.isIncognito ? "(incognito)" : CraLog.host(state.url)) translate: "
                         + "\(engine == .onDevice ? "on the Mac" : "by Chromium") \(state.source)→\(to)")
-            if engine == .onDevice { return self.translateOnDevice(rt, from: state.source, to: to) }
+            if engine == .onDevice { return self.translateOnDevice(rt, from: state.source, to: to, availability: availability) }
             // A page Cra translated gets its own words back before Chromium reads it.
             guard rt.onDeviceTranslation != nil else { return self.translateWithChromium(id, to: target) }
             rt.onDeviceTranslation = nil
@@ -62,6 +60,13 @@ extension BrowserManager {
         translatePage(id)
     }
 
+    /// The page menu's "Translate “…”" on selected text: translated on the Mac by Apple's framework and shown in Cra's
+    /// own popover at the selection (SelectionTranslator, #2131). Nothing leaves the Mac.
+    func browser(_ browser: CraBrowser, requestsTranslationOfText text: String, at rect: NSRect) {
+        guard tabID(of: browser) != nil else { return }
+        SelectionTranslator.shared.present(text: text, atPageRect: rect, in: browser.containerView)
+    }
+
     /// Arc's Show Original.
     func revertTranslation(_ id: UUID) {
         guard let rt = runtimes[id], let source = rt.translation, source.translated || source.pending else { return }
@@ -74,7 +79,7 @@ extension BrowserManager {
             }
         }
         runTranslation(id, "Cra.revertTranslation", params: "{}") { [weak self] in
-            self?.delegate?.browserManagerTranslationToast(id, text: BrowserLocalization.format("Translated back to %1$@", BrowserLocalization.languageName(source.source)))
+            self?.delegate?.browserManagerTranslationToast(id, text: source.revertedToast)
         }
     }
 
@@ -85,7 +90,8 @@ extension BrowserManager {
 
     /// The page's text, translated on the Mac and written back in place (MobileTranslate's scripts, which keep
     /// the originals on the page for Show Original). The page's words never leave the Mac.
-    private func translateOnDevice(_ rt: TabRuntime, from source: String, to target: String) {
+    private func translateOnDevice(_ rt: TabRuntime, from source: String, to target: String,
+                                   availability: OnDeviceTranslation.Availability?) {
         guard let url = rt.chromiumTranslation?.url else { return }
         let page = OnDeviceTranslation.Page(url: url, target: target, pending: true)
         rt.onDeviceTranslation = page
@@ -101,7 +107,7 @@ extension BrowserManager {
             // Each part is written as it comes, so the top of the page reads translated while the rest is still
             // being translated (#1311); the end writes them all once more, in case a part's write was lost.
             var parts = 0
-            OnDeviceTranslator.translate(texts, from: source, to: target, in: rt.browser.containerView.window?.contentView,
+            OnDeviceTranslator.translate(texts, from: source, to: target, availability: availability, in: rt.browser.containerView.window?.contentView,
                                          progress: { [weak self, weak rt] part in
                 guard let self, let rt, current() else { return }
                 parts += 1
@@ -131,7 +137,7 @@ extension BrowserManager {
         rt.onDeviceTranslation = succeeded ? OnDeviceTranslation.Page(url: page.url, target: page.target, pending: false) : nil
         CraLog.note("page \(rt.browser.isIncognito ? "(incognito)" : CraLog.host(page.url)) translate: "
                     + "\(succeeded ? "translated" : "error") \(chromium.source)→\(page.target) on the Mac")
-        if let toast = state.toast(localize: BrowserLocalization.text, languageName: BrowserLocalization.languageName) { delegate?.browserManagerTranslationToast(rt.tabID, text: toast) }
+        if let toast = state.toast { delegate?.browserManagerTranslationToast(rt.tabID, text: toast) }
         delegate?.browserManagerDidUpdate(rt.tabID)
     }
 

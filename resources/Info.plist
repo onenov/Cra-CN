@@ -63,7 +63,7 @@
 		<string>ur</string>
 		<string>vi</string>
 		<string>zh-Hans</string>
-		<string>zh-TW</string>
+		<string>zh-Hant</string>
 	</array>
 	<key>CFBundleExecutable</key>
 	<string>Cra</string>

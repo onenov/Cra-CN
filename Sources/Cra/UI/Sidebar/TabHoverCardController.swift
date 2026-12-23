@@ -146,7 +146,7 @@ final class TabHoverCardController {
     private func show(_ row: TabRowView) {
         next = nil
         close(animated: false)
-        guard let list = row.list, let window = row.window, window.isVisible, let m = row.model,
+        guard let list = row.list, let window = row.window, window.isVisible, window.takesHoverPanels, let m = row.model,
               let tab = list.tabHoverCardTab(row) else { return dismiss() }
         let side = window.sidebarSide
         let id = m.id, slots = TabHoverCard.buttons(for: tab), page = list.store.item(id)?.tab
@@ -315,7 +315,7 @@ private final class TabHoverCardPanel: HoverCardPanel {
         let size = TabHoverCardMetrics.buttonSize
         for (slot, x) in zip(slots, TabHoverCard.slotCenters(count: slots.count, width: w)) {
             let b = SidebarGlyphButton(symbol: slot.symbol, size: size, iconSize: TabHoverCardMetrics.glyphSize, weight: .regular,
-                                       help: BrowserLocalization.text(slot.help), colors: colors) { press(slot.kind) }
+                                       help: slot.help, colors: colors) { press(slot.kind) }
             b.takesFirstClick = true
             b.enabled = slot.enabled
             b.tint = Self.color(slot.enabled ? tones.glyph : tones.glyphOff)

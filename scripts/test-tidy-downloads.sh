@@ -8,7 +8,7 @@ source scripts/harness-cracore.sh
 xcrun swiftc -swift-version 5 -parse-as-library -emit-module -emit-object -module-name CraEngine \
   Tests/Support/TidyDownloadsEngine.swift -emit-module-path "$TEST_DIR/CraEngine.swiftmodule" -o "$TEST_DIR/CraEngine.o"
 xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} -I "$TEST_DIR" "$TEST_DIR/CraEngine.o" \
-  "${CRACORE[@]}" Sources/Cra/BrowserLocalization.swift Sources/Cra/Perf/Perf.swift \
+  "${CRACORE[@]}" Sources/Cra/Perf/Perf.swift \
   Sources/Cra/Services/Import/*.swift \
   Sources/Cra/Services/SidebarStore.swift Sources/Cra/Services/SidebarIntegrity.swift Sources/Cra/Services/Persistence.swift \
   Sources/Cra/Services/SettingsSyncService.swift Sources/Cra/Services/CloudSyncMirror.swift Sources/Cra/Services/CloudSyncTransport.swift Sources/Cra/Services/EaselFolder.swift Sources/Cra/Services/BundleDirectory.swift \
@@ -18,4 +18,4 @@ xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} -I "$
   Sources/Cra/Services/DownloadHistory.swift Sources/Cra/Services/DownloadDestinations.swift \
   Tests/Support/TidyDownloadsHistory.swift Tests/Support/ManualScheduler.swift Tests/TidyDownloadsServiceTests.swift -o "$TEST_DIR/tidy-downloads-tests"
 [ -z "${CRA_TEST_KEEP:-}" ] || cp "$TEST_DIR/tidy-downloads-tests" "$CRA_TEST_KEEP/"
-"$TEST_DIR/tidy-downloads-tests"
+"$TEST_DIR/tidy-downloads-tests" "$@"

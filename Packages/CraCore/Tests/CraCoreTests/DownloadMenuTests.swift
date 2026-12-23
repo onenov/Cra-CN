@@ -7,15 +7,6 @@ import Testing
 struct DownloadMenuTests {
     let t0 = Date(timeIntervalSince1970: 1_800_000_000)
 
-    @Test func translatesKnownKindsButPreservesUnknownExtensions() {
-        let translations = ["Copy Disk Image": "复制磁盘映像", "Open %1$@": "打开 %1$@ 文件",
-                            "Open File": "打开文件", "File": "文件"]
-        func lookup(_ key: String) -> String { translations[key] ?? key }
-        #expect(DownloadMenu.title(.copy, kind: .diskImage, fileName: "d.dmg", localize: lookup) == "复制磁盘映像")
-        #expect(DownloadMenu.title(.open, kind: nil, fileName: "test.File", localize: lookup) == "打开 File 文件")
-        #expect(DownloadMenu.title(.open, kind: nil, fileName: "README", localize: lookup) == "打开文件")
-    }
-
     func live(_ id: UInt32, path: String = "/Downloads/big.dmg", received: Int64 = 100, total: Int64 = 400,
               paused: Bool = false, failed: Bool = false, cancelled: Bool = false) -> DownloadList.Live {
         var l = DownloadList.Live(id: id, name: (path as NSString).lastPathComponent, path: path, started: t0,
@@ -25,7 +16,7 @@ struct DownloadMenuTests {
     }
 
     /// Arc's Download Context Menu for a finished file; Cancel Download only while one runs.
-    @Test(.bug("https://github.com/VictorKildahl/cra/issues/272"))
+    @Test(.bug("https://github.com/crabrowser/cra/issues/272"))
     func finishedFileGetsArcsMenu() {
         let e = DownloadList.Entry(id: UUID(), path: "/Downloads/cat.png", date: t0)
         #expect(DownloadMenu.sections(for: .finished(e), fileExists: { _ in true }) == [[.open, .copy, .showInFinder], [.hide, .moveToTrash]])
@@ -35,7 +26,7 @@ struct DownloadMenuTests {
 
     /// A running download can be paused and cancelled, a paused one resumed and cancelled; one
     /// that ended without a file can only leave the list.
-    @Test(.bug("https://github.com/VictorKildahl/cra/issues/272"))
+    @Test(.bug("https://github.com/crabrowser/cra/issues/272"))
     func liveRowsPauseResumeAndCancel() {
         let exists: (String) -> Bool = { $0 == "/Downloads/big.dmg" }
         #expect(DownloadMenu.sections(for: .live(live(1)), fileExists: exists) == [[.showInFinder], [.pause, .cancel]])
@@ -69,7 +60,7 @@ struct DownloadMenuTests {
     }
 
     /// A paused download says so, as Arc's row does, and is still in progress.
-    @Test(.bug("https://github.com/VictorKildahl/cra/issues/272"))
+    @Test(.bug("https://github.com/crabrowser/cra/issues/272"))
     func pausedRow() {
         let l = live(1, paused: true)
         #expect(l.row == .paused)
@@ -78,7 +69,7 @@ struct DownloadMenuTests {
     }
 
     /// The Library button's ring: every running download's bytes together, paused ones too.
-    @Test(.bug("https://github.com/VictorKildahl/cra/issues/272"))
+    @Test(.bug("https://github.com/crabrowser/cra/issues/272"))
     func ringProgress() {
         #expect(DownloadList.progress([]) == nil)
         #expect(DownloadList.progress([live(1, failed: true), live(2, cancelled: true)]) == nil)
@@ -90,7 +81,7 @@ struct DownloadMenuTests {
 
     /// Quitting while a download runs asks Arc's "Downloads in progress" instead of "Quit Cra?";
     /// restarts into an update or another engine ask nothing.
-    @Test(.bug("https://github.com/VictorKildahl/cra/issues/272"))
+    @Test(.bug("https://github.com/crabrowser/cra/issues/272"))
     func quitAsksAboutDownloads() {
         #expect(QuitPrompt.on(source: .appMenu, downloadsRunning: true, warnBeforeQuitting: true) == .downloadsInProgress)
         #expect(QuitPrompt.on(source: .appleEvent, downloadsRunning: true, warnBeforeQuitting: false) == .downloadsInProgress)
@@ -103,7 +94,7 @@ struct DownloadMenuTests {
     /// One ⌘Q asks once. Chromium's own exit sends a second terminate while Cra closes its pages,
     /// and macOS can send more quit events while the question is open (a restart): neither asks
     /// again. Saying Cancel, or a page's "Leave site?" ▸ Stay, ends that quit, so the next asks.
-    @Test(.bug("https://github.com/VictorKildahl/cra/issues/426"))
+    @Test(.bug("https://github.com/crabrowser/cra/issues/426"))
     func oneQuitAsksOnce() {
         var quit = QuitRequests()
         var requests: [QuitRequests.Request] = []

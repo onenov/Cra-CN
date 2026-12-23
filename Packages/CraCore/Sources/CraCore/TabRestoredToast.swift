@@ -7,7 +7,8 @@ import Foundation
 public enum TabRestoredToast {
     /// The toast's text for a tab put back in the space named `spaceTitle`. A space with no name is
     /// "Space", as Cra calls it elsewhere (FolderMoveTarget).
-    public static func text(spaceTitle: String, localize: (String) -> String = { $0 }) -> String {
-        String(format: localize("Tab restored to %1$@. Click to view."), spaceTitle.isEmpty ? localize("Space") : spaceTitle)
+    public static func text(spaceTitle: String) -> String {
+        let space = spaceTitle.isEmpty ? L10n.tr("Space") : spaceTitle
+        return L10n.tr("Tab restored to \(space). Click to view.")
     }
 }

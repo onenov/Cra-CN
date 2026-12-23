@@ -33,86 +33,97 @@ public enum PerfInsights {
     public static let idleCpuPct = 10.0
     public static let idleMinSamples = 12
 
-    public static func evaluate(_ r: PerfReport, localize: (String) -> String = { $0 }) -> [PerfInsight] {
-        func format(_ key: String, _ values: String...) -> String {
-            String(format: localize(key), arguments: values)
-        }
+    /// Diagnostic files keep their English messages. The reports pane passes the active interface catalog.
+    public static func evaluate(_ r: PerfReport, catalog: L10nCatalog = .english) -> [PerfInsight] {
         var out: [PerfInsight] = []
         if let p = r.session.previous, p.abnormal {
-            out.append(PerfInsight(id: "previous-abnormal", severity: .warning, title: localize("The last session ended without quitting"),
-                                   detail: format("Cra %1$@ crashed, was forced to quit or the Mac lost power. Its last minute is in the export.", "\(p.craVersion)")))
+            out.append(PerfInsight(id: "previous-abnormal", severity: .warning, title: L10n.tr("The last session ended without quitting", in: catalog),
+                                   detail: L10n.tr("Cra \(p.craVersion) crashed, was forced to quit or the Mac lost power. Its last minute is in the export.", in: catalog)))
         }
         let m = r.mainThread
         if m.longFreezes > 0 {
             out.append(PerfInsight(id: "freezes", severity: .warning,
-                                   title: format(m.longFreezes == 1 ? "Cra froze %1$@ time for a second or more" : "Cra froze %1$@ times for a second or more", "\(m.longFreezes)"),
-                                   detail: format("The longest lasted %1$@%2$@.", "\(Self.duration(m.longestFreezeMs))", "\(m.hangs > 0 ? format("; %1$@ went past 2 s", "\(m.hangs)") : "")")))
+                                   title: m.longFreezes == 1 ? L10n.tr("Cra froze \(m.longFreezes) time for a second or more", in: catalog)
+                                       : L10n.tr("Cra froze \(m.longFreezes) times for a second or more", in: catalog),
+                                   detail: m.hangs > 0
+                                       ? L10n.tr("The longest lasted \(Self.duration(m.longestFreezeMs)); \(m.hangs) went past 2 s.", in: catalog)
+                                       : L10n.tr("The longest lasted \(Self.duration(m.longestFreezeMs)).", in: catalog)))
         }
         let hours = max(r.session.awakeSeconds / 3600, 1.0 / 12)
         if m.freezes >= 5, Double(m.freezes) / hours >= frequentStallsPerHour {
-            out.append(PerfInsight(id: "stalls", severity: .info, title: localize("Frequent short stalls"),
-                                   detail: format("%1$@ pauses of a quarter second or more since launch.", "\(m.freezes)")))
+            out.append(PerfInsight(id: "stalls", severity: .info, title: L10n.tr("Frequent short stalls", in: catalog),
+                                   detail: L10n.tr("\(m.freezes) pauses of a quarter second or more since launch.", in: catalog)))
         }
         if m.outsideFreezes > 0 {
-            let longest = m.longestPassMs > m.longestFreezeMs ? format(" The longest lasted %1$@%2$@.", "\(Self.duration(m.longestPassMs))", "\(m.longestPassMode.map { " (\(localize($0)))" } ?? "")") : ""
+            let mode = m.longestPassMode.map { " (\($0))" } ?? ""
+            let longest = m.longestPassMs > m.longestFreezeMs
+                ? " " + L10n.tr("The longest lasted \(Self.duration(m.longestPassMs))\(mode).", in: catalog) : ""
             out.append(PerfInsight(id: "outside-freezes", severity: .info,
-                                   title: format(m.outsideFreezes == 1 ? "%1$@ long pass in menus, drags, alerts or start-up" : "%1$@ long passes in menus, drags, alerts or start-up", "\(m.outsideFreezes)"),
-                                   detail: format("Not counted as freezes: Cra was in a loop of its own on purpose.%1$@", "\(longest)")))
+                                   title: m.outsideFreezes == 1 ? L10n.tr("\(m.outsideFreezes) long pass in menus, drags, alerts or start-up", in: catalog)
+                                       : L10n.tr("\(m.outsideFreezes) long passes in menus, drags, alerts or start-up", in: catalog),
+                                   detail: L10n.tr("Not counted as freezes: Cra was in a loop of its own on purpose.\(longest)", in: catalog)))
         }
         if r.selfCost.cpuPct > selfCostBudgetPct {
             out.append(PerfInsight(id: "profiler-overhead", severity: .info,
-                                   title: format("Recording costs %1$@ %% of a core", "\(String(format: "%.3f", r.selfCost.cpuPct))"),
-                                   detail: format("Over its %1$@ %% budget. The numbers still hold; selfCost in perf.json says which part costs it.", "\(selfCostBudgetPct)")))
+                                   title: L10n.tr("Recording costs \(String(format: "%.3f", r.selfCost.cpuPct)) % of a core", in: catalog),
+                                   detail: L10n.tr("Over its \(selfCostBudgetPct) % budget. The numbers still hold; selfCost in perf.json says which part costs it.", in: catalog)))
         }
         if r.idle.samples >= idleMinSamples, r.idle.cpuPct >= idleCpuPct {
             out.append(PerfInsight(id: "idle-cpu", severity: .info,
-                                   title: localize("Cra kept working while the Mac was idle"),
-                                   detail: format("%1$@ %% of a core on average over %2$@ min without keyboard or mouse input. A playing video counts too.", "\(Int(r.idle.cpuPct.rounded()))", "\(r.idle.samples * 5 / 60)")))
+                                   title: L10n.tr("Cra kept working while the Mac was idle", in: catalog),
+                                   detail: L10n.tr("\(Int(r.idle.cpuPct.rounded())) % of a core on average over \(r.idle.samples * 5 / 60) min without keyboard or mouse input. A playing video counts too.", in: catalog)))
         }
         let crashes = r.counters[PerfCounter.rendererTerminated.rawValue]?.values.reduce(0, +) ?? 0
         if crashes > 0 {
             out.append(PerfInsight(id: "renderer-crashes", severity: .warning,
-                                   title: format(crashes == 1 ? "%1$@ page stopped (“Aw, Snap!”)" : "%1$@ pages stopped (“Aw, Snap!”)", "\(crashes)"),
-                                   detail: localize("A page's process crashed, ran out of memory or was ended.")))
+                                   title: crashes == 1 ? L10n.tr("\(crashes) page stopped (“Aw, Snap!”)", in: catalog)
+                                       : L10n.tr("\(crashes) pages stopped (“Aw, Snap!”)", in: catalog),
+                                   detail: L10n.tr("A page's process crashed, ran out of memory or was ended.", in: catalog)))
         }
         let runaway = r.events.filter { $0.kind == "runaway" }
         if !runaway.isEmpty {
             var sites: [String] = []
             for e in runaway { if let s = e.site, !sites.contains(s) { sites.append(s) } }
             let n = runaway.count
+            let names = sites.isEmpty ? L10n.tr("A page", in: catalog) : sites.joined(separator: ", ")
+            let details = runaway.map(\.detail).joined(separator: ", ")
             out.append(PerfInsight(id: "runaway-slept", severity: .warning,
-                                   title: format(n == 1 ? "Cra put %1$@ tab to sleep that used too much memory" : "Cra put %1$@ tabs to sleep that used too much memory", "\(n)"),
-                                   detail: format("%1$@ grew past %2$@ GB while out of sight", "\(sites.isEmpty ? localize("A page") : sites.joined(separator: ", "))", "\(PerfRunawaySleep.bytes >> 30)")
-                                       + format(" (%1$@). It loads again when you open it.", "\(runaway.map(\.detail).joined(separator: ", "))")
-                                       + localize(" Exporting diagnostics and sending them helps find out why.")))
+                                   title: n == 1 ? L10n.tr("Cra put \(n) tab to sleep that used too much memory", in: catalog)
+                                       : L10n.tr("Cra put \(n) tabs to sleep that used too much memory", in: catalog),
+                                   detail: L10n.tr("\(names) grew past \(PerfRunawaySleep.bytes >> 30) GB while out of sight (\(details)). It loads again when you open it. Exporting diagnostics and sending them helps find out why.", in: catalog)))
         }
         let unresponsive = r.counters[PerfCounter.rendererUnresponsive.rawValue]?.values.reduce(0, +) ?? 0
         if unresponsive > 0 {
-            out.append(PerfInsight(id: "unresponsive", severity: .warning, title: format(unresponsive == 1 ? "%1$@ page stopped responding" : "%1$@ pages stopped responding", "\(unresponsive)"),
-                                   detail: localize("Chromium asked whether to wait or close the page.")))
+            out.append(PerfInsight(id: "unresponsive", severity: .warning, title: unresponsive == 1 ? L10n.tr("\(unresponsive) page stopped responding", in: catalog)
+                                       : L10n.tr("\(unresponsive) pages stopped responding", in: catalog),
+                                   detail: L10n.tr("Chromium asked whether to wait or close the page.", in: catalog)))
         }
         if let s = r.system {
             if s.memoryPressure == .warning || s.memoryPressure == .critical {
-                out.append(PerfInsight(id: "memory-pressure", severity: .warning, title: localize("The Mac is short of memory"),
-                                       detail: format("macOS reports %1$@ memory pressure; pages may reload and everything slows down.", "\(localize(s.memoryPressure.rawValue))")))
+                out.append(PerfInsight(id: "memory-pressure", severity: .warning, title: L10n.tr("The Mac is short of memory", in: catalog),
+                                       detail: L10n.tr("macOS reports \(s.memoryPressure.rawValue) memory pressure; pages may reload and everything slows down.", in: catalog)))
             }
             if s.thermalState == "serious" || s.thermalState == "critical" {
-                out.append(PerfInsight(id: "thermal", severity: .info, title: localize("The Mac is running hot"),
-                                       detail: localize("macOS slows the processor down until it cools.")))
+                out.append(PerfInsight(id: "thermal", severity: .info, title: L10n.tr("The Mac is running hot", in: catalog),
+                                       detail: L10n.tr("macOS slows the processor down until it cools.", in: catalog)))
             }
             if s.lowPowerMode {
-                out.append(PerfInsight(id: "low-power", severity: .info, title: localize("Low Power Mode is on"), detail: localize("Video and scrolling may be less smooth.")))
+                out.append(PerfInsight(id: "low-power", severity: .info, title: L10n.tr("Low Power Mode is on", in: catalog),
+                                       detail: L10n.tr("Video and scrolling may be less smooth.", in: catalog)))
             }
         }
         if let free = r.storage.freeDiskBytes ?? r.system?.freeDiskBytes, free < lowDiskBytes {
-            out.append(PerfInsight(id: "low-disk", severity: .warning, title: localize("The disk is almost full"),
-                                   detail: format("%1$@ free. Chromium's caches and swap need room.", "\(bytes(free))")))
+            out.append(PerfInsight(id: "low-disk", severity: .warning, title: L10n.tr("The disk is almost full", in: catalog),
+                                   detail: L10n.tr("\(bytes(free)) free. Chromium's caches and swap need room.", in: catalog)))
         }
         let footprint = r.processes.reduce(Int64(0)) { $0 + $1.footprintBytes }
         if footprint >= largeFootprintBytes {
             let slept = r.tabs.latest?.slept ?? 0
-            out.append(PerfInsight(id: "footprint", severity: .info, title: format("Cra uses %1$@ of memory", "\(bytes(footprint))"),
-                                   detail: slept > 0 ? format(slept == 1 ? "Tab sleeping has %1$@ tab asleep." : "Tab sleeping has %1$@ tabs asleep.", "\(slept)") : localize("Pages you haven't looked at in a while (4 hours unless you change it) close, and reload when you open them. Settings ▸ System ▸ Environment can free them sooner, or when the Mac is short of memory.")))
+            out.append(PerfInsight(id: "footprint", severity: .info, title: L10n.tr("Cra uses \(bytes(footprint)) of memory", in: catalog),
+                                   detail: slept > 0
+                                       ? (slept == 1 ? L10n.tr("Tab sleeping has \(slept) tab asleep.", in: catalog)
+                                          : L10n.tr("Tab sleeping has \(slept) tabs asleep.", in: catalog))
+                                       : L10n.tr("Pages you haven't looked at in a while (4 hours unless you change it) close, and reload when you open them. Settings ▸ System ▸ Environment can free them sooner, or when the Mac is short of memory.", in: catalog)))
         }
         return out
     }

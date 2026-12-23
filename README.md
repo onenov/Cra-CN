@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VictorKildahl/cra/releases/latest/download/Cra.dmg"><b>下载上游 macOS 版</b></a> ·
-  <a href="https://github.com/VictorKildahl/cra/releases/latest/download/Cra-Intel.dmg">Intel Mac 版</a> ·
+  <a href="https://github.com/crabrowser/cra/releases/latest/download/Cra.dmg"><b>下载上游 macOS 版</b></a> ·
+  <a href="https://github.com/crabrowser/cra/releases/latest/download/Cra-Intel.dmg">Intel Mac 版</a> ·
   <a href="https://apps.apple.com/app/id6834101298">iPhone 版（App Store）</a> ·
   <a href="https://crabrowser.app">官方网站</a> ·
   <a href="https://crabrowser.app/release-notes">更新日志</a> ·
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VictorKildahl/cra/releases/latest"><img alt="上游最新版本" src="https://img.shields.io/github/v/release/VictorKildahl/cra?label=release"></a>
+  <a href="https://github.com/crabrowser/cra/releases/latest"><img alt="上游最新版本" src="https://img.shields.io/github/v/release/VictorKildahl/cra?label=release"></a>
   <img alt="支持 macOS 14 及以上版本，兼容 Apple 芯片和 Intel 处理器" src="https://img.shields.io/badge/macOS-14%2B%20·%20Apple%20silicon%20%26%20Intel-lightgrey">
   <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/github/license/VictorKildahl/cra"></a>
 </p>
@@ -30,9 +30,9 @@
   <sub><a href="https://youtu.be/6S7i6Ilytaw">观看 Cra 1.0 介绍视频</a></sub>
 </p>
 
-本仓库维护 Cra 的 macOS 简体中文语言包。在本版的“设置 → 通用 → 界面语言”中可以选择跟随系统，或手动选择简体中文、English、日本語、한국어、français 或 русский。点按“重新启动 Cra”后生效。网站语言可以在“个人资料”中单独设置。
+本仓库维护 Cra 的 macOS 多语言版。在“设置 → 通用 → 界面语言”中可选择跟随系统、简体中文、繁體中文、English、日本語、한국어、français 或 русский。点按“重新启动 Cra”后生效。网站语言可在“个人资料”中单独设置。
 
-语言包位于 `resources/<语言代码>.lproj/`。制作新语言包时，可复制 `zh-Hans.lproj`，保留各个 `.strings` 文件的键和格式占位符，翻译等号右边的文字。按下文的[源码构建](#源码构建)步骤编译后，新语言会出现在设置中。
+界面语言包位于 `resources/l10n/<语言代码>.lproj/`。`Localizable.strings` 保存界面文案，`Localizable.stringsdict` 保存复数形式。用 `python3 scripts/l10n.py status` 查看覆盖率，用 `python3 scripts/l10n.py check` 检查占位符和复数规则。启用的语言由 `resources/l10n/shipped.txt` 管理。
 
 按上游项目的说明，Arc 将于 2026 年 12 月 22 日停止服务。Cra 保留了 Arc 的空间、收藏和命令栏，固定标签页记得最初的网址，“今天”里的标签页可以自动归档。分屏、小窗和熟悉的键盘快捷键也都在。一次导入 Arc 侧栏，就能接着上次的进度继续浏览。
 
@@ -43,10 +43,10 @@ Cra 用 Swift、AppKit 和 SwiftUI 编写。底层使用 Chrome 的浏览器框�
 ## 安装上游发行版
 
 <p align="center">
-  <a href="https://github.com/VictorKildahl/cra/releases/latest/download/Cra.dmg"><img alt="下载上游 Mac 版" src="docs/assets/download.png" width="272" height="60"></a>
+  <a href="https://github.com/crabrowser/cra/releases/latest/download/Cra.dmg"><img alt="下载上游 Mac 版" src="docs/assets/download.png" width="272" height="60"></a>
 </p>
 
-打开 DMG，把 Cra 拖入“应用程序”文件夹。上游发行版带有开发者签名、经过 Apple 公证，支持自动更新。使用 Intel Mac 时，请下载 [Cra-Intel.dmg](https://github.com/VictorKildahl/cra/releases/latest/download/Cra-Intel.dmg)。
+打开 DMG，把 Cra 拖入“应用程序”文件夹。上游发行版带有开发者签名、经过 Apple 公证，支持自动更新。使用 Intel Mac 时，请下载 [Cra-Intel.dmg](https://github.com/crabrowser/cra/releases/latest/download/Cra-Intel.dmg)。
 
 两种 Mac 都可以通过 Homebrew 安装上游版：
 

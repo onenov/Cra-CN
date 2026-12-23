@@ -72,7 +72,6 @@ final class TranslatePopoverView: NSView {
     private let badge = NSView()
     private let glyph = NSImageView()
     private let label = NSTextField(wrappingLabelWithString: "")
-
     var prompt: String { label.stringValue }
     let options: TranslatePopoverButton
     let primary: TranslatePopoverButton
@@ -80,18 +79,16 @@ final class TranslatePopoverView: NSView {
     init(state: PageTranslation, actions: TranslateActions) {
         self.state = state
         self.actions = actions
-        options = TranslatePopoverButton(title: BrowserLocalization.text("Options"), prominent: false)
-        primary = TranslatePopoverButton(title: BrowserLocalization.text(state.primaryButton), prominent: true)
+        options = TranslatePopoverButton(title: L10n.tr("Options"), prominent: false)
+        primary = TranslatePopoverButton(title: state.primaryButton, prominent: true)
         super.init(frame: NSRect(origin: .zero, size: Self.size))
         wantsLayer = true
         badge.wantsLayer = true
         badge.layer?.cornerRadius = 16
-        glyph.image = NSImage(systemSymbolName: "textformat.alt", accessibilityDescription: BrowserLocalization.text("Text Formatting"))?
+        glyph.image = NSImage(systemSymbolName: "textformat.alt", accessibilityDescription: L10n.tr("Text Formatting"))?
             .withSymbolConfiguration(.init(pointSize: 13, weight: .medium))
         badge.addSubview(glyph)
-        label.stringValue = state.translated
-            ? BrowserLocalization.format("Translated from %1$@.", BrowserLocalization.languageName(state.source))
-            : BrowserLocalization.format("Translate this page to %1$@?", BrowserLocalization.languageName(state.translateTarget))
+        label.stringValue = state.prompt
         label.font = .systemFont(ofSize: 14)
         label.maximumNumberOfLines = 2
         for v in [badge, label, options, primary] as [NSView] { addSubview(v) }
@@ -148,18 +145,18 @@ final class TranslatePopoverView: NSView {
     func optionsMenu() -> NSMenu {
         let m = NSMenu()
         m.autoenablesItems = false
-        let choose = NSMenuItem(title: BrowserLocalization.text("Choose Another Language"), action: nil, keyEquivalent: "")
+        let choose = NSMenuItem(title: L10n.tr("Choose Another Language"), action: nil, keyEquivalent: "")
         let sub = NSMenu()
         for code in state.otherLanguages {
-            let item = BlockMenuItem(title: BrowserLocalization.languageName(code)) { [actions] in actions.translate(code) }
+            let item = BlockMenuItem(title: PageTranslation.name(of: code)) { [actions] in actions.translate(code) }
             sub.addItem(item)
         }
         choose.submenu = sub
         choose.isEnabled = !sub.items.isEmpty
         m.addItem(choose)
-        m.addItem(BlockMenuItem(title: BrowserLocalization.text("Never Translate This Site")) { [actions] in actions.neverTranslateSite() })
+        m.addItem(BlockMenuItem(title: L10n.tr("Never Translate This Site")) { [actions] in actions.neverTranslateSite() })
         m.addItem(.separator())
-        m.addItem(BlockMenuItem(title: BrowserLocalization.text("Language Settings")) { [actions] in actions.languageSettings() })
+        m.addItem(BlockMenuItem(title: L10n.tr("Language Settings")) { [actions] in actions.languageSettings() })
         return m
     }
 

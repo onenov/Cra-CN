@@ -38,33 +38,30 @@ public enum LinkHandlerSites {
 
         /// What the row says under the site's name: "Opens email links", "Asked to open email links".
         public var detail: String {
-            localizedDetail { $0 }
-        }
-
-        public func localizedDetail(_ localize: (String) -> String) -> String {
-            let format = blocked ? "Asked to open %1$@, turned down" : isDefault ? "Opens %1$@" : "Can open %1$@"
-            return String(format: localize(format), LinkHandlerSites.kind(of: scheme, localize: localize))
+            blocked ? L10n.tr("Asked to open \(LinkHandlerSites.kind(of: scheme)), turned down")
+                : isDefault ? L10n.tr("Opens \(LinkHandlerSites.kind(of: scheme))")
+                : L10n.tr("Can open \(LinkHandlerSites.kind(of: scheme))")
         }
     }
 
     /// The kind of link a scheme is, in the words the card and the list use. A site may only ask for Chrome's safelist
     /// (html.spec.whatwg.org's safelisted schemes) or a web+ scheme of its own.
-    public static func kind(of scheme: String, localize: (String) -> String = { $0 }) -> String {
+    public static func kind(of scheme: String) -> String {
         let s = scheme.lowercased()
         switch s {
-        case "mailto": return localize("email links")
-        case "webcal": return localize("calendar links")
-        case "tel", "callto": return localize("phone links")
-        case "sms", "smsto", "mms": return localize("text message links")
-        case "geo": return localize("map links")
-        case "magnet": return localize("magnet links")
-        case "irc", "ircs", "im", "xmpp", "matrix": return localize("chat links")
-        case "news", "nntp", "snews": return localize("newsgroup links")
-        case "bitcoin": return localize("bitcoin links")
-        case "ssh": return localize("SSH links")
+        case "mailto": return L10n.tr("email links")
+        case "webcal": return L10n.tr("calendar links")
+        case "tel", "callto": return L10n.tr("phone links")
+        case "sms", "smsto", "mms": return L10n.tr("text message links")
+        case "geo": return L10n.tr("map links")
+        case "magnet": return L10n.tr("magnet links")
+        case "irc", "ircs", "im", "xmpp", "matrix": return L10n.tr("chat links")
+        case "news", "nntp", "snews": return L10n.tr("newsgroup links")
+        case "bitcoin": return L10n.tr("bitcoin links")
+        case "ssh": return L10n.tr("SSH links")
         default:
-            if s.hasPrefix("web+"), s.count > 4 { return String(format: localize("%1$@ links"), String(s.dropFirst(4))) }
-            return String(format: localize("%1$@ links"), s + ":")
+            if s.hasPrefix("web+"), s.count > 4 { return L10n.tr("\(s.dropFirst(4)) links") }
+            return L10n.tr("\(s): links")
         }
     }
 

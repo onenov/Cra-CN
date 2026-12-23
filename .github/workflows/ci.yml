@@ -5,11 +5,15 @@ on:
   push:
     branches: [main]
     paths-ignore: ['**.md', 'docs/**', 'LICENSE']
+  # A draft takes no macOS runner (Victor, 22 Dec 2026): its jobs are skipped until it is marked ready for review, which
+  # starts the checks. Made a draft again, its run stops: this event's run replaces it (concurrency) and skips its jobs.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths-ignore: ['**.md', 'docs/**', 'LICENSE']
   # Once a day main runs every job, the Intel build among them, whatever changed (a run with no base runs everything).
+  # In the evening, because GitHub starts it 6-7 hours late: 03:17 ran at 09:14-10:37 UTC, among the day's pull requests.
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '17 19 * * *'
 
 # On main a run finishes even when the next push comes (that one waits, and only the newest waiting push runs): a
 # cancelled run saves none of its caches, so the next one compiled the harnesses and CraCore again and took 9-12 min
@@ -27,6 +31,8 @@ jobs:
   # runs everything.
   changes:
     name: What changed
+    # The builds need this job, so skipping it on a draft skips them too.
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -45,7 +51,10 @@ jobs:
       - name: Files changed
         id: diff
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          # A pull request's run checks out the PR merged into main as it is now (refs/pull/<n>/merge): its first
+          # parent is that main. pull_request.base.sha is main when the PR was opened or last pushed, so main's own
+          # commits since then counted as the PR's (#2112 ran a Home Page scenario it never touched, 19 Dec 2026).
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
         run: |
           all() { echo "app=true"; echo "ios=true"; echo "arch=true"; echo "mcp=true"; echo "scenarios="; }
           if [ -z "$BASE" ] || [ "$BASE" = 0000000000000000000000000000000000000000 ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
@@ -57,6 +66,7 @@ jobs:
 
   test:
     name: Tests
+    if: github.event.pull_request.draft != true
     # No Chromium download: Packages/CraCore and the harnesses compile only the files they test.
     runs-on: xcode-27
     permissions:
@@ -73,6 +83,12 @@ jobs:
       # coverage.py runs every scripts/test-*.sh as a harness: each must be one (Tests/test_harnesses.py).
       - name: Harness list
         run: python3 Tests/test_harnesses.py
+
+      # A translation that drops a value, or iPhone text that skips L10n, fails here (Discussion #240).
+      - name: Translations
+        run: |
+          python3 -I scripts/l10n.py check
+          python3 Tests/test_l10n.py
 
       # CraCore as the harnesses link it (scripts/harness-cracore.sh), kept between runs: a change that
       # leaves CraCore alone links the last one instead of building it. The script checks the sources,
@@ -96,7 +112,7 @@ jobs:
             build/harness-cracore
             !build/harness-cracore/.building.*
             !build/harness-cracore/inc-*.lock
-          key: harness-cracore-${{ runner.arch }}-${{ steps.swift.outputs.hash }}-${{ hashFiles('Packages/CraCore/Sources/CraCore/*.swift', 'Packages/CraCore/Sources/CraCore/Perf/*.swift', 'Packages/CraCore/Sources/CraCore/Mobile/*.swift', 'scripts/harness-cracore.sh') }}
+          key: harness-cracore-${{ runner.arch }}-${{ steps.swift.outputs.hash }}-${{ hashFiles('Packages/CraCore/Sources/CraCore/*.swift', 'Packages/CraCore/Sources/CraCore/Perf/*.swift', 'Packages/CraCore/Sources/CraCore/Mobile/*.swift', 'Packages/CraCore/Sources/CraCore/Design/*.swift', 'scripts/harness-cracore.sh') }}
           restore-keys: harness-cracore-${{ runner.arch }}-${{ steps.swift.outputs.hash }}-
 
       # The harnesses' binaries from the last run (scripts/harness-cache/xcrun keys each on its compiler, arguments and
@@ -166,7 +182,7 @@ jobs:
         if: github.event_name == 'pull_request' || github.event.before != '0000000000000000000000000000000000000000'
         run: |
           set -o pipefail
-          scripts/coverage.py --base "${{ github.event.pull_request.base.sha || github.event.before }}" | tee coverage.md
+          scripts/coverage.py --base "${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}" | tee coverage.md
 
       # A new branch's first push has no base to measure changed lines against.
       - name: CraCore and harnesses
@@ -408,7 +424,18 @@ jobs:
         timeout-minutes: 5
         env:
           CRA_BUDGETS: report
-        run: scripts/scenario.sh sleep-tabs
+        run: scripts/scenario.sh sleep-tabs 2>&1 | tee build/scenario.out
+
+      # Budgets on a debug build stay notes, but a crash doesn't: engine -4 (pinned 67051cb13, 19 Dec 2026) crashed Cra
+      # at launch on these slower runners (a bookmarks CHECK when the sidebar's tree beat the bookmarks file) on every
+      # main commit for an hour while CI stayed green.
+      - name: Cra didn't crash
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          if [ -f build/scenario.out ] && grep -E "Cra ended on signal|crash report" build/scenario.out; then
+            echo "::error::Cra crashed in the Scenario step on this build (the lines above; crash reports in scenario-logs)"
+            exit 1
+          fi
 
       # What a contributor often can't run on their Mac, on the pull request's own build: the scenarios it adds or edits
       # (no engine there) and, for MCP code, the real-app MCP suites. On 19 Dec 2026 six contributor PRs reached review
@@ -438,7 +465,7 @@ jobs:
         run: |
           rc=0
           echo "### MCP suites" >> "$GITHUB_STEP_SUMMARY"
-          for s in mcp_integration mcp_extended mcp_agent mcp_cli; do
+          for s in mcp_integration mcp_extended mcp_agent mcp_cli mcp_repl; do
             if python3 "Tests/$s.py" --app build/Cra.app; then echo "- passed: $s" >> "$GITHUB_STEP_SUMMARY"
             else rc=1; echo "- FAILED: $s" >> "$GITHUB_STEP_SUMMARY"; fi
           done

@@ -20,24 +20,18 @@ struct IconPane: View {
                     preview(current, parts: parts)
                     Rectangle().fill(Color.settingsHairline).frame(width: 1).padding(.vertical, SettingsMetrics.cardRowInset)
                     VStack(alignment: .leading, spacing: 0) {
-                        SettingsHeader(BrowserLocalization.text("Icon")).padding(.top, 10).padding(.leading, 6)
+                        SettingsHeader("Icon").padding(.top, 10).padding(.leading, 6)
                         IconTileRow {
                             ForEach(AppIconComposition.markTiles(current: current), id: \.part.id) { tile in
-                                IconTile(layoutID: "\(tile.part.name) mark",
-                                         name: BrowserLocalization.text(tile.part.name),
-                                         label: BrowserLocalization.format("%1$@ mark", BrowserLocalization.text(tile.part.name)),
-                                         image: icons.picture(for: tile.id),
+                                IconTile(name: tile.part.name, label: L10n.tr("\(tile.part.name) mark"), image: icons.picture(for: tile.id),
                                          selected: tile.selected) { icons.pick(mark: tile.part.id) }
                             }
                         }
                         SettingsCardDivider()
-                        SettingsHeader(BrowserLocalization.text("Background")).padding(.top, 10).padding(.leading, 6)
+                        SettingsHeader("Background").padding(.top, 10).padding(.leading, 6)
                         IconTileRow {
                             ForEach(AppIconComposition.backgroundTiles(current: current), id: \.part.id) { tile in
-                                IconTile(layoutID: "\(tile.part.name) background",
-                                         name: BrowserLocalization.text(tile.part.name),
-                                         label: BrowserLocalization.format("%1$@ background", BrowserLocalization.text(tile.part.name)),
-                                         image: icons.picture(for: tile.id),
+                                IconTile(name: tile.part.name, label: L10n.tr("\(tile.part.name) background"), image: icons.picture(for: tile.id),
                                          selected: tile.selected) { icons.pick(background: tile.part.id) }
                             }
                         }
@@ -45,31 +39,28 @@ struct IconPane: View {
                 }
             }
             if ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26 {
-                SettingsFootnote(BrowserLocalization.text("The tiles show the default icon style; the preview follows System Settings ▸ Appearance."))
+                SettingsFootnote("The tiles show the default icon style; the preview follows System Settings ▸ Appearance.")
             }
 
-            SettingsHeader(BrowserLocalization.text("Ready-made")).padding(.top, 14)
+            SettingsHeader("Ready-made").padding(.top, 14)
             SettingsCard {
                 IconTileRow {
                     ForEach(AppIconManager.readyMade) { option in
-                        IconTile(layoutID: "\(option.name) app icon",
-                                 name: option.name,
-                                 label: BrowserLocalization.format("%1$@ app icon", option.name),
-                                 image: icons.picture(for: option.id),
+                        IconTile(name: option.name, label: L10n.tr("\(option.name) app icon"), image: icons.picture(for: option.id),
                                  selected: current == option.id) { icons.select(option.id) }
                     }
                 }
             }
 
-            SettingsHeader(BrowserLocalization.text("Your own")).padding(.top, 14)
+            SettingsHeader("Your own").padding(.top, 14)
             SettingsCard {
-                IconRow(name: BrowserLocalization.text("Your own icon"), image: icons.customImage, selected: current == AppIconManager.customID) {
+                IconRow(name: L10n.tr("Your own icon"), image: icons.customImage, selected: current == AppIconManager.customID) {
                     if icons.customImage == nil { chooseImage() } else { icons.select(AppIconManager.customID) }
                 } trailing: {
                     if icons.customImage != nil {
-                        Button("Remove") { icons.removeCustom(); error = nil }
+                        Button(L10n.tr("Remove")) { icons.removeCustom(); error = nil }
                     }
-                    Button(BrowserLocalization.text("Choose Image…")) { chooseImage() }
+                    Button(L10n.tr("Choose Image…")) { chooseImage() }
                 }
                 .dropDestination(for: URL.self) { urls, _ in
                     guard let url = urls.first else { return false }
@@ -77,33 +68,25 @@ struct IconPane: View {
                     return true
                 }
             }
-            SettingsFootnote(BrowserLocalization.text("Pick any image or drop one on “Your own icon”. It’s sized to match the other icons in the Dock, and a photo or a logo on a background fills the rounded tile. The Dock keeps the icon after Cra quits."))
+            SettingsFootnote("Pick any image or drop one on “Your own icon”. It’s sized to match the other icons in the Dock, and a photo or a logo on a background fills the rounded tile. The Dock keeps the icon after Cra quits.")
             if let error { SettingsFootnote(error).foregroundStyle(.red) }
         }
     }
 
     private func preview(_ current: String, parts: (mark: String, background: String)?) -> some View {
-        let rawName = AppIconManager.name(of: current) ?? AppIconManager.name(of: AppIconManager.defaultID) ?? ""
-        let name: String = if let parts,
-            let mark = AppIconComposition.marks.first(where: { $0.id == parts.mark }),
-            let background = AppIconComposition.backgrounds.first(where: { $0.id == parts.background }),
-            rawName == "\(mark.name) on \(background.name)" {
-            BrowserLocalization.format("%1$@ on %2$@", BrowserLocalization.text(mark.name), BrowserLocalization.text(background.name))
-        } else {
-            BrowserLocalization.text(rawName)
-        }
+        let name = AppIconManager.name(of: current) ?? AppIconManager.name(of: AppIconManager.defaultID) ?? ""
         let detail: String = if let parts,
             let mark = AppIconComposition.marks.first(where: { $0.id == parts.mark }),
             let background = AppIconComposition.backgrounds.first(where: { $0.id == parts.background }) {
-            BrowserLocalization.format("%1$@ mark on %2$@", BrowserLocalization.text(mark.name), BrowserLocalization.text(background.name))
+            L10n.tr("\(mark.name) mark on \(background.name)")
         } else if current == AppIconManager.customID {
-            BrowserLocalization.text("An image of your own")
+            L10n.tr("An image of your own")
         } else {
-            BrowserLocalization.text("Ready-made")
+            L10n.tr("Ready-made")
         }
         return VStack(spacing: 2) {
             IconArt(image: icons.dockLook(for: current), canvas: previewCanvas)
-            Text(BrowserLocalization.text("CURRENT ICON")).font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.settingsAccent)
+            Text(L10n.tr("CURRENT ICON")).font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.settingsAccent)
             Text(name).font(.system(size: 14, weight: .semibold))
             Text(detail).font(.system(size: 11)).foregroundStyle(.secondary)
         }
@@ -113,14 +96,14 @@ struct IconPane: View {
         .padding(.horizontal, 8)
         .frame(width: previewWidth)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(BrowserLocalization.format("Current icon: %1$@, %2$@", name, detail))
+        .accessibilityLabel(L10n.tr("Current icon: \(name), \(detail)"))
     }
 
     private func chooseImage() {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.image]
-        panel.message = BrowserLocalization.text("Choose an image for Cra’s icon")
-        panel.prompt = BrowserLocalization.text("Use as Icon")
+        panel.message = L10n.tr("Choose an image for Cra’s icon")
+        panel.prompt = L10n.tr("Use as Icon")
         let done: (NSApplication.ModalResponse) -> Void = { response in
             if response == .OK, let url = panel.url { use(url) }
         }
@@ -132,7 +115,7 @@ struct IconPane: View {
             try icons.setCustom(from: url)
             error = nil
         } catch {
-            self.error = "“\(url.lastPathComponent)” isn’t an image Cra can read."
+            self.error = L10n.tr("“\(url.lastPathComponent)” isn’t an image Cra can read.")
         }
     }
 }
@@ -248,7 +231,6 @@ private struct PickableIconArt: View {
 
 /// One icon to pick: the picture, a ring in Settings' blue round the chosen one's tile, its name under it.
 private struct IconTile: View {
-    let layoutID: String
     let name: String
     let label: String
     let image: NSImage?
@@ -271,8 +253,8 @@ private struct IconTile: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { AppIconPickerLayout.tiles[layoutID] = $0 }
-        .onDisappear { AppIconPickerLayout.tiles[layoutID] = nil }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { AppIconPickerLayout.tiles[label] = $0 }
+        .onDisappear { AppIconPickerLayout.tiles[label] = nil }
         .help(name)
         .accessibilityLabel(label)
         .accessibilityAddTraits(selected ? .isSelected : [])
@@ -280,7 +262,7 @@ private struct IconTile: View {
 }
 
 /// The user's own icon as a row: its picture where the rows above have their first tile, ringed like a tile when it's
-/// in use, its name (14 pt semibold) with BrowserLocalization.text("CURRENT ICON") under it, then its buttons.
+/// in use, its name (14 pt semibold) with "CURRENT ICON" under it, then its buttons.
 private struct IconRow<Trailing: View>: View {
     let name: String
     let image: NSImage?
@@ -297,7 +279,7 @@ private struct IconRow<Trailing: View>: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(name).font(.system(size: 14, weight: .semibold))
                         if selected {
-                            Text(BrowserLocalization.text("CURRENT ICON")).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.settingsAccent)
+                            Text(L10n.tr("CURRENT ICON")).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.settingsAccent)
                         }
                     }
                     .padding(.leading, 8)
@@ -310,7 +292,7 @@ private struct IconRow<Trailing: View>: View {
         }
         .frame(height: tileCanvas + 14)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(BrowserLocalization.format("%1$@ app icon", "\(name)"))
+        .accessibilityLabel(L10n.tr("\(name) app icon"))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

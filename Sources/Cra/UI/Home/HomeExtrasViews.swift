@@ -92,11 +92,11 @@ final class HomeDefaultBar: NSView {
         secondary.onPress = { [weak self] in self?.onSecondary?() }
         primary.onPress = { [weak self] in self?.onPrimary?() }
         close.isBordered = false
-        close.image = NSImage(systemSymbolName: "xmark", accessibilityDescription: BrowserLocalization.text("Close"))?
+        close.image = NSImage(systemSymbolName: "xmark", accessibilityDescription: L10n.tr("Close"))?
             .withSymbolConfiguration(.init(pointSize: 11, weight: .medium))
         close.target = self
         close.action = #selector(closePressed)
-        close.setAccessibilityLabel(BrowserLocalization.text("Close"))
+        close.setAccessibilityLabel(L10n.tr("Close"))
         addSubview(close)
         restyle()
     }
@@ -112,22 +112,17 @@ final class HomeDefaultBar: NSView {
             show(icon: HomeRowMark.image, text: HomeDefaultBrowser.askText, secondary: HomeDefaultBrowser.tryLabel, primary: HomeDefaultBrowser.setLabel)
         case .trialEnded(let previous):
             show(icon: HomeRowMark.image, text: HomeDefaultBrowser.endedText(previous: previous),
-                 secondary: Self.switchBackTitle(previous), primary: HomeDefaultBrowser.keepLabel)
+                 secondary: HomeDefaultBrowser.switchBackLabel(previous: previous), primary: HomeDefaultBrowser.keepLabel)
         }
-    }
-
-    private static func switchBackTitle(_ previous: String?) -> String {
-        let name = HomeDefaultBrowser.previousBrowserName(previous)
-        return name.isEmpty ? BrowserLocalization.text("Switch Back") : BrowserLocalization.format("Switch Back to %1$@", name)
     }
 
     /// Any line of the bar's shape (What's New's Bar at the Bottom): an icon, the line, a button or two, and ×.
     func show(icon: NSImage?, text: String, secondary second: String?, primary first: String) {
         self.icon.image = icon
-        label.stringValue = BrowserLocalization.text(text)
-        secondary.title = second.map(BrowserLocalization.text) ?? ""
+        label.stringValue = text
+        secondary.title = second ?? ""
         secondary.isHidden = second == nil
-        primary.title = BrowserLocalization.text(first)
+        primary.title = first
         for b in [secondary, primary] { b.setAccessibilityLabel(b.title) }
         needsLayout = true
     }
@@ -191,10 +186,10 @@ final class HomeNoteLine: NSView {
         link.action = #selector(openPressed)
         addSubview(link)
         close.isBordered = false
-        close.image = NSImage(systemSymbolName: "xmark", accessibilityDescription: BrowserLocalization.text("Close"))?.withSymbolConfiguration(.init(pointSize: 10, weight: .medium))
+        close.image = NSImage(systemSymbolName: "xmark", accessibilityDescription: L10n.tr("Close"))?.withSymbolConfiguration(.init(pointSize: 10, weight: .medium))
         close.target = self
         close.action = #selector(closePressed)
-        close.setAccessibilityLabel(BrowserLocalization.text("Close"))
+        close.setAccessibilityLabel(L10n.tr("Close"))
         addSubview(close)
         restyle()
     }

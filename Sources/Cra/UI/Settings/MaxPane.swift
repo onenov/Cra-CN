@@ -7,6 +7,7 @@ import SwiftUI
 /// the model sends nothing (and, with Instant Links on, that its searches go to the search engine).
 /// While Apple Intelligence can't run, "Enable Max" says why and how to turn it on (#1964).
 struct MaxPane: View {
+    let nav: SettingsNavigation
     @Environment(SidebarStore.self) private var store
     private var service: TidyTabsService { TidyTabsService.shared }
     private var notifier: PageWatchNotifier { PageWatchNotifier.shared }
@@ -21,7 +22,7 @@ struct MaxPane: View {
             VStack(alignment: .leading, spacing: 0) {
                 MaxBanner()
                 VStack(alignment: .leading, spacing: 0) {
-                    SettingsBlurb(BrowserLocalization.text("Let Cra do more for you with Max, so you can do less. Power up your browsing with Apple Intelligence on this Mac and spend time on the things that matter — on or off screen."))
+                    SettingsBlurb("Let Cra do more for you with Max, so you can do less. Power up your browsing with Apple Intelligence on this Mac and spend time on the things that matter — on or off screen.")
                         .padding(.top, 20)
                     // Arc's "Enable Max" with its button: Turn On All / Turn On Max / Turn Off Max, by how many are on.
                     SettingsCard {
@@ -31,16 +32,16 @@ struct MaxPane: View {
                                     .frame(width: 24, height: 24)
                                     .background(RoundedRectangle(cornerRadius: 5.5, style: .continuous).fill(Color(.sRGB, red: 0.22, green: 0.24, blue: 1)))
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(BrowserLocalization.text("Enable Max")).font(.system(size: 13))
+                                    Text(L10n.tr("Enable Max")).font(.system(size: 13))
                                     // Why the button and the switches below stay greyed, where they are pressed (#1964).
                                     if let reason = MaxMasterSwitch.reason(service.status) {
-                                        Text(BrowserLocalization.text(reason))
+                                        Text(reason)
                                             .font(.system(size: 11)).foregroundStyle(.secondary)
                                             .fixedSize(horizontal: false, vertical: true)
                                             .maxReasonProbe(reason)
                                         if service.status.canOpenSettings {
                                             Button { service.openSystemSettings() } label: {
-                                                Text("Turn on Apple Intelligence in System Settings").font(.system(size: 11)).underline()
+                                                Text(L10n.tr("Turn on Apple Intelligence in System Settings")).font(.system(size: 11)).underline()
                                             }
                                             .buttonStyle(.link)
                                         }
@@ -49,7 +50,7 @@ struct MaxPane: View {
                             }
                         } trailing: {
                             let on = MaxMasterSwitch.pressTurnsOn(features)
-                            Button(BrowserLocalization.text(MaxMasterSwitch.title(features))) {
+                            Button(MaxMasterSwitch.title(features)) {
                                 store.settings.tidyTabs = on
                                 store.settings.tidyTabTitles = on
                                 store.settings.tidyDownloads = on
@@ -70,38 +71,39 @@ struct MaxPane: View {
                     .padding(.top, 20)
                     SettingsFeatureCard {
                         // Arc's first Max row (MaxSettingsUnit.askOnPage), with its text.
-                        SettingsSwitchRow(BrowserLocalization.text("Ask on Page"),
-                                  detail: BrowserLocalization.text("Press Command + F on any page to ask a question and let Max answer it for you in seconds."),
+                        SettingsSwitchRow("Ask on Page",
+                                  detail: "Press Command + F on any page to ask a question and let Max answer it for you in seconds.",
                                   isOn: $store.settings.askOnPage, enabled: available) {
                     AskOnPagePicture()
                 }
                 SettingsCardDivider()
-                        SettingsSwitchRow(BrowserLocalization.text("Tidy Tabs"),
-                                  detail: Text("Press the \(Image(nsImage: BroomGlyph.image).renderingMode(.template)) icon to let your Sidebar organize itself whenever you have six or more Today Tabs."),
+                        SettingsSwitchRow("Tidy Tabs",
+                                  detail: Text(L10n.tr("Press the \(L10nSlots.at(0)) icon to let your Sidebar organize itself whenever you have six or more Today Tabs."),
+                                               slots: [Text(Image(nsImage: BroomGlyph.image).renderingMode(.template))]),
                                   isOn: $store.settings.tidyTabs, enabled: available) {
                     TidyTabsPicture()
                 }
                 SettingsCardDivider()
                 // Arc 1.172's order: Instant Links comes right after Tidy Tabs.
-                SettingsSwitchRow(BrowserLocalization.text(InstantLinks.settingsTitle), detail: BrowserLocalization.text(InstantLinks.settingsDetail),
+                SettingsSwitchRow(InstantLinks.settingsTitle, detail: InstantLinks.settingsDetail,
                                   isOn: $store.settings.instantLinks, enabled: available) {
                     InstantLinksPicture()
                 }
                 SettingsCardDivider()
-                SettingsSwitchRow(BrowserLocalization.text("Tidy Tab Titles"),
-                                  detail: BrowserLocalization.text("Have your tabs automatically renamed with tidier, shorter titles when you Pin them."),
+                SettingsSwitchRow("Tidy Tab Titles",
+                                  detail: "Have your tabs automatically renamed with tidier, shorter titles when you Pin them.",
                                   isOn: $store.settings.tidyTabTitles, enabled: available) {
                     TidyTabTitlesPicture()
                 }
                 SettingsCardDivider()
-                SettingsSwitchRow(BrowserLocalization.text("Tidy Downloads"),
-                                  detail: BrowserLocalization.text("Keep your many files more organized with smartly renamed downloads — and make them a little easier to find later."),
+                SettingsSwitchRow("Tidy Downloads",
+                                  detail: "Keep your many files more organized with smartly renamed downloads — and make them a little easier to find later.",
                                   isOn: $store.settings.tidyDownloads, enabled: available) {
                     TidyDownloadsPicture()
                 }
                 SettingsCardDivider()
                 // Cra's own: the folder ⌘-clicked links make (Settings ▸ Links ▸ "Group links you ⌘-click") named by Max.
-                SettingsSwitchRow(BrowserLocalization.text("Tidy Group Names"),
+                SettingsSwitchRow("Tidy Group Names",
                                   detail: "Folders from ⌘-clicked links are named after their tabs.",
                                   isOn: $store.settings.tidyGroupNames, enabled: available) {
                     TidyGroupNamesPicture()
@@ -109,7 +111,7 @@ struct MaxPane: View {
                 SettingsCardDivider()
                 // Cra's own, after Dia, beside Tidy Group Names: a group in Today on Open folders on cards gets an emoji
                 // (GroupEmoji).
-                SettingsSwitchRow(BrowserLocalization.text("Add emoji to new tab groups"),
+                SettingsSwitchRow("Add emoji to new tab groups",
                                   detail: "New tab groups get an emoji from their tab titles.",
                                   isOn: $store.settings.groupEmoji, enabled: available) {
                     GroupEmojiPicture()
@@ -117,26 +119,26 @@ struct MaxPane: View {
                 SettingsCardDivider()
                 // Cra's own, beside Tidy Group Names: a new group on Open folders on cards gets one of Dia's colors from its
                 // pages (GroupAutoColor).
-                SettingsSwitchRow(BrowserLocalization.text("Add color to new tab groups"),
+                SettingsSwitchRow("Add color to new tab groups",
                                   detail: "New tab groups get a color that fits their pages.",
                                   isOn: $store.settings.groupAutoColor, enabled: available) {
                     GroupAutoColorPicture()
                 }
                 SettingsCardDivider()
                 // Cra's own, after Safari's: pages checked in the background for what you described.
-                SettingsSwitchRow(BrowserLocalization.text("Notify Me"),
+                SettingsSwitchRow("Notify Me",
                                   detail: "Cra watches a page for you and tells you when it changes.",
                                   isOn: $store.settings.notifyMe, enabled: available) {
                     NotifyMePicture()
                 } below: {
                     if store.settings.notifyMe, notifier.permission == .denied {
-                        Text(BrowserLocalization.text("Notifications for Cra are turned off in System Settings, so matches will show in Cra only."))
+                        Text(L10n.tr("Notifications for Cra are turned off in System Settings, so matches will show in Cra only."))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 SettingsCardDivider()
-                SettingsSwitchRow(BrowserLocalization.text("5-Second Previews"),
+                SettingsSwitchRow("5-Second Previews",
                                   detail: "Hover links on Google, X and Hacker News for a summary, or any link with Shift held.",
                                   isOn: $store.settings.fiveSecondPreviews, enabled: available) {
                     FiveSecondPreviewsPicture()
@@ -145,7 +147,7 @@ struct MaxPane: View {
                 // Arc's last Max row (gptSiteSearchEnabled, #828). It needs no Apple Intelligence: the message goes
                 // to chatgpt.com as a page.
                 SettingsSwitchRow(ChatGPTCommandBar.settingsTitle,
-                                  detail: ChatGPTCommandBar.settingsDetail(shortcut: KeyBindingRegistry.shared.action(ChatGPTCommandBar.actionID)?.primary?.display, localize: BrowserLocalization.text),
+                                  detail: ChatGPTCommandBar.settingsDetail(shortcut: KeyBindingRegistry.shared.action(ChatGPTCommandBar.actionID)?.primary?.display),
                                   isOn: $store.settings.chatGPTInCommandBar, enabled: true) {
                     ChatGPTPicture()
                 }
@@ -164,8 +166,9 @@ struct MaxPane: View {
         .scrollIndicators(.automatic)
         // Coming back from System Settings brings Cra to the front, which reads the status again;
         // a model still downloading gets there without that.
-        .task {
-            while !Task.isCancelled {
+        // The window is kept when it closes, so the pane is still there then.
+        .task(id: nav.isOpen) {
+            while nav.isOpen, !Task.isCancelled {
                 service.refresh()
                 try? await Task.sleep(for: .seconds(3))
             }
@@ -183,21 +186,21 @@ private struct MaxFooter: View {
     var body: some View {
         VStack(spacing: 3) {
             if let footnote = MaxMasterSwitch.footnote(status) {
-                Text(BrowserLocalization.text(footnote))
+                Text(footnote)
                     .font(.system(size: 12)).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
             // The searches Instant Links makes are the one thing that leaves the Mac.
             if status == .available, instantLinks {
-                Text(BrowserLocalization.text("Instant Links sends what it searches for to your search engine, as a search would."))
+                Text(L10n.tr("Instant Links sends what it searches for to your search engine, as a search would."))
                     .font(.system(size: 12)).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
             // Arc says Max sends data to its AI partners; here only what you ask ChatGPT leaves, to its site.
             if chatGPT {
-                Text("ChatGPT in the Command Bar sends what you ask to chatgpt.com, as opening the page would.")
+                Text(L10n.tr("ChatGPT in the Command Bar sends what you ask to chatgpt.com, as opening the page would."))
                     .font(.system(size: 12)).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
@@ -218,7 +221,7 @@ private struct ChatGPTPicture: View {
                 Text("ChatGPT").font(.system(size: 4.5, weight: .bold)).foregroundStyle(.white)
                     .padding(.horizontal, 3).padding(.vertical, 1.5)
                     .background(Capsule().fill(teal))
-                Text("Send a Message…").font(.system(size: 4.5, weight: .semibold)).foregroundStyle(Color(white: 0.6)).lineLimit(1).fixedSize()
+                Text(L10n.tr("Send a Message…")).font(.system(size: 4.5, weight: .semibold)).foregroundStyle(Color(white: 0.6)).lineLimit(1).fixedSize()
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 5).padding(.vertical, 5)
@@ -240,7 +243,7 @@ private struct AskOnPagePicture: View {
                 HStack(spacing: 3) {
                     RoundedRectangle(cornerRadius: 1).fill(Color(white: 0.85)).frame(width: 30, height: 2)
                     Spacer(minLength: 0)
-                    Text("Ask").font(.system(size: 4.5, weight: .semibold)).foregroundStyle(.white)
+                    Text(L10n.tr("Ask")).font(.system(size: 4.5, weight: .semibold)).foregroundStyle(.white)
                         .padding(.horizontal, 4).padding(.vertical, 1.5)
                         .background(RoundedRectangle(cornerRadius: 2, style: .continuous).fill(Color(red: 0.22, green: 0.24, blue: 1)))
                 }
@@ -262,12 +265,12 @@ private struct TidyDownloadsPicture: View {
             Color(red: 0.16, green: 0.20, blue: 0.93)
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 3) {
-                    Text(BrowserLocalization.text("Download renamed to:")).font(.system(size: 4)).foregroundStyle(grey).lineLimit(1).fixedSize()
+                    Text(L10n.tr("Download renamed to:")).font(.system(size: 4)).foregroundStyle(grey).lineLimit(1).fixedSize()
                     Spacer(minLength: 0)
                     Image(systemName: "arrow.uturn.backward").font(.system(size: 4.5, weight: .semibold)).foregroundStyle(grey)
                     Image(systemName: "xmark").font(.system(size: 4.5, weight: .semibold)).foregroundStyle(grey)
                 }
-                Text(BrowserLocalization.text("Navan Itinerary.pdf")).font(.system(size: 6, weight: .medium)).foregroundStyle(.black).lineLimit(1).fixedSize()
+                Text("Navan Itinerary.pdf").font(.system(size: 6, weight: .medium)).foregroundStyle(.black).lineLimit(1).fixedSize()
                 Text("387494875.pdf").font(.system(size: 4.5)).strikethrough().foregroundStyle(grey).lineLimit(1).fixedSize()
             }
             .padding(.horizontal, 5).padding(.vertical, 4)
@@ -288,9 +291,9 @@ private struct TidyTabTitlesPicture: View {
                 RoundedRectangle(cornerRadius: 1.5).fill(Color(red: 0.32, green: 0.12, blue: 0.36))
                     .frame(width: 8, height: 6)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(BrowserLocalization.text("Interior Design Book")).font(.system(size: 6, weight: .medium)).foregroundStyle(ink)
+                    Text(L10n.tr("Interior Design Book")).font(.system(size: 6, weight: .medium)).foregroundStyle(ink)
                         .lineLimit(1).fixedSize()
-                    Text(BrowserLocalization.text("Double-click to rename")).font(.system(size: 4.5)).foregroundStyle(ink.opacity(0.8))
+                    Text(L10n.tr("Double-click to rename")).font(.system(size: 4.5)).foregroundStyle(ink.opacity(0.8))
                         .lineLimit(1).fixedSize()
                 }
             }
@@ -312,7 +315,7 @@ private struct GroupEmojiPicture: View {
             Color(red: 0.96, green: 0.76, blue: 0.42)
             HStack(spacing: 3) {
                 Text("✈️").font(.system(size: 7))
-                Text(BrowserLocalization.text("Weekend in Rome")).font(.system(size: 6, weight: .semibold)).foregroundStyle(Color.black.opacity(0.8))
+                Text(L10n.tr("Weekend in Rome")).font(.system(size: 6, weight: .semibold)).foregroundStyle(Color.black.opacity(0.8))
                     .lineLimit(1).fixedSize()
                 Image(systemName: "chevron.down").font(.system(size: 4, weight: .black)).foregroundStyle(Color.black.opacity(0.35))
             }
@@ -335,7 +338,7 @@ private struct GroupAutoColorPicture: View {
                         Circle().fill(c).frame(width: 4, height: 4)
                     }
                 }
-                Text(BrowserLocalization.text("Lisbon Trip")).font(.system(size: 6, weight: .semibold)).foregroundStyle(blue).lineLimit(1).fixedSize()
+                Text(L10n.tr("Lisbon Trip")).font(.system(size: 6, weight: .semibold)).foregroundStyle(blue).lineLimit(1).fixedSize()
                 Image(systemName: "chevron.down").font(.system(size: 4, weight: .black)).foregroundStyle(blue)
             }
             .padding(.horizontal, 5).padding(.vertical, 3)
@@ -353,7 +356,7 @@ private struct NotifyMePicture: View {
             HStack(spacing: 4) {
                 Image(systemName: "bell.badge.fill").font(.system(size: 8)).foregroundStyle(ink)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(BrowserLocalization.text("Price dropped")).font(.system(size: 5.5, weight: .semibold)).foregroundStyle(.black).lineLimit(1).fixedSize()
+                    Text(L10n.tr("Price dropped")).font(.system(size: 5.5, weight: .semibold)).foregroundStyle(.black).lineLimit(1).fixedSize()
                     RoundedRectangle(cornerRadius: 1).fill(Color(white: 0.8)).frame(width: 30, height: 2)
                 }
             }
@@ -372,8 +375,8 @@ private struct TidyGroupNamesPicture: View {
             Color(red: 0.70, green: 0.86, blue: 0.78)
             HStack(spacing: 4) {
                 Image(systemName: "folder.fill").font(.system(size: 6.5)).foregroundStyle(ink)
-                Text(BrowserLocalization.text("Group 1")).font(.system(size: 5.5)).strikethrough().foregroundStyle(ink.opacity(0.55)).fixedSize()
-                Text(BrowserLocalization.text("Lisbon Trip")).font(.system(size: 6, weight: .medium)).foregroundStyle(ink).fixedSize()
+                Text(L10n.tr("Group 1")).font(.system(size: 5.5)).strikethrough().foregroundStyle(ink.opacity(0.55)).fixedSize()
+                Text(L10n.tr("Lisbon Trip")).font(.system(size: 6, weight: .medium)).foregroundStyle(ink).fixedSize()
             }
             .padding(.horizontal, 5).padding(.vertical, 3)
             .background(Capsule().fill(Color.white))
@@ -491,7 +494,7 @@ private struct MaxBanner: View {
             }
             HStack(spacing: 10) {
                 BrandMark(size: 64)
-                Text("Max").font(.system(size: 52, weight: .black, design: .rounded)).foregroundStyle(.white)
+                Text(L10n.tr("Max")).font(.system(size: 52, weight: .black, design: .rounded)).foregroundStyle(.white)
                     .shadow(color: .black.opacity(0.18), radius: 0, x: 2, y: 2)
             }
             .offset(y: -3)

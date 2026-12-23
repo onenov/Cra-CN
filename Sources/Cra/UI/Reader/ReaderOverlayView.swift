@@ -37,8 +37,8 @@ final class ReaderOverlayView: NSView, WKNavigationDelegate, WKUIDelegate {
         configuration.defaultWebpagePreferences.allowsContentJavaScript = false
         configuration.websiteDataStore = .nonPersistent()
         web = ReaderWebView(frame: .zero, configuration: configuration)
-        aa = ReaderChromeButton(symbol: "textformat.size", help: BrowserLocalization.text("Reader Settings"))
-        close = ReaderChromeButton(symbol: "xmark", help: BrowserLocalization.text("Hide Reader (⌥⌘R)"))
+        aa = ReaderChromeButton(symbol: "textformat.size", help: L10n.tr("Reader Settings"))
+        close = ReaderChromeButton(symbol: "xmark", help: L10n.tr("Hide Reader (⌥⌘R)"))
         super.init(frame: .zero)
         wantsLayer = true
         web.navigationDelegate = self
@@ -62,7 +62,7 @@ final class ReaderOverlayView: NSView, WKNavigationDelegate, WKUIDelegate {
         }
         setAccessibilityElement(true)
         setAccessibilityRole(.group)
-        setAccessibilityLabel(BrowserLocalization.text("Reader"))
+        setAccessibilityLabel(L10n.tr("Reader"))
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
@@ -239,17 +239,17 @@ final class ReaderSettingsController: NSViewController {
     override func loadView() {
         font.segmentCount = ReaderSettings.Font.allCases.count
         for (i, f) in ReaderSettings.Font.allCases.enumerated() {
-            font.setLabel(BrowserLocalization.text(f.title), forSegment: i)
+            font.setLabel(f.title, forSegment: i)
             font.setWidth(96, forSegment: i)
         }
         font.target = self
         font.action = #selector(pickFont)
 
-        for (b, symbol, help, action) in [(smaller, "textformat.size.smaller", "Smaller Text", #selector(shrink)),
-                                          (larger, "textformat.size.larger", "Larger Text", #selector(grow))] {
+        for (b, symbol, help, action) in [(smaller, "textformat.size.smaller", L10n.tr("Smaller Text"), #selector(shrink)),
+                                          (larger, "textformat.size.larger", L10n.tr("Larger Text"), #selector(grow))] {
             b.image = NSImage(systemSymbolName: symbol, accessibilityDescription: help)
             b.bezelStyle = .rounded
-            b.toolTip = BrowserLocalization.text(help)
+            b.toolTip = help
             b.target = self
             b.action = action
         }
@@ -262,7 +262,7 @@ final class ReaderSettingsController: NSViewController {
 
         width.segmentCount = ReaderSettings.Width.allCases.count
         for (i, w) in ReaderSettings.Width.allCases.enumerated() {
-            width.setLabel(BrowserLocalization.text(w.title), forSegment: i)
+            width.setLabel(w.title, forSegment: i)
             width.setWidth(63, forSegment: i)
         }
         width.target = self
@@ -270,7 +270,7 @@ final class ReaderSettingsController: NSViewController {
 
         theme.segmentCount = ReaderSettings.Theme.allCases.count
         for (i, t) in ReaderSettings.Theme.allCases.enumerated() {
-            theme.setLabel(BrowserLocalization.text(t.title), forSegment: i)
+            theme.setLabel(t.title, forSegment: i)
             theme.setImage(Self.swatch(t), forSegment: i)
             theme.setImageScaling(.scaleNone, forSegment: i)
             theme.setWidth(66, forSegment: i)
@@ -288,7 +288,7 @@ final class ReaderSettingsController: NSViewController {
             stack.spacing = 6
             return stack
         }
-        let stack = NSStackView(views: [row(BrowserLocalization.text("Font"), font), row(BrowserLocalization.text("Text Size"), size), row(BrowserLocalization.text("Width"), width), row(BrowserLocalization.text("Page"), theme)])
+        let stack = NSStackView(views: [row(L10n.tr("Font"), font), row(L10n.tr("Text Size"), size), row(L10n.tr("Width"), width), row(L10n.tr("Page"), theme)])
         stack.orientation = .vertical
         stack.alignment = .leading
         stack.spacing = 14
@@ -303,7 +303,7 @@ final class ReaderSettingsController: NSViewController {
         font.selectedSegment = ReaderSettings.Font.allCases.firstIndex(of: settings.font) ?? 0
         width.selectedSegment = ReaderSettings.Width.allCases.firstIndex(of: settings.width) ?? 1
         theme.selectedSegment = ReaderSettings.Theme.allCases.firstIndex(of: settings.theme) ?? 0
-        sizeLabel.stringValue = "\(Int(settings.shownSize)) pt"
+        sizeLabel.stringValue = L10n.tr("\(Int(settings.shownSize)) pt")
         smaller.isEnabled = settings.canShrink
         larger.isEnabled = settings.canGrow
     }

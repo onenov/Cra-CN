@@ -118,10 +118,10 @@ private struct VideoSpaceStandIn: View {
     let exit: () -> Void
 
     var body: some View {
-        PageStandInCard(symbol: "play.rectangle.fill", title: BrowserLocalization.text("Playing in full screen"),
-                        message: BrowserLocalization.text("This video has its own Space. Swipe left or right with three fingers, or press ⌃← or ⌃→, to go between them.")) {
-            DialogButton(title: BrowserLocalization.text("Exit Full Screen"), key: "", enabled: true, style: .secondary, action: exit)
-            DialogButton(title: BrowserLocalization.text("Go to Video"), key: "", enabled: true, style: .accent, action: goToVideo)
+        PageStandInCard(symbol: "play.rectangle.fill", title: L10n.tr("Playing in full screen"),
+                        message: L10n.tr("This video has its own Space. Swipe left or right with three fingers, or press ⌃← or ⌃→, to go between them.")) {
+            DialogButton(title: L10n.tr("Exit Full Screen"), key: "", enabled: true, style: .secondary, action: exit)
+            DialogButton(title: L10n.tr("Go to Video"), key: "", enabled: true, style: .accent, action: goToVideo)
         }
     }
 }

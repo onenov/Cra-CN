@@ -47,7 +47,7 @@ extension MainWindowController {
                                                          batteryLevel: PowerSource.shared.batteryLevel)
         let kind = WindowShadow.kind(seeThrough: !w.isOpaque, powerSaving: saving,
                                      fullScreen: w.styleMask.contains(.fullScreen) || fullScreenTransitioning, liveResize: w.inLiveResize,
-                                     macOSMajor: DrawnWindowShadow.macOSMajor)
+                                     macOSMajor: DrawnWindowShadow.macOS.major, macOSMinor: DrawnWindowShadow.macOS.minor)
         // A closed window's children are gone (teardown); a late call doesn't hang a shadow on it again.
         if isTornDown { drawnShadow?.hide(); return }
         // The new shadow goes on before the old one comes off, so no frame shows the window without one.
@@ -81,10 +81,10 @@ extension MainWindowController {
                 card.headerBannerView.onAbort = { BrowserHeadersService.shared.abortFromBanner(owners: owners) }
                 card.headerStripView.onExpand = { BrowserHeadersService.shared.expandBanner(owners: owners) }
             } else {
-                card.headerBannerView.onDismiss = nil
-                card.headerBannerView.onTogglePause = nil
-                card.headerBannerView.onAbort = nil
-                card.headerStripView.onExpand = nil
+                card.headerBannerViewIfLoaded?.onDismiss = nil
+                card.headerBannerViewIfLoaded?.onTogglePause = nil
+                card.headerBannerViewIfLoaded?.onAbort = nil
+                card.headerStripViewIfLoaded?.onExpand = nil
             }
             card.updateHeaderOverrideBanner(summary: summary, dismissed: dismissed)
         }
@@ -135,6 +135,8 @@ extension MainWindowController {
         if shell.focusRingColor != ring { shell.focusRingColor = ring }
         browsers.pruneMissingTabs()
         let selected = selectedTabID
+        // A tab or another space ends ⌘S's hide in an empty window: becoming empty again holds the sidebar open (#2297).
+        if sidebarHiddenInEmptySpace != nil, selected != nil || sidebarHiddenInEmptySpace != focusedSpaceID { sidebarHiddenInEmptySpace = nil }
         // The switcher's ring goes once another tab is selected (#1526).
         if let ringed = sidebarUI.keyboardFocusID,
            !TabSwitcherRing.stays(on: ringed, isTab: store.item(ringed)?.isTab == true, selected: selected) {
@@ -143,8 +145,10 @@ extension MainWindowController {
         // ⌘T's new tab, a link or ⌃Tab opened another tab: the ⌘/⇧-click picks end, as in Arc, and its row is drawn selected.
         sidebarUI.endPicks(ifAnotherTabOpened: selected)
         // Split view: the selected tab's split decides which panes are on screen.
-        let panes = store.visiblePaneTabIDs(in: focusedSpaceID, window: windowID)
-        let split = selected.flatMap { store.splitContaining($0) }
+        // While one of its panes is dragged by its bar, it shows as it would be with the pane let go (PaneMoveDrag).
+        let stored = selected.flatMap { store.splitContaining($0) }
+        let split = paneMoveDrag.preview(of: stored)
+        let panes = split.flatMap { $0.children == stored?.children ? nil : $0.children } ?? store.visiblePaneTabIDs(in: focusedSpaceID, window: windowID)
         let factors = SplitPaneLayout.normalizedFactors(ids: panes, stored: split?.split?.widthFactors ?? [:])
         let empty = Set(panes.filter { store.item($0)?.isEmptyTab == true })
         // A lone page's bar: the toolbar, or the developer bar on a Developer Mode site (#185).
@@ -171,10 +175,10 @@ extension MainWindowController {
         syncReaders()
         shell.splitGrid = store.settings.splitGrid
         shell.setPanes(panes, factors: factors, orientation: split?.split?.orientation ?? .horizontal, grid: split?.split?.grid,
-                       stacks: store.settings.splitStacks ? split?.split?.stacks : nil, focused: selected, empty: empty, animated: true)
+                       stacks: store.settings.splitStacks ? split?.split?.stacks : nil, focused: selected, empty: empty, animated: true, moving: paneMoveDrag.rearranges)
         syncHomePage(panes: panes, inSplit: split != nil)
         // A page is on screen in one window at a time. Arc keeps the tab selected in every window
-        // that has it open: the window in use holds the page, the others show a blurred snapshot
+        // that has it open: the window in use holds the page, the others show its snapshot dimmed
         // until they are used again (windowDidBecomeKey takes the page back).
         let elsewhere = Set(panes.filter(showsElsewhere))
         let live = panes.filter { !elsewhere.contains($0) }
@@ -182,9 +186,9 @@ extension MainWindowController {
         for c in shell.paneCards {
             c.showsElsewhere = elsewhere.contains(c.tabID)
             c.elsewhereSnapshot = c.showsElsewhere || c.videoAway != nil ? app.runtime(for: c.tabID)?.snapshot : nil
+            requestElsewhereViewport(for: c)
         }
         syncVideoSpaceStandIns()
-        syncElsewhereStandIns()
         askAboutContainerTabsSoon()
         sidebarUI.splitPaneIDs = panes.count > 1 ? panes : []
         // Arc keeps the find bar with the tab it was opened on: it goes when you switch away (before
@@ -209,6 +213,8 @@ extension MainWindowController {
         // Chrome keeps an extension's side panel opened for one tab to that tab: it hides when
         // another tab comes to the front and comes back with its tab.
         sidePanel.followSelectedTab()
+        // The Safari engine notice is its tab's too: it goes when another tab comes to the front or its tab closes.
+        followEngineNotice()
         // One pill per window (#579): the whole pill only over the agent's tab, from the moment it is in front.
         followAgentPill()
         syncHeaderOverrideBanners()
@@ -226,7 +232,7 @@ extension MainWindowController {
         window?.title = selectedTab?.displayTitle ?? space.title
 
         // Another space came to the front (a shortcut, the menu) while one was being made: the page goes.
-        if let origin = creationOrigin, sidebarUI.spaceCreation != nil, focusedSpaceID != origin { cancelSpaceCreation() }
+        if let origin = creationOrigin, sidebarUI.spaceCreation != nil, focusedSpaceID != origin { leaveSpaceCreation() }
         if sidebarVisible != lastSidebarVisible {
             lastSidebarVisible = sidebarVisible
             if lastSidebarVisible, !shell.contentFullscreen, let floating = floatingSidebar, floating.beginDock() {
@@ -296,6 +302,7 @@ extension MainWindowController {
             // A swipe in the floating sidebar changes space under it (issue #12).
             floatingSidebar?.refreshBackdrop()
             shell.isDarkTheme = palette.isDark
+            shell.glowSpaceDark = SplitPaneLook.glowSpaceIsDark(shown: theme.shown)
             shell.cardGround = theme.emptyCardGround
             // The space's light or dark goes to the window's content (sidebar, toolbar, pages'
             // frame), not to the window: AppKit hands a window's appearance to every menu, sheet,
@@ -310,8 +317,9 @@ extension MainWindowController {
     }
 
     /// Settings ▸ Tabs ▸ "Sidebar follows the page" (PageTint): the selected tab's toolbar colour (the focused pane in a
-    /// split), as ToolbarColor reads it but with no canvas stand-in, so a page whose colour isn't known yet leaves the
-    /// space's own. Returns whether it changed.
+    /// split), as ToolbarColor reads it but with no canvas stand-in. While switching to a page whose colour isn't known
+    /// yet (e.g., an unvisited Favorite), the Space keeps its previous page colour until the new page reports one (#1850);
+    /// an empty Space or blank tab returns to the Space's own theme. Returns whether it changed.
     @discardableResult
     func syncPageTint() -> Bool {
         var fronts: [UUID: (reported: String?, remembered: String?)] = [:]
@@ -319,11 +327,12 @@ extension MainWindowController {
             // The spaces a swipe pages through each show their own front page's colour, not only this one (#1850).
             for space in store.pagedSpaces(window: windowID) {
                 let tab = space.id == focusedSpaceID ? selectedTabID : store.selectedTabID(in: space.id, window: windowID)
-                guard let tab else { continue }
-                fronts[space.id] = (browsers.runtime(for: tab)?.themeColor, store.item(tab)?.tab?.themeColor)
+                // An empty space or blank tab has no page colour to wait for, so it returns to the space's theme.
+                guard let tab, let item = store.item(tab), item.isTab, !item.isEmptyTab else { continue }
+                fronts[space.id] = (browsers.runtime(for: tab)?.themeColor, item.tab?.themeColor)
             }
         }
-        let tints = PageTint.colors(enabled: store.settings.sidebarFollowsPage, fronts: fronts)
+        let tints = PageTint.colors(enabled: store.settings.sidebarFollowsPage, fronts: fronts, keeping: sidebarUI.pageTints)
         guard sidebarUI.pageTints != tints else { return false }
         sidebarUI.pageTints = tints
         return true
@@ -582,15 +591,15 @@ extension MainWindowController {
         }
         // Every row, submenus' rows too at any depth (a live folder's Pull Requests ▸ Single Sign-On ▸ Required, #1279).
         func flat(_ m: NSMenu) -> [NSMenuItem] { m.items.flatMap { [$0] + ($0.submenu.map(flat) ?? []) } }
-        for item in flat(menu) where item.title == BrowserLocalization.text("Single Sign-On") {
+        for item in flat(menu) where item.title == "Single Sign-On" {
             if let requests = item.menu { CraLog.note("\(kind) \(label) requests: \(Self.menuReadout(requests))") }
             CraLog.note("\(kind) \(label) \(item.title): " + item.submenu!.items.map { $0.isSeparatorItem ? "──" : $0.title + ($0.state == .on ? " ✓" : "") }
                 .joined(separator: "|"))
         }
         for item in menu.items where item.submenu != nil
-            && (["Edit Pinned Page", "Move to", "Move to Folder", "Move to Group"].map(BrowserLocalization.text).contains(item.title) || split) {
+            && (["Edit Pinned Page", "Move to", "Move to Folder", "Move to Group"].contains(item.title) || split) {
             // Move to Folder's rows with their depth ("› " each) and the folder the tab is in (✓), discussion #987.
-            let rows = item.title == BrowserLocalization.text("Move to Folder")
+            let rows = item.title == "Move to Folder"
                 ? item.submenu!.items.map { $0.isSeparatorItem ? "──" : String(repeating: "› ", count: $0.indentationLevel) + $0.title + ($0.state == .on ? " ✓" : "") }
                     .joined(separator: "|")
                 : Self.menuReadout(item.submenu!, icons: icons)
@@ -785,19 +794,7 @@ extension MainWindowController {
         return "live=\(live.isEmpty ? "-" : live) blurred=\(blurred.isEmpty ? "-" : blurred)"
     }
 
-    /// Each card blurred because another window has its page says so, with Show Here; a full-screen video's card wins.
-    private func syncElsewhereStandIns() {
-        for c in shell.paneCards {
-            let wants = c.showsElsewhere && c.videoAway == nil
-            if wants, c.elsewhereCard == nil {
-                c.elsewhereCard = NSHostingView(rootView: ElsewhereStandIn(showHere: { [weak self] in self?.showPageHere() }))
-            } else if !wants, c.elsewhereCard != nil {
-                c.elsewhereCard = nil
-            }
-        }
-    }
-
-    /// Show Here: this becomes the window in use, as a click on it does, so its blurred pages come back to it.
+    /// Scenarios: this becomes the window in use, as a click on it does, so its dimmed pages come back to it.
     func showPageHere() {
         store.activeWindowID = windowID
         showWindow(nil)
@@ -805,11 +802,31 @@ extension MainWindowController {
         refresh()
     }
 
-    /// `cra://debug?elsewhereCard=` (Discord, Abid): the pages whose card says another window has them, "-" for none.
+    /// `cra://debug?elsewhereCard=` (#2290): the pages another window has with a card over them, "-" for none, as in Arc.
     var debugElsewhereCards: String {
         let name = { (id: UUID) in URL(string: self.store.item(id)?.tab?.url ?? "")?.query ?? id.uuidString.prefix(8).description }
-        let cards = shell.paneCards.filter { $0.elsewhereCard != nil }.map { name($0.tabID) }.joined(separator: ",")
+        let cards = shell.paneCards.filter(\.debugCardOverElsewhere).map { name($0.tabID) }.joined(separator: ",")
         return "cards=\(cards.isEmpty ? "-" : cards)"
+    }
+
+    /// Arc draws the page another window has sharp (#2290): its whole viewport at full size, taken once from the window
+    /// that shows it, for as long as this card shows it elsewhere.
+    private func requestElsewhereViewport(for card: PaneCardView) {
+        guard card.showsElsewhere, card.videoAway == nil, !card.elsewhereViewportRequested,
+              let rt = app.runtime(for: card.tabID) else { return }
+        card.elsewhereViewportRequested = true
+        let tabID = card.tabID
+        BrowserManager.captureViewport(of: rt) { [weak card] image in
+            guard let card, card.tabID == tabID, card.showsElsewhere, card.elsewhereViewportRequested else { return }
+            if let image { card.elsewhereViewport = image } else { card.elsewhereViewportRequested = false }
+        }
+    }
+
+    /// `cra://debug?elsewhereLook=` (#2290): how each card draws a page another window has, "<page>:<look>", "-" for none.
+    var debugElsewhereLook: String {
+        let name = { (id: UUID) in URL(string: self.store.item(id)?.tab?.url ?? "")?.query ?? id.uuidString.prefix(8).description }
+        let looks = shell.paneCards.map { ($0.tabID, $0.debugElsewhereLook) }.filter { $0.1 != "-" }
+        return looks.isEmpty ? "-" : looks.map { "\(name($0.0)):\($0.1)" }.joined(separator: ",")
     }
 
     /// PageElsewhere (#1499): a window that holds the page but has switched away gives it back, so the blur goes.
@@ -857,6 +874,10 @@ extension MainWindowController {
         // A colour read while the page is up (its load ended, a reload) reaches the sidebar too.
         if syncPageTint() { refreshSpaceAppearance(for: focusedSpace) }
         for (id, rt) in browsers.runtimes where sidebarUI.progress[id] != rt.progress { sidebarUI.progress[id] = rt.progress }
+        // A closed page's progress goes with it.
+        if sidebarUI.progress.count > browsers.runtimes.count {
+            sidebarUI.progress = sidebarUI.progress.filter { browsers.runtimes[$0.key] != nil }
+        }
         syncNavStates(browsers.visibleTabIDs)
     }
 
@@ -893,10 +914,8 @@ extension MainWindowController {
                                   reader: rt.reader != nil ? .open : ReaderArticle.offersReader(score: rt.readerScore) ? .offered : .none)
         }
         if nav != sidebarUI.navStates { sidebarUI.navStates = nav }
-        // A page switched for one video was just answered for: no "plays with Safari's engine" toast on top.
-        if let id = browsers.visibleTabID, let service = nav[id]?.protectedMedia, PageEngines.videoPages.switched[id] == nil {
-            tellAboutProtectedMedia(service)
-        }
+        // The Safari engine notice follows the page in front: it leaves with its tab, and a first visit offers it.
+        followEngineNotice()
         syncProtectedVideoPrompt()
     }
 }

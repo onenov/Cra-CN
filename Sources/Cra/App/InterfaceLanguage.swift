@@ -21,11 +21,17 @@ enum InterfaceLanguage {
     // Captured before Chromium starts so reopening Settings still offers a pending restart.
     static let selectionAtLaunch = selection()
 
+    static var preferredLanguages: [String] {
+        selectionAtLaunch.isEmpty ? Locale.preferredLanguages : [selectionAtLaunch]
+    }
+
     static func packs(in bundle: Bundle = .main) -> [String] {
-        guard let resources = bundle.resourceURL else { return [] }
-        return Set(bundle.localizations).filter { language in
-            language != "Base" && FileManager.default.fileExists(atPath: resources.appendingPathComponent(language + ".lproj").path)
-        }.sorted()
+        guard let folder = bundle.resourceURL?.appendingPathComponent("l10n"),
+              let list = try? String(contentsOf: folder.appendingPathComponent("shipped.txt"), encoding: .utf8)
+        else { return ["en"] }
+        let available = Set(L10nLaunch.available(in: folder))
+        let shipped = L10nLanguage.shipped(fromList: list, platform: "mac")
+        return ["en"] + shipped.filter { available.contains($0) }.sorted()
     }
 
     static func name(_ language: String) -> String {

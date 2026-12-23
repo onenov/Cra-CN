@@ -23,24 +23,26 @@ struct GeneralPage: View {
         SettingsCardPane {
             SettingsCard {
                 SettingsCardRow {
-                    Text("App language").font(.system(size: 13))
+                    Text(L10n.tr("App language")).font(.system(size: 13))
                 } trailing: {
-                    Picker("App language", selection: Binding(get: { language }, set: { selected in
+                    Picker(selection: Binding(get: { language }, set: { selected in
                         InterfaceLanguage.select(selected)
                         language = selected
                     })) {
-                        Text("Follow System").tag(InterfaceLanguage.system)
+                        Text(L10n.tr("Follow System")).tag(InterfaceLanguage.system)
                         ForEach(languageOptions, id: \.self) { code in
                             Text(verbatim: InterfaceLanguage.name(code)).tag(code)
                         }
+                    } label: {
+                        Text(L10n.tr("App language"))
                     }
                     .labelsHidden().fixedSize()
                 }
                 if language != InterfaceLanguage.selectionAtLaunch {
                     SettingsCardRow {
-                        Text("Restart Cra to apply the change.").font(.system(size: 11)).foregroundStyle(.secondary)
+                        Text(L10n.tr("Restart Cra to apply the change.")).font(.system(size: 11)).foregroundStyle(.secondary)
                     } trailing: {
-                        Button("Restart Cra") {
+                        Button(L10n.tr("Restart Cra")) {
                             DispatchQueue.main.async {
                                 guard let app = NSApp.delegate as? AppDelegate else { return }
                                 if DownloadHistory.shared.hasRunningDownloads && !app.confirmQuitCancellingDownloads() { return }
@@ -65,7 +67,7 @@ struct GeneralPage: View {
                 .frame(maxWidth: .infinity)
             }
             .settingsSearchTarget("Address bar")
-            SettingsFootnote(BrowserLocalization.format("%1$@ switches it too.", String(KeyBindingRegistry.shared.action("toggleToolbar")?.primary?.display ?? "⇧⌘D")))
+            SettingsFootnote(L10n.tr("\(KeyBindingRegistry.shared.action("toggleToolbar")?.primary?.display ?? "⇧⌘D") switches it too."))
 
             // Victor, 4 Dec 2026, after Dia (not in Arc): what ⌘T opens (CraCore HomePage). Only Home Page shows the page, in
             // a window with no tab too; Command Bar is Arc throughout (Victor, 12 Dec 2026).
@@ -80,19 +82,32 @@ struct GeneralPage: View {
                 .padding(.bottom, 8)
                 .frame(maxWidth: .infinity)
             }
-            SettingsFootnote("Right-click the Home Page to add your own sites.")
+            // Web Page (#2008): the address ⌘T's tab loads; empty is Chrome's new tab page, which an extension can replace.
+            if store.settings.newTabOpens == .webPage {
+                SettingsFeatureCard {
+                    SettingsPlainRow("Web page", detail: "Leave it empty for an extension’s new tab page.", trailing: {
+                        TextField("", text: $store.settings.newTabPageAddress, prompt: Text(NewTabPage.chromeNewTab))
+                            .textFieldStyle(.roundedBorder)
+                            .frame(width: 200)
+                            .accessibilityLabel(L10n.tr("New tab web page"))
+                    })
+                }
+                .padding(.top, 8)
+            } else {
+                SettingsFootnote("Right-click the Home Page to add your own sites.")
+            }
 
             SettingsHeader("Browsing").padding(.top, 20)
             SettingsFeatureCard {
                 SettingsPlainRow("Default browser",
                                  detail: system.isDefaultBrowser
-                                     ? "Links you click in other apps open in Cra."
-                                     : BrowserLocalization.format("Links you click in other apps open in %1$@. Cra works best as your default browser.", system.defaultBrowserName ?? "another browser"),
+                                     ? L10n.tr("Links you click in other apps open in Cra.")
+                                     : L10n.tr("Links you click in other apps open in \(system.defaultBrowserName ?? L10n.tr("another browser")). Cra works best as your default browser."),
                                  trailing: {
                     if system.isDefaultBrowser {
-                        Label("Default", systemImage: "checkmark.circle.fill").font(.system(size: 13)).foregroundStyle(.secondary)
+                        Label(L10n.tr("Default"), systemImage: "checkmark.circle.fill").font(.system(size: 13)).foregroundStyle(.secondary)
                     } else {
-                        Button(BrowserLocalization.text(system.isPromptingDefault ? "Confirm in the Dialog…" : "Make Default")) {
+                        Button(system.isPromptingDefault ? L10n.tr("Confirm in the Dialog…") : L10n.tr("Make Default")) {
                             Task { await system.makeDefaultBrowser() }
                         }
                         .disabled(system.isPromptingDefault)
@@ -103,13 +118,13 @@ struct GeneralPage: View {
                 // profile's; Profiles sets the others'.
                 SettingsPlainRow("Search engine",
                                  detail: store.profiles.isEmpty
-                                     ? "What the command bar searches with."
-                                     : BrowserLocalization.format("What %1$@ searches with. Profiles sets the rest.", String(store.defaultProfileName ?? "Default")),
+                                     ? L10n.tr("What the command bar searches with.")
+                                     : L10n.tr("What \(store.defaultProfileName ?? "Default") searches with. Profiles sets the rest."),
                                  trailing: { SearchEnginePicker(store: store, profileID: nil) })
                 SettingsCardDivider()
                 SettingsPlainRow("Web engine", detail: webEngine == .chromium
-                                     ? "Chromium, with WebKit for protected video like Netflix."
-                                     : "Safari’s engine. Extensions don’t run there.",
+                                     ? L10n.tr("Chromium, with WebKit for protected video like Netflix.")
+                                     : L10n.tr("Safari’s engine. Extensions don’t run there."),
                                  trailing: {
                     WebEngineMenu(engine: Binding(get: { webEngine }, set: { webEngine = $0; PageEngines.setDefaultEngine($0) }))
                         .fixedSize()
@@ -134,7 +149,7 @@ struct GeneralPage: View {
             }
             if let error { SettingsFootnote(error).foregroundStyle(.red) }
         }
-        .onAppear { system.refresh() }
+        .onAppear { system.refreshSoon() }
     }
 }
 
@@ -145,9 +160,17 @@ struct AddressBarTile: View {
     let placement: AddressBarPlacement
     @Binding var selection: AddressBarPlacement
 
+    /// VoiceOver's name for the tile: a whole sentence for each, as a language can't always lower-case one into another.
+    private var spoken: String {
+        switch placement {
+        case .sidebar: L10n.tr("\(placement.title): the address bar at the top of the sidebar")
+        case .toolbar: L10n.tr("\(placement.title): the address bar in a toolbar above the page")
+        }
+    }
+
     var body: some View {
         PictureChoiceTile(group: "Address bar", title: placement.title, detail: placement.detail,
-                          label: "\(placement.title): the address bar \(placement.detail.lowercased())",
+                          label: spoken,
                           selected: selection == placement, choose: { selection = placement }) {
             if placement == .toolbar { SettingsArt.addressBarToolbar } else { SettingsArt.addressBarSidebar }
         }
@@ -160,12 +183,18 @@ private struct NewTabOpensTile: View {
     @Binding var selection: NewTabOpens
 
     var body: some View {
-        let commandBar = choice == .commandBar
-        PictureChoiceTile(group: "New tab opens", title: commandBar ? "Command Bar" : "Home Page",
-                          detail: commandBar ? "Over the page, as in Arc" : "A New Tab with search, as in Dia",
-                          label: "\(commandBar ? "Command Bar" : "Home Page"): ⌘T opens \(commandBar ? "the command bar over the page" : "a New Tab with the home page")",
+        let (title, detail, opens): (String, String, String) = switch choice {
+        case .commandBar: (L10n.tr("Command Bar"), L10n.tr("Over the page, as in Arc"), L10n.tr("the command bar over the page"))
+        case .homePage: (L10n.tr("Home Page"), L10n.tr("A New Tab with search, as in Dia"), L10n.tr("a New Tab with the home page"))
+        case .webPage: (L10n.tr("Web Page"), L10n.tr("A page or an extension’s"), L10n.tr("a new tab with your page"))
+        }
+        PictureChoiceTile(group: "New tab opens", title: title, detail: detail, label: L10n.tr("\(title): ⌘T opens \(opens)"),
                           selected: selection == choice, choose: { selection = choice }) {
-            if commandBar { SettingsArt.newTabCommandBar } else { SettingsArt.newTabHomePage }
+            switch choice {
+            case .commandBar: SettingsArt.newTabCommandBar
+            case .homePage: SettingsArt.newTabHomePage
+            case .webPage: SettingsArt.newTabWebPage
+            }
         }
     }
 }
@@ -201,14 +230,13 @@ private struct PictureChoiceTile<Picture: View>: View {
                 .overlay(RoundedRectangle(cornerRadius: 8 + Self.ringGap + Self.ringWidth, style: .continuous)
                     .strokeBorder(Color.settingsAccent, lineWidth: Self.ringWidth)
                     .opacity(selected ? 1 : 0))
-            Text(BrowserLocalization.text(title)).font(.system(size: 13, weight: selected ? .semibold : .regular))
-            Text(BrowserLocalization.text(detail)).font(.system(size: 11)).foregroundStyle(.secondary)
+            Text(title).font(.system(size: 13, weight: selected ? .semibold : .regular))
+            Text(detail).font(.system(size: 11)).foregroundStyle(.secondary)
         }
         .contentShape(Rectangle())
         .onTapGesture { withAnimation(.easeOut(duration: 0.15)) { choose() } }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(BrowserLocalization.text(title) == title && BrowserLocalization.text(detail) == detail
-                             ? label : BrowserLocalization.text(group) + " · " + BrowserLocalization.text(title) + " · " + BrowserLocalization.text(detail))
+        .accessibilityLabel(label)
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
         .accessibilityAction { choose() }
     }

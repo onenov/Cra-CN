@@ -129,9 +129,9 @@ extension AskOnPageService {
         guard case .failed(let failure) = phase else { return nil }
         switch failure {
         case .unreadablePage: return AskOnPagePrompt.unreadable
-        case .inputTooLong: return BrowserLocalization.text("This question is too long. Try a shorter question.")
-        case .unavailable: return BrowserLocalization.text("Apple Intelligence isn’t available right now.")
-        case .timedOut: return BrowserLocalization.text("Sorry, the answer took too long. Try again.")
+        case .inputTooLong: return L10n.tr("This question is too long. Try a shorter question.")
+        case .unavailable: return L10n.tr("Apple Intelligence isn’t available right now.")
+        case .timedOut: return L10n.tr("Sorry, the answer took too long. Try again.")
         default: return AskOnPagePrompt.failed
         }
     }

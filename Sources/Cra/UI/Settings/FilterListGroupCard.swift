@@ -8,11 +8,11 @@ struct FilterListGroupCard<Rows: View>: View {
     @ViewBuilder let rows: () -> Rows
 
     var body: some View {
-        let summary = BrowserLocalization.format("%1$@ of %2$@ selected", String(selected), String(total))
+        let summary = "\(selected) of \(total) selected"
         SettingsFeatureCard {
             Button { isExpanded.toggle() } label: {
                 SettingsCardRow {
-                    Text(BrowserLocalization.text(title)).fontWeight(.medium)
+                    Text(title).fontWeight(.medium)
                 } trailing: {
                     Text(summary).foregroundStyle(.secondary).monospacedDigit()
                     Image(systemName: isExpanded ? "chevron.down" : "chevron.forward")
@@ -21,8 +21,8 @@ struct FilterListGroupCard<Rows: View>: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(BrowserLocalization.text(title))
-            .accessibilityValue(BrowserLocalization.format(isExpanded ? "Expanded, %1$@" : "Collapsed, %1$@", summary))
+            .accessibilityLabel(title)
+            .accessibilityValue(isExpanded ? L10n.tr("Expanded, \(summary)") : L10n.tr("Collapsed, \(summary)"))
             if isExpanded { rows() }
         }
     }

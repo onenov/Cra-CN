@@ -80,8 +80,8 @@ private struct GroupLookPicker: View {
 
     var body: some View {
         Picker("", selection: $look) {
-            Text(BrowserLocalization.text("Tab's Logo")).tag(Look?.some(.logo))
-            Text(BrowserLocalization.text("Folder")).tag(Look?.some(.folder))
+            Text(L10n.tr("Tab's Logo")).tag(Look?.some(.logo))
+            Text(L10n.tr("Folder")).tag(Look?.some(.folder))
         }
         .pickerStyle(.segmented)
         .labelsHidden()

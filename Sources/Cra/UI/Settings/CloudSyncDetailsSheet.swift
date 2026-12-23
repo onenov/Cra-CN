@@ -13,38 +13,30 @@ struct CloudSyncDetailsSheet: View {
 
     private static func date(_ d: Date) -> String { d.formatted(date: .abbreviated, time: .standard) }
 
-    private static func localizedValue(_ value: String) -> String {
-        if let count = value.split(separator: " ").first, Int(count) != nil,
-           value == "\(count) records" || value == "\(count) record" {
-            return BrowserLocalization.format(value.hasSuffix(" records") ? "%1$@ records" : "%1$@ record", String(count))
-        }
-        return BrowserLocalization.text(value)
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Sync with iCloud").font(.headline)
+            Text(L10n.tr("Sync with iCloud")).font(.headline)
             Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 12, verticalSpacing: 6) {
                 ForEach(sync.cloudDetails.rows(date: Self.date), id: \.label) { row in
                     GridRow {
-                        Text(BrowserLocalization.text(row.label)).font(.system(size: 12)).foregroundStyle(.secondary).gridColumnAlignment(.trailing)
-                        Text(Self.localizedValue(row.value)).font(.system(size: 12)).textSelection(.enabled)
+                        Text(row.label).font(.system(size: 12)).foregroundStyle(.secondary).gridColumnAlignment(.trailing)
+                        Text(row.value).font(.system(size: 12)).textSelection(.enabled)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
             }
-            Text("Fetch Everything Again reads every record in iCloud again. Use it when another Mac’s changes never arrive.")
+            Text(L10n.tr("Fetch Everything Again reads every record in iCloud again. Use it when another Mac’s changes never arrive."))
                 .font(.system(size: 11)).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
-                Button(BrowserLocalization.text(copied ? "Copied" : "Copy Report")) {
+                Button(copied ? L10n.tr("Copied") : L10n.tr("Copy Report")) {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(sync.cloudDetails.report(date: Self.date), forType: .string)
                     copied = true
                 }
-                Button("Fetch Everything Again") { sync.fetchEverythingAgain() }
+                Button(L10n.tr("Fetch Everything Again")) { sync.fetchEverythingAgain() }
                 Spacer()
-                Button("Done") { done() }.keyboardShortcut(.defaultAction)
+                Button(L10n.tr("Done")) { done() }.keyboardShortcut(.defaultAction)
             }
         }
         .padding(20)

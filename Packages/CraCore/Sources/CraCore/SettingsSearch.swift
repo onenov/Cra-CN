@@ -14,14 +14,19 @@ public struct SettingsEntry: Hashable, Sendable {
     /// The row marks itself in its pane, so picking it scrolls to it and lights it. A plain button or switch
     /// doesn't: picking it goes to its section's header instead.
     public let marked: Bool
+    /// Words that find it too, though Settings doesn't show them: "Dia" on each row that brings Dia's look or behavior
+    /// (scripts/settings-index.py's KEYWORDS).
+    public let keywords: String
 
-    public init(tab: SettingsTab, page: SettingsPage? = nil, section: String, title: String, detail: String, marked: Bool) {
+    public init(tab: SettingsTab, page: SettingsPage? = nil, section: String, title: String, detail: String, marked: Bool,
+                keywords: String = "") {
         self.tab = tab
         self.page = page
         self.section = section
         self.title = title
         self.detail = detail
         self.marked = marked
+        self.keywords = keywords
     }
 
     /// Where picking it goes: its tab, on its page.
@@ -29,7 +34,7 @@ public struct SettingsEntry: Hashable, Sendable {
 
     /// "Design ▸ Sidebar ▸ Folders": the tab, its page and the section, each when there is one.
     public func trail(fullName: String = "") -> String {
-        [tab.title(fullName: fullName), page?.title ?? "", section].filter { !$0.isEmpty }.joined(separator: " ▸ ")
+        [tab.title(fullName: fullName), page?.title ?? "", L10n.lookup(section)].filter { !$0.isEmpty }.joined(separator: " ▸ ")
     }
 
     /// The title of the row its pane scrolls to and lights when it is picked: its own, or its section's. Nil when
@@ -44,36 +49,31 @@ public struct SettingsEntry: Hashable, Sendable {
 public enum SettingsIndex {}
 
 /// Settings search (Discussion #1089, not in Arc: Arc's Settings has no search field). Every word typed has to
-/// start a word somewhere in the entry (its title, detail, section or tab), so "dark" finds "Dark Mode" and
+/// start a word somewhere in the entry (its title, detail, section, tab or keywords), so "dark" finds "Dark Mode" and
 /// "Switch to Dark Mode" but "ark" finds neither; case and accents don't count. Titles rank above sections and
-/// tabs, which rank above details; a title the whole query starts ranks first.
+/// tabs, which rank above details and keywords; a title the whole query starts ranks first. In another language
+/// (#240) an entry is found by its English words and by its translation's.
 public enum SettingsSearch {
     public static func results(for query: String, in entries: [SettingsEntry] = SettingsIndex.entries,
-                               limit: Int = 60, localize: (String) -> String = { $0 }) -> [SettingsEntry] {
+                               limit: Int = 60) -> [SettingsEntry] {
         let terms = words(query)
         guard !terms.isEmpty else { return [] }
         let phrase = terms.joined(separator: " ")
         var scored: [(entry: SettingsEntry, score: Int, order: Int)] = []
         for (order, e) in entries.enumerated() {
-            let title = words(localize(e.title)) + words(e.title)
-            let page = e.page?.title ?? ""
-            let place = words(localize(e.section)) + words(localize(page)) + words(localize(e.tab.title))
-                + words(e.section + " " + page + " " + e.tab.title)
-            let detail = words(localize(e.detail)) + words(e.detail)
+            let title = bothWords(e.title), detail = bothWords(e.detail) + words(e.keywords)
+            let place = bothWords(e.section) + words((e.page?.title ?? "") + " " + e.tab.title)
             var score = 0
             var all = true
             for t in terms {
-                func matches(_ word: String) -> Bool {
-                    word.hasPrefix(t) || (t.unicodeScalars.contains { (0x3040...0x30ff).contains($0.value) || (0x3400...0x9fff).contains($0.value) || (0xac00...0xd7af).contains($0.value) } && word.contains(t))
-                }
-                if title.contains(where: matches) { score += 3 }
-                else if place.contains(where: matches) { score += 2 }
-                else if detail.contains(where: matches) { score += 1 }
+                if title.contains(where: { $0.hasPrefix(t) }) { score += 3 }
+                else if place.contains(where: { $0.hasPrefix(t) }) { score += 2 }
+                else if detail.contains(where: { $0.hasPrefix(t) }) { score += 1 }
                 else { all = false; break }
             }
             guard all else { continue }
-            let joinedTitle = title.joined(separator: " ")
-            if joinedTitle.hasPrefix(phrase) { score += 6 } else if joinedTitle.contains(phrase) { score += 3 }
+            let titles = Set([words(e.title), words(localized(e.title))].map { $0.joined(separator: " ") })
+            if titles.contains(where: { $0.hasPrefix(phrase) }) { score += 6 } else if titles.contains(where: { $0.contains(phrase) }) { score += 3 }
             scored.append((e, score, order))
         }
         var seen = Set<String>()
@@ -83,6 +83,38 @@ public enum SettingsSearch {
             .filter { seen.insert($0.place.name + "/" + $0.title).inserted }
             .prefix(limit)
             .map { $0 }
+    }
+
+    /// The generated index substitutes an ellipsis for each value in a settings row. Restore just those
+    /// slots when searching or displaying a result. An ellipsis in a button such as "Import…" is literal.
+    public static func localized(_ text: String, littleWindowShortcut: String = "…",
+                                 editURLShortcut: String = "…", readerShortcut: String = "…") -> String {
+        let value: String
+        switch text {
+        case "Open Little Window when I press … in any app", "… opens a Little Window from anywhere.",
+             "⌘Q keeps Cra in the menu bar, so … opens at once.":
+            value = littleWindowShortcut
+        case "Click the address to edit it in place. … still opens the command bar.",
+             "Click the toolbar’s address or press … to edit it in place, with suggestions below.":
+            value = editURLShortcut
+        case "A Reader button on article pages. … opens Reader either way.":
+            value = readerShortcut
+        case "Up to … panes in a split, not Arc’s four.":
+            value = String(SplitPaneLimit.more)
+        case "Press the … icon to let your Sidebar organize itself whenever you have six or more Today Tabs.":
+            value = "🧹"
+        case "Turn … on or off in every profile it is shared with":
+            return L10n.tr("On or off in every profile it is shared with")
+        default:
+            return L10n.lookup(text)
+        }
+        return L10n.tr(L10nString(key: text.replacingOccurrences(of: "…", with: "%@"), args: [value]))
+    }
+
+    /// The words of `s` and of its translation into Cra's language, when it has one.
+    static func bothWords(_ s: String) -> [String] {
+        let translated = localized(s)
+        return translated == s ? words(s) : words(s) + words(translated)
     }
 
     /// Lowercased, accent-free words: letters and digits, with ⌘ ⌥ ⇧ ⌃ kept as words of their own, each in American

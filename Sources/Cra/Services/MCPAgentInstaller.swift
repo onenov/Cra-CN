@@ -54,9 +54,10 @@ extension MCPAgentInstaller {
         guard !server.enabled else { return }
         server.setEnabled(true)
         if server.enabled {
-            say(message + BrowserLocalization.text(" Allow local agents to control Cra is on now."))
+            say(message + " Allow local agents to control Cra is on now.")
         } else {
-            say(BrowserLocalization.format("Cra is added to %1$@, but it couldn’t start listening for agents: %2$@", agent.name, server.status), error: true)
+            let why = server.listening.failure ?? L10n.tr("Off")
+            say(L10n.tr("Cra is added to \(agent.name), but it couldn’t start listening for agents: \(why)"), error: true)
         }
     }
 
@@ -69,15 +70,13 @@ extension MCPAgentInstaller {
             for file in targets(agent) {
                 try edit(file) { try MCPAgentSetup.adding(entry, to: $0, format: file.format) }
             }
-        let message = MCPServer.shared.approvesAgents
-            ? "Cra is added to %1$@. %2$@"
-            : "Cra is added to %1$@. %2$@ Cra asks before it’s used the first time."
-        say(BrowserLocalization.format(message, agent.name, BrowserLocalization.text(agent.afterAdding)))
+            let prompt = MCPServer.shared.approvesAgents ? "" : " Cra asks before it’s used the first time."
+            say("Cra is added to \(agent.name). \(agent.afterAdding)\(prompt)")
             added = true
         } catch let failure as Failure {
-            say(BrowserLocalization.format("Cra couldn’t change %1$@, so it left the file as it was. Copy the configuration and add it by hand.", failure.path), error: true)
+            say("Cra couldn’t change \(failure.path), so it left the file as it was. Copy the configuration and add it by hand.", error: true)
         } catch {
-            say(BrowserLocalization.format("Cra couldn’t add itself to %1$@: %2$@", agent.name, error.localizedDescription), error: true)
+            say("Cra couldn’t add itself to \(agent.name): \(error.localizedDescription)", error: true)
         }
         refresh()
         return added
@@ -89,11 +88,11 @@ extension MCPAgentInstaller {
             for file in targets(agent) where FileManager.default.fileExists(atPath: url(file).path) {
                 try edit(file) { try MCPAgentSetup.removing(name, from: $0, format: file.format) }
             }
-            say(BrowserLocalization.format("Cra is removed from %1$@.", agent.name))
+            say("Cra is removed from \(agent.name).")
         } catch let failure as Failure {
-            say(BrowserLocalization.format("Cra couldn’t change %1$@, so it left the file as it was.", failure.path), error: true)
+            say("Cra couldn’t change \(failure.path), so it left the file as it was.", error: true)
         } catch {
-            say(BrowserLocalization.format("Cra couldn’t remove itself from %1$@: %2$@", agent.name, error.localizedDescription), error: true)
+            say("Cra couldn’t remove itself from \(agent.name): \(error.localizedDescription)", error: true)
         }
         refresh()
     }

@@ -1,10 +1,10 @@
-# Read the actual native menus using their existing automation names.
+# Read the actual native menus by the localized titles used by AppKit.
 arg -AppleLanguages
 arg (zh-Hans)
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
-cra://debug?menuRows=File
+cra://debug?menuRows=%E6%96%87%E4%BB%B6&label=File
 expect-log menu rows File: 新建标签页…\|新建窗口
-cra://debug?menuRows=Spaces
+cra://debug?menuRows=%E7%A9%BA%E9%97%B4&label=Spaces
 expect-log menu rows Spaces: 新建空间…
 
 # Read two real tab context menus, including the Option-key alternate.

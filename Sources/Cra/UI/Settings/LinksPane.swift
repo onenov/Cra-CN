@@ -18,22 +18,22 @@ struct LinksPane: View {
                     // Arc's Little Window switches, each with a picture of what it does (Victor, 30 Nov 2026).
                     SettingsFeatureCard {
                         // Arc: "Open Little Arc when I press ⌥⌘N in any app" (#195).
-                        SettingsSwitchRow(BrowserLocalization.format("Open Little Window when I press %1$@ in any app", String(shortcut)),
-                                          detail: BrowserLocalization.format("%1$@ opens a Little Window from anywhere.", String(shortcut)),
+                        SettingsSwitchRow(L10n.tr("Open Little Window when I press \(shortcut) in any app"),
+                                          detail: L10n.tr("\(shortcut) opens a Little Window from anywhere."),
                                           isOn: $store.settings.littleWindowShortcutEverywhere) { SettingsArt.littleWindowShortcut }
                         SettingsCardDivider()
                         // Arc: "Open Little Arc when clicking on links with ⌥⌘ held" (#373), on by default as Arc's (#1771).
                         // Off, a ⌘⌥-click opens Split View (#298).
-                        SettingsSwitchRow(BrowserLocalization.text("Open Little Window when clicking on links with ⌥⌘ held"),
+                        SettingsSwitchRow("Open Little Window when clicking on links with ⌥⌘ held",
                                           detail: "⌥⌘-click opens a link in a Little Window, not Split View.",
                                           isOn: $store.settings.littleWindowOnOptionCommandClick) { SettingsArt.littleWindowOptionCommandClick }
                         SettingsCardDivider()
-                        SettingsSwitchRow(BrowserLocalization.text("Links from other apps open in Little Window"),
+                        SettingsSwitchRow("Links from other apps open in Little Window",
                                           detail: "Links from other apps open in a Little Window.",
                                           isOn: $store.settings.openExternalLinksInLittleWindow) { SettingsArt.externalLinksLittleWindow }
                         SettingsCardDivider()
                         // Not in Arc (GitHub #435): the toolbar floats over the page (ToolbarAutoHide.littleWindowFloats).
-                        SettingsSwitchRow(BrowserLocalization.text("Hide the Little Window toolbar until you need it"),
+                        SettingsSwitchRow("Hide the Little Window toolbar until you need it",
                                           detail: "The toolbar slides in when the pointer reaches the top.",
                                           isOn: $store.settings.autoHideLittleWindowToolbar) { SettingsArt.autoHideLittleWindowToolbar }
                         SettingsCardDivider()
@@ -43,8 +43,8 @@ struct LinksPane: View {
                                            detail: "Unused Little Windows close after this long.",
                                            picture: { SettingsArt.littleWindowArchive },
                                            trailing: {
-                                               Picker("Archive Little Windows after", selection: $store.settings.littleWindowArchiveAfter) {
-                                                   ForEach(LittleWindowArchive.allCases, id: \.self) { Text(BrowserLocalization.text($0.label)).tag($0) }
+                                               Picker(L10n.tr("Archive Little Windows after"), selection: $store.settings.littleWindowArchiveAfter) {
+                                                   ForEach(LittleWindowArchive.allCases, id: \.self) { Text($0.label).tag($0) }
                                                }
                                                .labelsHidden().fixedSize()
                                            })
@@ -53,14 +53,14 @@ struct LinksPane: View {
 
                     SettingsRule().padding(.top, 24)
 
-                    SettingsBlurb(BrowserLocalization.text("Peek is a way to preview a link without opening a new tab. It’s perfect for quickly looking at a link from an email, news article, or tweet."))
+                    SettingsBlurb("Peek is a way to preview a link without opening a new tab. It’s perfect for quickly looking at a link from an email, news article, or tweet.")
                         .padding(.top, 24)
                     SettingsFeatureCard {
-                        SettingsSwitchRow(BrowserLocalization.text("Open a Peek window when clicking on links with Shift held"),
+                        SettingsSwitchRow("Open a Peek window when clicking on links with Shift held",
                                           detail: "⇧-click opens a link in a Peek over the page.",
                                           isOn: $store.settings.peekOnShiftClick) { SettingsArt.peekOnShiftClick }
                         SettingsCardDivider()
-                        SettingsSwitchRow(BrowserLocalization.text("Open a Peek window when clicking on links to other sites"),
+                        SettingsSwitchRow("Open a Peek window when clicking on links to other sites",
                                           detail: "Links to other sites from pinned tabs open in a Peek.",
                                           isOn: $store.settings.peekLinksToOtherSites) { SettingsArt.peekLinksToOtherSites }
                         // Cra's addition (#12), only while the switch above is on (SettingsGate).
@@ -72,31 +72,36 @@ struct LinksPane: View {
                         }
                         SettingsCardDivider()
                         // Not in Arc (GitHub #380): off by default, Expand makes a new tab as in Arc.
-                        SettingsSwitchRow(BrowserLocalization.text("⌘-click Expand opens in the tab"),
+                        SettingsSwitchRow("⌘-click Expand opens in the tab",
                                           detail: "⌘-click Expand to open the page in the tab you peeked from.",
                                           isOn: $store.settings.peekExpandInSourceTab) { SettingsArt.peekExpandInSourceTab }
                         SettingsCardDivider()
                         // Not in Arc (GitHub #493): the Peek's bar floats over its page (ToolbarAutoHide.peekFloats).
-                        SettingsSwitchRow(BrowserLocalization.text("Hide the Peek toolbar until you need it"),
+                        SettingsSwitchRow("Hide the Peek toolbar until you need it",
                                           detail: "The Peek’s toolbar slides in when the pointer reaches the top.",
                                           isOn: $store.settings.autoHidePeekToolbar) { SettingsArt.autoHidePeekToolbar }
+                        SettingsCardDivider()
+                        // Not in today's Arc (GitHub #2062): Arc did it until January 2026; off, the Peek stays (#1976).
+                        SettingsSwitchRow("Swipe back on a Peek’s first page to close it",
+                                          detail: "Back on the page a Peek opened with closes the Peek.",
+                                          isOn: $store.settings.peekClosesOnBack) { SettingsArt.peekClosesOnBack }
                     }
                     .padding(.top, 20)
 
                     // Not in Arc (GitHub #498, Discussion #1050): all off by default, a split holds Arc's four panes and a middle
                     // click opens a tab behind the page.
-                    SettingsHeader(BrowserLocalization.text("Split View")).padding(.top, 20)
+                    SettingsHeader("Split View").padding(.top, 20)
                     SettingsFeatureCard {
-                        SettingsSwitchRow(BrowserLocalization.text("Middle-click a link in a split to add a pane"),
+                        SettingsSwitchRow("Middle-click a link in a split to add a pane",
                                           detail: "Middle-click a link in a split to open a new pane.",
                                           isOn: $store.settings.splitMiddleClickAddsPane) { SettingsArt.splitMiddleClickAddsPane }
                         SettingsCardDivider()
-                        SettingsSwitchRow(BrowserLocalization.text("More than four panes in a split"),
-                                          detail: BrowserLocalization.format("Up to %1$@ panes in a split, not Arc’s four.", String(SplitPaneLimit.more)),
+                        SettingsSwitchRow("More than four panes in a split",
+                                          detail: L10n.tr("Up to \(SplitPaneLimit.more) panes in a split, not Arc’s four."),
                                           isOn: $store.settings.splitMorePanes) { SettingsArt.splitMorePanes }
                         SettingsCardDivider()
                         // Not in Arc (Discussion #1050), off by default: Arc's splits are one row or one column.
-                        SettingsSwitchRow(BrowserLocalization.text("Show four panes as a grid"),
+                        SettingsSwitchRow("Show four panes as a grid",
                                           detail: "Four panes show two by two, not in one row.",
                                           isOn: $store.settings.splitGrid) { SettingsArt.splitGrid }
                         SettingsCardDivider()
@@ -129,12 +134,12 @@ private struct LinksHero: View {
             VStack(spacing: 4) {
                 HStack(spacing: 6) {
                     HStack(spacing: 5) { ForEach(0..<3) { _ in Circle().fill(Color.white.opacity(0.55)).frame(width: 6, height: 6) } }
-                    Text("Work").font(.system(size: 6.5)).padding(.horizontal, 5).padding(.vertical, 2)
+                    Text(L10n.tr("Work")).font(.system(size: 6.5)).padding(.horizontal, 5).padding(.vertical, 2)
                         .background(Capsule().fill(Color.white.opacity(0.5)))
                     Spacer(minLength: 0)
                     HStack(spacing: 3) { Image(systemName: "lock.fill").font(.system(size: 5)); Text("crabrowser.app").font(.system(size: 7.5)) }
                     Spacer(minLength: 0)
-                    Text(BrowserLocalization.text("Open in Work ⌘O")).font(.system(size: 6.5)).padding(.horizontal, 6).padding(.vertical, 3)
+                    Text(L10n.tr("Open in Work ⌘O")).font(.system(size: 6.5)).padding(.horizontal, 6).padding(.vertical, 3)
                         .background(RoundedRectangle(cornerRadius: 3).fill(Color.white.opacity(0.75)))
                 }
                 .padding(.horizontal, 8)

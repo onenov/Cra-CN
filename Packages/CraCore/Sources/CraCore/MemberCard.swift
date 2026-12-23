@@ -30,11 +30,10 @@ public struct MemberCard: Equatable, Sendable {
     /// The months the first-year stamp marks.
     public static let monthMilestones = [1, 3, 6]
 
-    public init(fullName: String, since: Date, now: Date, calendar: Calendar = Calendar(identifier: .gregorian),
-                localizeNickname: (String) -> String = { $0 }) {
+    public init(fullName: String, since: Date, now: Date, calendar: Calendar = Calendar(identifier: .gregorian)) {
         name = Self.displayName(fullName)
         let seed = "\(name)|\(Int(since.timeIntervalSince1970))"
-        nickname = Self.nickname(seed: seed, localize: localizeNickname)
+        nickname = Self.nickname(seed: seed)
         theme = Self.theme(seed: seed)
         self.since = since
         stamps = Self.stamps(since: since, now: now, calendar: calendar)
@@ -73,11 +72,11 @@ public struct MemberCard: Equatable, Sendable {
 
     /// A nickname from the seed, as Arc gives each member one ("Soggy Warrior"). The hash is FNV-1a, not Swift's
     /// `hashValue`, which changes between launches.
-    public static func nickname(seed: String, localize: (String) -> String = { $0 }) -> String {
+    public static func nickname(seed: String) -> String {
         let h = hash(seed)
         let a = adjectives[Int(h % UInt64(adjectives.count))]
         let n = nouns[Int((h / UInt64(adjectives.count)) % UInt64(nouns.count))]
-        return String(format: localize("%1$@ %2$@"), localize(a), localize(n))
+        return "\(a) \(n)"
     }
 
     /// The colour theme from the seed: the hash run through MurmurHash3's finaliser first, so it doesn't follow the

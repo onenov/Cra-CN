@@ -24,12 +24,7 @@ struct SettingsActions {
 }
 
 extension SettingsTab {
-    func displayTitle(fullName: String) -> String {
-        let label = title(fullName: fullName)
-        return self == .sync ? label : BrowserLocalization.text(label)
-    }
-
-    /// The glyph over the tab's name. Arc draws its own; these are the SF Symbols closest to them.
+    /// The glyph over the tab's name: the SF Symbol closest to what the tab holds.
     var symbol: String {
         switch self {
         // Arc's Account glyph, the person on a card beside an @ (macOS 13+); a plain person card before it.
@@ -82,8 +77,11 @@ final class SettingsNavigation {
     /// Back to the first tab on its first page, as Settings opens.
     func reset() {
         pages = [:]
+        smiley = ShortcutsSmiley.Visits()
         show(.first)
     }
+    /// How often Shortcuts has shown since Settings opened: its face plays the first two times (#2156).
+    @ObservationIgnored var smiley = ShortcutsSmiley.Visits()
 
     /// The action Shortcuts opens on: Use Both's toast's "Edit the shortcut" (#374).
     var shortcut: String?
@@ -113,7 +111,7 @@ final class SettingsNavigation {
         endSearch()
         let target = SettingsGate.target(for: entry, in: gateState())
         show(target.place)
-        highlight = target.highlight
+        highlight = target.highlight.map { L10n.lookup($0) }
         highlightGeneration += 1
         let generation = highlightGeneration
         CraLog.note("settings search: showed \(target.place.name), lit \(highlight ?? "nothing")")
@@ -183,7 +181,7 @@ final class SettingsWindowController: NSWindowController {
         nav.gateState = { [weak store] in
             SettingsGate.State(settings: store?.settings ?? AppSettings(), localAgents: MCPServer.shared.enabled)
         }
-        window.title = SettingsTab.first.displayTitle(fullName: store.memberFullName)
+        window.title = SettingsTab.first.title(fullName: store.memberFullName)
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.titlebarSeparatorStyle = .none
@@ -193,7 +191,7 @@ final class SettingsWindowController: NSWindowController {
         // do, instead of macOS swiping back to a Desktop to show it; one shown before follows to the active Space (#431).
         window.collectionBehavior = [.fullScreenAuxiliary, .moveToActiveSpace]
         let root = SettingsRoot(nav: nav, actions: actions) { [weak window, weak store] tab in
-            window?.title = tab.displayTitle(fullName: store?.memberFullName ?? NSFullUserName())
+            window?.title = tab.title(fullName: store?.memberFullName ?? NSFullUserName())
         }
             .environment(store).environment(bindings).environment(sync)
         let host = NSHostingController(rootView: root)
@@ -243,6 +241,7 @@ struct SettingsRoot: View {
     let actions: SettingsActions
     let titleChanged: (SettingsTab) -> Void
     @Environment(SidebarStore.self) private var store
+    @Environment(\.colorScheme) fileprivate var scheme
 
     var body: some View {
         VStack(spacing: 0) {
@@ -255,6 +254,8 @@ struct SettingsRoot: View {
             }
             .padding(.top, SettingsMetrics.tabBarTop)
             .frame(height: SettingsMetrics.tabBarTop + SettingsMetrics.tabBarHeight, alignment: .top)
+            // macOS 27's toolbar: the bar a step lighter than the page (#2158); none before.
+            .background(barTone)
             Rectangle().fill(Color(nsColor: SettingsPalette.tabLine)).frame(height: 1)
             Group {
                 if nav.searching {
@@ -278,7 +279,7 @@ struct SettingsRoot: View {
         .environment(\.settingsHighlight, nav.highlight)
         // Arc's title, the tab's name, centred and dimmed in the title bar (the system's would sit beside the buttons).
         .overlay(alignment: .top) {
-            Text(nav.searching ? BrowserLocalization.text("Search Settings") : nav.tab.displayTitle(fullName: store.memberFullName))
+            Text(nav.searching ? "Search Settings" : nav.tab.title(fullName: store.memberFullName))
                 .font(.system(size: 13, weight: .bold)).foregroundStyle(.secondary)
                 .frame(height: 28)
                 .allowsHitTesting(false)
@@ -294,8 +295,8 @@ struct SettingsRoot: View {
             }
             .buttonStyle(.plain)
             .keyboardShortcut("f", modifiers: .command)
-            .help("Search Settings (⌘F)")
-            .accessibilityLabel("Search Settings")
+            .help(L10n.tr("Search Settings (⌘F)"))
+            .accessibilityLabel(L10n.tr("Search Settings"))
             .padding(.trailing, 8)
         }
         .ignoresSafeArea(.container, edges: .top)
@@ -317,7 +318,7 @@ struct SettingsRoot: View {
         case .newTabs: NewTabsPage()
         case .views: LinksPane()
         case .containers: ContainersPage(actions: actions)
-        case .max: MaxPane()
+        case .max: MaxPane(nav: nav)
         case .agents: AgentsPane(actions: actions)
         case .about: SystemAboutPage(actions: actions)
         case .environment: SystemEnvironmentPage()
@@ -365,7 +366,7 @@ private struct SettingsPageButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                Text(BrowserLocalization.text(page.title)).font(.system(size: 13))
+                Text(page.title).font(.system(size: 13))
                     .foregroundStyle(selected ? Color.primary : Color.secondary)
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold))
@@ -379,8 +380,15 @@ private struct SettingsPageButton: View {
         }
         .buttonStyle(.plain)
         .onHover { hovered = $0 }
-        .accessibilityLabel(BrowserLocalization.text(page.title))
+        .accessibilityLabel(page.title)
         .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+extension SettingsRoot {
+    private var barTone: Color {
+        let look = SettingsTabLookSetting.shared.look
+        return scheme == .dark ? .white.opacity(look.barLiftDark) : .black.opacity(look.barShadeLight)
     }
 }
 
@@ -412,25 +420,48 @@ private struct SettingsTabButton: View {
                 Image(systemName: tab.symbol)
                     .font(.system(size: 19))
                     .frame(height: 24)
-                Text(tab.displayTitle(fullName: store.memberFullName)).font(.system(size: 12))
+                Text(tab.title(fullName: store.memberFullName)).font(.system(size: 12))
             }
             .foregroundStyle(selected ? Color.settingsAccent : Color.secondary)
             .padding(.horizontal, 5.5)
             .frame(minWidth: SettingsMetrics.tabMinWidth, minHeight: SettingsMetrics.tabPillHeight)
-            .background {
-                if selected {
-                    RoundedRectangle(cornerRadius: SettingsMetrics.tabCorner, style: .continuous)
-                        .fill(Color(nsColor: SettingsPalette.selectedTab))
-                        .overlay(RoundedRectangle(cornerRadius: SettingsMetrics.tabCorner, style: .continuous)
-                            .strokeBorder(Color(nsColor: SettingsPalette.selectedTabBorder), lineWidth: 1))
-                        .shadow(color: .black.opacity(scheme == .light ? 0.12 : 0), radius: 6, y: 2)
-                }
-            }
+            .modifier(SettingsSelectedTab(selected: selected, glass: SettingsTabLookSetting.shared.look.glassPill,
+                                          light: scheme == .light))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(tab.displayTitle(fullName: store.memberFullName))
+        .accessibilityLabel(tab.title(fullName: store.memberFullName))
         .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// The chosen tab's pill: the system's Liquid Glass under macOS 27's toolbar look, Arc's outlined pill before (#2158).
+private struct SettingsSelectedTab: ViewModifier {
+    let selected: Bool
+    let glass: Bool
+    let light: Bool
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: SettingsMetrics.tabCorner, style: .continuous)
+        if selected, glass, #available(macOS 26, *) {
+            // Dark used to draw Arc's measured pill (pillFillDark/pillRimDark) instead of the real glass Light gets;
+            // use the same system effect in both appearances (#2158).
+            content
+                .glassEffect(.regular, in: shape)
+                .onAppear { SettingsTabLookSetting.shared.drawn = "glass" }
+        } else {
+            content
+                .background {
+                    if selected {
+                        RoundedRectangle(cornerRadius: SettingsMetrics.tabCorner, style: .continuous)
+                            .fill(Color(nsColor: SettingsPalette.selectedTab))
+                            .overlay(RoundedRectangle(cornerRadius: SettingsMetrics.tabCorner, style: .continuous)
+                                .strokeBorder(Color(nsColor: SettingsPalette.selectedTabBorder), lineWidth: 1))
+                            .shadow(color: .black.opacity(light ? 0.12 : 0), radius: 6, y: 2)
+                    }
+                }
+                .onAppear { if selected { SettingsTabLookSetting.shared.drawn = "outlined" } }
+        }
     }
 }
 
@@ -442,7 +473,7 @@ private struct SettingsSearchField: View {
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-            TextField("Search every setting", text: $nav.query)
+            TextField(L10n.tr("Search every setting"), text: $nav.query)
                 .textFieldStyle(.plain)
                 .font(.system(size: 13))
                 .focused($focused)
@@ -453,7 +484,7 @@ private struct SettingsSearchField: View {
             if !nav.query.isEmpty {
                 Button { nav.query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Clear")
+                    .accessibilityLabel(L10n.tr("Clear"))
             }
         }
         .padding(.horizontal, 10)
@@ -481,9 +512,9 @@ extension SettingsNavigation {
     }
     var results: [SettingsEntry] {
         let glassEnabled = store.settings.liquidGlassSidebarControls && SidebarControlGlass.isSupported
-        guard glassEnabled else { return SettingsSearch.results(for: query, in: Self.entriesWithoutTintedTweaks, localize: BrowserLocalization.text) }
-        if store.settings.glassStyle == .clear { return SettingsSearch.results(for: query, in: Self.entriesWithoutTintedTweaks, localize: BrowserLocalization.text) }
-        return SettingsSearch.results(for: query, in: store.settings.sidebarGlassActiveOnly ? SettingsIndex.entries : Self.entriesWithoutMonochromeTint, localize: BrowserLocalization.text)
+        guard glassEnabled else { return SettingsSearch.results(for: query, in: Self.entriesWithoutTintedTweaks) }
+        if store.settings.glassStyle == .clear { return SettingsSearch.results(for: query, in: Self.entriesWithoutTintedTweaks) }
+        return SettingsSearch.results(for: query, in: store.settings.sidebarGlassActiveOnly ? SettingsIndex.entries : Self.entriesWithoutMonochromeTint)
     }
     var selectedResult: SettingsEntry? {
         let r = results
@@ -504,9 +535,9 @@ private struct SettingsSearchResults: View {
         let results = nav.results
         Group {
             if nav.query.trimmingCharacters(in: .whitespaces).isEmpty {
-                hint(BrowserLocalization.text("Type what you’re looking for: a setting, a switch or a tab."))
+                hint(L10n.tr("Type what you’re looking for: a setting, a switch or a tab."))
             } else if results.isEmpty {
-                hint(BrowserLocalization.format("No settings match “%1$@”.", nav.query))
+                hint(L10n.tr("No settings match “\(nav.query)”."))
             } else {
                 ScrollViewReader { proxy in
                     ScrollView(.vertical) {
@@ -536,6 +567,14 @@ private struct SettingsSearchResults: View {
 }
 
 private struct SettingsSearchRow: View {
+    private func localized(_ text: String) -> String {
+        guard text.contains("…") else { return L10n.lookup(text) }
+        let keys = KeyBindingRegistry.shared
+        return SettingsSearch.localized(text, littleWindowShortcut: keys.action("newLittleWindow")?.primary?.display ?? "⌥⌘N",
+                                        editURLShortcut: keys.action("editURL")?.primary?.display ?? "⌘L",
+                                        readerShortcut: keys.action("readerMode")?.primary?.display ?? "⌥⌘R")
+    }
+
     let entry: SettingsEntry
     let selected: Bool
     let pick: () -> Void
@@ -549,10 +588,10 @@ private struct SettingsSearchRow: View {
                     .foregroundStyle(Color.settingsAccent)
                     .frame(width: 22, height: 18)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(BrowserLocalization.text(entry.title)).font(.system(size: 13))
+                    Text(localized(entry.title)).font(.system(size: 13))
                     Text(place).font(.system(size: 11)).foregroundStyle(.secondary)
                     if !entry.detail.isEmpty {
-                        Text(localizedSettingDetail(entry)).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(2)
+                        Text(localized(entry.detail)).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(2)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -567,26 +606,8 @@ private struct SettingsSearchRow: View {
         .onHover { hovered = $0 }
     }
 
-    /// "Links ▸ Peek": the tab, and the section when there is one.
-    private var place: String {
-        let tab = entry.tab.displayTitle(fullName: store.memberFullName)
-        let page = entry.page.map { BrowserLocalization.text($0.title) } ?? ""
-        return [tab, page, BrowserLocalization.text(entry.section)].filter { !$0.isEmpty }.joined(separator: " ▸ ")
-    }
-}
-
-
-@MainActor
-private func localizedSettingDetail(_ entry: SettingsEntry) -> String {
-    guard entry.detail.contains("%1$@") else { return BrowserLocalization.text(entry.detail) }
-    switch entry.title {
-    case "Edit the address in place", "Show suggestions under the toolbar’s address":
-        return BrowserLocalization.format(entry.detail, KeyBindingRegistry.shared.action("editURL")?.primary?.display ?? "⌘L")
-    case "Show the Reader button":
-        return BrowserLocalization.format(entry.detail, KeyBindingRegistry.shared.action("readerMode")?.primary?.display ?? "⌥⌘R")
-    default:
-        return BrowserLocalization.text(entry.detail)
-    }
+    /// "Tabs & Links ▸ Views ▸ Peek": the tab, its page and the section, each when there is one.
+    private var place: String { entry.trail(fullName: store.memberFullName) }
 }
 
 extension SidebarStore {

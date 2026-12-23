@@ -23,7 +23,7 @@ final class UpdaterWindowController: NSWindowController, NSWindowDelegate {
         w.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
         w.titlebarAppearsTransparent = true
         w.titleVisibility = .hidden
-        w.title = BrowserLocalization.text("Software Update")
+        w.title = L10n.tr("Software Update")
         w.isReleasedWhenClosed = false
         w.standardWindowButton(.zoomButton)?.isEnabled = false
         super.init(window: w)
@@ -97,43 +97,42 @@ struct UpdaterWindowView: View {
     @ViewBuilder private var content: some View {
         switch updater.phase {
         case .idle, .checking:
-            status(BrowserLocalization.text("Checking for updates…"))
-            UpdaterButton(title: BrowserLocalization.text("Cancel")) { updater.dismissWindowAction() }
+            status(L10n.tr("Checking for updates…"))
+            UpdaterButton(title: L10n.tr("Cancel")) { updater.dismissWindowAction() }
         case .upToDate:
-            status(BrowserLocalization.text("Your browser is up to date"))
-            UpdaterButton(title: BrowserLocalization.text("Close")) { updater.dismissWindowAction() }
+            status(L10n.tr("Your browser is up to date"))
+            UpdaterButton(title: L10n.tr("Close")) { updater.dismissWindowAction() }
         case .found(_, let downloaded):
             offer(downloaded: downloaded)
         case .downloading(let received, let expected):
             progress(expected > 0 ? Double(received) / Double(expected) : nil,
-                     expected > 0 ? BrowserLocalization.format("%1$@ of %2$@", "\(Self.bytes(received))", "\(Self.bytes(expected))") : BrowserLocalization.text("Downloading…"))
-            UpdaterButton(title: BrowserLocalization.text("Cancel")) { updater.dismissWindowAction() }
+                     expected > 0 ? L10n.tr("\(Self.bytes(received)) of \(Self.bytes(expected))") : L10n.tr("Downloading…"))
+            UpdaterButton(title: L10n.tr("Cancel")) { updater.dismissWindowAction() }
         case .extracting:
-            progress(nil, BrowserLocalization.text("Preparing update…"))
-            UpdaterButton(title: BrowserLocalization.text("Install and Relaunch")) {}.disabled(true)
+            progress(nil, L10n.tr("Preparing update…"))
+            UpdaterButton(title: L10n.tr("Install and Relaunch")) {}.disabled(true)
         case .readyToInstall:
             if release != nil {
                 offer(downloaded: true)
             } else {
-                status(BrowserLocalization.text("Ready to Install"))
-                UpdaterButton(title: BrowserLocalization.text("Install and Relaunch")) { updater.installAndRelaunch() }
+                status(L10n.tr("Ready to Install"))
+                UpdaterButton(title: L10n.tr("Install and Relaunch")) { updater.installAndRelaunch() }
             }
         case .installing:
-            progress(nil, BrowserLocalization.text("Installing update…"))
-            UpdaterButton(title: BrowserLocalization.text("Install and Relaunch")) {}.disabled(true)
+            progress(nil, L10n.tr("Installing update…"))
+            UpdaterButton(title: L10n.tr("Install and Relaunch")) {}.disabled(true)
         case .failed(let message):
             status(message)
-            UpdaterButton(title: BrowserLocalization.text("Download Manually")) { updater.openDownloadPage() }
-            LaterButton(title: BrowserLocalization.text("Close")) { updater.dismissWindowAction() }
+            UpdaterButton(title: L10n.tr("Download Manually")) { updater.openDownloadPage() }
+            LaterButton(title: L10n.tr("Close")) { updater.dismissWindowAction() }
         }
     }
 
     @ViewBuilder private func offer(downloaded: Bool) -> some View {
-        let question = downloaded ? "You have v%1$@. Would you like to install v%2$@ now?"
-                                  : "You have v%1$@. Would you like to download v%2$@ now?"
-        status(BrowserLocalization.format(question, current, subtitle))
-        UpdaterButton(title: BrowserLocalization.text(downloaded ? "Install and Relaunch" : "Download")) { updater.installAndRelaunch() }
-        LaterButton(title: BrowserLocalization.text("Remind me Later")) { updater.dismissWindowAction() }
+        status(downloaded ? L10n.tr("You have v\(current). Would you like to install v\(subtitle) now?")
+                          : L10n.tr("You have v\(current). Would you like to download v\(subtitle) now?"))
+        UpdaterButton(title: downloaded ? L10n.tr("Install and Relaunch") : L10n.tr("Download")) { updater.installAndRelaunch() }
+        LaterButton(title: L10n.tr("Remind me Later")) { updater.dismissWindowAction() }
     }
 
     private func status(_ text: String) -> some View {
@@ -220,13 +219,13 @@ private struct ReleaseNotesView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
-            Text(BrowserLocalization.text("New Version Available")).font(.system(size: 15, weight: .bold))
+            Text(L10n.tr("New Version Available")).font(.system(size: 15, weight: .bold))
             ScrollView {
                 VStack(alignment: .leading, spacing: 7) {
                     if let html = release.notesHTML, !html.isEmpty {
                         Text(Self.render(html))
                     } else if let changes {
-                        if changes.isEmpty { Text(BrowserLocalization.text("Release notes are unavailable.")) }
+                        if changes.isEmpty { Text(L10n.tr("Release notes are unavailable.")) }
                         ForEach(changes.indices, id: \.self) { index in
                             HStack(alignment: .firstTextBaseline, spacing: 10) {
                                 Text("•")
@@ -235,9 +234,9 @@ private struct ReleaseNotesView: View {
                             }
                         }
                     } else {
-                        ProgressView().controlSize(.small).accessibilityLabel(BrowserLocalization.text("Loading release notes"))
+                        ProgressView().controlSize(.small).accessibilityLabel(L10n.tr("Loading release notes"))
                     }
-                    Button(BrowserLocalization.text("Full Release Notes"), action: openNotes).buttonStyle(.link).padding(.top, 6)
+                    Button(L10n.tr("Full Release Notes"), action: openNotes).buttonStyle(.link).padding(.top, 6)
                 }
                 .font(.system(size: 12))
                 .lineSpacing(4)
