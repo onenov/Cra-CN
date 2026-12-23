@@ -2,7 +2,7 @@ import CraCore
 import Foundation
 import Testing
 
-/// The member card on Settings' first tab and "Share Cra with a Friend", Cra's take on Arc 1.172.2's Account tab (its
+/// The member card on Settings' first tab, Cra's take on Arc 1.172.2's Account tab (its
 /// membership card and "Gift Arc to a Friend"), made from this Mac alone.
 struct MemberCardTests {
     static let utc: Calendar = {
@@ -91,13 +91,5 @@ struct MemberCardTests {
 
     @Test func aClockBeforeTheJoinDateGivesNoAnniversary() {
         #expect(MemberCard.stamps(since: Self.day(2027, 5, 1), now: Self.day(2027, 1, 1), calendar: Self.utc) == [])
-    }
-
-    /// The friend most likely uses Arc too, so the link opens the site's Move from Arc guide (download, import,
-    /// default browser), tagged as a share and nothing else: no id, nothing about the person who sent it.
-    @Test func theSharedLinkIsTheMoveFromArcGuideTaggedAsAShare() {
-        #expect(ShareCra.link == "https://crabrowser.app/move-from-arc?utm_source=cra-app&utm_campaign=share")
-        #expect(ShareCra.text.hasPrefix(ShareCra.message))
-        #expect(ShareCra.text.hasSuffix(ShareCra.link))
     }
 }

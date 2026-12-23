@@ -3,6 +3,17 @@ import Testing
 
 /// Settings search (Discussion #1089): what a query finds, in what order, and where picking it goes.
 @Suite struct SettingsSearchTests {
+    @Test func maintenanceSettings() {
+        let titles = Set(SettingsIndex.entries.map(\.title))
+        for title in ["Update channel", "Download Cra …", "Send anonymous data to Cra",
+                      "Share anonymous usage stats", "Show What’s Sent", "Share Cra with a Friend"] {
+            #expect(!titles.contains(title))
+        }
+        for title in ["Automatically update Cra", "Clear browsing data", "Crash reports"] {
+            #expect(titles.contains(title))
+        }
+    }
+
     private func entry(_ tab: SettingsTab, _ title: String, section: String = "", detail: String = "", marked: Bool = true,
                        keywords: String = "") -> SettingsEntry {
         SettingsEntry(tab: tab, section: section, title: title, detail: detail, marked: marked, keywords: keywords)

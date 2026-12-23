@@ -699,7 +699,7 @@ public struct AppSettings: Codable, Equatable {
     public var toolbarShowsFullURL: Bool = false
     /// Settings ▸ Account ▸ the pencil under the member card (GitHub Discussion #1585): a name chosen for
     /// that card only. nil or empty keeps macOS's full name, so nothing changes for anyone who does not set it.
-    /// Personal and local: never sent in anonymous stats.
+    /// Personal to this Mac.
     public var memberName: String? = nil
     /// Settings ▸ Tabs ▸ "Hide the toolbar until the pointer reaches the top of the page" (not in
     /// Arc; Zen's compact toolbar): the toolbar floats over the page and comes out when the pointer
@@ -1308,19 +1308,9 @@ public struct AppSettings: Codable, Equatable {
     /// here archives as Default does (`autoArchive(profileID:)`). Strings, so a name from a newer Cra
     /// can't fail the file.
     public var profileAutoArchive: [String: String] = [:]
-    /// Settings ▸ Privacy ▸ "Send anonymous data to Cra" (Discussion #1282): off, Cra itself sends
-    /// nothing, whatever the two settings below say: no daily check-in, no usage stats, no crash
-    /// report (AppSettings.sendsCheckIn, sendsUsageStats, crashReportsInEffect). On by default.
-    public var sendAnonymousData: Bool = true
-    /// Settings ▸ Privacy ▸ "Share anonymous usage stats" and onboarding's Privacy step (Dia's
-    /// "Help improve Dia" row): a daily UsageStats report. Off unless the user turns it on.
-    public var shareUsageStats: Bool = false
     /// Settings ▸ Privacy ▸ Crash reports: after a crash Cra asks before sending the report
     /// (CrashReports.reduce), sends it without asking, or never.
     public var crashReports: CrashReportChoice = .ask
-    /// The sidebar's "Help improve Cra" card was answered (Share, its ✕) or onboarding's Privacy
-    /// step was passed: the card doesn't come back (SharingPrompt).
-    public var askedToShare: Bool = false
     /// The "Cra updated!" card's Star on GitHub row was clicked: the row doesn't come back
     /// (UpdatedCardRow.rows). Syncs, since the star is the person's, not the Mac's.
     public var askedToStar: Bool = false
@@ -1527,7 +1517,7 @@ public struct RankingData: Codable, Equatable {
 // Tolerant decoding so new preference keys never reset the file.
 extension AppSettings {
     /// Keys earlier versions wrote; read once and replaced.
-    private enum LegacyKeys: String, CodingKey { case openExternalLinksInLittleWindow, blockAdsAndTrackers }
+    private enum LegacyKeys: String, CodingKey { case openExternalLinksInLittleWindow, blockAdsAndTrackers, sendAnonymousData }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -1759,10 +1749,9 @@ extension AppSettings {
         downloadLocations = (try? c.decodeIfPresent([String: DownloadLocation].self, forKey: .downloadLocations)) ?? [:]
         newDocumentApps = NewDocumentApp.decodeMap(try? c.decodeIfPresent([String: String].self, forKey: .newDocumentApps))
         profileAutoArchive = (try? c.decodeIfPresent([String: String].self, forKey: .profileAutoArchive)) ?? [:]
-        sendAnonymousData = try c.decodeIfPresent(Bool.self, forKey: .sendAnonymousData) ?? true
-        shareUsageStats = try c.decodeIfPresent(Bool.self, forKey: .shareUsageStats) ?? false
-        crashReports = (try? c.decodeIfPresent(CrashReportChoice.self, forKey: .crashReports)) ?? .ask
-        askedToShare = try c.decodeIfPresent(Bool.self, forKey: .askedToShare) ?? false
+        // The old master opt-out overrode even an earlier "always send" crash preference.
+        let optedOut = (try? old.decode(Bool.self, forKey: .sendAnonymousData)) == false
+        crashReports = optedOut ? .never : ((try? c.decode(CrashReportChoice.self, forKey: .crashReports)) ?? .ask)
         askedToStar = try c.decodeIfPresent(Bool.self, forKey: .askedToStar) ?? false
     }
 }

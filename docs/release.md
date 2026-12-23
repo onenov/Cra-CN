@@ -66,14 +66,12 @@ git tag v0.1.0
 git push origin v0.1.0
 # 2. While it runs (Apple's notary queue is the slow part): record the clips and write the
 #    release's entry in the website's src/content/releases.ts.
-# 3. Once the release is live: push the website, set the GitHub notes, close the issues, and check
-#    that check-ins from it reach Phantom's "Cra installs" site (release-checklist.md, "Install count").
+# 3. Once the release is live, update the website, set the GitHub notes and close the issues.
 ```
 
 While Apple notarizes, `release.sh` runs the web features (`scripts/scenario.sh web-features`: file pickers,
 print, dialogs, prompts, choosers) on the release's own build, and stops the release when one fails
-([web-features.md](web-features.md)). The result goes into the release as `web-features-arm64.txt`;
-`scripts/promote.sh` makes only a release whose file says `result: passed` Stable.
+([web-features.md](web-features.md)). The result goes into the release as `web-features-arm64.txt`.
 
 Clips come after the tag, not before: the build and Apple's check run while they're recorded. The
 clip hook checks the website push, not the tag (see "Clips in the release notes").
@@ -369,9 +367,9 @@ a patch to its update and full-hash protocol.
 
 Cra updates itself the way Arc does, with [Sparkle 2](https://sparkle-project.org)
 (`scripts/fetch-sparkle.sh` puts a pinned, checksummed release in `vendor/sparkle`). Every
-8 hours it reads `releases/latest/download/appcast.xml`, downloads a newer `Cra.zip` in
+8 hours it checks the architecture-specific feed below, downloads the signed update in
 the background, installs it when Cra quits, or restarts into it by itself once the user
-is away. Cra menu ▸ Check for Updates… and Settings ▸ Advanced ▸ "Automatically update Cra"
+is away. Cra menu ▸ Check for Updates… and Settings ▸ System ▸ About ▸ "Automatically update Cra"
 are the controls. Details and Arc's original are in `docs/arc-reverse-engineering.md`
 ("Software updates").
 
@@ -392,8 +390,8 @@ are the controls. Details and Arc's original are in `docs/arc-reverse-engineerin
   `CRA_UPDATE_FEED=http://127.0.0.1:8889/appcast.xml` (and `CRA_UPDATE_IDLE_SECONDS=0` for
   the automatic restart) against a local appcast made with `CRA_UPDATE_URL=… scripts/appcast.sh`.
 - Copies from before the updater (0.1.0, 0.1.1) update once by hand: rerun the install line.
-- **Deltas.** For each CPU, `release.sh` downloads the previous New and pinned Stable ZIPs once per
-  distinct version and checks their Sparkle signatures before extracting them. `appcast.sh` applies
+- **Deltas.** For each CPU, `release.sh` downloads the previous ZIP and checks its Sparkle
+  signature before extracting it. `appcast.sh` applies
   each patch locally and signs only successful patches smaller than the full ZIP. The full ZIP
   stays available for other builds and failed patches. Publish the `Cra*.delta` files alongside
   the ZIPs and feeds (the workflow uploads `dist/*` and includes patches in `SHA256SUMS.txt`).
@@ -403,35 +401,13 @@ are the controls. Details and Arc's original are in `docs/arc-reverse-engineerin
   runs side by side don't replace the folder under each other, and a killed fetch leaves no lock behind
   (`scripts/test-fetch-sparkle.sh`).
 
-### Channels: New and Stable
+### Maintenance release feed
 
-Since GitHub #476 (17 Nov 2026) a release reaches New the day it ships and Stable once Victor promotes it, so a
-release that breaks something can be left behind. Settings ▸ Advanced ▸ "Update channel" picks one per Mac (user
-default `updateChannel`, CraCore `UpdateChannel`); a Mac starts on New. Stable is `scripts/stable-version`.
-
-- **Feeds.** Every release carries, per CPU, `appcast.xml` (what every Cra reads, and New: the newest release, then
-  the Stable one) and `appcast-stable.xml` (Stable alone; `-intel` names for Intel). `scripts/appcast-feeds.py` writes
-  both; `scripts/release.sh` fetches the Stable release's own appcast so its signed item is copied unchanged.
-- **CEF and the engine.** The newest release in `appcast.xml` carries
-  `<sparkle:minimumUpdateVersion>202611161309</…>` (Cra 0.1.44, the first on Chrome's engine). Every Cra since 0.1.2
-  ships Sparkle 2.10, which skips such an item below that build, so a Cra on CEF updates only to Stable, and 0.1.44
-  and 0.1.45, which have no channel switch, still update to the newest.
-- **Promote** with `scripts/promote.sh <version>` (`--dry-run` first): it rewrites both feeds on the latest release
-  from the two releases' own appcasts, sets `scripts/stable-version` and commits it with `scripts/feed-counts.tsv`
-  (those two files only); push main before the next release, which reads it. The site's download links
-  and Homebrew (its cask and Cra's tap) still follow the latest release.
-- **Feed counts.** Each download of a feed is one update check, which is how daily users are estimated. Uploading over
-  a feed starts its GitHub download count over, so `scripts/promote.sh` first appends the latest release's feed counts
-  to `scripts/feed-counts.tsv` (`scripts/feed-counts.sh <tag>`), committed with `stable-version`. The promotions of
-  17 Nov (onto 0.1.45) and 18 Nov (onto 0.1.49) ran before this and lost theirs.
-- **Going back.** Sparkle never installs an older version: a Mac switched to Stable stays where it is until Stable
-  passes it, and Settings offers Stable's disk image (`Cra.dmg` beside its `Cra.zip`) to install it now. An engine
-  profile opens on Cra 0.1.43 (CEF) with its cookies and tab history (Migration scenarios run in reverse, 17 Nov).
-  An update a Mac already downloaded from New still installs when it quits.
-- **Tests.** `scripts/test-update-channels.sh` (in `scripts/test.sh`) serves the fixture feeds and asks the vendored
-  Sparkle what each build is offered; scenario `update-channel-stable` covers Settings. `scripts/test-feed-counts.sh` runs
-  `promote.sh` with a stand-in `gh` in a git copy and checks the counts are kept before the upload and
-  committed with `stable-version`, and nothing else.
+Each release ships one version. The app checks `https://io.orevx.com/update/Browser/Cra/current/`
+with `appcast.xml` for Apple silicon or `appcast-intel.xml` for Intel. The app ignores
+any old `updateChannel` value. Each feed contains one signed full archive and optional deltas.
+The NAS publisher mirrors these files to the matching legacy Stable URLs for older clients.
+Publish the two CPU feeds together and check both legacy copies against their originals.
 
 ## The Chromium engine
 

@@ -163,14 +163,6 @@ extension MainWindowController {
         currentBrowser?.setFocused(true)
     }
 
-    /// The Library's gift button (Arc's opens "Share Arc with a friend"): Settings' Share Cra with a Friend sheet, on
-    /// this window, with the Library left open under it.
-    func showShareCra() {
-        guard let window else { return }
-        let shown = DialogPanel.present(over: window) { close in ShareCraSheet(close: close) }
-        CraLog.note("share cra sheet: \(shown ? "opens on the window" : "not shown, a sheet is already up")")
-    }
-
     // MARK: Click beside the Library
 
     /// What `leaveLibrary` acts on: the Library open or on its way in. One still coming out of a hidden sidebar lands

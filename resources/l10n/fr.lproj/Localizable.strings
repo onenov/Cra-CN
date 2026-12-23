@@ -633,8 +633,6 @@
 "Block ads and trackers with an offline list." = "Bloquez les publicités et les traqueurs avec une liste hors ligne.";
 "Enable Anudeep’s Blacklist" = "Activer la liste noire d’Anudeep";
 "Block additional advertising and tracking servers." = "Bloquez les serveurs de publicité et de suivi supplémentaires.";
-"Help improve Cra by sharing usage stats" = "Contribuer à améliorer Cra en partageant des statistiques d’utilisation";
-"And crash reports. Never the sites you visit." = "Les rapports de plantage sont également inclus. Les sites que vous consultez ne le sont jamais.";
 "Unlock your data for import" = "Déverrouiller vos données pour l'importation";
 "Dia encrypts your spaces, tabs and passwords, so macOS will ask for your computer password." = "Dia chiffre vos espaces, onglets et mots de passe, donc macOS vous demandera le mot de passe de votre ordinateur.";
 "Some data is encrypted, so macOS will ask for your computer password once for each selected profile." = "Certaines données sont chiffrées, de sorte que macOS vous demandera une fois le mot de passe de votre ordinateur pour chaque profil sélectionné.";
@@ -887,11 +885,6 @@
 "Full name" = "Nom complet";
 "Reset" = "Réinitialiser";
 "Use your macOS full name" = "Utiliser le nom complet de macOS";
-"Share Cra with a Friend" = "Suggérer Cra à un ami";
-"Share Cra" = "Partager Cra";
-"Cra is free and open source, and it grows by word of mouth. Know someone who’d like it? Send them the link." = "Cra est gratuit et open source, et il se développe par le bouche à oreille. Connaissez-vous quelqu’un qui aimerait ? Envoyez-leur le lien.";
-"Share Cra\nwith a friend" = "Partager Cra\navec un ami";
-"Thanks for sharing Cra!" = "Merci de partager Cra!";
 "Checking…" = "Vérification…";
 "Check Now" = "Vérifier maintenant";
 "No plugins installed." = "Aucun plugin installé.";
@@ -923,8 +916,6 @@
 "Advanced…" = "Avancé…";
 "Allow Cra to Use Passkeys…" = "Autoriser Cra à utiliser les clés d’accès…";
 "Open System Settings" = "Ouvrir Réglages Système";
-"Show What’s Sent" = "Afficher les données envoyées";
-"How Cra handles your data" = "Comment Cra traite vos données";
 "Crash reports" = "Rapports de plantage";
 "Ask each time" = "Demandez à chaque fois";
 "Send automatically" = "Envoyer automatiquement";
@@ -1131,7 +1122,6 @@
 "Move the Little Window’s or Peek’s page into the space its Open in button names." = "Déplacer la page de la petite fenêtre ou de l’aperçu vers l’espace indiqué sur le bouton « Ouvrir dans ».";
 "Close all Little Windows." = "Fermer toutes les petites fenêtres.";
 "Open Settings." = "Ouvrir les réglages.";
-"Copy or share a link that helps a friend move from Arc to Cra." = "Copiez ou partagez un lien pour aider un proche à passer d’Arc à Cra.";
 "Make Cra the default browser." = "Définir Cra comme navigateur par défaut.";
 "Bring tabs, spaces and extensions over from Arc or Dia." = "Importer les onglets, espaces et extensions d’Arc ou de Dia.";
 "Let Claude, Codex, Cursor or another AI agent on this Mac use Cra." = "Autoriser Claude, Codex, Cursor ou un autre agent IA de ce Mac à utiliser Cra.";
@@ -1175,9 +1165,6 @@
 "Choose the folder that holds the exported “Cra” folder, or that folder itself." = "Choisissez le dossier qui contient le dossier exporté « Cra », ou ce dossier lui-même.";
 "Cra %@" = "Cra %1$@";
 "Copy the Cra version" = "Copier la version Cra";
-"Update channel" = "Canal de mise à jour";
-"Stable is Cra %@. This Mac stays on Cra %@ until Stable passes it, or you can install Stable now." = "La version stable est Cra %1$@. Ce Mac conservera Cra %2$@ jusqu’à la publication d’une version stable plus récente. Vous pouvez aussi installer la version stable dès maintenant.";
-"Download Cra %@" = "Télécharger Cra %1$@";
 "Cra is in the Dock." = "Cra est dans le Dock.";
 "In the Dock" = "Dans le Dock";
 "Off while Cra stays in the menu bar, where ⌘Q leaves it." = "Indisponible si Cra reste dans la barre des menus après ⌘Q.";
@@ -1442,11 +1429,6 @@
 "Add to Split" = "Ajouter à ma liste";
 "Layout" = "Disposition";
 "Cra updated!" = "Cra mis à jour !";
-"Thanks! Usage stats are on" = "Merci ! Les statistiques d'utilisation sont activées";
-"Share usage stats" = "Partager les statistiques d’utilisation";
-"What’s sent" = "Données envoyées";
-"Help improve Cra" = "Aidez à améliorer Cra";
-"Anonymous, never the sites you visit" = "Données anonymes, sans les sites consultés";
 "Software Update" = "Mise à jour logicielle";
 "Checking for updates…" = "Recherche de mises à jour…";
 "Your browser is up to date" = "Votre navigateur est à jour";
@@ -2208,8 +2190,6 @@
 "Share this tab instead" = "Partager plutôt cet onglet";
 "%@ passed over (%@)" = "%@ ignorés (%@)";
 "%@ refused lately, asked again later" = "%@ refus récents, nouvelle demande ultérieure";
-"New" = "Nouveautés";
-"Stable" = "Stable";
 "An update is ready!" = "Une mise à jour est prête !";
 "New Cra Version Available" = "Nouvelle version de Cra disponible";
 "Click to restart" = "Cliquer pour redémarrer";
@@ -2428,8 +2408,6 @@
 "Passkeys saved on this Mac" = "Clés d’accès enregistrées sur ce Mac";
 "Translate with Google" = "Traduire avec Google";
 "Clear browsing data" = "Effacer les données de navigation";
-"Send anonymous data to Cra" = "Envoyer des données anonymes à Cra";
-"Share anonymous usage stats" = "Partager des statistiques d’utilisation anonymes";
 "AdAway" = "AdAway";
 "Anudeep’s Blacklist" = "La liste noire d’Anudeep";
 "Use my filters" = "Utiliser mes filtres";
@@ -2443,8 +2421,6 @@
 "Load pages over HTTPS, with a warning when a site can’t." = "Charger en HTTPS et avertir si le site ne le permet pas.";
 "Faster, but sends the page’s text to Google." = "Plus rapide, mais envoie le texte de la page à Google.";
 "Delete history, cookies and cache for this space’s profile." = "Effacer historique, cookies et cache du profil de cet espace.";
-"A daily anonymous count. Off, Cra sends nothing about itself." = "Décompte anonyme quotidien. Sinon, Cra n’envoie rien sur son usage.";
-"Daily rough counts and changed settings. Never sites or searches." = "Estimations et réglages modifiés par jour, sans sites ni recherches.";
 "What Cra was doing when it crashed, with nothing that identifies you." = "Activité de Cra lors du plantage, sans données identifiantes.";
 "Built in. Ad and tracker domains, in-app ads included." = "Intégré. Domaines publicitaires et de suivi, y compris les pubs intégrées.";
 "Built in. Known advertising and tracking servers." = "Intégré. Serveurs publicitaires et de suivi connus.";
@@ -2474,7 +2450,6 @@
 "After" = "Après";
 "When" = "Quand";
 "Download updates in the background and install them on restart." = "Télécharger en arrière-plan et installer au redémarrage.";
-"New gets each version first. Stable gets it once it has held up." = "Le canal Nouveautés reçoit chaque version en premier. Le canal Stable la reçoit une fois sa stabilité confirmée.";
 "A drag near the top of a page moves the window, as in Arc." = "Comme dans Arc, faites glisser le haut de la page pour déplacer la fenêtre.";
 "The top of the sidebar and the toolbar still move the window." = "La fenêtre reste déplaçable par le haut de la barre latérale et la barre d’outils.";
 "Chrome extensions and DevTools in Chromium pages. Needs a restart." = "Extensions Chrome et outils de développement dans Chromium. Redémarrage requis.";

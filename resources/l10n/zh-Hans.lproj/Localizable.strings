@@ -740,8 +740,6 @@
 "Block third-party ad and tracker domains with this offline list." = "使用此离线列表拦截第三方广告和跟踪器域名。";
 "Enable Anudeep’s Blacklist" = "启用 Anudeep 的黑名单";
 "Block additional advertising and tracking servers." = "拦截更多广告和跟踪服务器。";
-"Help improve Cra by sharing usage stats" = "共享使用统计数据，帮助改进 Cra";
-"And crash reports. Never the sites you visit." = "还包括崩溃报告。绝不会包含你访问的网站。";
 " about what Cra shares and what it never does." = "，了解 Cra 会共享哪些数据、绝不会共享哪些数据。";
 "Unlock your data for import" = "解锁数据以便导入";
 "Dia encrypts your spaces, tabs and passwords, so macOS will ask for your computer password." = "Dia 对空间、标签页和密码进行了加密，macOS 会要求你输入 Mac 登录密码。";
@@ -986,11 +984,6 @@
 "Use your macOS full name" = "使用你在 macOS 中的全名";
 "OPEN\nSOURCE" = "开\n源";
 "EARLY" = "早期";
-"Share Cra with a Friend" = "将 Cra 分享给朋友";
-"Share Cra" = "分享 Cra";
-"Cra is free and open source, and it grows by word of mouth. Know someone who’d like it? Send them the link." = "Cra 免费开源，靠大家口口相传。如果你觉得有朋友会喜欢，不妨把链接发给他们。";
-"Share Cra\nwith a friend" = "把 Cra\n分享给朋友";
-"Thanks for sharing Cra!" = "感谢你分享 Cra！";
 "Checking…" = "正在检查…";
 "Check Now" = "立即检查";
 "No plugins installed." = "尚未安装插件。";
@@ -1016,8 +1009,6 @@
 "Advanced…" = "高级…";
 "Allow Cra to Use Passkeys…" = "允许 Cra 使用通行密钥…";
 "Open System Settings" = "打开“系统设置”";
-"Show What’s Sent" = "查看发送的内容";
-"How Cra handles your data" = "Cra 如何处理你的数据";
 "Crash reports" = "崩溃报告";
 "Ask each time" = "每次询问";
 "Send automatically" = "自动发送";
@@ -1171,7 +1162,6 @@
 "Open the browsing history of this space’s profile." = "打开此空间所用个人资料的浏览历史记录。";
 "Move the Little Window’s or Peek’s page into the space its Open in button names." = "将小窗或速览中的网页移到“打开位置”按钮所示的空间。";
 "Open Settings." = "打开设置。";
-"Copy or share a link that helps a friend move from Arc to Cra." = "复制或分享链接，帮助朋友从 Arc 迁移到 Cra。";
 "Let Claude, Codex, Cursor or another AI agent on this Mac use Cra." = "允许此 Mac 上的 Claude、Codex、Cursor 或其他 AI 智能体使用 Cra。";
 "Delete history, cookies and cached files with Chrome’s dialog." = "使用 Chrome 对话框删除历史记录、Cookie 和缓存文件。";
 "Choose the languages websites show their pages in, for this space’s profile." = "为此空间的个人资料选择网站显示语言。";
@@ -1211,9 +1201,6 @@
 "Choose the folder that holds the exported “Cra” folder, or that folder itself." = "选取导出的“Cra”文件夹或其上一级文件夹。";
 "Cra %@" = "Cra %@";
 "Copy the Cra version" = "复制 Cra 版本号";
-"Update channel" = "更新通道";
-"Stable is Cra %@. This Mac stays on Cra %@ until Stable passes it, or you can install Stable now." = "当前稳定版为 Cra %@。此 Mac 将继续使用 Cra %@，直到稳定版更新到更高版本。你也可以立即安装稳定版。";
-"Download Cra %@" = "下载 Cra %@";
 "Cra is in the Dock." = "Cra 已在程序坞中。";
 "In the Dock" = "已在程序坞中";
 "Off while Cra stays in the menu bar, where ⌘Q leaves it." = "按 ⌘Q 后 Cra 会保留在菜单栏中，因此退出提醒不可用。";
@@ -1444,11 +1431,6 @@
 "Show Here" = "在此显示";
 "Layout" = "布局";
 "Cra updated!" = "Cra 已更新！";
-"Thanks! Usage stats are on" = "感谢支持！已开启使用统计";
-"Share usage stats" = "共享使用统计数据";
-"What’s sent" = "发送的内容";
-"Help improve Cra" = "帮助改进 Cra";
-"Anonymous, never the sites you visit" = "数据匿名，绝不包含你访问的网站";
 "Software Update" = "软件更新";
 "Checking for updates…" = "正在检查更新…";
 "Your browser is up to date" = "浏览器已是最新版本";
@@ -2211,8 +2193,6 @@
 "%@ pages hidden " = "已隐藏 %@ 个网页 ";
 "%@ passed over (%@)" = "已跳过 %@（%@）";
 "%@ refused lately, asked again later" = "%@ 最近拒绝休眠，稍后再次询问";
-"New" = "新版";
-"Stable" = "稳定版";
 "An update is ready!" = "更新已就绪！";
 "New Cra Version Available" = "Cra 有新版本可用";
 "Click to restart" = "点按重新启动";
@@ -2549,8 +2529,6 @@
 "Passkeys saved on this Mac" = "此 Mac 上保存的通行密钥";
 "Translate with Google" = "使用 Google 翻译";
 "Clear browsing data" = "清除浏览数据";
-"Send anonymous data to Cra" = "向 Cra 发送匿名数据";
-"Share anonymous usage stats" = "共享匿名使用统计数据";
 "AdAway" = "AdAway";
 "Anudeep’s Blacklist" = "Anudeep 的黑名单";
 "Use my filters" = "使用我的过滤规则";
@@ -2564,8 +2542,6 @@
 "Load pages over HTTPS, with a warning when a site can’t." = "通过 HTTPS 加载网页，网站不支持时显示警告。";
 "Faster, but sends the page’s text to Google." = "速度更快，但会将网页文本发送给 Google。";
 "Delete history, cookies and cache for this space’s profile." = "删除此空间所用个人资料的历史记录、Cookie 和缓存。";
-"A daily anonymous count. Off, Cra sends nothing about itself." = "每天匿名统计一次。关闭后，Cra 不会发送自身的相关信息。";
-"Daily rough counts and changed settings. Never sites or searches." = "每天发送概略统计和设置变更情况。绝不包含网站或搜索内容。";
 "What Cra was doing when it crashed, with nothing that identifies you." = "记录 Cra 崩溃时正在执行的操作，不含任何可识别你身份的信息。";
 "Built in. Ad and tracker domains, in-app ads included." = "内置。涵盖广告和跟踪器域名，包括应用内广告。";
 "Built in. Known advertising and tracking servers." = "内置。涵盖已知的广告和跟踪服务器。";
@@ -2591,7 +2567,6 @@
 "Free memory when the Mac runs short" = "Mac 内存不足时释放内存";
 "After" = "等待时间";
 "Download updates in the background and install them on restart." = "在后台下载更新，重新启动时安装。";
-"New gets each version first. Stable gets it once it has held up." = "新版频道最先收到每次更新，验证稳定后再推送给稳定版。";
 "A drag near the top of a page moves the window, as in Arc." = "像 Arc 一样，在网页顶部附近拖移即可移动窗口。";
 "Chrome extensions and DevTools in Chromium pages. Needs a restart." = "在 Chromium 网页中使用 Chrome 扩展和开发者工具。需要重新启动。";
 "Sites you moved to Safari’s engine or back." = "你曾切换到 Safari 引擎或切回原引擎的网站。";

@@ -9,7 +9,7 @@ import Foundation
 ///
 /// Until then Settings had Arc's tabs (Arc 1.172.2, measured 11 Nov 2026: Account, General, Profiles, Max, Links,
 /// Shortcuts, Icon, Advanced) with Agents, Privacy and Extensions added. Cra has no account; its first tab (the
-/// member card, sync and Share Cra) takes Account's place and carries the user's first name. Its raw value stays
+/// member card, sync and data management) takes Account's place and carries the user's first name. Its raw value stays
 /// `sync`, the name `settingsPane=` and scenarios use.
 public enum SettingsTab: String, CaseIterable, Identifiable, Sendable {
     case sync, general, profiles, design, tabs, ai, shortcuts, system, privacy, extensions

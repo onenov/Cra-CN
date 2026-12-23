@@ -618,7 +618,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     /// A fresh install runs Dia's onboarding (cover, default browser, privacy,
     /// import, pinned tabs, personalization, outro).
-    /// This launch shows the onboarding, until it ends: the sidebar's sharing card waits.
     private(set) var isOnboarding = false
 
     var needsOnboarding: Bool {
@@ -3646,12 +3645,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         case "quickActions":
             showSettingsWindow()
             settingsController?.showQuickActions()
-        // Arc's Share Arc opens "Share Arc with a friend" on the browser window; Cra's opens Share Cra with a Friend on a
-        // normal one (a Little Window or an incognito window has no Library or Settings to share from).
-        case "shareCra":
-            let normal = useNormalWindow()
-            normal.showWindow(nil)
-            normal.showShareCra()
         case "importData": main.showImport()
         case "connectAgent": showSettingsWindow(on: SettingsPlace(.agents))
         case "rebuildArcProfiles": ArcProfileRebuilder.run(store: store) { [weak self] in self?.relaunch() }

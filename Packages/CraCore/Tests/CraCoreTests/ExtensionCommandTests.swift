@@ -30,7 +30,7 @@ struct ExtensionCommandTests {
         #expect(ExtensionCommand.score(query: "reader", name: "Dark Reader") == 68, "a later word")
         #expect(ExtensionCommand.score(query: "ark", name: "Dark Reader") == 50)
         #expect(ExtensionCommand.score(query: "zzz", name: "Dark Reader") == 0)
-        // "cra" starts the fixture's name and is a later word of "Share Cra", "Quit Cra"…: the extension comes first.
+        // "cra" starts the fixture's name and is a later word of "Quit Cra"…: the extension comes first.
         #expect(ExtensionCommand.score(query: "cra", name: "Cra Popup Context Fixture") > 68)
     }
 }

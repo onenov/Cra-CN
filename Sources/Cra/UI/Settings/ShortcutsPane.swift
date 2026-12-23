@@ -525,7 +525,6 @@ enum ShortcutDescriptions {
         "promoteLittleWindow": L10n.key("Move the Little Window’s or Peek’s page into the space its Open in button names."),
         "closeLittleWindows": L10n.key("Close all Little Windows."),
         "settings": L10n.key("Open Settings."),
-        "shareCra": L10n.key("Copy or share a link that helps a friend move from Arc to Cra."),
         "setDefaultBrowser": L10n.key("Make Cra the default browser."),
         "importData": L10n.key("Bring tabs, spaces and extensions over from Arc or Dia."),
         "connectAgent": L10n.key("Let Claude, Codex, Cursor or another AI agent on this Mac use Cra."),

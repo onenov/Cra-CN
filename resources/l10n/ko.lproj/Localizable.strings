@@ -633,8 +633,6 @@
 "Block ads and trackers with an offline list." = "오프라인 목록으로 광고와 추적기를 차단합니다.";
 "Enable Anudeep’s Blacklist" = "Anudeep의 블랙리스트를 사용";
 "Block additional advertising and tracking servers." = "추가 광고 및 추적 서버를 차단합니다.";
-"Help improve Cra by sharing usage stats" = "사용 통계를 공유하여 Cra 개선에 참여";
-"And crash reports. Never the sites you visit." = "충돌 보고서도 포함됩니다. 방문한 사이트는 포함되지 않습니다.";
 "Unlock your data for import" = "가져오기를 위한 데이터 잠금 해제";
 "Dia encrypts your spaces, tabs and passwords, so macOS will ask for your computer password." = "Dia는 공간, 탭 및 암호를 암호화하므로 macOS가 컴퓨터 암호를 요청합니다.";
 "Some data is encrypted, so macOS will ask for your computer password once for each selected profile." = "일부 데이터는 암호화되어 있으므로 macOS가 선택한 프로필마다 한 번씩 컴퓨터 암호를 요청합니다.";
@@ -887,11 +885,6 @@
 "Full name" = "전체 이름";
 "Reset" = "재설정";
 "Use your macOS full name" = "macOS 전체 이름 사용";
-"Share Cra with a Friend" = "친구에게 공유하기 Cra";
-"Share Cra" = "Cra 에 대한 댓글";
-"Cra is free and open source, and it grows by word of mouth. Know someone who’d like it? Send them the link." = "Cra는 무료이며 오픈 소스이며, 구두로 성장하고 있습니다. 이것을 좋아하는 사람을 알고 있습니까? 그들에게 링크를 보내주십시오.";
-"Share Cra\nwith a friend" = "친구에게\nCra 공유";
-"Thanks for sharing Cra!" = "공유 Cra 주셔서 감사합니다!";
 "Checking…" = "확인 중…";
 "Check Now" = "지금 확인";
 "No plugins installed." = "플러그인이 설치되지 않았습니다.";
@@ -923,8 +916,6 @@
 "Advanced…" = "고급…";
 "Allow Cra to Use Passkeys…" = "Cra의 패스키 사용 허용…";
 "Open System Settings" = "시스템 설정 열기";
-"Show What’s Sent" = "전송 내용 보기";
-"How Cra handles your data" = "Cra가 귀하의 데이터를 처리하는 방법";
 "Crash reports" = "충돌 보고서";
 "Ask each time" = "매번 물어보기";
 "Send automatically" = "자동으로 보내기";
@@ -1131,7 +1122,6 @@
 "Move the Little Window’s or Peek’s page into the space its Open in button names." = "미니 윈도우 또는 미리보기의 페이지를 열기 버튼에 표시된 공간로 옮깁니다.";
 "Close all Little Windows." = "모든 미니 윈도우을 닫습니다.";
 "Open Settings." = "설정을 엽니다.";
-"Copy or share a link that helps a friend move from Arc to Cra." = "친구가 Arc에서 Cra로 옮길 수 있도록 링크를 복사하거나 공유하세요.";
 "Make Cra the default browser." = "Cra를 기본 브라우저로 설정합니다.";
 "Bring tabs, spaces and extensions over from Arc or Dia." = "Arc 또는 Dia에서 탭, 공간 및 확장 프로그램을 가져옵니다.";
 "Let Claude, Codex, Cursor or another AI agent on this Mac use Cra." = "이 Mac의 Claude, Codex, Cursor 등 AI 에이전트가 Cra를 사용하도록 허용합니다.";
@@ -1175,9 +1165,6 @@
 "Choose the folder that holds the exported “Cra” folder, or that folder itself." = "내보낸 \"Cra\"폴더를 포함하는 폴더 또는 해당 폴더 자체를 선택하십시오.";
 "Cra %@" = "Cra %1$@";
 "Copy the Cra version" = "Cra 버전을 복사";
-"Update channel" = "업데이트 채널";
-"Stable is Cra %@. This Mac stays on Cra %@ until Stable passes it, or you can install Stable now." = "안정 버전은 Cra %1$@입니다. 이 Mac은 더 높은 안정 버전이 나올 때까지 Cra %2$@을 사용합니다. 지금 안정 버전을 설치할 수도 있습니다.";
-"Download Cra %@" = "Cra %1$@ 다운로드";
 "Cra is in the Dock." = "Cra는 도크에 있어요";
 "In the Dock" = "박물관에서";
 "Off while Cra stays in the menu bar, where ⌘Q leaves it." = "⌘Q를 눌러도 Cra가 메뉴 막대에 남도록 설정하면 사용할 수 없습니다.";
@@ -1442,11 +1429,6 @@
 "Add to Split" = "분할에 추가";
 "Layout" = "레이아웃";
 "Cra updated!" = "Cra 업데이트!";
-"Thanks! Usage stats are on" = "고마워! 사용량 통계가 켜져 있습니다";
-"Share usage stats" = "사용 통계 공유";
-"What’s sent" = "전송되는 데이터";
-"Help improve Cra" = "Cra 개선에 도움을 주세요";
-"Anonymous, never the sites you visit" = "익명으로 전송되며 방문한 사이트는 포함하지 않습니다";
 "Software Update" = "소프트웨어 업데이트";
 "Checking for updates…" = "업데이트 확인 중…";
 "Your browser is up to date" = "브라우저가 최신 상태입니다.";
@@ -2208,8 +2190,6 @@
 "Share this tab instead" = "대신 이 탭 공유";
 "%@ passed over (%@)" = "%@개 건너뜀(%@)";
 "%@ refused lately, asked again later" = "최근 거부된 %@개는 나중에 다시 요청";
-"New" = "최신 버전";
-"Stable" = "안정 버전";
 "An update is ready!" = "업데이트 준비 완료!";
 "New Cra Version Available" = "새 Cra 버전 사용 가능";
 "Click to restart" = "클릭하여 재시동";
@@ -2428,8 +2408,6 @@
 "Passkeys saved on this Mac" = "이 Mac에 저장된 패스키";
 "Translate with Google" = "Google 번역 사용";
 "Clear browsing data" = "브라우징 데이터 지우기";
-"Send anonymous data to Cra" = "Cra에 익명 데이터 보내기";
-"Share anonymous usage stats" = "익명 사용 통계 공유";
 "AdAway" = "AdAway";
 "Anudeep’s Blacklist" = "아누딥의 블랙리스트";
 "Use my filters" = "내 필터 사용";
@@ -2443,8 +2421,6 @@
 "Load pages over HTTPS, with a warning when a site can’t." = "HTTPS로 페이지를 열고 지원하지 않으면 경고합니다.";
 "Faster, but sends the page’s text to Google." = "더 빠르지만 페이지 텍스트를 Google에 전송합니다.";
 "Delete history, cookies and cache for this space’s profile." = "이 공간 프로필의 방문 기록, 쿠키 및 캐시를 삭제합니다.";
-"A daily anonymous count. Off, Cra sends nothing about itself." = "매일 익명으로 집계합니다. 끄면 Cra 자체 정보를 보내지 않습니다.";
-"Daily rough counts and changed settings. Never sites or searches." = "매일 대략적인 수치와 설정 변경만 집계하며 사이트와 검색어는 제외합니다.";
 "What Cra was doing when it crashed, with nothing that identifies you." = "식별 정보 없이 Cra 충돌 당시의 작업을 기록합니다.";
 "Built in. Ad and tracker domains, in-app ads included." = "기본 제공. 앱 내 광고를 포함한 광고 및 추적 도메인.";
 "Built in. Known advertising and tracking servers." = "기본 제공. 알려진 광고 및 추적 서버.";
@@ -2474,7 +2450,6 @@
 "After" = "후";
 "When" = "시점";
 "Download updates in the background and install them on restart." = "백그라운드에서 업데이트를 받고 재시작 시 설치합니다.";
-"New gets each version first. Stable gets it once it has held up." = "최신 버전은 업데이트를 가장 먼저 받습니다. 안정 버전은 안정성이 확인된 후에 받습니다.";
 "A drag near the top of a page moves the window, as in Arc." = "Arc처럼 페이지 상단 근처를 드래그해 창을 이동합니다.";
 "The top of the sidebar and the toolbar still move the window." = "사이드바 상단과 도구 막대에서는 계속 윈도우를 이동할 수 있습니다.";
 "Chrome extensions and DevTools in Chromium pages. Needs a restart." = "Chromium 페이지에서 Chrome 확장 및 개발자 도구를 사용합니다. 재시작이 필요합니다.";

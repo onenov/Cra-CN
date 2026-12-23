@@ -513,7 +513,6 @@
 "Pause the audio and video playing in every window, space and profile. Sleeping tabs stay asleep, and nothing starts playing again by itself." = "Приостановить воспроизведение аудио и видео во всех окнах, пространствах и профилях. Вкладки в спящем режиме не загрузятся. Воспроизведение не возобновится само.";
 "Open the browsing history of this space’s profile." = "Открыть историю просмотров профиля этого пространства.";
 "Move the Little Window’s or Peek’s page into the space its Open in button names." = "Перенести страницу из мини-окна или окна предпросмотра в пространство, указанное на кнопке «Открыть в».";
-"Copy or share a link that helps a friend move from Arc to Cra." = "Скопировать ссылку на инструкцию по переходу из Arc в Cra или отправить её другу.";
 "Let Claude, Codex, Cursor or another AI agent on this Mac use Cra." = "Разрешить Claude, Codex, Cursor или другому ИИ-агенту на этом Mac использовать Cra.";
 "Open a New Tab" = "Открыть новую вкладку";
 "Open the Command Bar to create a new tab" = "Откройте панель команд, чтобы создать вкладку";
@@ -1260,8 +1259,6 @@
 "Block ads and trackers with an offline list." = "Блокировать рекламу и трекеры по списку на Mac.";
 "Enable Anudeep’s Blacklist" = "Включить список блокировки Anudeep";
 "Block additional advertising and tracking servers." = "Блокировать и другие серверы рекламы и трекеров.";
-"Help improve Cra by sharing usage stats" = "Отправлять статистику и отчёты о сбоях";
-"And crash reports. Never the sites you visit." = "Для улучшения Cra. Без истории посещений.";
 "Unlock your data for import" = "Откройте доступ для импорта";
 "Dia encrypts your spaces, tabs and passwords, so macOS will ask for your computer password." = "Dia шифрует пространства, вкладки и пароли. macOS запросит пароль от Mac.";
 "Some data is encrypted, so macOS will ask for your computer password once for each selected profile." = "Часть данных зашифрована. macOS запросит пароль от Mac один раз для каждого выбранного профиля.";
@@ -1338,11 +1335,6 @@
 "Use your macOS full name" = "Использовать полное имя из macOS";
 "OPEN\nSOURCE" = "ОТКРЫТЫЙ\nКОД";
 "EARLY" = "С";
-"Share Cra with a Friend" = "Рассказать другу о Cra";
-"Share Cra" = "Поделиться Cra";
-"Cra is free and open source, and it grows by word of mouth. Know someone who’d like it? Send them the link." = "Cra — бесплатный браузер с открытым исходным кодом. О нём узнают от друзей. Если знаете, кому он понравится, отправьте ссылку.";
-"Share Cra\nwith a friend" = "Расскажите другу\nо Cra";
-"Thanks for sharing Cra!" = "Спасибо, что рассказали о Cra!";
 "Profiles help keep your data separate across Spaces — like history, logins, cookies, and extensions. You can use any Profile across one or more Spaces." = "Профили позволяют разделить историю, данные для входа, файлы cookie и расширения разных пространств. Один профиль можно использовать в нескольких пространствах.";
 "Your Profiles" = "Ваши профили";
 "Create Profile…" = "Создать профиль…";
@@ -1967,15 +1959,7 @@
 "Update" = "Обновить";
 "Cra %@" = "Cra %@";
 "Copy the Cra version" = "Скопировать версию Cra";
-"Update channel" = "Канал обновлений";
-"Stable is Cra %@. This Mac stays on Cra %@ until Stable passes it, or you can install Stable now." = "Текущая стабильная версия — Cra %@. На этом Mac останется Cra %@, пока не выйдет более новая стабильная версия. Вы можете установить стабильную версию уже сейчас.";
-"Download Cra %@" = "Скачать Cra %@";
 "Cra updated!" = "Cra обновлён!";
-"Thanks! Usage stats are on" = "Спасибо! Отправка статистики включена";
-"Share usage stats" = "Отправлять статистику использования";
-"What’s sent" = "Что отправляется";
-"Help improve Cra" = "Помогите улучшить Cra";
-"Anonymous, never the sites you visit" = "Анонимно, без сведений о посещённых сайтах";
 "Software Update" = "Обновление ПО";
 "Checking for updates…" = "Проверка наличия обновлений…";
 "Your browser is up to date" = "Установлена последняя версия браузера";
@@ -1993,8 +1977,6 @@
 "Loading release notes" = "Загрузка описания обновления";
 "Full Release Notes" = "Полное описание обновления";
 "About" = "О программе";
-"New" = "Новые версии";
-"Stable" = "Стабильные версии";
 "An update is ready!" = "Обновление готово!";
 "New Cra Version Available" = "Доступна новая версия Cra";
 "Click to restart" = "Нажмите, чтобы перезапустить";
@@ -2005,7 +1987,6 @@
 "Updates" = "Обновления";
 "Automatically update Cra" = "Обновлять Cra автоматически";
 "Download updates in the background and install them on restart." = "Скачивать обновления в фоновом режиме и устанавливать при перезапуске.";
-"New gets each version first. Stable gets it once it has held up." = "В канале «Новые версии» обновления доступны сразу. В канал «Стабильные версии» они попадают после проверки.";
 
 /* Производительность, данные и отчёты о сбоях */
 "Copied Cra Info!" = "Сведения о Cra скопированы";
@@ -2020,8 +2001,6 @@
 "Show Report" = "Показать отчёт";
 "Don’t Send" = "Не отправлять";
 "Always send crash reports" = "Всегда отправлять отчёты о сбоях";
-"Show What’s Sent" = "Показать отправляемые данные";
-"How Cra handles your data" = "Как Cra использует ваши данные";
 "Crash reports" = "Отчёты о сбоях";
 "Ask each time" = "Спрашивать каждый раз";
 "Send automatically" = "Отправлять автоматически";
@@ -2029,11 +2008,7 @@
 "Reports" = "Отчёты";
 "Data" = "Данные";
 "Clear browsing data" = "Удалить данные браузера";
-"Send anonymous data to Cra" = "Отправлять анонимные данные в Cra";
-"Share anonymous usage stats" = "Отправлять анонимную статистику использования";
 "Delete history, cookies and cache for this space’s profile." = "Удалить историю, файлы cookie и кеш профиля этого пространства.";
-"A daily anonymous count. Off, Cra sends nothing about itself." = "Раз в день Cra отправляет анонимные данные для подсчёта пользователей. Если отключить эту опцию, Cra не будет отправлять сведения о своей работе.";
-"Daily rough counts and changed settings. Never sites or searches." = "Раз в день Cra отправляет примерную статистику использования и список изменённых настроек. Сведения о сайтах и поисковых запросах не передаются.";
 "What Cra was doing when it crashed, with nothing that identifies you." = "Сведения о работе Cra в момент сбоя. В отчёте нет данных, по которым вас можно узнать.";
 
 /* Расширения и доступ к сайтам */
@@ -2996,7 +2971,6 @@
 "trigger.savePageAs" = "сохранить скачать страницу";
 "trigger.separateFromSplit" = "отделить вынести вкладку";
 "trigger.share" = "поделиться отправить эйрдроп";
-"trigger.shareCra" = "поделиться пригласить друга";
 "trigger.stayOnTop" = "поверх окон";
 "trigger.toggleDarkWebsiteForSite" = "тёмная темная тема сайта";
 "trigger.toggleDarkWebsites" = "тёмные темные сайты страницы";

@@ -1,11 +1,8 @@
 import AppKit
 import SwiftUI
 
-/// Settings' first tab, laid out as Arc 1.172.2's Account tab (Victor, 12 Nov 2026): the default-browser banner over
-/// the window, the member card on the left with Share, Save and Copy under it, and on the right the cards: Sync where
-/// Arc has the account and Sync Sidebar, then "Share Cra with a Friend" where Arc has "Gift Arc to a Friend".
+/// The member card and its image controls sit next to sync and data management.
 struct SyncPane: View {
-    @Bindable var nav: SettingsNavigation
     let actions: SettingsActions
     private let system = SystemIntegration.shared
 
@@ -23,7 +20,6 @@ struct SyncPane: View {
                         .frame(width: MemberCardFace.size.width)
                     VStack(alignment: .leading, spacing: 0) {
                         SyncSection()
-                        ShareCraCard { nav.sharing = true }.padding(.top, 20)
                         // Bringing your data in and taking it out, beside sync (Pacct's mockups, 11 Dec 2026; it was at the
                         // foot of Advanced).
                         YourDataSection(actions: actions).padding(.top, 20)
@@ -37,7 +33,6 @@ struct SyncPane: View {
         }
         .scrollIndicators(.automatic)
         .onAppear { system.refreshSoon() }
-        .sheet(isPresented: $nav.sharing) { ShareCraSheet() }
     }
 }
 
@@ -122,7 +117,7 @@ private struct MemberCardColumn: View {
             TiltingMemberCard(card: card)
             HStack(spacing: 34) {
                 if let image = Self.render(card) {
-                    ShareLink(item: Image(nsImage: image), message: Text(ShareCra.text),
+                    ShareLink(item: Image(nsImage: image),
                               preview: SharePreview(L10n.tr("My Cra card"), image: Image(nsImage: image))) {
                         Image(systemName: "square.and.arrow.up")
                     }
@@ -517,161 +512,5 @@ final class MemberCardHover {
         let x = card.minX + xy[0], y = card.minY + xy[1]
         let p = window.convertPoint(toScreen: root.convert(NSPoint(x: x, y: root.isFlipped ? y : root.bounds.height - y), to: nil))
         return "member card point: \(Int(p.x)) \(Int(top - p.y))"
-    }
-}
-
-// MARK: - Sharing Cra
-
-/// Arc's "Gift Arc to a Friend" card. Arc unlocks icons for gifts it counts on its server; Cra counts nothing, so the
-/// card only asks.
-private struct ShareCraCard: View {
-    let share: () -> Void
-
-    var body: some View {
-        SettingsCard {
-            SettingsCardRow {
-                Text(L10n.tr("Share Cra with a Friend")).font(.system(size: 13))
-            } trailing: {
-                Button(action: share) { Label(L10n.tr("Share Cra"), systemImage: "gift") }
-            }
-            SettingsCardDivider()
-            Text(L10n.tr("Cra is free and open source, and it grows by word of mouth. Know someone who’d like it? Send them the link."))
-                .font(.system(size: 13)).foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, SettingsMetrics.cardRowInset)
-                .padding(.vertical, 10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
-}
-
-/// Arc's "Share Arc with a friend" sheet: the mark, a big title, and a ticket with the message and the link over a
-/// COPY LINK button. Cra's adds the system's share menu under the ticket (Messages, Mail and the rest).
-struct ShareCraSheet: View {
-    @Environment(\.dismiss) private var dismiss
-    @State private var copied = false
-    /// Set when AppKit hangs the sheet on a browser window (the Library's gift button): SwiftUI's dismiss closes only
-    /// what SwiftUI presented, as Settings' sheet is.
-    var close: (() -> Void)?
-
-    private static let background = Color(.sRGB, red: 0.11, green: 0.11, blue: 0.12)
-    private static let ticket = Color(.sRGB, red: 0.13, green: 0.19, blue: 0.2)
-    private static let green = MemberCardFace.green
-
-    var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                Spacer()
-                Button { if let close { close() } else { dismiss() } } label: {
-                    Image(systemName: "xmark").font(.system(size: 15, weight: .medium)).foregroundStyle(.white.opacity(0.8))
-                }
-                .buttonStyle(.plain)
-                .keyboardShortcut(.cancelAction)
-            }
-            BrandMark(size: 64).padding(.top, 4)
-            Text(L10n.tr("Share Cra\nwith a friend"))
-                .font(.system(size: 44, weight: .black, design: .rounded))
-                .multilineTextAlignment(.center).lineSpacing(-6)
-                .foregroundStyle(.white)
-                .padding(.top, 14)
-            Text(L10n.tr("Thanks for sharing Cra!")).font(.system(size: 15)).foregroundStyle(.white.opacity(0.85))
-                .padding(.top, 14)
-            ticket.padding(.top, 26)
-            ShareLink(item: URL(string: ShareCra.link)!, message: Text(ShareCra.message)) {
-                Label(L10n.tr("Share…"), systemImage: "square.and.arrow.up").font(.system(size: 13, weight: .medium))
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(.white.opacity(0.85))
-            .padding(.top, 18)
-        }
-        .padding(.horizontal, 28).padding(.top, 20).padding(.bottom, 26)
-        .frame(width: 470)
-        .background(Self.background)
-        .environment(\.colorScheme, .dark)
-    }
-
-    private var ticket: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 16) {
-                Text(ShareCra.message)
-                    .onGeometryChange(for: CGSize.self) { $0.size } action: { Self.shown["message"] = $0 }
-                Text(ShareCra.link).textSelection(.enabled)
-                    .onGeometryChange(for: CGSize.self) { $0.size } action: { Self.shown["link"] = $0 }
-            }
-            .font(Self.font)
-            .foregroundStyle(.white)
-            // As tall as its lines, so they wrap as Arc's do: the sheet's stack gave the ticket less height than they
-            // need, and each stopped at the end of its first line with "…".
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16).padding(.top, 28).padding(.bottom, 24)
-            Button {
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(ShareCra.link, forType: .string)
-                copied = true
-                Task { try? await Task.sleep(for: .seconds(2)); copied = false }
-            } label: {
-                Text(copied ? "COPIED!" : "COPY LINK")
-                    .font(.system(size: 13, weight: .bold)).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity).frame(height: 30)
-                    .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Self.green))
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .padding(8)
-            .padding(.bottom, 4)
-            .background(Self.green.opacity(0.75))
-        }
-        .background(Self.ticket)
-        .clipShape(TicketEdges())
-        .overlay(TicketEdges().stroke(Self.green, lineWidth: 1.5))
-        .frame(width: 340)
-    }
-}
-
-extension ShareCraSheet {
-    /// The ticket's message and link.
-    private static let font = Font.system(size: 14)
-    /// The size the ticket's message and link were last laid out at.
-    private static var shown: [String: CGSize] = [:]
-
-    /// `cra://debug?shareTicket=<label>`: how many lines the ticket shows of the message and of the link, and cut=1
-    /// when one needs more lines than that at its width, so it ends in "…".
-    static func readout(_ label: String) -> String {
-        let lines = [("message", ShareCra.message), ("link", ShareCra.link)].map { name, text in
-            guard let size = shown[name] else { return "\(name) not shown" }
-            // SwiftUI measures the same text a point wider than it was laid out: one line of it, and all of it.
-            let measure = NSHostingController(rootView: Text(text).font(Self.font))
-            let line = measure.sizeThatFits(in: NSSize(width: size.width + 1, height: 0)).height
-            let whole = measure.sizeThatFits(in: NSSize(width: size.width + 1, height: .greatestFiniteMagnitude)).height
-            return "\(name) lines=\(Int((size.height / line).rounded())) cut=\(whole - size.height > line / 2 ? 1 : 0)"
-        }
-        return "share ticket \(label): " + lines.joined(separator: ", ")
-    }
-}
-
-/// A ticket's torn top and bottom: a zigzag across each end, straight sides.
-private struct TicketEdges: Shape {
-    var tooth: CGFloat = 9
-    var depth: CGFloat = 4
-
-    func path(in rect: CGRect) -> Path {
-        var p = Path()
-        let n = max(1, Int((rect.width / tooth).rounded()))
-        let w = rect.width / CGFloat(n)
-        p.move(to: CGPoint(x: rect.minX, y: rect.minY + depth))
-        for i in 0..<n {
-            let x = rect.minX + CGFloat(i) * w
-            p.addLine(to: CGPoint(x: x + w / 2, y: rect.minY))
-            p.addLine(to: CGPoint(x: x + w, y: rect.minY + depth))
-        }
-        p.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - depth))
-        for i in 0..<n {
-            let x = rect.maxX - CGFloat(i) * w
-            p.addLine(to: CGPoint(x: x - w / 2, y: rect.maxY))
-            p.addLine(to: CGPoint(x: x - w, y: rect.maxY - depth))
-        }
-        p.closeSubpath()
-        return p
     }
 }

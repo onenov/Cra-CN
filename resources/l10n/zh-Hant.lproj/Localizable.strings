@@ -617,8 +617,6 @@
 "Block third-party ad and tracker domains with this offline list." = "使用這份離線清單封鎖第三方廣告與追蹤器網域。";
 "Enable Anudeep’s Blacklist" = "啟用 Anudeep’s Blacklist";
 "Block additional advertising and tracking servers." = "封鎖額外的廣告與追蹤伺服器。";
-"Help improve Cra by sharing usage stats" = "分享使用統計資料以協助改進 Cra";
-"And crash reports. Never the sites you visit." = "以及當機報告，絕不包含你造訪的網站。";
 " about what Cra shares and what it never does." = " Cra 會分享哪些資料，以及絕不會做的事。";
 "Unlock your data for import" = "解鎖資料以進行匯入";
 "Dia encrypts your spaces, tabs and passwords, so macOS will ask for your computer password." = "Dia 會加密你的空間、分頁與密碼，因此 macOS 會要求你輸入電腦密碼。";
@@ -865,11 +863,6 @@
 "Use your macOS full name" = "使用你的 macOS 全名";
 "OPEN\nSOURCE" = "開放\n原始碼";
 "EARLY" = "早期";
-"Share Cra with a Friend" = "將 Cra 分享給朋友";
-"Share Cra" = "分享 Cra";
-"Cra is free and open source, and it grows by word of mouth. Know someone who’d like it? Send them the link." = "Cra 免費且開放原始碼，全靠大家口耳相傳。有朋友會喜歡嗎？把連結傳給他們吧。";
-"Share Cra\nwith a friend" = "將 Cra\n分享給朋友";
-"Thanks for sharing Cra!" = "感謝你分享 Cra！";
 "Checking…" = "檢查中…";
 "Check Now" = "立即檢查";
 "No plugins installed." = "尚未安裝任何外掛程式。";
@@ -901,8 +894,6 @@
 "Advanced…" = "進階…";
 "Allow Cra to Use Passkeys…" = "允許 Cra 使用通行密鑰…";
 "Open System Settings" = "開啟系統設定";
-"Show What’s Sent" = "顯示傳送的內容";
-"How Cra handles your data" = "Cra 如何處理你的資料";
 "Crash reports" = "當機報告";
 "Ask each time" = "每次詢問";
 "Send automatically" = "自動傳送";
@@ -1095,7 +1086,6 @@
 "Move the Little Window’s or Peek’s page into the space its Open in button names." = "將迷你視窗或快覽的頁面移至其「開啟於」按鈕所顯示的空間。";
 "Close all Little Windows." = "關閉所有迷你視窗。";
 "Open Settings." = "開啟設定。";
-"Copy or share a link that helps a friend move from Arc to Cra." = "拷貝或分享連結，協助朋友從 Arc 移轉至 Cra。";
 "Make Cra the default browser." = "將 Cra 設為預設瀏覽器。";
 "Bring tabs, spaces and extensions over from Arc or Dia." = "從 Arc 或 Dia 匯入分頁、空間與延伸功能。";
 "Let Claude, Codex, Cursor or another AI agent on this Mac use Cra." = "允許這部 Mac 上的 Claude、Codex、Cursor 或其他 AI 代理使用 Cra。";
@@ -1139,9 +1129,6 @@
 "Choose the folder that holds the exported “Cra” folder, or that folder itself." = "選擇存放已匯出「Cra」檔案夾的上層檔案夾，或直接選擇該檔案夾。";
 "Cra %@" = "Cra %@";
 "Copy the Cra version" = "拷貝 Cra 版本";
-"Update channel" = "更新頻道";
-"Stable is Cra %@. This Mac stays on Cra %@ until Stable passes it, or you can install Stable now." = "穩定版目前為 Cra %@。在穩定版超過目前版本前，這部 Mac 會維持在 Cra %@；你也可以立即安裝穩定版。";
-"Download Cra %@" = "下載 Cra %@";
 "Cra is in the Dock." = "Cra 已在 Dock 中。";
 "In the Dock" = "已在 Dock 中";
 "Off while Cra stays in the menu bar, where ⌘Q leaves it." = "Cra 常駐於選單列時會關閉此項，此時按 ⌘Q 會保留在選單列。";
@@ -1399,11 +1386,6 @@
 "Show Here" = "在此顯示";
 "Layout" = "配置";
 "Cra updated!" = "Cra 已更新！";
-"Thanks! Usage stats are on" = "謝謝！已開啟使用統計資料";
-"Share usage stats" = "分享使用統計資料";
-"What’s sent" = "了解傳送內容";
-"Help improve Cra" = "協助改進 Cra";
-"Anonymous, never the sites you visit" = "完全匿名，絕不包含你造訪的網站";
 "Software Update" = "軟體更新";
 "Checking for updates…" = "正在檢查更新…";
 "Your browser is up to date" = "你的瀏覽器已是最新版本";
@@ -2185,8 +2167,6 @@
 "%@ pages hidden " = "%@ 個網頁已隱藏 ";
 "%@ passed over (%@)" = "%@ 已略過（%@）";
 "%@ refused lately, asked again later" = "%@ 最近拒絕休眠，稍後再詢問";
-"New" = "最新版";
-"Stable" = "穩定版";
 "An update is ready!" = "更新已準備就緒！";
 "New Cra Version Available" = "有新版 Cra 可用";
 "Click to restart" = "點按重新啟動";
@@ -2524,8 +2504,6 @@
 "Passkeys saved on this Mac" = "儲存在這部 Mac 上的通行密鑰";
 "Translate with Google" = "使用 Google 翻譯";
 "Clear browsing data" = "清除瀏覽資料";
-"Send anonymous data to Cra" = "傳送匿名資料給 Cra";
-"Share anonymous usage stats" = "分享匿名使用統計資料";
 "AdAway" = "AdAway";
 "Anudeep’s Blacklist" = "Anudeep 的黑名單";
 "Use my filters" = "使用我的過濾規則";
@@ -2539,8 +2517,6 @@
 "Load pages over HTTPS, with a warning when a site can’t." = "一律透過 HTTPS 載入網頁；若網站不支援，則會顯示警告。";
 "Faster, but sends the page’s text to Google." = "速度較快，但會將網頁文字傳送給 Google。";
 "Delete history, cookies and cache for this space’s profile." = "刪除此空間設定檔的瀏覽記錄、Cookie 和快取。";
-"A daily anonymous count. Off, Cra sends nothing about itself." = "每日傳送一次匿名計數。關閉後，Cra 不會傳送任何自身資料。";
-"Daily rough counts and changed settings. Never sites or searches." = "每日傳送約略統計與已變更的設定，絕不包含造訪的網站或搜尋內容。";
 "What Cra was doing when it crashed, with nothing that identifies you." = "Cra 當機當下的操作狀態，不包含任何可識別你身分的資訊。";
 "Built in. Ad and tracker domains, in-app ads included." = "內建清單。包含廣告、追蹤器網域以及 App 內廣告。";
 "Built in. Known advertising and tracking servers." = "內建清單。包含已知的廣告與追蹤伺服器。";
@@ -2566,7 +2542,6 @@
 "Free memory when the Mac runs short" = "Mac 記憶體不足時釋放記憶體";
 "After" = "閒置";
 "Download updates in the background and install them on restart." = "在背景下載更新，並於重新啟動時安裝。";
-"New gets each version first. Stable gets it once it has held up." = "「最新版」頻道會搶先收到每個版本；「穩定版」頻道會在版本確認穩定後才收到。";
 "A drag near the top of a page moves the window, as in Arc." = "拖移網頁頂端附近即可移動視窗，如同 Arc 的操作方式。";
 "Chrome extensions and DevTools in Chromium pages. Needs a restart." = "在 Chromium 網頁中使用 Chrome 延伸功能與開發者工具。需要重新啟動。";
 "Sites you moved to Safari’s engine or back." = "你曾切換至 Safari 引擎或切回的網站。";

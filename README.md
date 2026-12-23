@@ -143,7 +143,7 @@ Cra 沿用 Arc 的默认快捷键，可在“设置 › 快捷键”中逐项修
 
 ## 隐私与安全
 
-使用 Cra 无需注册账号。默认每天发送一次此安装副本的随机标识、Cra 版本和芯片类型，用于统计使用人数。在“设置 → 隐私”中关闭“向 Cra 发送匿名数据”即可停用。匿名每日使用统计和崩溃报告均须手动开启，内容不含访问过的网站。[查看统计和报告包含哪些数据](docs/sharing.md)
+使用 Cra 无需注册账号。macOS 维护版不发送每日安装统计或匿名使用数据。原有的[崩溃报告设置](docs/sharing.md)单独保留。
 
 空间、标签页和归档以明文 JSON 格式保存在 `~/Library/Application Support/Cra`。内置拦截器可阻止向超过 22,000 个广告和跟踪域名发起的请求。
 
@@ -191,6 +191,6 @@ Cra 采用 [MIT 许可证](LICENSE)。Arc 是 The Browser Company 的商标。Cr
 
 ### macOS 自建更新源
 
-正式版从 `https://io.orevx.com/update/Browser/Cra/current/` 下的 Sparkle 清单检查更新。Apple 芯片和 Intel 各有「新版」与「稳定版」两个清单。安装包、更新 ZIP 和差分包放在 `Cra/<版本>/`，发布索引为 `Cra/manifest.json`。用 `scripts/release.sh` 生成分发文件，签名私钥通过 `CRA_SPARKLE_KEY_FILE` 指定，CI 也可使用 `SPARKLE_PRIVATE_KEY`。
+正式版从 `https://io.orevx.com/update/Browser/Cra/current/` 下的 Sparkle 清单检查更新。维护版只发布一个版本，Apple 芯片使用 `appcast.xml`，Intel 使用 `appcast-intel.xml`。安装包、更新 ZIP 和差分包放在 `Cra/<版本>/`，发布索引为 `Cra/manifest.json`。用 `scripts/release.sh` 生成分发文件，签名私钥通过 `CRA_SPARKLE_KEY_FILE` 指定，CI 也可使用 `SPARKLE_PRIVATE_KEY`。
 
-默认沿用自建源当前的稳定版。某架构首次发布时，其稳定版清单为空，本次版本同时进入两个渠道。先把 ZIP、DMG、架构对应的 appcast 和 web-features 检查结果归档到站点的 `downloads/cra/<版本>/`，再更新 `cra/` 下的四个清单。以后可设置 `CRA_SITE_ROOT` 指向站点根目录，用 `scripts/promote.sh <版本> --dry-run` 预览稳定版清单，去掉 `--dry-run` 即可写入。
+发布时上传两个架构的清单和对应的签名包。NAS 发布脚本为旧客户端同步生成同内容的兼容清单。无需单独指定稳定版。

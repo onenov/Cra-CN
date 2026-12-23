@@ -553,7 +553,6 @@ wait-before-readout	Tests/Scenarios/library-docked-window-controls.scenario	5
 wait-before-readout	Tests/Scenarios/library-escape-closes.scenario	17
 wait-before-readout	Tests/Scenarios/library-floating-retreat.scenario	1
 wait-before-readout	Tests/Scenarios/library-fullscreen-page-insets.scenario	5
-wait-before-readout	Tests/Scenarios/library-gift.scenario	2
 wait-before-readout	Tests/Scenarios/library-hidden-close-page-edge.scenario	1
 wait-before-readout	Tests/Scenarios/library-keeps-page.scenario	5
 wait-before-readout	Tests/Scenarios/library-media-welcome-escape.scenario	2
@@ -704,8 +703,6 @@ wait-before-readout	Tests/Scenarios/settings-extension-group-titles.scenario	1
 wait-before-readout	Tests/Scenarios/settings-extension-logos.scenario	1
 wait-before-readout	Tests/Scenarios/settings-fullscreen.scenario	3
 wait-before-readout	Tests/Scenarios/settings-window.scenario	12
-wait-before-readout	Tests/Scenarios/share-cra-menu.scenario	4
-wait-before-readout	Tests/Scenarios/share-cra-ticket.scenario	1
 wait-before-readout	Tests/Scenarios/sidebar-address-edit-in-place.scenario	2
 wait-before-readout	Tests/Scenarios/sidebar-bookmarks.scenario	2
 wait-before-readout	Tests/Scenarios/sidebar-dock-floating.scenario	1

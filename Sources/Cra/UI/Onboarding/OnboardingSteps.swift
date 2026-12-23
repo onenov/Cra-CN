@@ -70,9 +70,7 @@ struct CoverStep: View {
 
 // MARK: - Privacy (Dia's DisclosureView)
 
-/// Dia's two checkboxes: the ad blocker, and sharing to help improve the browser, with "Learn more
-/// about our commitment to privacy." under them. Cra's sharing row is unticked until the user
-/// ticks it, where Dia's is ticked.
+/// Choose which local blocklists to enable.
 struct PrivacyStep: View {
     @Bindable var model: ImportFlowModel
     let c: ImportColors
@@ -111,9 +109,7 @@ extension PrivacyStep {
         [Row(id: "adaway", symbol: "hand.raised.fill", title: L10n.tr("Enable AdAway"),
              caption: L10n.tr("Block ads and trackers with an offline list."), isOn: \.adAwayEnabled),
          Row(id: "anudeep", symbol: "hand.raised.fill", title: L10n.tr("Enable Anudeep’s Blacklist"),
-             caption: L10n.tr("Block additional advertising and tracking servers."), isOn: \.anudeepEnabled),
-         Row(id: "sharing", symbol: "chart.bar.fill", title: L10n.tr("Help improve Cra by sharing usage stats"),
-             caption: L10n.tr("And crash reports. Never the sites you visit."), isOn: \.sharesToImproveCra)]
+             caption: L10n.tr("Block additional advertising and tracking servers."), isOn: \.anudeepEnabled)]
     }
 
     private func view(of row: Row) -> some View {

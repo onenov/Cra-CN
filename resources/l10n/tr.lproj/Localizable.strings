@@ -352,7 +352,6 @@
 "Move the Little Window’s or Peek’s page into the space its Open in button names." = "Küçük Pencere’nin veya Peek’in sayfasını, “Şurada aç” düğmesinin gösterdiği alana taşır.";
 "Close all Little Windows." = "Tüm Küçük Pencereleri kapatır.";
 "Open Settings." = "Ayarlar’ı açar.";
-"Copy or share a link that helps a friend move from Arc to Cra." = "Bir arkadaşınızın Arc’tan Cra’ya geçmesine yardım eden bir bağlantıyı kopyalar veya paylaşır.";
 "Make Cra the default browser." = "Cra’yı varsayılan tarayıcı yapar.";
 "Bring tabs, spaces and extensions over from Arc or Dia." = "Sekmeleri, alanları ve uzantıları Arc’tan veya Dia’dan getirir.";
 "Let Claude, Codex, Cursor or another AI agent on this Mac use Cra." = "Bu Mac’teki Claude, Codex, Cursor veya başka bir yapay zekâ ajanının Cra’yı kullanmasına izin verir.";
@@ -487,7 +486,6 @@
 "Arrow" = "Ok";
 "Easel tools" = "Tuval araçları";
 "Color" = "Renk";
-"Share Cra" = "Cra’yı Paylaş";
 "Chill" = "Sakin";
 "Vibrant" = "Canlı";
 "Theme" = "Tema";
@@ -589,8 +587,6 @@
 "Advanced…" = "Gelişmiş…";
 "Allow Cra to Use Passkeys…" = "Cra’nın Geçiş Anahtarlarını Kullanmasına İzin Ver…";
 "Open System Settings" = "Sistem Ayarları’nı Aç";
-"Show What’s Sent" = "Gönderilenleri Göster";
-"How Cra handles your data" = "Cra verilerinizi nasıl işler";
 "Crash reports" = "Çökme raporları";
 "Ask each time" = "Her seferinde sor";
 "Send automatically" = "Otomatik olarak gönder";
@@ -617,9 +613,6 @@
 "Enter one or more https:// templates, like https://dns.example/dns-query{?dns}." = "Bir veya daha fazla https:// şablonu girin, örneğin https://dns.example/dns-query{?dns}.";
 "Cra %@" = "Cra %@";
 "Copy the Cra version" = "Cra sürümünü kopyala";
-"Update channel" = "Güncelleme kanalı";
-"Stable is Cra %@. This Mac stays on Cra %@ until Stable passes it, or you can install Stable now." = "Kararlı sürüm Cra %@. Bu Mac, Kararlı onu geçene kadar Cra %@ sürümünde kalır; ya da Kararlı’yı şimdi yükleyebilirsiniz.";
-"Download Cra %@" = "Cra %@ sürümünü indir";
 "Cra is in the Dock." = "Cra Dock’ta.";
 "In the Dock" = "Dock’ta";
 "Off while Cra stays in the menu bar, where ⌘Q leaves it." = "Cra menü çubuğunda kalırken kapalıdır; ⌘Q onu orada bırakır.";
@@ -647,8 +640,6 @@
 "Passkeys saved on this Mac" = "Bu Mac’te kayıtlı geçiş anahtarları";
 "Translate with Google" = "Google ile çevir";
 "Clear browsing data" = "Tarama verilerini temizle";
-"Send anonymous data to Cra" = "Cra’ya anonim veri gönder";
-"Share anonymous usage stats" = "Anonim kullanım istatistiklerini paylaş";
 "AdAway" = "AdAway";
 "Anudeep’s Blacklist" = "Anudeep’s Blacklist";
 "Use my filters" = "Filtrelerimi kullan";
@@ -662,8 +653,6 @@
 "Load pages over HTTPS, with a warning when a site can’t." = "Sayfaları HTTPS ile yükler; site bunu yapamıyorsa uyarır.";
 "Faster, but sends the page’s text to Google." = "Daha hızlıdır ama sayfanın metnini Google’a gönderir.";
 "Delete history, cookies and cache for this space’s profile." = "Bu alanın profili için geçmişi, çerezleri ve önbelleği siler.";
-"A daily anonymous count. Off, Cra sends nothing about itself." = "Günlük anonim bir sayım. Kapalıyken Cra kendisi hakkında hiçbir şey göndermez.";
-"Daily rough counts and changed settings. Never sites or searches." = "Günlük yaklaşık sayımlar ve değiştirilen ayarlar. Asla siteler veya aramalar değil.";
 "What Cra was doing when it crashed, with nothing that identifies you." = "Cra çöktüğünde ne yaptığı; sizi tanımlayan hiçbir şey olmadan.";
 "Built in. Ad and tracker domains, in-app ads included." = "Yerleşik. Uygulama içi reklamlar dahil reklam ve izleyici alan adları.";
 "Built in. Known advertising and tracking servers." = "Yerleşik. Bilinen reklam ve izleme sunucuları.";
@@ -686,7 +675,6 @@
 "Free memory when the Mac runs short" = "Mac’in belleği azalınca boşalt";
 "After" = "Şu kadar sonra";
 "Download updates in the background and install them on restart." = "Güncellemeleri arka planda indirir ve yeniden başlatınca yükler.";
-"New gets each version first. Stable gets it once it has held up." = "Yeni, her sürümü ilk alır. Kararlı, sürüm sağlam çıktıktan sonra alır.";
 "A drag near the top of a page moves the window, as in Arc." = "Arc’taki gibi, sayfanın üst kısmından sürüklemek pencereyi taşır.";
 "Chrome extensions and DevTools in Chromium pages. Needs a restart." = "Chromium sayfalarında Chrome uzantıları ve DevTools. Yeniden başlatma gerekir.";
 "Sites you moved to Safari’s engine or back." = "Safari motoruna taşıdığınız veya geri aldığınız siteler.";
@@ -1178,10 +1166,6 @@
 "Use your macOS full name" = "macOS’teki tam adınızı kullanın";
 "OPEN\nSOURCE" = "AÇIK\nKAYNAK";
 "EARLY" = "ERKEN";
-"Share Cra with a Friend" = "Cra’yı Bir Arkadaşınızla Paylaşın";
-"Cra is free and open source, and it grows by word of mouth. Know someone who’d like it? Send them the link." = "Cra ücretsiz ve açık kaynaklıdır, kulaktan kulağa büyür. Sevecek birini tanıyor musunuz? Bağlantıyı gönderin.";
-"Share Cra\nwith a friend" = "Cra’yı bir\narkadaşınızla paylaşın";
-"Thanks for sharing Cra!" = "Cra’yı paylaştığınız için teşekkürler!";
 "Checking…" = "Denetleniyor…";
 "Check Now" = "Şimdi Denetle";
 "No plugins installed." = "Yüklü eklenti yok.";
@@ -1549,8 +1533,6 @@
 "Block ads and trackers with an offline list." = "Reklamları ve izleyicileri çevrimdışı bir listeyle engeller.";
 "Enable Anudeep’s Blacklist" = "Anudeep’s Blacklist’i etkinleştir";
 "Block additional advertising and tracking servers." = "Ek reklam ve izleme sunucularını engeller.";
-"Help improve Cra by sharing usage stats" = "Kullanım istatistiklerini paylaşarak Cra’yı geliştirmeye yardımcı olun";
-"And crash reports. Never the sites you visit." = "Çökme raporları da dahil. Ziyaret ettiğiniz siteler asla.";
 "Unlock your data for import" = "İçe aktarmak için verilerinizin kilidini açın";
 "Dia encrypts your spaces, tabs and passwords, so macOS will ask for your computer password." = "Dia alanlarınızı, sekmelerinizi ve parolalarınızı şifreler, bu yüzden macOS bilgisayar parolanızı soracak.";
 "Some data is encrypted, so macOS will ask for your computer password once for each selected profile." = "Bazı veriler şifreli, bu yüzden macOS seçili her profil için bir kez bilgisayar parolanızı soracak.";
@@ -1585,11 +1567,6 @@
 "Start browsing" = "Gezinmeye başlayın";
 "%@ not imported" = "%@ öğe içe aktarılmadı";
 "Cra updated!" = "Cra güncellendi!";
-"Thanks! Usage stats are on" = "Teşekkürler! Kullanım istatistikleri açık";
-"Share usage stats" = "Kullanım istatistiklerini paylaş";
-"What’s sent" = "Neler gönderiliyor";
-"Help improve Cra" = "Cra’yı geliştirmeye yardımcı olun";
-"Anonymous, never the sites you visit" = "Anonim, ziyaret ettiğiniz siteler asla";
 "Software Update" = "Yazılım Güncelleme";
 "Checking for updates…" = "Güncellemeler denetleniyor…";
 "Your browser is up to date" = "Tarayıcınız güncel";
@@ -1626,8 +1603,6 @@
 "Could not be read" = "Okunamadı";
 "Cra's own address" = "Cra’nın kendi adresi";
 "Only works in the browser it came from" = "Yalnızca geldiği tarayıcıda çalışır";
-"New" = "Yeni";
-"Stable" = "Kararlı";
 "An update is ready!" = "Güncelleme hazır!";
 "New Cra Version Available" = "Yeni Cra Sürümü Var";
 "Click to restart" = "Yeniden başlatmak için tıklayın";

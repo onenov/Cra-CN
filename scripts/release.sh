@@ -2,8 +2,8 @@
 # Full distributable build: build, sign, notarize, package, notarize the DMG, and
 # write the Sparkle appcast for the update archive, once per CPU.
 #   CRA_VERSION=0.1.0 CRA_SIGN_IDENTITY="Developer ID Application: …" scripts/release.sh
-# Every release ships Apple silicon (Cra.dmg, Cra.zip, appcast.xml, appcast-stable.xml) and Intel
-# (Cra-Intel.dmg, Cra-Intel.zip, appcast-intel.xml, appcast-stable-intel.xml). CRA_ARCHS="arm64" (or "x86_64")
+# Every release ships Apple silicon (Cra.dmg, Cra.zip, appcast.xml) and Intel
+# (Cra-Intel.dmg, Cra-Intel.zip, appcast-intel.xml). CRA_ARCHS="arm64" (or "x86_64")
 # builds one; the Release workflow runs one per job and merges them.
 # Without CRA_SIGN_IDENTITY it still produces an ad-hoc build and packages, so
 # the pipeline can be exercised before certificates exist. The appcast needs the
@@ -26,11 +26,9 @@ if [ "${CRA_ALLOW_OLD_ENGINE:-}" != 1 ]; then
     { echo "Release stopped: the engine lacks Chrome stable's security fixes (CRA_ALLOW_OLD_ENGINE=1 to ship it anyway)" >&2; exit 1; }
 fi
 
-# The Stable channel's release (GitHub #476, docs/release.md "Channels"): scripts/promote.sh sets it. Its own
-# appcast holds its signed item, which goes into this release's feeds next to the new one.
-STABLE_TARGET="${CRA_STABLE_VERSION:-$(tr -d '[:space:]' < scripts/stable-version)}"
-STABLE_DIR="$(mktemp -d /tmp/cra-stable.XXXXXX)"
-trap 'rm -rf "$STABLE_DIR"' EXIT
+# Stage the previous release outside the distribution directory for delta generation.
+DELTA_DIR="$(mktemp -d /tmp/cra-delta.XXXXXX)"
+trap 'rm -rf "$DELTA_DIR"' EXIT
 
 # CRA_RESUME=<dir> (the Release workflow's rerun, or by hand): a CPU whose signed app, DMG and
 # Apple submission id are in <dir> (scripts/keep-pending.sh wrote them when a run stopped while
@@ -147,39 +145,12 @@ for ARCH in $ARCHS; do
       fi
     fi
   fi
-  SUFFIX_LOWER="$(echo "$SUFFIX" | tr '[:upper:]' '[:lower:]')"
-  export CRA_STABLE_FEED="$STABLE_DIR/appcast$SUFFIX_LOWER.xml"
-  export CRA_STABLE_VERSION="$STABLE_TARGET"
-  if [ "$STABLE_TARGET" = published ]; then
-    curl -fsSL -o "$CRA_STABLE_FEED" \
-      "https://io.orevx.com/update/Browser/Cra/current/appcast-stable$SUFFIX_LOWER.xml"
-    CRA_STABLE_VERSION="$(python3 - "$CRA_STABLE_FEED" "$CRA_VERSION" <<'PYXML'
-import sys
-from xml.etree import ElementTree as ET
-channel = ET.parse(sys.argv[1]).find('./channel')
-if channel is None:
-    sys.exit('Invalid Stable feed')
-item = channel.find('item')
-if item is None:
-    print(sys.argv[2])  # First release of this architecture.
-else:
-    version = item.findtext('{http://www.andymatuschak.org/xml-namespaces/sparkle}shortVersionString')
-    if not version:
-        sys.exit('Invalid Stable version')
-    print(version)
-PYXML
-)"
-  elif [ "$CRA_STABLE_VERSION" != "$CRA_VERSION" ]; then
-    curl -fsSL -o "$CRA_STABLE_FEED" \
-      "https://io.orevx.com/update/Browser/Cra/$CRA_STABLE_VERSION/appcast$SUFFIX_LOWER.xml"
-  fi
-  [ "$CRA_STABLE_VERSION" != "$CRA_VERSION" ] || unset CRA_STABLE_FEED
   # Installed copies update from the zip; the appcast must sign the final one.
   # A resumed run may have patches left from an earlier attempt.
   rm -f "build/dist/Cra$SUFFIX-from-"*.delta
   BASES="${CRA_DELTA_PREV_APPS:-}"
   if [ -z "$BASES" ] && [ "${CRA_DELTAS:-1}" = 1 ]; then
-    BASES="$(scripts/delta-bases.sh "$STABLE_DIR/$ARCH" "$SUFFIX")"
+    BASES="$(scripts/delta-bases.sh "$DELTA_DIR/$ARCH" "$SUFFIX")"
   fi
   CRA_DELTA_PREV_APPS="$BASES" scripts/appcast.sh "build/dist/Cra$SUFFIX.zip" "$APP" "${CRA_RELEASE_NOTES:-}"
 done

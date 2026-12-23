@@ -12,8 +12,7 @@ import UniformTypeIdentifiers
 /// - The list column: a 36 pt search field ("Search Archive…") from x 120 and a Filter button
 ///   at the top, 10 pt from the window top; day headers ("Today", 12 pt semibold); rows 56 pt
 ///   apart with a 24 pt icon at x 130, the title at x 164 (14 pt) and the URL under it (12 pt).
-/// - A back arrow (32×32 at x 8, 8 pt above the bottom) leaves the Library; a gift button at x 73 on its row opens
-///   "Share Arc with a friend", Cra's Share Cra with a Friend (LibraryRailTile.giftFrame).
+/// - A back arrow (32×32 at x 8, 8 pt above the bottom) leaves the Library.
 /// - Arc leaves it by the shortcut, Escape, that arrow or a swipe (LibraryCloseSource), never by
 ///   clicking elsewhere, and reopens it on the page last shown.
 /// - Opening takes 2–3 frames (the Library slides in from a little to the left); closing slides
@@ -53,7 +52,6 @@ final class LibraryView: NSView {
         super.init(frame: .zero)
         rail.onPick = { actions.showLibrary($0) }
         rail.onBack = { actions.closeLibrary() }
-        rail.onGift = { actions.shareCra() }
         rail.pageMenu = { [store, weak self] p in LibraryListView.pageMenu(p, store: store, profile: (self?.window?.windowController as? MainWindowController)?.profileDirectoryName) }
         list.onEscape = { [weak self] in self?.escapeInLibrary() }
         addSubview(rail)
@@ -73,9 +71,6 @@ final class LibraryView: NSView {
 
     /// Scenarios (#726): the rail's back arrow, as its click sends it.
     func debugBack() { rail.onBack() }
-
-    /// Scenarios: the rail's gift button, as its click sends it; its glyph, tip and place beside the back arrow's.
-    func debugGift() -> String { rail.pressGift() }
 
     /// Scenarios (#649): see LibraryListView.debugDownloadMore.
     func debugDownloadMore() -> String { list.debugDownloadMore() }
@@ -191,7 +186,7 @@ final class LibraryView: NSView {
 }
 
 /// The rail: a faint wash brightening to the right, ending in a hairline; the page buttons
-/// centred; the back arrow and the gift button at the bottom.
+/// centred; the back arrow at the bottom.
 private final class LibraryRailView: NSView {
     /// Its empty presses are the Library's: a drag moves the window, a double click on its top zooms it (#2114).
     override var mouseDownCanMoveWindow: Bool { false }
@@ -200,7 +195,6 @@ private final class LibraryRailView: NSView {
     /// Arc's "Show media" folders, on a right-click of the Media button.
     var pageMenu: (LibraryPage) -> NSMenu? = { _ in nil }
     var onBack: () -> Void = {}
-    var onGift: () -> Void = {}
     var colors = SidebarColors() { didSet { refresh() } }
     /// The icons' two colours, from the space's theme: their lines, and what fills the shown page's.
     var tones: (lines: NSColor, inside: NSColor) = (.white, .black) { didSet { refresh() } }
@@ -208,7 +202,6 @@ private final class LibraryRailView: NSView {
     private let hairline = CALayer()
     private var buttons: [LibraryRailButton] = []
     private var back: SidebarGlyphButton?
-    private var gift: SidebarGlyphButton?
     private var page: LibraryPage = .downloads
     let pages: [LibraryPage]
     /// The panel's reach back past the rail's leading edge (LibraryView.railStretch).
@@ -289,25 +282,8 @@ private final class LibraryRailView: NSView {
             addSubview(b)
             back = b
         }
-        if gift == nil {
-            // Arc's gift beside its back arrow, drawn as that arrow is.
-            let b = SidebarGlyphButton(symbol: "gift", size: 32, height: 32, iconSize: 16, weight: .medium,
-                                       help: L10n.tr("Share Cra with a friend"), colors: colors) { [weak self] in self?.onGift() }
-            addSubview(b)
-            gift = b
-        }
         back?.colors = colors
-        gift?.colors = colors
         needsLayout = true
-    }
-
-    /// cra://debug?libraryGift: the gift button's click, and what it is and where, beside the back arrow.
-    func pressGift() -> String {
-        guard let gift, let back else { return "none" }
-        func place(_ f: NSRect) -> String { "\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))" }
-        let readout = "\(gift.debugReadout) at \(place(gift.frame)), back arrow at \(place(back.frame))"
-        gift.action()
-        return readout
     }
 
     override func layout() {
@@ -322,7 +298,6 @@ private final class LibraryRailView: NSView {
             b.frame = NSRect(x: (w - width) / 2, y: column.top + CGFloat(i) * column.slot, width: width, height: column.tileHeight)
         }
         back?.frame = LibraryRailTile.backFrame(railHeight: h)
-        gift?.frame = LibraryRailTile.giftFrame(railHeight: h)
     }
 }
 

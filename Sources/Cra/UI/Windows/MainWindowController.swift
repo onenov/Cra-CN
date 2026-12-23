@@ -975,7 +975,6 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         sidebarActions.showLibrary = { [weak self] page in self?.showLibrary(page) }
         sidebarActions.closeLibrary = { [weak self] in self?.leaveLibrary() }
         sidebarActions.openBoost = { [weak self] boost in self?.openBoostInPeek(boost) }
-        sidebarActions.shareCra = { [weak self] in self?.showShareCra() }
         // Library ▸ Archived Tabs' row: its page over the Library, the tab still archived, as in Arc (#2320).
         sidebarActions.previewArchived = { [weak self] archived in
             guard let self else { return }

@@ -1,9 +1,74 @@
+import CoreFoundation
 import CraCore
 import Foundation
 import Testing
 
-/// Settings ▸ Privacy ▸ Sharing and onboarding's Privacy step: what Cra may send, when, and
-/// what a report holds (docs/sharing.md).
+/// Upstream feature tests check how settings are classified. Keep the schema in the
+/// test target only. The shipping app contains no usage report or installation ID.
+enum UsageStats {
+    /// On/off, choice and number settings: the ones a report may name when they differ from the default.
+    static let reportedSettings: Set<String> = [
+        "askOnPage", "autoArchive", "autoArchiveEnabled", "autoArchiveToast", "autoPictureInPicture", "backgroundTabsBelowCurrent", "adAwayEnabled", "adBlocker", "anudeepEnabled", "personalFiltersEnabled", "blockCookieBanners",
+        "boostsEnabled", "calendarHoverPreview", "commandBarCurrentSpaceOnly", "calendarMeetingLink", "calendarTimeToNextMeeting", "chatGPTInCommandBar", "chromeEngine",
+        "crashReports", "defaultLinkDestination", "edgeToEdgeContent", "editAddressInPlace", "favoriteLogoOutline", "favoritePreviews", "fingerprintingProtection", "fiveSecondPreviews",
+        "folderPreviews", "followSidebarOrderOnClose", "sidebarCloseDirection", "fullscreenVideosOwnSpace", "hapticFeedbackOnReorder", "hapticFeedbackOnSpaceSwipe", "httpsOnly", "instantLinks", "keepInMenuBar", "littleWindowArchiveAfter",
+        "littleWindowOnOptionCommandClick", "notifyMe", "notionCalendarPreviews", "outlookCalendarPreviews", "outlookMailPreviews", "littleWindowShortcutEverywhere", "liveCalendar", "manualTabHeaders", "mediaLibraryEnabled", "newTabButtonAtTop", "newTabsAtTop",
+        "openLinksInForeground", "pageTopWindowDrag", "disableSidebarEmptyWindowDrag", "peekExpandInSourceTab", "peekInEveryTab", "peekLinksToOtherSites", "peekOnShiftClick",
+        "perfRecording", "powerSavingMode", "powerSavingOnBatteryOnly", "powerSavingLowBatteryOnly", "pullRequestPreviews", "recentPagesPreviews", "reopenClosedTabCurrentSpaceOnly", "reopenClosedTabKeepsSelection", "restoreWindows", "searchEngine", "searchSuggestions", "shareThemeWithWebsites",
+        "reuseExistingTabs", "sharedFavorites", "showLaunchAnimation", "showSpaceHeaderOnSingleSpace", "showStatusBar", "showToolbar", "soundEffects", "splitMiddleClickAddsPane", "splitMorePanes", "splitGrid", "splitStacks",
+        "startOnNewTab", "tabContainersEnabled", "tabSleepAfter", "tabSleepAtCriticalMemory", "tabSleepOnMemoryPressure", "tabSleepTimerEnabled", "translateWithGoogle", "tidyDownloads",
+        "tidyGroupNames", "groupAutoColor", "groupEmoji", "tidyTabTitles", "tidyTabs", "toolbarShowsFullURL", "warnBeforeQuitting", "websiteAppearance",
+        "allowAppleEventsJavaScript", "perfHidesSiteNames", "tabColors",
+        "autoHideToolbar", "revealToolbarAtOnce", "autoHideLittleWindowToolbar", "autoHidePeekToolbar", "peekClosesOnBack", "commandBarSiteColor", "liquidGlassCommandBar", "sidebarSide", "edgeToEdgeRoundedCorners", "pageMargin", "darkenWebsites", "translucentSidebar", "sidebarFollowsPage", "liquidGlassSidebarControls", "glassStyle", "selectedTabGlow", "sidebarGlassActiveOnly", "sidebarGlassMonochromeTint", "sidebarGlassOpacity", "floatingSidebarOutline", "nowPlayingTint", "nowPlayingStyle", "sidebarPlayer", "commandBarRecentRows", "commandBarRows",
+        "sidebarDensity", "tabHeight", "tabTextSize", "cornerRoundness", "showSpaceHeader", "folderCards", "siteIconsOnFolders", "moreFolderIcons", "groupCommandClickedLinks", "switchTabsFromBehind", "recentTabsInCurrentSpace", "tabSwitcherRingsAcrossSpaces", "fadeUnloadedPinnedTabs", "fadeUnloadedTodayTabs", "fadeUnloadedFavorites", "resetPinnedTabsOnLaunch", "loadPinnedTabsOnLaunch", "renamedPinnedTabsShowPage", "newFoldersAtTop", "suggestionsUnderToolbarAddress", "showReaderButton", "showLoadedTabsInClosedFolders", "swipeBetweenSpaces", "autoPictureInPictureOnSpaceSwitch", "narrowSidebar", "favoritesPerRow", "stretchLastFavoritesRow", "revealHiddenSidebarAtOnce", "tabHoverCard",
+        "sidePanelHeaderAbove", "extensionPopupsAttachedToIcon", "appLinks", "libraryClickBesideCloses", "optionShiftClickOpensTabInGroup", "linksStayInPinnedFolders", "newTabOpens",
+        "readerFont", "readerTextSize", "readerWidth", "readerTheme",
+    ]
+
+    /// Lists, folders, sites and one-time marks: never in a report. Sharing itself is always on
+    /// when a report goes out. A feature Arc never had is reported like any other switch (Victor, 1 Dec 2026), so
+    /// its use shows and an unused one can be cleaned up.
+    static let unreportedSettings: Set<String> = [
+        "developerHosts", "disabledDefaultDeveloperHosts", "ignoreCacheHosts", "autoPictureInPictureSites", "keepActiveSites", "linkRoutes", "mediaFolders", "mediaHidden",
+        "downloadLocations", "newDocumentApps", "newTabPageAddress", "profileAutoArchive", "hasSeenImportPrompt", "introPlayed", "toolbarDefaultMigrated", "newTabButtonDefaultMigrated", "commandBarScopeMigrated", "splitStacksDefaultMigrated", "backgroundTabsBelowCurrentDefaultMigrated",
+        "littleWindowOnOptionCommandClickDefaultMigrated", "warnBeforeQuittingDefaultMigrated",
+        "autoArchiveDays", "askedToStar", "customBlocklists", "disabledCustomBlocklists", "strictListsVersion",
+        "recentGroupColors", "homeHiddenSites", "homePage", "memberName", "customSearchEngines",
+        "adaptiveDarkSites", "favoriteBadgeOffHosts", "lightWebsites", "pausedFilterHosts", "personalBlockFilters",
+    ]
+
+    static func changedSettings(_ settings: AppSettings) -> [String: String] {
+        guard let now = scalars(settings), let defaults = scalars(AppSettings()) else { return [:] }
+        var out: [String: String] = [:]
+        for key in reportedSettings {
+            guard let value = now[key], value != defaults[key] else { continue }
+            out[key] = value
+        }
+        return out
+    }
+
+    /// The settings file's top-level values that are a switch, a choice or a number, as text.
+    private static func scalars(_ settings: AppSettings) -> [String: String]? {
+        guard let data = try? JSONEncoder().encode(settings),
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
+        var out: [String: String] = [:]
+        for (key, value) in json {
+            if let n = value as? NSNumber {
+                out[key] = CFGetTypeID(n) == CFBooleanGetTypeID() ? (n.boolValue ? "true" : "false") : n.stringValue
+            } else if let s = value as? String, s.count <= 40, !s.contains("/"), !s.contains(".") {
+                out[key] = s
+            }
+        }
+        // Where links from other apps open is written as an object, as it can hold a space's id: only its kind goes.
+        out["defaultLinkDestination"] = switch settings.defaultLinkDestination {
+        case .mostRecentSpace: "mostRecentSpace"
+        case .space: "space"
+        case .littleWindow: "littleWindow"
+        }
+        return out
+    }
+}
+
 struct SharingTests {
     // MARK: - Who may report
 
@@ -25,240 +90,32 @@ struct SharingTests {
         #expect(Sharing.mayReport(hasUpdateFeed: c.feed, testDataFolder: c.dataDir, bundleID: c.bundle, endpointOverride: c.override) == c.may)
     }
 
-    @Test func endpointsLiveOnCrabrowserApp() {
-        #expect(Sharing.statsURL(base: nil).absoluteString == "https://crabrowser.app/api/stats")
+    @Test func existingCrashReportingEligibilityIsPreserved() {
+        #expect(!Sharing.mayReport(hasUpdateFeed: true, testDataFolder: false, bundleID: "browser.cra.orevx", endpointOverride: false))
         #expect(Sharing.crashURL(base: nil).absoluteString == "https://crabrowser.app/api/crash")
-        #expect(Sharing.statsURL(base: "http://127.0.0.1:9999").absoluteString == "http://127.0.0.1:9999/api/stats")
-        #expect(Sharing.crashURL(base: "http://127.0.0.1:9999/").absoluteString == "http://127.0.0.1:9999/api/crash")
+        #expect(Sharing.crashURL(base: "http://localhost/").absoluteString == "http://localhost/api/crash")
     }
 
-    // MARK: - Settings
-
-    @Test func nothingIsSharedUntilTheUserSaysSo() throws {
-        #expect(AppSettings().shareUsageStats == false)
+    @Test func upgradeKeepsTheEffectiveCrashPreferenceAndDropsUsageSettings() throws {
+        let old = Data(#"{"sendAnonymousData":false,"shareUsageStats":true,"askedToShare":true,"crashReports":"send"}"#.utf8)
+        let settings = try JSONDecoder().decode(AppSettings.self, from: old)
+        #expect(settings.crashReports == .never)
+        #expect(settings.applyingSynced(AppSettings()).crashReports == .never)
+        let saved = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(settings)) as? [String: Any])
+        for key in ["sendAnonymousData", "shareUsageStats", "askedToShare"] { #expect(saved[key] == nil) }
+        let enabled = Data(#"{"sendAnonymousData":true,"crashReports":"send"}"#.utf8)
+        let restored = try JSONDecoder().decode(AppSettings.self, from: enabled)
+        #expect(restored.crashReports == .send)
+        #expect(restored.forSync().crashReports == .ask)
         #expect(AppSettings().crashReports == .ask)
-        let old = try JSONDecoder().decode(AppSettings.self, from: Data("{}".utf8))
-        #expect(old.shareUsageStats == false)
-        #expect(old.crashReports == .ask)
-        let unknown = try JSONDecoder().decode(AppSettings.self, from: Data(#"{"crashReports":"sometimes"}"#.utf8))
-        #expect(unknown.crashReports == .ask)
     }
 
-    @Test func eachMacMakesItsOwnChoice() {
-        var mine = AppSettings()
-        mine.shareUsageStats = true
-        mine.crashReports = .send
-        var other = AppSettings()
-        other.crashReports = .never
-        #expect(mine.forSync().shareUsageStats == false)
-        #expect(mine.forSync().crashReports == .ask)
-        let merged = mine.applyingSynced(other)
-        #expect(merged.shareUsageStats == true)
-        #expect(merged.crashReports == .send)
-    }
-
-    @Test func onboardingSharesBothOrNeither() {
-        var s = AppSettings()
-        s.setSharesToImproveCra(true)
-        #expect(s.sharesToImproveCra)
-        #expect(s.shareUsageStats && s.crashReports == .send)
-        s.setSharesToImproveCra(false)
-        #expect(!s.sharesToImproveCra)
-        #expect(!s.shareUsageStats && s.crashReports == .ask)
-        // Never asking stays never when the onboarding row is left off.
-        s.crashReports = .never
-        s.setSharesToImproveCra(false)
-        #expect(s.crashReports == .never)
-    }
-
-    /// The sidebar's "Help improve Cra" card: on the released app, after onboarding, until the Mac
-    /// has answered. People who updated from before 0.1.39 never saw onboarding's row.
-    @Test func theSharingCardAsksUntilAnswered() throws {
-        var s = AppSettings()
-        #expect(SharingPrompt.shows(s, mayReport: true, onboarding: false))
-        #expect(!SharingPrompt.shows(s, mayReport: false, onboarding: false), "dev builds and test copies don't ask")
-        #expect(!SharingPrompt.shows(s, mayReport: true, onboarding: true), "onboarding asks itself")
-        s.shareUsageStats = true
-        #expect(!SharingPrompt.shows(s, mayReport: true, onboarding: false), "already sharing")
-        s = AppSettings()
-        s.askedToShare = true
-        #expect(!SharingPrompt.shows(s, mayReport: true, onboarding: false), "answered")
-        let old = try JSONDecoder().decode(AppSettings.self, from: Data("{}".utf8))
-        #expect(!old.askedToShare, "settings from before the card haven't answered it")
-    }
-
-    @Test func answeringTheCardIsFinal() {
-        var yes = AppSettings()
-        yes.answerSharingPrompt(share: true)
-        #expect(yes.shareUsageStats && yes.askedToShare)
-        #expect(yes.crashReports == .ask, "the card is about usage stats; crash reports still ask")
-        var no = AppSettings()
-        no.answerSharingPrompt(share: false)
-        #expect(!no.shareUsageStats && no.askedToShare)
-    }
-
-    @Test func eachMacAnswersTheCardItself() {
-        var mine = AppSettings()
-        mine.askedToShare = true
-        #expect(mine.forSync().askedToShare == false)
-        #expect(mine.applyingSynced(AppSettings()).askedToShare == true)
-        #expect(AppSettings().applyingSynced(mine).askedToShare == false)
-    }
-
-    /// sharing.json loads as recorded, and a missing or empty one means nothing was sent yet.
-    @Test func sharingFileLoadsAsRecorded() throws {
-        let (loaded, recorded) = try ModelFixtureTests.load("sharing.json", as: SharingState.self)
-        #expect(loaded == recorded)
-        #expect(loaded.statsSentAt == ISO8601DateFormatter().date(from: "2026-11-09T08:30:00Z"))
-        #expect(try ModelFixtureTests.roundTrips(loaded))
-        #expect(try ModelFixtureTests.decoder.decode(SharingState.self, from: Data("{}".utf8)) == SharingState())
-    }
-
-    // MARK: - Install count
-
-    /// Every released Cra checks in once a day with its install id, so crabrowser.app counts each
-    /// Mac once: exact daily, weekly and monthly users. The usage stats and crash report settings
-    /// leave it alone; "Send anonymous data to Cra" (below) stops it.
-    @Test func checkInGoesToCrabrowserApp() {
-        #expect(Sharing.checkInURL(base: nil).absoluteString == "https://crabrowser.app/api/checkin")
-        #expect(Sharing.checkInURL(base: "http://127.0.0.1:9999").absoluteString == "http://127.0.0.1:9999/api/checkin")
-    }
-
-    @Test func theInstallIDIsMadeOnceAndKept() {
-        let first = UUID(uuidString: "11111111-1111-4111-8111-111111111111")!
-        let second = UUID(uuidString: "22222222-2222-4222-8222-222222222222")!
-        var state = SharingState()
-        #expect(InstallCheckIn.installID(in: &state, make: { first }) == first.uuidString)
-        #expect(InstallCheckIn.installID(in: &state, make: { second }) == first.uuidString)
-        #expect(state.installID == first.uuidString)
-    }
-
-    /// The id lives in sharing.json beside the stats' date, and a file from before it loads with none.
-    @Test func theInstallIDIsKeptInSharingJSON() throws {
-        let state = SharingState(statsSentAt: nil, crashesSeenUntil: nil,
-                                 installID: "11111111-1111-4111-8111-111111111111", checkInSentAt: Date(timeIntervalSince1970: 86400))
-        #expect(try ModelFixtureTests.roundTrips(state))
-        let old = try ModelFixtureTests.decoder.decode(SharingState.self, from: Data(#"{"statsSentAt": "2026-11-09T08:30:00Z"}"#.utf8))
-        #expect(old.installID == nil)
-        #expect(old.checkInSentAt == nil)
-    }
-
-    /// The id, the version and the chip: nothing about the Mac, its user or how Cra is used.
-    @Test func aCheckInHoldsOnlyTheIDVersionAndChip() throws {
-        let checkIn = InstallCheckIn(id: "11111111-1111-4111-8111-111111111111", version: "0.1.49", arch: "arm64")
-        let json = try #require(JSONSerialization.jsonObject(with: checkIn.json()) as? [String: String])
-        #expect(json == ["id": "11111111-1111-4111-8111-111111111111", "version": "0.1.49", "arch": "arm64"])
-    }
-
-    // MARK: - The one switch (Discussion #1282)
-
-    /// Settings ▸ Privacy ▸ "Send anonymous data to Cra": on by default, so a settings.json from
-    /// before the switch keeps checking in, and off when the user says so.
-    @Test(.bug("https://github.com/crabrowser/cra/discussions/1282"))
-    func sendingIsOnUntilTurnedOff() throws {
-        #expect(AppSettings().sendAnonymousData == true)
-        let old = try JSONDecoder().decode(AppSettings.self, from: Data("{}".utf8))
-        #expect(old.sendAnonymousData == true)
-        let off = try JSONDecoder().decode(AppSettings.self, from: Data(#"{"sendAnonymousData":false}"#.utf8))
-        #expect(off.sendAnonymousData == false)
-    }
-
-    /// Off sends nothing Cra itself sends: no check-in, no usage stats even if they were turned
-    /// on, and no crash report, not even the dialog. The other settings keep their values, so
-    /// turning it back on restores them.
-    @Test(.bug("https://github.com/crabrowser/cra/discussions/1282"))
-    func offSendsNothing() {
-        var s = AppSettings()
-        s.shareUsageStats = true
-        s.crashReports = .send
-        #expect(s.sendsCheckIn && s.sendsUsageStats && s.crashReportsInEffect == .send)
-        s.sendAnonymousData = false
-        #expect(s.sendsCheckIn == false)
-        #expect(s.sendsUsageStats == false)
-        #expect(s.crashReportsInEffect == .never)
-        #expect(s.shareUsageStats == true && s.crashReports == .send)
-        s.crashReports = .ask
-        #expect(s.crashReportsInEffect == .never)
-        s.sendAnonymousData = true
-        #expect(s.crashReportsInEffect == .ask)
-    }
-
-    /// On with the defaults is the check-in alone: usage stats stay opt-in and crash reports ask.
-    @Test func onByDefaultIsTheCheckInAlone() {
-        let s = AppSettings()
-        #expect(s.sendsCheckIn)
-        #expect(s.sendsUsageStats == false)
-        #expect(s.crashReportsInEffect == .ask)
-    }
-
-    /// Off answers the sidebar's "Help improve Cra" card for good: it never asks a Mac that said no.
-    @Test(.bug("https://github.com/crabrowser/cra/discussions/1282"))
-    func offNeverShowsTheSharingCard() {
-        var s = AppSettings()
-        #expect(SharingPrompt.shows(s, mayReport: true, onboarding: false))
-        s.sendAnonymousData = false
-        #expect(SharingPrompt.shows(s, mayReport: true, onboarding: false) == false)
-    }
-
-    /// Onboarding's "Help improve Cra" row is a yes to sending: ticked, it turns the switch back on.
-    @Test func onboardingsYesTurnsSendingOn() {
-        var s = AppSettings()
-        s.sendAnonymousData = false
-        #expect(s.sharesToImproveCra == false)
-        s.setSharesToImproveCra(true)
-        #expect(s.sendAnonymousData && s.sharesToImproveCra)
-        s.setSharesToImproveCra(false)
-        #expect(s.sendAnonymousData, "unticking stops stats and automatic crash reports, not the count")
-    }
-
-    /// Each Mac's own consent, as the usage stats: off on one Mac leaves the others sending, and
-    /// another Mac's settings never turn this one's back on.
-    @Test(.bug("https://github.com/crabrowser/cra/discussions/1282"))
-    func eachMacDecidesWhetherItSends() {
-        var mine = AppSettings()
-        mine.sendAnonymousData = false
-        #expect(mine.forSync().sendAnonymousData == true)
-        #expect(mine.applyingSynced(AppSettings()).sendAnonymousData == false)
-        var other = AppSettings()
-        other.sendAnonymousData = false
-        #expect(AppSettings().applyingSynced(other).sendAnonymousData == true)
-    }
-
-    /// The switch is consent, not a feature: a usage report never carries it.
-    @Test func theSwitchIsNeverReported() {
-        #expect(UsageStats.unreportedSettings.contains("sendAnonymousData"))
-        var s = AppSettings()
-        s.sendAnonymousData = false
-        #expect(UsageStats.changedSettings(s)["sendAnonymousData"] == nil)
-    }
-
-    @Test(arguments: days)
-    func aMacChecksInOnceADay(lastSent: Double?, now: Double, due: Bool) {
-        #expect(InstallCheckIn.isDue(lastSent: lastSent.map { Date(timeIntervalSince1970: $0) }, now: Date(timeIntervalSince1970: now)) == due)
-    }
-
-    // MARK: - Usage stats
-
-    /// One report per UTC day, so a day's reports count that day's users, per version.
-    static let days: [(Double?, Double, Bool)] = [
-        (nil, 0, true),
-        (10, 86399, false),          // later the same UTC day
-        (86399, 86400, true),        // a second later, but the next UTC day
-        (0, 3 * 86400 + 5, true),
-        (10 * 86400, 0, true),       // the clock went back: report rather than wait days
-    ]
-
-    @Test(arguments: days)
-    func statsGoOutOnceADay(lastSent: Double?, now: Double, due: Bool) {
-        #expect(UsageStats.isDue(lastSent: lastSent.map { Date(timeIntervalSince1970: $0) }, now: Date(timeIntervalSince1970: now)) == due)
-    }
-
-    static let buckets: [(Int, String)] = [(0, "0"), (1, "1"), (3, "2–3"), (5, "4–5"), (10, "6–10"), (20, "11–20"),
-                                           (50, "21–50"), (100, "51–100"), (101, "101+"), (5000, "101+")]
-
-    @Test(arguments: buckets)
-    func countsAreRanges(count: Int, bucket: String) {
-        #expect(UsageStats.bucket(count) == bucket)
+    @Test func oldInstallIdentifiersAreDiscarded() throws {
+        let old = Data(#"{"installID":"old","statsSentAt":10,"checkInSentAt":20,"crashesSeenUntil":30}"#.utf8)
+        let state = try JSONDecoder().decode(SharingState.self, from: old)
+        #expect(state.crashesSeenUntil == Date(timeIntervalSinceReferenceDate: 30))
+        let saved = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(state)) as? [String: Any])
+        #expect(Set(saved.keys) == ["crashesSeenUntil"])
     }
 
     @Test func everySettingIsSortedIntoReportedOrNot() throws {
@@ -319,25 +176,6 @@ struct SharingTests {
         // The default is a Little Window, so one in a picked space is the same kind and is not reported.
         s.defaultLinkDestination = .littleWindow(space: space)
         #expect(UsageStats.changedSettings(s)["defaultLinkDestination"] == nil)
-    }
-
-    @Test func aStatsReportHoldsRangesNotNumbersOrNames() throws {
-        var settings = AppSettings()
-        settings.httpsOnly = true
-        let id = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
-        let stats = UsageStats(id: id, version: "0.1.38", build: "202611100825",
-                               os: OperatingSystemVersion(majorVersion: 26, minorVersion: 7, patchVersion: 1),
-                               arch: "arm64", memoryBytes: 32 << 30, spaces: 4, profiles: 2, tabs: 37, extensions: 0,
-                               settings: settings)
-        let json = try #require(try JSONSerialization.jsonObject(with: stats.json()) as? [String: Any])
-        #expect(Set(json.keys) == ["id", "version", "build", "macOS", "arch", "memoryGB", "spaces", "profiles", "tabs", "extensions", "settings"])
-        #expect(json["id"] as? String == id.uuidString)
-        #expect(json["macOS"] as? String == "26.7")
-        #expect(json["memoryGB"] as? Int == 32)
-        #expect(json["spaces"] as? String == "4–5")
-        #expect(json["tabs"] as? String == "21–50")
-        #expect(json["extensions"] as? String == "0")
-        #expect(json["settings"] as? [String: String] == ["httpsOnly": "true"])
     }
 
     // MARK: - Crash reports

@@ -34,8 +34,5 @@ fetch_base() {
 mkdir -p "$DIR"
 if ! curl -fsSL --retry 2 --max-time 30 -o "$DIR/latest.xml" "$ROOT/current/$FEED" ||
    ! fetch_base "$DIR/latest.xml"; then
-  echo "Skipping delta from the previous New release ($FEED)" >&2
-fi
-if [ -n "${CRA_STABLE_FEED:-}" ] && ! fetch_base "$CRA_STABLE_FEED"; then
-  echo "Skipping delta from Stable ($FEED)" >&2
+  echo "Skipping delta from the previous release ($FEED)" >&2
 fi

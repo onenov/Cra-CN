@@ -35,8 +35,7 @@ built release app with a test profile. Note anything that fails in the release's
   Links' picture, Shortcuts' key caps and search ("command e"), Icon's preview beside its mark and background rows, over the ready-made row (each tile's blue ring on the one in use, none on a ready-made pick's mark and background), Profiles' list beside its cards. Switching tabs is
   instant: nothing fades or resizes. The first tab: the default-browser banner (only while Cra isn't the default), the member card (your macOS
   name, its colour and nickname, EARLY '26, a months stamp after a month), Share / Save / Copy under it (the saved PNG is the card at 2x),
-  and Share Cra: the sheet's COPY LINK puts the tagged crabrowser.app/move-from-arc link on the clipboard and Share… offers Messages and Mail
-  (Cra ▸ Share Cra and the command bar's Share Cra open the same sheet on the browser window). (The scenario checks the
+  and sync and data controls on the right. (The scenario checks the
   size, the tab order and the first tab; this is how it looks.)
 - **Displays:** On a Mac with two displays of different scale (a 2x and a 1x), drag the window from one display to the other and
   back, several times, by the strip above the toolbar, by the toolbar's URL and by the sidebar's top next to the traffic lights:
@@ -702,10 +701,8 @@ built release app with a test profile. Note anything that fails in the release's
   allstate.com show their pages. They stayed white while a blocked request was cancelled instead of
   failed: Adobe Target hides the page until its request ends. (The scenario checks the failure and
   that the blocked host is never asked; this needs the real sites.)
-- **Install count:** within an hour of the release going live, Phantom's "Cra installs" site
-  (phantom.kildahl.dk) shows check-ins from the new version under Version, and from Intel too under
-  Chip once Intel Macs have updated. None means released copies aren't checking in (docs/sharing.md,
-  "Install count"); the `install-checkin` scenario only proves a test copy does.
+- **Maintenance update:** both CPU feeds list the same version and each legacy Stable URL
+  returns the same bytes as its current feed.
 
 - **#2071, an installed site's notifications:** on a signed release build, install a site that notifies (File ▸ Install
   Page as App… on app.fastmail.com, or Slack), open it from Applications ▸ Cra Apps and allow notifications in its

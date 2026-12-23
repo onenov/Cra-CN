@@ -2,9 +2,7 @@
 # Prints the download counts of a release's update feeds (appcast*.xml), one tab-separated line each:
 #   <recorded at, UTC>  <release tag>  <asset>  <download count>
 #   scripts/feed-counts.sh v0.1.49
-# GitHub starts an asset's count over when the asset is replaced, and scripts/promote.sh replaces the feeds on the
-# latest release, so it appends these lines to scripts/feed-counts.tsv first: each feed download is one update
-# check, and the daily-users estimate (docs/release.md, "Channels") adds the recorded counts back.
+# GitHub resets the count when a release asset is replaced.
 set -euo pipefail
 TAG="${1:?usage: scripts/feed-counts.sh <release tag>}"
 REPO="${CRA_REPO:-crabrowser/cra}"

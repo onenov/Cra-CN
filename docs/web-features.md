@@ -56,8 +56,6 @@ installed web apps only, no UI).
   locked), on a copy of the release's own build (this Mac's CPU), in the background while Apple notarizes. One failure
   stops the release. The result goes into the release as `web-features-arm64.txt`.
   `CRA_SKIP_WEB_FEATURES="<why>"` releases without it; the notes say why.
-- **Stable** (`scripts/promote.sh`): only a release whose `web-features-arm64.txt` says `result: passed`.
-  `CRA_PROMOTE_UNTESTED="<why>"` for a release from before the check.
 - **Nightly**: every scenario, these among them, the screen ones too.
 
 `scripts/scenario.sh web-features` runs the scenarios that need no screen six at a time (`CRA_LANES`), at most three

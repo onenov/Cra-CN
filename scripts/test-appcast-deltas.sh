@@ -45,16 +45,18 @@ OUT_FULL="$DIR/out-full"
 mkdir -p "$OUT_FULL"
 ditto -c -k --keepParent "$NEW_APP" "$OUT_FULL/Cra.zip"
 unset CRA_DELTA_PREV_APPS
-CRA_STABLE_VERSION=0.2.0 scripts/appcast.sh "$OUT_FULL/Cra.zip" "$NEW_APP" >/dev/null
+scripts/appcast.sh "$OUT_FULL/Cra.zip" "$NEW_APP" >/dev/null
 ! grep -q "<sparkle:deltas>" "$OUT_FULL/appcast.xml" || { echo "FAIL: unexpected <sparkle:deltas> when disabled" >&2; exit 1; }
 grep -q 'url="https://example.test/releases/v0.2.0/Cra.zip"' "$OUT_FULL/appcast.xml" || { echo "FAIL: missing full enclosure" >&2; exit 1; }
+[ "$(xmllint --xpath 'count(/rss/channel/item)' "$OUT_FULL/appcast.xml")" = 1 ]
+[ ! -e "$OUT_FULL/appcast-stable.xml" ]
 echo "ok: full-update feed without CRA_DELTA_PREV_APPS"
 
 # 2. Deltas enabled with spaces in previous app path (plus a duplicate build that should be skipped).
 OUT_DELTA="$DIR/out-delta"
 mkdir -p "$OUT_DELTA"
 ditto -c -k --keepParent "$NEW_APP" "$OUT_DELTA/Cra.zip"
-CRA_STABLE_VERSION=0.2.0 CRA_DELTA_PREV_APPS="$(printf '%s\n%s\n' "$OLD_APP" "$NEW_APP")" \
+CRA_DELTA_PREV_APPS="$(printf '%s\n%s\n' "$OLD_APP" "$NEW_APP")" \
   scripts/appcast.sh "$OUT_DELTA/Cra.zip" "$NEW_APP" >/dev/null
 
 DELTA_FILE="$OUT_DELTA/Cra-from-202612010001.delta"
@@ -70,39 +72,38 @@ vendor/sparkle/bin/BinaryDelta apply "$OLD_APP" "$APPLIED" "$DELTA_FILE"
 cmp -s "$NEW_APP/Contents/Resources/payload.txt" "$APPLIED/Contents/Resources/payload.txt" || { echo "FAIL: applied delta payload mismatch" >&2; exit 1; }
 echo "ok: delta generated, signed, listed in appcast.xml, and applied cleanly (with spaces in path)"
 
-# Exercise the release path with a local stand-in for GitHub. Both channels point to the same base.
+# Exercise the release path with a local stand-in for the NAS.
 mkdir -p "$DIR/bin" "$DIR/archive"
 ditto "$OLD_APP" "$DIR/archive/Cra.app"
 ditto -c -k --keepParent "$DIR/archive/Cra.app" "$DIR/archive/Cra.zip"
-# The base's feed names the repo's old owner, as every feed from before the move to the crabrowser org does.
-CRA_UPDATE_URL=https://github.com/VictorKildahl/cra/releases/download/v0.1.9/Cra.zip \
-  CRA_STABLE_VERSION=0.1.9 scripts/appcast.sh "$DIR/archive/Cra.zip" "$DIR/archive/Cra.app" >/dev/null
+CRA_UPDATE_URL=https://io.orevx.com/update/Browser/Cra/0.1.9/Cra.zip \
+  scripts/appcast.sh "$DIR/archive/Cra.zip" "$DIR/archive/Cra.app" >/dev/null
 cat > "$DIR/bin/curl" <<'STUB'
 #!/bin/bash
 set -eu
 while [ "$1" != -o ]; do shift; done
 case "$3" in
-  */latest/download/appcast.xml) cp "$ARCHIVE/appcast.xml" "$2" ;;
-  */download/v0.1.9/Cra.zip) cp "$ARCHIVE/Cra.zip" "$2" ;;
+  */Cra/current/appcast.xml) cp "$ARCHIVE/appcast.xml" "$2" ;;
+  */Cra/0.1.9/Cra.zip) cp "$ARCHIVE/Cra.zip" "$2" ;;
   *) exit 1 ;;
 esac
 STUB
 chmod +x "$DIR/bin/curl"
 bases() {
-  PATH="$DIR/bin:$PATH" ARCHIVE="$DIR/archive" CRA_VERSION=0.2.0 CRA_STABLE_FEED="$DIR/archive/appcast.xml" \
+  PATH="$DIR/bin:$PATH" ARCHIVE="$DIR/archive" CRA_VERSION=0.2.0 \
     scripts/delta-bases.sh "$1" ""
 }
 BASES="$(bases "$DIR/bases")"
 [ "$BASES" = "$DIR/bases/0.1.9/Cra.app" ] && [ -d "$BASES" ] || { echo "FAIL: verified bases" >&2; exit 1; }
-grep -q 'sparkle:deltaFrom="202612010001"' "$OUT_DELTA/appcast-stable.xml"
+[ ! -e "$OUT_DELTA/appcast-stable.xml" ]
 printf 'tampered' >> "$DIR/archive/Cra.zip"
 [ -z "$(bases "$DIR/bad" 2>/dev/null)" ] || { echo "FAIL: corrupt archive accepted" >&2; exit 1; }
-echo "ok: New and Stable deduplicated, invalid signature rejected"
+echo "ok: single previous release verified, invalid signature rejected"
 
 # An oversized patch must not reach the feed or the release assets.
 mkdir "$DIR/tiny"
 printf x > "$DIR/tiny/Cra.zip"
-CRA_STABLE_VERSION=0.2.0 CRA_DELTA_PREV_APPS="$OLD_APP" scripts/appcast.sh "$DIR/tiny/Cra.zip" "$NEW_APP" >/dev/null
+CRA_DELTA_PREV_APPS="$OLD_APP" scripts/appcast.sh "$DIR/tiny/Cra.zip" "$NEW_APP" >/dev/null
 [ ! -e "$DIR/tiny/Cra-from-202612010001.delta" ]
 if grep -q 'deltaFrom' "$DIR/tiny/appcast.xml"; then exit 1; fi
 echo "ok: oversized patch skipped"
@@ -112,7 +113,7 @@ printf 'int main(void) { return 0; }\n' | cc -arch x86_64 -x c - -o "$STUB_BIN"
 make_stub_app "$DIR/intel-old/Cra.app" "0.1.9" "202612010001" "old-content"
 make_stub_app "$DIR/intel/Cra.app" "0.2.0" "202612050002" "new-content"
 ditto -c -k --keepParent "$DIR/intel/Cra.app" "$DIR/intel/Cra-Intel.zip"
-CRA_UPDATE_URL=https://example.test/releases/v0.2.0/Cra-Intel.zip CRA_STABLE_VERSION=0.2.0 \
+CRA_UPDATE_URL=https://example.test/releases/v0.2.0/Cra-Intel.zip \
   CRA_DELTA_PREV_APPS="$(printf '%s\n%s\n' "$OLD_APP" "$DIR/intel-old/Cra.app")" \
   scripts/appcast.sh "$DIR/intel/Cra-Intel.zip" "$DIR/intel/Cra.app" >/dev/null
 grep -q 'Cra-Intel-from-202612010001.delta' "$DIR/intel/appcast-intel.xml"

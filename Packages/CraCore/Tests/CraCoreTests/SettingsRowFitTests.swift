@@ -27,9 +27,9 @@ struct SettingsRowFitTests {
 
     /// A row without a picture has the room the picture took, so its description stops at one line.
     @Test func aRowWithoutAPictureTakesOneLine() {
-        let rows = [row("Send anonymous data to Cra", picture: nil, text: 62, lines: 3, control: 22),
+        let rows = [row("Clear browsing data", picture: nil, text: 62, lines: 3, control: 22),
                     row("Blocking", picture: nil, text: 200, lines: 1, control: 200)]
-        #expect(SettingsRowFit.problems(in: rows) == ["Send anonymous data to Cra: 3 lines of text, at most 1"])
+        #expect(SettingsRowFit.problems(in: rows) == ["Clear browsing data: 3 lines of text, at most 1"])
     }
 
     /// Half a point over is rounding; two points over is room left over.

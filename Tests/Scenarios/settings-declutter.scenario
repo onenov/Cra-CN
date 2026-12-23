@@ -91,11 +91,17 @@ wait 1
 cra://debug?settingsRows=newtabs&find=New tabs at the top|New Tab button above tabs|Open background tabs below the current tab
 expect-log settings rows newtabs: New tabs at the top=shown, New Tab button above tabs=shown, Open background tabs below the current tab=shown$
 
+# Removing anonymous reporting leaves clearing data and crash reports available.
+cra://debug?settingsPane=privacy
+wait 1
+cra://debug?settingsRows=data&find=Clear browsing data|Send anonymous data to Cra|Share anonymous usage stats|Crash reports
+expect-log settings rows data: Clear browsing data=shown, Send anonymous data to Cra=hidden, Share anonymous usage stats=hidden, Crash reports=shown$
+
 # System: About holds updates and the rest of Cra opening and quitting; Environment the page engines past General's, and memory.
 cra://debug?settingsPane=system/about
 wait 1
 cra://debug?settingsRows=about&find=Automatically update Cra|Update channel|Dock|Default browser|Restore windows from the last session|Warn before quitting|Keep Cra in the menu bar
-expect-log settings rows about: Automatically update Cra=shown, Update channel=shown, Dock=shown, Default browser=hidden, Restore windows from the last session=hidden, Warn before quitting=shown, Keep Cra in the menu bar=shown$
+expect-log settings rows about: Automatically update Cra=shown, Update channel=hidden, Dock=shown, Default browser=hidden, Restore windows from the last session=hidden, Warn before quitting=shown, Keep Cra in the menu bar=shown$
 cra://debug?settingsPane=system/environment
 wait 1
 cra://debug?settingsRows=environment&find=Engine|Chrome extensions and DevTools|Sites with their own engine|Free memory from unused tabs|Power saving mode

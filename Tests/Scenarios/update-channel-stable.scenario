@@ -1,7 +1,4 @@
-# Update channels (GitHub #476): a Mac on Stable reads Stable's feed (appcast-stable.xml beside the build's own),
-# and while Stable is older than the Mac's build, Settings ▸ System ▸ About offers Stable's disk image, since Sparkle never
-# installs an older version. The feeds are scripts/appcast-feeds.py's from Tests/Fixtures/Appcast.
-# The channel comes as an argument, so the test never writes the real Cra's settings, and Sparkle doesn't check.
+# An old Stable preference must no longer expose a channel picker or a downgrade.
 budget rss=600 stalls50=10
 env CRA_UPDATE_FEED=${ORIGIN}/updates/appcast.xml
 arg -updateChannel
@@ -14,4 +11,7 @@ cra://action/settings
 wait 1
 cra://debug?settingsPane=system/about
 wait 2
-expect-log stable release 0\.1\.43, older than this build: yes
+cra://debug?settingsRows=updates&find=Automatically update Cra|Update channel
+expect-log settings rows updates: Automatically update Cra=shown, Update channel=hidden$
+reject-log GET /updates/appcast-stable
+reject-log stable release

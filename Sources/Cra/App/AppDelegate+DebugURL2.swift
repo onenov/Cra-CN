@@ -212,13 +212,6 @@ extension AppDelegate {
             CraLog.note("library back arrow: \(pressed ? "pressed" : "no library")")
             return true
         }
-        // libraryGift=1: the Library rail's gift button, as its click sends it; cra.log says its glyph, tip and
-        // place beside the back arrow, and "share cra sheet:" whether the sheet opened on the window.
-        if dict["libraryGift"] != nil {
-            let readout = (main.shell.sidebarHost as? SidebarView)?.debugLibraryGift()
-            CraLog.note("library gift: \(readout.map { "pressed \($0)" } ?? "no library")")
-            return true
-        }
         // libraryRestore=<text in its address>: Library ▸ Archived Tabs' row for that page, its Restore pressed as the
         // button's click sends it; cra.log says "pressed", "no row" or "no library".
         if let text = dict["libraryRestore"] {
@@ -536,14 +529,6 @@ extension AppDelegate {
             CraLog.note("settings height \(Int(w.frame.height))")
             return true
         }
-        // shareCra=1: Settings' first tab with its Share Cra with a Friend sheet up, as the card's button opens it;
-        // shareTicket=<label>: how many lines that sheet's ticket shows of the message and the link, and which are cut.
-        if dict["shareCra"] != nil {
-            showSettingsWindow(on: SettingsPlace(.sync))
-            settingsController?.showShareCra()
-            return true
-        }
-        if let label = dict["shareTicket"] { CraLog.note(ShareCraSheet.readout(label)); return true }
         // memberCardHover=<x>,<y>|off: the pointer on the first tab's member card at that point (its flat 240 × 360
         // points) or gone; memberCard=<label>: what the card turned to, and the share pictures drawn since the last
         // readout, "member card <label>: yaw=… pitch=… … pictures=<n>". memberCardPoint=<x>,<y>: "member card point:

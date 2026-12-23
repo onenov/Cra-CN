@@ -85,8 +85,6 @@ final class SettingsNavigation {
 
     /// The action Shortcuts opens on: Use Both's toast's "Edit the shortcut" (#374).
     var shortcut: String?
-    /// The first tab's Share Cra with a Friend sheet is up.
-    var sharing = false
     var quickActions = false
 
     // Search (Discussion #1089, not in Arc): the field takes the tabs' place and the results the pane's.
@@ -150,11 +148,6 @@ final class SettingsWindowController: NSWindowController {
     func showShortcut(_ action: String) {
         nav.shortcut = action
         nav.show(.shortcuts)
-    }
-    /// The first tab with its Share Cra with a Friend sheet up, as the card's Share Cra button opens it.
-    func showShareCra() {
-        nav.show(.sync)
-        nav.sharing = true
     }
     /// "design/sidebar", or the tab alone for a tab with no pages.
     var debugPane: String { nav.place.name }
@@ -326,7 +319,7 @@ struct SettingsRoot: View {
         case .reports: PerformancePane(nav: nav, actions: actions)
         case nil:
             switch nav.tab {
-            case .sync: SyncPane(nav: nav, actions: actions)
+            case .sync: SyncPane(actions: actions)
             case .general: GeneralPage()
             case .profiles: ProfilesPane(nav: nav, actions: actions)
             case .shortcuts: ShortcutsPane(nav: nav, actions: actions)

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Cra publishes the same notes for both CPUs. Keep the version pinned even on Stable.
+/// Cra publishes the same notes for both CPUs. Pin them to the installed version.
 public enum UpdateChangelog {
     public static func url(version: String) -> URL? {
         guard version.range(of: #"^[0-9]+\.[0-9]+\.[0-9]+$"#, options: .regularExpression) != nil else { return nil }

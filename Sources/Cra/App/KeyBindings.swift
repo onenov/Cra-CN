@@ -469,10 +469,6 @@ extension KeyBindingRegistry {
             KeyAction(id: "settings", name: L10n.key("Settings…"), section: .app, shortcuts: [Shortcut(",", cmd)], triggers: ["preferences", "settings"]),
             KeyAction(id: "quickActions", name: L10n.key("Quick Actions…"), section: .none, shortcuts: [],
                       triggers: ["manage quick actions", "aliases", "url aliases"], symbol: "bolt.fill"),
-            // Arc's app menu: Share Arc, its "Share Arc with a friend" sheet (AppMenu, ShareCra).
-            KeyAction(id: "shareCra", name: ShareCra.menuTitle, section: .app, shortcuts: [],
-                      triggers: ["share cra", "invite", "invite a friend", "gift", "tell a friend", "refer a friend", "share with a friend"],
-                      symbol: "gift"),
             // Arc's app menu shows ⌘♡ beside it, a glyph no key types (see buildMenus).
             KeyAction(id: "setDefaultBrowser", name: L10n.key("Set as Default Browser"), section: .app, shortcuts: [], triggers: ["default browser"]),
             KeyAction(id: "importData", name: L10n.key("Import from Arc or Dia…"), section: .app, shortcuts: [], triggers: ["import", "arc", "dia"]),

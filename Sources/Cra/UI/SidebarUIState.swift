@@ -407,8 +407,6 @@ final class SidebarActions {
     var closeLibrary: () -> Void = {}
     /// A click on a Boost's row in Library ▸ Boosts.
     var openBoost: (Boost) -> Void = { _ in }
-    /// The Library's gift button: Share Cra with a Friend, as a sheet on this window.
-    var shareCra: () -> Void = {}
     var restoreArchived: (UUID) -> Void = { _ in }
     /// A click on a tab's row in Library ▸ Archived Tabs.
     var previewArchived: (ArchivedItem) -> Void = { _ in }

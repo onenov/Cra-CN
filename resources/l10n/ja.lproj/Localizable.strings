@@ -633,8 +633,6 @@
 "Block ads and trackers with an offline list." = "オフラインリストで広告とトラッカーをブロックします。";
 "Enable Anudeep’s Blacklist" = "Anudeep のブラックリストを有効にする";
 "Block additional advertising and tracking servers." = "追加の広告と追跡サーバをブロックします。";
-"Help improve Cra by sharing usage stats" = "使用統計を共有して Cra の改善に協力";
-"And crash reports. Never the sites you visit." = "クラッシュレポートも含まれます。訪問したサイトは含まれません。";
 "Unlock your data for import" = "インポートのためのデータのロックを解除";
 "Dia encrypts your spaces, tabs and passwords, so macOS will ask for your computer password." = "Diaはスペース、タブ、パスワードを暗号化するので macOSはコンピュータのパスワードを要求します。";
 "Some data is encrypted, so macOS will ask for your computer password once for each selected profile." = "一部のデータは暗号化されていますので、macOSは選択したプロファイルごとにコンピュータのパスワードを一度だけ入力してください。";
@@ -887,11 +885,6 @@
 "Full name" = "氏名";
 "Reset" = "リセット";
 "Use your macOS full name" = "macOSのフルネームを使う";
-"Share Cra with a Friend" = "友達にCraを共有";
-"Share Cra" = "株式Cra";
-"Cra is free and open source, and it grows by word of mouth. Know someone who’d like it? Send them the link." = "Craはフリーでオープンソースであり、口コミで広まっています。これを好む人がいるかもしれませんか？リンクを送ってください。";
-"Share Cra\nwith a friend" = "Cra を\n友達に紹介";
-"Thanks for sharing Cra!" = "Craを共有してくれてありがとう";
 "Checking…" = "確認中…";
 "Check Now" = "今すぐ確認";
 "No plugins installed." = "プラグインがインストールされていません。";
@@ -923,8 +916,6 @@
 "Advanced…" = "詳細…";
 "Allow Cra to Use Passkeys…" = "Craにパスキーの使用を許可…";
 "Open System Settings" = "システム設定を開く";
-"Show What’s Sent" = "送信内容を表示";
-"How Cra handles your data" = "Craがデータを扱う方法";
 "Crash reports" = "クラッシュレポート";
 "Ask each time" = "毎回聞く";
 "Send automatically" = "自動送信";
@@ -1131,7 +1122,6 @@
 "Move the Little Window’s or Peek’s page into the space its Open in button names." = "ミニウインドウまたはプレビューのページを「開く」ボタンに表示されたスペースに移動します。";
 "Close all Little Windows." = "すべてのミニウインドウを閉じます。";
 "Open Settings." = "設定を開きます。";
-"Copy or share a link that helps a friend move from Arc to Cra." = "友達が Arc から Cra に移行するためのリンクをコピーまたは共有します。";
 "Make Cra the default browser." = "Cra をデフォルトブラウザにします。";
 "Bring tabs, spaces and extensions over from Arc or Dia." = "Arc または Dia からタブ、スペース、拡張機能を読み込みます。";
 "Let Claude, Codex, Cursor or another AI agent on this Mac use Cra." = "この Mac の Claude、Codex、Cursor などの AI エージェントに Cra の使用を許可します。";
@@ -1175,9 +1165,6 @@
 "Choose the folder that holds the exported “Cra” folder, or that folder itself." = "エクスポートしたフォルダ “Cra” を含むフォルダまたはそのフォルダ自体を選択します。";
 "Cra %@" = "Cra %1$@";
 "Copy the Cra version" = "Craバージョンをコピー";
-"Update channel" = "アップデートチャンネル";
-"Stable is Cra %@. This Mac stays on Cra %@ until Stable passes it, or you can install Stable now." = "安定版は Cra %1$@ です。この Mac では、安定版が追い越すまで Cra %2$@ を使用します。今すぐ安定版をインストールすることもできます。";
-"Download Cra %@" = "Cra %1$@ をダウンロード";
 "Cra is in the Dock." = "Craはドックにいる";
 "In the Dock" = "イン・ザ・ドック";
 "Off while Cra stays in the menu bar, where ⌘Q leaves it." = "⌘Qを押してもCraがメニューバーに残る設定では無効です。";
@@ -1442,11 +1429,6 @@
 "Add to Split" = "スプリットに追加";
 "Layout" = "レイアウト";
 "Cra updated!" = "Cra 更新しました!";
-"Thanks! Usage stats are on" = "ありがとう利用統計がオン";
-"Share usage stats" = "使用統計を共有";
-"What’s sent" = "送信されるデータ";
-"Help improve Cra" = "Craの改善に寄与してください";
-"Anonymous, never the sites you visit" = "匿名で送信し、訪問したサイトを含めません";
 "Software Update" = "ソフトウェアアップデート";
 "Checking for updates…" = "更新をチェック中…";
 "Your browser is up to date" = "ブラウザが最新です";
@@ -2208,8 +2190,6 @@
 "Share this tab instead" = "代わりにこのタブを共有";
 "%@ passed over (%@)" = "%@ 件をスキップ（%@）";
 "%@ refused lately, asked again later" = "最近拒否された %@ 件は後で再試行";
-"New" = "最新版";
-"Stable" = "安定版";
 "An update is ready!" = "アップデートの準備ができました！";
 "New Cra Version Available" = "Cra の新しいバージョンがあります";
 "Click to restart" = "クリックして再起動";
@@ -2428,8 +2408,6 @@
 "Passkeys saved on this Mac" = "このMacに保存済みのパスキー";
 "Translate with Google" = "Google 翻訳を使う";
 "Clear browsing data" = "ブラウズデータをクリア";
-"Send anonymous data to Cra" = "匿名データを Cra に送信";
-"Share anonymous usage stats" = "匿名の使用統計を共有";
 "AdAway" = "AdAway";
 "Anudeep’s Blacklist" = "アヌディップのブラックリスト";
 "Use my filters" = "私のフィルタを使う";
@@ -2443,8 +2421,6 @@
 "Load pages over HTTPS, with a warning when a site can’t." = "HTTPSで読み込み、非対応のサイトでは警告します。";
 "Faster, but sends the page’s text to Google." = "高速ですが、ページのテキストをGoogleに送信します。";
 "Delete history, cookies and cache for this space’s profile." = "このスペースのプロファイルの履歴、Cookie、キャッシュを削除します。";
-"A daily anonymous count. Off, Cra sends nothing about itself." = "1日1回の匿名集計です。オフにするとCraの情報を送信しません。";
-"Daily rough counts and changed settings. Never sites or searches." = "毎日の概算と設定変更のみで、サイトや検索内容は含みません。";
 "What Cra was doing when it crashed, with nothing that identifies you." = "Craがクラッシュした時の動作を個人情報なしで記録します。";
 "Built in. Ad and tracker domains, in-app ads included." = "内蔵。アプリ内広告を含む広告・追跡ドメインをブロックします。";
 "Built in. Known advertising and tracking servers." = "内蔵。既知の広告・追跡サーバをブロックします。";
@@ -2474,7 +2450,6 @@
 "After" = "後";
 "When" = "タイミング";
 "Download updates in the background and install them on restart." = "バックグラウンドで更新をダウンロードし、再起動時にインストールします。";
-"New gets each version first. Stable gets it once it has held up." = "最新版ではすべての更新をすぐに受け取ります。安定版では安定性の確認後に受け取ります。";
 "A drag near the top of a page moves the window, as in Arc." = "Arcと同様、ページ上端付近をドラッグしてウインドウを移動できます。";
 "The top of the sidebar and the toolbar still move the window." = "サイドバー上部とツールバーでは引き続きウインドウを移動できます。";
 "Chrome extensions and DevTools in Chromium pages. Needs a restart." = "ChromiumページでChrome拡張機能と開発者ツールを使用します。再起動が必要です。";
