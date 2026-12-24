@@ -698,19 +698,19 @@ final class WebKitBrowser: CraBrowser, WKNavigationDelegate, WKUIDelegate, WKDow
 
     func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo,
                  completionHandler: @escaping @MainActor () -> Void) {
-        runAlert(message, frame: frame, buttons: ["OK"]) { _ in completionHandler() }
+        runAlert(message, frame: frame, buttons: [L10n.tr("OK")]) { _ in completionHandler() }
     }
 
     func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo,
                  completionHandler: @escaping @MainActor (Bool) -> Void) {
-        runAlert(message, frame: frame, buttons: ["OK", "Cancel"]) { completionHandler($0 == .alertFirstButtonReturn) }
+        runAlert(message, frame: frame, buttons: [L10n.tr("OK"), L10n.tr("Cancel")]) { completionHandler($0 == .alertFirstButtonReturn) }
     }
 
     func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?,
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping @MainActor (String?) -> Void) {
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))
         field.stringValue = defaultText ?? ""
-        runAlert(prompt, frame: frame, buttons: ["OK", "Cancel"], accessory: field) {
+        runAlert(prompt, frame: frame, buttons: [L10n.tr("OK"), L10n.tr("Cancel")], accessory: field) {
             completionHandler($0 == .alertFirstButtonReturn ? field.stringValue : nil)
         }
     }
@@ -719,7 +719,7 @@ final class WebKitBrowser: CraBrowser, WKNavigationDelegate, WKUIDelegate, WKDow
     private func runAlert(_ message: String, frame: WKFrameInfo, buttons: [String], accessory: NSView? = nil,
                           done: @escaping (NSApplication.ModalResponse) -> Void) {
         let alert = NSAlert()
-        alert.messageText = frame.securityOrigin.host.isEmpty ? "This page says" : "\(frame.securityOrigin.host) says"
+        alert.messageText = frame.securityOrigin.host.isEmpty ? L10n.tr("This page says") : L10n.tr("\(frame.securityOrigin.host) says")
         alert.informativeText = message
         for b in buttons { alert.addButton(withTitle: b) }
         alert.accessoryView = accessory

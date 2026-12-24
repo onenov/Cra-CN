@@ -60,6 +60,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     private var littleWindowArchiveCheck: ScheduledWork?
     /// The app in use before Cra came forward, which a Little Window opened from it goes back to (#430).
     private var frontmostApps = FrontmostAppHistory()
+    /// The apps behind `frontmostApps`' ids (#2570).
+    private var knownApps = FrontmostApps<NSRunningApplication>()
 
     /// Use Both's presses between OnPreKeyEvent and OnKeyEvent (#374).
     private var useBoth = UseBothPresses()
@@ -147,6 +149,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 if last { CraWindow.stayBehindWhileComingForward = false; self.pipActivationBehind = nil }
             }
         }
+        PictureInPictureChrome.shared.windowsTakeKeysAgain = { CraWindow.stayBehindWhileComingForward = false }
         // macOS calls a window visible as a swipe to its Space starts, when it is still off the displays: a slow swipe
         // can outlast the second look, so the windows look once more when the swipe has ended (#2394).
         PictureInPictureChrome.shared.spaceChanged = { [unowned self] in mainWindows.forEach { $0.comeHomeIfBackInSight() } }
@@ -154,6 +157,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         observeFrontmostApp()
         PerfEngine.install(app: self)
         CrashedPageView.install()
+        LiveCalendarClient.shared.windowSeen = { [weak self] in
+            self?.mainWindows.contains { $0.window?.occlusionState.contains(.visible) == true } ?? false
+        }
         // The same favorites can appear in several windows and spaces, including spaces with no grid on screen.
         LiveCalendarClient.shared.favoriteKeys = { [store] in
             guard store.settings.liveCalendar else { return [] }
@@ -305,22 +311,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         // Arc's Boosts: each page on a boosted site gets its boosts; an edit shows at once.
         BrowserManager.boostFor = { [store] url, engineTints in
             guard store.settings.boostsEnabled else { return nil }
-            let boosts = Boost.applying(to: url, from: BoostStore.shared.boosts)
-            guard !boosts.isEmpty else { return nil }
-            // One tint, as the stylesheet's filters were: the last boost's wins.
-            return (boosts.map { $0.stylesheet(engineTints: engineTints) }.joined(separator: "\n"),
-                    boosts.map(\.js).filter { !$0.isEmpty }.joined(separator: ";\n"),
-                    boosts.compactMap(\.tint?.engineString).last)
+            return Boost.onPage(at: url, from: BoostStore.shared.boosts, previewing: BoostStore.shared.previewing, engineTints: engineTints)
+        }
+        BrowserManager.boostSizeFor = { [store] url in
+            guard store.settings.boostsEnabled else { return nil }
+            return BoostZooms.size(of: Boost.showing(on: url, from: BoostStore.shared.boosts, previewing: BoostStore.shared.previewing))
         }
         // Capture Full Page in Safari's engine lays the stylesheet's filter over a WebKit PDF that left it out (#1857).
         WebKitBrowser.boostFilter = { [store] url in
             guard store.settings.boostsEnabled else { return nil }
             // The last boost with a filter wins, as its `html` rule does in the stylesheet.
-            return Boost.applying(to: url.absoluteString, from: BoostStore.shared.boosts).compactMap { $0.filterMatrix(engineTints: false) }.last
+            return Boost.showing(on: url.absoluteString, from: BoostStore.shared.boosts, previewing: BoostStore.shared.previewing)
+                .compactMap { $0.filterMatrix(engineTints: false) }.last
         }
-        BoostStore.changed = { [weak self] host in
-            for m in self?.mainWindows ?? [] { m.browsers.reapplyBoosts(host: host) }
-            for l in self?.littleWindows ?? [] { l.reapplyBoost(host: host) }
+        BoostStore.changed = { [weak self] host, scripts in
+            for m in self?.mainWindows ?? [] { m.browsers.reapplyBoosts(host: host, scripts: scripts) }
+            for l in self?.littleWindows ?? [] { l.reapplyBoost(host: host, scripts: scripts) }
         }
         // A window quit in full screen goes back there before it is on screen, as ⌘N's new window does (#1318). Shown
         // windowed first, it got a Space of its own on macOS 27 that the entry then left behind: a black "Cra" in Mission
@@ -398,6 +404,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 guard let self else { return }
                 // Saved page histories of tabs that are gone (PageHistory, #273).
                 PageHistoryStore.shared.prune(keeping: self.store.pageHistoriesKept)
+                // Icon files nothing shows any more, once the launch has settled.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+                    guard let refs = self?.store.faviconReferences() else { return }
+                    DispatchQueue.global(qos: .utility).async {
+                        FaviconCache.pruneDisk(keepingKeys: SidebarStore.faviconKeys(refs))
+                    }
+                }
                 self.store.attributeHistoryProfiles()
                 self.composition.sync.start()
             }
@@ -796,8 +809,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         var reclaimed = false
         for w in mainWindows where w.browsers.reclaimMemoryNow() { reclaimed = true; break }
         if !reclaimed { _ = MCPServer.shared.reclaimMemoryNow() }
+        let recent = BrowserManager.recentlyShown(in: mainWindows.map { $0.browsers })
         for w in mainWindows {
-            w.browsers.freezeIdleTabs(hiddenLongerThan: freezeAfter)
+            w.browsers.freezeIdleTabs(hiddenLongerThan: freezeAfter, recent: recent)
         }
         if let lastPressure, lastPressure != pressure { CraLog.note("memory pressure \(lastPressure.rawValue) → \(pressure.rawValue)") }
         lastPressure = pressure
@@ -901,10 +915,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         ChromeKeepActiveSites.apply(store: store)
         // …and the sidebar in its bookmarks, a pinned tab's new page title too.
         bookmarksMirror?.push()
+        let recent = BrowserManager.recentlyShown(in: mainWindows.map { $0.browsers })
         for w in mainWindows {
-            w.browsers.freezeIdleTabs(hiddenLongerThan: freezeAfter)
+            w.browsers.freezeIdleTabs(hiddenLongerThan: freezeAfter, recent: recent)
             w.releaseHiddenFrames(now: composition.clock.now)
-            if settings.tabSleepTimerEnabled { w.browsers.sleepIdleTabs(.timer(settings.tabSleepAfter)) }
+            if settings.tabSleepTimerEnabled { w.browsers.sleepIdleTabs(.timer(settings.tabSleepAfter), recent: recent) }
             // Pages already slept hold a browser and a window each for the session: past the budget they close (#616).
             w.browsers.closeSleptPages()
         }
@@ -1171,18 +1186,45 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     /// opens in a space shows its browser window itself (openExternalURL).
     private func keepWindowsBehindForLink() {
         let event = NSApp.currentEvent
-        let flags = event?.type == .appKitDefined && event?.subtype == .applicationActivated ? event?.data2 ?? 0 : 0
-        guard debugLinkOnComingForward || LittleWindowRaise.comesForwardForLink(activationFlags: flags),
+        let debugLink = debugLinkOnComingForward
+        debugLinkOnComingForward = nil
+        let activated = event?.type == .appKitDefined && event?.subtype == .applicationActivated
+        let flags = debugLink != nil ? 0x440 : activated ? event?.data2 ?? 0 : 0
+        // The window server is asked only for an activation that says a link is coming.
+        let missionControl = LittleWindowRaise.comesForwardForLink(activationFlags: flags) && MainWindowController.missionControlShowing()
+        if missionControl { CraLog.note("coming forward from Mission Control: the window picked stays in front") }
+        guard LittleWindowRaise.staysBehindForLink(activationFlags: flags, missionControl: missionControl),
               let before = beforeComingForward else { return }
-        debugLinkOnComingForward = false
         let behind = BrowserWindowsBehind(comingForward: NSApp.windows, stack: before.stack,
                                           displays: MainWindowController.activeDisplayBounds())
         behind.keepBehind()
         CraLog.note("coming forward for a link: stays behind: \(behind.names)")
+        // linkOnComingForward=1 stands for a link that hasn't arrived yet, however long the scenario looks at it.
+        if debugLink != "1" { awaitLink(behind: behind.numbers) }
+    }
+
+    /// The flag said a link was coming. When none does, Cra came forward for itself (a window switcher's pick),
+    /// and the window with the keyboard comes back in front of the app it was put behind (#2596).
+    private func awaitLink(behind: [Int]) {
+        linkAwaited?.cancel()
+        let wait = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            linkAwaited = nil
+            var key = NSApp.keyWindow ?? NSApp.mainWindow
+            while let parent = key?.parent ?? key?.sheetParent { key = parent }
+            guard let key, LittleWindowRaise.comesBackWithoutLink(craActive: NSApp.isActive,
+                                                                  window: key.windowNumber, putBehind: behind) else { return }
+            CraLog.note("coming forward for a link: none came, \(type(of: key)) comes in front")
+            key.orderFront(nil)
+        }
+        linkAwaited = wait
+        DispatchQueue.main.asyncAfter(deadline: .now() + LittleWindowRaise.linkWait, execute: wait)
     }
 
     func applicationDidResignActive(_ notification: Notification) {
         composition.sync.appBecame(active: false)
+        store.flushSavesAsync()
+        PageHistoryStore.shared.flushAllAsync()
     }
 
     /// ⌘⇥ back to Cra in full screen on another Space (a second display's, #1280) with a video in Picture in Picture:
@@ -1221,8 +1263,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     /// way, as AppKit does by itself at times (#659).
     var debugKeyOnComingForward = false
     /// cra://debug?linkOnComingForward=1: the next time Cra comes forward counts as for a link. A scenario's `cover link`
-    /// brings it forward without LaunchServices, so without the link's flag.
-    var debugLinkOnComingForward = false
+    /// brings it forward without LaunchServices, so without the link's flag. =none: one that never arrives (#2596).
+    var debugLinkOnComingForward: String?
+    /// Waits for the link Cra came forward for; the link cancels it (awaitLink).
+    private var linkAwaited: DispatchWorkItem?
     /// keyOnComingForward's window=<n>: the nth browser window (oldest first), made key as Cra has come forward
     /// (applicationDidBecomeActive). Made key on the way instead, AppKit gave the keys back to the window in use.
     weak var debugKeyOnComingForwardWindow: NSWindow?
@@ -1238,8 +1282,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     /// Arc's frontmostApplicationHistory: which app was in front before Cra (#430).
     private func observeFrontmostApp() {
         let me = NSRunningApplication.current.processIdentifier
-        if let front = NSWorkspace.shared.frontmostApplication?.processIdentifier, front != me {
-            frontmostApps = FrontmostAppHistory(frontmost: front)
+        if let front = NSWorkspace.shared.frontmostApplication, front.processIdentifier != me {
+            frontmostApps = FrontmostAppHistory(frontmost: knownApps.id(of: front, processID: front.processIdentifier))
         }
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] note in
             MainActor.assumeIsolated {
@@ -1247,11 +1291,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 // In front for a pinch on Picture in Picture's window only: the user is still in the app before it (#2400).
                 guard !PictureInPicturePinchHelper.shared.isHelper(app.processIdentifier) else { return }
                 let isCra = app.processIdentifier == me
-                self.frontmostApps.activated(app.processIdentifier, isCra: isCra, at: self.store.clock.now)
+                let id = self.knownApps.id(of: app, processID: app.processIdentifier, isGone: \.isTerminated)
+                self.frontmostApps.activated(id, isCra: isCra, at: self.store.clock.now)
                 guard isCra else { return }
                 for w in self.littleWindows { w.focusReturn.craCameForward(from: self.frontmostApps.beforeCra) }
             }
         }
+    }
+
+    /// The app a Little Window goes back to (`LittleWindowReturn.target`), unless it has quit.
+    func appToReturnTo(_ id: Int32) -> NSRunningApplication? {
+        knownApps.app(id).flatMap { $0.isTerminated ? nil : $0 }
     }
 
     /// #430: the browser window or Settings taking the keyboard means Cra is in use, and a Little
@@ -1436,6 +1486,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         MCPServer.shared.stop()
         MCPServer.shared.flushSaves()
         store.saveAll()
+        PageHistoryStore.shared.flushAll()
         PageWatchService.shared.flush()
     }
 
@@ -1444,6 +1495,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         isRelaunching = true
         for w in mainWindows { w.saveFrameNow() }
         store.saveAll()
+        PageHistoryStore.shared.flushAll()
         PageWatchService.shared.flush()
     }
 
@@ -1559,6 +1611,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
 
     func openExternalURL(_ url: String) {
+        linkAwaited?.cancel()
         // A link from another app soon after starting on a new tab: its tab is what the window
         // shows, so the bar that was waiting for a new tab goes.
         if store.settings.startOnNewTab, let m = main, m.commandBar.isOpen, m.selectedTab == nil { m.commandBar.close() }
@@ -1594,14 +1647,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
         // Cra came forward for this link and AppKit made another browser window key on the way (a full-screen one on
         // another display): the window in use is still the one before, and the link opens in its space and profile.
-        if let before = beforeComingForward?.forLink(at: store.clock.now, craActive: NSApp.isActive),
-           mainWindows.contains(where: { $0.windowID == before.window && !$0.isStandalone }) {
+        let before = beforeComingForward?.forLink(at: store.clock.now, craActive: NSApp.isActive)
+        if let before, mainWindows.contains(where: { $0.windowID == before.window && !$0.isStandalone }) {
             store.activeWindowID = before.window
         }
         // Links from other apps never land in an incognito window (Chrome does the same).
         useNormalWindow()
         // #1930: and not in a window on a desktop the user has left while one is on the desktop they're on.
-        useNormalWindowOnShowingDesktop()
+        useNormalWindowOnShowingDesktop(onScreen: before?.stack ?? StackedWindow.onScreen())
         // Arc's Air Traffic Control: the first matching route, else the default
         // ("Links from other apps open in Little Arc").
         switch store.settings.destination(forExternalURL: url) {
@@ -2025,14 +2078,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
 
     /// A link from another app (#1930): the normal window in use, unless it is on a macOS desktop the user has left and
-    /// another is on the one they're on (LinkWindow), so macOS doesn't switch desktops for it.
-    private func useNormalWindowOnShowingDesktop() {
+    /// another is on the one they're on (LinkWindow), so macOS doesn't switch desktops for it. `onScreen`: the window
+    /// server's windows on screen, from before Cra came forward.
+    private func useNormalWindowOnShowingDesktop(onScreen: [StackedWindow]) {
         guard let inUse = main, !inUse.isStandalone else { return }
-        var seen = Set<UUID>()
-        let windows = NSApp.orderedWindows.compactMap { w in mainWindows.first { $0.window === w } }
-            .filter { !$0.isStandalone && seen.insert($0.windowID).inserted }
-            .map { LinkWindow.Candidate(id: $0.windowID, onShowingDesktop: $0.isOnShowingDesktop) }
-        store.activeWindowID = LinkWindow.choose(inUse: inUse.windowID, windows: windows)
+        let normal = mainWindows.filter { !$0.isStandalone }
+        guard normal.count > 1 else { return }
+        let facts = { (c: MainWindowController) in
+            LinkWindow.Window(id: c.windowID, number: c.window?.windowNumber ?? -1, appKitShows: c.isOnShowingDesktop)
+        }
+        let away = Set(normal.filter { $0.debugOffActiveSpace || $0.debugUnlisted }.compactMap { $0.window?.windowNumber })
+        let ordered = NSApp.orderedWindows.compactMap { w in normal.first { $0.window === w } }.map(facts)
+        let windows = LinkWindow.candidates(ordered: ordered, all: normal.map(facts), onScreen: onScreen.filter { !away.contains($0.number) })
+        let chosen = LinkWindow.choose(inUse: inUse.windowID, windows: windows)
+        // Which windows AppKit and the window server each had on screen, for a report of the wrong one (#1930).
+        let read = normal.map(facts).map { w in
+            "\(w.number)\(w.id == inUse.windowID ? " in use" : "")\(w.id == chosen ? " takes it" : "")"
+                + " appkit=\(w.appKitShows ? 1 : 0) ordered=\(ordered.contains(w) ? 1 : 0) listed=\(windows.contains { $0.id == w.id && $0.onShowingDesktop } ? 1 : 0)"
+        }
+        CraLog.note("link from another app: \(read.joined(separator: "; "))")
+        store.activeWindowID = chosen
     }
 
     /// Settings ▸ Containers ▸ Clear Data… (#1535): Chrome's Delete browsing data in a new tab in that container, in a
@@ -2212,6 +2277,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         if c.isIncognito, !mainWindows.contains(where: \.isIncognito) {
             CraEngineRuntime.endIncognitoSession()
             WebKitStores.endIncognitoSession()
+            BoostZoomStore.shared.endIncognitoSession()
         }
         // AppKit makes the next window key on its own; until then actions go to the frontmost.
         if let front = NSApp.orderedWindows.compactMap({ w in mainWindows.first { $0.window === w } }).first {
@@ -2698,6 +2764,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         guard let path = ProcessInfo.processInfo.environment["CRA_COMMAND_FILE"], !path.isEmpty else { return }
         FileManager.default.createFile(atPath: path, contents: nil)
         commandFileOffset = (try? FileManager.default.attributesOfItem(atPath: path)[.size] as? UInt64) ?? 0
+        // Emptied now, not when first read: that came after a Copy that writes to the board itself (SelectionTranslator).
+        if ProcessInfo.processInfo.environment["CRA_TEST_PASTEBOARD"] != nil { _ = Self.pasteboard }
         // A script writes only after this line: the file above starts empty.
         CraLog.note("pid \(getpid()) reads commands from CRA_COMMAND_FILE")
         commandFilePoll = composition.clock.every(0.15) { [weak self] in
@@ -2754,6 +2822,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             if PeekInWindowHost.around(window.firstResponder as? NSView)?.level == .find { return event }
             let inPanel = fromBar || fromSettings
             guard window.windowController is MainWindowController || window === self.main.window || inPanel else { return event }
+            // macOS's key for the next window is AppKit's, whatever it types here (#2530).
+            if event.isNextWindowKey { return event }
             if !inPanel, self.undoClosedTab(event) { return nil }
             guard let resolved = self.bindings.resolvedAction(for: event) else { return event }
             let action = resolved.action
@@ -3173,6 +3243,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     /// Keys the page let through (the bridge's KeyEvent). Anything we know runs here;
     /// returning false lets the bridge pass the key on to the menu bar (⌘Q, ⌘H…).
     func handleUnhandledKey(_ event: NSEvent) -> Bool {
+        if event.isNextWindowKey { return false }
         if undoClosedTab(event) { return true }
         let resolved = bindings.resolvedAction(for: event)
         // Chromium's page view takes every key equivalent before the menu bar, ⌘ or not, and
@@ -3222,7 +3293,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
 
     /// Arc: ⌘Z brings back the tab you closed last (closing registers an undo, GitHub #21), undoes
-    /// the last Tidy, or puts back a favorite taken off with Remove Favorite (#806), unless the keyboard
+    /// the last Tidy, puts back an empty space Delete Space took (#2320), or a favorite taken off with Remove Favorite
+    /// (#806), unless the keyboard
     /// is in something with text to undo: a text field, or an editable element in a page (Chromium's
     /// page view reports its ui::TextInputType, 0 = none). On an Easel, ⌘Z undoes canvas edits instead. On Open folders on
     /// cards, ⌘Z right after New Group with Tab or New Group with N Tabs takes the group back, also from the group's name
@@ -3231,7 +3303,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         guard Shortcut("z", .command).matches(event), !easelHasKey(event), let owner = browser ?? main else { return false }
         if textFieldHasKey(event) { return undoNewGroupFromNameField(event, in: owner) }
         // The last thing to undo may be a new group or a tidy (Arc's "Undo Tidy Tabs"); a tab closed since comes first.
-        if undoNewGroup(in: owner) || store.undoTidy() || undoRemoveFavorite(in: owner) { return true }
+        if undoNewGroup(in: owner) || store.undoTidy() || undoDeleteSpace(in: owner) || undoRemoveFavorite(in: owner) { return true }
         // ⇧⌘T's reopen, counted as its use, but with ⌘Z's own step after Delete Folder (#1207).
         store.recordCommandUse("reopenClosedTab")
         reopenClosedTab(undo: true, in: owner)
@@ -3256,6 +3328,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         let group = store.groupToUndo
         return TabGroupEdits.undoesFromNameField(renaming: owner.sidebarUI.renamingID, typed: typed, made: group,
                                                  name: group.flatMap { store.item($0)?.title }) && undoNewGroup(in: owner)
+    }
+
+    /// ⌘Z's Delete Space undo in the front window, unless something closed since comes back first.
+    private func undoDeleteSpace(in owner: MainWindowController) -> Bool {
+        guard keyLittleWindow == nil, !owner.isStandalone else { return false }
+        return store.undoDeleteSpace(in: owner.windowID, peek: owner.closedPeek)
     }
 
     /// ⌘Z's Remove Favorite undo in the front window, unless something closed since comes back first.
@@ -3284,6 +3362,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             return true
         }
         return false
+    }
+
+    /// The focused space's picked rows in sidebar order, or `open` alone with nothing picked (#2368).
+    private func rowsToGroup(open: UUID?) -> [UUID] {
+        let space = main.focusedSpaceID
+        let picked = main.sidebarUI.multiSelection.filter { store.spaceID(ofItem: $0) == space }
+        let order = store.pickableRows(in: space, window: main.windowID).map(\.id)
+        return TabGroupEdits.targetsForNewGroup(picked: picked, order: order, folders: store.folderChain(of:), open: open)
+    }
+
+    /// A new group on cards holding `rows`. The picks are cleared so Escape reaches its name field.
+    private func groupRows(_ rows: [UUID]) {
+        let group: UUID? = switch rows.count {
+        case 0: nil
+        case 1: store.newGroup(with: rows[0])
+        default: store.newGroup(with: rows)
+        }
+        guard let group else { NSSound.beep(); return }
+        if !main.sidebarUI.multiSelection.isEmpty { main.sidebarUI.clearPicks() }
+        main.sidebarUI.renamingID = group
     }
 
     func perform(_ id: String) {
@@ -3337,6 +3435,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             devTools.performClose(nil)
             return
         }
+        // Chrome's Task Manager in front closes on ⌘W, not the tab in the browser window behind it (#2571).
+        if ["closeTab", "closeWindow"].contains(id), let key = NSApp.keyWindow,
+           ChromiumDialog.takesCloseCommand(className: NSStringFromClass(type(of: key)), styleMask: key.styleMask.rawValue,
+                                            hasParent: key.parent != nil) {
+            CraLog.note("close tab: chrome window")
+            key.performClose(nil)
+            return
+        }
         // An extension's popup in front, its menu item picked (#727).
         if ["closeTab", "closeWindow"].contains(id), ExtensionPopupWindow.closes(forCloseCommandIn: NSApp.keyWindow) { return }
         // Settings in front closes on ⌘W, not the tab in the browser window behind it. With a
@@ -3377,13 +3483,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         case "editURL": main.openCommandBar(.editURL)
         case "newFolder":
             guard !main.isBlank else { break }
+            // Picked tabs go in the new folder, as in Arc 1.152.0 (real clicks, #2516).
+            let picks = rowsToGroup(open: nil)
+            if store.settings.folderCards, !picks.isEmpty { groupRows(picks); break }
             // On Open folders on cards Dia's New Group: an empty Group N at the top of Today, its name ready to type.
             if store.settings.folderCards {
                 if let group = store.newGroup(inSpace: store.focusedSpace.id) { main.sidebarUI.renamingID = group } else { NSSound.beep() }
                 break
             }
-            // Arc's New Folder: an empty folder at the end of Pinned, its name ready to type (#1649).
-            if let f = store.newFolder(inSpace: store.focusedSpace.id) { main.sidebarUI.renamingID = f.id }
+            // Arc's New Folder: at the end of Pinned, its name ready to type (#1649).
+            guard let f = store.newFolder(inSpace: store.focusedSpace.id) else { break }
+            if !picks.isEmpty {
+                store.withPinningWindow(main.windowID) { store.moveItems(picks, to: f.id, index: nil) }
+                main.sidebarUI.clearPicks()
+            }
+            main.sidebarUI.renamingID = f.id
         case "newSpace": main.beginSpaceCreation()
         case "newProfile": if !main.isIncognito, let w = main.window { main.showNewProfileDialog(over: w) }
         case "share": main.shareSelectedPage()
@@ -3472,7 +3586,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         case "cast": if main.currentBrowser?.runChromeCommand("IDC_ROUTE_MEDIA") != true { main.showToast(L10n.tr("Nothing to Cast")) }
         case "taskManager": openTaskManager()
         case "showArchive": main.showLibrary(.archive)
-        case "clearArchive": store.clearArchive()
+        case "clearArchive": SidebarMenus.confirmClearArchive(store)
         case "stayOnTop": main.toggleStayOnTop()
         case "allowAppleEventsJavaScript": store.settings.allowAppleEventsJavaScript.toggle()
         case "appearanceAutomatic": store.settings.websiteAppearance = .automatic
@@ -3545,8 +3659,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         case "openLibrary": main.toggleLibrary()
         // Arc's View History (⌘Y): Chromium's page in the space's profile, not the archive (#590).
         case HistoryPage.action:
+            let fromIncognito = store.isIncognito(space: store.focusedSpaceID(window: main.windowID))
             let normal = useNormalWindow()
-            _ = store.createTab(url: HistoryPage.url, select: true)
+            let space = store.focusedSpaceID(window: normal.windowID)
+            let open = fromIncognito ? store.visibleTabs(in: space).compactMap { t in
+                t.tab.map { (id: t.id, url: $0.url, lastActive: $0.timeLastActiveAt ?? t.createdAt) }
+            } : []
+            if let tab = HistoryPage.reused(fromIncognito: fromIncognito, tabs: open) {
+                store.selectTab(tab, in: space, window: normal.windowID)
+            } else {
+                _ = store.createTab(url: HistoryPage.url, select: true)
+            }
             normal.showWindow(nil)
         // View Downloads (⇧⌘J) is a show/hide toggle like Open Library, as in Arc (LibraryShortcut, #649). The other
         // pages' commands (no key of their own) show their page: the command bar and scripts ask for a page.
@@ -3590,22 +3713,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         // New Group with Tab on Open folders on cards: with rows picked in the sidebar, group every pick in sidebar
         // order (as ⌘W, ⇧⌘C and ⌘D act on the picks) and clear the picks so Escape reaches the group's name field;
         // otherwise group the open tab alone (#2368).
-        case "newGroupWithTab":
-            let space = main.focusedSpaceID
-            let picked = main.sidebarUI.multiSelection.filter { store.spaceID(ofItem: $0) == space }
-            let order = store.pickableRows(in: space, window: main.windowID).map(\.id)
-            let targets = TabGroupEdits.targetsForNewGroup(picked: picked, order: order, folders: store.folderChain(of:), open: current)
-            let group: UUID? = switch targets.count {
-            case 0: nil
-            case 1: store.newGroup(with: targets[0])
-            default: store.newGroup(with: targets)
-            }
-            if let group {
-                if !main.sidebarUI.multiSelection.isEmpty { main.sidebarUI.clearPicks() }
-                main.sidebarUI.renamingID = group
-            } else {
-                NSSound.beep()
-            }
+        case "newGroupWithTab": groupRows(rowsToGroup(open: current))
         // Dia's New Tab in Group (⌥⌘T): ⌘T's bar for the open tab's group, as the group's menu opens it; the address typed
         // there opens at the group's end.
         case "newTabInGroup":
@@ -3645,6 +3753,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         case "quickActions":
             showSettingsWindow()
             settingsController?.showQuickActions()
+        case "editAdBlockFilters": editAdBlockFilters()
         case "importData": main.showImport()
         case "connectAgent": showSettingsWindow(on: SettingsPlace(.agents))
         case "rebuildArcProfiles": ArcProfileRebuilder.run(store: store) { [weak self] in self?.relaunch() }
@@ -3714,7 +3823,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         let count = { (id: UUID) in self.store.item(id)?.children.count ?? 0 }
         guard SpaceDeletion.asksFirst(pinned: count(space.pinnedContainerID), today: count(space.todayContainerID),
                                       favorites: count(space.favoritesContainerID), sharedFavorites: store.settings.sharedFavorites) else {
-            store.deleteSpace(space.id)
+            if store.deleteEmptySpace(space.id) {
+                (window?.windowController as? MainWindowController ?? main)?
+                    .showToast(L10n.tr("Space deleted! Use"), keyCap: ("⌘Z", L10n.tr("to undo.")))
+            }
             return
         }
         let a = AppDialog(title: L10n.tr("Delete your “\(space.title)” Space?"),
@@ -3730,6 +3842,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     func showSettingsWindow(on place: SettingsPlace) {
         showSettingsWindow()
         settingsController?.show(place)
+    }
+
+    /// Edit Ad Block Filters…: the filters of the ad blocker in use, ready to type in (AdBlockFilters).
+    private func editAdBlockFilters() {
+        switch AdBlockFilters.destination(for: store.settings.adBlocker, copies: UBlockOriginInstall.shared.copies) {
+        case .myFilters:
+            showSettingsWindow()
+            settingsController?.editFilters()
+        case .page(let url):
+            openInNormalWindow(url)
+        case .adBlockerSetting:
+            CraLog.note("ad block filters: uBlock Origin isn't installed")
+            showSettingsWindow()
+            settingsController?.showAdBlocker()
+        }
     }
 
     /// Settings ▸ Shortcuts with `action` chosen (Use Both's "Edit the shortcut", #374).

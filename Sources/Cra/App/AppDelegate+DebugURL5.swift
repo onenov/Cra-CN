@@ -70,7 +70,8 @@ extension AppDelegate {
         if dict["freezingState"] != nil { for w in mainWindows { w.browsers.logFreezingStates() }; return true }
         if let s = dict["freezeTabs"].flatMap(Double.init) {
             freezeAfter = s
-            for w in mainWindows { w.browsers.freezeIdleTabs(hiddenLongerThan: s) }
+            let recent = BrowserManager.recentlyShown(in: mainWindows.map { $0.browsers })
+            for w in mainWindows { w.browsers.freezeIdleTabs(hiddenLongerThan: s, recent: recent) }
             return true
         }
         // One tab-sleeping pass with a short threshold (seconds), so it can be tried without waiting
@@ -194,6 +195,16 @@ extension AppDelegate {
         // index a scenario's files on every Mac (#1468). mediaLibraryOn=1|0: Library ▸ Media's Show Media pressed, or not.
         if let name = dict["spotlitScreenshot"] {
             ScreenshotWatcher.shared.addSpotlitForTests(named: name)
+            return true
+        }
+        // mediaIntroduction=<label>[&close=1]: "media introduction <label>: card=1|0 empty=<title> search=<alpha>", what
+        // Library ▸ Media shows, half a second after its × with close=1 (#2320).
+        if let label = dict["mediaIntroduction"] {
+            let list = (main.shell.sidebarHost as? SidebarView)?.debugLibrary
+            if dict["close"] == "1" { _ = list?.debugMediaIntroduction(close: true) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                CraLog.note("media introduction \(label): \(list?.debugMediaIntroduction(close: false) ?? "no library")")
+            }
             return true
         }
         if let v = dict["mediaLibraryOn"] { store.settings.mediaLibraryEnabled = v == "1"; return true }
@@ -412,6 +423,29 @@ extension AppDelegate {
             store.settings.personalFiltersEnabled = v != "none"
             return true
         }
+        // blockFilters=<label>: the Block lists sheet's My filters, "block filters <label>: pane=privacy sheet=1 editing=1 keys=1
+        // cursor=<at>/<length> visible=1 saved=<filters, ⏎ between lines>" (keys: the editor has them; visible: it is inside the
+        // sheet's scroll view). type=<text> types it there first; press=done|cancel|save is that button.
+        if let label = dict["blockFilters"] {
+            let window = settingsWindow?.attachedSheet
+            let editor = window?.firstResponder as? FilterTextView
+            if let text = dict["type"] { editor?.insertText(text, replacementRange: NSRange(location: NSNotFound, length: 0)) }
+            let lists = settingsController?.blockLists
+            switch dict["press"] {
+            case "done": lists?.done(store)
+            case "cancel": lists?.draft = nil
+            case "save": lists?.save(store)
+            default: break
+            }
+            let clip = editor?.enclosingScrollView?.superview?.enclosingScrollView?.contentView
+            let visible = editor.flatMap { e in clip.map { $0.bounds.contains(e.convert(e.visibleRect, to: $0)) && !e.visibleRect.isEmpty } }
+            CraLog.note("block filters \(label): pane=\(debugSettingsPane ?? "-") sheet=\(window == nil ? 0 : 1) "
+                        + "editing=\(lists?.draft == nil ? 0 : 1) keys=\(editor == nil ? 0 : 1) "
+                        + "cursor=\(editor.map { "\($0.selectedRange().location)/\(($0.string as NSString).length)" } ?? "-") "
+                        + "visible=\(visible == true ? 1 : 0) "
+                        + "saved=\((store.settings.personalBlockFilters ?? "-").replacingOccurrences(of: "\n", with: "⏎"))")
+            return true
+        }
         // blockListCounts=<label>: the rule counts the Privacy pane and its Advanced… sheet show, as they read them.
         if let label = dict["blockListCounts"] {
             let lists = BlockLists.shared
@@ -472,7 +506,14 @@ extension AppDelegate {
         // switcherKeysHeld=control: the next ⌃Tab finds ⌃ held, as a hand on it does, until the switcher closes (#1759).
         if let held = dict["switcherKeysHeld"] { TabSwitcher.debugKeysHeld = held == "control" ? .control : nil; return true }
         if let v = dict["switcherEscapeDown"] { TabSwitcher.debugEscapeDown = v == "1"; return true }
+        // switcherPoint=<n>: the pointer moves over that card, the first being 0 (#2320).
+        if let n = dict["switcherPoint"].flatMap(Int.init) { main.tabSwitcher.point(at: n); return true }
         if dict["switcher"] == "state" { main.debugTabSwitcherState(); return true }
+        // switcher=slide: how the cards slid after the last one closed (#2473), "tab switcher slide: 01111 moving=01111".
+        if dict["switcher"] == "slide" {
+            CraLog.note("tab switcher slide: \((main.tabSwitcherPanelIfLoaded?.contentView as? TabSwitcherView)?.lastSlide ?? "none")")
+            return true
+        }
         // window=<n> (oldest first, #1910): that browser window's switcher instead of the front one's.
         if let mode = dict["switcher"] {
             let target = dict["window"] != nil ? debugWindow(dict) : main!
@@ -749,6 +790,7 @@ extension AppDelegate {
         // themeEditor=1 opens it; themeEditor=intensity:<0…1> or noise:<0…1> moves its slider or
         // dial as a drag would, and logs how many ticks that played; swatch:<page><index>, add:1 and
         // remove:1 press a swatch, + or −, page:1 or page:-1 a paging arrow, sliding the swatch row as Arc does (#2206),
+        // rowEnds:1 logs how the row fades at its ends (#2320),
         // press:<pt> presses the pad that far right of its centre (#754), and
         // log "theme editor pad <n>: wheel=… key=…" (#632).
         if let step = dict["themeEditor"] {
@@ -836,6 +878,12 @@ extension AppDelegate {
             return true
         }
         if let n = dict["folderPreviewClick"].flatMap(Int.init) { FolderPreviewController.shared.preview?.debugClick(row: n); return true }
+        // folderPreviewMenu=<n>&label=<label>[&press=<title>]: "Cra folderPreview <label>: menu=<title>, …", the nth row's (#2488).
+        if let n = dict["folderPreviewMenu"].flatMap(Int.init) {
+            let menu = FolderPreviewController.shared.preview?.debugMenu(row: n, press: dict["press"]) ?? "closed"
+            NSLog("Cra folderPreview %@: menu=%@", dict["label"] ?? "", menu)
+            return true
+        }
         // folderPreviewSelected=<label>: "Cra folderPreview <label>: selected=<n>", the row ↑↓ and ↩ act on (#1879).
         if let label = dict["folderPreviewSelected"] {
             guard let preview = FolderPreviewController.shared.preview else { NSLog("Cra folderPreview %@: closed", label); return true }
@@ -1372,6 +1420,11 @@ extension AppDelegate {
             case "close":
                 SelectionTranslator.shared.dismiss()
                 CraLog.note("selection translate: closed")
+            case "layout":
+                CraLog.note("selection translate layout: \(SelectionTranslator.shared.debugLayout)")
+            case "scroll":
+                SelectionTranslator.shared.debugScrollText(by: -10_000)
+                CraLog.note("selection translate scroll: \(SelectionTranslator.shared.debugLayout)")
             default:
                 CraLog.note("selection translate \(step): \(SelectionTranslator.shared.debugReadout)")
             }
@@ -1516,6 +1569,11 @@ extension AppDelegate {
                         "recording=\(ShortcutRecorder.current?.recording?.action ?? "-") drawn=\(ShortcutsDetailProbe.chips["captureFullPage"] ?? "-") marked=\(marked.isEmpty ? "-" : marked.joined(separator: ","))")
             return true
         }
+        // shortcutRings=<label>: how many rings have left the chip that records now, 0 with none recording (#2156).
+        if let label = dict["shortcutRings"] {
+            CraLog.note("shortcut rings \(label): \(ShortcutsDetailProbe.rings)")
+            return true
+        }
         // keycapColours=<label>: Settings ▸ Shortcuts' big keys' colours and the Mac's accent colour (#2156).
         if let label = dict["keycapColours"] {
             func hex(_ c: RGB) -> String { String(format: "#%02X%02X%02X", Int((c.r * 255).rounded()), Int((c.g * 255).rounded()), Int((c.b * 255).rounded())) }
@@ -1536,6 +1594,11 @@ extension AppDelegate {
         // again; tooltipLeave=1: the pointer leaves that control (#2154).
         if let label = dict["tooltipKeys"] {
             CraLog.note("tooltip keys \(label): \(ArcTooltipController.shared.debugKeys)")
+            return true
+        }
+        // tooltipSink=<label>: what the caps' last change moved, "none" when they jumped (#2154).
+        if let label = dict["tooltipSink"] {
+            CraLog.note("tooltip sink \(label): \(ArcTooltipController.shared.debugSink)")
             return true
         }
         if dict["tooltipLeave"] == "1" { ArcTooltipController.shared.debugLeave(); return true }

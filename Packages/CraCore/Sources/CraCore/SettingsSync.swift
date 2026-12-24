@@ -379,6 +379,7 @@ public extension AppSettings {
         s.backgroundTabsBelowCurrentDefaultMigrated = true
         s.littleWindowOnOptionCommandClickDefaultMigrated = true
         s.warnBeforeQuittingDefaultMigrated = true
+        s.siteSearchHistoryDefaultMigrated = true
         return s
     }
 
@@ -404,6 +405,7 @@ public extension AppSettings {
         s.backgroundTabsBelowCurrentDefaultMigrated = true
         s.littleWindowOnOptionCommandClickDefaultMigrated = true
         s.warnBeforeQuittingDefaultMigrated = true
+        s.siteSearchHistoryDefaultMigrated = true
         return s
     }
 }

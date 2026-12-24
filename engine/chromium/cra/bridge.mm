@@ -84,6 +84,7 @@
 #include "chrome/browser/media/webrtc/media_capture_devices_dispatcher.h"
 #include "chrome/browser/media/webrtc/media_stream_capture_indicator.h"
 #include "chrome/browser/content_settings/host_content_settings_map_factory.h"
+#include "chrome/browser/hang_monitor/hang_crash_dump.h"
 #include "chrome/browser/printing/print_view_manager_common.h"
 #include "chrome/browser/devtools/chrome_devtools_manager_delegate.h"
 #include "chrome/browser/devtools/devtools_toggle_action.h"
@@ -459,19 +460,25 @@ void Later(base::OnceClosure task) {
 // Cra's Picture in Picture script. `x`/`y` (view DIPs, -1 for none) pick the video under a context-menu click;
 // otherwise the playing, largest video wins. Automatic requests (leaving the tab) take only an audible, playing
 // video of some size: muted ones are hover previews (YouTube's thumbnails play muted on hover) or GIF-like loops.
+// A video its page made with disablePictureInPicture is taken too, as in Arc (#2320): Chromium refuses a request for
+// one, so the flag comes off for the request and goes back on when the video is home or the page refuses
+// (PictureInPictureRequest in CraCore does the same for a video in the page itself).
 // Chrome reports what happens through the page observer, so its `send` is a no-op.
 NSString* PictureInPictureScript(BOOL automatic, int x, int y) {
     return [NSString stringWithFormat:
         @"(function(send){var auto=%d,x=%d,y=%d;try{"
         "if(document.pictureInPictureElement){if(!auto){document.exitPictureInPicture().catch(function(){});}return;}"
         "var area=function(v){var r=v.getBoundingClientRect();return r.width*r.height;};"
-        "var c=Array.prototype.slice.call(document.querySelectorAll('video')).filter(function(v){return !v.disablePictureInPicture&&v.readyState>=1&&v.videoWidth>0;});"
+        "var c=Array.prototype.slice.call(document.querySelectorAll('video')).filter(function(v){return v.readyState>=1&&v.videoWidth>0;});"
         "if(auto){c=c.filter(function(v){return !v.paused&&!v.ended&&!v.muted&&v.volume>0&&area(v)>=20000;});}"
         "if(!c.length){send('pip:none');return;}"
         "var v=null;"
         "if(x>=0){v=c.filter(function(e){var r=e.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;}).sort(function(a,b){return area(a)-area(b);})[0]||null;}"
         "if(!v){c.sort(function(a,b){return ((b.paused?0:1)-(a.paused?0:1))||(area(b)-area(a));});v=c[0];}"
-        "var go=function(){v.requestPictureInPicture().then(function(){send('pip:ok');}).catch(function(e){send('pip:err '+e.name+': '+e.message);});};"
+        "var go=function(){var out=v.disablePictureInPicture,back=function(){v.disablePictureInPicture=true;};"
+        "if(out){v.disablePictureInPicture=false;v.addEventListener('leavepictureinpicture',back,{once:true});}"
+        "v.requestPictureInPicture().then(function(){send('pip:ok');}).catch(function(e){"
+        "if(out){v.removeEventListener('leavepictureinpicture',back);back();}send('pip:err '+e.name+': '+e.message);});};"
         "send('pip:want');"
         "var n=0;var t=setInterval(function(){if((navigator.userActivation&&navigator.userActivation.isActive)||++n>20){clearInterval(t);go();}},50);"
         "}catch(e){send('pip:err '+e);}})", automatic ? 1 : 0, x, y];
@@ -3908,6 +3915,17 @@ static TabSharingInfoBarDelegate* ShareInsteadBar(content::WebContents* contents
   cra::DisconnectPageHost(_contents.get(), completion);
 }
 
+// What HungRendererDialogView::ForceCrashHungRenderer does before it ends the process.
+- (void)dumpHungPage:(void (^)(BOOL found))completion {
+  content::RenderProcessHost* host = _contents ? _contents->GetPrimaryMainFrame()->GetProcess() : nullptr;
+  if (!host || !host->GetProcess().IsValid()) {
+    completion(NO);
+    return;
+  }
+  CrashDumpHungChildProcess(host->GetProcess().Handle());
+  completion(YES);
+}
+
 // A prerendered page shown in the tab came with its own DevTools host, and Chrome took the page away from the host
 // Cra's session was on (crash-page-enable-no-host): a new session on the page's host, and Cra's scripts on it again.
 - (void)pagePrimaryPageChanged {
@@ -5793,17 +5811,25 @@ views::View* PageHostBrowserView(BrowserWindowInterface* browser) {
          headers:(NSDictionary<NSString*, NSString*>*)headers
      profilePath:(NSString*)profilePath
       completion:(void (^)(NSInteger, NSString*, NSString*, NSString*))completion {
-  [self fetchURL:url headers:headers profilePath:profilePath restricted:NO completion:completion];
+  [self fetchURL:url headers:headers json:nil profilePath:profilePath restricted:NO completion:completion];
 }
 + (void)fetchPluginURL:(NSString*)url
                headers:(NSDictionary<NSString*, NSString*>*)headers
            profilePath:(NSString*)profilePath
             completion:(void (^)(NSInteger, NSString*, NSString*, NSString*))completion {
-  [self fetchURL:url headers:headers profilePath:profilePath restricted:YES completion:completion];
+  [self fetchURL:url headers:headers json:nil profilePath:profilePath restricted:YES completion:completion];
+}
++ (void)postPluginURL:(NSString*)url
+                 json:(NSString*)json
+              headers:(NSDictionary<NSString*, NSString*>*)headers
+          profilePath:(NSString*)profilePath
+           completion:(void (^)(NSInteger, NSString*, NSString*, NSString*))completion {
+  [self fetchURL:url headers:headers json:json profilePath:profilePath restricted:YES completion:completion];
 }
 // The profile loads first if it hasn't, as a page's does.
 + (void)fetchURL:(NSString*)url
          headers:(NSDictionary<NSString*, NSString*>*)headers
+            json:(NSString*)json
      profilePath:(NSString*)profilePath
       restricted:(BOOL)restricted
       completion:(void (^)(NSInteger, NSString*, NSString*, NSString*))completion {
@@ -5814,10 +5840,11 @@ views::View* PageHostBrowserView(BrowserWindowInterface* browser) {
   }
   void (^done)(NSInteger, NSString*, NSString*, NSString*) = [completion copy];
   NSDictionary* sent = [headers copy];
+  NSString* body = [json copy];
   base::FilePath dir = ProfileDir(profilePath);
   ProfileManager* profiles = g_browser_process->profile_manager();
   if (Profile* profile = profiles->GetProfileByPath(dir)) {
-    cra::Fetch(profile, target, sent, restricted, done);
+    cra::Fetch(profile, target, sent, body, restricted, done);
     return;
   }
   LoadingProfiles().insert(dir);
@@ -5827,7 +5854,7 @@ views::View* PageHostBrowserView(BrowserWindowInterface* browser) {
                                    done(0, url, @"", @"");
                                    return;
                                  }
-                                 cra::Fetch(loaded, target, sent, restricted, done);
+                                 cra::Fetch(loaded, target, sent, body, restricted, done);
                                }));
 }
 + (void)searchHistory:(NSString*)text
@@ -6061,6 +6088,28 @@ views::View* PageHostBrowserView(BrowserWindowInterface* browser) {
                            base::BindOnce(^(std::string error) {
                              done(error.empty() ? nil : base::SysUTF8ToNSString(error));
                            }));
+}
++ (void)installPackage:(NSString*)file
+             extension:(NSString*)extensionID
+              manifest:(NSString*)manifestJSON
+           profilePath:(NSString*)profilePath
+            completion:(void (^)(NSString*))completion {
+  void (^done)(NSString*) = [completion copy];
+  Profile* profile = [self loadedProfile:profilePath];
+  if (!profile) {
+    done(@"the profile isn't loaded");
+    return;
+  }
+  std::optional<base::DictValue> manifest =
+      base::JSONReader::ReadDict(base::SysNSStringToUTF8(manifestJSON), base::JSON_PARSE_RFC);
+  if (!manifest) {
+    done(@"needs the extension's manifest");
+    return;
+  }
+  cra::InstallPackage(profile, base::FilePath(file.fileSystemRepresentation), base::SysNSStringToUTF8(extensionID), *manifest,
+                      base::BindOnce(^(std::string error) {
+                        done(error.empty() ? nil : base::SysUTF8ToNSString(error));
+                      }));
 }
 + (BOOL)uninstallExtension:(NSString*)extensionID profilePath:(NSString*)profilePath {
   Profile* profile = [self loadedProfile:profilePath];

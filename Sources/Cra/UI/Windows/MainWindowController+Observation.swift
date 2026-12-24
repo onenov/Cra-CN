@@ -32,6 +32,7 @@ extension MainWindowController {
             Task { @MainActor in
                 self?.refresh()
                 self?.observeStore()
+                self?.closeCommandBarOverAnotherTab()
             }
         }
     }
@@ -121,8 +122,8 @@ extension MainWindowController {
             NowPlayingIslandCardView.densityChanged()
             SidebarURLPill.densityChanged()
         }
-        // Its extensions belong to the space's profile.
-        if siteControlCenter.isShown, siteControlCenterSpaceID != space.id { siteControlCenter.close() }
+        // It is its tab's: ⌃Tab left it open over the new tab (#2565). Its extensions belong to the space's profile.
+        if siteControlCenter.isShown, siteControlCenterOrigin?.stays(space: space.id, tab: selectedTabID) != true { siteControlCenter.close() }
         // A space change under an open ⌘T bar lists that space's tabs, as Arc's bar does (#721).
         commandBar.follow(space: space.id)
         // Before the theme: a switch to another tab shows its colour in the same frame, not the last tab's (#84).
@@ -445,6 +446,49 @@ extension MainWindowController {
         CraLog.note("sidebar edge after: \(Int(shell.sidebarWidth)) pt, saved \(Int(store.prefs.sidebarWidth)) pt")
     }
 
+    /// `cra://debug?sidebarEdge=drag&to=<pt>[&seconds=<s>]`: a press on the sidebar's edge, dragged in steps of 1/60 s
+    /// until the sidebar is `to` points wide, and let go, as AppKit sends them to the edge (no pointer); "sidebar edge
+    /// drag: <from> → <width> pt" after the release.
+    func testSidebarEdgeDrag(to width: CGFloat, seconds: TimeInterval) {
+        let handle = shell.resizeHandle
+        guard let window, handle.window === window else { CraLog.note("sidebar edge drag: no handle"); return }
+        let from = shell.sidebarWidth
+        let start = handle.convert(NSPoint(x: handle.bounds.midX, y: handle.bounds.midY), to: nil)
+        let dx = handle.side.place(dx: width - from)
+        func send(_ type: NSEvent.EventType, _ x: CGFloat) {
+            guard let e = NSEvent.mouseEvent(with: type, location: NSPoint(x: start.x + x, y: start.y), modifierFlags: [],
+                                             timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber,
+                                             context: nil, eventNumber: 0, clickCount: 1, pressure: type == .leftMouseUp ? 0 : 1) else { return }
+            switch type {
+            case .leftMouseDown: handle.mouseDown(with: e)
+            case .leftMouseUp: handle.mouseUp(with: e)
+            default: handle.mouseDragged(with: e)
+            }
+        }
+        send(.leftMouseDown, 0)
+        let steps = max(1, Int(seconds * 60))
+        for i in 1...steps {
+            DispatchQueue.main.asyncAfter(deadline: .now() + seconds * Double(i) / Double(steps)) {
+                send(.leftMouseDragged, dx * CGFloat(i) / CGFloat(steps))
+            }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds + 0.05) { [weak self] in
+            send(.leftMouseUp, dx)
+            CraLog.note("sidebar edge drag: \(Int(from)) → \(Int(self?.shell.sidebarWidth ?? 0)) pt")
+        }
+    }
+
+    /// `cra://debug?sidebarEdge=point`: "sidebar edge point: <x> <y>", the middle of the sidebar's edge on the screen
+    /// from its top left, where a real drag of the edge starts.
+    func testSidebarEdgePoint() {
+        let handle = shell.resizeHandle
+        guard let window, handle.window === window, !handle.isHidden, let top = NSScreen.screens.first?.frame.maxY else {
+            CraLog.note("sidebar edge point: none"); return
+        }
+        let p = window.convertPoint(toScreen: handle.convert(NSPoint(x: handle.bounds.midX, y: handle.bounds.midY), to: nil))
+        CraLog.note("sidebar edge point: \(Int(p.x.rounded())) \(Int((top - p.y).rounded()))")
+    }
+
     /// `cra://debug?edgeDrag`: the focused space's list held at the sidebar's edge for `hold`
     /// seconds as a row's drag would be; logs the space before and after (#499).
     func testEdgeDrag(_ direction: SidebarEdgeDrag.Direction, hold: TimeInterval) {
@@ -591,7 +635,7 @@ extension MainWindowController {
         }
         // Every row, submenus' rows too at any depth (a live folder's Pull Requests ▸ Single Sign-On ▸ Required, #1279).
         func flat(_ m: NSMenu) -> [NSMenuItem] { m.items.flatMap { [$0] + ($0.submenu.map(flat) ?? []) } }
-        for item in flat(menu) where item.title == "Single Sign-On" {
+        for item in flat(menu) where item.title == L10n.lookup("Single Sign-On") {
             if let requests = item.menu { CraLog.note("\(kind) \(label) requests: \(Self.menuReadout(requests))") }
             CraLog.note("\(kind) \(label) \(item.title): " + item.submenu!.items.map { $0.isSeparatorItem ? "──" : $0.title + ($0.state == .on ? " ✓" : "") }
                 .joined(separator: "|"))

@@ -16,8 +16,12 @@ public enum L10n {
     }
     private static let box = Box()
 
+    /// The catalog `using` puts in place of the installed one.
+    @TaskLocal private static var scoped: L10nCatalog?
+
     /// The catalog every lookup reads.
     public static var catalog: L10nCatalog {
+        if let scoped { return scoped }
         box.lock.lock()
         defer { box.lock.unlock() }
         return box.catalog
@@ -31,6 +35,12 @@ public enum L10n {
         box.lock.lock()
         box.catalog = catalog
         box.lock.unlock()
+    }
+
+    /// Runs `body` with `catalog` in place of the installed one, for this task alone: a test can read real text in
+    /// another language while the suites beside it read English.
+    public static func using<T>(_ catalog: L10nCatalog, _ body: () throws -> T) rethrows -> T {
+        try $scoped.withValue(catalog, operation: body)
     }
 
     /// `english` in Cra's language. Interpolated values (`"Switch to \(name)"`) go in where the translation has its
@@ -71,6 +81,55 @@ public enum L10n {
     /// `text` in lower case by the rules of Cra's language: Turkish's "İ" is "i" and its "I" is "ı" (#2389).
     public static func lowercased(_ text: String, language: String = L10n.language) -> String {
         text.lowercased(with: Locale(identifier: language))
+    }
+
+    /// `text` in capitals by the rules of Cra's language: Turkish's "i" is "İ" and its "ı" is "I".
+    public static func uppercased(_ text: String, language: String = L10n.language) -> String {
+        text.uppercased(with: Locale(identifier: language))
+    }
+
+    /// The locale for formatting dates, times and numbers in Cra's language (`en_US` in English or pseudo mode).
+    public static var locale: Locale {
+        let catalog = catalog
+        return Locale(identifier: catalog.isPseudo || catalog.language == "en" ? "en_US" : catalog.language)
+    }
+
+    /// The locale for the Mac's own dates and times inside Cra's text: Cra's language with the Mac's region and its 12- or
+    /// 24-hour clock, so a Japanese Mac's Cra in English doesn't mix the two (#240). `mac` is the Mac's own.
+    public static func dateLocale(mac: Locale = .current) -> Locale {
+        let language = catalog.isPseudo ? "en" : language
+        // Its language and script, which "zh-CN" leaves out: Simplified and Traditional Chinese write dates differently.
+        func written(_ l: Locale.Language) -> [String?] {
+            let whole = Locale.Language(identifier: l.maximalIdentifier)
+            return [whole.languageCode?.identifier, whole.script?.identifier]
+        }
+        if written(mac.language) == written(Locale.Language(identifier: language)) { return mac }
+        var parts = Locale.Components(locale: mac)
+        let region = parts.languageComponents.region
+        parts.languageComponents = Locale.Language.Components(identifier: language)
+        parts.languageComponents.region = region
+        return Locale(components: parts)
+    }
+
+    /// Writes how long ago something was in Cra's language: "3 minutes ago", and "1 day ago" or, `named`, "yesterday".
+    public static func ago(named: Bool = false) -> RelativeDateTimeFormatter {
+        let f = RelativeDateTimeFormatter()
+        f.locale = locale
+        f.unitsStyle = .full
+        f.dateTimeStyle = named ? .named : .numeric
+        return f
+    }
+
+    /// "3 minutes ago" in Cra's language.
+    public static func ago(_ date: Date, now: Date = Date()) -> String {
+        ago().localizedString(for: date, relativeTo: now)
+    }
+
+    /// A language's name in Cra's language, as the system has it: "de" is "German", and "Almanca" in Turkish (#2469).
+    /// Nil for a code the system doesn't know.
+    public static func languageName(_ code: String) -> String? {
+        let locale = locale
+        return locale.localizedString(forIdentifier: code) ?? locale.localizedString(forLanguageCode: code)
     }
 
     /// The words Cra's translators gave command `id` for the command bar (`trigger.<id>` in their file).

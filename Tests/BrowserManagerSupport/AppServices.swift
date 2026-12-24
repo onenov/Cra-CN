@@ -375,6 +375,7 @@ struct PictureInPictureActions {
     var seek: (Double) -> Void
     var close: () -> Void
     var minimize: () -> Void = {}
+    var captions: (String, @escaping (String?) -> Void) -> Void = { _, _ in }
 }
 final class PictureInPictureChrome {
     static let shared = PictureInPictureChrome()
@@ -422,4 +423,11 @@ enum WebKitStores {
         done()
     }
     static func clear(_ clear: BrowsingDataClear.WebKitClear, profilePath: String?) {}
+    static func profileKey(_ profilePath: String?) -> String { profilePath ?? "Default" }
+}
+
+/// The extensions a page that won't load may wait for (extension-busy-stalls-pages.scenario runs the real one).
+@MainActor
+enum ExtensionPulseCheck {
+    static func checkForStalledPage(_ browser: CraBrowser) {}
 }

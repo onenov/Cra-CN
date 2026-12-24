@@ -498,6 +498,7 @@ extension AppDelegate {
         if let label = dict["fadedRows"] { CraLog.note(main.fadedRowsReadout(label)); return true }
         if let label = dict["fadedFavorites"] { CraLog.note(main.fadedFavoritesReadout(label)); return true }
         if let label = dict["fadedFolders"] { CraLog.note(main.fadedFoldersReadout(label)); return true }
+        if let label = dict["fadedSplits"] { CraLog.note(main.fadedSplitsReadout(label)); return true }
         // rowCloses=<label>: "row closes <label>: <address> minus "Close and Keep Pinned" | …", the button under the pointer
         // at each shown tab row's end (SidebarClose: minus keeps a pinned tab, xmark archives).
         if let label = dict["rowCloses"] { CraLog.note(main.rowClosesReadout(label)); return true }
@@ -858,6 +859,13 @@ extension AppDelegate {
             other.activate(from: .current, options: [])
             return true
         }
+        // keyMismatch=1: Cra goes behind and forward again at once, which leaves AppKit's key window saying it isn't key;
+        // keyMismatch=<label> logs both answers (KeyWindowMismatch, #2585).
+        if let label = dict["keyMismatch"] {
+            if label == "1" { NSApp.deactivate(); NSApp.activate(ignoringOtherApps: true); return true }
+            CraLog.note("key window \(label): app says \(NSApp.keyWindow === main.window ? "main" : NSApp.keyWindow == nil ? "none" : "another"), window says \(main.window?.isKeyWindow == true ? "key" : "not key")")
+            return true
+        }
         // reopen=1: the reopen event a Dock click or a launcher (Raycast, `open -a`) sends Cra while it runs, once it has
         // brought Cra forward (a scenario's `cover link`). The window with the keyboard comes in front. &behind=1 first
         // sends that window behind the others, as a Raycast hotkey left it behind the other app's (#1789).
@@ -1007,6 +1015,8 @@ extension AppDelegate {
         if let v = dict["loadPinnedTabsOnLaunch"] { store.settings.loadPinnedTabsOnLaunch = v == "on"; return true }
         // resetPinnedTabsOnLaunch=on|off: Settings ▸ General ▸ "Reset pinned tabs when Cra opens" switched.
         if let v = dict["resetPinnedTabsOnLaunch"] { store.settings.resetPinnedTabsOnLaunch = v == "on"; return true }
+        // openPinnedTabsInToday=on|off: Settings ▸ Tabs & Links ▸ Behavior's saved-page click switched (#2420).
+        if let v = dict["openPinnedTabsInToday"] { store.settings.openPinnedTabsInToday = v == "on"; return true }
         // suggestionsUnderToolbarAddress=on|off: Settings ▸ General ▸ "Show suggestions under the toolbar’s address" switched.
         if let v = dict["suggestionsUnderToolbarAddress"] { store.settings.suggestionsUnderToolbarAddress = v == "on"; return true }
         // showReaderButton=on|off: Settings ▸ General ▸ "Show the Reader button" switched (#1253).

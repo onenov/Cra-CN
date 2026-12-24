@@ -233,11 +233,11 @@ final class SuggestionEngine {
         }
         if case .newTab = mode, let folderSpace, let space = store.space(folderSpace) {
             // The bar shows `maxRows` rows: a folder named as typed comes first, and otherwise at most one
-            // whose name has a word starting with the query, so a letter or two never pushes the tabs out.
+            // whose name has a word the query finds, so a letter or two never pushes the tabs out.
             let folders = searchableFolders(in: space, cards: settings.folderCards, siteIcons: settings.siteIconsOnFolders)
             let named = folders.filter { $0.title.lowercased() == q }
             let begins = folders.filter { f in
-                f.title.lowercased() != q && f.title.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }).contains { $0.hasPrefix(q) }
+                f.title.lowercased() != q && FolderMoveTarget.names(q, in: f.title.lowercased())
             }
             let ranked = named + begins.prefix(1)
             let exact = !named.isEmpty
@@ -280,15 +280,36 @@ final class SuggestionEngine {
         return result
     }
 
-    /// The bar scoped to a site (after Tab): one row, the typed text searched there.
-    func suggestions(for rawQuery: String, in site: SiteSearch) -> SuggestionResult {
+    /// The bar scoped to a site (after Tab): the typed text searched there, and with "Past searches in site search" on
+    /// (#2478) the searches made there before that it starts, from the bar's profile's history. While the field may
+    /// complete (`completing`), those that begin with it are above it and the newest completes it, as in Arc.
+    func suggestions(for rawQuery: String, in site: SiteSearch, completing: Bool, spaceShown: UUID? = nil) -> SuggestionResult {
+        barProfile = profile(spaceShown: spaceShown)
         let query = rawQuery.trimmingCharacters(in: .whitespaces)
         var result = SuggestionResult(query: query)
         guard !query.isEmpty else { return result }
         result.items = [Suggestion(id: "typed", kind: .search, title: query, subtitle: site.rowCaption ?? "", url: site.searchURL(query),
                                    faviconKey: nil, symbol: "magnifyingglass", trailing: nil, score: 1000)]
+        guard listsPastSearches, let history = SiteSearchHistory(site) else { return result }
+        let pages = searchIndex.history.rows.map { (url: $0.0.url, lastVisit: $0.0.lastVisit) }
+            + chromium.rows(for: query, profile: barProfile).map { (url: $0.entry.url, lastVisit: $0.entry.lastVisit) }
+        let past = history.rows(typed: rawQuery, completing: completing, pages: pages, limit: CommandBarRowWindow.rows(store.settings) - 1)
+        func row(_ words: String) -> Suggestion {
+            Suggestion(id: "past:\(words)", kind: .search, title: words, subtitle: "", url: site.searchURL(words), faviconKey: nil,
+                       symbol: "magnifyingglass", trailing: nil, score: 0)
+        }
+        if let first = past.above.first {
+            result.items.insert(contentsOf: past.above.map(row), at: 0)
+            result.inlineCompletion = first
+            result.completionRowID = result.items[0].id
+        }
+        result.items += past.below.map(row)
         return result
     }
+
+    /// Whether a site search lists the searches made there before (#2478). An incognito window suggests nothing from
+    /// the normal profile.
+    var listsPastSearches: Bool { store.settings.siteSearchHistory && !incognito }
 
     /// The bar scoped to a space's open tabs ("%" Tab): its favorites, pinned and today tabs but
     /// the one in front, and nothing from history, the archive or the network.
@@ -304,7 +325,8 @@ final class SuggestionEngine {
             let score = q.isEmpty ? 0 : Self.score(scoreQuery, Self.searchable(title: tab.displayTitle, url: tab.tab?.url ?? ""))
             return TabSearchScope.Candidate(id: tab.id, score: score, lastActive: tab.tab?.timeLastActiveAt)
         }, typed: !q.isEmpty)
-        result.items = ranked.prefix(Self.maxRows).compactMap { byID[$0] }.map { tab in
+        // As many as the unscoped bar holds: five in view, the rest a scroll away (#2588).
+        result.items = ranked.prefix(CommandBarRowWindow.rows(store.settings)).compactMap { byID[$0] }.map { tab in
             Suggestion(id: "tab:\(tab.id)", kind: .switchToTab(tab.id), title: tab.displayTitle, subtitle: Self.humanURL(tab.tab?.url ?? ""),
                        url: tab.tab?.url, faviconKey: tab.tab?.faviconKey, symbol: nil, trailing: L10n.tr("Switch to Tab"), score: 0, spaceID: spaceID)
         }
@@ -318,14 +340,12 @@ final class SuggestionEngine {
         // A typed chrome:// finds Chromium's pages, which show as cra:// (#944).
         let q = ChromePageAddress.query(query.lowercased())
         var result = SuggestionResult(query: query)
-        let rows = actionRows(q, currentTabID: currentTabID, spaceShown: spaceShown).filter { row in
-            if case .command(let id) = row.suggestion.kind { return ActionSearchScope.lists(actionID: id) }
-            return true
-        }
+        let rows = actionRows(q, currentTabID: currentTabID, spaceShown: spaceShown, scoped: true)
         let ranked = ActionSearchScope.rank(rows.indices.map {
             ActionSearchScope.Candidate(id: $0, score: rows[$0].suggestion.score, uses: rows[$0].uses)
         }, typed: !q.isEmpty)
-        result.items = ranked.prefix(Self.maxRows).map { rows[$0].suggestion }
+        // Every one of them, as in Arc: five in view, the rest a scroll or a ↓ away (#2588).
+        result.items = ranked.map { rows[$0].suggestion }
         return result
     }
 
@@ -1075,8 +1095,9 @@ final class SuggestionEngine {
     }
 
     /// Commands, space switches and moves the text names (all of them with nothing typed), each
-    /// scored by its name alone, with how often it was run from the bar.
-    private func actionRows(_ q: String, currentTabID: UUID?, spaceShown: UUID?, folderCards: Bool? = nil) -> [(suggestion: Suggestion, uses: Int)] {
+    /// scored by its name alone, with how often it was run from the bar. `scoped`: for the Actions scope, whose list is
+    /// ActionSearchScope's.
+    private func actionRows(_ q: String, currentTabID: UUID?, spaceShown: UUID?, folderCards: Bool? = nil, scoped: Bool = false) -> [(suggestion: Suggestion, uses: Int)] {
         var out: [(suggestion: Suggestion, uses: Int)] = []
         func nameScore(_ name: String, triggers: [String]) -> Double {
             let n = name.lowercased()
@@ -1089,14 +1110,17 @@ final class SuggestionEngine {
         // The commands of cards only while Open folders on cards is on (TabGroupEdits.offers).
         let cards = folderCards ?? store.settings.folderCards
         let pageURL = currentTabID.flatMap { store.item($0)?.tab?.url }
-        for a in bindings.actions where a.inCommandBar && TabGroupEdits.offers(action: a.id, cards: cards) {
+        for a in bindings.actions where (scoped ? ActionSearchScope.lists(actionID: a.id, inCommandBar: a.inCommandBar) : a.inCommandBar)
+            && TabGroupEdits.offers(action: a.id, cards: cards) {
             if a.id == PageWatchCommand.id, !PageWatchCommand.offered(url: pageURL, incognito: incognito) { continue }
             // On cards New Folder is New Group (TabGroupEdits.commandName). The row shows the name in Cra's language; typing
-            // finds it by that name, its English one, and the search words its translators gave it (#240).
+            // finds it by that name, its English one, Arc's other words for it (#2590), and the search words its
+            // translators gave it (#240).
             let english = TabGroupEdits.commandName(a.id, name: a.name, cards: cards)
             let name = L10n.lookup(english)
-            let triggers = a.triggers + L10n.searchWords(a.id)
-            let s = L10n.searchNames(english).map { nameScore($0, triggers: triggers) }.max() ?? 0
+            let triggers = a.triggers + ActionAliases.words(a.id) + L10n.searchWords(a.id)
+            var s = L10n.searchNames(english).map { nameScore($0, triggers: triggers) }.max() ?? 0
+            if scoped { s = ActionSearchScope.score(s, typed: q, words: a.triggers) }
             guard s > 0 else { continue }
             out.append((Suggestion(id: "cmd:\(a.id)", kind: .command(a.id), title: name, subtitle: L10n.tr("Command"),
                                    url: nil, faviconKey: nil, symbol: a.symbol ?? "command", trailing: a.primary?.display, score: s,
@@ -1261,7 +1285,7 @@ final class SuggestionEngine {
             let sid = store.spaceID(ofItem: id)
             let spaceName = sid.flatMap { store.space($0)?.title } ?? ""
             s.spaceID = sid
-            s.subtitle = [spaceName, store.isPinned(id) ? "Pinned" : "", Self.humanURL(s.url ?? "")].filter { !$0.isEmpty }.joined(separator: " · ")
+            s.subtitle = [spaceName, store.isPinned(id) ? L10n.tr("Pinned") : "", Self.humanURL(s.url ?? "")].filter { !$0.isEmpty }.joined(separator: " · ")
         case .archived(let id) where s.id.hasPrefix("arch:"):
             guard let entry = store.archive.first(where: { $0.id == id }) else { break }
             let spaceName = entry.sourceSpaceID.flatMap { store.space($0)?.title } ?? ""

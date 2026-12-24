@@ -345,12 +345,16 @@ extension MainWindowController {
         tabSwitcher.isDark = dark
         tabSwitcher.highlight = theme.switcherHighlight(dark: dark)
         tabSwitcher.palette = theme.palette
-        let items = tabSwitcherItems(allSpaces: allSpaces, labelsSpaces: TabSwitcherScope.labelsSpaces(action: action))
+        let make: () -> [TabSwitcher.Item] = { [weak self] in
+            self?.tabSwitcherItems(allSpaces: allSpaces, labelsSpaces: TabSwitcherScope.labelsSpaces(action: action)) ?? []
+        }
+        closingFromSwitcher = []
+        let items = make()
         // The cards, for a scenario: a tab by its title, a split as its panes' titles (#554).
         let cards = items.map { $0.panes.isEmpty ? $0.title : "split(" + $0.panes.map(\.title).joined(separator: " | ") + ")" }
         CraLog.note("tab switcher: \(items.count) cards: \(cards.joined(separator: ", "))")
         CraLog.note("tab switcher previews: \(items.filter { $0.snapshot != nil }.count)/\(items.count)")
-        tabSwitcher.debugOpen(items, held: held)
+        tabSwitcher.debugOpen(items, held: held, items: make)
     }
 
     /// `cra://debug?switcher=state`: the open switcher's selected card (#696).
@@ -538,7 +542,7 @@ extension MainWindowController {
             }
             actions.manageBoosts = { [weak self] in self?.showLibrary(.boosts) }
         }
-        siteControlCenterSpaceID = focusedSpaceID
+        siteControlCenterOrigin = SiteControlCenterOrigin(space: focusedSpaceID, tab: selectedTabID)
         let engine = page.map(PageEngines.engine(of:)) ?? .chromium
         let show = { [weak self] (safariEngine: SafariEngineRow?) in
             guard let self, let window = self.window, window.isVisible else { return }
@@ -570,7 +574,7 @@ extension MainWindowController {
         var actions = SiteControlCenterActions()
         actions.learnAboutProtectedMedia = { [weak self] in self?.openTab(Self.protectedMediaHelp) }
         actions.pressSafariEngine = { [weak self] row in self?.pressSafariEngine(row, for: url) }
-        siteControlCenterSpaceID = focusedSpaceID
+        siteControlCenterOrigin = SiteControlCenterOrigin(space: focusedSpaceID, tab: selectedTabID)
         let theme = store.space(focusedSpaceID)?.theme.resolved(systemDark: SystemAppearance.shared.isDark)
         siteControlCenter.show(relativeTo: content.convert(window.convertFromScreen(anchor), from: nil), of: content, url: url, secure: true,
                                dark: SystemAppearance.shared.isDark, themeColor: theme.flatMap { $0.accent ?? $0.colors.first },
@@ -950,6 +954,7 @@ extension MainWindowController {
             },
             toggleDevTools: { [weak self] in self?.browsers.runDevTools(.toggle) },
             devToolsOpen: { [weak self] in self?.browsers.visibleTabHasDevTools ?? false },
+            toast: { [weak self] in self?.showToast($0) },
             shelfMetrics: { [weak self] in (self?.zapCard?.bottomBarHeight ?? 0, self?.zapCard?.webArea.frame.height ?? 0) })
     }
 

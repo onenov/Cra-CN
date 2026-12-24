@@ -43,6 +43,8 @@ extension AppDelegate {
         }
         // boostClose=1: the editor closed, as its close button does (#1857).
         if dict["boostClose"] != nil { BoostEditorController.shared.close(); CraLog.note("boost editor closed"); return true }
+        // boostSizeClick=<label>[&shuffle=1]: a click on the editor's Size, or its menu's Shuffle (#2320).
+        if let label = dict["boostSizeClick"] { BoostEditorController.shared.debugSizeClick(label, shuffle: dict["shuffle"] == "1"); return true }
         // boostFonts=1: how far each font cell's "Aa" sits from the cell's middle (#478).
         if dict["boostFonts"] != nil { BoostFontCell.debugMeasure(); return true }
         // portraitCapture=<label>: "portrait capture <label>: shown=… background=… watermark=… image=WxH", Capture in
@@ -222,6 +224,11 @@ extension AppDelegate {
         if let label = dict["libraryArchive"] {
             let urls = store.archive.compactMap { $0.item.tab?.url }
             CraLog.note("library archive \(label): \(urls.isEmpty ? "empty" : urls.joined(separator: " | "))")
+            return true
+        }
+        // archiveMenuClear=1 (#2320): Clear Archive in the menu of the Library rail's Archived Tabs button, picked.
+        if dict["archiveMenuClear"] != nil {
+            (main.shell.sidebarHost as? SidebarView)?.debugLibrary?.debugPageMenu(.archive)?.performActionForItem(at: 0)
             return true
         }
         // mediaFiles=<label>: "media files <label>: a.png | b.mp4", what Library ▸ Media shows, newest first.
@@ -490,6 +497,7 @@ extension AppDelegate {
         if let watched = dict["mcpWatched"] {
             MainWindowController.agentTabsWatchedUnseen = watched == "on"
             MainWindowController.agentTabsNeverWatched = watched == "never"
+            for window in mainWindows { window.agentGlow?.look() }
             CraLog.note("mcp watched: \(watched)")
             return true
         }
@@ -588,6 +596,12 @@ extension AppDelegate {
         // readerEval=<label>&js=<expression>: the expression's value in the selected tab's Reader page.
         if let label = dict["readerEval"], let js = dict["js"] {
             main.readerEvaluate(js) { CraLog.note("reader eval \(label): \($0)") }
+            return true
+        }
+        // readerMenu=<label>: the Aa menu's themes with the settings in use, "reader menu <label>: … cut=…".
+        if let label = dict["readerMenu"] {
+            let menu = ReaderSettingsController(settings: store.settings.reader) { _ in }
+            CraLog.note("reader menu \(label): \(menu.readout)")
             return true
         }
         // readerSettings=font:sans,size:23,width:wide,theme:sepia: what the Aa menu does with those picks.
@@ -926,6 +940,8 @@ extension AppDelegate {
         // failFullScreenEntry=<n> (#1289): AppKit fails the next n of Cra's own full-screen entries, as macOS 27 failed
         // ⌘N's window from a window in full screen ("full screen: failed to enter, trying once more").
         if let v = dict["failFullScreenEntry"], let n = Int(v) { MainWindowController.failFullScreenEntryForTests = max(0, n); return true }
+        // screenLocked=<0|1> (#2587): Cra hears that the screen was locked or unlocked.
+        if let v = dict["screenLocked"] { MainWindowController.setScreenLockedForTests(v == "1"); return true }
         if let spec = dict["snapshot"], let out = dict["out"] { ViewSnapshot.write(spec, in: main.window, to: out); return true }
         // The visible Library empty message's presentation animation for the scenario.
         if let label = dict["libraryEmptyAppearance"] {
@@ -991,6 +1007,8 @@ extension AppDelegate {
         // hover-only controls, #243) until the pointer moves or the sidebar changes. The URL pill
         // and favorite tiles take it too (#293), and the space dock's cells (#252). hoverOff leaves the view.
         // within=<View[,n]> limits the search to that view's subtree. hoverFade=<label> reports the actual layer animations.
+        // rest=1 on a sidebar row: the pointer rests there, so the row keeps the hover through the rebuilds of a drag of
+        // the sidebar's edge, as a pointer held still over it does.
         if let spec = dict["hover"] {
             let view: NSView?
             if let parent = dict["within"] {
@@ -1000,7 +1018,7 @@ extension AppDelegate {
             }
             let on = dict["hoverOff"] != "1"
             switch view {
-            case let row as SidebarRowView: row.list?.debugHover(row)
+            case let row as SidebarRowView: row.list?.debugHover(row, restForCard: dict["rest"] == "1")
             case let pill as SidebarURLPill: pill.debugHover(on)
             case let tile as FavoriteTileView: tile.debugHover(on)
             case let cell as SpaceCellView: (cell.superview?.superview as? SpaceDockView)?.debugHover(on ? cell : nil)
