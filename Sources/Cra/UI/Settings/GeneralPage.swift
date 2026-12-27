@@ -7,13 +7,6 @@ import SwiftUI
 /// Settings ▸ General.
 struct GeneralPage: View {
     @Environment(SidebarStore.self) private var store
-    @State private var language = InterfaceLanguage.selection()
-    private var languageOptions: [String] {
-        let packs = InterfaceLanguage.packs()
-        // Preserve a region-specific selection previously made in macOS (such as en-GB).
-        return language.isEmpty || packs.contains(language) ? packs : packs + [language]
-    }
-
     @State private var error: String?
     @State private var webEngine = PageEngines.defaultEngine
     private let system = SystemIntegration.shared
@@ -21,39 +14,6 @@ struct GeneralPage: View {
     var body: some View {
         @Bindable var store = store
         SettingsCardPane {
-            SettingsCard {
-                SettingsCardRow {
-                    Text(L10n.tr("App language")).font(.system(size: 13))
-                } trailing: {
-                    Picker(selection: Binding(get: { language }, set: { selected in
-                        InterfaceLanguage.select(selected)
-                        language = selected
-                    })) {
-                        Text(L10n.tr("Follow System")).tag(InterfaceLanguage.system)
-                        ForEach(languageOptions, id: \.self) { code in
-                            Text(verbatim: InterfaceLanguage.name(code)).tag(code)
-                        }
-                    } label: {
-                        Text(L10n.tr("App language"))
-                    }
-                    .labelsHidden().fixedSize()
-                }
-                if language != InterfaceLanguage.selectionAtLaunch {
-                    SettingsCardRow {
-                        Text(L10n.tr("Restart Cra to apply the change.")).font(.system(size: 11)).foregroundStyle(.secondary)
-                    } trailing: {
-                        Button(L10n.tr("Restart Cra")) {
-                            DispatchQueue.main.async {
-                                guard let app = NSApp.delegate as? AppDelegate else { return }
-                                if DownloadHistory.shared.hasRunningDownloads && !app.confirmQuitCancellingDownloads() { return }
-                                app.relaunch()
-                            }
-                        }
-                    }
-                }
-            }
-            .settingsSearchTarget("App language")
-
             // #305: onboarding's "Choose where the address bar goes". Arc keeps it in View ▸ Show Toolbar.
             SettingsHeader("Address bar")
             SettingsFeatureCard {
@@ -128,6 +88,16 @@ struct GeneralPage: View {
                                  trailing: {
                     WebEngineMenu(engine: Binding(get: { webEngine }, set: { webEngine = $0; PageEngines.setDefaultEngine($0) }))
                         .fixedSize()
+                })
+                SettingsCardDivider()
+                // Not in Arc (#2539): Cra's own words in another language than the Mac's.
+                SettingsPlainRow("Language", detail: "Websites keep their own language.", trailing: {
+                    HStack(spacing: 8) {
+                        if CraLocalization.needsRestart(chosen: store.settings.language) {
+                            Button(L10n.tr("Restart Cra")) { (NSApp.delegate as? AppDelegate)?.relaunch() }
+                        }
+                        LanguageMenu(language: $store.settings.language).fixedSize()
+                    }
                 })
             }
 

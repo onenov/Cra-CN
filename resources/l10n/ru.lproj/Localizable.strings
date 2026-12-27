@@ -434,7 +434,6 @@
 "Enter a JavaScript snippet." = "Введите код JavaScript.";
 
 /* Панель команд и быстрые действия */
-
 "Typing" = "Ввод текста";
 "Send a Message…" = "Отправить сообщение…";
 "args: words after the alias · currentURL: page URL or null\nReturn an HTTP(S) URL, or null to search normally." = "args — слова после имени · currentURL — адрес страницы или null\nВерните URL со схемой HTTP или HTTPS либо null для обычного поиска.";
@@ -444,7 +443,7 @@
 "Add ChatGPT to your Search suggestions, or press %@ to ask any question instantly." = "Добавьте ChatGPT в поисковые подсказки или нажмите %@ и задайте вопрос.";
 "Add ChatGPT to your Search suggestions, or start typing ChatGPT, hit Tab, to ask any question instantly." = "Добавьте ChatGPT в поисковые подсказки или начните вводить ChatGPT, нажмите Tab и задайте вопрос.";
 "%@ %@" = "%@ %@";
-
+"Focus on %@" = "Перейти в пространство %@";
 "Extension: %@" = "Расширение: %@";
 "Delete Suggestion (⌥⌘⌫)" = "Удалить подсказку (⌥⌘⌫)";
 "Learn more about your data on Cra %@." = "Подробнее о ваших данных в Cra — %@.";
@@ -471,7 +470,7 @@
 "Learn the Essential Shortcuts" = "Основные сочетания клавиш";
 "Customized Shortcuts" = "Изменённые сочетания";
 "Default Shortcuts" = "Стандартные сочетания";
-
+"Type a feature name or shortcut (like “⌘E”)" = "Действие или сочетание клавиш (⌘E)";
 "Custom Shortcuts" = "Свои сочетания клавиш";
 "Change shortcuts for your favorite actions, and even choose whether Cra or a website takes priority." = "Настройте сочетания клавиш для частых действий и выберите, кто обрабатывает их первым — Cra или сайт.";
 "Reset Shortcut to Default" = "Вернуть стандартное сочетание";
@@ -717,10 +716,7 @@
 "Group %@" = "Группа %@";
 "New %@" = "Создать — %@";
 "Copy Links" = "Скопировать ссылки";
-
-
-
-
+"Archive menu action" = "Переместить в архив";
 "Archive Items" = "Переместить объекты в архив";
 "Archive Tabs" = "Переместить вкладки в архив";
 "Pinned Tab to %@" = "Вкладка закреплена в «%@»";
@@ -733,7 +729,6 @@
 "Split View" = "Параллельный просмотр";
 "Group" = "Группа";
 "Share %@…" = "Поделиться ссылкой (%@)…";
-
 "Create %@" = "Создать (%@)";
 "Ask on Page" = "Спросить о странице";
 "Tab restored to %@. Click to view." = "Вкладка восстановлена в «%@». Нажмите, чтобы перейти к ней.";
@@ -1295,10 +1290,6 @@
 "%@ of %@" = "%@ из %@";
 "No favorites" = "В «Избранном» пусто";
 "No tabs" = "Нет вкладок";
-
-
-
-
 "Not a web page" = "Это не веб-страница";
 "Older than the newest %@ archived tabs" = "В архиве есть более новые вкладки. Лимит импорта — %@.";
 "Not one of the live folder's items" = "Не входит в смарт-папку";
@@ -1333,8 +1324,6 @@
 "Full name" = "Полное имя";
 "Reset" = "Сбросить";
 "Use your macOS full name" = "Использовать полное имя из macOS";
-"OPEN\nSOURCE" = "ОТКРЫТЫЙ\nКОД";
-"EARLY" = "С";
 "Profiles help keep your data separate across Spaces — like history, logins, cookies, and extensions. You can use any Profile across one or more Spaces." = "Профили позволяют разделить историю, данные для входа, файлы cookie и расширения разных пространств. Один профиль можно использовать в нескольких пространствах.";
 "Your Profiles" = "Ваши профили";
 "Create Profile…" = "Создать профиль…";
@@ -1724,10 +1713,6 @@
 "%@ Cra can’t use" = "Не поддерживается — %@";
 "No block list is in use." = "Списки блокировки не используются.";
 "In use: %@ from %@." = "Активно · %1$@ · %2$@";
-
-
-
-
 "1 domain" = "1 домен";
 "%@ domains" = "Доменов — %@";
 "1 rule Cra can’t use" = "Cra не поддерживает 1 правило";
@@ -1910,8 +1895,6 @@
 "These sites never go to sleep. %@" = "Вкладки этих сайтов не переходят в спящий режим. %@";
 "Tabs playing sound, recording or holding text you typed stay in memory." = "В памяти остаются вкладки, в которых воспроизводится звук, идёт запись или есть введённый вами текст.";
 "a custom server" = "свой сервер";
-
-
 "Lookups go in plain text to the network’s resolver." = "Запросы передаются на DNS-сервер вашей сети без шифрования.";
 "No provider set, so pages can’t load. Choose one." = "Выберите провайдера, иначе страницы не загрузятся.";
 "Encrypted through %@. If it’s down, pages don’t load." = "Запросы шифруются и передаются через %@. Если сервис недоступен, страницы не загружаются.";
@@ -2012,7 +1995,6 @@
 "What Cra was doing when it crashed, with nothing that identifies you." = "Сведения о работе Cra в момент сбоя. В отчёте нет данных, по которым вас можно узнать.";
 
 /* Расширения и доступ к сайтам */
-
 "Unpin" = "Открепить";
 "Pin" = "Закрепить";
 "Add Extension…" = "Установить расширение…";
@@ -2041,6 +2023,7 @@
 "Share “%@” with every profile?" = "Сделать расширение «%@» общим для всех профилей?";
 "Cra installs it from the Chrome Web Store in each of your profiles, and in profiles you make later. Each profile keeps its own settings for it.\n\nChrome’s extension manager then shows it as managed by Cra: choose its profiles or remove it here, in Settings." = "Cra установит расширение из интернет-магазина Chrome во все существующие и будущие профили. У каждого профиля будут свои настройки расширения.\n\nНа странице расширений Chrome появится пометка, что расширением управляет Cra. Выбирать профили и удалять расширение можно здесь, в настройках.";
 "Use %@’s “%@” in %@?" = "Использовать в профиле «%3$@» расширение «%2$@» из профиля «%1$@»?";
+"Use %@’s “%@” in %@ and %@?" = "Использовать в профилях %3$@ и %4$@ расширение «%2$@» из профиля «%1$@»?";
 "%@ has “%@” already, with its own settings and sign-in. While it’s shared, it uses %@’s instead. Websites’ cookies and logins stay each profile’s own." = "В профиле «%@» уже есть расширение «%@» со своими настройками и учётной записью. При общем доступе расширение будет использовать настройки и учётную запись из профиля «%@». У каждого профиля останутся свои файлы cookie и данные для входа на сайты.";
 "%@ have “%@” already, with their own settings and sign-in. While it’s shared, they use %@’s instead. Websites’ cookies and logins stay each profile’s own." = "В профилях %@ уже есть расширение «%@» со своими настройками и учётными записями. При общем доступе расширение будет использовать настройки и учётную запись из профиля «%@». У каждого профиля останутся свои файлы cookie и данные для входа на сайты.";
 "%@ has “%@” already, with its own settings and sign-in. While it’s shared, it uses %@’s instead." = "В профиле «%@» уже есть расширение «%@» со своими настройками и учётной записью. При общем доступе расширение будет использовать настройки и учётную запись из профиля «%@».";
@@ -2200,7 +2183,6 @@
 "This video has its own Space. Swipe left or right with three fingers, or press ⌃← or ⌃→, to go between them." = "Видео открыто на отдельном рабочем столе. Для переключения смахните тремя пальцами влево или вправо либо нажмите ⌃← или ⌃→.";
 "Exit Full Screen" = "Выйти из полноэкранного режима";
 "Go to Video" = "Перейти к видео";
-
 "Nothing Is Playing" = "Сейчас ничего не воспроизводится";
 "Paused %@" = "На паузе (%@)";
 "%@ Kept Playing" = "Звук или видео продолжает воспроизводиться (%@)";
@@ -2459,7 +2441,7 @@
 "Ask a question…" = "Задать вопрос…";
 "Find or ask…" = "Найти или спросить…";
 "Instant Links" = "Мгновенные ссылки";
-
+"Press ⇧↩ for any web search to instantly open the top result. You can also search multiple queries!" = "Чтобы открыть первый результат поиска, нажмите ⇧↩. Можно искать сразу по нескольким запросам.";
 "Searching the web for you…" = "Идёт поиск в интернете…";
 "Oops, something went wrong." = "Что-то пошло не так.";
 "Turn Off Max" = "Выключить Max";
@@ -2473,7 +2455,7 @@
 "Add color to new tab groups" = "Подбирать цвет новых групп";
 "5-Second Previews" = "Предпросмотр за 5 секунд";
 "Let Cra do more for you with Max, so you can do less. Power up your browsing with Apple Intelligence on this Mac and spend time on the things that matter — on or off screen." = "С помощью Apple Intelligence на этом Mac Max берёт на себя часть повседневных задач и освобождает вам время для важных дел.";
-
+"Press ⌘F on any page to ask a question and let Max answer it for you in seconds." = "Нажмите ⌘F на любой странице и задайте вопрос. Max ответит за несколько секунд.";
 "Have your tabs automatically renamed with tidier, shorter titles when you Pin them." = "При закреплении вкладок Cra даёт им короткие и понятные названия.";
 "Keep your many files more organized with smartly renamed downloads — and make them a little easier to find later." = "Cra подбирает понятные имена для скачанных файлов, чтобы их было проще найти.";
 "Folders from ⌘-clicked links are named after their tabs." = "Cra называет папки со ссылками, открытыми с ⌘, по содержимому вкладок.";
@@ -2579,6 +2561,15 @@
 "Colorful" = "Разноцветный";
 "Canary" = "Канареечный";
 "Early Birds" = "Ранние пташки";
+"Arcade" = "Аркада";
+"Landscape" = "Пейзаж";
+"Segments" = "Сегменты";
+"Silver" = "Серебро";
+"Blue" = "Синий";
+"Forest" = "Лес";
+"Amber" = "Янтарь";
+"Coral" = "Коралл";
+"%@ on %@" = "%1$@ на фоне «%2$@»";
 "Get what you want *twice* as fast." = "Находите нужное *вдвое* быстрее.";
 "Meet your new favorite browser" = "Знакомьтесь с новым браузером";
 "Protect your privacy" = "Защитите свои данные";
@@ -2675,9 +2666,10 @@
 "Incognito tab" = "Вкладка инкогнито";
 "After 12 hours" = "Через 12 часов";
 "After 1 day" = "Через 1 день";
-
 "After 7 days" = "Через 7 дней";
 "After 30 days" = "Через 30 дней";
+"After 90 days" = "Через 90 дней";
+"After 180 days" = "Через 180 дней";
 "No Downloads" = "Нет скачанных файлов";
 "Archive Inactive Tabs" = "Архивировать неактивные вкладки";
 "Manually closed and auto-archived tabs will appear here. You can adjust the auto-archive frequency in Settings." = "Здесь появятся вкладки, которые вы закрыли вручную или которые Cra автоматически перенёс в архив. Срок автоматической архивации можно изменить в настройках.";
@@ -2983,156 +2975,10 @@
 "trigger.zoomIn" = "приблизить крупнее увеличить";
 "trigger.zoomOut" = "отдалить мельче уменьшить";
 
-/* Additional macOS interface strings. */
-"Open Link in Split View" = "Открыть ссылку в разделённом виде";
-"Open Link in Little Window" = "Открыть ссылку в мини-окне";
-"Capture Image…" = "Захват изображения…";
-"Switch to Pinned Tab" = "Перейти к закреплённой вкладке";
-"Blocked" = "Заблокировано";
-"%@ mark on %@" = "Символ «%1$@» на фоне «%2$@»";
-"App language" = "Язык интерфейса";
-"Follow System" = "Как в системе";
-"Include Command or Control in your shortcut." = "Добавьте в сочетание клавиш Command или Control.";
-"Cra couldn’t record this key. Try another key." = "Cra не удалось записать эту клавишу. Попробуйте другую.";
-"“%@” already uses this shortcut." = "Это сочетание уже используется для «%@».";
-"Remove this shortcut from Unavailable Tabs to use it here." = "Сначала удалите это сочетание в разделе «Недоступные вкладки».";
-"Commands" = "Команды";
-"Pinned Tabs & Favorites" = "Закреплённые вкладки и избранное";
-"Shortcut Type" = "Тип сочетания клавиш";
-"Search tabs, spaces or shortcuts" = "Поиск вкладок, пространств и сочетаний клавиш";
-"Pin a tab or add a favorite to give it a shortcut." = "Закрепите вкладку или добавьте её в избранное, чтобы назначить сочетание клавиш.";
-"No matching tabs" = "Совпадений среди вкладок нет";
-"Choose a pinned tab or favorite to switch to it from any space in Cra." = "Выберите закреплённую вкладку или страницу из избранного, чтобы переходить к ней из любого пространства Cra.";
-"This shortcut is inactive. Restore the original pin or remove its shortcut to reuse these keys." = "Сочетание неактивно. Восстановите закреплённую вкладку или удалите её сочетание, чтобы использовать эти клавиши снова.";
-"Jump to this tab from any space. Click its keys and press a shortcut with Command or Control." = "Переходите к этой вкладке из любого пространства. Нажмите поле сочетания и введите комбинацию с Command или Control.";
-"Saved to Library" = "Сохранено в медиатеке";
-"Save to Library" = "Сохранить в медиатеку";
-"%@ from %@" = "%1$@ с сайта %2$@";
-"%@ of %@ %@" = "%1$@ из %2$@ %3$@";
-"Return this tab to the waiting agent now." = "Немедленно вернуть вкладку ожидающему агенту.";
-"No agent is actively waiting on tab_handoff(wait). Click only to mark the tab returned for an agent polling status." = "Ни один агент не ожидает через tab_handoff(wait). Нажатие лишь пометит вкладку как возвращённую для агента, опрашивающего статус.";
-"Cra Captures" = "Снимки Cra";
-"Pinned Tabs" = "Закреплённые вкладки";
-"Unavailable Tabs" = "Недоступные вкладки";
-"Unavailable Tab" = "Недоступная вкладка";
-"Let agents automate multiple browser actions" = "Разрешить агентам автоматизировать несколько действий в браузере";
-"One script can open tabs, fill in forms and save files." = "Один скрипт может открывать вкладки, заполнять формы и сохранять файлы.";
-"Disable window dragging from empty sidebar space" = "Не перемещать окно за пустую область боковой панели";
-"Show launch animation" = "Показывать анимацию запуска";
-"The top of the sidebar and the toolbar still move the window." = "Окно по-прежнему можно перемещать за верх боковой панели и за панель инструментов.";
-
-"Overview" = "Общий обзор";
-"Events" = "Мероприятия";
-"Record performance" = "Записывать показатели производительности";
-"Cra measures itself on this Mac: freezes, CPU and memory per process, tab timings." = "Cra измеряет на этом Mac зависания, нагрузку на ЦП и память по процессам и время операций с вкладками.";
-"Nothing leaves the Mac unless you export it with Help ▸ Export Diagnostics." = "Ничто не покидает Mac, если вы не экспортируете его с помощью Справка ▸ Экспорт диагностики.";
-"Findings" = "Выводы";
-"Main thread" = "Главная нить";
-"Stalls of ¼ s or more" = "Задержки на ¼ с или более";
-"Freezes of 1 s or more" = "Замораживания на 1 с или более";
-"Longest freeze" = "Самый длинный замораживание";
-"In menus, drags, alerts, start-up" = "В меню, перетаскивания, предупреждения, запуск";
-"Longest pass" = "Самый длинный пас";
-"Typical pass (99 %%)" = "Длительность прохода (99-й процентиль)";
-"Processes" = "Процессы";
-"not available" = "данные отсутствуют";
-"Mac" = "Mac";
-"CPU, all cores" = "ЦП, все ядра";
-"Memory pressure" = "Давление памяти";
-"Temperature" = "Температура";
-"Low Power Mode" = "Режим низкой мощности";
-"Free disk" = "Свободный диск";
-"Recording is off: no samples, no timers, nothing written. Files already recorded stay until you clear them." = "Запись отключена. Сбор данных, таймеры и запись файлов остановлены. Прежние записи сохраняются до удаления.";
-"Normal" = "Нормальный";
-"Nominal" = "Номинальная";
-"Fair" = "Справедливый";
-"Serious" = "Серьезные";
-"Critical" = "критические";
-"Warning" = "предупреждение";
-"%@ · %@ loaded · %@ asleep" = "%1$@ · %2$@ загруженные · %3$@ спящие";
-"Tab switch" = "Переключатель табуляции";
-"New page" = "Новая страница";
-"Page load" = "Загрузить страницу";
-"Waking a slept tab" = "Пробуждение спящей вкладки";
-"%@ typical · %@ slow" = "%1$@ типичный · %2$@ медленный";
-"Busy page (long tasks)" = "Занятая страница (длинные задачи)";
-"Late frames" = "Поздние кадры";
-"%@ · longest %@" = "%1$@ · самые длинные %2$@";
-"Video frames dropped" = "Отброшенные кадры видео";
-"Recording is off." = "Запись показателей производительности отключена.";
-"Nothing has happened this session: no stalls, crashed pages or failed loads." = "В этой сессии ничего не произошло: никаких задержек, сбоев страниц или неудачных загрузк.";
-"Stall" = "Сталл";
-"Freeze" = "Заморозить";
-"Busy %@ loop" = "Занятый %1$@ петля";
-"after %@" = "после %1$@";
-"Page process %@" = "Страница процесса %1$@";
-"Load failed (%@)" = "Неудачная загрузка (%1$@)";
-"Sites in the exported files become site-1, site-2… in every file, logs included. Without it they keep their host name (never the full address), as Cra's logs always have." = "Во всех экспортируемых файлах, включая журналы, имена сайтов заменяются на site-1, site-2… Если отключить этот параметр, сохраняются имена хостов, но не полные адреса, как и в обычных журналах Cra.";
-"Copy Summary" = "Копировать резюме";
-"Copy Summary never names a site. The recording lives in %@ and stays under 2 MB." = "В скопированной сводке нет названий сайтов. Запись хранится в %@ и занимает менее 2 МБ.";
-"Network, storage, audio" = "Сеть, хранение, аудио";
-"Other" = "Другое";
-"Click the address to edit it in place. %@ still opens the command bar." = "Нажмите адрес для правки на месте. %1$@ по-прежнему открывает командную строку.";
-"Click the toolbar’s address or press %@ to edit it in place, with suggestions below." = "Нажмите адрес на панели или %1$@ для правки на месте с подсказками внизу.";
-"%@ switches it too." = "Можно переключить и с помощью %1$@.";
-"The last session ended without quitting" = "Последняя сессия закончилась без выхода";
-"Cra %@ crashed, was forced to quit or the Mac lost power. Its last minute is in the export." = "Cra %1$@ сгорел, был вынужден выйти или Mac потерял питание. Его последняя минута в экспорте.";
-"Cra froze %@ time for a second or more" = "Cra замер %1$@ время на секунду или более";
-"Cra froze %@ times for a second or more" = "Cra замер %1$@ раз на секунду или более";
-"The longest lasted %@; %@ went past 2 s." = "Самое долгое зависание длилось %@. Число зависаний дольше 2 с — %@.";
-"The longest lasted %@." = "Максимальная длительность — %@.";
-"Frequent short stalls" = "Частые краткосрочные задержки";
-"%@ pauses of a quarter second or more since launch." = "%1$@ пауз в четверть секунды или более с момента запуска.";
-"The longest lasted %@%@." = "Самая большая длительность — %1$@%2$@.";
-"%@ long pass in menus, drags, alerts or start-up" = "Долгих операций в меню, при перетаскивании, показе предупреждений или запуске: %1$@";
-"%@ long passes in menus, drags, alerts or start-up" = "Долгих операций в меню, при перетаскивании, показе предупреждений или запуске: %1$@";
-"Not counted as freezes: Cra was in a loop of its own on purpose.%@" = "Не считается зависанием: Cra намеренно выполнял внутренний цикл.%1$@";
-"Recording costs %@ %% of a core" = "Запись занимает %1$@ %% одного ядра";
-"Over its %@ %% budget. The numbers still hold; selfCost in perf.json says which part costs it." = "Превышен лимит %1$@ %%. Результаты измерений остаются действительными. Источник нагрузки указан в поле selfCost файла perf.json.";
-"Cra kept working while the Mac was idle" = "Cra продолжал работать, пока Mac был в бездействии";
-"%@ %% of a core on average over %@ min without keyboard or mouse input. A playing video counts too." = "В среднем %1$@ %% одного ядра за %2$@ мин без ввода с клавиатуры или мыши. Воспроизведение видео тоже учитывается.";
-"%@ page stopped (“Aw, Snap!”)" = "%1$@ Страница остановилась (“О, Снап!”)";
-"%@ pages stopped (“Aw, Snap!”)" = "%1$@ страниц остановлено (“О, Снап!”)";
-"A page's process crashed, ran out of memory or was ended." = "Процесс страницы завершился сбоем, у него закончилось место в памяти или он был прекращён.";
-"A page" = "Страница";
-"Cra put %@ tab to sleep that used too much memory" = "Cra поставить вкладку %1$@ в спящий режим, которая использовала слишком много памяти";
-"Cra put %@ tabs to sleep that used too much memory" = "Cra поставить в спящий режим %1$@ вкладок, которые использовали слишком много памяти";
-"%@ grew past %@ GB while out of sight (%@). It loads again when you open it. Exporting diagnostics and sending them helps find out why." = "В фоновом режиме %@ превысил порог %@ ГБ (%@). Страница перезагрузится при открытии. Экспорт и отправка диагностики помогут выяснить причину.";
-"%@ page stopped responding" = "%1$@ страница перестала отвечать";
-"%@ pages stopped responding" = "%1$@ страниц перестали отвечать";
-"Chromium asked whether to wait or close the page." = "Chromium спросил, ждать ли или закрыть страницу.";
-"The Mac is short of memory" = "В Mac не хватает памяти";
-"macOS reports %@ memory pressure; pages may reload and everything slows down." = "macOS сообщает о давлении памяти %1$@; страницы могут перезагружаться и все замедляется.";
-"The Mac is running hot" = "Mac перегревает";
-"macOS slows the processor down until it cools." = "macOS замедляет процессор, пока он не охлаждается.";
-"Low Power Mode is on" = "Режим низкой мощности включён";
-"Video and scrolling may be less smooth." = "Видео и прокрутка могут быть менее плавными.";
-"The disk is almost full" = "Диск почти полный";
-"%@ free. Chromium's caches and swap need room." = "Свободно: %1$@. Для кеша Chromium и файла подкачки требуется место.";
-"Cra uses %@ of memory" = "Cra использует %1$@ памяти";
-"Tab sleeping has %@ tab asleep." = "Вкладка «Спящий» имеет %1$@ вкладок «Спящий».";
-"Tab sleeping has %@ tabs asleep." = "Вкладка спящая имеет %1$@ спящих вкладок.";
-"Pages you haven't looked at in a while (4 hours unless you change it) close, and reload when you open them. Settings ▸ System ▸ Environment can free them sooner, or when the Mac is short of memory." = "Неактивные страницы закрываются (по умолчанию через 4 часа) и загружаются при открытии. В разделе «Настройки ▸ Система ▸ Среда» можно уменьшить интервал или освобождать память, когда её мало.";
-
-/* 1.0.4 */
-"Focus on %@" = "Перейти в пространство %@";
-"Type a feature name or shortcut (like “⌘E”)" = "Действие или сочетание клавиш (⌘E)";
-"Use %@’s “%@” in %@ and %@?" = "Использовать в профилях %3$@ и %4$@ расширение «%2$@» из профиля «%1$@»?";
-"Press ⇧↩ for any web search to instantly open the top result. You can also search multiple queries!" = "Чтобы открыть первый результат поиска, нажмите ⇧↩. Можно искать сразу по нескольким запросам.";
-"Press ⌘F on any page to ask a question and let Max answer it for you in seconds." = "Нажмите ⌘F на любой странице и задайте вопрос. Max ответит за несколько секунд.";
-"Arcade" = "Аркада";
-"Landscape" = "Пейзаж";
-"Segments" = "Сегменты";
-"Silver" = "Серебро";
-"Blue" = "Синий";
-"Forest" = "Лес";
-"Amber" = "Янтарь";
-"Coral" = "Коралл";
-"%@ on %@" = "%1$@ на фоне «%2$@»";
-"After 90 days" = "Через 90 дней";
-"After 180 days" = "Через 180 дней";
+/* Новые строки, переведённые вместе с включением русского языка */
 "Space deleted! Use" = "Пространство удалено! Нажмите";
 "to undo." = "для отмены.";
+"Switch to Pinned Tab" = "Переключиться на закреплённую вкладку";
 "Edit Ad Block Filters…" = "Изменить фильтры блокировки рекламы…";
 "Open your own ad block filters, ready to type in." = "Открыть свои фильтры блокировки рекламы для редактирования.";
 "Allow local agents to control Cra is on now." = "Настройка «Разрешить локальным агентам управлять Cra» включена.";
@@ -3145,8 +2991,13 @@
 "Cra couldn’t remove itself from %@: %@" = "Не удалось удалить Cra из %@. %@";
 "This page says" = "Сообщение с этой страницы";
 "%@ says" = "Сообщение с сайта %@";
+"Blocked" = "Заблокировано";
+"%@ mark on %@" = "Логотип «%@» на фоне «%@»";
+"Click the address to edit it in place. %@ still opens the command bar." = "Нажмите на адрес, чтобы его изменить. Сочетание %@ по-прежнему открывает панель команд.";
+"Click the toolbar’s address or press %@ to edit it in place, with suggestions below." = "Чтобы изменить адрес на панели инструментов, нажмите на него или используйте %@. Подсказки появятся под строкой.";
 "%@ (its settings)" = "%@ (настройки отсюда)";
 "%@ (set up here)" = "%@ (настроено здесь)";
+"%@ switches it too." = "Положение адресной строки можно менять и с помощью %@.";
 "Ask to clean up tabs" = "Предлагать архивировать старые вкладки";
 "A card in the sidebar, when 10 tabs of a Space are a day old" = "Карточка появится на боковой панели, если вы сутки не открывали хотя бы 10 вкладок в одном пространстве.";
 "Once a day" = "Раз в день";
@@ -3155,6 +3006,22 @@
 "Clean Up Once" = "Один раз";
 "Clean Up Daily" = "Каждый день";
 "Don’t Ask Again" = "Больше не спрашивать";
+"Include Command or Control in your shortcut." = "Добавьте в сочетание клавишу Command или Control.";
+"Cra couldn’t record this key. Try another key." = "Эта клавиша не поддерживается. Попробуйте другую.";
+"“%@” already uses this shortcut." = "Это сочетание уже используется: «%@».";
+"Remove this shortcut from Unavailable Tabs to use it here." = "Чтобы использовать это сочетание здесь, удалите его в разделе «Недоступные вкладки».";
+"Commands" = "Команды";
+"Pinned Tabs & Favorites" = "Закреплённые вкладки и Избранное";
+"Pinned Tabs" = "Закреплённые вкладки";
+"Unavailable Tabs" = "Недоступные вкладки";
+"Unavailable Tab" = "Недоступная вкладка";
+"Shortcut Type" = "Тип сочетания";
+"Search tabs, spaces or shortcuts" = "Поиск вкладок, пространств и сочетаний";
+"Pin a tab or add a favorite to give it a shortcut." = "Чтобы назначить сочетание клавиш, закрепите вкладку или добавьте её в Избранное.";
+"No matching tabs" = "Нет подходящих вкладок";
+"Choose a pinned tab or favorite to switch to it from any space in Cra." = "Выберите закреплённую вкладку или вкладку из Избранного, чтобы переходить к ней из любого пространства.";
+"This shortcut is inactive. Restore the original pin or remove its shortcut to reuse these keys." = "Это сочетание не работает. Верните закреплённую вкладку или удалите сочетание, чтобы использовать эти клавиши снова.";
+"Jump to this tab from any space. Click its keys and press a shortcut with Command or Control." = "К этой вкладке можно перейти из любого пространства. Нажмите на поле и задайте сочетание клавиш с Command или Control.";
 "%@ searches with %@" = "Поиск в пространстве «%@» — через %@";
 "Search with the Profile’s engine" = "Использовать поисковую систему профиля";
 "Reset %@’s search engine" = "Сбросить поисковую систему пространства «%@»";
@@ -3162,9 +3029,14 @@
 "Lisbon Sights" = "Лиссабон";
 "No article to read on this page" = "На этой странице нет статьи для чтения";
 "1 Pop-up Blocked on This Page" = "На этой странице заблокировано 1 всплывающее окно";
+"Save to Library" = "Сохранить в библиотеку";
+"Saved to Library" = "Сохранено в библиотеке";
+"Cra Captures" = "Скриншоты Cra";
 "or" = "или";
 "Tab key" = "Tab";
 "Space key" = "Пробел";
+"%@ from %@" = "%@ с сайта %@";
+"%@ of %@ %@" = "%3$@: %1$@ из %2$@";
 "Host equals" = "Хост совпадает с";
 "New Claude Code sessions can use Cra." = "Cra доступен в новых сеансах Claude Code.";
 "Quit and reopen Claude to use Cra in its chats and Cowork." = "Чтобы использовать Cra в чатах и Cowork, закройте Claude и откройте снова.";
@@ -3176,6 +3048,8 @@
 "Refresh Windsurf's MCP servers to use Cra." = "Чтобы использовать Cra, обновите список серверов MCP в Windsurf.";
 "New Gemini CLI sessions can use Cra." = "Cra доступен в новых сеансах Gemini CLI.";
 "LM Studio's chats can use Cra once it's turned on in Program ▸ Integrations." = "Чтобы использовать Cra в чатах LM Studio, включите его в разделе Program ▸ Integrations.";
+"Return this tab to the waiting agent now." = "Вернуть эту вкладку ожидающему агенту.";
+"No agent is actively waiting on tab_handoff(wait). Click only to mark the tab returned for an agent polling status." = "Сейчас ни один агент не ждёт возврата вкладки через tab_handoff(wait). Кнопка лишь пометит вкладку как возвращённую. Агент увидит это при проверке статуса.";
 "network" = "сеть";
 "initialization" = "инициализация";
 "unknown language" = "неизвестный язык";
@@ -3187,10 +3061,17 @@
 "bad origin" = "недопустимый источник";
 "script load" = "загрузка скрипта";
 "unknown" = "неизвестно";
+"Let agents automate multiple browser actions" = "Разрешить агентам выполнять несколько действий подряд";
+"One script can open tabs, fill in forms and save files." = "Один скрипт может открывать вкладки, заполнять формы и сохранять файлы.";
 "Past searches in site search" = "История поиска по сайту";
 "List what you searched for on the site before." = "При поиске на сайте показывать ваши предыдущие запросы.";
 "Responsive tab titles" = "Адаптивные названия вкладок";
 "Tab titles too long for the sidebar get a shorter version that fits its width." = "Cra сокращает длинные названия вкладок, чтобы они помещались на боковой панели.";
+"Disable window dragging from empty sidebar space" = "Запретить перетаскивать окно за пустую область боковой панели";
+"The top of the sidebar and the toolbar still move the window." = "Окно по-прежнему можно перетаскивать за верхнюю часть боковой панели или за панель инструментов.";
+"Show launch animation" = "Показывать анимацию при запуске";
+
+/* Settings menus and messages that stayed in English */
 "12 hours" = "12 ч";
 "24 hours" = "24 ч";
 "7 days" = "7 дней";
@@ -3224,18 +3105,83 @@
 "Edge to edge" = "От края до края";
 "Added" = "Добавлен";
 "Can’t edit" = "Нельзя изменить";
+
+/* Производительность · обзор, события и экспорт */
+"Overview" = "Обзор";
+"Events" = "События";
+"Record performance" = "Записывать показатели производительности";
+"Cra measures itself on this Mac: freezes, CPU and memory per process, tab timings." = "Cra отслеживает зависания и измеряет время загрузки страниц и переключения вкладок. Для каждого процесса видны нагрузка на процессор и расход памяти.";
+"Nothing leaves the Mac unless you export it with Help ▸ Export Diagnostics." = "Данные остаются на Mac, пока вы не экспортируете их через меню «Справка» → «Экспортировать данные диагностики…».";
+"Findings" = "На что обратить внимание";
+"Main thread" = "Главный поток";
+"Stalls of ¼ s or more" = "Задержки от 250 мс";
+"Freezes of 1 s or more" = "Зависания от 1 с";
+"Longest freeze" = "Самое долгое зависание";
+"In menus, drags, alerts, start-up" = "В меню и диалогах, при запуске и перетаскивании";
+"Longest pass" = "Самый долгий цикл";
+"Typical pass (99 %%)" = "Время цикла (99-й процентиль)";
+"Processes" = "Процессы";
 "%@ %% CPU · %@" = "Процессор %@%% · память %@";
+"not available" = "Недоступно";
+"Mac" = "Mac";
+"CPU, all cores" = "Загрузка всех ядер процессора";
+"Memory pressure" = "Нагрузка на память";
+"Temperature" = "Температура";
+"Low Power Mode" = "Режим энергосбережения";
+"Free disk" = "Свободно на диске";
+"Recording is off: no samples, no timers, nothing written. Files already recorded stay until you clear them." = "Запись отключена. Cra не собирает и не сохраняет данные. Таймеры остановлены. Прежние записи останутся, пока вы их не удалите.";
+"%@ · %@ loaded · %@ asleep" = "Всего %@ · загружено %@ · выгружено %@";
+"Tab switch" = "Переключение вкладок";
+"New page" = "Создание страницы";
+"Page load" = "Загрузка страницы";
+"Waking a slept tab" = "Возврат к выгруженной вкладке";
+"%@ typical · %@ slow" = "Обычно %@ · в 95%% случаев до %@";
+"Busy page (long tasks)" = "Длительные задачи на странице";
+"Late frames" = "Кадры с задержкой";
+"%@ · longest %@" = "%@ · самая долгая задержка %@";
+"Video frames dropped" = "Пропущено кадров видео";
+"Recording is off." = "Запись отключена.";
+"Nothing has happened this session: no stalls, crashed pages or failed loads." = "За этот сеанс не было задержек, сбоев на страницах или ошибок загрузки.";
+"Sites in the exported files become site-1, site-2… in every file, logs included. Without it they keep their host name (never the full address), as Cra's logs always have." = "При экспорте Cra заменит имена сайтов на site-1, site-2 и т. д. во всех файлах, включая журналы. Если отключить эту настройку, в файлах останутся имена хостов. Полные адреса не сохраняются.";
+"Copy Summary" = "Скопировать сводку";
+"Copy Summary never names a site. The recording lives in %@ and stays under 2 MB." = "Сводка не содержит названий сайтов. Запись занимает меньше 2 МБ и хранится в папке %@.";
+
+/* Производительность · результаты измерений */
+"The last session ended without quitting" = "Предыдущий сеанс завершился неожиданно";
+"Cra %@ crashed, was forced to quit or the Mac lost power. Its last minute is in the export." = "Возможно, в Cra %@ произошёл сбой, приложение закрыли принудительно или у Mac отключилось питание. В файлы диагностики войдут данные за последнюю минуту сеанса.";
+"The longest lasted %@; %@ went past 2 s." = "Самое долгое зависание — %@. Зависаний на 2 с и дольше — %@.";
+"The longest lasted %@." = "Самое долгое зависание — %@.";
+"Frequent short stalls" = "Частые короткие задержки";
 "Not counted as freezes: Cra was in a loop of its own on purpose. The longest lasted %@." = "Для этих действий Cra запускает отдельный цикл и не считает их зависаниями. Самый долгий цикл занял %@.";
 "Not counted as freezes: Cra was in a loop of its own on purpose." = "Для этих действий Cra запускает отдельный цикл и не считает их зависаниями.";
+"Recording costs %@ %% of a core" = "Запись загружает одно ядро на %@%%";
+"Over its %@ %% budget. The numbers still hold; selfCost in perf.json says which part costs it." = "Это выше порога в %@%%. Замеры по-прежнему точны. В поле selfCost файла perf.json видно, на что уходит процессорное время.";
+"Cra kept working while the Mac was idle" = "Cra продолжал работать во время простоя Mac";
+"%@ %% of a core on average over %@ min without keyboard or mouse input. A playing video counts too." = "За %2$@ мин простоя Cra в среднем загружал одно ядро на %1$@%%. Простоем считается время без ввода с клавиатуры и мыши, даже если воспроизводилось видео.";
+"A page's process crashed, ran out of memory or was ended." = "Процесс страницы завершился из-за сбоя или нехватки памяти. Его также могли завершить принудительно.";
 "A page grew past %@ GB while out of sight (%@). It loads again when you open it. Exporting diagnostics and sending them helps find out why." = "Фоновая страница заняла больше %@ ГБ памяти (%@). Когда вы вернётесь на неё, она загрузится заново. Чтобы помочь найти причину, экспортируйте данные диагностики и отправьте их разработчикам.";
+"%@ grew past %@ GB while out of sight (%@). It loads again when you open it. Exporting diagnostics and sending them helps find out why." = "Расход памяти для %@ в фоновом режиме превысил %@ ГБ (%@). При открытии Cra загрузит содержимое заново. Чтобы помочь найти причину, экспортируйте данные диагностики и отправьте их разработчикам.";
+"Chromium asked whether to wait or close the page." = "Chromium предложил подождать или закрыть страницу.";
+"The Mac is short of memory" = "На Mac не хватает памяти";
 "macOS reports critical memory pressure; pages may reload and everything slows down." = "По данным macOS, нагрузка на память критическая. Mac может работать медленнее, а страницы — перезагружаться.";
 "macOS reports warning memory pressure; pages may reload and everything slows down." = "По данным macOS, нагрузка на память повышена. Mac может работать медленнее, а страницы — перезагружаться.";
+"The Mac is running hot" = "Mac сильно нагрелся";
+"macOS slows the processor down until it cools." = "macOS снижает скорость работы процессора, пока он не остынет.";
+"Low Power Mode is on" = "Включён режим энергосбережения";
+"Video and scrolling may be less smooth." = "Воспроизведение видео и прокрутка могут стать менее плавными.";
+"The disk is almost full" = "На диске почти не осталось места";
+"%@ free. Chromium's caches and swap need room." = "Свободно %@. Для кеша Chromium и файла подкачки нужно место на диске.";
+"Cra uses %@ of memory" = "Cra использует %@ памяти";
+"Pages you haven't looked at in a while (4 hours unless you change it) close, and reload when you open them. Settings ▸ System ▸ Environment can free them sooner, or when the Mac is short of memory." = "По умолчанию Cra выгружает вкладки через 4 часа бездействия. При открытии они загружаются заново. В разделе «Настройки» → «Система» → «Среда» можно сократить этот срок или включить выгрузку при нехватке памяти.";
+
+/* Производительность · события и состояние Mac */
 "Stall %@" = "Задержка — %@";
 "Freeze %@" = "Зависание — %@";
 "Busy tracking loop %@" = "Меню или перетаскивание — %@";
 "Busy modal loop %@" = "Диалоговое окно — %@";
 "Busy launch loop %@" = "Запуск — %@";
 "Busy %@ loop %@" = "Цикл «%@» — %@";
+"after %@" = "после %@";
 "Page process crashed" = "Сбой процесса страницы";
 "Page process killed" = "Процесс страницы завершён принудительно";
 "Page process out of memory" = "Процессу страницы не хватило памяти";
@@ -3244,7 +3190,9 @@
 "Page process integrity failure" = "Процесс страницы не прошёл проверку целостности";
 "Page process unresponsive" = "Процесс страницы не отвечает";
 "Page process responsive again" = "Процесс страницы снова отвечает";
+"Page process %@" = "Процесс страницы · %@";
 "Tab put to sleep, it used too much memory (%@)" = "Вкладка выгружена из-за большого расхода памяти (%@)";
+"Load failed (%@)" = "Не удалось загрузить страницу (%@)";
 "Load failed (error %@)" = "Не удалось загрузить страницу (ошибка %@)";
 "Main thread loop: tracking" = "меню или перетаскивание";
 "Main thread loop: modal" = "диалоговое окно";
@@ -3252,11 +3200,25 @@
 "Main thread loop: default" = "обычный режим";
 "Main thread loop: common" = "общий режим";
 "GPU" = "Графический процессор";
+"Network, storage, audio" = "Сеть, хранилище и звук";
+"Other" = "Другое";
+"Normal" = "В норме";
+"Warning" = "Повышенная";
+"Critical" = "Критическая";
+"Nominal" = "В норме";
+"Fair" = "Повышенная";
+"Serious" = "Высокая";
+
+/* Подтверждение очистки архива */
 "Are you sure you’d like to Clear Archive?" = "Очистить архив?";
 "This action is permanent." = "Это действие нельзя отменить.";
+
+/* Закреплённые вкладки в разделе «Сегодня» */
 "Open All in New Tabs" = "Открыть все в новых вкладках";
 "Open pinned tabs in Today" = "Открывать закреплённые вкладки в разделе «Сегодня»";
 "Clicking a pinned tab opens its saved page in a new Today tab. The pin stays unchanged." = "При нажатии на закреплённую вкладку её сохранённая страница открывается в новой вкладке раздела «Сегодня». Закреплённая вкладка остаётся без изменений.";
+
+/* Значки расширений и папок */
 "Shield" = "Щит";
 "Lock Shield" = "Щит с замком";
 "Key" = "Ключ";
@@ -3272,12 +3234,18 @@
 "Paintbrush" = "Кисть";
 "Globe" = "Глобус";
 "Puzzle Piece" = "Деталь пазла";
+
+/* Списки фильтров */
 "%@ of %@ selected" = "Выбрано %@ из %@";
+
+/* Подсказки для подключения агентов по MCP */
 "Cra didn’t find %@ on this Mac." = "Cra не нашёл %@ на этом Mac.";
 "Cra is in %@’s MCP settings." = "Cra уже добавлен в настройки MCP для %@.";
 "%@ has Cra at another location. Click to point it at this Cra." = "В настройках %@ указан другой путь к Cra. Нажмите, чтобы использовать эту копию Cra.";
 "%@’s settings file isn’t one Cra can change safely. Copy the configuration and add it by hand." = "Cra не может безопасно изменить файл настроек %@. Скопируйте конфигурацию и добавьте её вручную.";
 "Add Cra to %@’s MCP settings." = "Добавить Cra в настройки MCP для %@.";
+
+/* Значки папок */
 "Heart" = "Сердце";
 "Triangle" = "Треугольник";
 "Asterisk" = "Звёздочка";
@@ -3298,7 +3266,9 @@
 "Music" = "Музыка";
 "Skull" = "Череп";
 
-/* macOS 1.0.4 */
+/* Поделиться Cra */
+
+/* macOS */
 "%@ and %@ more" = "%@ и ещё %@";
 "%@ data was not found on this Mac." = "На этом Mac нет данных %@.";
 "%@ earlier (not isolated for sensitive passwords)" = "Ранее %@ (без изоляции конфиденциальных паролей)";
@@ -3326,6 +3296,7 @@
 "Asked to wait before updating again" = "Подождите перед следующим обновлением";
 "Azure DevOps rate limit exceeded" = "Превышен лимит запросов к Azure DevOps";
 "Bookmarks Menu" = "Меню закладок";
+"Capture Image…" = "Захват изображения…";
 "Clear Cache" = "Очистить кеш";
 "Clear Site Data" = "Удалить данные сайта";
 "Collapse" = "Свернуть";
@@ -3406,6 +3377,8 @@
 "Notion pages you open will show up here automatically" = "Здесь автоматически появятся открытые вами страницы Notion";
 "Once" = "Один раз";
 "Open Feed…" = "Открыть ленту…";
+"Open Link in Little Window" = "Открыть ссылку в мини-окне";
+"Open Link in Split View" = "Открыть ссылку в разделённом виде";
 "Open Little Window or Peek in…" = "Открыть мини-окно или предпросмотр в…";
 "Orange" = "Оранжевый";
 "Other Bookmarks" = "Другие закладки";

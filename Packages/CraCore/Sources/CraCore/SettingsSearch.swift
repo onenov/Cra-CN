@@ -64,6 +64,11 @@ public enum SettingsIndex {}
 /// tabs, which rank above details and keywords; a title the whole query starts ranks first. In another language
 /// (#240) an entry is found by its English words and by its translation's.
 public enum SettingsSearch {
+    /// Whether a key no field or control in Settings took opens the search: "/", as on many websites.
+    public static func opens(typing characters: String?, modifiers: KeyChord.Modifiers) -> Bool {
+        characters == "/" && modifiers.isDisjoint(with: [.command, .control, .option])
+    }
+
     public static func results(for query: String, in entries: [SettingsEntry] = SettingsIndex.entries,
                                limit: Int = 60) -> [SettingsEntry] {
         let terms = words(query)
@@ -96,30 +101,18 @@ public enum SettingsSearch {
             .map { $0 }
     }
 
-    /// The generated index substitutes an ellipsis for each value in a settings row. Restore just those
-    /// slots when searching or displaying a result. An ellipsis in a button such as "Import…" is literal.
-    public static func localized(_ text: String, littleWindowShortcut: String = "…",
-                                 editURLShortcut: String = "…", readerShortcut: String = "…") -> String {
-        let value: String
-        switch text {
-        case "Open Little Window when I press … in any app", "… opens a Little Window from anywhere.",
-             "⌘Q keeps Cra in the menu bar, so … opens at once.":
-            value = littleWindowShortcut
-        case "Click the address to edit it in place. … still opens the command bar.",
-             "Click the toolbar’s address or press … to edit it in place, with suggestions below.":
-            value = editURLShortcut
-        case "A Reader button on article pages. … opens Reader either way.":
-            value = readerShortcut
-        case "Up to … panes in a split, not Arc’s four.":
-            value = String(SplitPaneLimit.more)
-        case "Press the … icon to let your Sidebar organize itself whenever you have six or more Today Tabs.":
-            value = "🧹"
-        case "Turn … on or off in every profile it is shared with":
-            return L10n.tr("On or off in every profile it is shared with")
-        default:
-            return L10n.lookup(text)
-        }
-        return L10n.tr(L10nString(key: text.replacingOccurrences(of: "…", with: "%@"), args: [value]))
+    /// `text` in Cra's language. Indexed rows replace interpolated values with `…`, so when no exact entry exists,
+    /// fall back to the matching `%@` template key and put `…` back in each slot.
+    public static func localized(_ text: String) -> String {
+        let direct = L10n.lookup(text)
+        guard direct == text, text.contains("…") else { return direct }
+        let catalog = L10n.catalog
+        guard !catalog.isPseudo, !catalog.strings.isEmpty else { return direct }
+        let parts = text.components(separatedBy: "…")
+        let key = parts.map(L10nString.escape).joined(separator: "%@")
+        guard catalog.strings[key] != nil else { return direct }
+        let args = Array(repeating: "…", count: parts.count - 1)
+        return catalog.text(L10nString(key: key, args: args))
     }
 
     /// The words of `s` and of its translation into Cra's language, when it has one.

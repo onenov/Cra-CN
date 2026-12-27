@@ -148,7 +148,8 @@ Legend: [O] observed in shipped artifact or data file, [I] inference, [U] unknow
   (Gmail's keyword is mail.google.com). Tab (not Space: the space trigger flag is off) puts a 73×23 pt round pill
   in the site's colour (hard-coded, e.g. YouTube #FF0000, GitHub #743FC7; glow in the same colour) before the
   field, placeholder "Search…", rows reduced to the typed search tinted with that colour. Backspace on the empty
-  field drops the pill and puts back what was typed; Escape returns to how the bar opened. Cra: SiteSearch.all.
+  field drops the pill and puts back what was typed; Escape returns to how the bar opened. Cra: SiteSearch.all,
+  seeded into each profile's keywords once as active rows (SiteSearchSeed, #2563).
   With no matching past search only the typed row was listed (here and in ChatGPT's scope on 1.174). A reporter's recording of
   1.167.1 (23 Dec, #2478) shows what happens with one: `s` in GitHub's scope completes to `swi` in the field ("wi" selected),
   the past search is the first row and selected, the typed `s` the second, both with a magnifier. A second
@@ -920,6 +921,8 @@ the Extensions ▸ Picture in Picture menu item and the page's own `requestPictu
   use, at the same size (before, Arc's default size in the top-right corner).
 - [O] Appears in a single frame (120 Hz recording: luminance over the window area jumps from
   20.7 to 138.5 between two consecutive frames; no scale or fade).
+  Chromium 159 fades its window in over 0.5 s (`PictureInPictureWidgetFadeAnimator`), in steps on the main thread;
+  Cra ends that as it takes the window over (#2889, `PictureInPictureWindow.opacity`, scenario pip-no-fade).
 - [O] Nothing is drawn on hover, click or Space-pause: captures at 0, 0.3, 0.8, 2 s after
   entering with slow and fast pointer sweeps, after clicking the window (it becomes key; a 10×10
   helper window appears at 0,1107) and after pausing with Space are pixel-identical to idle apart
@@ -1027,7 +1030,8 @@ Arc 1.172 binary (otool/llvm-objdump on the arm64 slice, 8 Nov, #246):
   `backToPipClicked`) then has it. The #246 reporter's Arc windows had no Minimize at 224 and 277 pt
   wide and had it at 396. Cra (#434): Minimize 6 pt left of Close at every window size (from 280 pt
   until #462, when the maintainer chose to show it on tiny windows too, which have the room); it leaves PiP without pausing and without selecting the tab (`exitPictureInPicture`), so
-  the tab's card comes back in the sidebar player. No per-site switch, and no `offscreen` stash.
+  the tab's card comes back in the sidebar player. No per-site switch. Cra has a stash of its
+  own behind a switch that is off by default (#2680, `PictureInPictureTuck`): Arc's window always came back from a drag.
 - [O static] Scrubber: 5 pt capsule (15 pt drag area) 8 pt above the bottom (4 when tiny), white over
   white 30 %; dragging upwards slows seeking by 2^round(dy / 60 pt), down to 1/16. Cra draws it
   (`PictureInPictureScrubber` in CraCore, 12 Nov) for a video with an end, and a press goes to that
@@ -2225,7 +2229,7 @@ lives in `Sources/CraEngine/CraContentBlocker.h` (lock-free: an immutable set be
 pointer, plus an atomic switch), the API is `+[CraEngineRuntime setContentBlockingEnabled:]`,
 `setBlockedDomains:`, `loadBlockedDomainsFromFile:completion:`, `shouldBlockRequestURL:onPageURL:`.
 
-The list is `resources/blocklist/domains.txt` (22,510 domains, copied into
+The list is `resources/blocklist/domains.txt` (22,509 domains, copied into
 `Contents/Resources/blocklist` by `scripts/build.sh` and `scripts/dev.sh`), fetched 2026-10-25 and
 merged from:
 
@@ -2623,6 +2627,8 @@ the arm64 slice. [O] = observed, [I] = inferred.
   `{"littleWindow": {"space": "<id>"}}` (`{}` without one, as before), which older Cra reads as a plain Little
   Window. An imported `littleArc(space(id))` keeps its space.
   Past Arc (Discussion #2480): a third match, "Host equals" (`LinkMatchStyle.host`), takes every page of one host.
+  Past Arc (#258, #2529): a route is dragged by the handle left of it, which shows under the pointer, so the order (first
+  match wins) can be changed. The sheet at rest looks as Arc's (`UI/Settings/RouteDrag.swift`, CraCore `LinkRouteList`).
   "Contains" x.com also takes 500px.com, and "Is equal to" only the front page. It compares the hosts alone (no case,
   port or leading `www.`; a subdomain is another host). Saved as `"match": "contains", "host": true`, which older Cra
   reads as "Contains" instead of failing and losing every route. Scenario external-route-host-equals.
@@ -3541,8 +3547,8 @@ Theme palettes in a hand-built space can be borrowed; only the `background` styl
   palette's `backgroundExtra` for the space's scheme: dark = 15 % of `shadedDark` (#110D00 for #6F5600), light =
   near-white (#FEFDFC); title white ~81 % / black ~85 %; disabled glyphs a third of the foreground; hover square
   24 × 23 pt, white 7 % / black 8 %; favicon placeholder foreground ~15 %. Rest: newest card only, 33 pt: favicon,
-  previous, play/pause, next, volume, laid out like an HStack (glyphs 16 / 13 / 8.5 / 13 / 19 pt, equal gaps,
-  14 pt in on the left, 12.5 on the right); up to two more peek out, each 7 pt higher, 5 pt narrower a side and
+  previous, play/pause, next, volume, laid out like an HStack (slots 16 / 13 / 8.5 / 13 / 16 pt, equal gaps,
+  14 pt in on the left, 13.5 on the right: Arc 1.176.1 at 2x in a 298 pt sidebar, #2764); up to two more peek out, each 7 pt higher, 5 pt narrower a side and
   0.2 fainter, the second showing the tops of its controls at ~15 % (raised 7.25 pt). Hover: all cards 65.5 pt,
   title row (tab title, 13 pt, 14.5 pt in, centred 16.25 pt from the top; Picture in Picture glyph (`pip` at 12 pt, from the binary, #434) 15.5 pt wide
   centred 45.5 pt from the right on video tabs; ✕ 11 pt centred 21.75 pt from the right), stacked upward 5 pt
@@ -4207,6 +4213,9 @@ was frontmost, 1x region captures and 100 fps recordings; test tabs archived aft
   Two more clicks on the folder kept it closed with Page 3 listed (the pre-#213 behaviour above). Arc doesn't dim
   pinned tabs that aren't loaded either: all five rows looked the same. Cra matches (FolderPeekTests
   `closingAFolderKeepsOnlyTheOpenTab`).
+- [O] The list survives quitting (#2601 remembered it going back into the folder): seen live after a relaunch on 29 Oct 2026,
+  and the copies Arc keeps of StorableWindows.json from before a launch still hold `peeked` entries (2024 to Oct 2026).
+  [U] Closing the last window with Arc still running and opening a new one: never tried. Cra keeps it both ways.
 
 ## Secure DNS (Arc 1.171, 2 Nov 2026, issue #110, live net log)
 - [O] Arc leaves Chromium's default. Victor's Arc `Local State` has no `dns_over_https` key, and a net log of Arc
@@ -5558,6 +5567,11 @@ instead of the AppKit `FindInPageView`. Tags as above; [B?] read off disassembly
   an eighth turn by default) and dark pixels take `hue + darkHue`; moving the big handle carries the offset with
   it. Arc's model has no secondary saturation, so the small handle stays on the big one's circle. The exact
   radius behaviour while dragging it was not measured.
+- [O] Where Boosts are kept (#1858, bdbb's Arc 1.175 with 15 of them, 24 Dec 2026): not beside the sidebar but in the
+  account's Firestore cache, a LevelDB folder, `~/Library/Application Support/firestore/Arc/bcny-arc-server/main`: a
+  `remote_document` per Boost under `boosts/<UUID>`, whose string fields are `hostPattern`, `title`, `isActive`,
+  `lastModified` and `data`, JSON with what it changes. `StorableBoostsData.json` has only ids. The import reads the
+  files and never opens the database (CraCore `ArcBoostsImport`, `LevelDBFolder`).
 - [O live] Incognito (#620): an offline Arc on a fake home, every space on "Profile 2", each profile's Chromium
   `download.default_directory` its own folder. File ▸ New Incognito Window from that space, then a file:// zip:
   it landed in Profile 2's folder. Arc's incognito window is the incognito side of the opening space's profile.
@@ -5736,7 +5750,7 @@ Read from the arm64 slice's Swift field metadata (`__swift5_fieldmd`, case and f
   Inspect in Cra's own windows and DevTools. Items Chromium has words for read in Chromium's language, as Arc's do
   (#276, a Russian UI: «Открыть ссылку в новой вкладке», «Найти картинку (Google)»): New Tab is Chromium's label and
   the image search is Chromium's "&Search $1 for Image" filled with the engine Lens's label names (PageMenuLabels).
-  Little Window, Split View and Capture Image… stay English, as Arc's Little Arc, Split View and Capture Image… do.
+  Little Window, Split View and Capture Image… follow Cra’s display language since #2608, a departure from Arc’s English.
   One "Open Link in New Tab", behind the page as in Arc; Settings ▸ Tabs ▸ "“Open Link in New Tab” switches to the
   new tab" (openLinksInForeground, off) makes it switch (#276; until then Cra switched and had "Open Link in
   Background Tab" under it, #183). Open Link in Split View (#257) sits under New Window, as Arc's does; the link
@@ -5852,6 +5866,10 @@ Read from the arm64 slice's Swift field metadata (`__swift5_fieldmd`, case and f
 - Cra (#266): `SidebarStore.dropIntoFolder` inserts at index 0 in the picks' order, leaves the folder's open state
   alone and peeks an open tab it took; the 0.6 s spring-loaded opening in `SpaceListView.dragUpdated` is gone.
   Not changed: Cra still doesn't open the tab a drag picks up (only a split drop does).
+- Cra, since #2320 (item 24, Victor's call, 22 Dec 2026): a stated deviation. A drag that rests on a closed folder or group
+  opens it after the Mac's own spring-loading wait (AppKit's `NSSpringLoadingDestination`, `SidebarSpring`), and it closes
+  again unless the drag is let go in it. A file or a link opens a tab the same way. Arc 1.178 (20 Dec 2026, 4 s rests)
+  opened neither.
 
 ### Back closes a link's tab, and history outlasts a relaunch (Arc 1.172.1, 9 Nov 2026, GitHub #273)
 - [O data] StorableSidebar.json: a tab a link opened keeps `referrerID` (the tab it came from, always equal to its

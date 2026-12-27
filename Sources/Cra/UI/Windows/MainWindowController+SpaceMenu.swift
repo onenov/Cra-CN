@@ -16,27 +16,21 @@ extension MainWindowController {
             s.icon = icon
             store.updateSpace(s)
         }
-        // A new picture of one colour takes the theme's ink (Space.iconImageTinted); the Image tab's switch changes it.
         let pickImage: (Data) -> Void = { data in
             SpaceIconImage.setPicture(data, space: id, in: store)
             close()
         }
         let picker = SpaceIconPicker(current: space.emoji, currentSymbol: space.symbol, currentImage: space.iconImage,
                                      onPick: { set(.emoji($0)) }, onPickSymbol: { set(.symbol($0)) },
-                                     onPickImage: pickImage, currentImageTinted: space.tintsIconImage,
-                                     onTintImage: { on in
-                                         guard var s = store.space(id) else { return }
-                                         s.iconImageTinted = on ? true : nil
-                                         store.updateSpace(s)
-                                     },
+                                     onPickImage: pickImage,
                                      onRemove: { set(.none); close() }, onReturn: close)
         // A fixed size: NSPopover placed itself for the hosting view's first, larger size and then
         // shrank toward its bottom-left corner, which left it 52 pt low with the arrow off-centre.
         let host = NSHostingController(rootView: picker)
         host.sizingOptions = []
-        host.preferredContentSize = NSSize(width: 272, height: 272)
+        host.preferredContentSize = picker.size
         popover.contentViewController = host
-        popover.contentSize = NSSize(width: 272, height: 272)
+        popover.contentSize = host.preferredContentSize
         guard let content = anchor.window?.contentView else { return }
         var rect = anchor.convert((anchor as? SpaceHeaderView)?.iconRect ?? anchor.bounds, to: content)
         // From the dock (#339) Arc opens it above the bar, its arrow pointing down at the icon.

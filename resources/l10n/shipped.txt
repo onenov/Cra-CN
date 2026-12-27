@@ -6,6 +6,7 @@ zh-Hans
 zh-Hant
 tr
 ru
-ja mac
+ja
+uk
+fr
 ko mac
-fr mac

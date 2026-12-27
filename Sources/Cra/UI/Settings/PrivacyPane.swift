@@ -122,7 +122,7 @@ struct PrivacyPane: View {
             SettingsFeatureCard {
                 SettingsPlainRow("Clear browsing data",
                                    detail: "Delete history, cookies and cache for this space’s profile.",
-                                   trailing: { Button(L10n.tr("Clear…")) { actions.openURL(BrowsingDataClear.pageURL) } })
+                                   trailing: { Button(L10n.tr("Clear…")) { actions.openURL(BrowsingDataClear.pageURL) }.clickTarget(L10n.tr("Clear…")) })
                 SettingsCardDivider()
                 SettingsPlainRow("Crash reports",
                                    detail: "What Cra was doing when it crashed, with nothing that identifies you.",

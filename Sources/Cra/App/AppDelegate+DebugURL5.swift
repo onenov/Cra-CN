@@ -330,6 +330,8 @@ extension AppDelegate {
         // updaterRelaunch=<button>: Install and Relaunch clicked in the updater window and <button> of its
         // question clicked, see SoftwareUpdater.debugRelaunchClick (X, 17 Nov 2026).
         if let button = dict["updaterRelaunch"] { SoftwareUpdater.shared.debugRelaunchClick(answer: button); return true }
+        // updaterPlace=<label>&step=…: where the updater window opens and stays, see SoftwareUpdater.debugPlace (#2749).
+        if let label = dict["updaterPlace"] { SoftwareUpdater.shared.debugPlace(dict["step"] ?? "read", label: label); return true }
         // updaterOffer=<label>&phase=offer|checking: the updater window's size in that state (#1890).
         if let label = dict["updaterOffer"] {
             SoftwareUpdater.shared.debugUpdaterWindow(label: label, offer: dict["phase"] != "checking"); return true
@@ -561,6 +563,45 @@ extension AppDelegate {
             CraLog.note("settings layout \(label): " + (problems.isEmpty ? "ok, \(SettingsRowLayout.rows.count) rows" : problems.joined(separator: "; ")))
             return true
         }
+        // densityRedraws=<label>: "density redraws <label>: <n>, <m> rows made", how many sidebar lists took a new tab size
+        // since Cra started (SpaceListView.densityChanged): the ones in sight, not every space's in every window. And how
+        // many rows they made again for it: the rest took it in place.
+        if let label = dict["densityRedraws"] {
+            CraLog.note("density redraws \(label): \(SpaceListView.densityRedraws), \(SpaceListView.densityRowsMade) rows made")
+            return true
+        }
+        // tilesPainted=reset, then tilesPainted=<label>: "tiles painted <label>: <n>", how many favorite tiles a sync has
+        // painted since: a settings change that shows in none paints none.
+        if let label = dict["tilesPainted"] {
+            if label == "reset" { FavoriteTileView.painted = 0; return true }
+            CraLog.note("tiles painted \(label): \(FavoriteTileView.painted)")
+            return true
+        }
+        // rowsAsNew=<label>: "rows as new <label>: same=<n> different=<n> …", the shown list's rows against rows made now.
+        if let label = dict["rowsAsNew"] {
+            CraLog.note("rows as new \(label): \(SpaceListView.debugRowsAsNew(ui: main.sidebarUI))")
+            return true
+        }
+        // settingsMount=<label>: "settings mount <label>: 7 of 20 rows at first, all drawn", how many rows the Settings page
+        // opened last had at first (SettingsRowStaging), and whether the rest have come.
+        if let label = dict["settingsMount"] {
+            CraLog.note("settings mount \(label): \(SettingsRowMount.latest?.readout ?? "no page")")
+            return true
+        }
+        // settingsPageDrawn=<label>: "settings page drawn <label>: 1", 0 once the Settings window has closed.
+        if let label = dict["settingsPageDrawn"] {
+            let drawn = (settingsWindow?.windowController as? SettingsWindowController)?.debugDrawsPage == true
+            CraLog.note("settings page drawn \(label): \(drawn ? 1 : 0)")
+            return true
+        }
+        // settingsBuilds=reset, then settingsBuilds=<label>: "settings builds <label>: <n> rows: <title>, …", the rows of the
+        // open Settings page built since (SettingsRowBuilds). One change builds only the rows it shows in.
+        if let label = dict["settingsBuilds"] {
+            if label == "reset" { SettingsRowBuilds.reset(); return true }
+            let built = SettingsRowBuilds.counts.keys.sorted()
+            CraLog.note("settings builds \(label): \(built.count) rows\(built.isEmpty ? "" : ": " + built.joined(separator: ", "))")
+            return true
+        }
         // settingsLabels=<label>: "settings labels <label>: Corners 1, Height 1, Text 1", how many lines each probed label on
         // the open Settings page takes (SettingsLabelLines), by name.
         if let label = dict["settingsLabels"] {
@@ -594,6 +635,23 @@ extension AppDelegate {
             let items = menu?.itemArray.map { "\($0.title) \($0.image.map { "\(Int($0.size.width))x\(Int($0.size.height))" } ?? "no logo")" }
             CraLog.note("web engine \(label): setting \(PageEngines.defaultEngine == .webKit ? "webkit" : "chromium"), "
                 + "menu \(menu?.titleOfSelectedItem ?? "none")" + (items.map { ", items " + $0.joined(separator: ",") } ?? ""))
+            return true
+        }
+        // languageMenu=<label>: "language menu <label>: running en, setting none, menu Same as Mac, restart 0, items …" of
+        // Settings ▸ General's Language (#2539); with pick=<title> that item is chosen first, as a click would.
+        if let label = dict["languageMenu"] {
+            func views(_ v: NSView) -> [NSView] { [v] + v.subviews.flatMap(views) }
+            let menu = settingsWindow?.contentView.flatMap { root in
+                views(root).compactMap { $0 as? NSPopUpButton }.first { $0.accessibilityLabel() == L10n.tr("Language") }
+            }
+            if let pick = dict["pick"], let menu, let item = menu.item(withTitle: pick) {
+                menu.select(item)
+                if let action = menu.action { NSApp.sendAction(action, to: menu.target, from: menu) }
+            }
+            let items = menu?.itemArray.filter { !$0.isSeparatorItem }.map(\.title) ?? []
+            CraLog.note("language menu \(label): running \(L10n.language), setting \(store.settings.language ?? "none"), "
+                + "menu \(menu?.titleOfSelectedItem ?? "none"), restart \(CraLocalization.needsRestart(chosen: store.settings.language) ? 1 : 0), "
+                + "items \(items.joined(separator: ","))")
             return true
         }
         // The protected video prompt of a mixed site's page: state, Once, Always, close, row.
@@ -703,6 +761,12 @@ extension AppDelegate {
             // skip=<seconds> and seek=<seconds>: the island's skip buttons and progress bar (Discussion #761).
             if op == "skip", let s = dict["seconds"].flatMap(Double.init), let id = np.entries.last?.id { main.browsers.performNowPlaying(id, .skip(s)) }
             if op == "seek", let s = dict["seconds"].flatMap(Double.init), let id = np.entries.last?.id { main.browsers.performNowPlaying(id, .seek(s)) }
+            if store.settings.nowPlayingStyle == .arc, store.settings.nowPlayingArtworkGradient {
+                let artwork = np.compactArtwork
+                let images = artwork.urls.values.filter { NowPlayingArtwork.shared.picture($0)?.image != nil }.count
+                let clocks = np.entries.filter { $0.mediaReadAt != 0 }.count
+                CraLog.note("compact artwork\(label) requested=\(artwork.visible.count) images=\(images) clocks=\(clocks)")
+            }
             // What the island read: "Cra nowPlaying[<label>] media <host> title="…" artist="…" pos=… dur=… art=<WxH|loading|failed|none>".
             for e in np.entries where store.settings.nowPlayingStyle == .island {
                 let host = CraLog.host(main.browsers.runtime(for: e.id)?.browser.currentURL ?? "")
@@ -758,6 +822,12 @@ extension AppDelegate {
         // pasteboard=<label>: "pasteboard <label>: <text>", what the CRA_TEST_PASTEBOARD board holds (#1758).
         if let label = dict["pasteboard"], ProcessInfo.processInfo.environment["CRA_TEST_PASTEBOARD"] != nil {
             CraLog.note("pasteboard \(label): \(Self.pasteboard.string(forType: .string) ?? "nothing")")
+            return true
+        }
+        // pasteboardURL=<label>: "pasteboard url <label>: <url>|none", what an app that takes only links would paste.
+        if let label = dict["pasteboardURL"], ProcessInfo.processInfo.environment["CRA_TEST_PASTEBOARD"] != nil {
+            let url = (Self.pasteboard.readObjects(forClasses: [NSURL.self]) as? [URL])?.first
+            CraLog.note("pasteboard url \(label): \(url?.absoluteString ?? "none")")
             return true
         }
         // pasteboardImage=<label>: "pasteboard image <label>: <w>x<h>" for an image on the CRA_TEST_PASTEBOARD board,
@@ -930,9 +1000,11 @@ extension AppDelegate {
             return true
         }
         // clickRow=<id>&mods=<modifier bits>: a click on the middle of that item's sidebar row through the event
-        // queue, as clickAt's (524288, Option: the tab opens in Split View with the open one, as in Arc).
+        // queue, as clickAt's (524288, Option: the tab opens in Split View with the open one, as in Arc). A favorite's tile
+        // when it is one (#2589).
         if let r = dict["clickRow"] {
-            guard let id = UUID(uuidString: r), let (p, w) = SpaceListView.debugRowWindowPoint(id, ui: main.sidebarUI) else {
+            guard let id = UUID(uuidString: r), let (p, w) = SpaceListView.debugRowWindowPoint(id, ui: main.sidebarUI)
+                    ?? FavoritesGridView.debugTileWindowPoint(id, ui: main.sidebarUI) else {
                 CraLog.note("click row: none"); return true
             }
             CraLog.note("click row: \(store.item(id)?.displayTitle ?? "?")")
@@ -1175,6 +1247,29 @@ extension AppDelegate {
                 CraLog.note("drag over \(label): no row"); return true
             }
             CraLog.note("drag over \(label): \(place)")
+            return true
+        }
+        // springRest=<label>&drag=<id>|file=<path>&path=<row id>:<f>,…[&drop=1|blink]: a sidebar row or a file rests on
+        // each row of the shown list until it springs open, and is let go outside the list, on the last row (drop=1) or on
+        // the last row while it blinks (drop=blink; SidebarSpring): "spring rest <label>: opens <title>, stays <title>
+        // open=<folders of the path still open>|none", or "no row". SpaceListView.debugSpringRest has the other words.
+        if let label = dict["springRest"] {
+            let path = (dict["path"] ?? "").split(separator: ",").compactMap { step -> (row: UUID, f: CGFloat)? in
+                let parts = step.split(separator: ":")
+                guard parts.count == 2, let row = UUID(uuidString: String(parts[0])), let f = Double(parts[1]) else { return nil }
+                return (row, CGFloat(f))
+            }
+            let drag = dict["drag"].flatMap(UUID.init(uuidString:)), file = dict["file"]
+            let release: SpaceListView.SpringRelease = switch dict["drop"] {
+            case "1": .onLast
+            case "blink": .whileItBlinks
+            default: .outside
+            }
+            let ui = main.sidebarUI
+            Task { @MainActor in
+                let rest = await SpaceListView.debugSpringRest(drag, file: file, path: path, release: release, ui: ui)
+                CraLog.note("spring rest \(label): \(rest ?? "no row")")
+            }
             return true
         }
         if let label = dict["dragItem"] {
@@ -1567,6 +1662,12 @@ extension AppDelegate {
             let marked = all.compactMap { a in shared.conflict(of: a.id, shortcuts: a.shortcuts).map { "\(a.id):\($0.shortcut.display):\($0.name)" } }
             CraLog.note("shortcuts pane \(label): width=\(Int(ShortcutsDetailProbe.pane)) face=\(ShortcutsDetailProbe.facePlays) " +
                         "recording=\(ShortcutRecorder.current?.recording?.action ?? "-") drawn=\(ShortcutsDetailProbe.chips["captureFullPage"] ?? "-") marked=\(marked.isEmpty ? "-" : marked.joined(separator: ","))")
+            return true
+        }
+        // shortcutNames=<label>: Settings ▸ Shortcuts' list width, whether any command's name was drawn, and those cut off (#2871).
+        if let label = dict["shortcutNames"] {
+            let cut = ShortcutsDetailProbe.cutNames
+            CraLog.note("shortcut names \(label): list=\(Int(ShortcutsDetailProbe.list)) drawn=\(ShortcutsDetailProbe.names.isEmpty ? "none" : "some") cut=\(cut.isEmpty ? "-" : cut.joined(separator: ","))")
             return true
         }
         // shortcutRings=<label>: how many rings have left the chip that records now, 0 with none recording (#2156).

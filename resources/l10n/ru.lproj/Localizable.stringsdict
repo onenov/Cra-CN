@@ -422,7 +422,7 @@
 			<string>ЛЕТ</string>
 		</dict>
 	</dict>
-	<key>rules</key>
+	<key>%lld items</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -432,14 +432,14 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>правил</string>
-			<key>one</key>
-			<string>правило</string>
 			<key>few</key>
-			<string>правила</string>
+			<string>%lld объекта</string>
 			<key>many</key>
-			<string>правил</string>
+			<string>%lld объектов</string>
+			<key>one</key>
+			<string>%lld объект</string>
+			<key>other</key>
+			<string>%lld объектов</string>
 		</dict>
 	</dict>
 	<key>%lld lists</key>
@@ -452,17 +452,17 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>%lld списков</string>
-			<key>one</key>
-			<string>%lld список</string>
 			<key>few</key>
 			<string>%lld списка</string>
 			<key>many</key>
 			<string>%lld списков</string>
+			<key>one</key>
+			<string>%lld список</string>
+			<key>other</key>
+			<string>%lld списков</string>
 		</dict>
 	</dict>
-	<key>New Folder with %lld Items</key>
+	<key>rules</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -472,74 +472,14 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>Новая папка из %lld объектов</string>
-			<key>one</key>
-			<string>Новая папка из %lld объекта</string>
 			<key>few</key>
-			<string>Новая папка из %lld объектов</string>
+			<string>правила</string>
 			<key>many</key>
-			<string>Новая папка из %lld объектов</string>
-		</dict>
-	</dict>
-	<key>New Group with %lld Items</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>Новая группа из %lld объектов</string>
+			<string>правил</string>
 			<key>one</key>
-			<string>Новая группа из %lld объекта</string>
-			<key>few</key>
-			<string>Новая группа из %lld объектов</string>
-			<key>many</key>
-			<string>Новая группа из %lld объектов</string>
-		</dict>
-	</dict>
-	<key>New Group with %lld Tabs</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
+			<string>правило</string>
 			<key>other</key>
-			<string>Новая группа из %lld вкладок</string>
-			<key>one</key>
-			<string>Новая группа из %lld вкладки</string>
-			<key>few</key>
-			<string>Новая группа из %lld вкладок</string>
-			<key>many</key>
-			<string>Новая группа из %lld вкладок</string>
-		</dict>
-	</dict>
-	<key>Share %lld Items…</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>Поделиться %lld объектами…</string>
-			<key>one</key>
-			<string>Поделиться %lld объектом…</string>
-			<key>few</key>
-			<string>Поделиться %lld объектами…</string>
-			<key>many</key>
-			<string>Поделиться %lld объектами…</string>
+			<string>правил</string>
 		</dict>
 	</dict>
 	<key>favorites</key>
@@ -552,14 +492,14 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>избранных страниц</string>
-			<key>one</key>
-			<string>избранная страница</string>
 			<key>few</key>
-			<string>избранные страницы</string>
+			<string>Избранное</string>
 			<key>many</key>
-			<string>избранных страниц</string>
+			<string>Избранное</string>
+			<key>one</key>
+			<string>Избранное</string>
+			<key>other</key>
+			<string>Избранное</string>
 		</dict>
 	</dict>
 	<key>tabs</key>
@@ -572,14 +512,14 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>вкладок</string>
-			<key>one</key>
-			<string>вкладка</string>
 			<key>few</key>
-			<string>вкладки</string>
+			<string>Вкладки</string>
 			<key>many</key>
-			<string>вкладок</string>
+			<string>Вкладки</string>
+			<key>one</key>
+			<string>Вкладки</string>
+			<key>other</key>
+			<string>Вкладки</string>
 		</dict>
 	</dict>
 	<key>%lld tabs haven’t been touched in a while</key>
@@ -600,6 +540,86 @@
 			<string>Вы давно не открывали %lld вкладку</string>
 			<key>other</key>
 			<string>Вы давно не открывали %lld вкладок</string>
+		</dict>
+	</dict>
+	<key>New Folder with %lld Items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>Создать папку из %lld объектов</string>
+			<key>many</key>
+			<string>Создать папку из %lld объектов</string>
+			<key>one</key>
+			<string>Создать папку из %lld объекта</string>
+			<key>other</key>
+			<string>Создать папку из %lld объектов</string>
+		</dict>
+	</dict>
+	<key>New Group with %lld Items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>Создать группу из %lld объектов</string>
+			<key>many</key>
+			<string>Создать группу из %lld объектов</string>
+			<key>one</key>
+			<string>Создать группу из %lld объекта</string>
+			<key>other</key>
+			<string>Создать группу из %lld объектов</string>
+		</dict>
+	</dict>
+	<key>New Group with %lld Tabs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>Создать группу из %lld вкладок</string>
+			<key>many</key>
+			<string>Создать группу из %lld вкладок</string>
+			<key>one</key>
+			<string>Создать группу из %lld вкладки</string>
+			<key>other</key>
+			<string>Создать группу из %lld вкладок</string>
+		</dict>
+	</dict>
+	<key>Share %lld Items…</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>Поделиться %lld объектами…</string>
+			<key>many</key>
+			<string>Поделиться %lld объектами…</string>
+			<key>one</key>
+			<string>Поделиться %lld объектом…</string>
+			<key>other</key>
+			<string>Поделиться %lld объектами…</string>
 		</dict>
 	</dict>
 	<key>Cra froze %lld times for a second or more</key>

@@ -16,9 +16,6 @@ struct SpaceIconPicker: View {
     let onPick: (String) -> Void
     let onPickSymbol: (String) -> Void
     var onPickImage: (Data) -> Void = { _ in }
-    /// The picture takes the theme's ink, as a symbol does (Space.iconImageTinted), and the switch that changes it.
-    var currentImageTinted = false
-    var onTintImage: ((Bool) -> Void)? = nil
     let onRemove: () -> Void
     /// Return in the Icon tab's search, after its pick: the user is done, where a click may be one of several tries.
     var onReturn: () -> Void = {}
@@ -32,9 +29,28 @@ struct SpaceIconPicker: View {
     /// Under both tabs: a folder's Inside Folder | Replace Folder (More folder icons).
     var footer: AnyView? = nil
 
-    static let size = NSSize(width: 272, height: 272)
-    /// The picker's height with a footer under it.
+    /// The width the footer's control needs.
+    var footerWidth: CGFloat = 0
+
     static let footerHeight: CGFloat = 40
+
+    /// The picker's size, for the popover it opens in. Wider than Arc's only for tabs or a footer that need it
+    /// (`IconPickerWidth`).
+    var size: NSSize { NSSize(width: width, height: 272 + (footer == nil ? 0 : Self.footerHeight)) }
+
+    private var width: CGFloat {
+        IconPickerWidth.fitting(header: tabsWidth + Self.trashGap + 16, footer: footerWidth)
+    }
+
+    private static let trashGap: CGFloat = 14
+
+    private var tabTitles: [String] { [L10n.tr("Emoji"), L10n.tr("Icon")] + (showsImage ? [L10n.tr("Image")] : []) }
+
+    private var tabsWidth: CGFloat {
+        let font = NSFont.systemFont(ofSize: NSFont.systemFontSize, weight: .semibold)
+        return IconPickerWidth.tabs(labels: tabTitles.map { ($0 as NSString).size(withAttributes: [.font: font]).width },
+                                    standard: showsImage ? 160 : 108)
+    }
 
     @State private var tab = 0
     @State private var query = ""
@@ -46,7 +62,9 @@ struct SpaceIconPicker: View {
     @State private var picked: SpaceIcon?
     @FocusState private var searchFocused: Bool
 
-    private let columns = Array(repeating: GridItem(.fixed(31), spacing: 0), count: 8)
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.fixed(31), spacing: 0), count: IconPickerWidth.columns(in: width))
+    }
 
     private var shownEmoji: String { picked.map(\.emoji) ?? current }
     private var shownSymbol: String? { picked.map(\.symbol) ?? currentSymbol }
@@ -63,15 +81,13 @@ struct SpaceIconPicker: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 14) {
+            HStack(spacing: Self.trashGap) {
                 Picker("", selection: $tab) {
-                    Text(L10n.tr("Emoji")).tag(0)
-                    Text(L10n.tr("Icon")).tag(1)
-                    if showsImage { Text(L10n.tr("Image")).tag(2) }
+                    ForEach(Array(tabTitles.enumerated()), id: \.offset) { Text($0.element).tag($0.offset) }
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
-                .frame(width: showsImage ? 160 : 108)
+                .frame(width: tabsWidth)
                 Button(action: onRemove) {
                     Image(systemName: "trash").font(.system(size: 14, weight: .regular))
                 }
@@ -85,17 +101,17 @@ struct SpaceIconPicker: View {
                 emojiGrid
             } else if tab == 1 {
                 SpaceSymbolGrid(current: shownSymbol, query: $symbolQuery, searchFocused: $searchFocused,
-                                suggestions: symbolSuggestions, artwork: symbolArtwork, suggested: suggested, onPick: { pick(.symbol($0)) },
+                                suggestions: symbolSuggestions, artwork: symbolArtwork, suggested: suggested, columnCount: columns.count, onPick: { pick(.symbol($0)) },
                                 onReturn: onReturn)
             } else {
-                SpaceImageTab(current: shownImage, tinted: currentImageTinted, onPick: onPickImage, onTint: onTintImage)
+                SpaceImageTab(current: shownImage, onPick: onPickImage)
             }
             if let footer {
                 Divider()
                 footer.frame(height: Self.footerHeight - 1)
             }
         }
-        .frame(width: Self.size.width, height: Self.size.height + (footer == nil ? 0 : Self.footerHeight))
+        .frame(width: size.width, height: size.height)
         .background(IconPickerEscapeWatch(searchText: tab == 0 ? query : tab == 1 ? symbolQuery : "", clearSearch: {
             query = ""
             symbolQuery = ""
@@ -334,6 +350,20 @@ final class IconPickerEscapeView: NSView {
         return "shown search=\(open.searchText)"
     }
 
+    /// `cra://debug?iconPickerSize=`: the open popover's content size, the picker's in it, and the first and last point
+    /// across that Emoji | Icon | Image takes.
+    static var sizeReadout: String {
+        guard let open = all.allObjects.first(where: { $0.window?.isVisible == true }) else { return "closed" }
+        func size(_ view: NSView) -> String { "\(Int(view.bounds.width.rounded()))x\(Int(view.bounds.height.rounded()))" }
+        func tabs(under view: NSView) -> NSSegmentedControl? {
+            (view as? NSSegmentedControl) ?? view.subviews.lazy.compactMap { tabs(under: $0) }.first
+        }
+        guard let content = sequence(first: open as NSView, next: \.superview).first(where: { $0.nextResponder is NSViewController }),
+              let tabs = tabs(under: content) else { return "no tabs" }
+        let across = tabs.convert(tabs.bounds, to: open)
+        return "popover=\(size(content)) picker=\(size(open)) tabs=\(Int(across.minX.rounded()))-\(Int(across.maxX.rounded()))"
+    }
+
     /// The open picker's window: `cra://debug?key=…&target=iconPicker` types into its search field.
     static var shownWindow: NSWindow? { all.allObjects.lazy.compactMap(\.window).first { $0.isVisible } }
 }
@@ -395,15 +425,18 @@ struct SpaceSymbolGrid: View {
 
     private var catalog: SFSymbolCatalog { .mac }
 
+    private let columnCount: Int
+
     init(current: String?, query: Binding<String>, searchFocused: FocusState<Bool>.Binding,
          suggestions: [String] = SpaceSymbolGrid.symbols, artwork: @escaping (String) -> (image: NSImage, title: String)? = { _ in nil },
-         suggested: FolderIconSuggestions? = nil, onPick: @escaping (String) -> Void, onReturn: @escaping () -> Void = {}) {
+         suggested: FolderIconSuggestions? = nil, columnCount: Int = 8, onPick: @escaping (String) -> Void, onReturn: @escaping () -> Void = {}) {
         self.current = current
         _query = query
         self.searchFocused = searchFocused
         self.suggestions = suggestions
         self.artwork = artwork
         self.suggested = suggested
+        self.columnCount = columnCount
         self.onPick = onPick
         self.onReturn = onReturn
         // Set here, not in onAppear: a scope set after the first frame counts as a change, and a
@@ -429,7 +462,7 @@ struct SpaceSymbolGrid: View {
             .padding(.top, 9.5)
             ScrollViewReader { proxy in
                 ScrollView {
-                    LazyVGrid(columns: Array(repeating: GridItem(.fixed(31), spacing: 0), count: 8), spacing: 0) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.fixed(31), spacing: 0), count: columnCount), spacing: 0) {
                         if let row = suggestedRow {
                             Section {
                                 // Ids of their own, so scrolling to the current symbol finds its cell in the grid.
@@ -599,12 +632,9 @@ extension SFSymbolCatalog {
 /// tile. It is scaled down once and kept in the space, so the original file can go.
 struct SpaceImageTab: View {
     let current: Data?
-    var tinted = false
     let onPick: (Data) -> Void
-    var onTint: ((Bool) -> Void)? = nil
     @State private var targeted = false
     @State private var failed = false
-    @State private var tintOn: Bool?
 
     var body: some View {
         VStack(spacing: 12) {
@@ -613,7 +643,7 @@ struct SpaceImageTab: View {
                     .strokeBorder(targeted ? Color.accentColor : Color.primary.opacity(0.25),
                                   style: StrokeStyle(lineWidth: targeted ? 2 : 1, dash: current == nil ? [5, 4] : []))
                     .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.05)))
-                if let current, let image = SpaceIconImage.image(current, points: 64, template: tintOn ?? tinted) {
+                if let current, let image = SpaceIconImage.picture(current, points: 64) {
                     Image(nsImage: image).foregroundStyle(.primary)
                 } else {
                     VStack(spacing: 6) {
@@ -638,13 +668,9 @@ struct SpaceImageTab: View {
                 failed = false
                 SpaceIconImage.choose(completion: onPick)
             }
-            if current != nil, let onTint {
-                // In the theme's ink, as the symbols are; a one-colour picture starts that way.
-                Toggle(L10n.tr("Tint with theme"), isOn: Binding(get: { tintOn ?? tinted }, set: { tintOn = $0; onTint($0) }))
-                    .toggleStyle(.checkbox).font(.system(size: 12))
-            }
             Text(failed ? L10n.tr("That file isn't a picture Cra can read.")
-                 : (tintOn ?? tinted) ? L10n.tr("Drawn in the theme's colour, as the symbols are.") : L10n.tr("Shown in full colour when the space is open, faded when it isn't."))
+                 : current.map(SpaceIconImage.isOneColour) == true ? L10n.tr("Drawn in the theme's colour, as the symbols are.")
+                 : L10n.tr("Shown in full colour when the space is open, in the theme's colour when it isn't."))
                 .font(.system(size: 11))
                 .foregroundStyle(failed ? Color.red : Color.secondary)
                 .multilineTextAlignment(.center)

@@ -5,10 +5,11 @@ import Testing
 @Suite struct SettingsSearchTests {
     @Test func maintenanceSettings() {
         let titles = Set(SettingsIndex.entries.map(\.title))
-        for title in ["Update channel", "Download Cra …", "Send anonymous data to Cra",
+        for title in ["App language", "Update channel", "Download Cra …", "Send anonymous data to Cra",
                       "Share anonymous usage stats", "Show What’s Sent", "Share Cra with a Friend"] {
             #expect(!titles.contains(title))
         }
+        #expect(SettingsIndex.entries.filter { $0.title == "Language" && $0.tab == .general }.count == 1)
         for title in ["Automatically update Cra", "Clear browsing data", "Crash reports"] {
             #expect(titles.contains(title))
         }
@@ -17,6 +18,19 @@ import Testing
     private func entry(_ tab: SettingsTab, _ title: String, section: String = "", detail: String = "", marked: Bool = true,
                        keywords: String = "") -> SettingsEntry {
         SettingsEntry(tab: tab, section: section, title: title, detail: detail, marked: marked, keywords: keywords)
+    }
+
+    /// The character counts, not the key: "/" is ⇧7 on a Turkish or German keyboard.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2568"))
+    func slashOpensTheSearch() {
+        #expect(SettingsSearch.opens(typing: "/", modifiers: []))
+        #expect(SettingsSearch.opens(typing: "/", modifiers: .shift))
+        for held: KeyChord.Modifiers in [.command, .control, .option, [.command, .shift]] {
+            #expect(!SettingsSearch.opens(typing: "/", modifiers: held))
+        }
+        for other in ["?", "7", "f", "", nil] {
+            #expect(!SettingsSearch.opens(typing: other, modifiers: []))
+        }
     }
 
     @Test(.bug("https://github.com/crabrowser/cra/issues/1089"))
@@ -223,6 +237,48 @@ import Testing
             L10n.using(L10nCatalog(language: language, strings: ["Open in a new window": title])) {
                 #expect(SettingsSearch.results(for: word, in: entries).count == 1, "\(language)")
             }
+        }
+    }
+
+    /// Interpolated Settings details keep `…` placeholders instead of truncated Swift source, and resolve to their
+    /// `%@` localization templates when searching or displaying in another language.
+    @Test func interpolatedEntriesStayIntactAndMatchLocalizedDetails() {
+        for e in SettingsIndex.entries {
+            #expect(!e.title.contains("\\("), "\(e.title)")
+            #expect(!e.detail.contains("\\("), "\(e.title): \(e.detail)")
+            #expect(!e.section.contains("\\("), "\(e.title): \(e.section)")
+        }
+        let expected: [(String, String)] = [
+            ("Edit the address in place", "Click the address to edit it in place. … still opens the command bar."),
+            ("Show suggestions under the toolbar’s address", "Click the toolbar’s address or press … to edit it in place, with suggestions below."),
+            ("Show the Reader button", "A Reader button on article pages. … opens Reader either way."),
+        ]
+        for (title, detail) in expected {
+            let entry = SettingsIndex.entries.first { $0.page == .addressBar && $0.title == title }
+            #expect(entry?.detail == detail, "\(title)")
+        }
+
+        let hans = L10nCatalog(language: "zh-Hans", strings: [
+            "Click the address to edit it in place. %@ still opens the command bar.": "点击地址即可原地编辑。按 %@ 仍会打开命令栏。",
+            "Click the toolbar’s address or press %@ to edit it in place, with suggestions below.": "点击工具栏中的地址或按 %@ 即可原地编辑，下方会显示建议。",
+            "A Reader button on article pages. %@ opens Reader either way.": "在文章页面显示阅读器按钮。无论是否显示，都可按 %@ 打开阅读器。",
+            "Open Little Window when I press %@ in any app": "在任意应用中按 %@ 打开小窗口",
+            "50%% of %@": "占 %@ 的 50%%",
+        ])
+        L10n.using(hans) {
+            #expect(SettingsSearch.localized("Click the address to edit it in place. … still opens the command bar.")
+                    == "点击地址即可原地编辑。按 … 仍会打开命令栏。")
+            #expect(SettingsSearch.localized("Open Little Window when I press … in any app")
+                    == "在任意应用中按 … 打开小窗口")
+            #expect(SettingsSearch.localized("50% of …") == "占 … 的 50%")
+            #expect(SettingsSearch.localized("Change Icon… offers emoji and suggested symbols.")
+                    == "Change Icon… offers emoji and suggested symbols.")
+
+            #expect(SettingsSearch.results(for: "原地编辑").map(\.title).contains("Edit the address in place"))
+            #expect(SettingsSearch.results(for: "原地编辑").map(\.title).contains("Show suggestions under the toolbar’s address"))
+            #expect(SettingsSearch.results(for: "阅读器").map(\.title).contains("Show the Reader button"))
+            #expect(SettingsSearch.results(for: "小窗口").map(\.title).contains("Open Little Window when I press … in any app"))
+            #expect(SettingsSearch.results(for: "KeyBindingRegistry").isEmpty)
         }
     }
 }

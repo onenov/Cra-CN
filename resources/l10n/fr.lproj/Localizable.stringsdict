@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>%lld Spaces</key>
+	<key>It opens as a new Easel in this space, with %lld items. Changes you make stay on this Mac.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -12,186 +12,10 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>%lld espaces</string>
 			<key>one</key>
-			<string>%lld espace</string>
-		</dict>
-	</dict>
-	<key>%lld Tabs</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
+			<string>Un nouvel Easel contenant %lld élément s’ouvre dans cet espace. Vos modifications restent sur ce Mac.</string>
 			<key>other</key>
-			<string>%lld onglets</string>
-			<key>one</key>
-			<string>%lld onglet</string>
-		</dict>
-	</dict>
-	<key>%lld cookies</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>%lld cookies</string>
-			<key>one</key>
-			<string>%lld cookie</string>
-		</dict>
-	</dict>
-	<key>%lld extensions</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>%lld extensions</string>
-			<key>one</key>
-			<string>%lld extension</string>
-		</dict>
-	</dict>
-	<key>%lld favorites</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>%lld favoris</string>
-			<key>one</key>
-			<string>%lld favori</string>
-		</dict>
-	</dict>
-	<key>%lld passwords</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>%lld mots de passe</string>
-			<key>one</key>
-			<string>%lld mot de passe</string>
-		</dict>
-	</dict>
-	<key>%lld records</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>%lld enregistrements</string>
-			<key>one</key>
-			<string>%lld enregistrement</string>
-		</dict>
-	</dict>
-	<key>%lld sites listed.</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>%lld sites répertoriés.</string>
-			<key>one</key>
-			<string>%lld site répertorié.</string>
-		</dict>
-	</dict>
-	<key>%lld spaces</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>%lld espaces</string>
-			<key>one</key>
-			<string>%lld espace</string>
-		</dict>
-	</dict>
-	<key>%lld tabs</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>%lld onglets</string>
-			<key>one</key>
-			<string>%lld onglet</string>
-		</dict>
-	</dict>
-	<key>Import %lld Extensions</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>Importer %lld extensions</string>
-			<key>one</key>
-			<string>Importer %lld extension</string>
-		</dict>
-	</dict>
-	<key>New Header with %lld Items</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>Créer un en-tête avec %lld éléments</string>
-			<key>one</key>
-			<string>Créer un en-tête avec %lld élément</string>
+			<string>Un nouvel Easel contenant %lld éléments s’ouvre dans cet espace. Vos modifications restent sur ce Mac.</string>
 		</dict>
 	</dict>
 	<key>Send the %lld crash reports to help fix it? It shows what Cra was doing when it crashed. It never holds the sites you visit, and nothing that identifies you or this Mac.</key>
@@ -204,13 +28,13 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>Envoyer %lld rapports de plantage pour aider à résoudre le problème ? Ces données décrivent l’activité de Cra au moment du plantage, sans les sites visités ni aucune information permettant de vous identifier ou d’identifier ce Mac.</string>
 			<key>one</key>
-			<string>Envoyer %lld rapport de plantage pour aider à résoudre le problème ? Ces données décrivent l’activité de Cra au moment du plantage, sans les sites visités ni aucune information permettant de vous identifier ou d’identifier ce Mac.</string>
+			<string>Envoyer le rapport de plantage pour aider à corriger le problème ? Il indique ce que Cra faisait au moment du plantage. Il ne contient ni les sites que vous consultez ni de données permettant de vous identifier ou d’identifier ce Mac.</string>
+			<key>other</key>
+			<string>Envoyer les %lld rapports de plantage pour aider à corriger le problème ? Ils indiquent ce que Cra faisait au moment des plantages. Ils ne contiennent ni les sites que vous consultez ni de données permettant de vous identifier ou d’identifier ce Mac.</string>
 		</dict>
 	</dict>
-	<key>It opens as a new Easel in this space, with %lld items. Changes you make stay on this Mac.</key>
+	<key>%lld spaces</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -220,13 +44,13 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>Un nouveau chevalet contenant %lld éléments s’ouvre dans cet espace. Vos modifications restent sur ce Mac.</string>
 			<key>one</key>
-			<string>Un nouveau chevalet contenant %lld élément s’ouvre dans cet espace. Vos modifications restent sur ce Mac.</string>
+			<string>%lld espace</string>
+			<key>other</key>
+			<string>%lld espaces</string>
 		</dict>
 	</dict>
-	<key>rules</key>
+	<key>%lld tabs</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -236,13 +60,13 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>règles</string>
 			<key>one</key>
-			<string>règle</string>
+			<string>%lld onglet</string>
+			<key>other</key>
+			<string>%lld onglets</string>
 		</dict>
 	</dict>
-	<key>%lld lists</key>
+	<key>%lld favorites</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -252,13 +76,13 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>%lld listes</string>
 			<key>one</key>
-			<string>%lld liste</string>
+			<string>%lld favori</string>
+			<key>other</key>
+			<string>%lld favoris</string>
 		</dict>
 	</dict>
-	<key>New Folder with %lld Items</key>
+	<key>%lld passwords</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -268,13 +92,13 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>Créer un dossier avec %lld éléments</string>
 			<key>one</key>
-			<string>Créer un dossier avec %lld élément</string>
+			<string>%lld mot de passe</string>
+			<key>other</key>
+			<string>%lld mots de passe</string>
 		</dict>
 	</dict>
-	<key>New Group with %lld Items</key>
+	<key>%lld cookies</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -284,13 +108,13 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>Créer un groupe avec %lld éléments</string>
 			<key>one</key>
-			<string>Créer un groupe avec %lld élément</string>
+			<string>%lld cookie</string>
+			<key>other</key>
+			<string>%lld cookies</string>
 		</dict>
 	</dict>
-	<key>New Group with %lld Tabs</key>
+	<key>%lld extensions</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -300,13 +124,13 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>Créer un groupe avec %lld onglets</string>
 			<key>one</key>
-			<string>Créer un groupe avec %lld onglet</string>
+			<string>%lld extension</string>
+			<key>other</key>
+			<string>%lld extensions</string>
 		</dict>
 	</dict>
-	<key>Share %lld Items…</key>
+	<key>Import %lld Extensions</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -316,13 +140,13 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>Partager %lld éléments…</string>
 			<key>one</key>
-			<string>Partager %lld élément…</string>
+			<string>Importer %lld extension</string>
+			<key>other</key>
+			<string>Importer %lld extensions</string>
 		</dict>
 	</dict>
-	<key>favorites</key>
+	<key>%lld sites listed.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -332,13 +156,13 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>favoris</string>
 			<key>one</key>
-			<string>favori</string>
+			<string>%lld site dans la liste.</string>
+			<key>other</key>
+			<string>%lld sites dans la liste.</string>
 		</dict>
 	</dict>
-	<key>tabs</key>
+	<key>MONTHS</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -348,13 +172,13 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>onglets</string>
 			<key>one</key>
-			<string>onglet</string>
+			<string>MOIS</string>
+			<key>other</key>
+			<string>MOIS</string>
 		</dict>
 	</dict>
-	<key>%lld long passes in menus, drags, alerts or start-up</key>
+	<key>YEARS</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -364,13 +188,13 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>%lld traitements longs dans les menus, les glissements, les alertes ou au démarrage</string>
 			<key>one</key>
-			<string>%lld traitement long dans les menus, les glissements, les alertes ou au démarrage</string>
+			<string>AN</string>
+			<key>other</key>
+			<string>ANS</string>
 		</dict>
 	</dict>
-	<key>%lld pages stopped (“Aw, Snap!”)</key>
+	<key>%lld Spaces</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -380,42 +204,10 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>%lld pages interrompues (« Aïe, aïe, aïe ! »)</string>
 			<key>one</key>
-			<string>%lld page interrompue (« Aïe, aïe, aïe ! »)</string>
-		</dict>
-	</dict>
-	<key>%lld pages stopped responding</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
+			<string>%lld espace</string>
 			<key>other</key>
-			<string>%lld pages ne répondent plus</string>
-			<key>one</key>
-			<string>%lld page ne répond plus</string>
-		</dict>
-	</dict>
-	<key>%lld pauses of a quarter second or more since launch.</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>lld</string>
-			<key>other</key>
-			<string>%lld pauses d’au moins un quart de seconde depuis le lancement.</string>
-			<key>one</key>
-			<string>%lld pause d’au moins un quart de seconde depuis le lancement.</string>
+			<string>%lld espaces</string>
 		</dict>
 	</dict>
 	<key>%lld routes set.</key>
@@ -428,10 +220,186 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>%lld règles de routage définies.</string>
 			<key>one</key>
-			<string>%lld règle de routage définie.</string>
+			<string>%lld règle définie.</string>
+			<key>other</key>
+			<string>%lld règles définies.</string>
+		</dict>
+	</dict>
+	<key>New Header with %lld Items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Nouvel en-tête pour %lld élément</string>
+			<key>other</key>
+			<string>Nouvel en-tête pour %lld éléments</string>
+		</dict>
+	</dict>
+	<key>%lld Tabs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld onglet</string>
+			<key>other</key>
+			<string>%lld onglets</string>
+		</dict>
+	</dict>
+	<key>Cra just blocked %lld trackers</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Cra vient de bloquer %lld traceur</string>
+			<key>other</key>
+			<string>Cra vient de bloquer %lld traceurs</string>
+		</dict>
+	</dict>
+	<key>Reading %lld web pages</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Lecture de %lld page web…</string>
+			<key>other</key>
+			<string>Lecture de %lld pages web…</string>
+		</dict>
+	</dict>
+	<key>Read %lld web pages</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld page web lue</string>
+			<key>other</key>
+			<string>%lld pages web lues</string>
+		</dict>
+	</dict>
+	<key>Cra scrubbed %lld trackers</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Cra a supprimé %lld traceur</string>
+			<key>other</key>
+			<string>Cra a supprimé %lld traceurs</string>
+		</dict>
+	</dict>
+	<key>rules</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>règle</string>
+			<key>other</key>
+			<string>règles</string>
+		</dict>
+	</dict>
+	<key>%lld lists</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld liste</string>
+			<key>other</key>
+			<string>%lld listes</string>
+		</dict>
+	</dict>
+	<key>%lld records</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld enregistrement</string>
+			<key>other</key>
+			<string>%lld enregistrements</string>
+		</dict>
+	</dict>
+	<key>favorites</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>favori</string>
+			<key>other</key>
+			<string>favoris</string>
+		</dict>
+	</dict>
+	<key>tabs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>onglet</string>
+			<key>other</key>
+			<string>onglets</string>
 		</dict>
 	</dict>
 	<key>%lld tabs haven’t been touched in a while</key>
@@ -444,10 +412,74 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>%lld onglets inutilisés depuis un moment</string>
 			<key>one</key>
 			<string>%lld onglet inutilisé depuis un moment</string>
+			<key>other</key>
+			<string>%lld onglets inutilisés depuis un moment</string>
+		</dict>
+	</dict>
+	<key>Share %lld Items…</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Partager %lld élément…</string>
+			<key>other</key>
+			<string>Partager %lld éléments…</string>
+		</dict>
+	</dict>
+	<key>New Group with %lld Items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Nouveau groupe avec %lld élément</string>
+			<key>other</key>
+			<string>Nouveau groupe avec %lld éléments</string>
+		</dict>
+	</dict>
+	<key>New Group with %lld Tabs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Nouveau groupe avec %lld onglet</string>
+			<key>other</key>
+			<string>Nouveau groupe avec %lld onglets</string>
+		</dict>
+	</dict>
+	<key>New Folder with %lld Items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Nouveau dossier avec %lld élément</string>
+			<key>other</key>
+			<string>Nouveau dossier avec %lld éléments</string>
 		</dict>
 	</dict>
 	<key>Cra froze %lld times for a second or more</key>
@@ -460,10 +492,58 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>Cra s’est figé %lld fois pendant au moins une seconde</string>
 			<key>one</key>
-			<string>Cra s’est figé %lld fois pendant au moins une seconde</string>
+			<string>Cra s’est bloqué %lld fois pendant au moins une seconde</string>
+			<key>other</key>
+			<string>Cra s’est bloqué %lld fois pendant au moins une seconde</string>
+		</dict>
+	</dict>
+	<key>%lld pauses of a quarter second or more since launch.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld ralentissement d’au moins un quart de seconde depuis le lancement.</string>
+			<key>other</key>
+			<string>%lld ralentissements d’au moins un quart de seconde depuis le lancement.</string>
+		</dict>
+	</dict>
+	<key>%lld long passes in menus, drags, alerts or start-up</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld itération longue dans les menus, les glissements, les alertes ou au démarrage</string>
+			<key>other</key>
+			<string>%lld itérations longues dans les menus, les glissements, les alertes ou au démarrage</string>
+		</dict>
+	</dict>
+	<key>%lld pages stopped (“Aw, Snap!”)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld page s’est arrêtée</string>
+			<key>other</key>
+			<string>%lld pages se sont arrêtées</string>
 		</dict>
 	</dict>
 	<key>Cra put %lld tabs to sleep that used too much memory</key>
@@ -476,10 +556,26 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>Cra a mis en veille %lld onglets trop gourmands en mémoire</string>
 			<key>one</key>
-			<string>Cra a mis en veille %lld onglet trop gourmand en mémoire</string>
+			<string>Cra a mis en veille %lld onglet qui utilisait trop de mémoire</string>
+			<key>other</key>
+			<string>Cra a mis en veille %lld onglets qui utilisaient trop de mémoire</string>
+		</dict>
+	</dict>
+	<key>%lld pages stopped responding</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld page a cessé de répondre</string>
+			<key>other</key>
+			<string>%lld pages ont cessé de répondre</string>
 		</dict>
 	</dict>
 	<key>Tab sleeping has %lld tabs asleep.</key>
@@ -492,10 +588,26 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>other</key>
-			<string>%lld onglets en veille.</string>
 			<key>one</key>
-			<string>%lld onglet en veille.</string>
+			<string>%lld onglet est en veille.</string>
+			<key>other</key>
+			<string>%lld onglets sont en veille.</string>
+		</dict>
+	</dict>
+	<key>%lld rings</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld onde</string>
+			<key>other</key>
+			<string>%lld ondes</string>
 		</dict>
 	</dict>
 </dict>

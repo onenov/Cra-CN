@@ -756,8 +756,7 @@ final class FolderPreviewView: NSView, NSTextFieldDelegate {
         m.autoenablesItems = false
         c.extended = true
         MenuItems.add(m, action: "copyURL", title: entry.isSplit ? L10n.tr("Copy Links") : L10n.tr("Copy Link")) {
-            NSPasteboard.general.clearContents()
-            NSPasteboard.general.setString(CleanURL.links(entry.panes.map(\.url).filter { !$0.isEmpty }), forType: .string)
+            CopyURL.put(CleanURL.links(entry.panes.map(\.url).filter { !$0.isEmpty }), on: AppDelegate.pasteboard)
         }
         if entry.isSplit {
             MenuItems.add(m, L10n.tr("Duplicate")) { c.duplicateSplit(entry.id) }
@@ -766,7 +765,7 @@ final class FolderPreviewView: NSView, NSTextFieldDelegate {
             MenuItems.add(m, action: "duplicateTab", title: L10n.tr("Duplicate")) { c.duplicate(entry.id) }
         }
         m.addItem(.separator())
-        MenuItems.add(m, L10n.tr("Archive")) { c.archive(entry.panes.map(\.id)) }
+        MenuItems.add(m, FolderPreviewEntry.archiveTitle) { c.archive(entry.panes.map(\.id)) }
         return m
     }
 
