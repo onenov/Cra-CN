@@ -39,7 +39,27 @@ enum ChromiumFilterLists {
 @MainActor
 enum FilterPageScripts {
     static var inChromium = true
-    static func install(table: String?, inChromium: Bool) { self.inChromium = inChromium }
+    static var tables: [String?] = []
+    nonisolated static let kept: String? = {
+        var table = ScriptletTable()
+        table.add(lines: ["youtube.com##+js(json-prune, adSlots)"], trusted: false)
+        return table.json(paused: ["paused.example"])
+    }()
+
+    /// The sites the last table leaves alone.
+    static var paused: [String] { pausedHosts(in: tables.last ?? nil) }
+
+    static func pausedHosts(in json: String?) -> [String] {
+        let table = json.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] }
+        return table?["p"] as? [String] ?? []
+    }
+    nonisolated static let keptWebKit: String? = nil
+    static var webKit: String?
+    static func install(table: String?, inChromium: Bool, webKitTable: String? = nil) {
+        webKit = webKitTable ?? table
+        self.inChromium = inChromium
+        tables.append(table)
+    }
 }
 
 @MainActor
@@ -69,7 +89,44 @@ enum WebKitContentBlockingTests {
         }
     }
 
+    /// No live server. A failed second download must fail the whole refresh so finish() keeps the saved copy.
+    private static func cookieListDownload() {
+        let main = URL(string: "https://secure.fanboy.co.nz/fanboy-cookiemonster.txt")!
+        let source = "##.before\n!#include easylist_cookie_specific_uBO.txt"
+        var done = false
+        Task {
+            let good = await BlockLists.loadSubscription(main) { url in
+                switch url.absoluteString {
+                case main.absoluteString: return .success(source)
+                case "https://secure.fanboy.co.nz/easylist_cookie_specific_uBO.txt": return .success("##.companion")
+                default: return .failure(.unreadable)
+                }
+            }
+            check((try? good.get()) == "##.before\n##.companion", "the subscription should publish both files together")
+            let standalone = await BlockLists.loadSubscription(main) { url in
+                url == main ? .success("##.standalone") : .failure(.network)
+            }
+            check((try? standalone.get()) == "##.standalone", "a standalone list needs no companion")
+            let offline = await BlockLists.loadSubscription(main) { url in
+                url == main ? .success(source) : .failure(.status(503))
+            }
+            guard case .failure(.status(503)) = offline else { fail("a failed companion must not publish a partial list") }
+            let invalid = await BlockLists.loadSubscription(main) { url in
+                .success(url == main ? source : "! No rules")
+            }
+            guard case .failure(.noDomains) = invalid else { fail("an empty companion must not replace the last copy") }
+            let large = await BlockLists.loadSubscription(main, maxBytes: source.utf8.count + 1) { url in
+                .success(url == main ? source : "##.companion")
+            }
+            guard case .failure(.tooBig) = large else { fail("the size limit applies to both downloads together") }
+            done = true
+        }
+        wait { done }
+        check(done, "the cookie list download did not finish")
+    }
+
     static func main() {
+        cookieListDownload()
         let data = URL(fileURLWithPath: ProcessInfo.processInfo.environment["CRA_DATA_DIR"]!, isDirectory: true)
         let keptURL = WebKitContentBlocking.folder.appendingPathComponent("lists.json")
         let sampleRules = DesktopNetworkRules.compile(domains: ["ads.example"], lines: [])
@@ -181,9 +238,7 @@ enum WebKitContentBlockingTests {
 
         let blockLists = BlockLists.shared
         CraLog.notes.removeAll()
-        blockLists.setBundledSources([])
-        blockLists.set(addresses: [], clock: LiveScheduler.shared)
-        wait { CraLog.notes.contains("webkit content rules: 0 lists in use (0 rules)") }
+        launchWithAPausedSite(blockLists)
         check(blockLists.cached[ytURL] == nil, "launch with built-in blocking off must not load cached YouTube list")
         check(blockLists.cached[popupURL] == nil, "launch with built-in blocking off must not load cached popup list")
         check(!WebKitContentBlocking.shared.hasStore, "Chromium-only launch with BlockLists must not create WKContentRuleListStore")
@@ -198,6 +253,7 @@ enum WebKitContentBlockingTests {
                 && blockLists.blocksPopup(url: "https://popads.example/ad", opener: "https://site.example/")
                 && publishCallbacks > 0
         }
+        pausesWhileRunning(blockLists)
         check(blockLists.cached[ytURL] != nil, "enabling built-in blocking must load kept YouTube list on demand")
         check(blockLists.cached[popupURL] != nil, "enabling built-in blocking must load kept popup list on demand")
         check(blockLists.cached[ytURL]?.isStandardSubset == true
@@ -449,8 +505,97 @@ enum WebKitContentBlockingTests {
         // 15. Stale async keep() callback from a superseded load must not remove freshly compiled lists.
         checkStaleKeepAndPartialCompile(keptURL: keptURL)
 
-        _ = data
-        print("WebKit content blocking and BlockLists: 18 checks passed")
+        // 19. A selection over Chromium's limit cannot replace just some of its filters.
+        oversizedSelection(blockLists)
+        print("WebKit content blocking and BlockLists: 19 checks passed")
+    }
+
+    private static func oversizedSelection(_ lists: BlockLists) {
+        let folder = ChromiumFilterLists.directory
+        let saved = folder.appendingPathComponent("accepted-filters.json")
+        try! FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try! "rev-1".write(to: folder.appendingPathComponent("applied"), atomically: true, encoding: .utf8)
+        ChromiumFilterLists.available = true
+        let first = """
+        /previous-object.png$xhr
+        reader.example##.verifyOld
+        reader.example##+js(set, verifyOldRule, true)
+        reader.example##section:has-text(Old)
+        ||old-popup.example^$popup
+        """
+        let second = """
+        /new-object.png$xhr
+        reader.example##.verifyNew
+        reader.example##+js(set, verifyNewRule, true)
+        reader.example##section:has-text(New)
+        ||new-popup.example^$popup
+        """
+        let host = "reader.example"
+        let opener = "https://reader.example/"
+        lists.setPersonal(first)
+        wait { FileManager.default.fileExists(atPath: saved.path) && lists.style(for: host).contains(".verifyOld") }
+        check(FileManager.default.fileExists(atPath: saved.path), "the first selection must be kept after confirmation")
+        let oversized = (0...DesktopNetworkRules.dynamicRuleLimit).map { "/test-size-\($0).js$script" }
+        lists.setPersonal(([second] + oversized).joined(separator: "\n"))
+        wait(timeout: 30) { lists.networkFailure != nil }
+        check(lists.networkFailure != nil && lists.inUse == nil, "an oversized selection must report the limit")
+        check(lists.style(for: host).contains(".verifyOld") && !lists.style(for: host).contains(".verifyNew"),
+              "Chromium must keep the previous CSS")
+        let table = FilterPageScripts.tables.last ?? nil
+        check(table?.contains("verifyOldRule") == true && table?.contains("verifyNewRule") == false,
+              "Chromium must keep the previous scriptlets")
+        check(lists.procedural(for: host) == ["section:has-text(Old)"], "Chromium must keep the previous procedural selectors")
+        check(lists.blocksPopup(url: "https://old-popup.example/", opener: opener)
+            && !lists.blocksPopup(url: "https://new-popup.example/", opener: opener), "Chromium must keep the previous pop-up rules")
+        check(lists.style(for: host, on: .webKit).contains(".verifyNew") && !lists.style(for: host, on: .webKit).contains(".verifyOld"),
+              "WebKit must keep its own CSS for the same host")
+        check(lists.procedural(for: host, on: .webKit) == ["section:has-text(New)"]
+            && FilterPageScripts.webKit?.contains("verifyNewRule") == true, "WebKit must get the full selection")
+        check(lists.blocksPopup(url: "https://new-popup.example/", opener: opener, on: .webKit),
+              "the Chromium limit must not affect WebKit pop-ups")
+        lists.setPausedHosts([host])
+        wait { FilterPageScripts.paused == [host] }
+        check(FilterPageScripts.paused == [host] && FilterPageScripts.pausedHosts(in: FilterPageScripts.webKit) == [host],
+              "site pauses must still reach the two scriptlet tables")
+        check(lists.style(for: host).isEmpty && lists.procedural(for: host, on: .webKit).isEmpty
+            && !lists.blocksPopup(url: "https://old-popup.example/", opener: opener), "pauses must apply to both engines")
+        lists.setPausedHosts([])
+        lists.setPersonal(second)
+        wait(timeout: 30) { lists.networkFailure == nil && lists.style(for: host).contains(".verifyNew") }
+        check(lists.networkFailure == nil && lists.style(for: host).contains(".verifyNew"), "the limit notice must clear")
+        let updated = FilterPageScripts.tables.last ?? nil
+        check(lists.procedural(for: host) == ["section:has-text(New)"] && updated?.contains("verifyNewRule") == true,
+              "a smaller selection must replace the previous page rules")
+    }
+
+    /// As at launch: the paused sites come from the settings before any list is read, with the last run's table in use.
+    // promise: #2932
+    private static func launchWithAPausedSite(_ blockLists: BlockLists) {
+        blockLists.setPausedHosts(["paused.example"])
+        wait { !FilterPageScripts.tables.isEmpty }
+        check(FilterPageScripts.tables == [FilterPageScripts.kept],
+              "the scriptlets kept from the last run must stay, for all but the paused site; installed \(FilterPageScripts.tables)")
+        // One more, paused before the lists are read.
+        blockLists.setPausedHosts(["paused.example", "youtube.com"])
+        wait { FilterPageScripts.tables.count > 1 }
+        check(FilterPageScripts.paused == ["paused.example", "youtube.com"], "a site paused before the lists are read must lose the kept scriptlets at once")
+        check(FilterPageScripts.tables.last??.contains("json-prune") == true, "the other sites must keep them")
+        blockLists.setPausedHosts(["paused.example"])
+        blockLists.setBundledSources([])
+        blockLists.set(addresses: [], clock: LiveScheduler.shared)
+        wait { CraLog.notes.contains("webkit content rules: 0 lists in use (0 rules)") }
+    }
+
+    // promise: #2932
+    private static func pausesWhileRunning(_ blockLists: BlockLists) {
+        check(FilterPageScripts.paused == ["paused.example"], "the lists' own table must know the paused sites")
+        let before = FilterPageScripts.tables.count
+        blockLists.setPausedHosts(["paused.example", "youtube.com"])
+        wait { FilterPageScripts.tables.count > before }
+        check(FilterPageScripts.paused == ["paused.example", "youtube.com"], "a site paused while Cra runs must lose its scriptlets at once")
+        blockLists.setPausedHosts([])
+        wait { FilterPageScripts.paused.isEmpty }
+        check(FilterPageScripts.tables.last??.contains("ytInitialPlayerResponse") == true, "a site no longer paused must get its scriptlets back")
     }
 
     private static func readKeptIDs(_ url: URL) -> [String] {

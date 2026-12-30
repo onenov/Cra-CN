@@ -74,6 +74,7 @@ cra-alerts-helper-launch.patch
 webstore-installer-own-install.patch
 cra-file-picker-window.patch
 cra-page-dialogs.patch
+cra-print-preview-size.patch
 cra-native-page-dialogs.patch
 cra-browser-element-checks.patch
 cra-page-hang.patch
@@ -138,3 +139,8 @@ cra-prune-component-updater.patch
 cra-no-persistent-histograms.patch
 cra-native-scripts.patch
 cra-tab-indexes-extensions.patch
+cra-side-panel-entry-missing.patch
+cra-occluded-page-picture.patch
+cra-occluded-picture-cap.patch
+cra-zero-refresh-interval.patch
+cra-dark-drawings.patch

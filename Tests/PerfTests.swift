@@ -30,6 +30,7 @@ enum PerfTests {
         ("unchangedBlackBoxSkipsWritesUntilStateChanges", { unchangedBlackBoxSkipsWritesUntilStateChanges() }),
         ("rotateKeepsCurrentSessionHangFiles", { rotateKeepsCurrentSessionHangFiles() }),
         ("idleWatchdogParksWhenRunLoopSleeps", { idleWatchdogParksWhenRunLoopSleeps() }),
+        ("briefPassesDoNotArmWatchdogTimer", { briefPassesDoNotArmWatchdogTimer() }),
     ]
 
     /// No arguments: every test, one after another. `--list`: their names. A name: that test only.
@@ -57,6 +58,19 @@ enum PerfTests {
 
     @MainActor static func start(_ c: PerfRecorder.Config, owner: Bool = true, recording: Bool = true) {
         PerfRecorder.configure(owner: owner, recording: recording, config: c, craVersion: "test", chromiumVersion: "0", onboarding: false)
+    }
+
+    /// A value the watchdog thread and the main thread both use. The observer calls `onWatch`, `onHang` and
+    /// `keepWatching` on its own thread, so a plain `var` there is a data race (thread sanitizer, 30 Dec 2026).
+    final class Shared<Value>: @unchecked Sendable {
+        private let lock = NSLock()
+        private var stored: Value
+        init(_ value: Value) { stored = value }
+        var value: Value {
+            get { lock.withLock { stored } }
+            set { lock.withLock { stored = newValue } }
+        }
+        func change(_ body: (inout Value) -> Void) { lock.withLock { body(&stored) } }
     }
 
     /// Runs the main run loop, as Cra's does, for `seconds`.
@@ -445,7 +459,7 @@ enum PerfTests {
         var looks = 0
         let observer = MainLoopObserver(stallMs: 60_000, slowMs: 60_000, hangMs: 60_000,
                                         onStall: { _, _, _ in }, onSlow: { _, _, _ in }, onHang: { _, _, _ in },
-                                        onWatch: { looks += 1 }, cpuClock: clock.read)
+                                        onWatch: { looks += 1 }, keepWatching: { true }, cpuClock: clock.read)
         observer.start()
         let limit = Date().addingTimeInterval(10)
         while looks < 4, Date() < limit { spin(0.1) }
@@ -495,19 +509,19 @@ enum PerfTests {
         expect(writesWhilePaused == writesBefore, "paused recorder performs no periodic blackbox writes (\(writesBefore) -> \(writesWhilePaused))")
 
         // Watchdog thread pauses and resumes cleanly without waking while paused.
-        var looks = 0
+        let looks = Shared(0)
         let observer = MainLoopObserver(stallMs: 60_000, slowMs: 60_000, hangMs: 60_000,
                                         onStall: { _, _, _ in }, onSlow: { _, _, _ in }, onHang: { _, _, _ in },
-                                        onWatch: { looks += 1 })
+                                        onWatch: { looks.change { $0 += 1 } }, keepWatching: { true })
         observer.setPaused(true)
         observer.start()
         spin(0.7)
-        expect(looks == 0, "paused watchdog wakes zero times (\(looks))")
+        expect(looks.value == 0, "paused watchdog wakes zero times (\(looks.value))")
         observer.setPaused(false)
         let limit = Date().addingTimeInterval(3)
-        while looks == 0, Date() < limit { spin(0.1) }
+        while looks.value == 0, Date() < limit { spin(0.1) }
         observer.stop()
-        expect(looks >= 1, "resumed watchdog wakes normally (\(looks))")
+        expect(looks.value >= 1, "resumed watchdog wakes normally (\(looks.value))")
 
         // Quitting while paused must resume the suspended timer cleanly before cancelling.
         PerfRecorder.quit()
@@ -578,36 +592,69 @@ enum PerfTests {
     }
 
     @MainActor static func idleWatchdogParksWhenRunLoopSleeps() {
-        var looks = 0
-        var hangs = 0
-        var keepWatching = false
+        let looks = Shared(0)
+        let hangs = Shared(0)
+        let kept = Shared(false)
         let observer = MainLoopObserver(
             stallMs: 60_000, slowMs: 60_000, hangMs: 300,
             onStall: { _, _, _ in }, onSlow: { _, _, _ in },
-            onHang: { _, _, _ in hangs += 1 },
-            onWatch: { looks += 1 },
-            keepWatching: { keepWatching }
+            onHang: { _, _, _ in hangs.change { $0 += 1 } },
+            onWatch: { looks.change { $0 += 1 } },
+            keepWatching: { kept.value }
         )
         observer.start()
         spin(0.05)
-        let beforeIdle = looks
+        let beforeIdle = looks.value
         RunLoop.main.run(until: Date().addingTimeInterval(1.4))
-        let idleLooks = looks - beforeIdle
+        let idleLooks = looks.value - beforeIdle
         expect(idleLooks <= 1, "watchdog parks while main run loop sleeps (\(idleLooks) looks in 1.4 s)")
 
         // The watchdog looks half a second after it wakes, later on a busy Mac: the main thread hangs until that look.
         DispatchQueue.main.async {
             let limit = Date().addingTimeInterval(5)
-            while hangs == 0, Date() < limit { usleep(10_000) }
+            while hangs.value == 0, Date() < limit { usleep(10_000) }
         }
         spin(0.9)
-        expect(hangs >= 1, "parked watchdog wakes on pass entry and catches hangs (\(hangs))")
+        expect(hangs.value >= 1, "parked watchdog wakes on pass entry and catches hangs (\(hangs.value))")
 
-        keepWatching = true
-        let beforeKept = looks
+        kept.value = true
+        let beforeKept = looks.value
         DispatchQueue.main.async {}
-        expect(waitUntil { looks > beforeKept }, "keepWatching keeps watchdog awake when slow sample is finishing (\(looks - beforeKept))")
-        keepWatching = false
+        expect(waitUntil { looks.value > beforeKept }, "keepWatching keeps watchdog awake when slow sample is finishing (\(looks.value - beforeKept))")
+        kept.value = false
+        observer.stop()
+    }
+
+    @MainActor static func briefPassesDoNotArmWatchdogTimer() {
+        let looks = Shared(0)
+        let hangs = Shared(0)
+        let observer = MainLoopObserver(
+            stallMs: 60_000, slowMs: 60_000, hangMs: 300,
+            onStall: { _, _, _ in }, onSlow: { _, _, _ in },
+            onHang: { _, _, _ in hangs.change { $0 += 1 } },
+            onWatch: { looks.change { $0 += 1 } },
+            keepWatching: { false }
+        )
+        observer.start()
+        spin(0.05)
+        // Wait for the initial launch-pass watchdog look to settle and park.
+        RunLoop.main.run(until: Date().addingTimeInterval(0.7))
+        let before = looks.value
+        // Brief main-loop turns spaced 0.65 s apart must not arm a 0.5 s polling timeout after each pass ends.
+        for _ in 0..<4 {
+            DispatchQueue.main.async {}
+            RunLoop.main.run(until: Date().addingTimeInterval(0.65))
+        }
+        let extraLooks = looks.value - before
+        expect(extraLooks == 0, "brief completed passes do not arm the 0.5 s watchdog timer (\(extraLooks) extra looks)")
+
+        // A real blocked pass still wakes the watchdog and triggers hang reporting.
+        DispatchQueue.main.async {
+            let limit = Date().addingTimeInterval(5)
+            while hangs.value == 0, Date() < limit { usleep(10_000) }
+        }
+        spin(0.9)
+        expect(hangs.value >= 1, "watchdog still catches real hangs after re-parking (\(hangs.value))")
         observer.stop()
     }
 

@@ -414,6 +414,58 @@ struct HomeMarkChoiceTests {
     }
 }
 
+/// chrome://newtab typed in a browser window opens Cra's home page (Discussion #1653), whatever "New tab opens" says.
+struct NewTabAddressTests {
+    private func opens(_ url: String, replaced: Bool = false, standalone: Bool = false, fillsPane: Bool = false, locked: Bool = false) -> Bool {
+        NewTabPage.opensHomePage(url, replaced: replaced, standalone: standalone, fillsPane: fillsPane, locked: locked)
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/1653"))
+    func theTypedNewTabAddressOpensTheHomePage() {
+        for typed in ["chrome://newtab", "chrome://newtab/", "cra://newtab", "arc://newtab", " Chrome://NewTab "] {
+            #expect(opens(TypedURL.fromInput(typed)), "\(typed)")
+        }
+        // Chrome's own page stays there under the address it has itself, and nothing else is taken for it.
+        for typed in ["chrome://new-tab-page", "chrome://settings", "newtab.com", "https://newtab/", "chrome://newtabs", ""] {
+            #expect(!opens(TypedURL.fromInput(typed)), "\(typed)")
+        }
+    }
+
+    /// An extension's own new tab page keeps showing at chrome://newtab (#2008).
+    @Test(.bug("https://github.com/crabrowser/cra/issues/1653"))
+    func anExtensionsNewTabPageWins() {
+        #expect(!opens("chrome://newtab/", replaced: true))
+        #expect(NewTabPage.isReplaced(manifest: ["chrome_url_overrides": ["newtab": "newtab.html"]]))
+        #expect(!NewTabPage.isReplaced(manifest: ["chrome_url_overrides": ["history": "history.html"]]))
+        #expect(!NewTabPage.isReplaced(manifest: ["chrome_url_overrides": ["newtab": ""]]))
+        #expect(!NewTabPage.isReplaced(manifest: ["name": "None"]))
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/1653"))
+    func chromesPageStaysWhereTheHomePageDoesNotGo() {
+        #expect(!opens("chrome://newtab/", standalone: true))
+        #expect(!opens("chrome://newtab/", fillsPane: true))
+        #expect(!opens("chrome://newtab/", locked: true))
+    }
+
+    /// The New Tab it was typed for shows the page with Command Bar and Web Page too; an empty window and any other empty
+    /// tab stay as they were (Victor, 12 Dec 2026).
+    @Test(.bug("https://github.com/crabrowser/cra/issues/1653"))
+    func onlyTheTabAskedForShowsThePage() {
+        for opens in [NewTabOpens.commandBar, .webPage] {
+            #expect(HomePage.shows(opens: opens, panes: 1, noTab: false, emptyTab: true, inSplit: false, asked: true))
+            #expect(!HomePage.shows(opens: opens, panes: 1, noTab: false, emptyTab: false, inSplit: false, asked: true))
+            #expect(!HomePage.shows(opens: opens, panes: 1, noTab: false, emptyTab: true, inSplit: true, asked: true))
+            #expect(!HomePage.shows(opens: opens, panes: 0, noTab: true, emptyTab: false, inSplit: false, asked: true))
+            #expect(!HomePage.shows(opens: opens, panes: 1, noTab: false, emptyTab: true, inSplit: false))
+            #expect(HomePage.rowShowsMark(opens: opens, emptyTab: true, customIcon: false, asked: true))
+            #expect(!HomePage.rowShowsMark(opens: opens, emptyTab: true, customIcon: true, asked: true))
+        }
+        // ⌘T there is still Arc's bar.
+        #expect(HomePage.newTab(opens: .commandBar, homeShown: true, forGroup: false) == .bar)
+    }
+}
+
 /// Settings ▸ General ▸ New tab opens ▸ Web Page (GitHub #2008): ⌘T makes a tab that loads a page, Chrome's new tab
 /// page unless an address is set, so an extension that replaces the new tab page shows there.
 struct NewTabWebPageTests {

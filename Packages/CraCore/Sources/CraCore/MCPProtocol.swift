@@ -722,6 +722,10 @@ public enum MCPProtocol {
         ["jsonrpc": "2.0", "id": id, "result": value]
     }
 
+    static func encodeReply(_ reply: [String: Any]) throws -> Data {
+        try JSONSerialization.data(withJSONObject: reply, options: [.sortedKeys, .withoutEscapingSlashes])
+    }
+
     public static func content(_ text: String, failed: Bool = false) -> [String: Any] {
         guard text.utf8.count <= 200_000 else {
             return ["content": [["type": "text", "text": "Result exceeds 200,000 UTF-8 bytes. Request a smaller selection."]],

@@ -118,6 +118,7 @@ a finding fails, and when one loses a finding the baseline comes down
   view under `Sources/Cra/UI`, where CraCore's `Design` tokens or the surface's measured enum belong
   ([design-system.md](design-system.md)).
 - `design-circular-corner`: `NSBezierPath`/`CGPath` rounded rects, or a layer's corner with no `cornerCurve`.
+- `settings-footnote-colour`: a colour put on a `SettingsFootnote` from outside; an error is `SettingsFootnote(error:)`.
 - `reduce-motion-direct-read`: Reduce Motion read around `ReduceMotion.isOn`, which scenarios can't switch.
 - `wait-before-readout`: a scenario's fixed `wait` before a readout that `until-log` can poll (see Scenarios).
 

@@ -69,7 +69,7 @@ struct IconPane: View {
                 }
             }
             SettingsFootnote("Pick any image or drop one on “Your own icon”. It’s sized to match the other icons in the Dock, and a photo or a logo on a background fills the rounded tile. The Dock keeps the icon after Cra quits.")
-            if let error { SettingsFootnote(error).foregroundStyle(.red) }
+            if let error { SettingsFootnote(error: error) }
         }
     }
 

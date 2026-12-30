@@ -265,6 +265,7 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
                                   incognito: page.isIncognito)
         if MobilePageFrame.moves(from: page.webView.frame, to: frame) { page.webView.frame = frame }
         updatePageInsets(page)
+        page.room = (sideRailFrames?.page ?? view.bounds).size
     }
 
     /// The shown page's height, its load or its site's switch changed: its view runs under the
@@ -359,6 +360,8 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
     var pagePinchAction: MobilePagePinch.Action?
     /// The fingers have come together enough for the page to follow them.
     var pagePinchUnderWay = false
+    /// The page has let go of the fingers: its own pinch to zoom has started (`MobilePagePinch.isOurs`, #3013).
+    var pagePinchIsOurs = false
     var barSwipePullsSearch = false
     /// How far up the search sheet is being pulled out of the pill, while it is (#623).
     var searchPull: CGFloat?
@@ -548,6 +551,7 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
         }
         ContentBlocker.shared.prepare()
         BlockLists.shared.set(addresses: settings.value.customBlocklists)
+        PopupLists.shared.follow(settings.value)
         DownloadManager.shared.load(from: LaunchOptions.dataDirectory)
         DownloadManager.shared.onFinish = { [weak self] item, webView in self?.downloadFinished(item, from: webView) }
         store.archiveStale(after: settings.value.archiveAfter)
@@ -1307,6 +1311,7 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
         BrowseForMe.model.refresh()
         takeSharedLinks()
         BlockLists.shared.refreshDue()
+        PopupLists.shared.refreshDue()
     }
 
     @objc func appWillResignActive() {
@@ -1553,11 +1558,14 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
     }
 
     /// The pages a typed word can match, most wanted first: favorites, open tabs from the most
-    /// recent, then archived ones.
+    /// recent, then archived ones, without those swiped away (#2978).
     private func knownSites() -> [MobileSuggestions.Site] {
         let favoriteSites = favorites.value.sites.map { MobileSuggestions.Site(title: $0.title, url: $0.url) }
         let mac = visibleMac.map(MobileSuggestions.macSites(in:)) ?? []
-        return favoriteSites + store.listed.suggestedTabs.map { MobileSuggestions.Site(title: $0.displayTitle, url: $0.url, space: $0.space) } + mac
+        let tabs = store.listed.suggestedTabs.map {
+            MobileSuggestions.Site(title: $0.displayTitle, url: $0.url, space: $0.space, lastUsed: $0.lastActive)
+        }
+        return MobileSuggestions.leavingOut(settings.value.dismissedRecentTabs, from: favoriteSites + tabs + mac)
     }
 
     /// Browse for Me is the search engine and this device can run it.
@@ -1763,6 +1771,13 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
         updateRecentTabs()
     }
 
+    func searchSheet(_ sheet: SearchSheet, didDismissSuggestedPage url: String) {
+        settings.update { $0.dismissedRecentTabs = MobileRecentTabs.dismissing(page: url, at: Date(), from: $0.dismissedRecentTabs) }
+        // The rows under the empty field as well, which show again once the field is cleared.
+        updateRecentTabs()
+        refreshSearchRows()
+    }
+
     func searchSheetDidAskForVoice(_ sheet: SearchSheet) {
         let incognito = incognitoSearch, space = spaceTabs.newTabSpace
         setSearching(false)
@@ -1921,8 +1936,9 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
 
     func captureSnapshot() {
         guard let page = shownPage else { return }
-        let id = page.tabID
-        page.takeSnapshot(height: pageViewHeight) { [weak self] image in self?.keepSnapshot(image, for: id) }
+        page.takeSnapshot(height: pageViewHeight) { [weak self, weak page] image in
+            if let page { self?.keepSnapshot(image, for: page) }
+        }
     }
 
     /// The page as a picture now, for its tab's preview, taken from the screen and returned.
@@ -1941,15 +1957,14 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
         let image = UIGraphicsImageRenderer(bounds: bounds, format: format).image { _ in
             pageContainer.drawHierarchy(in: bounds, afterScreenUpdates: false)
         }
-        return keepSnapshot(image, for: page.tabID) ? image : nil
+        return keepSnapshot(image, for: page) ? image : nil
     }
 
     /// Keeps a capture as the tab's picture, unless it came back black: a web view caught between
     /// frames, or hidden, draws nothing, and that would be the tab's preview until the next one.
     @discardableResult
-    private func keepSnapshot(_ image: UIImage?, for id: UUID) -> Bool {
-        guard let image, !image.looksBlank, store.existingPage(id)?.isLocked != true else { return false }
-        store.setSnapshot(image, for: id)
+    private func keepSnapshot(_ image: UIImage?, for page: WebPage) -> Bool {
+        guard let image, !page.isLocked, !image.looksBlank, store.setSnapshot(image, for: page) else { return false }
         refreshTabStack()
         return true
     }
@@ -1965,18 +1980,17 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
         guard switcher == nil, !isSearching, !showsEmptyHome else { return }
         dropBlockerNotices()
         guard let page = shownPage else { return settleSwitcher(prepareSwitcher(), outOfButton: true) }
-        let id = page.tabID
-        page.takeSnapshot(height: pageViewHeight, within: MobileSnapshot.longestWait) { [weak self] image in
-            guard let self, self.switcher == nil, !self.isSearching else { return }
-            self.keepRowPicture(image, for: id)
+        page.takeSnapshot(height: pageViewHeight, within: MobileSnapshot.longestWait) { [weak self, weak page] image in
+            guard let self, self.switcher == nil, !self.isSearching, !self.showsEmptyHome else { return }
+            if let page, self.shownPage === page { self.keepRowPicture(image, for: page) }
             self.settleSwitcher(self.prepareSwitcher(), outOfButton: true)
         }
     }
 
     /// The page's picture for its card as the row opens. WebKit gave none in time: what is on screen, drawn without
     /// asking the page (#2864), and with nothing drawn there the card keeps the picture it had.
-    func keepRowPicture(_ image: UIImage?, for id: UUID) {
-        if let image { store.setSnapshot(image, for: id) } else if shownPage?.tabID == id { capturePageSnapshot() }
+    func keepRowPicture(_ image: UIImage?, for page: WebPage) {
+        if let image { store.setSnapshot(image, for: page) } else if shownPage === page { capturePageSnapshot() }
     }
 
     /// A tab's page background, for whatever stands in for its page under the bar (the floor
@@ -2010,7 +2024,8 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
         // Every page has its card, a private one too: it shrinks into it.
         let onRow = store.selected != nil
         // Private tabs have their site's icon too (kept in memory only), and a frosted card at rest.
-        switcher.setTabs(tabs.map(card(for:)), focus: focus)
+        switcher.setTabs(tabs.map(card(for:)), focus: focus, pictures: cardPictures)
+        showFavorites(in: switcher)
         switcher.expandedID = onRow ? selected : nil
         // A private page fades into its blurred card as the row opens; no other private card does.
         switcher.crossfadeID = store.selected.flatMap { $0.isIncognito ? $0.id : nil }
@@ -2094,6 +2109,25 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
         show(tab)
         warmPage = nil
         closeSwitcher(switcher, growing: id, pageInMemory: inMemory, moves: moves)
+    }
+
+    /// App Settings ▸ Favorites in Tab Switcher (Discussion #781): the favorites over the cards, none with it off.
+    func showFavorites(in switcher: TabSwitcherView) {
+        switcher.setFavorites(MobileSwitcherFavorites.sites(favorites.value, isOn: settings.value.favoritesInTabSwitcher)
+            .map { ($0, favicons.icon(for: $0.url)) })
+    }
+
+    /// A favorite's open tab grows out of its card, as if that was tapped; a site with none opens in a new tab.
+    func tabSwitcher(_ switcher: TabSwitcherView, didPickFavorite site: MobileFavorites.Site) {
+        guard let tab = MobileSwitcherFavorites.openTab(for: site, in: store.listed) else {
+            // The last search may have been a private one; a favorite opens an ordinary tab.
+            incognitoSearch = false
+            open(site.url)
+            // It has nothing to show until it draws, as a page from the search sheet (`go`).
+            if let page = shownPage { coverUntilDrawn(page) }
+            return
+        }
+        tabSwitcher(switcher, didSelect: tab.id)
     }
 
     /// A tap on the row's empty background goes back to the page that was on screen, not to the
@@ -2403,6 +2437,8 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
             // Duo Layout moves the time between the rail and the page's top (#1734).
             self?.setNeedsStatusBarAppearanceUpdate()
             self?.applyDarkWebsites()
+            if let self { PopupLists.shared.follow(self.settings.value) }
+            if let self, let switcher = self.switcher { self.showFavorites(in: switcher) }
         }
         model.showArchive = { [weak self] in self?.showArchive() }
         model.showOnboarding = { [weak self] in self?.showOnboarding() }
@@ -2663,11 +2699,14 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
     }
 
     func menuState(for page: WebPage) -> PageMenuState {
-        let host = page.webView.url?.host.map(MobileSettings.siteKey) ?? ""
+        // Not the next page's while it is still on its way.
+        let address = ShownPageAddress.whileLoading(page.webView.url, page: page.webView.backForwardList.currentItem?.url,
+                                                    isLoading: page.webView.isLoading)
+        let host = address?.host.map(MobileSettings.siteKey) ?? ""
         return PageMenuState(host: host, canGoBack: page.webView.canGoBack, canGoForward: page.webView.canGoForward,
                              zoom: page.zoom, isDesktopSite: page.wantsDesktopSite,
                              canSummarize: BrowseForMe.isOffered, blockedCount: page.blockedCount,
-                             isFavorite: page.webView.url.map { favorites.value.contains($0.absoluteString) } ?? false,
+                             isFavorite: address.map { favorites.value.contains($0.absoluteString) } ?? false,
                              pinMenu: pinMenuModel(for: page),
                              isTranslated: page.isTranslated, isReader: readerView != nil)
     }
@@ -3110,6 +3149,7 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
     }
 
     func webPageDidClose(_ page: WebPage) {
+        guard store.existingPage(page.tabID) === page else { return }
         let wasShown = page === shownPage
         if wasShown {
             page.webView.removeFromSuperview()

@@ -56,6 +56,15 @@ enum AppPaths {
         return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent(folder, isDirectory: true)
     }
+    /// Whether a test may drive this Cra from outside (`TestHooks`): never on the installed app's folder nor a dev build's.
+    static let allowsTestHooks: Bool = {
+        everydayFolders.allSatisfy { TestHooks.areAllowed(dataFolder: supportDir, chromiumFolder: chromiumCache, everydayFolder: $0) }
+    }()
+    /// The installed app's data folder and a dev build's.
+    static var everydayFolders: [URL] {
+        let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        return ["Cra", "CraDev"].map { support.appendingPathComponent($0, isDirectory: true) }
+    }
     static let supportDir: URL = {
         let base = configuredSupportDir
         try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
@@ -123,6 +132,13 @@ struct WrittenFile {
     let stamp: FileStamp
 
     static func checksum(_ digest: SHA256.Digest) -> String { digest.map { String(format: "%02x", $0) }.joined() }
+}
+
+/// A successful save and the state it represents. A missing or replaced file needs saving again
+/// even if nothing changed in memory while Chromium was closing.
+struct SavedFile<Key: Equatable> {
+    let key: Key
+    let stamp: FileStamp
 }
 
 /// One JSON file, loaded once, saved with a short debounce. Writes are atomic
@@ -256,6 +272,18 @@ final class JSONStore<T: Codable>: @unchecked Sendable {
         }
     }
 
+    /// For what someone set by hand: a damaged file (a power cut can leave it empty) gives back the save before it,
+    /// from its `.bak`, instead of the defaults. Without a readable one it starts fresh, as `load` does.
+    func loadRestoringBackup(or fallback: () -> T) -> T {
+        let loaded = loadWithData(or: fallback)
+        guard loaded.corrupt, let data = try? Data(contentsOf: url.appendingPathExtension("bak")),
+              let saved = try? decode(data) else { return loaded.value }
+        // In place at once: the next save would otherwise be the only good copy.
+        try? data.write(to: url, options: .atomic)
+        CraLog.note("\(url.lastPathComponent) restored from its .bak")
+        return saved
+    }
+
     func save(_ value: T, delay: TimeInterval = 0.4) {
         schedule(on: persistenceQueue, delay: delay) { .eager(work: $0, value: value) }
     }
@@ -338,6 +366,18 @@ final class JSONStore<T: Codable>: @unchecked Sendable {
     func saveNow(_ value: T) -> Bool {
         cancelPending()
         return persistenceQueue.sync { write(value) }
+    }
+
+    /// The two saves of one quit. Compare the cheap key before building a large snapshot on the
+    /// main thread. Check the file on the writer queue, after any intervening writes.
+    func saveNow<Key: Equatable>(_ value: @autoclosure () -> T, key: Key, after previous: SavedFile<Key>?) -> SavedFile<Key>? {
+        cancelPending()
+        if let previous, previous.key == key, persistenceQueue.sync(execute: { FileStamp(url) == previous.stamp }) { return previous }
+        let snapshot = value()
+        return persistenceQueue.sync {
+            guard write(snapshot), let written else { return nil }
+            return SavedFile(key: key, stamp: written.stamp)
+        }
     }
 
     /// Deletes the file and its .bak, after any write in flight; a save still waiting out its delay never writes.

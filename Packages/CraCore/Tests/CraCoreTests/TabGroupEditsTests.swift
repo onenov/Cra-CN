@@ -793,6 +793,25 @@ struct TabGroupEditsTests {
                 && ![TabCustomIcon.emojiPrefix, TabCustomIcon.symbolPrefix].contains { picture.hasPrefix($0) }, "and a picture's")
     }
 
+    /// A split's picture goes with the copy of the group around it, as its emoji and its symbol do.
+    @Test func duplicateKeepsTheIconOfASplitInTheGroup() throws {
+        for icon in [SpaceIcon.image(Data([0x89, 0x50, 0x4E, 0x47])), .emoji("😀"), .symbol("star.fill")] {
+            var today = SidebarItem.container(.today(spaceID: space))
+            var trip = SidebarItem.folder("Trip", parent: today.id)
+            var split = SidebarItem.split(parent: trip.id)
+            let left = SidebarItem.tab("https://a.example", parent: split.id), right = SidebarItem.tab("https://b.example", parent: split.id)
+            split.children = [left.id, right.id]
+            var data = try #require(split.split)
+            data.icon = icon
+            split.data = .split(data)
+            trip.children = [split.id]
+            today.children = [trip.id]
+            let copy = try #require(TabGroupEdits.duplicate(trip.id, item: lookup([today, trip, split, left, right]), opener: nil,
+                                                            now: Date(timeIntervalSince1970: 0)))
+            #expect(copy.items.compactMap(\.split).map(\.icon) == [icon])
+        }
+    }
+
     /// The copy of a group an extension made, and of one inside it, is the person's: it shows no extension's icon (GroupIcon).
     @Test func aCopyOfAnExtensionsGroupIsNotTheExtensions() throws {
         var today = SidebarItem.container(.today(spaceID: space))

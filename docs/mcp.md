@@ -270,7 +270,7 @@ extension's frame inside a page (a password manager's menu) are refused too.
 | `page_dialog` | Accept or dismiss an alert, confirm, prompt or Leave Site? |
 | `page_console` | Console messages, uncaught exceptions and browser messages with one-level object previews; optional `sinceId` returns only newer retained entries; pass `id` for full text, stack trace and deeper object details |
 | `page_styles` | Computed styles, matched CSS cascade rules and optional `box` model geometry for an element (`ref` or `selector`) without running JavaScript in the page |
-| `page_drag`, `page_upload` | Native HTML or pointer drags from a main-document `ref`/`selector` to `targetRef`/`targetSelector`, or a stroke through screenshot points (`path`: a canvas, slider or map); choose files for a file input, or the file chooser a button opens |
+| `page_drag`, `page_upload` | Native HTML or pointer drags from a main-document `ref`/`selector` to `targetRef`/`targetSelector`, or a stroke through screenshot points (`path`: a canvas, slider or map); choose files for a file input, or the file chooser a button opens. Never keys and sign-ins (`~/.ssh`, `~/.gnupg`, `~/.aws`, the keychains) or Cra's own data, except the PDFs and downloads agents saved there (`MCPUploadPlaces`) |
 | `page_pdf` | Print to a new private PDF in the data folder's `mcp-exports` folder |
 | `page_download`, `download_status`, `download_cancel` | Signed-in downloads in a windowless tab |
 | `page_evaluate` | JavaScript, only with **Let agents run JavaScript in pages** on (off by default) |
@@ -415,14 +415,17 @@ above don't go with it.
 `match` narrows `console`, `response` and `dialog` to a case-insensitive part of the text, the
 redacted URL or the message.
 
-A tab runs one action at a time, so act first and wait second: `console`, `response` and `download`
-count from the start of the agent's last action on the tab (or from opening it), not from the start
-of the wait, and each is reported once. Waiting again gives the next one, so a loop of waits misses
-nothing the buffers still hold. The console may be turned on by the wait itself, since Chromium
-replays what it kept. Responses can't be replayed: start capture before the action with
-`captureNetwork=true` or `page_network`. If the wait had to start it, a timeout says that an earlier
-response wasn't seen. While a dialog is open, waiting for anything else fails at once and names it.
-A timeout has `event` as `structuredContent.wait.unmet`.
+A tab runs one action at a time. Read-only tools sent meanwhile (`page_read`, `page_snapshot`,
+`page_screenshot`, `page_wait` and the others marked `readOnlyHint`) wait for their turn, in the
+order they came, for up to 12 seconds; everything else, and any call during a `page_batch`, fails at
+once with `tab_busy`. So act first and wait second: `console`, `response` and `download` count from
+the start of the agent's last action on the tab (or from opening it), not from the start of the
+wait, and each is reported once. Waiting again gives the next one, so a loop of waits misses nothing
+the buffers still hold. The console may be turned on by the wait itself, since Chromium replays what
+it kept. Responses can't be replayed: start capture before the action with `captureNetwork=true` or
+`page_network`. If the wait had to start it, a timeout says that an earlier response wasn't seen.
+While a dialog is open, waiting for anything else fails at once and names it. A timeout has `event`
+as `structuredContent.wait.unmet`.
 
     cra page_click tabId=<id> ref=e12
     cra page_wait tabId=<id> event=response match=/api/orders
@@ -856,6 +859,38 @@ pages** off, forgetting or denying the agent, or when the client's MCP session d
 printf '%s' '{"code": "return await cra.tabs_list();"}' | cra browser_repl -
 cra browser_repl code='return await cra.page_screenshot({tabId: "<id>"});'
 ```
+
+#### Filling a form from the shell
+
+To find one field, `page_snapshot` with a `query` and a small `maxElements` returns a short list, also with scripts off.
+To fill several, save this as `fill.js`. It looks each field up again right before filling it, so a field that appears
+after an earlier answer is found too, and it stops at the first name that doesn't match exactly one text field:
+
+```js
+const filled = [];
+for (const [name, text] of args.fields) {
+  const stop = (step, reason) => ({ filled, stopped: { field: name, step, reason } });
+  const page = await cra.page_snapshot({ tabId: args.tabId, query: name, maxElements: 50 });
+  if (page.truncated) return stop("find", "more than 50 matches");
+  const boxes = page.elements.filter(e => e.role === "textbox" && e.name === name);
+  if (boxes.length !== 1) return stop("find", `${boxes.length} text fields have this name`);
+  try {
+    await cra.page_fill({ tabId: args.tabId, ref: boxes[0].ref, text });
+  } catch (error) {
+    return stop("fill", error.message);
+  }
+  filled.push(name);
+}
+return { filled };
+```
+
+```sh
+cra page_snapshot tabId=<id> query=email maxElements=5
+cra browser_repl code="$(cat fill.js)" args='{"tabId": "<id>", "fields": [["Full name", "Ada Lovelace"], ["Email", "ada@example.com"]]}'
+```
+
+It prints the names it filled and, when it stopped, the field, the step and the reason. It never submits the form:
+check the page, then click its button with `page_click`. `Tests/mcp_repl.py` runs this script as it stands here.
 
 ## From a shell (`cra`)
 

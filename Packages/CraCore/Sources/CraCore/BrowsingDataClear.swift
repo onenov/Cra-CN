@@ -36,6 +36,16 @@ public enum BrowsingDataClear {
         return range(timePeriod: timePeriod, now: now)
     }
 
+    /// browsing_data::prefs::kDeleteDownloadHistory.
+    public static let downloadsDataType = "browser.clear_data.download_history"
+
+    /// The downloads the dialog's "Download history" takes off Cra's own list too (downloads.json), or nil when it
+    /// isn't ticked. The files stay, as Chrome leaves them.
+    public static func downloadsRange(messageJSON: String, now: Date) -> Range? {
+        guard let (types, period) = arguments(messageJSON), types.contains(downloadsDataType) else { return nil }
+        return range(timePeriod: period, now: now)
+    }
+
     /// What the dialog's Delete data takes from the same folder's WebKit store too (#1753): the sites that open in
     /// Safari's engine (docs/protected-media.md) keep their cookies and storage there, one store per Chromium folder
     /// (a profile's or a container's), so "Cookies and other site data" and "Cached images and files" empty both.
@@ -110,26 +120,39 @@ public enum BrowsingDataClear {
     /// History and learned signals without `range`. Cra keeps a page's last visit only, so a
     /// page last visited inside the range goes with all its visits. Learned picks of pages that
     /// went go too, all of them for all time, and so do tab switches inside the range.
-    public static func clearing(_ range: Range, history: [String: HistoryEntry],
-                                ranking: RankingData) -> (history: [String: HistoryEntry], ranking: RankingData) {
-        let kept = history.filter { !range.contains($0.value.lastVisit) }
-        var r = ranking
-        if range == .allTime {
-            r.queriesToSelected = [:]
-        } else {
-            let gone = Set(history.keys).subtracting(kept.keys)
-            r.queriesToSelected = r.queriesToSelected.filter { !gone.contains($0.value) }
+    ///
+    /// Only `profile`'s, the one whose data Chrome deleted: a page visited on others too stays theirs, and their pages,
+    /// picks and tabs (`ownsTab` false) are left alone. An entry saved before Cra kept profiles is suggested on every
+    /// one, and goes.
+    public static func clearing(_ range: Range, on profile: UUID?, history: [String: HistoryEntry], ranking: RankingData,
+                                ownsTab: (UUID) -> Bool) -> (history: [String: HistoryEntry], ranking: RankingData) {
+        var kept = history
+        var forgotten = Set<String>()
+        for (url, entry) in history where range.contains(entry.lastVisit) && CommandBarProfileScope.suggests(entry, on: profile) {
+            forgotten.insert(url)
+            let others = (entry.profiles ?? []).filter { $0 != CommandBarProfileScope.key(profile) }
+            if others.isEmpty { kept[url] = nil } else { kept[url]?.profiles = others }
         }
-        r.recentlySwitchedToTabs = r.recentlySwitchedToTabs
-            .mapValues { $0.filter { !range.contains($0) } }
-            .filter { !$0.value.isEmpty }
+        var r = ranking
+        r.queriesToSelected = r.queriesToSelected.filter { pick in
+            // For all time, a pick of a page that is in no history (an open tab's) goes as well.
+            !forgotten.contains(pick.value) && (range != .allTime || kept[pick.value] != nil)
+        }
+        for (tab, dates) in r.recentlySwitchedToTabs where ownsTab(tab) {
+            let left = dates.filter { !range.contains($0) }
+            r.recentlySwitchedToTabs[tab] = left.isEmpty ? nil : left
+        }
         return (kept, r)
     }
 
     /// The archive without the tabs closed inside `range`. The command bar lists archived tabs
     /// ("Archived 7 days ago"), so they go with the history, as Chrome's recently closed tabs do.
     /// Reported on X, 2 Nov 2026: results from 7 or 8 days ago stayed after the history was cleared.
-    public static func keptArchive(_ archive: [ArchivedItem], clearing range: Range) -> [ArchivedItem] {
-        archive.filter { !range.contains($0.archivedAt) }
+    /// Only those the bar suggests on `profile` go (CommandBarProfileScope); the other profiles' stay in the archive.
+    public static func keptArchive(_ archive: [ArchivedItem], clearing range: Range, on profile: UUID?,
+                                   spaceProfile: (UUID) -> UUID??) -> [ArchivedItem] {
+        archive.filter { entry in
+            !range.contains(entry.archivedAt) || !CommandBarProfileScope.suggests(entry, spaceProfile: spaceProfile, on: profile)
+        }
     }
 }

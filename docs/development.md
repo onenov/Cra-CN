@@ -217,7 +217,8 @@ what one look costs (one claim on the file coordinator, about a millisecond) is 
   `Fixtures/Model` holds data-folder files, current and older shapes, each with what Cra
   saved after loading it (recorded before the model moved here, #51).
 - `Tests/test-browser-manager.sh`, `scripts/test-floating-sidebar.sh`,
-  `scripts/test-extension-popup-candidate.sh`, `scripts/test-extension-state.sh`: compile a
+  `scripts/test-extension-popup-candidate.sh`, `scripts/test-extension-state.sh`,
+  `scripts/test-extension-hot-reload.sh`: compile a
   few production files with `swiftc` against fakes (`Tests/BrowserManagerSupport` stands in
   for CraEngine and the rest of the app). When the manager calls something new from the app, add
   a stub to `AppServices.swift`.
@@ -270,7 +271,7 @@ what one look costs (one claim on the file coordinator, about a millisecond) is 
 - `scripts/test-native-messaging-hosts.sh`: compiles `Sources/Cra/Services/NativeMessagingHosts.swift` against narrow stand-ins and `ManualScheduler` (no Chromium) to verify dangling symlinks, cycles and directories named `*.json` don't shadow later browsers or `KnownNativeHosts`, plain user files stay, stale dangling links in `dest` go, and concurrent `recordImport`/`relink` calls serialize on `relinkQueue` without lost updates. Runs from `scripts/test.sh` and accepts `CRA_TEST_SWIFTC_FLAGS` and `CRA_TEST_KEEP`.
 - `scripts/test-safe-storage.sh`: compiles `Sources/Cra/Services/SafeStorage.swift` and `CredentialImport.swift` against a minimal `AppPaths` stand-in (no Chromium or Keychain) to verify marker write failure (`chmod 0o555` root) still switches `usesKeychain`/`key` to the migrated Keychain key, incomplete SQLite reads (`meta`, `pragma_table_list`, `pragma_table_info`, row `SELECT`) fail and roll back earlier databases instead of silently succeeding or double-encrypting, `WITHOUT ROWID`/view/virtual tables are skipped safely, quoted identifiers work, missing `meta` migrates, and unreadable roots fail. Runs from `scripts/test.sh` and accepts `CRA_TEST_SWIFTC_FLAGS` and `CRA_TEST_KEEP`.
 - `scripts/test-agent-cursor.sh`: the agent's cursor (`AgentCursor`) over an off-screen AppKit window: a cursor the window drops as it hides it still takes its panel out of the window when the fade ends (#2213). Runs from `scripts/test.sh` and accepts `CRA_TEST_SWIFTC_FLAGS` and `CRA_TEST_KEEP`.
-- `scripts/test-mcp-peer.sh`: inspects real Unix-socket peers through `MCPPeer` (invalid fd, own-binary bridge, cache hit, shell chain with `exec -a codex`, non-bridge `/usr/bin/python3` direct socket client, orphan bridge reparented to PID 1, and reaped client with a dead audit token). Runs from `scripts/test.sh` and accepts `CRA_TEST_SWIFTC_FLAGS` and `CRA_TEST_KEEP`.
+- `scripts/test-mcp-peer.sh`: inspects real Unix-socket peers through `MCPPeer` (invalid fd, own-binary bridge, cache hit, shell chain with `exec -a codex`, non-bridge `/usr/bin/python3` direct socket client, orphan bridge reparented to PID 1, reaped client with a dead audit token, and the certificate check behind a bridge whose app an update deleted, on a release's signature in `Tests/Fixtures/CodeSignature`). With `CRA_TEST_SIGN_IDENTITY="Developer ID Application: …"` it also signs copies of itself, deletes them while they run and checks that only the one with its own team, name and hardened runtime is recognised (#2903). Runs from `scripts/test.sh` and accepts `CRA_TEST_SWIFTC_FLAGS` and `CRA_TEST_KEEP`.
 - `scripts/test-dns-provider-menu.sh`: hosts the DNS over HTTPS popup in AppKit and checks
   the selection binding, provider endpoint tooltips and managed (disabled) state. Runs from
   `scripts/test.sh` and accepts `CRA_TEST_SWIFTC_FLAGS` and `CRA_TEST_KEEP` for coverage.
@@ -325,6 +326,8 @@ what one look costs (one claim on the file coordinator, about a millisecond) is 
 - `scripts/test-emoji-label.sh`: a space's emoji label in the dock and the space header, drawn
   clipped to its frame and with the cell's text cut at the baseline, as macOS 27 draws it: `EmojiLabel`
   shows the emoji's whole picture, in the same place (#399).
+- `scripts/test-permission-prompt.sh`: the permission prompt's real buttons, popover and card, under mouse events that carry
+  their own times: Allow ignores a press begun in the first half second (`PromptAcceptDelay`), Not Now answers at once.
 - `scripts/test-shiny-toast.sh`: the toast's own layers in a window that is never ordered in: cut by a
   narrow window, its text (and the words after a key cap) ends in "…" before Stop Loading and the ✕;
   whole again in a wide one, its text has its full width and is drawn as before.
@@ -441,8 +444,14 @@ build next to your daily Cra with its own data folder and a command file:
     CRA_DATA_DIR=/tmp/cra-test CRA_COMMAND_FILE=/tmp/cra-test.cmd build/Cra.app/Contents/MacOS/Cra &
     echo "cra://action/newTab" >> /tmp/cra-test.cmd
 
+The everyday data folder takes neither this nor the other variables that are there for tests (`TestHooks.variablesLeftOut`).
+
 Every line appended to `CRA_COMMAND_FILE` is handled like a `cra://` URL, including the
-scripting hosts below.
+scripting hosts below. It works only with a data folder of its own: on the everyday folder (or a
+dev build's), or on a profile that opens with Cra's Keychain key (a copy of the everyday one), Cra
+ignores it and says so in the log. The same goes for `-mcpApprovesAgents`, `-mcpAllowsScripts`,
+`-mcpAllowsHistory` and `-mcpAllowsRepl`. A Cra started with one of these, with `scriptingURLs` or with a debugging
+switch uses Chromium's mock keychain (`OutsideControl`), so sign-ins in its folder stay with such launches.
 
 To measure smoothness, add `CRA_HITCH_LOG=/tmp/cra-hitch.log`: every main-thread stall of
 8 ms or more is logged (`<seconds> stall <ms>`), with each command-file line as a
@@ -502,6 +511,12 @@ checks through its `pw` cookie.
 `cra://debug?dragEnd=<text>` ends a drag of the window's tab whose URL holds the text, let go
 with nothing taking it, the way a drag out of the sidebar ends: outside every Cra window it opens
 in a new Blank Window (`&at=x,y` picks the point, from the screen's top left).
+
+`cra://debug?heldDownload=insecure|dangerous|blocked[&name=<file>][&target=little]` lists a download Chromium holds
+(#3051), as an engine would report it, in the front window or the newest Little Window's card; `download=keep|discard`
+answers the held one, `downloadsTray=<label>&running=keep|discard` presses its row's button, and
+`downloadState=<label>&partials=1` counts the `.crdownload` files in the Downloads folder.
+
 `cra://debug?downloadMotion=<label>` logs how the download on the Library button last came or went (`last=landed glyph=down with it`,
 `last=tucked glyph=bounces`), whether it stands there or is in the open list, and whether the list is open (#1747).
 `cra://debug?downloadsDockWait=<label>` puts the hover checks' pointer on the Library button, then in the bar beside it, and logs
@@ -535,7 +550,7 @@ Esc doesn't). The first menu after a launch can close before AX sees it, so open
 `cra://debug?spaceMenu=<label>` logs the rows of the open space's header menu without showing
 it (`&window=incognito` for the newest incognito window's), and `cra://debug?listMenu=<label>` those of
 the menu a right-click under its rows opens (`&run=<row>` picks one). `cra://debug?dialogField=<label>`
-logs the open dialog's title, field text and selection; `answerDialog=<button>&input=<text>` types into
+logs the open dialog's title, field text and selection; `dialogMessage=<label>` its message and checkbox; `answerDialog=<button>&input=<text>` types into
 its field before pressing the button. `dialogMark=<text>` marks an input method's unconfirmed text in that field,
 and `dialogMark=commit&text=<text>` confirms it, as Japanese typing does.
 
@@ -554,6 +569,8 @@ DevTools are a Chromium window too, made 10 pt square in a corner of the screen.
 the page hangs it over the page's area and lays the page's window over the room the docked
 frontend leaves (`DevToolsPlaceholder` in CraCore, `DevToolsWindowChrome`): `MainWindowController`
 for a pane, `LittleWindowController` for a Little Window and a Peek (#348).
+Undocked, their window opens where the last one was left (`DevToolsWindowFrame` in CraCore;
+`cra://debug?devToolsWindow=<label>` logs its frame).
 `cra://debug?inspectAt=x,y` is Inspect in the page's right-click menu (`&target=little` for the
 newest Little Window or Peek) and `cra://debug?devToolsShown=<label>` logs where each Little
 Window's DevTools are.
@@ -589,9 +606,9 @@ Cra registers the `cra://` scheme so it can be driven from a shell:
 
 Links from other apps and browsers only reach `commandbar`, `dismiss` and `open` with an
 http(s) URL; pages inside Cra reach none of them. The rest (`action`, `navigate`, `key`,
-`import`, `debug`) run scripts and DevTools Protocol commands, so they need either
-`defaults write dk.kildahl.cra scriptingURLs -bool YES` or a test instance's
-`CRA_COMMAND_FILE`. See `AppDelegate.isUserFacing` before adding a host.
+`import`, `debug`) run scripts and DevTools Protocol commands, so they need a Cra with a data
+folder of its own (`CRA_DATA_DIR`) and either its `CRA_COMMAND_FILE` or
+`defaults write dk.kildahl.cra scriptingURLs -bool YES`. See `AppDelegate.isUserFacing` before adding a host.
 
 ## Rendering calibration
 

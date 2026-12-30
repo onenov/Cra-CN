@@ -355,6 +355,8 @@ final class SidebarActions {
     var newTabInGroup: (UUID) -> Void = { _ in }
     /// A click on the sidebar's address: Arc's panel hanging from it (#663).
     var openAddressPanel: (CommandBarMode) -> Void = { _ in }
+    /// The first click on an address can put the editor in the command panel instead of the row.
+    var addressEditor: () -> NSTextView? = { nil }
     var closeTab: (UUID) -> Void = { _ in }
     /// Archive Tab in a Today tab's menu on Open folders on cards, which shows ⌘W's key: what ⌘W does, so the groups whose
     /// last tab it was go too (MainWindowController.closeTab).

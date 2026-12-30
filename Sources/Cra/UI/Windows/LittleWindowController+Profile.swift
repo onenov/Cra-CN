@@ -52,6 +52,7 @@ extension LittleWindowController {
         panel.appearance = NSAppearance(named: tones.light ? .aqua : .darkAqua)
         panel.popover = LittleExtensionsPopup(
             rows: rows, arrowX: LittleExtensionsMenu.arrowX(buttonMidX: mid, popoverMinX: f.minX), tones: tones,
+            highlight: state.fixedTones(store: store).menuHighlight,
             onRun: { [weak self] id in self?.closeExtensions(); self?.runExtension(id) },
             onMenu: { [weak self] id, event, view in self?.showExtensionMenu(id, event: event, in: view) },
             onClose: { [weak self] in self?.closeExtensions() })
@@ -372,7 +373,7 @@ extension LittleWindowController {
                    accessory: ShinyToast.Action? = nil) {
         guard let window, let content = window.contentView else { return }
         toast.show(text, keyCap: keyCap, action: action, accessory: accessory, page: content.convert(content.bounds, to: nil),
-                   in: window, colors: LittlePalette.toast)
+                   in: window, colors: ShinyToast.colors(state.fixedTones(store: store)))
     }
 
     /// The Peek's user closes (its Close button, ⌘W, Esc, a click outside) go through here. A Peek on

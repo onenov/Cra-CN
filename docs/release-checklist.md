@@ -147,6 +147,11 @@ built release app with a test profile. Note anything that fails in the release's
   window (the shadow moves with it, no trail), swipe to another desktop and back (the shadow goes and comes with the
   window), minimize and bring it back. The outline is the Dock's, so `window-outline-macos26` and `window-outline-macos27`
   check what it is drawn round (no attached window reaches outside).
+  From a smaller see-through window, choose Window ▸ Fill. Pull the title bar briskly to the right and keep moving
+  after the window shrinks. No second edge trails on the left, even on the first movement. The shadow fits on release.
+  Repeat from the sidebar's empty top row and a single pane's empty toolbar. Pause after the first movement.
+  The window should already have moved. Control-clicking the sidebar's top row still opens the Space menu.
+  `window-shadow-fill-drag` checks the handoff when resizing ends before the mouse button comes up.
 - **#2810 (macOS 27.3 and later):** two Cra windows with a see-through theme, each on its own desktop. Open Mission Control
   with a slow three-finger swipe: no full-size shadow stays behind the shrinking window. Pick the other desktop: the first
   window's shadow isn't there, and it is under its window again back on the first one.
@@ -319,6 +324,18 @@ built release app with a test profile. Note anything that fails in the release's
   so a quick flick lifted early ticks every time; a slow drag adds none at half, and back past half
   ticks for home. With Settings ▸ Advanced ▸ "Haptic feedback when switching spaces" off, no swipe
   ticks at all.
+- **Discussion #2773:** visit at least three pages in one tab. Swipe Back with two fingers
+  over the page and pause with the arrow full. Feel the menu open. Try small circles, then
+  slide down to an older page. The panel should give a little, then snap a full row
+  with a haptic tick at the midpoint. Hold still or drift within the row: neither should
+  tick again. Cross the same midpoint in reverse and check it snaps back straight away.
+  Lift, then try Forward and slide up.
+  Pull slightly left on Back or right on Forward: the list closes before lift and the
+  page stays put. A quick swipe still goes one page. With Reduce Motion on, the panel
+  stays put and the highlight moves.
+  In a short window with twelve entries, try the top and bottom of the display. Each
+  row must come fully into view and lifting must open the highlighted page.
+  `held-history-swipe` supplies synthetic touches, so check the timing and feel by hand.
 - **#370:** on a built-in trackpad, click a link that opens a new tab, then swipe back with two
   fingers over its page: Chromium's back arrow shows, and letting go closes the tab and shows the
   one the link was clicked in, as the Back button does. On a pinned tab or a split pane with no
@@ -386,6 +403,9 @@ built release app with a test profile. Note anything that fails in the release's
   Click the window, pinch and at once swipe to Cra's Space: you stay there. Close the video's tab while it is in Picture
   in Picture: no `CraPinchHelper` is left in Activity Monitor. (`PictureInPicturePinchHelperTests` checks which touches
   count and whose turn it is; only a trackpad sends the pinch.)
+- **#2888:** Stage Manager on, a video in Picture in Picture and another app on the stage: click the video, then pinch it. It
+  resizes, that app stays on the stage and Cra's window stays in the strip, also a second after the pinch. (The click is
+  `pip-press-stage-manager`; only a trackpad sends the pinch.)
 - **#741:** with a video in Picture in Picture and another app in front, pinch over the window: nothing happens, as in
   Arc (macOS gives a pinch only to the app in front). Click the window once: Cra comes forward (its menu bar), no
   browser window shows even for a moment, and a pinch now resizes it, again and again. The other app's windows stay
@@ -481,6 +501,10 @@ built release app with a test profile. Note anything that fails in the release's
 - **#774:** the same two displays: a click on a link that downloads (with and without Ask Where to
   Save), a page's file picker and an alert leave the primary display on its full-screen Space,
   and only Cra's download flight shows, no arrow of Chromium's.
+- **#3051:** a download Safe Browsing calls dangerous (testsafebrowsing.appspot.com, a download warning) says
+  "Dangerous download" in the list over the Library button and on Library ▸ Downloads, with Discard alone in the row and
+  Keep Download in its right-click menu. Discard leaves nothing in the Downloads folder, Keep Download saves the file.
+  The verdict needs the real service; an insecure one is `download-held-insecure.scenario`'s.
 - **#231:** with Keep Cra in the menu bar on, the C shows in the menu bar in light and dark.
   ⌘Q takes the windows and the Dock icon away, and focus goes to the app behind. A full-screen
   window leaves its Space first. ⌥⌘N from another app opens a Little Window at once, with the
@@ -588,6 +612,13 @@ built release app with a test profile. Note anything that fails in the release's
 - **#203:** import a store extension from Arc, open a page, then reload the extension in
   `chrome://extensions`: it stays on and shows as from the Web Store. "Add to Chrome" puts
   nothing in `~/Downloads` and shows no save panel.
+- **Imported extension data:** import from Arc with Arc running, with an extension that is set up and signed in there (a
+  password manager, Tampermonkey). After the restart it has its settings and is signed in or asks only to unlock, and Arc's
+  own still works.
+- **External installs:** on a test copy whose data folder has `Chromium/External Extensions/<id>.json` with the
+  store's `external_update_url` for an imported store extension, open a page, then quit and reopen Cra twice. The
+  extension stays in the toolbar, the Extensions menu and Settings ▸ Extensions (`Secure Preferences` has it at
+  location 6 by then). The store's download needs the real Web Store, which no scenario has.
 - **#43:** Load unpacked in `chrome://extensions`. The extension shows in the open Extensions
   popover within about 1 s, and so does an on/off switch.
 - **#41:** on a test copy, `Extensions.triggerAction` on a turned-off extension answers "No
@@ -623,6 +654,34 @@ built release app with a test profile. Note anything that fails in the release's
   true), typing lands in it without clicking, pressing the shortcut again closes the panel, and
   focus returns to the web page. `extension-side-panel-focus` pins responder handoff and typing in
   the background copy, where `NSApp.isActive` is false and `document.hasFocus()` stays false.
+
+### Live folder plugins
+
+- **Plugin updates:** the dialogs, the footnote and a real plugin's folders need a person; `LiveFolderPluginInstallPlanTests`,
+  `LiveFolderPluginInstallerTests` and `LiveFolderPluginSessionOriginsTests` pin the decisions. Install an older ZIP of a plugin
+  with two folders, then in Settings ▸ Plugins ▸ Add Plugin… choose a newer ZIP of it. A newer version with no added sites asks
+  "Update “…” to …?" and says "Its folders and settings stay."; one that adds a site lists only the added sites. Cancel keeps the
+  old version and folder state. Update Plugin shows the new version in the list. The folders keep their IDs, tabs, settings and
+  filters, and refreshing them uses the new version.
+- **Plugin updates, saved consent:** arrange for the loaded old manifest to list sites A and B while an existing folder has only
+  site A saved, then update to a version that still lists A and B. The dialog asks for B. Accepting adds B to that folder; cancelling
+  leaves its saved sites and the old package unchanged. Repeat with a second folder that already has A and B saved: the dialog lists
+  B once, and both folders keep their own existing settings.
+- **Plugin updates, removed sites:** update a plugin whose folder has sites A and B saved to a version that lists only A. The normal
+  update dialog does not describe B as a new site. After the update, B is absent from the folder's saved site access and the plugin
+  cannot request it, while A still works.
+- **Plugin updates, malformed setup:** give one of two folders for a plugin an empty or invalid server address, then choose an otherwise
+  valid newer ZIP. Cra refuses the update before replacing the package. The old version, both folders' saved site access and their tabs
+  remain unchanged.
+- **Plugin updates, interruption recovery:** interrupt an update after the package is replaced but before the changed folder access is
+  saved, then reopen Cra. Cra restores the old package and old site access before the plugin runs. Repeat after the new package and folder
+  access have been committed but before cleanup finishes: reopening keeps the new package and new site access, and removes the old copy.
+- **Plugin updates, disabled plugins:** disable an installed plugin, update it and reopen Cra. The new version appears in Settings but
+  remains disabled, its folders do not refresh, and enabling it later refreshes the same folders and tabs with the new version.
+- **Plugin updates, refusals:** a ZIP with the same version, an older one or a beta version (`1.1-beta`) shows its reason in red
+  under the plugin list and changes nothing, and so does a ZIP of a built-in plugin. A newer ZIP without its script shows an
+  error, and the old version keeps working, with no partial package left behind. The refusal's text is gone once the next
+  Add Plugin… starts.
 
 ### Profiles, privacy, media and the engine
 
@@ -989,6 +1048,11 @@ built release app with a test profile. Note anything that fails in the release's
   again). Needs a phone for WebKit's compile time and the real list: CraCore's
   `AddedListRulesTests` compile a list of EasyList's shape on the Mac, and
   `testAnAddedListsPathRuleStopsAScriptFromAnUnlistedDomain` pins a served list in the simulator.
+
+- **#2989, ad tabs:** on a real iPhone with no list added, open a streaming or manga site that opens an ad on a tap
+  anywhere, a minute after the first launch, and tap about. No ad tab stays open, and the site's own links in a new tab
+  and a "Sign in with Google" window still open. Needs EasyList itself and real sites, whose ad hosts change every few
+  days: `MobilePopupsTests` and the UI test `testCrasOwnPopupRulesStopTheTabsAPageOpens` pin the rules on made-up ones.
 
 - **#2641, a paywall list:** on a real iPhone, add the Bypass Paywalls Clean filter under Default Site
   Settings ▸ Block Lists. Its row counts most of its rules as rules in use, and a site it names shows the

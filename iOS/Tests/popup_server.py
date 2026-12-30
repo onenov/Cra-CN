@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Local synthetic fixtures for CraUITests: POST/opener pages (PopupTests), a passkey page
-(PasskeyTests), a block list and the script it stops (BlockingTests), a plain-http page and one
+(PasskeyTests), a block list and the script it stops, a page that opens ad tabs (BlockingTests), a plain-http page and one
 to come back to from a refused address (PlainHTTPTests), two pages to swipe Back between
 (PageGestureTests), links and a script redirect to other
 apps' addresses (ExternalLinkTests), a page naming two icons (TabSwitcherIconTests), a long page
@@ -99,6 +99,36 @@ function openBlank() {{
   child.document.close();
 }}
 </script>''', cookie=f'sourceSession={mode}; Path=/' if private else 'normalSession=normal; Path=/')
+        elif url.path == '/nested':
+            self.page('''<title>Original tab</title><h1>Original tab</h1>
+<p><a href="/plain">Another page</a></p>
+<button onclick="document.querySelector('p').textContent='Popup opened';window.open('/first-popup')">Open popup</button>''')
+        elif url.path == '/first-popup':
+            self.page('''<title>First popup</title><h1>First popup</h1>
+<button onclick="if (window.open('/second-popup')) window.close()">Open next and close</button>''')
+        elif url.path == '/second-popup':
+            self.page('''<title>Second popup</title><h1>Second popup</h1>
+<script>
+function waitForOpenerToClose() {
+  if (window.opener && !window.opener.closed) {
+    setTimeout(waitForOpenerToClose, 50);
+  } else {
+    const button = document.createElement('button');
+    button.textContent = 'Close';
+    button.onclick = () => window.close();
+    document.body.append(button);
+  }
+}
+waitForOpenerToClose();
+</script>''')
+        elif url.path == '/dialog-names':
+            # An embedded frame of another site asks, then the page itself while it is on its way to that site.
+            other = f"http://localhost:{self.server.server_address[1]}"
+            self.page('<title>Dialog Names</title><h1>Dialog Names</h1>'
+                      '<button style="font-size:30px" onclick="location=\'' + other + '/never-answers\'; setTimeout(() => prompt(2222), 1500)">Leave</button>'
+                      '<iframe style="width:300px;height:120px" src="' + other + '/dialog-frame"></iframe>')
+        elif url.path == '/dialog-frame':
+            self.page('<button style="font-size:30px" onclick="prompt(1111)">Ask</button>')
         elif url.path == '/never-answers':
             # A site that takes the request and says nothing (StuckPageTests, #2864).
             time.sleep(60)
@@ -262,6 +292,23 @@ function play() { sound.play(); }
         elif url.path == '/swipe-second':
             self.page('<title>Swipe Second</title><style>body{background:#1565c0;color:white}</style>'
                       '<h1>Swipe Second</h1>')
+        elif url.path == '/canvas-game':
+            # A canvas over the whole screen, drawn at its own size on `resize` alone as Babylon.js and three.js games
+            # do (PageTurnTests). It says the size it shows at and the size it was last drawn at.
+            self.text('<!doctype html><title>Canvas Game</title>'
+                      '<meta name=viewport content="width=device-width,initial-scale=1">'
+                      '<style>html,body{margin:0;height:100%;overflow:hidden;background:#16231f}'
+                      'canvas{position:fixed;inset:0;width:100%;height:100%;display:block}'
+                      'p{position:fixed;left:70px;top:70px;margin:0;color:white;font:14px sans-serif}</style>'
+                      '<canvas id=c></canvas><p id=size>-</p><script>'
+                      'const c=document.getElementById("c"),x=c.getContext("2d");'
+                      'function draw(){c.width=c.clientWidth;c.height=c.clientHeight;'
+                      'x.fillStyle="#ffc958";x.beginPath();'
+                      'x.arc(c.width/2,c.height/2,Math.min(c.width,c.height)*.35,0,7);x.fill()}'
+                      'addEventListener("resize",draw);draw();'
+                      'setInterval(function(){document.getElementById("size").textContent='
+                      '"shown "+c.clientWidth+"x"+c.clientHeight+" drawn "+c.width+"x"+c.height},100)'
+                      '</script>', 'text/html')
         elif url.path == '/slow-gold':
             # A gold page that takes its time to answer (PageGestureTests): a tab switched to shows what is under
             # its page until then. `?seconds=12` for a test that has more to do while it loads.
@@ -289,6 +336,18 @@ function play() { sound.play(); }
                       '<h1>Consent Locked</h1>'
                       + ''.join('<p>Paragraph %d of a locked article, with enough words to take a few lines on a phone.</p>' % n
                                 for n in range(1, 121)))
+        elif url.path == '/consent-locked-didomi':
+            # A long page behind a Didomi consent popup, as cinema-arvor.fr: Didomi locks the body with an !important
+            # rule, added after Cra's stylesheet (#2998).
+            self.page('<title>Didomi Locked</title>'
+                      '<h1>Didomi Locked</h1>'
+                      '<div id="didomi-host" style="position:fixed;inset:0;z-index:9;background:white">'
+                      'Didomi Banner: we use cookies</div>'
+                      + ''.join('<p>Paragraph %d of a locked page, with enough words to take a few lines on a phone.</p>' % n
+                                for n in range(1, 121))
+                      + '<script>const s = document.createElement("style");'
+                      's.textContent = "body.didomi-popup-open { overflow: hidden !important; pointer-events: none !important; }";'
+                      'document.head.append(s); document.body.classList.add("didomi-popup-open");</script>')
         elif url.path == '/before-refused':
             # A page to come back to from the error page of an address WebKit refuses (port 1).
             self.page('<title>Before Refused</title><h1>Before Refused</h1>')
@@ -355,6 +414,30 @@ function play() { sound.play(); }
                       ' p.textContent = "Subscribe later"; document.body.append(p);'
                       ' const q = document.createElement("p"); q.textContent = "All added"; document.body.append(q); }, 700);'
                       '</script>')
+        elif url.path == '/cra-2989/list.txt':
+            # A block list with one pop-up rule (BlockingTests, #2989): no tab may open at cra.localhost, the
+            # loopback by another name.
+            self.text('! Title: Cra test list 2989\n||cra.localhost^$popup\n')
+        elif url.path == '/cra-2989/page':
+            # A page that opens an ad in a new tab in each way such pages do, once without a tap, and a tab of its own.
+            ad = f'http://cra.localhost:{self.server.server_port}/cra-2989/ad'
+            self.page(f'''<title>Stream</title><h1>Stream</h1><p id="asked">Asked nothing</p>
+<button onclick="ask('direct'); window.open('{ad}')">Direct ad</button>
+<button onclick="ask('blank'); const w = window.open('about:blank'); if (w) setTimeout(() => w.location = '{ad}', 300)">Blank ad</button>
+<button onclick="ask('redirect'); window.open('/cra-2989/go')">Redirect ad</button>
+<p><a href="{ad}" target="_blank" onclick="ask('link')">Link ad</a></p>
+<button onclick="window.open('/plain')">Own tab</button>
+<script>
+function ask(how) {{ document.getElementById('asked').textContent = 'Asked ' + how; }}
+if (location.search === '?untapped') {{ ask('untapped'); window.open('{ad}'); }}
+</script>''')
+        elif url.path == '/cra-2989/go':
+            self.send_response(302)
+            self.send_header('Location', f'http://cra.localhost:{self.server.server_port}/cra-2989/ad')
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+        elif url.path == '/cra-2989/ad':
+            self.page('<title>Ad tab</title><h1>Ad tab</h1><button onclick="window.close()">Close ad</button>')
         elif url.path == '/untrusted':
             self.page('<title>Untrusted Fixture</title><h1>Untrusted Fixture</h1>')
         elif url.path == '/checkout':

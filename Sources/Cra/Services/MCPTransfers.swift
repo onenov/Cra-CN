@@ -100,6 +100,11 @@ final class MCPTransfers {
         try? FileManager.default.removeItem(at: folder)
     }
 
+    /// Cra's own data: the installed app's, a dev build's and this one's.
+    nonisolated private static var ownFolders: [String] {
+        (AppPaths.everydayFolders + [AppPaths.supportDir, AppPaths.chromiumCache]).map(\.path)
+    }
+
     private struct Staged: Sendable { let directory: URL; let paths: [String]; let bytes: Int64 }
     nonisolated private static func copyFiles(_ paths: [String], held: Int64, clones: Bool) throws -> Staged {
         let directory = try Self.directory(kind: "upload")
@@ -107,6 +112,10 @@ final class MCPTransfers {
             var staged: [String] = [], bytes: Int64 = 0
             for (index, path) in paths.enumerated() {
                 guard path.hasPrefix("/"), !path.contains("\0") else { throw failure("Upload paths must be absolute local file paths.", code: .invalidArgument) }
+                guard MCPUploadPlaces.allows(path, home: NSHomeDirectory(), dataFolders: ownFolders,
+                                               exports: ["mcp-exports", "mcp-transfers"].map { AppPaths.file($0).path }) else {
+                    throw failure("Cra doesn't upload keys, sign-ins or its own data.", code: .invalidArgument)
+                }
                 let fd = open(path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)
                 guard fd >= 0 else { throw failure("Cannot open upload file (symlinks are refused).", code: .failed) }
                 defer { Darwin.close(fd) }
@@ -298,6 +307,10 @@ final class MCPTransfers {
             case .interrupted:
                 state = "failed"
                 failure = .interrupted
+            case .held:
+                // The engine cancels it next: nobody can keep a file for an agent (#3051).
+                state = "failed"
+                failure = .held(info.held ?? .blocked)
             default: break
             }
             if state != "in_progress" { stopTimeout() }

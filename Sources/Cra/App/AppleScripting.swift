@@ -32,6 +32,7 @@ extension AppDelegate {
     @objc var appleScriptTabs: [AppleScriptTabWrapper] { [] }
 
     @objc func insertInAppleScriptTabs(_ tab: AppleScriptTabWrapper) {
+        guard AppleScriptTabWrapper.allows(tab.pendingURL ?? "", settings: store.settings) else { return }
         _ = openLittleWindow(url: tab.pendingURL ?? "")
     }
 }
@@ -123,6 +124,7 @@ final class AppleScriptWindowWrapper: NSObject {
         guard let controller else { return }
         let url = tab.pendingURL ?? ""
         if url.isEmpty { controller.openCommandBar(.newTab); return }
+        guard AppleScriptTabWrapper.allows(url, settings: controller.store.settings) else { return }
         let item = controller.store.createTab(url: url, in: controller.focusedSpaceID, select: true, window: controller.windowID, fresh: true)
         tab.attach(item.id, window: self)
     }
@@ -210,7 +212,7 @@ final class AppleScriptTabWrapper: NSObject {
         get { item?.tab?.url ?? pendingURL ?? "" }
         set {
             guard let tabID, let controller else { pendingURL = newValue; return }
-            guard shownID != nil else { return }
+            guard shownID != nil, Self.allows(newValue, settings: controller.store.settings) else { return }
             // Not over an incognito tab: a tab in the normal window, as createTab sends it (#412).
             if controller.store.isIncognito(item: tabID), !IncognitoPages.allows(newValue) {
                 controller.store.createTab(url: newValue, in: controller.store.spaceID(ofItem: tabID))
@@ -242,12 +244,25 @@ final class AppleScriptTabWrapper: NSObject {
         return nil
     }
 
+    private static func refuseJavaScript(_ command: NSScriptCommand?) {
+        command?.scriptErrorNumber = -1723  // errAEAccessorNotFound's neighbour: "access not allowed"
+        command?.scriptErrorString = "Executing JavaScript through AppleScript is turned off. To turn it on, choose View ▸ Developer ▸ Allow JavaScript from Apple Events in Cra."
+    }
+
+    /// Whether a script may open `address`. A `javascript:` one runs in the page, so it is refused as `execute` is while
+    /// the Developer menu's switch is off (`AppleScriptAddress`).
+    static func allows(_ address: String, settings: AppSettings) -> Bool {
+        if AppleScriptAddress.isAllowed(address, allowsJavaScript: settings.allowAppleEventsJavaScript) { return true }
+        refuseJavaScript(NSScriptCommand.current())
+        CraLog.note("AppleScript: refused a javascript: address")
+        return false
+    }
+
     /// Arc's `execute … javascript "…"`: the result as text. Refused while the Developer menu's
     /// Allow JavaScript from Apple Events is off, and for a tab whose page isn't loaded.
     @objc func executeJavascript(_ command: NSScriptCommand) -> Any? {
         guard store?.settings.allowAppleEventsJavaScript == true else {
-            command.scriptErrorNumber = -1723  // errAEAccessorNotFound's neighbour: "access not allowed"
-            command.scriptErrorString = "Executing JavaScript through AppleScript is turned off. To turn it on, choose View ▸ Developer ▸ Allow JavaScript from Apple Events in Cra."
+            Self.refuseJavaScript(command)
             return nil
         }
         guard let js = command.evaluatedArguments?["javascript"] as? String, let browser else {

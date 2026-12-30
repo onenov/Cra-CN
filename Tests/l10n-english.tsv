@@ -126,6 +126,7 @@ iOS/Cra/Tabs/TabStackFlight.swift	page into the button	only a UI test reads it (
 iOS/Cra/Tabs/TabSwitcherView.swift	favicon alone	only a UI test reads it (a trace or readout behind a -Cra launch option)
 iOS/Cra/Tabs/TabSwitcherView.swift	kept, let go at %%.0f pt/s, %%.0f pt up, %%@	only a UI test reads it: it is on a view that holds the cards, not one VoiceOver stops on
 iOS/Cra/Tabs/TabSwitcherView.swift	let go at %%.0f pt/s, %%.2f to %%d	only a UI test reads it: it is on a view that holds the cards, not one VoiceOver stops on
+iOS/Cra/Tabs/TabSwitcherView.swift	no picture	only a UI test reads it (a trace or readout behind a -Cra launch option)
 iOS/Cra/Tabs/TabSwitcherView.swift	thrown at %%.0f pt/s, swiped at %%.0f, %%@	only a UI test reads it: it is on a view that holds the cards, not one VoiceOver stops on
 iOS/Cra/Tabs/TabSwitcherView.swift	title to %@	only a UI test reads it (a trace or readout behind a -Cra launch option)
 iOS/Cra/Theme/FidgetLogoView.swift	Cra	a product name

@@ -81,6 +81,12 @@ public enum MobileSpaces {
         }
     }
 
+    public static func orderedSpaces(in document: SidebarDocument) -> [Space] {
+        let byID = Dictionary(document.spaces.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let ordered = document.spaceOrder.compactMap { byID[$0] } + document.spaces.filter { !document.spaceOrder.contains($0.id) }
+        return ordered.filter { $0.standaloneWindowID == nil }
+    }
+
     /// Every Space in the Mac's order, with its pinned tabs and folders, then its Today tabs, as
     /// Arc Search lists them: favorites left out, folders shut unless listed in `openFolders`
     /// (the sidebar keeps no open state; Arc Search opens one on a tap). Blank-window spaces are
@@ -90,8 +96,6 @@ public enum MobileSpaces {
     public static func spaces(in document: SidebarDocument, openFolders: Set<UUID> = [], moreFolderIcons: Bool = true,
                               newTab: Bool = false, locked: Set<UUID> = []) -> [SpaceView] {
         let items = Dictionary(document.items.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        let byID = Dictionary(document.spaces.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        let ordered = document.spaceOrder.compactMap { byID[$0] } + document.spaces.filter { !document.spaceOrder.contains($0.id) }
 
         func rows(under parent: UUID, depth: Int, live: Bool = false) -> [Row] {
             guard let container = items[parent] else { return [] }
@@ -113,7 +117,7 @@ public enum MobileSpaces {
             }
         }
 
-        return ordered.filter { $0.standaloneWindowID == nil }.map { space in
+        return orderedSpaces(in: document).map { space in
             let isLocked = locked.contains(space.id)
             let pinned = rows(under: space.pinnedContainerID, depth: 0)
             let today = rows(under: space.todayContainerID, depth: 0)

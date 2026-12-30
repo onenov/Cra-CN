@@ -18,6 +18,9 @@ enum LiveFolderProviderTests {
         try gitHubSSOBesideOtherPullRequests(github, executable: executable)
         try gitHubSSOSwitchedOff(github, executable: executable)
         try gitLab(gitlab, executable: executable)
+        let enterprise = try LiveFolderPluginPackage(directory: URL(fileURLWithPath: "resources/live-folder-plugins/github-enterprise"))
+        try gitHubEnterprise(enterprise, executable: executable)
+        try gitHubEnterpriseFailures(enterprise, executable: executable)
         let azure = try LiveFolderPluginPackage(directory: URL(fileURLWithPath: "resources/live-folder-plugins/azure-devops"))
         try azureDevOps(azure, executable: executable)
         let rss = try LiveFolderPluginPackage(directory: URL(fileURLWithPath: "resources/live-folder-plugins/rss"))
@@ -27,7 +30,7 @@ enum LiveFolderProviderTests {
         try documentsFolder(documents, executable: executable)
         try documentsNotion(documents, executable: executable)
         try documentsLimits(documents, executable: executable)
-        print("Bundled providers: GitHub, GitLab, Azure DevOps, RSS and Documents cases passed")
+        print("Bundled providers: GitHub, GitLab, GitHub Enterprise, Azure DevOps, RSS and Documents cases passed")
     }
 
     // MARK: Helpers
@@ -272,6 +275,10 @@ enum LiveFolderProviderTests {
               as? [Double] == [], "moving between pull requests doesn't")
         check(try pageChanged("https://github.com/enterprises/jysk-emu/sso", from: "")["state"] as? [String: String] == ["enterprise": "jysk-emu"],
               "the enterprise's SSO page is learned")
+        // Leaving for another site, a plugin gets an empty address, not where the tab went (LiveFolderSessionOrigin.visible).
+        let left = try pageChanged("", from: "https://github.com/team/app/pull/4")
+        check(left["refreshAfter"] as? [Double] == [] && left["checkSignIn"] as? Bool == false && left["state"] as? [String: String] == [:],
+              "a page on another site is nothing to the folder")
 
         // Folders saved by the Swift client become plugin folders with the same filters and enterprise.
         var legacy = LiveFolderData()
@@ -809,6 +816,176 @@ enum LiveFolderProviderTests {
         check(migrated["filters"] as? [String] == ["review", "assigned"], "GitLab filters migrate")
         let signIn = json(try invoke(gitlab, "signIn", input: ["settings": ["server": server], "state": [:]], origins: [], executable: executable))
         check(signIn["url"] as? String == server + "/users/sign_in", "sign in on the instance")
+    }
+
+    // MARK: GitHub Enterprise
+
+    private static let enterpriseServer = "https://github.example.com:8443"
+
+    /// A row of GitHub Enterprise Server 3.20's /pulls, as github.com/asahasrabuddhe/cra-github-enterprise-live-folder
+    /// (MIT) recorded its shape. The names are made up.
+    private static func enterpriseRow(_ number: Int, _ title: String = "Add a launch button", repo: String = "acme/rocket", by author: String = "mona",
+                                      opened: String = "2026-11-06T12:00:00Z", icon: String = "octicon-git-pull-request", host: String = "") -> String {
+        let path = "/\(repo)/pull/\(number)"
+        return """
+        <div id="issue_\(number)" class="Box-row Box-row--focus-gray p-0 mt-0 js-navigation-item js-issue-row ">
+          <svg class="octicon \(icon) color-fg-open"></svg>
+          <a class="v-align-middle Link--muted h4 pr-1" data-hovercard-type="repository" href="/\(repo)">\(repo)</a>
+          <a id="issue_\(number)_link" class="Link--primary h4 js-navigation-open markdown-title" data-hovercard-type="pull_request" href="\(host)\(path)">\(title)</a>
+          <span class="opened-by">#\(number) opened <relative-time datetime="\(opened)" class="no-wrap">Nov 6</relative-time> by
+            <a class="Link--muted" data-hovercard-type="user" href="/pulls?q=author%3A\(author)">\(author)</a></span>
+          <span class="issue-meta-section">updated <relative-time datetime="2026-12-01T00:00:00Z">Dec 1</relative-time></span>
+          <a href="\(path)" class="Link--muted" aria-label="3 comments"><span>3</span></a>
+        </div>
+        """
+    }
+
+    /// The page around the rows. Its "Uh oh!" blankslate is always there, so it says nothing about the list.
+    private static func enterprisePage(_ rows: [String] = [], open: String? = nil, login: String = "mona") -> String {
+        """
+        <!DOCTYPE html><html><head><meta name="user-login" content="\(login)"></head><body>
+        <deferred-side-panel><div class="blankslate"><h3>Uh oh!</h3></div></deferred-side-panel>
+        <div class="table-list-header-toggle states flex-auto pl-0">
+          <a href="/pulls?q=open" class="btn-link selected"><svg class="octicon octicon-git-pull-request"></svg>
+            \(open ?? String(rows.count)) Open</a>
+          <a href="/pulls?q=closed" class="btn-link "><svg class="octicon octicon-check"></svg> 12 Closed</a></div>
+        <div class="js-active-navigation-container">\(rows.joined())</div></body></html>
+        """
+    }
+
+    private static func enterpriseRefresh(_ package: LiveFolderPluginPackage, executable: URL, address: String = enterpriseServer,
+                                          filters: [String] = ["authored"], respond: @escaping Respond) throws -> Result<LiveFolderPluginSnapshot, Failure> {
+        try refresh(package, executable: executable, origins: [enterpriseServer], filters: filters, settings: ["server": address], respond: respond)
+    }
+
+    /// Pull requests from a company's own GitHub server (Discussion #1591), read off its pulls page with the space's session:
+    /// Enterprise Server 3.20 answers 406 to the JSON the github.com folder asks for.
+    // promise: #1591
+    private static func gitHubEnterprise(_ enterprise: LiveFolderPluginPackage, executable: URL) throws {
+        let server = enterpriseServer
+        func query(_ request: LiveFolderPluginRequest) -> [String: String] {
+            Dictionary(uniqueKeysWithValues: (URLComponents(string: request.url)!.queryItems ?? []).map { ($0.name, $0.value ?? "") })
+        }
+        func ok(_ request: LiveFolderPluginRequest, _ body: String) -> LiveFolderPluginResponse {
+            LiveFolderPluginResponse(status: 200, url: request.url, body: body)
+        }
+
+        let presentation = try JSONDecoder().decode(LiveFolderPluginPresentation.self,
+            from: invoke(enterprise, "describe", input: [:], origins: [], executable: executable))
+        try presentation.validate()
+        check(presentation.setup?.key == enterprise.manifest.sessionSetting && enterprise.manifest.sessionOrigins.isEmpty,
+              "it asks for the server's address, and may use no other site")
+        check(presentation.filters.filter(\.enabledByDefault).map(\.id) == ["authored", "review", "teamReview"], "the github.com folder's filters")
+        check(Set(presentation.statusMessages.keys) == ["notSignedIn", "rateLimited", "unexpectedPage", "network"], "every failure has its words")
+
+        // One search per filter, HTML only, on the server whatever page of it was typed. A pull request in two lists shows once, newest first.
+        var asked: [String] = []
+        let all = try enterpriseRefresh(enterprise, executable: executable, address: server + "/pulls", filters: ["authored", "review", "teamReview"]) { request in
+            check(request.url.hasPrefix(server + "/pulls?q=") && request.headers == ["Accept": "text/html"], "the server's pulls page as HTML: \(request.url)")
+            let q = query(request)["q"]!
+            asked.append(q)
+            let direct = enterpriseRow(2, by: "hubot", opened: "2026-11-08T00:00:00Z")
+            let team = enterpriseRow(3, repo: "acme/moon", by: "octo", opened: "2026-11-07T00:00:00Z")
+            return ok(request, q.contains(" author:") ? enterprisePage([enterpriseRow(1)]) :
+                q.contains("user-review-requested:") ? enterprisePage([direct]) : enterprisePage([direct, team]))
+        }.get()
+        check(asked == ["author:@me", "user-review-requested:@me", "review-requested:@me"].map { "is:pr is:open archived:false \($0) sort:updated-desc" },
+              "one search per filter: \(asked)")
+        check(all.items.map(\.url) == ["acme/rocket/pull/2", "acme/moon/pull/3", "acme/rocket/pull/1"].map { "\(server)/\($0)" }, "newest first, each once")
+        check(all.items.map(\.subtitle) == ["hubot", "octo", "mona"] && all.items.map(\.group) == ["acme/rocket", "acme/moon", "acme/rocket"], "authors and repositories")
+        check(all.items.last?.createdAt?.timeIntervalSince1970 == 1793966400, "the date it was opened, not updated")
+        asked = []
+        _ = try enterpriseRefresh(enterprise, executable: executable, filters: ["review"]) { asked.append($0.url); return ok($0, enterprisePage()) }.get()
+        check(asked.count == 1 && asked[0].contains("user-review-requested"), "a filter that is off isn't asked")
+
+        // Titles keep their characters; merged and closed ones the search still lists are left out (#523); full addresses work.
+        let mixed = try enterpriseRefresh(enterprise, executable: executable) { request in
+            ok(request, enterprisePage([
+                enterpriseRow(1, "Use <code>a &lt; b</code> &amp;amp; js-issue-row", host: server), enterpriseRow(2, icon: "octicon-git-merge"),
+                enterpriseRow(3, icon: "octicon-git-pull-request-closed"), enterpriseRow(4, "Draft", icon: "octicon-git-pull-request-draft"),
+                enterpriseRow(5, "Queued", icon: "octicon-git-merge-queue")
+            ]))
+        }.get()
+        check(mixed.items.map(\.title).sorted() == ["Draft", "Queued", "Use a < b &amp; js-issue-row"], "open ones, drafts and queued ones: \(mixed.items.map(\.title))")
+
+        // Long lists are read page by page, up to 100 a list.
+        func pages(open: Int) throws -> (items: Int, pages: [String?]) {
+            var read: [String?] = []
+            let snapshot = try enterpriseRefresh(enterprise, executable: executable) { request in
+                let page = query(request)["page"], first = (Int(page ?? "1")! - 1) * 25
+                read.append(page)
+                return ok(request, enterprisePage((first..<min(first + 25, open)).map { enterpriseRow($0 + 1) }, open: open == 5205 ? "5,205" : "\(open)"))
+            }.get()
+            return (snapshot.items.count, read)
+        }
+        let thirty = try pages(open: 30), exact = try pages(open: 25), busy = try pages(open: 5205)
+        check(thirty.items == 30 && thirty.pages == [nil, "2"], "a second page: \(thirty)")
+        check(exact.items == 25 && exact.pages == [nil], "no page after the last: \(exact)")
+        check(busy.items == 100 && busy.pages == [nil, "2", "3", "4"], "it stops at 100: \(busy)")
+
+        // The dashboard github.com moved to (GitHub's own cloud for companies runs it) carries the list as JSON in the page.
+        let dashboard = #"{"payload":{"pullsDashboardSurfaceContentRoute":{"results":["#
+            + #"{"number":7,"title":"New look","permalink":"\#(server)/acme/rocket/pull/7","repoNameWithOwner":"acme/rocket","author":{"displayLogin":"mona"},"state":"OPEN","createdAt":"2026-11-06T12:00:00Z"},"#
+            + #"{"number":8,"title":"Done","permalink":"\#(server)/acme/rocket/pull/8","repoNameWithOwner":"acme/rocket","state":"MERGED","mergedAt":"2026-11-07T12:00:00Z"}]}}}"#
+        func embedded(_ json: String) -> String {
+            #"<html><head><meta name="user-login" content="mona"></head><script type="application/json" data-target="react-app.embeddedData">\#(json)</script></html>"#
+        }
+        let react = try enterpriseRefresh(enterprise, executable: executable) { ok($0, embedded(dashboard)) }.get()
+        check(react.items.map(\.url) == [server + "/acme/rocket/pull/7"] && react.items[0].title == "New look" && react.items[0].subtitle == "mona"
+              && react.items[0].group == "acme/rocket", "the newer dashboard's list")
+        check(try enterpriseRefresh(enterprise, executable: executable) {
+            ok($0, embedded(#"{"payload":{"pullsDashboardSurfaceContentRoute":{"results":[]}}}"#))
+        }.get().items.isEmpty, "an empty newer dashboard is an empty folder")
+
+        let signIn = json(try invoke(enterprise, "signIn", input: ["settings": ["server": server + "/pulls"], "state": [:]], origins: [], executable: executable))
+        check(signIn["url"] as? String == server + "/login?return_to=%2Fpulls" && signIn["failureURL"] as? String == server + "/pulls", "it signs in on the server")
+        check(signIn["instanceLabel"] as? String == "GitHub Enterprise (github.example.com:8443)", "the menu names the server")
+
+        // A pull request just opened or reviewed refreshes the folder, as on github.com; a look-alike address doesn't.
+        func changed(_ url: String, from previous: String) throws -> [String: Any] {
+            json(try invoke(enterprise, "pageChanged", input: ["url": url, "previousURL": previous, "settings": ["server": server], "state": [:]],
+                            origins: [], executable: executable))
+        }
+        let pull = server + "/acme/rocket/pull/9"
+        check(try changed(pull, from: server + "/acme/rocket/compare/main...x")["refreshAfter"] as? [Int] == [5, 45], "a new pull request")
+        check(try changed(pull + "#pullrequestreview-1", from: pull)["refreshAfter"] as? [Int] == [5, 45], "a submitted review")
+        check(try changed(pull, from: server + "/pulls")["refreshAfter"] as? [Int] == [], "just opening one")
+        check(try changed(server + "/", from: "")["checkSignIn"] as? Bool == true, "a page on the server may be the sign-in")
+        check(try changed("https://github.example.com.evil.test/", from: pull)["checkSignIn"] as? Bool == false, "another server isn't")
+    }
+
+    /// Whatever a server answers that isn't its list is an error, never an empty folder that drops the tabs (Discussion #1591).
+    // promise: #1591
+    private static func gitHubEnterpriseFailures(_ enterprise: LiveFolderPluginPackage, executable: URL) throws {
+        let server = enterpriseServer, list = enterprisePage([enterpriseRow(1)])
+        let cases: [(name: String, status: Int, url: String?, body: String, code: String)] = [
+            ("the sign-in page", 200, server + "/login?return_to=%2Fpulls", enterprisePage(login: ""), "notSignedIn"),
+            ("two-factor", 200, server + "/sessions/two-factor/app", list, "notSignedIn"),
+            ("single sign-on", 200, server + "/orgs/acme/sso", list, "notSignedIn"),
+            ("nobody signed in", 200, nil, enterprisePage(login: ""), "notSignedIn"),
+            ("401", 401, nil, "", "notSignedIn"),
+            ("429", 429, nil, "", "rateLimited"),
+            ("a secondary rate limit", 403, nil, "You have exceeded a secondary rate limit.", "rateLimited"),
+            ("403", 403, nil, "", "unexpectedPage"),
+            ("406", 406, nil, "", "unexpectedPage"),
+            ("a server error", 502, nil, "", "unexpectedPage"),
+            ("no connection", 0, nil, "", "network"),
+            ("another page of the server", 200, server + "/dashboard", list, "unexpectedPage"),
+            ("a page that isn't GitHub's", 200, nil, "<html>Connect to the VPN</html>", "unexpectedPage"),
+            ("a count without rows", 200, nil, enterprisePage(open: "3"), "unexpectedPage"),
+            ("neither count nor rows", 200, nil, #"<html><meta name="user-login" content="mona"><div class="blankslate">Uh oh!</div></html>"#, "unexpectedPage"),
+            ("a row without its link", 200, nil, list.replacingOccurrences(of: "/pull/1", with: "/issues/1"), "unexpectedPage"),
+            ("a row on another server", 200, nil, enterprisePage([enterpriseRow(1, host: "https://elsewhere.example")]), "unexpectedPage"),
+        ]
+        for test in cases {
+            let result = try enterpriseRefresh(enterprise, executable: executable) {
+                LiveFolderPluginResponse(status: test.status, url: test.url ?? $0.url, body: test.body)
+            }
+            check(code(result) == test.code, "\(test.name): \(code(result) ?? "no error")")
+        }
+        check(code(try enterpriseRefresh(enterprise, executable: executable, filters: ["authored", "review"]) { request in
+            LiveFolderPluginResponse(status: request.url.contains("user-review") ? 502 : 200, url: request.url, body: list)
+        }) == "unexpectedPage", "one list failing fails the refresh")
     }
 
     // MARK: Azure DevOps

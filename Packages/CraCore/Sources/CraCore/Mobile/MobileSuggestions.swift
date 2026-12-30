@@ -57,12 +57,15 @@ public enum MobileSuggestions {
         public var url: String
         public var place: Place?
         public var space: UUID?
+        /// When the page was last used, which ends a swipe away (`leavingOut(_:from:)`); nil for a favorite, which keeps no date.
+        public var lastUsed: Date?
 
-        public init(title: String, url: String, place: Place? = nil, space: UUID? = nil) {
+        public init(title: String, url: String, place: Place? = nil, space: UUID? = nil, lastUsed: Date? = nil) {
             self.title = title
             self.url = url
             self.place = place
             self.space = space
+            self.lastUsed = lastUsed
         }
     }
 
@@ -80,8 +83,21 @@ public enum MobileSuggestions {
         }.map { _, entry in
             Site(title: MobileSpaces.tabTitle(item: entry.item, tab: entry.tab), url: entry.tab.url,
                  place: Place(entry.pinned ? L10n.tr("Pinned in \(L10nSlots.at(0))") : L10n.tr("Today in \(L10nSlots.at(0))"), space: entry.space),
-                 space: entry.spaceID)
+                 space: entry.spaceID, lastUsed: entry.tab.timeLastActiveAt)
         }
+    }
+
+    /// `sites` without the pages swiped away (`MobileRecentTabs.dismissing(page:at:from:)`, #2978), each of which comes
+    /// back once it is used after the swipe, wherever it is listed: a favorite keeps no date of its own, so a tab opened
+    /// on its page brings it back. Only the suggestions leave a page out; the favorite, the tab and the archive keep it.
+    public static func leavingOut(_ dismissed: [String: Date], from sites: [Site]) -> [Site] {
+        guard !dismissed.isEmpty else { return sites }
+        let keys = sites.map { pageKey($0.url) }
+        var usedAgain = Set<String>()
+        for (site, key) in zip(sites, keys) {
+            if let swiped = dismissed[key], let used = site.lastUsed, used > swiped { usedAgain.insert(key) }
+        }
+        return zip(sites, keys).filter { dismissed[$0.1] == nil || usedAgain.contains($0.1) }.map(\.0)
     }
 
     /// At most this many site rows, so the engine keeps at least two of the four.

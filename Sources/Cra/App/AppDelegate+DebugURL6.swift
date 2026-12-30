@@ -291,16 +291,17 @@ extension AppDelegate {
             return true
         }
         // floatingSidebarPiP=<label> (#1844): for 3 s, every 50 ms, whether another app's window at the system Picture in
-        // Picture window's level is over the floating sidebar's panel where they meet. "floating sidebar pip <label>:
-        // samples=<n> seen=<with that window up> covered=<with it over the sidebar> level=<the panel's, highest>".
+        // Picture window's level is over the floating sidebar where they meet: its panel, or the window it is drawn in
+        // (FloatingSidebarController.drawnIn). "floating sidebar pip <label>: samples=<n> seen=<with that window up>
+        // covered=<with it over the sidebar> level=<that window's, highest>".
         if let label = dict["floatingSidebarPiP"] {
             let pid = Int(ProcessInfo.processInfo.processIdentifier)
             var samples = 0, seen = 0, covered = 0, level = Int.min
             func sample() {
-                guard let panel = main.floatingSidebar?.panelWindow, panel.windowNumber > 0 else { return }
+                guard let (drawn, frame) = main.floatingSidebar?.drawnIn, drawn.windowNumber > 0 else { return }
                 samples += 1
-                level = max(level, panel.level.rawValue)
-                let n = CGWindowID(panel.windowNumber)
+                level = max(level, drawn.level.rawValue)
+                let n = CGWindowID(drawn.windowNumber)
                 func bounds(_ w: [String: Any]) -> CGRect? {
                     (w[kCGWindowBounds as String] as? NSDictionary).flatMap { CGRect(dictionaryRepresentation: $0 as CFDictionary) }
                 }
@@ -309,7 +310,8 @@ extension AppDelegate {
                 }
                 let all = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as? [[String: Any]] ?? []
                 if all.contains(where: isSystemPiP) { seen += 1 }
-                let own = (CGWindowListCopyWindowInfo(.optionIncludingWindow, n) as? [[String: Any]])?.first.flatMap(bounds) ?? .zero
+                // The window server counts from the top of the first screen.
+                let own = CGRect(x: frame.minX, y: (NSScreen.screens.first?.frame.maxY ?? 0) - frame.maxY, width: frame.width, height: frame.height)
                 let above = CGWindowListCopyWindowInfo(.optionOnScreenAboveWindow, n) as? [[String: Any]] ?? []
                 if above.contains(where: { isSystemPiP($0) && (bounds($0)?.intersects(own) ?? false) }) { covered += 1 }
             }
@@ -1159,9 +1161,11 @@ extension AppDelegate {
         }
         // permissionCard[=<button>]: the permission card up, where it sits on its page and
         // whether it took the window's key, then presses that button (#371), with click=1 by a click on it through the event
-        // queue (a card, #2494). label=<label>: then how many cards are on screen.
+        // queue (#2494), made `after` seconds from when the prompt came up when that is given.
+        // label=<label>: then how many cards are on screen.
         if let button = dict["permissionCard"] {
-            CraLog.note(PermissionPopover.debug(press: button.isEmpty || button == "1" ? nil : button, click: dict["click"] == "1"))
+            CraLog.note(PermissionPopover.debug(press: button.isEmpty || button == "1" ? nil : button, click: dict["click"] == "1",
+                                                after: dict["after"].flatMap(TimeInterval.init)))
             if let label = dict["label"] { CraLog.note("permission card panels \(label): \(PermissionPopover.panelsShown)") }
             return true
         }
@@ -1183,6 +1187,13 @@ extension AppDelegate {
         if let label = dict["dialogField"] {
             guard let dialog = AppDialog.presented, dialog.isShowing else { CraLog.note("dialog field \(label): no dialog"); return true }
             CraLog.note("dialog field \(label): \(dialog.debugField)")
+            return true
+        }
+        // dialogMessage=<label>: the open dialog's message and its checkbox's words: who asks to open an app, and for whom
+        // "Always allow" is offered.
+        if let label = dict["dialogMessage"] {
+            guard let dialog = AppDialog.presented, dialog.isShowing else { CraLog.note("dialog message \(label): no dialog"); return true }
+            CraLog.note("dialog message \(label): \(dialog.message) box=\(dialog.suppressionTitle ?? "none")")
             return true
         }
         // dialogMark=<text>: an input method's text not yet confirmed (marked, underlined) in the open dialog's field, as
@@ -1295,6 +1306,13 @@ extension AppDelegate {
                 return "\(tab.url) saved=\(tab.muted ? "muted" : "unmuted") page=\(rt.browser.isAudioMuted() ? "muted" : "unmuted")"
             }.sorted()
             CraLog.note("tab mute \(label): \(rows.isEmpty ? "none" : rows.joined(separator: ", "))")
+            return true
+        }
+        // screenRefresh=<seconds>|off: every display says that is its shortest refresh interval, as a display with a broken
+        // description might, and Chromium reads its displays again: "screen refresh: <seconds>" (#3048).
+        if let value = dict["screenRefresh"] {
+            DebugScreenRefresh.set(Double(value))
+            CraLog.note("screen refresh: \(NSScreen.main?.minimumRefreshInterval ?? 0)")
             return true
         }
         // pickedCopy=<c2,s3…>[&label=]: rows ⌘/⇧-clicked, then ⇧⌘C typed; see testPickedCopy (#322).
@@ -1668,6 +1686,27 @@ private enum UnusedKeyCount {
             MainActor.assumeIsolated { count += 1 }
         }
         method_setImplementation(method, imp_implementationWithBlock(block))
+    }
+}
+
+/// The shortest refresh interval macOS gives for a display, replaced for cra://debug?screenRefresh= (#3048).
+@MainActor
+enum DebugScreenRefresh {
+    private typealias IntervalIMP = @convention(c) (AnyObject, Selector) -> TimeInterval
+    nonisolated(unsafe) private static var interval: TimeInterval?
+    private static var replaced = false
+
+    /// nil gives the displays their own interval back.
+    static func set(_ seconds: TimeInterval?) {
+        interval = seconds
+        let sel = #selector(getter: NSScreen.minimumRefreshInterval)
+        if !replaced, let method = class_getInstanceMethod(NSScreen.self, sel) {
+            replaced = true
+            let original = unsafeBitCast(method_getImplementation(method), to: IntervalIMP.self)
+            let block: @convention(block) (AnyObject) -> TimeInterval = { interval ?? original($0, sel) }
+            method_setImplementation(method, imp_implementationWithBlock(block))
+        }
+        NotificationCenter.default.post(name: NSApplication.didChangeScreenParametersNotification, object: NSApp)
     }
 }
 

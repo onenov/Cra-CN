@@ -604,6 +604,32 @@ try:
     value(input_tool("page_fill", "#shown-in-hidden", text="arrives"))
     check("a visible field inside a visibility:hidden block takes input",
           value(evaluate(client, tab, "document.querySelector('#shown-in-hidden').value"))["result"]["value"] == "arrives")
+    # promise: #2939
+    # A clear field over the text people see in its place takes input (Meta's post scheduler); a clear button there doesn't.
+    value(input_tool("page_fill", "#clear-hour", text="11"))
+    check("a clear field over its text takes input",
+          value(evaluate(client, tab, "document.querySelector('#clear-hour').value"))["result"]["value"] == "11")
+    # A number field that writes 9 as 09, or keeps it only in aria-valuenow, took it; one that caps it at 12 didn't.
+    value(input_tool("page_fill", "#padded-hour", text="9"))
+    check("a number field may write its number another way",
+          value(evaluate(client, tab, "document.querySelector('#padded-hour').value"))["result"]["value"] == "09")
+    value(input_tool("page_fill", "#aria-hour", text="9"))
+    check("a number field may keep its number in aria-valuenow",
+          value(evaluate(client, tab, "document.querySelector('#aria-hour').getAttribute('aria-valuenow')"))["result"]["value"] == "9")
+    # promise: #2999
+    # Meta's own field takes each key and never gets a text or an input event: the number is only in aria-valuenow.
+    for tool, hour in [("page_fill", "18"), ("page_type", "21")]:
+        value(input_tool(tool, "#keyed-hour", text=hour))
+        held = value(evaluate(client, tab, "(n => n.getAttribute('aria-valuenow') + '|' + n.value)(document.querySelector('#keyed-hour'))"))
+        check(tool + " into a number field that keeps every key", held["result"]["value"] == hour + "|", held)
+    kept = input_tool("page_type", "#keyed-hour", text="7")["result"]
+    check("a number field that made another number of it is reported", kept["isError"] and "differs from the requested edit" in json.dumps(kept), kept)
+    capped = input_tool("page_fill", "#capped-hour", text="45")["result"]
+    check("a number field that holds another number is reported", capped["isError"] and "differs from the requested edit" in json.dumps(capped), capped)
+    refusal = input_tool("page_click", "#clear-button")["result"]
+    check("a clear button over text is refused", refusal["isError"]
+          and refusal["structuredContent"]["input"]["reason"] == "not_visible"
+          and value(evaluate(client, tab, "document.querySelector('#clear-button').dataset.clicked || ''"))["result"]["value"] == "", refusal)
     check("rejects unsupported key", "error" in input_tool("page_press", "#name", key="F999"))
     check("rejects oversized text", "error" in input_tool("page_type", "#name", text="x" * 20001))
     value(input_tool("page_fill", "#multiline", text="first\nsecond"))
@@ -713,6 +739,37 @@ try:
           not holder_thread.is_alive()
           and value(holder_reply["res"])["result"]["value"] == "batch-hold-done",
           holder_reply.get("res"))
+    # promise: #3065
+    # Reads sent together on one tab each get their turn; a click sent meanwhile is refused, as before.
+    def send_together(calls):
+        ids = []
+        for name, arguments in calls:
+            client.next_id += 1
+            ids.append(client.next_id)
+            client.proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": client.next_id, "method": "tools/call",
+                                                "params": {"name": name, "arguments": {"tabId": batch_tab, **arguments}}}).encode() + b"\n")
+        client.proc.stdin.flush()
+        pending, replies = bytearray(), []
+        while len(replies) < len(ids):
+            assert select.select([client.proc.stdout], [], [], 30)[0], "MCP response timeout"
+            data = os.read(client.proc.stdout.fileno(), 65536)
+            assert data, "MCP connection closed"
+            pending.extend(data)
+            *lines, rest = bytes(pending).split(b"\n")
+            pending[:] = rest
+            replies += [json.loads(line) for line in lines if line.strip()]
+        results = {reply["id"]: reply["result"] for reply in replies}
+        return [results[i] for i in ids], [ids.index(reply["id"]) for reply in replies]
+    together, order = send_together([("page_wait", {"selector": "#absent", "timeoutMs": 1500}), ("page_snapshot", {}),
+                                     ("page_click", {"selector": "body"}), ("page_read", {})])
+    check("reads sent during a page_wait run after it, in order", not together[1]["isError"] and not together[3]["isError"]
+          and [i for i in order if i != 2] == [0, 1, 3], (order, together))
+    check("a click sent during a page_wait is refused at once", order[0] == 2 and
+          together[2]["structuredContent"]["error"]["code"] == "tab_busy", (order, together[2]))
+    together, order = send_together([("page_wait", {"selector": "#absent", "timeoutMs": 16000}), ("page_read", {})])
+    check("a read behind a longer action is refused after 12 s", order == [1, 0] and
+          together[1].get("structuredContent", {}).get("error", {}).get("code") == "tab_busy", (order, together[1]))
+    check("the tab is free again afterwards", "batch-wake-done" in value(client.tool("page_read", {"tabId": batch_tab}))["text"])
     handoff_batch_tab = value(client.tool("tab_open", {"url": url + "/batch-wake", "windowless": True, "handoffCapable": True}))["tabId"]
     value(client.tool("page_wait", {"tabId": handoff_batch_tab, "url": url + "/batch-wake"}))
     batch_step_started.clear()
@@ -1249,7 +1306,7 @@ try:
     owner.proc.stdin.write(json.dumps({"jsonrpc":"2.0", "id":owner.next_id, "method":"tools/call", "params":{"name":"page_fill", "arguments":{"tabId":tab, "selector":"#name", "text":"z"*90, "humanize":True}}}).encode() + b"\n")
     owner.proc.stdin.flush()
     eventually(lambda: "/input-progress?length=3" in seen_paths)
-    check("input is already underway before cancellation", client.tool("page_read", {"tabId":tab})["result"].get("isError"))
+    check("input is already underway before cancellation", evaluate(client, tab, "1")["result"].get("isError"))
     check("concurrent navigation cannot interrupt input", client.tool("page_navigate", {"tabId":tab,"url":url+"/must-not-open"})["result"]["isError"])
     owner.proc.terminate()
     owner.proc.wait(timeout=5)

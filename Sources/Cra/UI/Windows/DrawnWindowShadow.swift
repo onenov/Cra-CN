@@ -1,6 +1,14 @@
 import AppKit
 import QuartzCore
 
+extension NSWindow {
+    /// AppKit caches the parts of the title bar WindowServer can drag until the window changes size.
+    func resetTitlebarDragMargins() {
+        let sel = NSSelectorFromString("_resetDragMargins")
+        if responds(to: sel) { perform(sel) }
+    }
+}
+
 /// The window that holds a drawn shadow: never key or main, and clicks go through it.
 final class DrawnShadowPanel: NSPanel {
     override var canBecomeKey: Bool { false }
@@ -24,7 +32,12 @@ final class DrawnWindowShadow {
     /// The shadow's picture, laid out round the whole window in the panel's view, which cuts it off at the menu bar.
     private var picture: CALayer?
     /// The look on screen, nil while hidden.
-    private(set) var look: DrawnShadowLook?
+    private(set) var look: DrawnShadowLook? {
+        didSet {
+            // Switching between system and drawn shadows changes ShellView.titlebarDragExclusion.
+            if (look == nil) != (oldValue == nil) { owner?.resetTitlebarDragMargins() }
+        }
+    }
     private var imageKey: ImageKey?
     private var shownState: ShownState?
     /// Asks whether Mission Control is up, from the shadow's window going out of sight until it has closed (#2495).
@@ -222,6 +235,9 @@ final class DrawnWindowShadow {
         guard let owner, let panel, look != nil, panel.isVisible,
               DrawnShadowPlacement.attachedWhileDragging(Self.buttonDown()), panel.parent !== owner else { return }
         owner.addChildWindow(panel, ordered: .below)
+        // A press and its first movement can arrive in the same turn. Give WindowServer the
+        // attachment before performDrag hands it the window.
+        CATransaction.flush()
         watchDragEnd()
     }
 

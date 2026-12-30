@@ -31,11 +31,15 @@ final class WebKitBrowser: CraBrowser, WKNavigationDelegate, WKUIDelegate, WKDow
     private var closed = false
     private var pageClosedItself = false
     private var committed = false
+    /// The address the delegate was told last.
+    private var reportedAddress: String?
     /// Main-frame navigations started, as the engine's bridge counts them (BrowserManager reads a page again on a new one).
     private var starts = 0
     /// The page's own navigation to another app's address asks once per load (decidePolicyFor).
     private var appRedirects = AppLinks.RedirectGuard()
     private var lastStatus = 0
+    /// The page a navigation under way leaves, at the address it has in the back list.
+    private var leaving: String?
     private var lastLoadingState: [Bool] = []
     private var observations: [NSKeyValueObservation] = []
     private var observesPlayingAudio = false
@@ -347,8 +351,9 @@ final class WebKitBrowser: CraBrowser, WKNavigationDelegate, WKUIDelegate, WKDow
             },
             web.observe(\.url, options: [.new]) { [weak self] web, _ in
                 MainActor.assumeIsolated {
-                    guard let self, !self.closed, let url = web.url?.absoluteString else { return }
-                    self.delegate?.browser(self, didChangeURL: url)
+                    guard let self, !self.closed, let url = web.url?.absoluteString,
+                          ShownPageAddress.showsNow(url, committed: Self.committedAddress(of: web)) else { return }
+                    self.reportAddress(url)
                 }
             },
             web.observe(\.isLoading, options: [.new]) { [weak self] _, _ in
@@ -394,6 +399,18 @@ final class WebKitBrowser: CraBrowser, WKNavigationDelegate, WKUIDelegate, WKDow
             return super.observeValue(forKeyPath: keyPath, of: object, change: change, context: context)
         }
         MainActor.assumeIsolated { setPlaying((web.value(forKey: "_isPlayingAudio") as? Bool) ?? false) }
+    }
+
+    /// The address of the page that is in the view. `url` is the next page's from the moment it is asked for.
+    @MainActor
+    private static func committedAddress(of web: WKWebView) -> String? {
+        guard web.responds(to: NSSelectorFromString("_committedURL")) else { return nil }
+        return (web.value(forKey: "_committedURL") as? URL)?.absoluteString
+    }
+
+    private func reportAddress(_ url: String) {
+        reportedAddress = url
+        delegate?.browser(self, didChangeURL: url)
     }
 
     // MARK: State
@@ -583,13 +600,23 @@ final class WebKitBrowser: CraBrowser, WKNavigationDelegate, WKUIDelegate, WKDow
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
         starts += 1
+        leaving = webView.backForwardList.currentItem?.url.absoluteString
         failedURL = nil
         setCommitted(false)
     }
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         appRedirects.pageLoaded()
+        // Not told while it was on its way (ShownPageAddress), and before anything says whose page this is.
+        if !closed, let url = webView.url?.absoluteString, url != reportedAddress { reportAddress(url) }
         setCommitted(true)
+        // The page left is in neither list: its script put this one in its place (location.replace, a refresh at once).
+        let list = webView.backForwardList
+        if let from = leaving, from != webView.url?.absoluteString,
+           !(list.backList + list.forwardList).contains(where: { $0.url.absoluteString == from }) {
+            delegate?.browser?(self, pageSentOnFromURL: from)
+        }
+        leaving = nil
         // The new page took every frame's link with it, whether or not their scripts' pagehide got here.
         if let url = hover.pageCommitted() { delegate?.browser(self, didChangeStatusMessage: url) }
     }
@@ -891,14 +918,7 @@ final class WebKitBrowser: CraBrowser, WKNavigationDelegate, WKUIDelegate, WKDow
             CraLog.note("WebKit Picture in Picture: \(action) (WebKit: can toggle \(Self.flag(web, "_canTogglePictureInPicture")), active \(Self.flag(web, "_isPictureInPictureActive")))")
             switch action {
             case .toggle: Self.togglePictureInPicture(web)
-            case .page:
-                runPictureInPicture("""
-                (() => { if (document.pictureInPictureElement) return;
-                  const area = v => { const r = v.getBoundingClientRect(); return r.width * r.height; };
-                  const v = [...document.querySelectorAll('video')].filter(v => v.readyState >= 1)
-                    .sort((a, b) => ((b.paused ? 0 : 1) - (a.paused ? 0 : 1)) || (area(b) - area(a)))[0];
-                  v?.requestPictureInPicture().catch(() => {}); })()
-                """)
+            case .page: runPictureInPicture(PictureInPictureRequest.script(engine: .webKit, automatic: automatic, request: true))
             case .exit: Self.endPictureInPicture(web)
             case .none: break
             }
@@ -1030,8 +1050,23 @@ final class WebKitBrowser: CraBrowser, WKNavigationDelegate, WKUIDelegate, WKDow
         const v = document.pictureInPictureElement;
         if (v && e.target === v && (ev === 'play' || ev === 'pause')) post({ t: 'pipPlaying', on: ev === 'play' });
       }, true);
-      addEventListener('enterpictureinpicture', e => post({ t: 'pip', on: true, playing: !e.target.paused }), true);
-      addEventListener('leavepictureinpicture', () => post({ t: 'pip', on: false }), true);
+      // A detached video's leave never reaches the window. If the player also releases its source,
+      // WebKit can report only the move back inline. Stop listening before the next episode (#2210).
+      let pipEvents;
+      addEventListener('enterpictureinpicture', ({ target: pip }) => {
+        pipEvents?.abort();
+        const events = new AbortController();
+        pipEvents = events;
+        const leave = () => {
+          events.abort();
+          post({ t: 'pip', on: false });
+        };
+        pip.addEventListener('leavepictureinpicture', leave, { signal: events.signal });
+        pip.addEventListener('webkitpresentationmodechanged', () => {
+          if (\(PictureInPictureRequest.webKitReleasedVideo)) leave();
+        }, { signal: events.signal });
+        post({ t: 'pip', on: true, playing: !pip.paused });
+      }, true);
       {
         // Every frame reports the link under the pointer in it, as Chromium's frames do; `f` names the frame, whose ""
         // clears only its own link (FrameLinkHover), and `top` says whether it is the top one, where a ⇧-click peeks.

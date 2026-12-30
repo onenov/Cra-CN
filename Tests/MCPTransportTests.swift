@@ -856,14 +856,16 @@ enum MCPTransportTests {
         return at - offset
     }
 
-    /// Writes `data` and never reads, until Cra has taken all of it or nothing more for 50 turns. Returns the bytes written.
+    /// Writes `data` and never reads, until Cra has taken all of it or nothing more for half a second: a bridge process that
+    /// a busy Mac hasn't run yet takes nothing either, and 50 turns of the run loop could pass before it did. Returns the
+    /// bytes written.
     @MainActor
     private static func flood(_ data: Data, to fd: Int32) -> Int {
-        var written = 0, idle = 0
-        while written < data.count, idle < 50 {
+        var written = 0, lastTaken = ProcessInfo.processInfo.systemUptime
+        while written < data.count, ProcessInfo.processInfo.systemUptime - lastTaken < 0.5 {
             let n = writeSome(data, from: written, to: fd)
             written += n
-            idle = n > 0 ? 0 : idle + 1
+            if n > 0 { lastTaken = ProcessInfo.processInfo.systemUptime }
             CFRunLoopRunInMode(.defaultMode, 0.001, true)
         }
         return written

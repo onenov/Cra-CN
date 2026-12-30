@@ -84,7 +84,7 @@ final class KeyBindingRegistry {
 
     init() {
         actions = KeyBindingRegistry.defaults
-        overrides = overridesFile.load(or: { KeyBindingOverrides() })
+        overrides = overridesFile.loadRestoringBackup(or: { KeyBindingOverrides() })
         apply()
     }
 
@@ -184,7 +184,7 @@ extension KeyBindingRegistry {
 
     /// keybindings.json was written by another Mac's bundle (SettingsSyncService): read it again.
     func reloadOverrides() {
-        overrides = overridesFile.load(or: { KeyBindingOverrides() })
+        overrides = overridesFile.loadRestoringBackup(or: { KeyBindingOverrides() })
         // With the plugins' commands: the built-in list alone would drop New GitHub Live Folder and the rest.
         actions = defaultActions
         apply()
@@ -206,7 +206,8 @@ extension KeyBindingRegistry {
         var bypassesMenuBar: Bool
     }
 
-    /// Resolves `event` to the command it runs, disambiguating shared shortcuts by `shortcutContext` (#2368).
+    /// Resolves `event` to the command it runs. When commands share it, the user's own shortcuts and `shortcutContext`
+    /// decide (SharedShortcut, #2368).
     func resolvedAction(for event: NSEvent) -> ResolvedAction? {
         guard let press = Shortcut.press(event) else { return nil }
         // Exit's keys are read where it acts (a Peek, the window's full screen), never as a command's (#1512).
@@ -216,7 +217,12 @@ extension KeyBindingRegistry {
         guard !matching.isEmpty else { return tabAction(for: event, press: press).map { ResolvedAction(action: $0, bypassesMenuBar: false) } }
         if matching.count == 1 { return ResolvedAction(action: matching[0], bypassesMenuBar: false) }
         let ids = matching.map(\.id)
-        guard let chosenID = SharedShortcut.pick(from: ids, context: shortcutContext(event)),
+        let defaults = defaultActions
+        let own = Set(ids.filter { id in
+            let keys = defaults.first { $0.id == id }?.shortcuts ?? []
+            return !keys.contains { $0.match(press, typable: KeyboardLayoutCharacters.types) != nil }
+        })
+        guard let chosenID = SharedShortcut.pick(from: ids, own: own, context: shortcutContext(event)),
               let chosen = matching.first(where: { $0.id == chosenID }) else { return nil }
         return ResolvedAction(action: chosen, bypassesMenuBar: SharedShortcut.bypassesMenuBar(chosen: chosenID, matching: ids))
     }

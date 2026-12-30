@@ -49,17 +49,17 @@ enum SafeStorage {
                                     "Login Data For Account", "Web Data", "Account Web Data"]
 
     /// Called from main.swift before Chromium starts. Only migrates when `profileIsFree`
-    /// (no other Cra has the databases open).
-    static func prepare(profileIsFree: Bool) {
-        prepare(profileIsFree: profileIsFree,
+    /// (no other Cra has the databases open). Without `mayUseKeychainKey` the mock key is used whatever the folder says.
+    static func prepare(profileIsFree: Bool, mayUseKeychainKey: Bool = true) {
+        prepare(profileIsFree: profileIsFree, mayUseKeychainKey: mayUseKeychainKey,
                 root: AppPaths.chromiumCache,
                 canMigrate: { isSignedByTeam && frameworkUsesCraItem },
                 readSecret: { keychainSecret() })
     }
 
-    static func prepare(profileIsFree: Bool, root: URL, canMigrate: () -> Bool, readSecret: () -> String?) {
+    static func prepare(profileIsFree: Bool, mayUseKeychainKey: Bool = true, root: URL, canMigrate: () -> Bool, readSecret: () -> String?) {
         let marker = root.appendingPathComponent(markerName)
-        if FileManager.default.fileExists(atPath: marker.path) {
+        if mayUseKeychainKey, FileManager.default.fileExists(atPath: marker.path) {
             // Defer Keychain lookup and PBKDF2 until a credential importer reads `key`.
             keyLock.lock()
             prepared = true
@@ -75,7 +75,7 @@ enum SafeStorage {
         loadedKey = mockKey
         keyLoaded = true
         keyLock.unlock()
-        guard profileIsFree, canMigrate(), let secret = readSecret() else { return }
+        guard mayUseKeychainKey, profileIsFree, canMigrate(), let secret = readSecret() else { return }
         let newKey = ChromiumCrypto.key(fromSecret: secret)
         guard migrate(to: newKey, in: root) else { return }
         keyLock.lock()

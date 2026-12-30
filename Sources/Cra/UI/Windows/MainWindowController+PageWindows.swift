@@ -1390,6 +1390,15 @@ extension MainWindowController {
         return true
     }
 
+    func browserManagerMovesToLittleWindow(_ tabID: UUID, url: String, space: UUID, activate: Bool) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self, store.item(tabID)?.isTab == true else { return }
+            closeTab(tabID)
+            store.removeFromArchive(tabID)  // it moved, it wasn't closed
+            app.openLittleWindow(url: url, activate: activate, space: space, fromOtherApp: true)
+        }
+    }
+
     func browserManagerCaptureImage(at point: NSPoint, tabID: UUID) {
         guard tabID == browsers.visibleTabID else { return }
         capturePage(liftImageAt: point)

@@ -48,8 +48,8 @@ extension BrowserViewController {
         let id = page.tabID
         let tab = store.tabs.first { $0.id == id }
         page.takeSnapshot(height: pageViewHeight, within: MobileSnapshot.longestWait) { [weak self] image in
-            guard let self, !self.shownPageIsLocked else { return }
-            if let image { self.store.setSnapshot(image, for: id) }
+            guard let self, self.shownPage === page, !self.shownPageIsLocked else { return }
+            if let image { self.store.setSnapshot(image, for: page) }
             let model = SummaryModel(title: tab?.displayTitle ?? "", favicon: tab.flatMap { self.favicons.icon(for: $0.url) },
                                      snapshot: image ?? self.store.snapshot(id))
             model.close = { [weak self] in self?.closeSummary() }
@@ -295,9 +295,19 @@ extension BrowserViewController {
 
     @objc func pagePinched(_ pinch: UIPinchGestureRecognizer) {
         guard let action = pagePinchAction else { return }
+        // A game busy drawing says late that the pinch is its own (#3013): the page falls back into its place.
+        if shownPage?.touchClaim.contains(.pinch) == true {
+            pagePinchAction = nil
+            return endPagePinch(action, commits: false)
+        }
+        if !pagePinchIsOurs {
+            let zoom = shownPage?.webView.scrollView.pinchGestureRecognizer
+            pagePinchIsOurs = MobilePagePinch.isOurs(pageCanZoom: zoom?.isEnabled == true,
+                                                     pageZooms: zoom.map { [.began, .changed, .ended].contains($0.state) } ?? false)
+        }
         switch pinch.state {
         case .began, .changed:
-            if !pagePinchUnderWay {
+            if !pagePinchUnderWay, pagePinchIsOurs {
                 switch MobilePagePinch.turn(scale: pinch.scale) {
                 case .together:
                     pagePinchUnderWay = true
@@ -310,7 +320,7 @@ extension BrowserViewController {
             if pagePinchUnderWay { followPagePinch(scale: pinch.scale, action) }
         case .ended, .cancelled:
             pagePinchAction = nil
-            endPagePinch(action, commits: pinch.state == .ended && MobilePagePinch.commits(scale: pinch.scale))
+            endPagePinch(action, commits: pinch.state == .ended && pagePinchIsOurs && MobilePagePinch.commits(scale: pinch.scale))
         default: break
         }
     }
@@ -345,11 +355,10 @@ extension BrowserViewController {
     /// Puts the tab row up under the pinch, looking like the page, once the page's picture is there (#2652).
     private func liftPageIntoRow() {
         guard let page = shownPage else { return }
-        let id = page.tabID
-        page.takeSnapshot(height: pageViewHeight, within: MobileSnapshot.longestWait) { [weak self] image in
-            guard let self, self.pagePinchAction == .tabRow, self.switcher == nil, !self.isSearching,
-                  self.shownPage?.tabID == id else { return }
-            self.keepRowPicture(image, for: id)
+        page.takeSnapshot(height: pageViewHeight, within: MobileSnapshot.longestWait) { [weak self, weak page] image in
+            guard let self, let page, self.pagePinchAction == .tabRow, self.switcher == nil, !self.isSearching,
+                  self.shownPage === page else { return }
+            self.keepRowPicture(image, for: page)
             _ = self.prepareSwitcher()
         }
     }

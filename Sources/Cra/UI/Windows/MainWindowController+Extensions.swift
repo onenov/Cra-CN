@@ -136,7 +136,8 @@ extension MainWindowController {
         guard let w = host.window else { return nil }
         let rect = w.convertToScreen(host.convert(host.bounds, to: nil))
         // SidebarTopBar: title area, 2 pt, then the 36 pt pill.
-        return rect.maxY - CraMetrics.titleAreaHeight - 2 - 36
+        let height = (host as? SidebarView)?.titleAreaHeight ?? CraMetrics.titleAreaHeight
+        return rect.maxY - height - 2 - 36
     }
 
     /// Whether a button (screen rect) sits in a bar above a page rather than in the sidebar.
@@ -526,6 +527,15 @@ extension MainWindowController {
         actions.clearCache = { [weak page] in page?.clearSiteDataAndReload(.cache) }
         actions.clearCookies = { [weak page] in page?.clearSiteDataAndReload(.cookies) }
         actions.clearSiteData = { [weak page] in page?.clearSiteDataAndReload(.siteData) }
+        if !pageIsIncognito {
+            let hidden = store.settings.commandBarExcludedSites
+            if CommandBarExclusions.adding(url, to: hidden) != nil {
+                actions.neverSuggest = { [weak self] in
+                    guard let self, let sites = CommandBarExclusions.adding(url, to: self.store.settings.commandBarExcludedSites) else { return }
+                    self.store.settings.commandBarExcludedSites = sites
+                }
+            } else { actions.neverSuggested = CommandBarExclusions(sites: hidden).excludesSite(url) }
+        }
         let ssl = page?.sslStatus()
         let secure = ConnectionSecurity.isSecure(url: url, status: ssl.map {
             ConnectionSecurity.Status(secureConnection: $0.secureConnection, certStatus: $0.certStatus, contentStatus: $0.contentStatus)
@@ -879,7 +889,7 @@ extension MainWindowController {
         let sidebar = shell.sidebarHost as? SidebarView
         switch step {
         case "line":
-            CraLog.note("translate line: " + (sidebar?.debugTranslateLine ?? "none"))
+            CraLog.note("translate line: " + (sidebar?.debugTranslateLine ?? "none") + (sidebar?.debugTranslateShines == true ? " shining" : ""))
         case "layout":
             // #942: the field keeps 36 pt, the address dims and moves up, the line underlines on hover.
             guard let sidebar, let layout = sidebar.debugTranslateLayout else { return CraLog.note("translate layout: none") }

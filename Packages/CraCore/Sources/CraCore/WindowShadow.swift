@@ -238,6 +238,13 @@ public extension AppSettings {
     }
 }
 
+/// Whether Cra draws its windows flat, without blur: with macOS's Reduce transparency, and while Power saving mode saves
+/// (#2955). Behind a see-through window macOS makes the blur again with every frame a page draws, about twice an opaque
+/// window's GPU (docs/speed.md).
+public enum FlatLook {
+    public static func draws(reduceTransparency: Bool, powerSaving: Bool) -> Bool { reduceTransparency || powerSaving }
+}
+
 /// Whether a browser window is opaque: nothing behind it shows through what it draws. Then macOS skips compositing
 /// the windows behind it, counts them as occluded, and a see-through window's costs (#1068) go. A translucent theme
 /// counted as see-through even where its backdrop was the flat fill, under a full black dim with no capture (an

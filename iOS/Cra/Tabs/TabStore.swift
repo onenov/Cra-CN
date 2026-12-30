@@ -7,15 +7,15 @@ import WebKit
 final class TabStore {
     private(set) var document: MobileTabsDocument
     private let fileURL: URL
-    private let snapshotsURL: URL
-    /// Each tab's place in its page: WKWebView's interactionState (back and forward list, scroll
-    /// position) in a PageHistory, as the Mac keeps its WebKit pages' (#273). A tab whose page is made
-    /// again, after a relaunch or from the archive, opens where it was, as Arc Search does (#656).
-    private let historiesURL: URL
+    private let files: PageFiles
     private var pages: [UUID: WebPage] = [:]
+    private var openers = MobilePopupOpeners()
     private var snapshots: [UUID: UIImage] = [:]
     /// Locked tabs' pictures, blurred, while they are locked.
     private var blurred: [UUID: UIImage] = [:]
+    /// Which of `snapshots` may go, being on disk too.
+    private var pictures = MobileTabPictures()
+    private var memoryWarning: NSObjectProtocol?
     /// The Mac's locked spaces: which of the tabs are hidden now. Which spaces have a lock is saved with the tabs.
     var spaceLock: MobileSpaceLock {
         didSet {
@@ -26,22 +26,28 @@ final class TabStore {
         }
     }
     private var saveScheduled = false
+    private var captures: [UUID: Capture] = [:]
+    private var pendingEvictions: Set<UUID> = []
+    private static let encoding = DispatchQueue(label: "cra.tab-snapshots", qos: .utility)
+    private static let decoding = DispatchQueue(label: "cra.tab-pictures", qos: .userInitiated)
     private let now: () -> Date
 
     init(directory: URL, now: @escaping () -> Date = Date.init) {
         self.now = now
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         fileURL = directory.appendingPathComponent("tabs.json")
-        snapshotsURL = directory.appendingPathComponent("Snapshots", isDirectory: true)
-        try? FileManager.default.createDirectory(at: snapshotsURL, withIntermediateDirectories: true)
-        historiesURL = directory.appendingPathComponent("PageHistory", isDirectory: true)
-        try? FileManager.default.createDirectory(at: historiesURL, withIntermediateDirectories: true)
+        files = PageFiles(directory: directory)
         if let data = try? Data(contentsOf: fileURL), let loaded = try? JSONDecoder().decode(MobileTabsDocument.self, from: data) {
             document = loaded
         } else {
             document = MobileTabsDocument()
         }
         spaceLock = MobileSpaceLock(withLock: document.lockedSpaces)
+        memoryWarning = NotificationCenter.default.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification,
+                                                               object: nil, queue: .main) { [weak self] _ in
+            guard let self else { return }
+            for id in self.pictures.memoryWarning() { self.snapshots[id] = nil }
+        }
     }
 
     static var defaultDirectory: URL {
@@ -113,23 +119,15 @@ final class TabStore {
     /// The card the tab row opens focused on: the one to the left of the page on screen.
     var switcherFocus: MobileTab? { document.switcherFocus }
 
-    /// The open tab that opened `id`, through openers that have closed since.
-    private func liveOpener(of id: UUID) -> WebPage? {
-        var opener = pages[id]?.opener
-        while let page = opener, !document.tabs.contains(where: { $0.id == page.tabID }) { opener = page.opener }
-        return opener
-    }
-
     func close(_ id: UUID) {
         let wasSelected = document.selected == id
-        let opener = liveOpener(of: id)
-        document.close(id, returningTo: opener?.tabID)
+        let opener = openers[id]
+        document.close(id, returningTo: opener)
         // Back on its opener, whose archive clock restarts as when it is picked.
-        if wasSelected, let opener, document.selected == opener.tabID { document.select(opener.tabID, now: now()) }
+        if wasSelected, let opener, document.selected == opener { document.select(opener, now: now()) }
+        openers.closed(id)
         pages[id] = nil
-        snapshots[id] = nil
-        try? FileManager.default.removeItem(at: snapshotFile(id))
-        try? FileManager.default.removeItem(at: historyFile(id))
+        removeFiles([id])
         changed()
     }
 
@@ -139,13 +137,14 @@ final class TabStore {
     /// `showingLeft`: the tab to its left in the row comes on screen, as closing it by a swipe back does.
     func archive(_ id: UUID, showingLeft: Bool = false) {
         let wasSelected = document.selected == id
-        let opener = liveOpener(of: id)
-        document.archive(id, returningTo: opener?.tabID, showingLeft: showingLeft)
+        let opener = openers[id]
+        document.archive(id, returningTo: opener, showingLeft: showingLeft)
         // Back on its opener, whose archive clock restarts as when it is picked.
-        if wasSelected, let opener, document.selected == opener.tabID { document.select(opener.tabID, now: now()) }
+        if wasSelected, let opener, document.selected == opener { document.select(opener, now: now()) }
         if let page = pages[id] { saveHistory(of: page) }
+        openers.closed(id)
         pages[id] = nil
-        snapshots[id] = nil
+        discardSnapshots(id)
         changed()
     }
 
@@ -153,7 +152,7 @@ final class TabStore {
     /// coming out of the tab button before it lets go.
     func tabShownAfterArchiving(_ id: UUID, showingLeft: Bool = false) -> MobileTab? {
         var after = document
-        after.archive(id, returningTo: liveOpener(of: id)?.tabID, showingLeft: showingLeft)
+        after.archive(id, returningTo: openers[id], showingLeft: showingLeft)
         return after.selectedTab
     }
 
@@ -164,15 +163,27 @@ final class TabStore {
 
     func removeArchived(_ ids: Set<UUID>) {
         document.removeArchived(ids)
-        ids.forEach {
-            try? FileManager.default.removeItem(at: snapshotFile($0))
-            try? FileManager.default.removeItem(at: historyFile($0))
-        }
+        removeFiles(ids)
         changed()
     }
 
     func clearArchive() {
         removeArchived(Set(document.archived.map(\.id)))
+    }
+
+    private func discardSnapshots(_ id: UUID) {
+        snapshots[id] = nil
+        blurred[id] = nil
+        pictures.forget(id)
+    }
+
+    private func removeFiles(_ ids: Set<UUID>) {
+        let closed = ids.subtracting(pendingEvictions).subtracting(document.tabs.lazy.map(\.id))
+        for id in closed { discardSnapshots(id) }
+        for id in closed.subtracting(document.archived.lazy.map(\.id)) {
+            captures.removeValue(forKey: id)?.cancel()
+            files.remove(id)
+        }
     }
 
     func update(_ id: UUID, url: String?, title: String?) {
@@ -195,11 +206,19 @@ final class TabStore {
     /// Moves tabs nobody opened for `after` to the archive; their pages are let go.
     func archiveStale(after: AutoArchiveChoice) {
         let before = Set(document.tabs.map(\.id))
-        guard document.archiveStale(after: after, now: now()) > 0 else { return }
+        // Until tabs.json is replaced, an evicted tab can still be open in the saved session.
+        var evicted = Set<UUID>()
+        guard document.archiveStale(after: after, now: now(), evicted: { evicted = $0 }) > 0 else { return }
+        pendingEvictions.formUnion(evicted)
+        for id in evicted {
+            captures.removeValue(forKey: id)?.cancel()
+            discardSnapshots(id)
+        }
         for id in before.subtracting(document.tabs.map(\.id)) {
             if let page = pages[id] { saveHistory(of: page) }
+            openers.closed(id)
             pages[id] = nil
-            snapshots[id] = nil
+            discardSnapshots(id)
         }
         changed()
     }
@@ -219,6 +238,7 @@ final class TabStore {
                             space: origin.space)
         let page = WebPage(tab: tab, configuration: configuration, opener: source)
         pages[tab.id] = page
+        openers.opened(tab.id, from: source.tabID)
         document.open(tab)
         changed()
         return page
@@ -240,42 +260,132 @@ final class TabStore {
 
     /// A locked tab's is blurred, wherever it shows.
     func snapshot(_ id: UUID) -> UIImage? {
-        guard let tab = (document.tabs + document.archived).first(where: { $0.id == id }), spaceLock.hides(tab) else { return clearSnapshot(id) }
+        guard let tab = document.tabs.first(where: { $0.id == id }) ?? document.archived.first(where: { $0.id == id }) else { return nil }
+        guard spaceLock.hides(tab) else { return clearSnapshot(id) }
         if let image = blurred[id] { return image }
         blurred[id] = clearSnapshot(id)?.blurredBeyondReading()
         return blurred[id]
     }
 
-    private func clearSnapshot(_ id: UUID) -> UIImage? {
-        if let image = snapshots[id] { return image }
-        // A picture saved before captures were checked may be a black one: it is looked at once,
-        // here, and dropped rather than shown.
-        guard let image = UIImage(contentsOfFile: snapshotFile(id).path), !image.looksBlank else { return nil }
-        snapshots[id] = image
-        return image
-    }
-
-    func setSnapshot(_ image: UIImage, for id: UUID) {
-        guard document.tabs.contains(where: { $0.id == id }) else { return }
-        snapshots[id] = image
-        blurred[id] = nil
-        let file = snapshotFile(id)
-        // Incognito tabs keep their picture in memory only.
-        guard document.tabs.first(where: { $0.id == id })?.isIncognito == false else { return }
-        DispatchQueue.global(qos: .utility).async {
-            try? image.jpegData(compressionQuality: 0.7)?.write(to: file, options: .atomic)
+    /// `snapshot(_:)` without the wait: a picture that isn't in memory is read, decoded and, for a locked tab, blurred
+    /// off the main thread. Whether it comes back blurred is decided as it arrives: its space may lock on the way.
+    func loadSnapshot(_ id: UUID, then: @escaping (UIImage?) -> Void) {
+        guard let tab = document.tabs.first(where: { $0.id == id }) else { return then(nil) }
+        let locked = spaceLock.hides(tab)
+        if snapshots[id] != nil || (locked && blurred[id] != nil) { return then(snapshot(id)) }
+        let file = files.snapshot(id)
+        Self.decoding.async { [weak self] in
+            let saved = Self.savedPicture(at: file)
+            let image = locked ? saved?.blurredBeyondReading() : saved
+            DispatchQueue.main.async {
+                guard let self, let tab = self.document.tabs.first(where: { $0.id == id }) else { return then(nil) }
+                // One taken meanwhile is newer than the file's.
+                if self.snapshots[id] == nil, let image, self.spaceLock.hides(tab) == locked {
+                    if locked { self.blurred[id] = image } else { self.keepSaved(image, for: id) }
+                }
+                then(self.snapshot(id))
+            }
         }
     }
 
-    private func snapshotFile(_ id: UUID) -> URL {
-        snapshotsURL.appendingPathComponent("\(id.uuidString).jpg")
+    private func clearSnapshot(_ id: UUID) -> UIImage? {
+        if let image = snapshots[id] {
+            pictures.used(id)
+            return image
+        }
+        guard let image = Self.savedPicture(at: files.snapshot(id)) else { return nil }
+        keepSaved(image, for: id)
+        return image
+    }
+
+    /// The picture in `file`. One saved before captures were checked may be a black one: it is dropped rather than
+    /// shown. Looking at it decodes it, too.
+    private static func savedPicture(at file: URL) -> UIImage? {
+        guard let image = UIImage(contentsOfFile: file.path), !image.looksBlank else { return nil }
+        return image
+    }
+
+    private func keepSaved(_ image: UIImage, for id: UUID) {
+        snapshots[id] = image
+        for old in pictures.usedSaved(id) { snapshots[old] = nil }
+    }
+
+    @discardableResult
+    func setSnapshot(_ image: UIImage, for page: WebPage) -> Bool {
+        let id = page.tabID
+        // Restoring a tab gives the same ID to a new page.
+        guard pages[id] === page, let tab = document.tabs.first(where: { $0.id == id }) else { return false }
+        snapshots[id] = image
+        blurred[id] = nil
+        pictures.forget(id)
+        guard !tab.isIncognito else { return true }
+        captures[id]?.cancel()
+        let file = files.snapshot(id)
+        let capture = Capture(image)
+        captures[id] = capture
+        Self.encoding.async { [weak self] in
+            guard capture.save(to: file) else { return }
+            DispatchQueue.main.async {
+                // On disk now, so it may go from memory, unless a newer one took its place.
+                guard let self, self.captures[id] === capture, let image = self.snapshots[id] else { return }
+                self.keepSaved(image, for: id)
+            }
+        }
+        return true
+    }
+
+    /// A close can unlink the scratch file during a write. The final rename and cancellation share a lock.
+    private final class Capture {
+        private let lock = NSLock()
+        private var image: UIImage?
+
+        init(_ image: UIImage) { self.image = image }
+
+        func cancel() {
+            lock.withLock { image = nil }
+        }
+
+        /// Whether the picture is in `file` now.
+        func save(to file: URL) -> Bool {
+            defer { cancel() }
+            guard let frame = lock.withLock({ image }), let data = frame.jpegData(compressionQuality: 0.7),
+                  lock.withLock({ image != nil }) else { return false }
+            // The serial encoder stages one capture at a time, so even after a crash the tab owns this file.
+            let temp = file.appendingPathExtension("tmp")
+            guard FileManager.default.createFile(atPath: temp.path, contents: nil) else { return false }
+            defer { unlink(temp.path) }
+            guard let handle = try? FileHandle(forWritingTo: temp) else { return false }
+            defer { try? handle.close() }
+            guard lock.withLock({ image != nil }) else { return false }
+            do { try handle.write(contentsOf: data) } catch { return false }
+            return lock.withLock { image != nil && rename(temp.path, file.path) == 0 }
+        }
+    }
+
+    private struct PageFiles {
+        let snapshots: URL
+        let histories: URL
+
+        init(directory: URL) {
+            snapshots = directory.appendingPathComponent("Snapshots", isDirectory: true)
+            histories = directory.appendingPathComponent("PageHistory", isDirectory: true)
+            for folder in [snapshots, histories] {
+                try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            }
+        }
+
+        func snapshot(_ id: UUID) -> URL { snapshots.appendingPathComponent("\(id).jpg") }
+        func history(_ id: UUID) -> URL { histories.appendingPathComponent("\(id).json") }
+
+        func remove(_ id: UUID) {
+            let picture = snapshot(id)
+            unlink(picture.appendingPathExtension("tmp").path)
+            unlink(picture.path)
+            unlink(history(id).path)
+        }
     }
 
     // MARK: Places in pages
-
-    private func historyFile(_ id: UUID) -> URL {
-        historiesURL.appendingPathComponent("\(id.uuidString).json")
-    }
 
     /// Keeps where `page` is, its scroll position and back and forward list, for when its tab's page is
     /// made again (#656). Never an incognito tab's.
@@ -285,7 +395,7 @@ final class TabStore {
               let state = page.webView.interactionState as? Data,
               let data = try? JSONEncoder().encode(PageHistory(engine: .webKit, url: url, state: state,
                                                               scrollY: Self.scrollY(of: page.webView), savedAt: now())) else { return }
-        try? data.write(to: historyFile(page.tabID), options: .atomic)
+        try? data.write(to: files.history(page.tabID), options: .atomic)
     }
 
     /// How far down the page is scrolled, from its content's top.
@@ -301,7 +411,7 @@ final class TabStore {
 
     /// The place to open `tab`'s new page at, when it was saved on the page the tab is on.
     func history(for tab: MobileTab) -> PageHistory? {
-        guard !tab.isIncognito, let data = try? Data(contentsOf: historyFile(tab.id)),
+        guard !tab.isIncognito, let data = try? Data(contentsOf: files.history(tab.id)),
               let history = try? JSONDecoder().decode(PageHistory.self, from: data),
               history.restores(into: .webKit, at: tab.url) else { return nil }
         return history
@@ -319,6 +429,15 @@ final class TabStore {
         saveScheduled = false
         // Incognito tabs are never written down (`MobileTabsDocument.forDisk`).
         guard let data = try? JSONEncoder().encode(document.forDisk) else { return }
-        try? data.write(to: fileURL, options: .atomic)
+        do { try data.write(to: fileURL, options: .atomic) }
+        catch { return }
+        guard !pendingEvictions.isEmpty else { return }
+        let evicted = pendingEvictions.subtracting(document.tabs.lazy.map(\.id))
+            .subtracting(document.archived.lazy.map(\.id))
+        pendingEvictions.removeAll()
+        // Run one batch after any outstanding previews, without holding up the launch that trimmed the archive.
+        Self.encoding.async { [files] in
+            for id in evicted { files.remove(id) }
+        }
     }
 }

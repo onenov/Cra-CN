@@ -156,8 +156,13 @@ extension BrowserViewController {
     /// `tab`'s card in the tab switcher.
     func card(for tab: MobileTab) -> TabSwitcherView.Card {
         let locked = spaceLock.hides(tab)
-        return TabSwitcherView.Card(tab: tab, snapshot: store.snapshot(tab.id), favicon: locked ? nil : favicons.icon(for: tab.url),
-                                    band: bandColour(for: tab), isLocked: locked)
+        return TabSwitcherView.Card(tab: tab, favicon: locked ? nil : favicons.icon(for: tab.url), isLocked: locked)
+    }
+
+    /// The cards' pictures, a locked tab's blurred, and their bands.
+    var cardPictures: TabSwitcherView.Pictures {
+        TabSwitcherView.Pictures(now: { [store] in store.snapshot($0) }, load: { [store] in store.loadSnapshot($0, then: $1) },
+                                 band: { [weak self] id in self.flatMap { me in me.store.tabs.first { $0.id == id }.flatMap(me.bandColour(for:)) } })
     }
 
     // MARK: The app switcher

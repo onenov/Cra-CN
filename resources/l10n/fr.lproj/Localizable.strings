@@ -2092,6 +2092,7 @@
 "Start typing to enter text" = "Saisissez votre texte";  // Packages/CraCore/Sources/CraCore/EaselTextBox.swift:80
 "To exit full screen, press ⎋." = "Pour quitter le plein écran, appuyez sur ⎋.";  // Packages/CraCore/Sources/CraCore/ExclusiveAccessNotice.swift:33
 "Your cursor is hidden. Press 'esc' to show cursor." = "Le pointeur est masqué. Appuyez sur Échap pour l’afficher.";  // Packages/CraCore/Sources/CraCore/ExclusiveAccessNotice.swift:34
+"again to exit fullscreen" = "à nouveau pour quitter le plein écran";  // Packages/CraCore/Sources/CraCore/ExclusiveAccessNotice.swift:78
 "Exit" = "Quitter";  // Packages/CraCore/Sources/CraCore/ExitShortcut.swift:14
 "Exit the current context. Such as closing a Peek window or exiting fullscreen." = "Quitter le contexte actuel, par exemple en fermant un Peek ou en quittant le mode plein écran.";  // Packages/CraCore/Sources/CraCore/ExitShortcut.swift:15
 "Edit the shortcut" = "Modifier le raccourci";  // Packages/CraCore/Sources/CraCore/ExitShortcut.swift:19

@@ -173,9 +173,8 @@ public struct PhonePins: Codable, Equatable {
         return plan
     }
 
-    private static func pinStep(_ request: Request, in doc: SidebarDocument) -> Step? {
-        guard let url = request.url, isPinnable(url), let spaceID = request.spaceID,
-              !doc.items.contains(where: { $0.id == request.id }),
+    private static func pinDestination(_ request: Request, in doc: SidebarDocument) -> (parent: UUID, pinned: Bool)? {
+        guard let url = request.url, let spaceID = request.spaceID,
               let space = doc.spaces.first(where: { $0.id == spaceID && $0.standaloneWindowID == nil }) else { return nil }
         let items = Dictionary(doc.items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         var parent = space.pinnedContainerID
@@ -183,9 +182,14 @@ public struct PhonePins: Codable, Equatable {
            container(above: folder, items: items) == space.pinnedContainerID {
             parent = folder
         }
-        guard items[parent] != nil else { return nil }
-        let there = items[parent]!.children.contains { items[$0]?.tab.map { $0.savedURL == url || $0.url == url } ?? false }
-        if there { return nil }
+        guard let box = items[parent] else { return nil }
+        let pinned = box.children.contains { items[$0]?.tab.map { $0.savedURL == url || $0.url == url } ?? false }
+        return (parent, pinned)
+    }
+
+    private static func pinStep(_ request: Request, in doc: SidebarDocument) -> Step? {
+        guard let url = request.url, isPinnable(url), !doc.items.contains(where: { $0.id == request.id }),
+              let (parent, pinned) = pinDestination(request, in: doc), !pinned else { return nil }
         let title = request.title ?? ""
         return .add(SidebarItem(id: request.id, parentID: parent, title: nil, children: [], isUnread: false,
                                 createdAt: request.createdAt, data: .tab(TabData(url: url, title: title))))
@@ -340,7 +344,8 @@ public struct PhonePins: Codable, Equatable {
     /// still waiting is taken back, and asked to be unpinned too: a Mac may have carried it out already. Whether the
     /// page ends up pinned there.
     @discardableResult
-    public mutating func toggle(url: String, title: String, spaceID: UUID, folderID: UUID?, existing: UUID?, now: Date) -> Bool {
+    public mutating func toggle(url: String, title: String, spaceID: UUID, folderID: UUID?, existing: UUID?, now: Date,
+                                in document: SidebarDocument? = nil, handled: Set<UUID> = []) -> Bool {
         if let existing {
             requests.removeAll { $0.id == existing && $0.action == .pin }
             if !requests.contains(where: { $0.action == .unpin && $0.tabID == existing }) {
@@ -348,7 +353,12 @@ public struct PhonePins: Codable, Equatable {
             }
             return false
         }
-        requests.append(.pin(url: url, title: title, spaceID: spaceID, folderID: folderID, at: now))
+        let pin = Request.pin(url: url, title: title, spaceID: spaceID, folderID: folderID, at: now)
+        if let document {
+            let shown = applied(to: document, handled: handled, now: now)
+            if Self.pinDestination(pin, in: shown)?.pinned == true { return true }
+        }
+        requests.append(pin)
         return true
     }
 

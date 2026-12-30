@@ -60,6 +60,7 @@ struct SafeStorageTests {
     static func main() {
         run("markerWriteFailureStillSetsUsesKeychain", markerWriteFailureStillSetsUsesKeychain)
         run("prepareWithAndWithoutMarkerWhenProfileBusy", prepareWithAndWithoutMarkerWhenProfileBusy)
+        run("prepareWithoutTheKeychainKeyNeverTouchesIt", prepareWithoutTheKeychainKeyNeverTouchesIt)
         run("prepareSkipsWhenNotEligibleOrNoSecret", prepareSkipsWhenNotEligibleOrNoSecret)
         run("prepareWithMissingRootSucceedsAndWritesMarker", prepareWithMissingRootSucceedsAndWritesMarker)
         run("migrateNormalDBAndSkipsAlreadyMigrated", migrateNormalDBAndSkipsAlreadyMigrated)
@@ -165,6 +166,26 @@ struct SafeStorageTests {
         let encrypted = ChromiumCrypto.encrypt(Data(plaintext.utf8), key: mockKey)
         expect(insertBlob(db, sql: "INSERT INTO cookies (name, encrypted_value) VALUES ('sid', ?)", blob: encrypted), "insert cookie")
         return url
+    }
+
+    // A Cra something outside drives (LaunchControl): the mock key, whether the folder has the marker or could be migrated.
+    private static func prepareWithoutTheKeychainKeyNeverTouchesIt() throws {
+        for marked in [true, false] {
+            try withTempDir { root in
+                let cookies = try createCookiesDB(at: root.appendingPathComponent("Default"), plaintext: "secret-cookie")
+                let marker = root.appendingPathComponent(SafeStorage.markerName)
+                if marked { expect(FileManager.default.createFile(atPath: marker.path, contents: Data()), "create marker") }
+                var asked = false
+                SafeStorage.prepare(profileIsFree: true, mayUseKeychainKey: false, root: root, canMigrate: { asked = true; return true },
+                                    readSecret: { asked = true; return testSecret })
+                expect(!asked, "the Keychain must not be asked (marker \(marked))")
+                expect(!SafeStorage.usesKeychain, "Chromium must get the mock keychain (marker \(marked))")
+                expect(SafeStorage.key == mockKey, "the importer must get the mock key (marker \(marked))")
+                expect(FileManager.default.fileExists(atPath: marker.path) == marked, "the marker stays as it was (\(marked))")
+                let stored = readBlob(cookies, sql: "SELECT encrypted_value FROM cookies WHERE name = 'sid'")
+                expect(stored.flatMap { ChromiumCrypto.decrypt($0, key: mockKey) } == Data("secret-cookie".utf8), "nothing is re-encrypted")
+            }
+        }
     }
 
     // Bug 1: After migrate(to:) commits all DBs under the Keychain key, a real OS marker

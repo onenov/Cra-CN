@@ -470,4 +470,117 @@ import Testing
         let paused = try #require(NowPlayingMedia.parse(pausedJSON))
         #expect(paused.position == 61 && paused.duration == 166.5 && paused.paused, "the track, not the clip, once paused")
     }
+
+    // MARK: Songs joined in one element (YouTube Music with Premium)
+
+    /// A page like YouTube Music's: one element, and the slider that says where the song in it is.
+    private func joinedPage() throws -> JSContext {
+        let context = try #require(JSContext())
+        context.exceptionHandler = { _, error in Issue.record("script threw: \(error?.toString() ?? "?")") }
+        context.evaluateScript("""
+        var window = this, clock = 1000;
+        Date.now = () => clock;
+        var navigator = { mediaSession: { metadata: { title: 'Speak to Me', artist: 'Pink Floyd', album: '', artwork: [] } } };
+        var video = { paused: false, ended: false, muted: false, volume: 1, currentTime: 0, duration: 71, playbackRate: 1 };
+        var slider = { now: '0', max: '72', getAttribute: k => k === 'aria-valuenow' ? slider.now : k === 'aria-valuemax' ? slider.max : null };
+        var bar = slider, ad = null;
+        var document = {
+          querySelectorAll: () => [video],
+          querySelector: q => q === 'ytmusic-player-bar #progress-bar' ? bar : q === '#movie_player.ad-showing' ? ad : null
+        };
+        function at(title, time, length, now, max) {
+          navigator.mediaSession.metadata.title = title;
+          video.currentTime = time; video.duration = length; slider.now = String(now); slider.max = String(max);
+          clock += 2000;
+        }
+        """)
+        return context
+    }
+
+    private func read(_ context: JSContext) throws -> NowPlayingMedia {
+        let json = try #require(context.evaluateScript(NowPlayingMedia.script)?.toString())
+        return try #require(NowPlayingMedia.parse(json))
+    }
+
+    /// The numbers measured on music.youtube.com on 27 Dec 2026: the next song is appended to the element in the last 10 s,
+    /// which lengthens it at once, and at the change its clock goes on, 71.33 s for a song 0.29 s in. The player showed
+    /// both, so a new song began at the last one's end.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2878"))
+    func aSongJoinedToTheLastStartsAtZero() throws {
+        let page = try joinedPage()
+        page.evaluateScript("at('Speak to Me', 60.2, 71, 60, 72)")
+        #expect(try read(page).position == 60.2)
+        #expect(try read(page).duration == 71, "the element's own length, to the fraction, while it is the song's")
+        page.evaluateScript("at('Speak to Me', 62.82, 166, 62, 72)")
+        #expect(try read(page).position == 62.82)
+        #expect(try read(page).duration == 72, "the next song is appended: the length is the slider's")
+
+        page.evaluateScript("at('Breathe', 71.33, 166, 0, 166)")
+        #expect(try read(page).position == 0)
+        #expect(try read(page).duration == 166)
+        // The slider says whole seconds; the smallest gap seen is the closest, so the clock settles and never jumps back.
+        page.evaluateScript("at('Breathe', 73.1, 166, 2, 166)")
+        let settled = try read(page).position ?? -1
+        #expect(abs(settled - 2.06) < 0.3)
+        page.evaluateScript("at('Breathe', 75.95, 166, 4, 166)")
+        #expect(abs((try read(page).position ?? -1) - settled - 2.85) < 0.001, "the clock moves as the element's does")
+    }
+
+    /// The bar and the skips move the song they show, inside its own ends, and a read before the page's slider has moved
+    /// keeps the place. The first song's too: its slider is as far behind right after a seek.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2878"))
+    func seekingStaysInTheSongShown() throws {
+        let page = try joinedPage()
+        func seek(by delta: Double = 0, to target: Double? = nil) throws -> Double {
+            page.evaluateScript("clock += 100")
+            #expect(page.evaluateScript(NowPlayingMedia.seekScript(by: delta, to: target))?.toString() == "seeked")
+            return try #require(page.evaluateScript("video.currentTime")?.toDouble())
+        }
+        page.evaluateScript("at('Speak to Me', 10, 71, 10, 72)")
+        #expect(try seek(to: 50) == 50)
+        #expect(try read(page).position == 50, "the slider still says 10")
+
+        page.evaluateScript("at('Breathe', 81, 166, 10, 166)")
+        #expect(try read(page).position == 10)
+        #expect(try seek(to: 100) == 171)
+        #expect(try read(page).position == 100, "the slider still says 10")
+        #expect(try seek(by: -15) == 156)
+        #expect(try seek(to: 0) == 71)
+        #expect(try seek(by: -15) == 71, "not back into the last song")
+        #expect(try seek(to: 500) == 237, "the song's end, past the length the element says")
+    }
+
+    /// Without that slider, or while YouTube Music shows an ad in the element, the element's own clock is the one.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2878"))
+    func otherPagesKeepTheElementsClock() throws {
+        let page = try joinedPage()
+        page.evaluateScript("at('Speak to Me', 40, 300, 0, 0)")
+        #expect(try read(page).position == 40, "a slider with no length yet")
+        page.evaluateScript("ad = {}; at('Speak to Me', 12, 30, 0, 72)")
+        #expect(try read(page).position == 12)
+        #expect(try read(page).duration == 30)
+        page.evaluateScript("ad = null; bar = null; at('Speak to Me', 41, 300, 0, 72)")
+        #expect(try read(page).position == 41)
+        #expect(try read(page).duration == 300)
+        #expect(page.evaluateScript(NowPlayingMedia.seekScript(by: 15, to: nil))?.toString() == "seeked")
+        #expect(page.evaluateScript("video.currentTime")?.toDouble() == 56)
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2962"))
+    func mediaPollPausesWhenAppHiddenWindowOccludedOrSidebarHidden() {
+        let cases: [(appHidden: Bool, windowOccluded: Bool, sidebarVisible: Bool, pauses: Bool)] = [
+            (false, false, true, false),
+            (false, false, false, true),
+            (false, true, true, true),
+            (false, true, false, true),
+            (true, false, true, true),
+            (true, false, false, true),
+            (true, true, true, true),
+            (true, true, false, true),
+        ]
+        for c in cases {
+            #expect(NowPlayingMediaPoll.pauses(appHidden: c.appHidden, windowOccluded: c.windowOccluded,
+                                               sidebarVisible: c.sidebarVisible) == c.pauses)
+        }
+    }
 }

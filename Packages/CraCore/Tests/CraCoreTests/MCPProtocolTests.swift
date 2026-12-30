@@ -1,4 +1,4 @@
-import CraCore
+@testable import CraCore
 import CoreGraphics
 import Foundation
 import Testing
@@ -913,13 +913,12 @@ struct MCPProtocolTests {
     }
 
     @Test func toolsListWireSizeStaysWithinBudget() throws {
-        // Match MCPSession.swift wire serialization (compact JSON, sorted keys).
         let fullResponse = MCPProtocol.result(id: 1, value: ["tools": MCPProtocol.tools])
-        let fullData = try JSONSerialization.data(withJSONObject: fullResponse, options: [.sortedKeys])
+        let fullData = try MCPProtocol.encodeReply(fullResponse)
         let disabled = MCPSettings(allowsScripts: false, allowsHistory: false, allowsRepl: false).disabledTools
         let defaultTools = MCPProtocol.tools.filter { !disabled.contains($0["name"] as? String ?? "") }
         let defaultResponse = MCPProtocol.result(id: 1, value: ["tools": defaultTools])
-        let defaultData = try JSONSerialization.data(withJSONObject: defaultResponse, options: [.sortedKeys])
+        let defaultData = try MCPProtocol.encodeReply(defaultResponse)
 
         #expect(MCPProtocol.tools.count == 42)
         #expect(defaultTools.count == 37)
@@ -927,7 +926,7 @@ struct MCPProtocolTests {
         #expect(defaultData.count <= 30_000, "tools/list default wire size \(defaultData.count) B exceeds 30,000 B budget")
 
         let compactTools = MCPProtocol.tools.filter { $0["name"] as? String == "browser_repl" }
-        let compactData = try JSONSerialization.data(withJSONObject: MCPProtocol.result(id: 1, value: ["tools": compactTools]), options: [.sortedKeys])
+        let compactData = try MCPProtocol.encodeReply(MCPProtocol.result(id: 1, value: ["tools": compactTools]))
         #expect(compactTools.count == 1)
         #expect(compactData.count <= 1_000, "compact tools/list wire size \(compactData.count) B unexpectedly large")
 

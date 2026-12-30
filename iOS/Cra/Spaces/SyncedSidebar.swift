@@ -142,7 +142,7 @@ enum SyncedSidebar {
 
     /// The share extension can't read the Mac's sidebar: the Spaces go into the App Group's inbox for its picker (#829).
     private static func keepSpacesForTheShareSheet(_ document: SidebarDocument) {
-        let spaces = MobileSpaces.spaces(in: document).map { MobileShareInbox.MacSpace(id: $0.id, title: $0.title, emoji: $0.emoji, symbol: $0.symbol) }
+        let spaces = MobileSpaces.orderedSpaces(in: document).map { MobileShareInbox.MacSpace(id: $0.id, title: $0.title, emoji: $0.emoji, symbol: $0.symbol) }
         DispatchQueue.global(qos: .utility).async {
             guard let folder = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: MobileShareInbox.appGroup) else { return }
             MobileShareInbox.update(in: folder) { (inbox: inout MobileShareInbox) in inbox.macSpaces = spaces }
@@ -161,7 +161,11 @@ enum SyncedSidebar {
     /// Pins the page in a Space, or a folder there, or unpins it where `existing` holds it (Arc Search's pin menu).
     /// The sheet and the menu show it at once; a Mac carries it out at its next look.
     static func togglePin(url: String, title: String, spaceID: UUID, folderID: UUID?, existing: UUID?) {
-        ask { pins, _ in pins.toggle(url: url, title: title, spaceID: spaceID, folderID: folderID, existing: existing, now: Date()) }
+        guard let read = mac else { return }
+        ask { pins, _ in
+            pins.toggle(url: url, title: title, spaceID: spaceID, folderID: folderID, existing: existing, now: Date(),
+                        in: read.document, handled: read.handled)
+        }
     }
 
     /// Remove and Edit in the Spaces sheet's long-press menu (#2866). `shown` gets the sidebar as it is after; a Mac
@@ -189,7 +193,7 @@ enum SyncedSidebar {
     }
 
     /// The Mac's Spaces in its order, as last read: empty while no Mac's sidebar is on the phone.
-    static var macSpaceIDs: [UUID] { mac.map { MobileSpaces.spaces(in: $0.document).map(\.id) } ?? [] }
+    static var macSpaceIDs: [UUID] { mac.map { MobileSpaces.orderedSpaces(in: $0.document).map(\.id) } ?? [] }
 
     /// A tab left on the phone, to a Space's Today (`MobileMacToday`): written beside the Mac's bundle with the pins; the
     /// Spaces sheet shows it at once and a Mac carries it out at its next look.

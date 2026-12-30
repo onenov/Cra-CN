@@ -452,8 +452,7 @@ public enum TabGroupEdits {
                 guard !c.children.isEmpty else { return nil }
                 var d = SplitData()
                 d.orientation = s.orientation
-                d.emoji = s.emoji
-                d.symbol = s.symbol
+                d.icon = s.icon
                 d.grid = s.grid
                 d.stacks = s.stacks.map { st in
                     let pruned = st.pruned(to: original.children.filter { copies[$0] != nil })

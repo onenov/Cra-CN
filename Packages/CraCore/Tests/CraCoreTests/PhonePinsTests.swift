@@ -154,6 +154,58 @@ struct PhonePinsTests {
 
     // MARK: The phone
 
+    @Test func aPinPickedBeforeItsCheckmarkAppearsKeepsOneRequest() {
+        let s = Sidebar(), url = "https://example.org/"
+        let first = pin(url, in: s.work.id)
+        var pins = PhonePins(requests: [first])
+        func pick(_ space: UUID, _ folder: UUID? = nil, existing: UUID? = nil) -> Bool {
+            pins.toggle(url: url, title: "Page", spaceID: space, folderID: folder, existing: existing, now: now, in: s.doc, handled: [])
+        }
+        let checked = pick(s.work.id)
+        #expect(checked && pins.requests == [first])
+        _ = pick(s.work.id, UUID())
+        #expect(pins.requests == [first])
+        _ = pick(s.work.id, s.docs.id)
+        _ = pick(s.work.id, s.docs.id)
+        _ = pick(s.play.id)
+        #expect(pins.requests.count == 3)
+        let unchecked = pick(s.work.id, existing: first.id)
+        #expect(!unchecked)
+        #expect(!pins.requests.contains { $0.action == .pin && $0.spaceID == s.work.id && $0.folderID == nil })
+        #expect(pins.requests.last?.action == .unpin && pins.requests.last?.tabID == first.id)
+        _ = pick(s.work.id)
+        #expect(pins.requests.last?.action == .pin && pins.requests.last?.id != first.id)
+
+        let expired = pin(url, in: s.work.id, ago: PhonePins.lifetime + 1)
+        pins = PhonePins(requests: [expired])
+        _ = pick(s.work.id)
+        #expect(pins.requests.last?.id != expired.id && pins.requests.last?.createdAt == now)
+
+        pins = PhonePins(requests: [first])
+        pins.toggle(url: url, title: "Page", spaceID: s.work.id, folderID: nil, existing: nil, now: now, in: s.doc, handled: [first.id])
+        #expect(pins.requests.last?.id != first.id && pins.requests.last?.createdAt == now)
+    }
+
+    @Test func pickingAPageAgainAfterUnpinningTheMacsCopyAddsItBack() throws {
+        let s = Sidebar(), url = "https://mail.example/"
+        let first = pin(url, in: s.work.id, ago: 60)
+        var pins = PhonePins(requests: [first])
+        pins.toggle(url: url, title: "Mail", spaceID: s.work.id, folderID: nil, existing: s.mail.id, now: now)
+        let later = now.addingTimeInterval(1)
+        let shown = pins.applied(to: s.doc, handled: [], now: later)
+        #expect(!shown.items.contains { $0.id == s.mail.id || $0.id == first.id })
+        pins.toggle(url: url, title: "Mail", spaceID: s.work.id, folderID: nil, existing: nil, now: later, in: s.doc, handled: [])
+        #expect(pins.requests.map(\.action) == [.pin, .unpin, .pin])
+        let last = try #require(pins.requests.last)
+        let projected = pins.applied(to: s.doc, handled: [], now: later)
+        let menu = try #require(MobilePinMenu.menu(for: url, in: projected))
+        #expect(menu.spaces.first?.pinnedTab == last.id)
+        let added = try #require(projected.items.first { $0.id == last.id })
+        let plan = PhonePins.plan(pins.requests, in: s.doc, handled: [], now: later)
+        #expect(plan.steps == [.unpin(s.mail.id), .add(added)])
+        #expect(plan.handled == pins.requests.map(\.id))
+    }
+
     @Test(.bug("https://github.com/crabrowser/cra/issues/829"))
     func thePhoneShowsItsPinsWhileTheyWait() {
         let s = Sidebar()

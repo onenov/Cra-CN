@@ -352,6 +352,10 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         window.backgroundColor = NSColor(palette.gradientColors.first ?? .gray)
 
         browsers = BrowserManager(store: store, favicons: app.favicons, container: shell.parkingView, clock: app.composition.clock)
+        browsers.sidebarVisibilityChanged(visible: sidebarVisible)
+        (shell.sidebarHost as? SidebarView)?.onSidebarVisibilityChange = { [weak self] visible in
+            self?.browsers.sidebarVisibilityChanged(visible: visible)
+        }
         // What extensions set for a tab (chrome.action.setIcon with tabId) went with its page.
         browsers.pageClosed = { ExtensionStore.shared.forgetActionTab($0) }
         browsers.delegate = self
@@ -656,6 +660,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     var offScreenTimer: Timer?
     /// A see-through window's shadow, drawn once under it (refreshShadow).
     var drawnShadow: DrawnWindowShadow?
+    var shadowWaitsForMouseUp = false
     /// The light line inside the window's edge while the system's shadow is off (refreshShadow, #1881).
     var windowRim: WindowRimLayer?
 
@@ -926,6 +931,10 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             if mode == .editURL, let peek = self?.sidebarPeek { peek.openCommandBar() } else { self?.openCommandBar(mode) }
         }
         sidebarActions.newTabInGroup = { [weak self] group in self?.openCommandBar(.newTab, group: group) }
+        sidebarActions.addressEditor = { [weak self] in
+            guard let self, self.commandBar.isOpen, self.commandBar.mode == .editURL else { return nil }
+            return self.commandPanel.firstResponder as? CommandFieldEditor
+        }
         sidebarActions.openAddressPanel = { [weak self] mode in
             if mode == .editURL, let peek = self?.sidebarPeek { peek.openCommandBar() } else { self?.openCommandBar(mode, fromSidebarAddress: true) }
         }
@@ -1061,7 +1070,8 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             guard let self else { return }
             let t = typed.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !t.isEmpty else { return }
-            self.loadInSelectedTab(self.isAddress(t) ? SuggestionEngine.urlFromInput(t) : self.commandBar.engine.searchURL(t))
+            let url = self.isAddress(t) ? SuggestionEngine.urlFromInput(t) : self.commandBar.engine.searchURL(t)
+            if !self.opensTypedNewTab(url, fillsSelected: true) { self.loadInSelectedTab(url) }
         }
         sidebarActions.commitAddress = { [weak self] typed in
             guard let self else { return }
@@ -1681,7 +1691,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
     /// the tab to come back goes too (#2149). A reload keeps it.
     func browserManager(findPageLeft tabID: UUID) {
         guard tabID == findTabID else { return }
-        if overlay.findVisible { hideFindBar() } else { findParked = false }
+        if overlay.findVisible { hideFindBar() } else { findParked = false; browsers.dropParkedFinding() }
     }
 
     func browserManager(findAction action: CraFindAction) {
@@ -1745,6 +1755,8 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
                 + "\(download.fullPath.isEmpty ? "no file name yet" : "has its file name"), \(download.receivedBytes) of \(download.totalBytes) bytes")
         } else if download.state == .cancelled || download.state == .interrupted, known?.running == true {
             CraLog.note("Download \(download.identifier) \(download.state == .cancelled ? "cancelled" : "failed"): \(download.receivedBytes) of \(download.totalBytes) bytes")
+        } else if let held = download.held, known?.hold != held {
+            CraLog.note("Download \(download.identifier) held: \(held)")
         }
         if inserted { ChromeDownloadAnimation.suppress() }
         // A download asking where to save flies, and is listed, once the panel has given it a place, never on Cancel
@@ -1758,7 +1770,8 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         }
         if !isIncognito, let sourceTab, let sourceBrowser, !sourceBrowser.isIncognito, !sourceBrowser.isAgent, !sourceBrowser.isClosed {
             let state: MCPDownloadObservation.State = switch download.state {
-            case .inProgress: .inProgress
+            // A held one hasn't ended: kept, it finishes (#3051).
+            case .inProgress, .held: .inProgress
             case .complete: download.fullPath.isEmpty ? .interrupted : .complete
             case .cancelled: .cancelled
             case .interrupted: .interrupted
@@ -1767,7 +1780,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             }
             let firstReport = inserted && known == nil
             // A resumed download is in progress again; the rest of its progress is no news to an agent.
-            let resumed = state == .inProgress && known?.running == false
+            let resumed = state == .inProgress && known?.running == false && known?.hold == nil
             if firstReport || resumed || state != .inProgress {
                 MCPServer.shared.noteDownload(id: download.identifier, state: state, firstReport: firstReport, tabID: sourceTab, browser: sourceBrowser)
             }
@@ -1783,7 +1796,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             DownloadHistory.shared.report(id: download.identifier, name: name, path: download.fullPath, received: download.receivedBytes,
                                           total: download.totalBytes, percent: download.percent, complete: download.state == .complete,
                                           cancelled: download.state == .cancelled, failed: download.state == .interrupted,
-                                          paused: download.paused, incognito: isIncognito, url: download.url)
+                                          paused: download.paused, hold: download.held, incognito: isIncognito, url: download.url)
         }
         updateRecentDownload(download)
         if download.state == .cancelled || download.state == .interrupted || (download.state == .complete && download.fullPath.isEmpty) {
@@ -1796,6 +1809,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             CraLog.note("Download finished from a \(URL(string: download.url)?.scheme ?? "unknown"): address")
             let id = download.identifier
             TidyDownloadsService.shared.finished(id, path: download.fullPath, downloadURL: download.url, window: windowID, store: store,
+                incognito: isIncognito,
                 ownerEligible: { [weak self] in self?.window != nil && self?.isPutAway == false }) { [weak self] path in
                 guard let self, var recent = self.sidebarUI.recentDownload, recent.id == id, recent.path == download.fullPath else { return }
                 recent.path = path
@@ -2054,13 +2068,16 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
 
     func showFindBar(focus: Bool = true) {
         let opening = !overlay.findVisible
-        if opening { browsers.stopFinding(false) }
+        // Back on the tab the bar was left on, its search goes on where it was.
+        let resumed = opening && browsers.resumeFinding(overlay.findQuery)
+        if opening, !resumed { browsers.stopFinding(false) }
         syncAskOnPage()
         overlay.findVisible = true
         findTabID = selectedTabID
         findParked = false
-        // Opening finds the text again on the page in front: a fresh search, so it starts at the first match.
-        if opening, !overlay.findQuery.isEmpty { find(overlay.findQuery, forward: true) }
+        if resumed { browserManager(findState: browsers.findState) }
+        // Else opening finds the text again on the page in front: a fresh search, so it starts at the first match.
+        if opening, !resumed, !overlay.findQuery.isEmpty { find(overlay.findQuery, forward: true) }
         if focus { overlay.findFocusToken += 1 }
         shell.findVisible = true
         shell.layoutContentChildren()
@@ -2071,13 +2088,14 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         }
     }
 
-    func hideFindBar() {
+    /// `parking`: the bar goes with its tab, and its search waits there for the way back.
+    func hideFindBar(parking: Bool = false) {
         findParked = false
         overlay.findVisible = false
         overlay.findMatchCount = nil
         askOnPage.reset()
         shell.findVisible = false
-        browsers.stopFinding(true)
+        if parking { browsers.parkFinding() } else { browsers.stopFinding(true) }
         shell.layoutContentChildren()
         if let find = findPanel, let window {
             // Typing goes back to the page, unless focus already moved elsewhere.
@@ -2271,7 +2289,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
         let defaultEngine = SearchEngines.shared.defaultEngine(profilePath: profilePath, legacy: store.settings.searchEngine)
         let engines = ChromiumSearchEngine.spaceChoices(among: SearchEngines.shared.keywords(profilePath: profilePath, custom: store.settings.customSearchEngines))
         let view = SpaceEditorView(profiles: store.profiles, defaultProfileName: store.profileName(nil), initialProfile: initialProfile, searchEngines: engines,
-                                   defaultEngineName: defaultEngine.name, onSave: { [weak panel] title, icon, theme, profile, newName, searchEngine in
+                                   defaultEngineName: defaultEngine.name, normalizeSpaceIconSize: store.settings.normalizeSpaceIconSize, onSave: { [weak panel] title, icon, theme, profile, newName, searchEngine in
             let id = store.createSpace(title: title, emoji: icon.emoji, symbol: icon.symbol, iconImage: icon.image,
                                        tintsIconImage: icon.image.map(SpaceIconImage.isOneColour) ?? false, theme: theme).id
             switch profile {

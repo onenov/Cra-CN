@@ -199,6 +199,21 @@ public enum MCPFieldValue {
         }
     }
 
+    /// Whether a number field (`role=spinbutton`, `type=number`) holds what was typed into it, however the page writes
+    /// it: Meta's post scheduler took the hour, and page_fill still said the value differs (#2939). "9" is held by "09",
+    /// and by a field that empties its text and says its number only to assistive tech (`valueNow`, aria-valuenow) or in
+    /// words (`valueText`, aria-valuetext: "PM"). Text that says another number isn't it, whatever those say.
+    public static func spinHolds(_ wanted: String, value: String, valueNow: String?, valueText: String?) -> Bool {
+        func trimmed(_ s: String?) -> String { (s ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
+        func number(_ s: String) -> Double? { normalized(type: "range", value: s).flatMap(Double.init) }
+        let want = trimmed(wanted), shown = trimmed(value)
+        if want == shown { return true }
+        guard !want.isEmpty else { return false }
+        if !shown.isEmpty { return number(want).map { $0 == number(shown) } ?? false }
+        if let n = number(want) { return n == number(trimmed(valueNow)) }
+        return want.caseInsensitiveCompare(trimmed(valueText)) == .orderedSame
+    }
+
     static func date(_ value: String) -> String? {
         let parts = value.split(separator: "-")
         guard parts.count == 3, parts[0].count == 4, let y = Int(parts[0]), let m = Int(parts[1]), let d = Int(parts[2]),

@@ -77,9 +77,11 @@ enum MCPTransfersTests {
     static func main() {
         testCompletedValidationAndErrors()
         testCancelledAndInterrupted()
+        testHeldDownload()
         testDirectWindowlessTimeout()
         testOwnedHelperTimeoutAsyncCloseAndReattach()
         testUploadBeforeDownloadInitOrder()
+        testUploadLeavesCrasOwnDataAlone()
         testReattachCancelsOldTimeoutAndTracksLiveHelper()
         testOwnedHelperEightDownloadLimit()
         testSettlingCancellationAndPostClose()
@@ -316,6 +318,24 @@ enum MCPTransfersTests {
         }
     }
 
+    // promise: #3051
+    static func testHeldDownload() {
+        let root = makeRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let browser = CraBrowser(isAgent: true)
+        let transfers = MCPTransfers(browser)
+        let started = decode(try! transfers.run("page_download", arguments: ["url": "http://example.test/held"]))
+        let info = makeInfo(state: .held, received: 12, total: 12)
+        info.hold = .insecure
+        browser.emit(info)
+        let status = decode(try! transfers.run("download_status", arguments: ["downloadId": started["downloadId"] as! String]))
+        check("a held download fails at once and says why",
+              status["status"] as? String == "failed" && (status["error"] as? String)?.contains("insecure") == true && status["path"] == nil,
+              "\(status)")
+        check("the page can download again", browser.agentDownloadReady, "")
+        transfers.close()
+    }
+
     static func testDirectWindowlessTimeout() {
         let root = makeRoot()
         defer { try? FileManager.default.removeItem(at: root) }
@@ -393,6 +413,26 @@ enum MCPTransfersTests {
               status2["status"] as? String == "completed" && status2["canStartNext"] as? Bool == true,
               "\(status2)")
         transfers.close()
+    }
+
+    /// Cra's own files never go to a page; what the agent saved there itself does.
+    static func testUploadLeavesCrasOwnDataAlone() {
+        let root = makeRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let transfers = MCPTransfers(CraBrowser(isAgent: true))
+        defer { transfers.close() }
+        func staged(_ name: String) -> Bool {
+            let file = root.appendingPathComponent(name)
+            try! FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try! Data("x".utf8).write(to: file)
+            var done: Bool?
+            Task { @MainActor in done = (try? await transfers.stage([file.path], canContinue: { true })) != nil }
+            let end = Date().addingTimeInterval(10)
+            while done == nil, Date() < end { RunLoop.main.run(until: Date().addingTimeInterval(0.01)) }
+            return done == true
+        }
+        check("page_upload refuses a file of Cra's own data", !staged("mcp.json") && !staged("Chromium/Default/Cookies"), "it was staged")
+        check("page_upload takes a PDF the agent saved", staged("mcp-exports/page.pdf"), "it was refused")
     }
 
     static func testUploadBeforeDownloadInitOrder() {

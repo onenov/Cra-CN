@@ -32,6 +32,9 @@ extension AppDelegate {
             guard let b = BoostStore.shared.boosts.first(where: { $0.name == n && !BuiltInBoosts.isBuiltIn($0.id) }) else {
                 CraLog.note("boost open \(n): none"); return true
             }
+            // An open Site Control Center closes first, as from its own Edit. A click elsewhere closes it for a person, but
+            // not in a copy that isn't the active app, and the next press on its button then closed it (boost-size-zooms-site).
+            main.siteControlCenter.close()
             main.openBoostEditor(b.id)
             CraLog.note("boost open \(n): opened"); return true
         }
@@ -715,6 +718,18 @@ extension AppDelegate {
             }
             return true
         }
+        // extensionAutoReload=<name>[&on=1|0]: Settings ▸ Extensions' Auto-reload switch on that extension's row, then
+        // what the row says and how often it reloaded since launch (#2886).
+        if let name = dict["extensionAutoReload"] {
+            guard let entry = ExtensionStore.shared.entries.first(where: { $0.name == name }) else {
+                CraLog.note("extension auto-reload \(name): not installed"); return true
+            }
+            let service = ExtensionHotReloadService.shared
+            if let on = dict["on"] { service.setEnabled(on == "1", for: entry) }
+            CraLog.note("extension auto-reload \(name): offered=\(service.isEligible(entry: entry) ? 1 : 0) on=\(service.isEnabled(for: entry) ? 1 : 0) "
+                        + "version=\(entry.version) reloads=\(service.reloadCounts[entry.extensionID] ?? 0) status=\(service.status(for: entry))")
+            return true
+        }
         // pinExtension=<id>: pinned to the toolbar on the Default profile, as the Extensions menu's pin does.
         if let id = dict["pinExtension"] { ExtensionStore.shared.setPinned(id, true, inProfile: "Default"); return true }
         // extensionRemove=<id>[&profile=<folder>]: Remove from Cra as its menu row does once the dialog says Remove
@@ -887,6 +902,10 @@ extension AppDelegate {
                 CraLog.note("space gradient \(label): mixed=\(mixed ? 1 : 0) matchesWindow=\(matched ? 1 : 0) directReturn=\(returnedDirectly ? 1 : 0)")
             } else {
                 CraLog.note("space gradient \(label): " + (gradient?.debugReadout ?? "none"))
+                // Again with the third colour's overlay (#1581): grain-too-faint-hidden reads a line that ends with the grain.
+                if let gradient { CraLog.note("space gradient \(label): \(gradient.debugReadout) overlay \(gradient.overlayReadout)") }
+                // How much of the material the colours cover, top and bottom (#2979).
+                CraLog.note("space gradient \(label) covers \(gradient?.coverageReadout ?? "none")")
             }
             return true
         }
@@ -1009,6 +1028,8 @@ extension AppDelegate {
         if let v = dict["failFullScreenEntry"], let n = Int(v) { MainWindowController.failFullScreenEntryForTests = max(0, n); return true }
         // screenLocked=<0|1> (#2587): Cra hears that the screen was locked or unlocked.
         if let v = dict["screenLocked"] { MainWindowController.setScreenLockedForTests(v == "1"); return true }
+        // displaysAsleep=<0|1>: deterministic display-sleep state for tests and scenarios.
+        if let v = dict["displaysAsleep"] { DisplaySleepMonitor.shared.setForTests(v == "1"); return true }
         if let spec = dict["snapshot"], let out = dict["out"] { ViewSnapshot.write(spec, in: main.window, to: out); return true }
         // The visible Library empty message's presentation animation for the scenario.
         if let label = dict["libraryEmptyAppearance"] {

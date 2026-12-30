@@ -55,7 +55,7 @@ public final class MCPSession {
                         perform: (String, [String: Any], @escaping ([String: Any]) -> Void) -> Void,
                         completion: @escaping (Data?) -> Void) {
         func send(_ object: [String: Any], batch: Bool = false) {
-            guard let encoded = try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys]) else {
+            guard let encoded = try? MCPProtocol.encodeReply(object) else {
                 completion(nil)
                 return
             }

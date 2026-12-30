@@ -170,6 +170,12 @@ extension BrowserViewController {
             pageSwipeStartPicture = capturePageSnapshot()
             if let picture = pageSwipeStartPicture { page.keepPicture(picture) }
         case .changed:
+            if MobileSwipe.pageKeepsSwipe(startedAt: pan.location(in: view).x - x, width: width, claim: page.touchClaim) {
+                // Comes back here as cancelled, and the page falls back into its place.
+                pan.isEnabled = false
+                pan.isEnabled = true
+                return
+            }
             // A swipe that has started a tab closing or coming back keeps to it whichever way the finger turns
             // (`pageSwipeTabWay`).
             let wanted = MobilePageSwipe.reveal(for: outcome(x > 0 ? width : -width, 0))

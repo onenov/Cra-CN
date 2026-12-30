@@ -130,11 +130,12 @@ environment = dict(os.environ, CRA_DATA_DIR=str(profile), CRA_COMMAND_FILE=str(c
                    CRA_AGENT_CONFIG_HOME=str(folder / "home"), CRA_TEST_DOWNLOADS_DIR=str(downloads))
 environment.pop("CRA_SESSION", None)
 log = (folder / "browser.log").open("ab")
-process = subprocess.Popen([str(executable), "-mcpEnabled", "YES", "-mcpAllowsScripts", "YES"], env=environment, stdout=log, stderr=log)
+# Approved from the start: approved by a command, the agent could connect first, and Cra's question about it stayed in front
+# and took the closeTab below.
+process = subprocess.Popen([str(executable), "-mcpEnabled", "YES", "-mcpApprovesAgents", "YES", "-mcpAllowsScripts", "YES"],
+                           env=environment, stdout=log, stderr=log)
 try:
     eventually(listening, timeout=60)
-    with commands.open("a") as file:
-        file.write("cra://debug?mcpApprovesAgents=on\n")
     agent = Client("events-agent")
     eventually(lambda: not agent.tool("tabs_list")["isError"])
     tab = agent.value("tab_open", url=url + "/", captureNetwork=True)["tabId"]

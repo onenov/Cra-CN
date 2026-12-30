@@ -32,8 +32,14 @@ public enum MobileRecentTabs {
     /// links there could be swiped away. It leaves the list until the page is used again (`rows(dismissed:)`); the Mac's tab
     /// stays pinned and the closed tab stays in the archive. Keyed by `MobileSuggestions.pageKey`.
     public static func dismissing(_ row: Row, at now: Date, from dismissed: [String: Date]) -> [String: Date] {
+        dismissing(page: row.url, at: now, from: dismissed)
+    }
+
+    /// The same for a page suggested while typing (#2978): one list, so a page swiped away in either place leaves both
+    /// (`MobileSuggestions.leavingOut(_:from:)`).
+    public static func dismissing(page url: String, at now: Date, from dismissed: [String: Date]) -> [String: Date] {
         var next = dismissed
-        next[MobileSuggestions.pageKey(row.url)] = now
+        next[MobileSuggestions.pageKey(url)] = now
         guard next.count > maxDismissed else { return next }
         return Dictionary(uniqueKeysWithValues: next.sorted { $0.value > $1.value }.prefix(maxDismissed).map { ($0.key, $0.value) })
     }

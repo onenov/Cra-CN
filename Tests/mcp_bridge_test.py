@@ -76,7 +76,7 @@ with tempfile.TemporaryDirectory(prefix="cra-mcp-demand-", dir="/tmp") as folder
     assert "page_evaluate" in names and "history_search" in names, names
 
     bridge = subprocess.Popen([sys.argv[1], "--mcp-on-demand", path], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                              stderr=subprocess.PIPE)
+                              stderr=subprocess.PIPE, bufsize=0)
     bridge.stdin.write(handshake)
     call = {"jsonrpc": "2.0", "id": "call", "method": "tools/call", "params": {"name": "tabs_list", "arguments": {}}}
     # No Cra to reach: the call fails and the session goes on.
@@ -106,10 +106,15 @@ with tempfile.TemporaryDirectory(prefix="cra-mcp-demand-", dir="/tmp") as folder
 
     worker = threading.Thread(target=cra, daemon=True)
     worker.start()
-    bridge.stdin.write(line(dict(call, id="again")) + line({"jsonrpc": "2.0", "id": 3, "method": "ping"}))
-    bridge.stdin.close()
-    rest = [json.loads(l) for l in bridge.stdout.read().splitlines()]
-    assert bridge.wait(timeout=15) == 0, bridge.stderr.read()
+    more = line(dict(call, id="again")) + line({"jsonrpc": "2.0", "id": 3, "method": "ping"})
+    try:
+        out, errors = bridge.communicate(more, timeout=15)
+    except subprocess.TimeoutExpired:
+        bridge.kill()
+        bridge.communicate()
+        raise
+    assert bridge.returncode == 0, errors
+    rest = [json.loads(l) for l in out.splitlines()]
     assert [r["id"] for r in rest] == ["again", 3] and rest[0]["result"] == {"tabs": []}, rest
     worker.join(timeout=5)
     assert [r.get("method") for r in received] == ["initialize", "notifications/initialized", "tools/call", "ping"], received

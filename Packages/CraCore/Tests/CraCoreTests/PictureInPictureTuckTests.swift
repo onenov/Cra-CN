@@ -113,6 +113,39 @@ struct PictureInPictureTuckTests {
         #expect(small.visible.contains(moved.home))
     }
 
+    /// A stream that switches quality has Chromium size the window again, no smaller than its own smallest, 284 × 160,
+    /// which is larger than Arc's 224 × 126: tucked away smaller than that, the window grew, and came back as large (#534).
+    /// It keeps its width in the video's shape, as a new video does (`PictureInPictureLayout.initialFrame`).
+    @Test(.bug("https://github.com/crabrowser/cra/issues/534"))
+    func anotherVideoSizeKeepsItsWidth() throws {
+        let start = CGRect(x: 1078, y: 922, width: 270, height: 152)
+        for x: CGFloat in [1600, -150] {
+            let t = try #require(PictureInPictureTuck(dropping: CGRect(x: x, y: 400, width: 270, height: 152), start: start, pointer: nil, displays: [mac]))
+            #expect(t.resized(to: CGSize(width: 284, height: 160), displays: [mac]) == .tucked(t), "Chromium's smallest, at the \(t.side) edge")
+        }
+        let least = try #require(PictureInPictureTuck(dropping: CGRect(x: 1600, y: 400, width: 224, height: 126),
+                                                      start: CGRect(x: 1078, y: 948, width: 224, height: 126), pointer: nil, displays: [mac]))
+        #expect(least.resized(to: CGSize(width: 284, height: 160), displays: [mac]) == .tucked(least), "Arc's smallest")
+        // The stream turned square, and back: as wide all along, coming back with its top left where it was.
+        let t = try #require(dropped(x: 1500))
+        guard case .tucked(let square) = t.resized(to: CGSize(width: 360, height: 360), displays: [mac]) else {
+            Issue.record("a square stream keeps it tucked away")
+            return
+        }
+        #expect(square.frame == CGRect(x: 1704, y: 400, width: 640, height: 640))
+        #expect(square.home == CGRect(x: home.minX, y: home.maxY - 640, width: 640, height: 640))
+        #expect(square.resized(to: CGSize(width: 640, height: 360), displays: [mac]) == .tucked(t))
+        // Chromium sized it while the strip was being dragged: let go along the edge, or past the other one, it stays as wide.
+        let grown = CGSize(width: 284, height: 160)
+        #expect(least.dropped(at: CGRect(origin: least.frame.origin, size: grown), pointer: nil, displays: [mac]) == .tucked(least),
+                "let go along the edge")
+        guard case .tucked(let other) = least.dropped(at: CGRect(x: -200, y: 400, width: 284, height: 160), pointer: nil, displays: [mac]) else {
+            Issue.record("dragged past the other edge, it tucks away there")
+            return
+        }
+        #expect(other.side == .left && other.frame.size == least.frame.size, "past the other edge")
+    }
+
     /// Two fingers move the window by `dx, dy` in five steps, with the pointer at `grip` from its left edge, and lift.
     private func swiped(from start: CGRect? = nil, dx: CGFloat, dy: CGFloat = 0, grip: CGFloat = 320, flicked: Bool = false,
                         on displays: [Display]? = nil) -> PictureInPictureTuck? {

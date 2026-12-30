@@ -2509,7 +2509,7 @@ final class MCPPage {
               if (matches.length !== 1) return false;
               \(MCPInput.pointerChecks)
               const target = matches[0];
-              return !disabled(target) && visible(target) && hitPoint(target)?.covered === false;
+              return !disabled(target) && (visible(target) || clearField(target)) && hitPoint(target)?.covered === false;
             }
             const n = document.querySelector(a.selector), state = a.state || 'visible';
             if (state === 'attached') return !!n;

@@ -164,6 +164,21 @@ struct MCPAgentAidsTests {
         #expect(MCPFieldValue.normalized(type: "date", value: "") == "")
     }
 
+    /// Meta's post scheduler set the right hour, and page_fill still reported a failure (yooness on #2939).
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2939"))
+    func aNumberFieldHoldsItsNumberHoweverThePageWritesIt() {
+        func holds(_ wanted: String, _ value: String, now: String? = nil, text: String? = nil) -> Bool {
+            MCPFieldValue.spinHolds(wanted, value: value, valueNow: now, valueText: text)
+        }
+        #expect(holds("9", "9") && holds("9", "09") && holds("09", "9") && holds("0", "00"))
+        #expect(holds("9", "", now: "9") && holds("09", "", now: "9"), "the text is emptied, the number is said")
+        #expect(holds("pm", "", now: "1", text: "PM"))
+        #expect(!holds("9", "10") && !holds("9", "", now: "10") && !holds("9", ""))
+        #expect(!holds("9", "10", now: "9"), "the text people see decides")
+        #expect(!holds("", "09", now: "9") && holds("", ""), "clearing it is not the same as a number left in it")
+        #expect(!holds("nine", "", now: "9") && !holds("pm", "AM", text: "PM"))
+    }
+
     @Test func rangeAcceptsOnlyFiniteHTMLDecimals() {
         for valid in ["0", "-3", "42.5", ".5", "-.5", "1e2", "1E-2", "1e+2", ".5e2", "00042", "-0", "1e-400", "1.7976931348623157e+308"] {
             #expect(MCPFieldValue.normalized(type: "range", value: valid) == valid, "expected \(valid.debugDescription) to be accepted")

@@ -371,7 +371,7 @@ extension LittleWindowController {
             let bar = LittleCard.barFrame(height: h, in: wf, inset: inset)
             let radius = max(0, (window as? LittleWindow)?.systemCornerRadius ?? LittleMetrics.cornerRadius) - inset
             let card = CommandBarCard(top: radius, bottom: bar.fills ? radius : LittleCard.barBottomRadius,
-                                      closeTrailing: LittleCard.closeTrailing - inset, dividerInset: LittleCard.dividerInset - inset)
+                                      closeTrailing: LittleCard.closeTrailing - inset, dividerInset: LittleCard.dividerInset - inset, tint: state.spaceTint(store: store))
             if commandHost.card != card { commandHost.card = card }
             commandPanel.setFrame(bar.frame, display: true)
             return

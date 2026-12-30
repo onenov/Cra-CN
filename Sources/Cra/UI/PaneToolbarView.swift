@@ -135,6 +135,7 @@ final class PaneToolbarView: NSView {
         stripes.isHidden = true
         addSubview(stripes)
         placeholderLabel.stringValue = ToolbarComposition.placeholder
+        urlButton.actions = actions
         urlButton.action = { [weak self] in self?.editURL() }
         urlButton.onCopy = { [weak self] in self?.copyURL() }
         urlButton.onSiteControls = { [weak self] in
@@ -182,7 +183,7 @@ final class PaneToolbarView: NSView {
 
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
-        if PaneBar.excludesTitlebarWindowDrag(inSplit: model.inSplit) { resetTitlebarDragMargins() }
+        if PaneBar.excludesTitlebarWindowDrag(inSplit: model.inSplit) { window?.resetTitlebarDragMargins() }
     }
 
     // Arc reveals an unfocused pane's controls while the pointer is over its bar (its
@@ -517,6 +518,9 @@ final class PaneToolbarView: NSView {
 
     // MARK: Views
 
+    /// Which pane the Close button under the pointer belongs to, before a press can change the split.
+    func paneClosed(by hit: NSView) -> UUID? { hit === buttons["close"] ? paneTabID : nil }
+
     /// Where the bar's button for `key` is on screen (its centre, top-left points), for scenario.sh's `click toolbar-button`;
     /// nil when the bar doesn't show it.
     func debugButtonPoint(_ key: String) -> NSPoint? {
@@ -573,7 +577,7 @@ final class PaneToolbarView: NSView {
         // The card under the bar takes its colour and height (Arc's developer bar is 40 pt, 32 otherwise).
         (superview as? PaneCardView)?.developerBar = m.kind == .developer ? m.fill : nil
         if PaneBar.excludesTitlebarWindowDrag(inSplit: m.inSplit) != PaneBar.excludesTitlebarWindowDrag(inSplit: old.inSplit) {
-            resetTitlebarDragMargins()
+            window?.resetTitlebarDragMargins()
         }
         hairline.isHidden = m.hairline == nil
         hairline.layer?.backgroundColor = m.hairline?.cgColor
@@ -690,11 +694,14 @@ final class PaneToolbarView: NSView {
             case .translate:
                 // Arc: `character.bubble`, filled on a translated page, "Translation Options" (#310).
                 let tab = m.tabID
-                return glyph("translate", m.translation?.translated == true ? "character.bubble.fill" : "character.bubble",
-                             help: L10n.tr("Translation Options"), width: rightBox, iconSize: 16) { bar in
+                let working = m.translation?.pending == true
+                let button = glyph("translate", m.translation?.translated == true ? "character.bubble.fill" : "character.bubble",
+                                   help: working ? L10n.tr("Translating…") : L10n.tr("Translation Options"), width: rightBox, iconSize: 16) { bar in
                     guard let tab else { return }
                     bar.actions.showTranslate(tab, bar.buttonFrameOnScreen("translate"))
                 }
+                button.pulses = working
+                return button
             case .extensions where m.kind == .developer:
                 // Arc's developer bar has its puzzle piece here, for the Extensions popover; the Site Control Center
                 // hangs from the address glyph instead (#944).
@@ -716,12 +723,18 @@ final class PaneToolbarView: NSView {
                              iconSize: m.kind == .developer ? developerIcon : (m.kind == .normal ? 15.5 : 16),
                              weight: m.kind == .normal ? .medium : .regular) { bar in
                     if options { bar.showSplitMenu(from: bar.buttons["splitOptions"]) }
-                    else { bar.actions.performAction("addSplitView") }
+                    else {
+                        (bar.window as? CraWindow)?.splitButtonClick.performed()
+                        bar.actions.performAction("addSplitView")
+                    }
                 }
             case .closePane:
                 let id = paneTabID
                 return glyph("close", "xmark", help: L10n.tr("Close this Split Pane (⌃⇧-)"), width: rightBox, iconSize: 14, weight: .medium, tint: m.closeTint) {
-                    if let id { $0.actions.closePane(id) }
+                    // The split may have gone away between the press and its release.
+                    guard let id, $0.store.splitContaining(id) != nil else { return }
+                    ($0.window as? CraWindow)?.splitButtonClick.performed()
+                    $0.actions.closePane(id)
                 }
             }
         }
@@ -1044,11 +1057,6 @@ final class PaneToolbarView: NSView {
     func titlebarDragExclusion() -> NSRect {
         PaneBar.excludesTitlebarWindowDrag(inSplit: model.inSplit) ? bounds : .zero
     }
-    private func resetTitlebarDragMargins() {
-        guard let window else { return }
-        let sel = NSSelectorFromString("_resetDragMargins")
-        if window.responds(to: sel) { window.perform(sel) }
-    }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { takesClickFromChildWindow }
     override func mouseDown(with event: NSEvent) { press.begin(event); paneMove.begin(event) }
     override func mouseDragged(with event: NSEvent) { if !dragPane(event) { press.drag(event) } }
@@ -1130,6 +1138,22 @@ final class ToolbarGlyphButton: NSView {
     private let hold = ButtonHold()
     private(set) var width: CGFloat = 26
     private let imageView = NSImageView()
+    /// Its work is going on (the page's translation, #2991): the glyph breathes until it is done. Still with Reduce Motion.
+    var pulses = false {
+        didSet {
+            guard pulses != oldValue else { return }
+            imageView.wantsLayer = true
+            guard pulses, !ReduceMotion.isOn else { imageView.layer?.removeAnimation(forKey: "pulse"); return }
+            let pulse = CABasicAnimation(keyPath: "opacity")
+            pulse.fromValue = 1
+            pulse.toValue = 0.35
+            pulse.duration = TranslateURLLine.pulseDuration
+            pulse.autoreverses = true
+            pulse.repeatAsAmbient()
+            pulse.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            imageView.layer?.add(pulse, forKey: "pulse")
+        }
+    }
     private var tip: ArcTooltipAnchorView?
     private var enabled = true
     private var contextClick = false
@@ -1572,6 +1596,7 @@ final class ToolbarGlyphButton: NSView {
 /// The URL in the middle of the bar: Arc's Copy Current URL glyph and the host (the dimmer path
 /// after it with Show Full URL; the full URL in monospace after a lock in developer mode).
 final class ToolbarURLButton: NSView, NSTextFieldDelegate {
+    weak var actions: SidebarActions?
     var action: () -> Void = {}
     /// The link glyph's own click (Copy Current URL) and the address's right-click menu.
     var onCopy: () -> Void = {}
@@ -1991,7 +2016,7 @@ final class ToolbarURLButton: NSView, NSTextFieldDelegate {
         // Edited as read: a Cyrillic host in Cyrillic (#1148); in developer mode what an edit left on the bar (#1736).
         let start = developer ? draft?.text ?? IDNDisplay.url(url) : IDNDisplay.url(url)
         editStart = start
-        let f = NSTextField(string: start)
+        let f = AddressInputField(string: start)
         f.isBordered = false
         f.drawsBackground = false
         f.focusRingType = .none
@@ -2160,6 +2185,9 @@ final class ToolbarURLButton: NSView, NSTextFieldDelegate {
             clickInWindow = event.locationInWindow
             action()
             clickInWindow = nil
+            if event.clickCount == 2, let editor = field?.currentEditor() as? NSTextView ?? actions?.addressEditor() {
+                editor.selectAddressWord(shownBy: label, at: event)
+            }
         case .site: onSiteControls()
         case .none: break
         }

@@ -75,8 +75,9 @@ public enum CrashReports {
 
     /// The report as sent: `{ "id", "header", "body" }` with only the fields above, thread
     /// registers and file paths dropped, and addresses and the home folder redacted as in
-    /// Help ▸ Export Diagnostics. Nil for a file that isn't an .ips report.
-    public static func reduce(ips: String, id: UUID, home: String) -> Data? {
+    /// Help ▸ Export Diagnostics. `craMemory` is Cra's own addition to the body (CrashMemory), when `last`
+    /// is the session that crashed. Nil for a file that isn't an .ips report.
+    public static func reduce(ips: String, id: UUID, home: String, last: CrashMemory.Session? = nil, thisLaunch: Date = .distantFuture) -> Data? {
         let lines = ips.split(separator: "\n", maxSplits: 1, omittingEmptySubsequences: false)
         guard lines.count == 2,
               let header = try? JSONSerialization.jsonObject(with: Data(lines[0].utf8)) as? [String: Any],
@@ -88,6 +89,7 @@ public enum CrashReports {
         if let images = body["usedImages"] as? [[String: Any]] {
             keptBody["usedImages"] = images.map { $0.filter { imageKeys.contains($0.key) } }
         }
+        if let memory = CrashMemory.of(crashBody: body, last: last, thisLaunch: thisLaunch) { keptBody["craMemory"] = memory.json }
         let keptHeader = header.filter { headerKeys.contains($0.key) }
         guard var data = encode(id: id, header: keptHeader, body: keptBody, home: home) else { return nil }
         if data.count > maxBytes, let threads = keptBody["threads"] as? [[String: Any]] {

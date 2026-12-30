@@ -758,7 +758,7 @@ final class HomeRowView: NSView, HomeRow {
         } else if s.url != nil, s.symbol == nil, case .history = s.kind {
             icon.image = nil
             letter.isHidden = false
-            letter.stringValue = (URL(string: s.url ?? "")?.host?.replacingOccurrences(of: "www.", with: "").first).map { String($0).uppercased() } ?? "•"
+            letter.stringValue = (URL(string: s.url ?? "")?.host.map(WebHost.withoutWWW)?.first).map { String($0).uppercased() } ?? "•"
             letter.textColor = secondary
             letter.layer?.backgroundColor = (dark ? NSColor(white: 0.97, alpha: 0.2) : NSColor(white: 0, alpha: 0.13)).cgColor
         } else {

@@ -174,10 +174,54 @@ enum TidyDownloadsServiceTests {
         try await sourceRetirement(root)
         try await sourceTabCloses(root)
         try await rejectedAnswers(root)
+        try await incognitoStaysOut(root)
         try await storeLifetime(root)
         stalledDownloadTimeLeft()
         quietRowKeepsAddress()
-        print("Tidy Downloads lifecycle/filesystem/undo: 38 cases passed")
+        try heldDownload(root)
+        print("Tidy Downloads lifecycle/filesystem/undo: 39 cases passed")
+    }
+
+    /// A held download has all its bytes, so the watchdog took a file at its path for its own, finished.
+    // promise: #3051
+    private static func heldDownload(_ root: URL) throws {
+        let clock = ManualScheduler(now: Date(timeIntervalSince1970: 1_800_000_000))
+        let history = DownloadHistory(clock: clock)
+        let file = root.appendingPathComponent("held.txt")
+        try Data("hello".utf8).write(to: file)
+        var finished: [UInt32] = []
+        let watchdog = DownloadWatchdog(history: history) { row, _, _ in
+            finished.append(row.id)
+            history.removedByChrome(id: row.id, now: clock.now)
+        }
+        func report(_ hold: DownloadHold?) {
+            history.report(id: 1, name: "held.txt", path: file.path, received: 5, total: 5, percent: 100,
+                           complete: false, cancelled: false, failed: false, hold: hold, now: clock.now)
+            watchdog.report(1, active: hold == nil)
+        }
+        report(nil)
+        precondition(history.hasRunningDownloads && history.lastEnded == nil)
+        report(.dangerous)
+        precondition(!history.hasRunningDownloads && history.lastEnded == clock.now, "a held download runs no more")
+        clock.advance(by: 60)
+        precondition(finished.isEmpty && clock.pendingCount == 0, "a held file must neither poll nor finish from disk")
+
+        CraEngineRuntime.controls = []
+        let dangerous = history.live[0]
+        history.answer(dangerous, .keep)
+        // Kept as dangerous, it is still held as insecure: the first answer doesn't count for the second question.
+        report(.insecure)
+        history.answer(dangerous, .keep)
+        history.answer(history.live[0], .discard)
+        precondition(CraEngineRuntime.controls.map(\.action) == [.keep, .discard])
+        report(nil)
+        history.answer(dangerous, .keep)
+        precondition(CraEngineRuntime.controls.count == 2, "nothing to answer once it isn't held")
+
+        precondition(history.hasRunningDownloads && finished.isEmpty)
+        clock.advance(by: 8)
+        precondition(finished == [1], "kept, it is watched as any other")
+        watchdog.tearDown()
     }
 
     private static func downloadWatchdog(_ root: URL) throws {
@@ -1142,6 +1186,19 @@ enum TidyDownloadsServiceTests {
         f.model.complete(with: "Missing.pdf")
         await task?.value
         precondition(f.moved.isEmpty && f.service.card == nil && !FileManager.default.fileExists(atPath: f.folder.appendingPathComponent("Missing.pdf").path))
+    }
+
+    /// An incognito download's page and address never reach the model, and its file keeps its name.
+    private static func incognitoStaysOut(_ root: URL) async throws {
+        let service = TidyDownloadsService(modelAvailable: { true }, generate: { _ in preconditionFailure("an incognito download was read") })
+        let store = SidebarStore(clock: ManualScheduler())
+        store.settings.tidyDownloads = true
+        let path = root.appendingPathComponent("private_123.pdf").path
+        try Data("unchanged".utf8).write(to: URL(fileURLWithPath: path))
+        let task = service.finished(1, path: path, downloadURL: "https://example.test", window: store.activeWindowID, store: store,
+                                    incognito: true, ownerEligible: { true }) { _ in preconditionFailure("an incognito download was renamed") }
+        await task?.value
+        precondition(task == nil && service.card == nil && FileManager.default.fileExists(atPath: path))
     }
 
     private static func storeLifetime(_ root: URL) async throws {

@@ -167,6 +167,45 @@ struct MCPSessionTests {
         #expect(try request(MCPSession(), "ping", id: "string-id")["id"] as? String == "string-id")
     }
 
+    @Test func batchKeepsBothScreenshotsAndTheClickOutcome() async throws {
+        let session = MCPSession()
+        _ = try initialize(session)
+        notify(session, method: "notifications/initialized")
+        let tab = UUID()
+        let steps: [[String: Any]] = [
+            ["tool": "page_click", "arguments": ["selector": "#go", "changes": false]],
+            ["tool": "page_screenshot"], ["tool": "page_screenshot", "arguments": ["fullPage": true]]
+        ]
+        let viewport = String(repeating: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", count: 8_125)
+        let fullPage = "AAAA" + viewport.dropFirst(4)
+        let batch = await MCPBatch.run(steps, on: tab, disabledTools: { [] }, canContinue: { true }) { tool, arguments in
+            if tool == "page_click" {
+                return MCPInputOutcome.adding(to: MCPProtocol.content("Clicked"), dispatched: true, observed: .completed)
+            }
+            let data = arguments["fullPage"] as? Bool == true ? fullPage : viewport
+            let image = ["type": "image", "mimeType": "image/jpeg", "data": data]
+            return ["content": [image], "isError": false]
+        }
+        let args: [String: Any] = ["tabId": tab.uuidString, "steps": steps]
+        let params: [String: Any] = ["name": "page_batch", "arguments": args]
+        let request = try JSONSerialization.data(withJSONObject: ["jsonrpc": "2.0", "id": "batch/1", "method": "tools/call", "params": params])
+        var response: Data?
+        session.receive(request, perform: { _, _, done in done(batch) }) { response = $0 }
+        let bytes = try #require(response)
+        #expect(bytes.count <= MCPProtocol.messageLimit)
+        let reply = try #require(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+        #expect(reply["id"] as? String == "batch/1")
+        let result = try #require(reply["result"] as? [String: Any])
+        let content = try #require(result["content"] as? [[String: String]])
+        let images = content.compactMap { $0["data"] }
+        #expect(images == [viewport, fullPage])
+        let structured = try #require(result["structuredContent"] as? [String: Any])
+        let rows = try #require(structured["steps"] as? [[String: Any]])
+        #expect(rows.count == steps.count)
+        let first = try #require(rows.first?["structuredContent"] as? [String: Any])
+        #expect((first["input"] as? [String: Any])?["status"] as? String == "completed")
+    }
+
     @Test func batchMetadataDoesNotCrowdOutContent() throws {
         let session = MCPSession()
         _ = try initialize(session)
