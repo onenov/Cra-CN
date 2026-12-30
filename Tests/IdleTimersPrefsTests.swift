@@ -1117,7 +1117,7 @@ enum IdleTimersPrefsTests {
         func launch(build: String, dataFolder: String? = nil) -> SoftwareUpdater {
             let updater = SoftwareUpdater()
             updater.prepareLaunchFlags(environment: dataFolder.map { ["CRA_DATA_DIR": $0] } ?? [:], defaults: d,
-                                       bundleID: "dk.kildahl.cra", version: "1.0.7", build: build)
+                                       bundleID: "browser.cra.orevx", version: "1.0.7", build: build)
             return updater
         }
         d.set("1007", forKey: note)

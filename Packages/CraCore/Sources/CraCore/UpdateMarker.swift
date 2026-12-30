@@ -8,7 +8,7 @@ import Foundation
 /// release day).
 public enum UpdateMarker {
     /// The installed Cra's bundle ID, whose defaults the note is in.
-    public static let installedBundleID = "dk.kildahl.cra"
+    public static let installedBundleID = "browser.cra.orevx"
 
     /// Whether this copy may read, write or clear the note. One on a data folder of its own (CRA_DATA_DIR: a scenario, a
     /// test copy, another session's build) leaves the installed Cra's alone; with a bundle ID of its own too
