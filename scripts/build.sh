@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds Cra.app into build/Cra.app.
-#   scripts/build.sh            release build, ad-hoc signed
+#   scripts/build.sh            release build, uses local signing when configured
 #   scripts/build.sh debug      debug build
 #   CRA_SIGN_IDENTITY="Developer ID Application: …" scripts/build.sh
 #                               distributable build (see docs/release.md)
@@ -24,6 +24,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
 CONFIG="${1:-release}"
+if [ "$CONFIG" = release ] && [ "${CRA_ENGINE_TEST:-}" != 1 ] && [ "${CRA_COVERAGE:-}" != 1 ]; then
+  source scripts/local-signing.sh
+fi
 VERSION="${CRA_VERSION:-0.0.0-dev}"
 BUILD_NUMBER="${CRA_BUILD:-$(date +%Y%m%d%H%M)}"
 

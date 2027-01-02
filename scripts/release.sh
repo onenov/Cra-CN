@@ -15,6 +15,7 @@ export CRA_VERSION="${CRA_VERSION:-0.1.0}"
 export CRA_BUILD="${CRA_BUILD:-$(date +%Y%m%d%H%M)}"
 # Release builds carry the update feed (scripts/build.sh drops it otherwise).
 export CRA_RELEASE=1
+source scripts/local-signing.sh
 IDENTITY="${CRA_SIGN_IDENTITY:--}"
 ARCHS="${CRA_ARCHS:-arm64 x86_64}"
 

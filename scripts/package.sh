@@ -8,6 +8,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 APP="${1:-build/Cra.app}"
 [ -d "$APP" ] || { echo "No app at $APP. Run scripts/build.sh first." >&2; exit 1; }
+source scripts/local-signing.sh
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")"
 IDENTITY="${CRA_SIGN_IDENTITY:--}"
 DIST="build/dist"
