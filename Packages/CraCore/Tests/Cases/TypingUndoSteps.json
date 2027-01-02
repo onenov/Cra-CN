@@ -1,0 +1,16 @@
+{"format": 1, "source": "TypingUndoSteps.swift", "functions": [
+{"id": "TypingUndoSteps.kind(from:to:)", "takes": [["before", "String"], ["after", "String"]], "gives": "TypingUndoSteps.Kind", "cases": [
+  {"name": "from the tests 1", "in": {"after":"","before":""}, "out": "replacing"},
+  {"name": "from the tests 2", "in": {"after":"github","before":"gthub"}, "out": "inserting"},
+  {"name": "from the tests 3", "in": {"after":"gi","before":"git"}, "out": "deleting"},
+  {"name": "from the tests 4", "in": {"after":"gthub","before":"github"}, "out": "deleting"},
+  {"name": "edge 1", "in": {"after":"abc","before":"about:blan"}, "out": "replacing"},
+  {"name": "edge 2", "in": {"after":"githubabc","before":"gitlab"}, "out": "replacing"},
+  {"name": "edge 3", "in": {"after":"mailto:a@example.com","before":"*.example.com"}, "out": "replacing"},
+  {"name": "edge 4", "in": {"after":"https://arc.net/ gitlub","before":"gthubgithub"}, "out": "replacing"},
+  {"name": "edge 5", "in": {"after":"gthub","before":"https://user:pw@example.com:8443/a%20b"}, "out": "replacing"},
+  {"name": "from the tests 5", "in": {"after":"a","before":""}, "out": "inserting"},
+  {"name": "from the tests 6", "in": {"after":"github","before":"hub"}, "out": "inserting"},
+  {"name": "from the tests 7", "in": {"after":"g","before":"https://arc.net/"}, "out": "replacing"}
+]}
+]}

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Desktop apps (1Password, Bitwarden, AdGuard, Proton Pass, StopTheMadness Pro, Free Download Manager, Enpass, D.Launcher 2) whose browser extension reaches them through a native messaging host,
+/// Desktop apps (1Password, Bitwarden, AdGuard, Proton Pass, StopTheMadness Pro, Free Download Manager, Enpass, D.Launcher 2, Strongbox) whose browser extension reaches them through a native messaging host,
 /// and that install the host's manifest only into the browsers they know, never into Cra's profile. Cra links other browsers' manifests only for
 /// the browsers the person imported from (reading Chrome's folder unasked set off macOS's "Data Access Blocked",
 /// #757), so someone who never imported had no 1Password connection: the extension found no host and fell back to
@@ -20,6 +20,11 @@ public enum KnownNativeHosts {
         public var needsLocalAgents = false
 
         public var fileName: String { name + ".json" }
+
+        /// The helper at `path` inside an app that runs from either Applications folder. The person's own comes first: it is
+        /// where an app goes without admin rights, and the copy in /Applications can then be an old one nobody can update,
+        /// whose helper doesn't reach the running app (#3142).
+        static func inEitherApplications(_ path: String) -> [String] { ["~/Applications/" + path, "/Applications/" + path] }
 
         /// `paths`, a `~/` one in `home`.
         func helperPaths(home: String) -> [String] {
@@ -52,7 +57,7 @@ public enum KnownNativeHosts {
     /// "Unlock with biometrics" stays off (#918, #920).
     public static let bitwarden = Host(
         name: "com.8bit.bitwarden", description: "Bitwarden desktop <-> browser bridge",
-        paths: ["/Applications/Bitwarden.app/Contents/MacOS/desktop_proxy"],
+        paths: Host.inEitherApplications("Bitwarden.app/Contents/MacOS/desktop_proxy"),
         allowedOrigins: [
             "chrome-extension://nngceckbapebfimnlniiiahkandclblb/", "chrome-extension://hccnnhgbibccigepcmlgppchkpfdophk/",
             "chrome-extension://jbkfoedolllekgbhcbcoahefnbanhhlh/", "chrome-extension://ccnckbpmaceehanjmeomladnmlffdjgn/",
@@ -76,7 +81,7 @@ public enum KnownNativeHosts {
     /// own list, so the extension said the desktop app wasn't installed and "Unlock with biometrics" never appeared (#1285).
     public static let protonPass = Host(
         name: "me.proton.pass.nm", description: "Proton Pass host for native messaging with the desktop app",
-        paths: ["/Applications/Proton Pass.app/Contents/Helpers/proton_pass_nm_host.app/Contents/MacOS/proton_pass_nm_host"],
+        paths: Host.inEitherApplications("Proton Pass.app/Contents/Helpers/proton_pass_nm_host.app/Contents/MacOS/proton_pass_nm_host"),
         allowedOrigins: [
             "chrome-extension://ghmbeldphafepmbegfdlkpapadhbakde/", "chrome-extension://hlaiofkbmjenhgeinjlmkafaipackfjh/",
             "chrome-extension://gcllgfdnfnllodcaambdaknbipemelie/",
@@ -97,7 +102,7 @@ public enum KnownNativeHosts {
     /// none, its extension couldn't reach the app and never took a download over (#1382).
     public static let freeDownloadManager = Host(
         name: "org.freedownloadmanager.fdm5.cnh", description: "Free Download Manager",
-        paths: ["/Applications/Free Download Manager.app/Contents/MacOS/wenativehost"],
+        paths: Host.inEitherApplications("Free Download Manager.app/Contents/MacOS/wenativehost"),
         allowedOrigins: ["chrome-extension://ahmpjcflkgiildlgicmcieglgoilbfdp/", "chrome-extension://mdfcjfioplkdchnhcpcobaheocanedjg/"])
 
     /// Enpass, from the manifest it writes for Chrome (10 Dec 2026): its EnpassNMHost in a bundle of its own under the app's
@@ -106,7 +111,7 @@ public enum KnownNativeHosts {
     /// access to the data" (#1473).
     public static let enpass = Host(
         name: "io.enpass.enpassnmhost", description: "Enpass Native Messaging Host",
-        paths: ["/Applications/Enpass.app/Contents/Helpers/EnpassNMHost.app/Contents/MacOS/EnpassNMHost"],
+        paths: Host.inEitherApplications("Enpass.app/Contents/Helpers/EnpassNMHost.app/Contents/MacOS/EnpassNMHost"),
         allowedOrigins: ["chrome-extension://kmcfomidfpdkfieipokbalgegidffkal/"])
 
     /// D.Launcher 2 (DITEC), which starts the D.Signer apps that sign documents on slovensko.sk, from the manifest 2.0.7.0
@@ -115,9 +120,15 @@ public enum KnownNativeHosts {
     /// Firefox.
     public static let dLauncher = Host(
         name: "sk.ditec.dbridge2.nm", description: "D.Bridge 2 native messaging host",
-        paths: ["~/Applications/D.Launcher 2.app/Contents/Applications/dBridge2Nm.app/Contents/MacOS/dBridge2Nm",
-                "/Applications/D.Launcher 2.app/Contents/Applications/dBridge2Nm.app/Contents/MacOS/dBridge2Nm"],
+        paths: Host.inEitherApplications("D.Launcher 2.app/Contents/Applications/dBridge2Nm.app/Contents/MacOS/dBridge2Nm"),
         allowedOrigins: ["chrome-extension://fngbdhimbgbonhlibfmiemipheabfdmj/", "chrome-extension://japafgjbmccagfkbllkgmnafbcoofccp/"])
+
+    /// Strongbox, from the manifest 1.65.2 writes for Chromium: its `afproxy` inside the app, and the Chrome Web Store
+    /// extension.
+    public static let strongbox = Host(
+        name: "com.markmcguill.strongbox", description: "Strongbox Browser AutoFill Extension",
+        paths: Host.inEitherApplications("Strongbox.app/Contents/MacOS/afproxy"),
+        allowedOrigins: ["chrome-extension://mnilpkfepdibngheginihjpknnopchbn/"])
 
     /// Claude Code, from the manifest it writes for Chrome, Brave, Arc, Edge, Chromium, Vivaldi and Opera (30 Nov
     /// 2026): its `chrome-native-host` script in `~/.claude/chrome`, and the Claude in Chrome extension. Without it the
@@ -135,7 +146,7 @@ public enum KnownNativeHosts {
         allowedOrigins: ["chrome-extension://mmcdeiglkbfbicdjboocmhehodogilfl/"])
 
     public static let all: [Host] = [onePassword, bitwarden, adGuard, protonPass, stopTheMadnessPro, freeDownloadManager, enpass,
-                                     dLauncher, claudeCode, prism]
+                                     dLauncher, strongbox, claudeCode, prism]
 
     /// The manifests Cra writes: each known host whose helper `exists`, unless `linked` (the file names already in
     /// Cra's NativeMessagingHosts folder: linked from a browser, or the person's own) has it, or it needs `localAgents`

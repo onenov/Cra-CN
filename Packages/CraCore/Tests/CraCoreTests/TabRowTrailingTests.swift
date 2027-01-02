@@ -18,12 +18,12 @@ struct TabRowTrailingTests {
         #expect(Self.textX + l.textWidth == l.controlX[0] - 15)
     }
 
-    /// At rest, with nothing at the row's end, the name keeps its 21 pt tail (#243: Arc's rows match
-    /// there).
-    @Test(.bug("https://github.com/crabrowser/cra/issues/243"))
-    func restingTailIsUnchanged() {
+    /// At rest, with nothing at the row's end, the name runs to 10 pt before it, as in Arc; it stopped 21 pt short
+    /// (#3116). #243 kept the 21 without measuring Arc there.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3116"), .bug("https://github.com/crabrowser/cra/issues/243"))
+    func restingNameRunsToTheRowsEnd() {
         let l = TabRowTrailing.layout(rowWidth: Self.width, textX: Self.textX, controls: [])
-        #expect(Self.textX + l.textWidth == Self.width - 21)
+        #expect(Self.textX + l.textWidth == Self.width - 10)
     }
 
     /// The unread dot and a peek badge sit centred where the close button shows, and the name stops
@@ -55,8 +55,8 @@ struct TabRowTrailingTests {
 
     /// A row at rest still shows the unread dot, a peek badge and the agent face, each in the close
     /// button's slot, and the close button only on hover. Responsive tab titles take the width of
-    /// that resting set: asked with no control at all, the model got a box 15 pt wider than the row
-    /// of an unread tab has, and its answer came back cut.
+    /// that resting set: asked with no control at all, the model got a box wider than the row
+    /// of an unread tab has (26 pt, 15 before #3116), and its answer came back cut.
     @Test func restingControlsLeaveTheNameLessThanAnEmptyRow() {
         let empty = TabRowTrailing.layout(rowWidth: Self.width, textX: Self.textX,
                                           controls: TabRowTrailing.restingControls(agentFace: nil, peekBadge: nil,
@@ -66,7 +66,7 @@ struct TabRowTrailingTests {
         let unread = TabRowTrailing.restingControls(agentFace: nil, peekBadge: nil, unreadDot: 6, slot: 24)
         #expect(unread.map(\.width) == [6] && unread[0].slot == 24)
         let dot = TabRowTrailing.layout(rowWidth: Self.width, textX: Self.textX, controls: unread)
-        #expect(dot.textWidth == empty.textWidth - 15)
+        #expect(dot.textWidth == empty.textWidth - 26)
 
         // An agent's tab with a Peek open and an unread page: three slots, the face first, as the row shows them.
         let three = TabRowTrailing.restingControls(agentFace: 20, peekBadge: 16, unreadDot: 6, slot: 24)

@@ -1,0 +1,148 @@
+{"format": 1, "source": "TabContainer.swift", "functions": [
+{"id": "ChromiumProfileFolder.holdsSiteData(_:)", "takes": [["name", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"name":""}, "out": false},
+  {"name": "from the tests 2", "in": {"name":"Default"}, "out": true},
+  {"name": "from the tests 3", "in": {"name":"Profile 1A2B"}, "out": true},
+  {"name": "from the tests 4", "in": {"name":"Container 00000001-0000-4000-8000-000000000001"}, "out": true},
+  {"name": "word Profile <id>", "in": {"name":"Profile <id>"}, "out": true}
+]},
+{"id": "ChromiumProfileFolder.isContainer(_:)", "takes": [["name", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"name":"a/b/c.txt"}, "out": false},
+  {"name": "edge 2", "in": {"name":"Container nope"}, "out": false},
+  {"name": "from the tests 1", "in": {"name":"Container 00000001-0000-4000-8000-000000000001"}, "out": true}
+]},
+{"id": "ChromiumProfileFolder.removable(_:)", "takes": [["name", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"name":""}, "out": false},
+  {"name": "from the tests 2", "in": {"name":"Profile 1A2B"}, "out": true},
+  {"name": "from the tests 3", "in": {"name":"Container 00000001-0000-4000-8000-000000000001"}, "out": true},
+  {"name": "word Profile <id>", "in": {"name":"Profile <id>"}, "out": true}
+]},
+{"id": "TabContainer read and written", "takes": [["json", "TabContainer"]], "gives": "TabContainer", "cases": [
+  {"name": "edge 1", "in": {"json":{"color":"pink","id":"00000003-0000-4000-8000-000000000003","name":"Shopping"}}, "out": {"color":"pink","id":"00000003-0000-4000-8000-000000000003","name":"Shopping"}},
+  {"name": "edge 2", "in": {"json":{"color":"pink","id":"00000005-0000-4000-8000-000000000005","name":"#FF4BDAa\nb\tc"}}, "out": {"color":"pink","id":"00000005-0000-4000-8000-000000000005","name":"#FF4BDAa\nb\tc"}},
+  {"name": "edge 3", "in": {"json":{"color":"blue","id":"00000005-0000-4000-8000-000000000005","name":"Profile ","profileID":"00000002-0000-4000-8000-000000000002"}}, "out": {"color":"blue","id":"00000005-0000-4000-8000-000000000005","name":"Profile ","profileID":"00000002-0000-4000-8000-000000000002"}},
+  {"name": "edge 4", "in": {"json":{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking","profileID":null}}, "out": {"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}},
+  {"name": "edge 5", "in": {"json":{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"<b class=\"x\">&amp;</b>","profileID":null}}, "out": {"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"<b class=\"x\">&amp;</b>"}},
+  {"name": "edge 6", "in": {"json":{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Profile "}}, "out": {"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Profile "}},
+  {"name": "edge 7", "in": {"json":{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"}}, "out": {"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"}},
+  {"name": "edge 8", "in": {"json":{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"}}, "out": {"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"}},
+  {"name": "edge 9", "in": {"json":{"color":"pink","id":"00000003-0000-4000-8000-000000000003","name":"#ff8800"}}, "out": {"color":"pink","id":"00000003-0000-4000-8000-000000000003","name":"#ff8800"}},
+  {"name": "edge 10", "in": {"json":{"color":"orange","id":"00000006-0000-4000-8000-000000000006","name":"Work"}}, "out": {"color":"orange","id":"00000006-0000-4000-8000-000000000006","name":"Work"}}
+]},
+{"id": "TabContainer.Color read and written", "takes": [["json", "TabContainer.Color"]], "gives": "TabContainer.Color", "cases": [
+  {"name": "edge 1", "in": {"json":"blue"}, "out": "blue"},
+  {"name": "edge 2", "in": {"json":"turquoise"}, "out": "turquoise"},
+  {"name": "edge 3", "in": {"json":"green"}, "out": "green"},
+  {"name": "edge 4", "in": {"json":"yellow"}, "out": "yellow"},
+  {"name": "edge 5", "in": {"json":"orange"}, "out": "orange"},
+  {"name": "edge 6", "in": {"json":"red"}, "out": "red"},
+  {"name": "edge 7", "in": {"json":"pink"}, "out": "pink"},
+  {"name": "edge 8", "in": {"json":"purple"}, "out": "purple"}
+]},
+{"id": "TabContainer.Color.hex", "takes": [["self", "TabContainer.Color"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"blue"}, "out": "#37ADFF"},
+  {"name": "edge 2", "in": {"self":"turquoise"}, "out": "#00C79A"},
+  {"name": "edge 3", "in": {"self":"red"}, "out": "#FF613D"},
+  {"name": "edge 4", "in": {"self":"pink"}, "out": "#FF4BDA"},
+  {"name": "edge 5", "in": {"self":"green"}, "out": "#51CD00"},
+  {"name": "edge 6", "in": {"self":"yellow"}, "out": "#FFCB00"},
+  {"name": "edge 7", "in": {"self":"orange"}, "out": "#FF9F00"},
+  {"name": "edge 8", "in": {"self":"purple"}, "out": "#AF51F5"}
+]},
+{"id": "TabContainer.Color.title", "takes": [["self", "TabContainer.Color"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"blue"}, "out": "Blue"},
+  {"name": "edge 2", "in": {"self":"turquoise"}, "out": "Turquoise"},
+  {"name": "edge 3", "in": {"self":"red"}, "out": "Red"},
+  {"name": "edge 4", "in": {"self":"pink"}, "out": "Pink"},
+  {"name": "edge 5", "in": {"self":"green"}, "out": "Green"},
+  {"name": "edge 6", "in": {"self":"yellow"}, "out": "Yellow"},
+  {"name": "edge 7", "in": {"self":"orange"}, "out": "Orange"},
+  {"name": "edge 8", "in": {"self":"purple"}, "out": "Purple"}
+]},
+{"id": "TabContainer.directoryName", "takes": [["self", "TabContainer"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"}}, "out": "Container 00000003-0000-4000-8000-000000000003"},
+  {"name": "edge 2", "in": {"self":{"color":"pink","id":"00000003-0000-4000-8000-000000000003","name":"Shopping","profileID":"00000005-0000-4000-8000-000000000005"}}, "out": "Container 00000003-0000-4000-8000-000000000003"},
+  {"name": "edge 3", "in": {"self":{"color":"pink","id":"00000003-0000-4000-8000-000000000003","name":"Shopping","profileID":null}}, "out": "Container 00000003-0000-4000-8000-000000000003"},
+  {"name": "edge 4", "in": {"self":{"color":"green","id":"00000001-0000-4000-8000-000000000001","name":"Banking"}}, "out": "Container 00000001-0000-4000-8000-000000000001"},
+  {"name": "edge 5", "in": {"self":{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"}}, "out": "Container 00000002-0000-4000-8000-000000000002"},
+  {"name": "edge 6", "in": {"self":{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"}}, "out": "Container 00000004-0000-4000-8000-000000000004"}
+]},
+{"id": "TabContainer.starters()", "takes": [], "gives": "[TabContainer]", "cases": [
+  {"name": "value", "out": [{"color":"blue","id":"C0A7A1E5-0000-4000-8000-000000000001","name":"Personal"},{"color":"orange","id":"C0A7A1E5-0000-4000-8000-000000000002","name":"Work"},{"color":"green","id":"C0A7A1E5-0000-4000-8000-000000000003","name":"Banking"},{"color":"pink","id":"C0A7A1E5-0000-4000-8000-000000000004","name":"Shopping"}]}
+]},
+{"id": "TabContainerRule.clearDataPage", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "chrome://settings/clearBrowserData"}
+]},
+{"id": "TabContainerRule.clearsCommandBarHistory(inContainer:)", "takes": [["container", "TabContainer?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"container":{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"}}, "out": false},
+  {"name": "from the tests 2", "in": {"container":null}, "out": true},
+  {"name": "edge 1", "in": {"container":{"color":"yellow","id":"00000002-0000-4000-8000-000000000002","name":"a\nb\tc"}}, "out": false},
+  {"name": "edge 2", "in": {"container":{"color":"purple","id":"00000006-0000-4000-8000-000000000006","name":"https://github.com/crabrowser/cra/issues/1535","profileID":"00000006-0000-4000-8000-000000000006"}}, "out": false},
+  {"name": "edge 3", "in": {"container":{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"Personal","profileID":null}}, "out": false},
+  {"name": "edge 4", "in": {"container":{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"<b class=\"x\">&amp;</b>"}}, "out": false}
+]},
+{"id": "TabContainerRule.container(of:in:incognito:)", "takes": [["id", "UUID?"], ["containers", "[TabContainer]"], ["incognito", "Bool"]], "gives": "TabContainer?", "cases": [
+  {"name": "from the tests 1", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"}],"id":"00000002-0000-4000-8000-000000000002","incognito":false}, "out": null},
+  {"name": "from the tests 2", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}],"id":null,"incognito":false}, "out": null},
+  {"name": "from the tests 3", "in": {"containers":[{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"Personal"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"},{"color":"pink","id":"00000003-0000-4000-8000-000000000003","name":"Shopping"}],"id":"00000004-0000-4000-8000-000000000004","incognito":false}, "out": null},
+  {"name": "from the tests 4", "in": {"containers":[{"color":"green","id":"00000001-0000-4000-8000-000000000001","name":"Banking"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"}],"id":"00000002-0000-4000-8000-000000000002","incognito":false}, "out": {"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"}},
+  {"name": "from the tests 5", "in": {"containers":[{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"Personal"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"},{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"},{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"}],"id":null,"incognito":false}, "out": null},
+  {"name": "edge 1", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"<b class=\"x\">&amp;</b>"}],"id":null,"incognito":true}, "out": null},
+  {"name": "edge 2", "in": {"containers":[{"color":"green","id":"00000001-0000-4000-8000-000000000001","name":"Banking","profileID":null},{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"},{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work","profileID":null}],"id":"00000008-0000-4000-8000-000000000008","incognito":true}, "out": null},
+  {"name": "edge 3", "in": {"containers":[{"color":"red","id":"00000002-0000-4000-8000-000000000002","name":"Banking"},{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"},{"color":"pink","id":"00000003-0000-4000-8000-000000000003","name":"Shopping","profileID":null},{"color":"turquoise","id":"00000008-0000-4000-8000-000000000008","name":"Con"}],"id":"00000004-0000-4000-8000-000000000004","incognito":false}, "out": null},
+  {"name": "from the tests 6", "in": {"containers":[],"id":"00000001-0000-4000-8000-000000000001","incognito":false}, "out": null},
+  {"name": "from the tests 7", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}],"id":"00000002-0000-4000-8000-000000000002","incognito":true}, "out": null}
+]},
+{"id": "TabContainerRule.forExtensionTab(extensionProfile:inUse:in:)", "takes": [["extensionProfile", "String?"], ["inUse", "(container: UUID?, profile: String)?"], ["containers", "[TabContainer]"]], "gives": "UUID?", "cases": [
+  {"name": "from the tests 1", "in": {"containers":[{"color":"green","id":"00000001-0000-4000-8000-000000000001","name":"Banking"}],"extensionProfile":"Container 00000002-0000-4000-8000-000000000002","inUse":null}, "out": null},
+  {"name": "from the tests 2", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}],"extensionProfile":"Default","inUse":null}, "out": null},
+  {"name": "from the tests 3", "in": {"containers":[{"color":"green","id":"00000001-0000-4000-8000-000000000001","name":"Banking"}],"extensionProfile":"Default","inUse":{"container":"00000002-0000-4000-8000-000000000002","profile":"Default"}}, "out": null},
+  {"name": "from the tests 4", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}],"extensionProfile":"Default","inUse":{"container":null,"profile":"Default"}}, "out": null},
+  {"name": "from the tests 5", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}],"extensionProfile":"Container 00000001-0000-4000-8000-000000000001","inUse":null}, "out": "00000001-0000-4000-8000-000000000001"},
+  {"name": "from the tests 6", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}],"extensionProfile":null,"inUse":{"container":"00000001-0000-4000-8000-000000000001","profile":"Default"}}, "out": null},
+  {"name": "from the tests 7", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}],"extensionProfile":"Profile A","inUse":{"container":"00000002-0000-4000-8000-000000000002","profile":"Profile A"}}, "out": "00000002-0000-4000-8000-000000000002"},
+  {"name": "edge 1", "in": {"containers":[{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking","profileID":"00000007-0000-4000-8000-000000000007"},{"color":"orange","id":"00000008-0000-4000-8000-000000000008","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Work"}],"extensionProfile":null,"inUse":{"container":null,"profile":"Profi"}}, "out": null},
+  {"name": "edge 2", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"pink","id":"00000007-0000-4000-8000-000000000007","name":"Shopping"},{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"a\nb\tc"}],"extensionProfile":"null","inUse":null}, "out": null},
+  {"name": "edge 3", "in": {"containers":[{"color":"blue","id":"00000005-0000-4000-8000-000000000005","name":"Personal"},{"color":"purple","id":"00000007-0000-4000-8000-000000000007","name":"Red","profileID":"00000004-0000-4000-8000-000000000004"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"DefaultProfile B"},{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"},{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"}],"extensionProfile":"-1Default","inUse":{"container":null,"profile":"#00C79A"}}, "out": null},
+  {"name": "from the tests 8", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}],"extensionProfile":"Profile B","inUse":{"container":"00000001-0000-4000-8000-000000000001","profile":"Default"}}, "out": null},
+  {"name": "from the tests 9", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}],"extensionProfile":"Container 00000001-0000-4000-8000-000000000001","inUse":{"container":null,"profile":"Default"}}, "out": "00000001-0000-4000-8000-000000000001"}
+]},
+{"id": "TabContainerRule.inherited(from:in:)", "takes": [["opener", "UUID?"], ["containers", "[TabContainer]"]], "gives": "UUID?", "cases": [
+  {"name": "from the tests 1", "in": {"containers":[{"color":"green","id":"00000001-0000-4000-8000-000000000001","name":"Banking"}],"opener":"00000002-0000-4000-8000-000000000002"}, "out": null},
+  {"name": "from the tests 2", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}],"opener":null}, "out": null},
+  {"name": "from the tests 3", "in": {"containers":[{"color":"green","id":"00000001-0000-4000-8000-000000000001","name":"Banking"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"}],"opener":"00000002-0000-4000-8000-000000000002"}, "out": "00000002-0000-4000-8000-000000000002"},
+  {"name": "edge 1", "in": {"containers":[{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"},{"color":"green","id":"00000001-0000-4000-8000-000000000001","name":"Banking"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"}],"opener":"00000001-0000-4000-8000-000000000001"}, "out": "00000001-0000-4000-8000-000000000001"},
+  {"name": "edge 2", "in": {"containers":[{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"a\nb\tc"},{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"Personal"}],"opener":"00000005-0000-4000-8000-000000000005"}, "out": null},
+  {"name": "edge 3", "in": {"containers":[{"color":"green","id":"00000001-0000-4000-8000-000000000001","name":"Banking"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}],"opener":"00000003-0000-4000-8000-000000000003"}, "out": null},
+  {"name": "edge 4", "in": {"containers":[{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"Personal"},{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":" Work "},{"color":"green","id":"00000001-0000-4000-8000-000000000001","name":"Banking"},{"color":"yellow","id":"00000006-0000-4000-8000-000000000006","name":" Work ","profileID":"00000006-0000-4000-8000-000000000006"}],"opener":null}, "out": null},
+  {"name": "edge 5", "in": {"containers":[{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"},{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"https://github.com/crabrowser/cra/issues/1535"},{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"Personal","profileID":null},{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"}],"opener":"00000002-0000-4000-8000-000000000002"}, "out": null}
+]},
+{"id": "TabContainerRule.removing(_:from:)", "takes": [["id", "UUID"], ["containers", "[TabContainer]"]], "gives": "[TabContainer]", "cases": [
+  {"name": "from the tests 1", "in": {"containers":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking"}],"id":"00000002-0000-4000-8000-000000000002"}, "out": [{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"}]},
+  {"name": "from the tests 2", "in": {"containers":[{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"Personal"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"},{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"},{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"}],"id":"00000002-0000-4000-8000-000000000002"}, "out": [{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"Personal"},{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"},{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"}]},
+  {"name": "edge 1", "in": {"containers":[{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking","profileID":"00000006-0000-4000-8000-000000000006"}],"id":"00000004-0000-4000-8000-000000000004"}, "out": [{"color":"green","id":"00000002-0000-4000-8000-000000000002","name":"Banking","profileID":"00000006-0000-4000-8000-000000000006"}]},
+  {"name": "edge 2", "in": {"containers":[{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping","profileID":"00000002-0000-4000-8000-000000000002"},{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"}],"id":"00000002-0000-4000-8000-000000000002"}, "out": [{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping","profileID":"00000002-0000-4000-8000-000000000002"},{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"}]},
+  {"name": "edge 3", "in": {"containers":[{"color":"purple","id":"00000001-0000-4000-8000-000000000001","name":"💼"}],"id":"00000001-0000-4000-8000-000000000001"}, "out": []},
+  {"name": "edge 4", "in": {"containers":[{"color":"green","id":"00000008-0000-4000-8000-000000000008","name":"Banking"},{"color":"purple","id":"00000001-0000-4000-8000-000000000001","name":"Banking"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work","profileID":null}],"id":"00000008-0000-4000-8000-000000000008"}, "out": [{"color":"purple","id":"00000001-0000-4000-8000-000000000001","name":"Banking"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"}]},
+  {"name": "edge 5", "in": {"containers":[{"color":"green","id":"00000008-0000-4000-8000-000000000008","name":"Banking","profileID":null},{"color":"purple","id":"00000001-0000-4000-8000-000000000001","name":"Banking"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work","profileID":null}],"id":"00000008-0000-4000-8000-000000000008"}, "out": [{"color":"purple","id":"00000001-0000-4000-8000-000000000001","name":"Banking"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"}]}
+]},
+{"id": "TabContainerRule.shown(saved:)", "takes": [["saved", "[TabContainer]?"]], "gives": "[TabContainer]", "cases": [
+  {"name": "from the tests 1", "in": {"saved":null}, "out": [{"color":"blue","id":"C0A7A1E5-0000-4000-8000-000000000001","name":"Personal"},{"color":"orange","id":"C0A7A1E5-0000-4000-8000-000000000002","name":"Work"},{"color":"green","id":"C0A7A1E5-0000-4000-8000-000000000003","name":"Banking"},{"color":"pink","id":"C0A7A1E5-0000-4000-8000-000000000004","name":"Shopping"}]},
+  {"name": "from the tests 2", "in": {"saved":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"}]}, "out": [{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"}]},
+  {"name": "edge 1", "in": {"saved":[{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"},{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"},{"color":"turquoise","id":"00000004-0000-4000-8000-000000000004","name":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","profileID":"00000001-0000-4000-8000-000000000001"}]}, "out": [{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"},{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"},{"color":"turquoise","id":"00000004-0000-4000-8000-000000000004","name":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","profileID":"00000001-0000-4000-8000-000000000001"}]},
+  {"name": "edge 2", "in": {"saved":[{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"},{"color":"pink","id":"00000008-0000-4000-8000-000000000008","name":"1","profileID":"00000005-0000-4000-8000-000000000005"}]}, "out": [{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"},{"color":"pink","id":"00000008-0000-4000-8000-000000000008","name":"1","profileID":"00000005-0000-4000-8000-000000000005"}]},
+  {"name": "edge 3", "in": {"saved":[{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"},{"color":"orange","id":"00000004-0000-4000-8000-000000000004","name":"Container"},{"color":"red","id":"00000004-0000-4000-8000-000000000004","name":"a\nb\tc","profileID":"00000005-0000-4000-8000-000000000005"},{"color":"green","id":"00000004-0000-4000-8000-000000000004","name":" javascript:alert(1) ","profileID":"00000006-0000-4000-8000-000000000006"}]}, "out": [{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"},{"color":"orange","id":"00000004-0000-4000-8000-000000000004","name":"Container"},{"color":"red","id":"00000004-0000-4000-8000-000000000004","name":"a\nb\tc","profileID":"00000005-0000-4000-8000-000000000005"},{"color":"green","id":"00000004-0000-4000-8000-000000000004","name":" javascript:alert(1) ","profileID":"00000006-0000-4000-8000-000000000006"}]},
+  {"name": "edge 4", "in": {"saved":[{"color":"turquoise","id":"00000003-0000-4000-8000-000000000003","name":"<b class=\"x\">&amp;</b>"}]}, "out": [{"color":"turquoise","id":"00000003-0000-4000-8000-000000000003","name":"<b class=\"x\">&amp;</b>"}]},
+  {"name": "from the tests 3", "in": {"saved":[]}, "out": []}
+]},
+{"id": "TabContainerRule.stored(_:changed:)", "takes": [["list", "[TabContainer]"], ["changed", "Bool"]], "gives": "[TabContainer]?", "cases": [
+  {"name": "from the tests 1", "in": {"changed":true,"list":[{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"Personal"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"},{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"},{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"}]}, "out": [{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"Personal"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"},{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"},{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"}]},
+  {"name": "from the tests 2", "in": {"changed":false,"list":[{"color":"blue","id":"00000001-0000-4000-8000-000000000001","name":"Personal"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"},{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking"},{"color":"pink","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"}]}, "out": null},
+  {"name": "edge 1", "in": {"changed":false,"list":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"Work"}]}, "out": null},
+  {"name": "edge 2", "in": {"changed":true,"list":[{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"https://github.com/crabrowser/cra/issues/1535"},{"color":"purple","id":"00000005-0000-4000-8000-000000000005","name":"https://github.com/crabrowser/cra/issues/1535","profileID":"00000005-0000-4000-8000-000000000005"}]}, "out": [{"color":"orange","id":"00000001-0000-4000-8000-000000000001","name":"https://github.com/crabrowser/cra/issues/1535"},{"color":"purple","id":"00000005-0000-4000-8000-000000000005","name":"https://github.com/crabrowser/cra/issues/1535","profileID":"00000005-0000-4000-8000-000000000005"}]},
+  {"name": "edge 3", "in": {"changed":true,"list":[{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking","profileID":"00000003-0000-4000-8000-000000000003"}]}, "out": [{"color":"green","id":"00000003-0000-4000-8000-000000000003","name":"Banking","profileID":"00000003-0000-4000-8000-000000000003"}]},
+  {"name": "edge 4", "in": {"changed":false,"list":[{"color":"purple","id":"00000004-0000-4000-8000-000000000004","name":"Shopping"},{"color":"turquoise","id":"00000005-0000-4000-8000-000000000005","name":"a\nb\tc","profileID":"00000001-0000-4000-8000-000000000001"}]}, "out": null},
+  {"name": "edge 5", "in": {"changed":true,"list":[{"color":"green","id":"00000001-0000-4000-8000-000000000001","name":"Banking","profileID":null},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"}]}, "out": [{"color":"green","id":"00000001-0000-4000-8000-000000000001","name":"Banking"},{"color":"orange","id":"00000002-0000-4000-8000-000000000002","name":"Work"}]},
+  {"name": "from the tests 3", "in": {"changed":true,"list":[]}, "out": []}
+]}
+]}

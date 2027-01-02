@@ -1,0 +1,8 @@
+{"format": 1, "source": "SpaceCardClick.swift", "functions": [
+{"id": "SpaceCardClick.action(inIconBox:onName:)", "takes": [["inIconBox", "Bool"], ["onName", "Bool"]], "gives": "SpaceCardClick?", "cases": [
+  {"name": "edge 1", "in": {"inIconBox":false,"onName":false}, "out": null},
+  {"name": "edge 2", "in": {"inIconBox":false,"onName":true}, "out": "rename"},
+  {"name": "edge 3", "in": {"inIconBox":true,"onName":false}, "out": "editIcon"},
+  {"name": "edge 4", "in": {"inIconBox":true,"onName":true}, "out": "editIcon"}
+]}
+]}

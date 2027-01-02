@@ -1,0 +1,12 @@
+{"format": 1, "source": "Perf/PerfPause.swift", "functions": [
+{"id": "PerfPause.pauses(active:onScreen:displaysAsleep:)", "takes": [["active", "Bool"], ["onScreen", "Bool"], ["displaysAsleep", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"active":false,"displaysAsleep":false,"onScreen":false}, "out": true},
+  {"name": "edge 2", "in": {"active":false,"displaysAsleep":true,"onScreen":false}, "out": true},
+  {"name": "edge 3", "in": {"active":false,"displaysAsleep":false,"onScreen":true}, "out": false},
+  {"name": "edge 4", "in": {"active":false,"displaysAsleep":true,"onScreen":true}, "out": true},
+  {"name": "edge 5", "in": {"active":true,"displaysAsleep":false,"onScreen":false}, "out": false},
+  {"name": "edge 6", "in": {"active":true,"displaysAsleep":true,"onScreen":false}, "out": true},
+  {"name": "edge 7", "in": {"active":true,"displaysAsleep":false,"onScreen":true}, "out": false},
+  {"name": "edge 8", "in": {"active":true,"displaysAsleep":true,"onScreen":true}, "out": true}
+]}
+]}

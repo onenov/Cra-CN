@@ -1,0 +1,16 @@
+# An agent's cursor on a tab someone watches: a press squishes its face and sends a ring out from the tip, and a scroll nudges
+# it the way the page goes (AgentFace; the times and curves are Tests/Motions'). agent-cursor-leaves-with-tab has the rest.
+budget rss=900 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+cra://debug?reduceMotion=off
+cra://open?url=${PAGE}?n=agent
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+# The copy is behind other apps: a shown tab counts as watched, as for a user in front of it.
+cra://debug?mcpWatched=on
+cra://debug?mcpStep=page_click&tab=n=agent
+cra://debug?mcpCursor=pressed&tab=n=agent&press=1
+expect-log mcp cursor pressed: panels=1$
+wait 1
+cra://debug?mcpCursor=scrolled&tab=n=agent&scroll=1
+expect-log mcp cursor scrolled: panels=1$
+wait 1

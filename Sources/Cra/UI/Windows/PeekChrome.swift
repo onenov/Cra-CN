@@ -538,7 +538,6 @@ final class PeekTransition {
     private let source: NSRect
     var pagePicture: CGImage?
     var swipeRequest: UUID?
-    static let easeOutCubic = CAMediaTimingFunction(controlPoints: 0.215, 0.61, 0.355, 1)
 
     /// `card`, `column` and `source` (the link, or the whole area) in `window`'s coordinates; the
     /// pictures at the window's scale.
@@ -783,12 +782,13 @@ final class PeekTransition {
     private func noteBounce(_ label: String, over duration: Double) {
         Self.bounceLabel = nil
         var widest: CGFloat = 0
-        for ms in stride(from: 200, through: Int(duration * 1000), by: 10) {
-            DispatchQueue.main.asyncAfter(deadline: .now() + Self.lead + Double(ms) / 1000) { [clip] in
-                widest = max(widest, clip.presentation()?.bounds.width ?? 0)
-            }
-        }
+        // A strict timer: ordinary ones run up to 150 ms late in a copy behind other apps, all at once, and miss the peak.
+        let timer = DispatchSource.makeTimerSource(flags: .strict, queue: .main)
+        timer.schedule(deadline: .now() + Self.lead + 0.2, repeating: .milliseconds(5), leeway: .nanoseconds(0))
+        timer.setEventHandler { [clip] in widest = max(widest, clip.presentation()?.bounds.width ?? 0) }
+        timer.resume()
         DispatchQueue.main.asyncAfter(deadline: .now() + Self.lead + duration + 0.1) { [clip, cardFrame, source] in
+            timer.cancel()
             let way = max(1, cardFrame.width - source.width)
             CraLog.note(String(format: "Cra peek bounce %@: past=%.2f%% rests=%.2f", label, 100 * (widest - cardFrame.width) / way,
                                clip.bounds.width - cardFrame.width))
@@ -805,12 +805,13 @@ final class PeekTransition {
         guard let label = Self.motionLabel else { return }
         let behind = Self.backdropTravels ? "moves" : "still"
         var narrowest = CGFloat.greatestFiniteMagnitude
-        for ms in stride(from: 0, through: Int(duration * 1000), by: 10) {
-            DispatchQueue.main.asyncAfter(deadline: .now() + Self.lead + Double(ms) / 1000) { [clip] in
-                narrowest = min(narrowest, clip.presentation()?.bounds.width ?? narrowest)
-            }
-        }
+        // Strict, as the bounce's: late, all the reads came after the card was open and said it never grew.
+        let timer = DispatchSource.makeTimerSource(flags: .strict, queue: .main)
+        timer.schedule(deadline: .now() + Self.lead, repeating: .milliseconds(5), leeway: .nanoseconds(0))
+        timer.setEventHandler { [clip] in narrowest = min(narrowest, clip.presentation()?.bounds.width ?? narrowest) }
+        timer.resume()
         DispatchQueue.main.asyncAfter(deadline: .now() + Self.lead + duration + 0.05) { [cardFrame] in
+            timer.cancel()
             CraLog.note(String(format: "Cra peek motion %@: %@ narrowest=%.2f behind=%@", label, way, narrowest / max(1, cardFrame.width), behind))
         }
     }

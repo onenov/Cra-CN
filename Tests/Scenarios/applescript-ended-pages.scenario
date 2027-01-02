@@ -1,0 +1,29 @@
+# promise: crash-applescript-javascript-recursion
+# A script that runs JavaScript in every tab ("execute every tab of window 1 javascript …"), some of whose pages have ended
+# or never started. Such a page answers inside the call, and the script was resumed right there, which ran the next step on
+# top of the one before until the stack was full and Cra quit. It now goes on once the call is over. The answers come back
+# as a list, one a tab, which ended Cra too: the dictionary promises a text, and macOS raised on an array.
+budget rss=1100 stalls50=40
+ends-a-page
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+pace 0.5
+cra://open?url=${PAGE}?n=one
+expect-log n=one HTTP
+cra://open?url=${PAGE}?n=two
+expect-log n=two HTTP
+cra://open?url=${PAGE}?n=ended
+expect-log n=ended HTTP
+cra://action/allowAppleEventsJavaScript
+cra://action/taskManager
+expect-log task manager: opened
+wait 3
+cra://debug?taskManagerEnd=Fixture
+expect-log page process ended \(
+wait 1
+cra://debug?applescript=tell%20current%20application%0Dset%20r%20to%20%C2%ABevent%20CrSuExJa%C2%BB%20every%20%C2%ABclass%20tAbB%C2%BB%20of%20%C2%ABclass%20WiND%C2%BB%201%20given%20%C2%ABclass%20JvSc%C2%BB%3A%226*7%22%0Dreturn%20%22answers%20%22%20%26%20%28count%20r%29%0Dend%20tell
+expect-log Cra applescript → answers 3$
+wait 1
+# Still here, and the next script is answered too.
+cra://debug?applescript=tell%20current%20application%20to%20%22after%20%22%20%26%20%28count%20%C2%ABclass%20tAbB%C2%BB%20of%20%C2%ABclass%20WiND%C2%BB%201%29
+expect-log Cra applescript → after 3$
+reject-log fault:

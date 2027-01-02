@@ -1,0 +1,215 @@
+diff --git a/third_party/blink/renderer/core/paint/paint_auto_dark_mode.h b/third_party/blink/renderer/core/paint/paint_auto_dark_mode.h
+--- a/third_party/blink/renderer/core/paint/paint_auto_dark_mode.h
++++ b/third_party/blink/renderer/core/paint/paint_auto_dark_mode.h
+@@ -5,6 +5,8 @@
+ #ifndef THIRD_PARTY_BLINK_RENDERER_CORE_PAINT_PAINT_AUTO_DARK_MODE_H_
+ #define THIRD_PARTY_BLINK_RENDERER_CORE_PAINT_PAINT_AUTO_DARK_MODE_H_
+ 
++#include <optional>
++
+ #include "third_party/blink/renderer/core/core_export.h"
+ #include "third_party/blink/renderer/core/css/properties/longhands.h"
+ #include "third_party/blink/renderer/core/style/computed_style.h"
+@@ -13,6 +15,7 @@
+ 
+ namespace blink {
+ 
++class LayoutObject;
+ class LocalFrame;
+ 
+ inline AutoDarkMode PaintAutoDarkMode(const ComputedStyle& style,
+@@ -27,6 +30,19 @@
+   return AutoDarkMode(role, auto_dark_mode_enabled);
+ }
+ 
++// Cra #3227: force dark lightens dark text and drawings and leaves a dark
++// background as it is, so what a page keeps out of sight in the colour of its
++// dark box showed: text, and the dots behind Cloudflare's check.
++
++// `color` when it's a background force dark leaves dark, else nothing.
++CORE_EXPORT std::optional<Color> CraDarkGround(const Color& color);
++// The nearest background at `object` or around it, when it's such a one. An
++// image or a see-through colour on the way there decides nothing.
++CORE_EXPORT std::optional<Color> CraDarkGroundBehind(
++    const LayoutObject* object);
++// Whether `color` can't be told from `ground`.
++CORE_EXPORT bool CraIsOutOfSight(const Color& color, const Color& ground);
++
+ class ImageClassifierHelper {
+   STATIC_ONLY(ImageClassifierHelper);
+ 
+diff --git a/third_party/blink/renderer/core/paint/paint_auto_dark_mode.cc b/third_party/blink/renderer/core/paint/paint_auto_dark_mode.cc
+--- a/third_party/blink/renderer/core/paint/paint_auto_dark_mode.cc
++++ b/third_party/blink/renderer/core/paint/paint_auto_dark_mode.cc
+@@ -5,7 +5,9 @@
+ #include "third_party/blink/renderer/core/paint/paint_auto_dark_mode.h"
+ 
+ #include "third_party/blink/renderer/core/frame/local_frame.h"
++#include "third_party/blink/renderer/core/layout/layout_object.h"
+ #include "third_party/blink/renderer/platform/runtime_enabled_features.h"
++#include "ui/gfx/color_utils.h"
+ #include "ui/gfx/geometry/rect.h"
+ #include "ui/gfx/geometry/rect_conversions.h"
+ 
+@@ -54,6 +56,42 @@
+ 
+ }  // namespace
+ 
++std::optional<Color> CraDarkGround(const Color& color) {
++  // Well under the brightness force dark turns a background from
++  // (kDefaultBackgroundBrightnessThreshold), so what is painted as it is on one
++  // matches it.
++  constexpr float kDarkLuminance = 0.18f;
++  if (!color.IsOpaque() || color_utils::GetRelativeLuminance4f(
++                               color.toSkColor4f()) >= kDarkLuminance) {
++    return std::nullopt;
++  }
++  return color;
++}
++
++std::optional<Color> CraDarkGroundBehind(const LayoutObject* object) {
++  for (; object; object = object->Parent()) {
++    const ComputedStyle& style = object->Style();
++    if (style.HasBackgroundImage() ||
++        style.BackgroundClip() == EFillBox::kText) {
++      return std::nullopt;
++    }
++    const Color color =
++        style.VisitedDependentColorFast(GetCSSPropertyBackgroundColor());
++    if (!color.IsFullyTransparent()) {
++      return CraDarkGround(color);
++    }
++  }
++  return std::nullopt;
++}
++
++bool CraIsOutOfSight(const Color& color, const Color& ground) {
++  // 1 is the same colour; below this nobody reads it.
++  constexpr float kOutOfSightContrast = 1.1f;
++  return color_utils::GetContrastRatio(color.toSkColor4f(),
++                                       ground.toSkColor4f()) <
++         kOutOfSightContrast;
++}
++
+ // static
+ ImageAutoDarkMode ImageClassifierHelper::GetImageAutoDarkMode(
+     LocalFrame& local_frame,
+diff --git a/third_party/blink/renderer/core/paint/text_fragment_painter.cc b/third_party/blink/renderer/core/paint/text_fragment_painter.cc
+--- a/third_party/blink/renderer/core/paint/text_fragment_painter.cc
++++ b/third_party/blink/renderer/core/paint/text_fragment_painter.cc
+@@ -741,8 +741,20 @@
+   InlinePaintContext::ScopedPaintOffset scoped_paint_offset(paint_offset,
+                                                             inline_context_);
+ 
+-  AutoDarkMode auto_dark_mode(
+-      PaintAutoDarkMode(style, DarkModeFilter::ElementRole::kForeground));
++  // Cra #3227: text in the colour of the dark box behind it is decided as the
++  // box is, so it stays out of sight. Selected text is lightened: a spoiler is
++  // read by selecting it. A drawing's text has a fill of its own, and is
++  // decided with the drawing (SVGRootPainter).
++  bool out_of_sight = false;
++  if (style.ForceDark() && !selection && !svg_inline_text &&
++      text_style.fill_color.IsOpaque()) {
++    const std::optional<Color> ground =
++        CraDarkGroundBehind(layout_object->Parent());
++    out_of_sight = ground && CraIsOutOfSight(text_style.fill_color, *ground);
++  }
++  AutoDarkMode auto_dark_mode(PaintAutoDarkMode(
++      style, out_of_sight ? DarkModeFilter::ElementRole::kBackground
++                          : DarkModeFilter::ElementRole::kForeground));
+ 
+   HighlightPainter::Case highlight_case = highlight_painter.PaintCase();
+   switch (highlight_case) {
+diff --git a/third_party/blink/renderer/core/paint/svg_root_painter.cc b/third_party/blink/renderer/core/paint/svg_root_painter.cc
+--- a/third_party/blink/renderer/core/paint/svg_root_painter.cc
++++ b/third_party/blink/renderer/core/paint/svg_root_painter.cc
+@@ -136,6 +136,48 @@
+   return dark;
+ }
+ 
++// Cra #3227: whether all the drawing paints is in the colour of the dark box
++// behind it, as the dots behind Cloudflare's check are. Lightened they showed.
++bool CraIsDrawingOutOfSight(const LayoutSVGRoot& root) {
++  const std::optional<Color> ground = CraDarkGroundBehind(&root);
++  if (!ground) {
++    return false;
++  }
++  bool paints = false;
++  const LayoutObject* object = root.FirstChild();
++  while (object) {
++    if (object->IsSVGHiddenContainer() ||
++        object->Style().Opacity() < kCraVisibleAlpha) {
++      object = object->NextInPreOrderAfterChildren(&root);
++      continue;
++    }
++    if (object->IsSVGForeignObject() || object->IsSVGImage()) {
++      return false;
++    }
++    const auto* shape = DynamicTo<LayoutSVGShape>(object);
++    const ComputedStyle& style = object->Style();
++    if (((shape && !shape->IsShapeEmpty()) || object->IsSVGInlineText()) &&
++        style.Visibility() == EVisibility::kVisible) {
++      for (const bool fill : {true, false}) {
++        const CraPaint paint = CraPaintOf(style, fill);
++        if (paint == CraPaint::kNone) {
++          continue;
++        }
++        const Longhand& property =
++            fill ? static_cast<const Longhand&>(GetCSSPropertyFill())
++                 : static_cast<const Longhand&>(GetCSSPropertyStroke());
++        if (paint != CraPaint::kDark ||
++            !CraIsOutOfSight(style.VisitedDependentColor(property), *ground)) {
++          return false;
++        }
++        paints = true;
++      }
++    }
++    object = object->NextInPreOrder(&root);
++  }
++  return paints;
++}
++
+ void CraRepaintDrawing(SVGSVGElement* svg) {
+   if (LayoutObject* object = svg ? svg->GetLayoutObject() : nullptr) {
+     object->SetSubtreeShouldDoFullPaintInvalidation();
+@@ -228,6 +270,9 @@
+     if (pause_dark_mode && CraIsDarkDrawing(layout_svg_root_)) {
+       pause_dark_mode = false;
+     }
++    if (!pause_dark_mode && CraIsDrawingOutOfSight(layout_svg_root_)) {
++      pause_dark_mode = true;
++    }
+     // Cra: a script may add the light parts later; what was painted before then
+     // is painted again, outside this paint.
+     if (layout_svg_root_.CraSetLightensDrawing(!pause_dark_mode) &&
+diff --git a/third_party/blink/renderer/core/layout/layout_box_model_object.cc b/third_party/blink/renderer/core/layout/layout_box_model_object.cc
+--- a/third_party/blink/renderer/core/layout/layout_box_model_object.cc
++++ b/third_party/blink/renderer/core/layout/layout_box_model_object.cc
+@@ -49,6 +49,7 @@
+ #include "third_party/blink/renderer/core/page/scrolling/sticky_position_scrolling_constraints.h"
+ #include "third_party/blink/renderer/core/paint/inline_paint_context.h"
+ #include "third_party/blink/renderer/core/paint/object_paint_invalidator.h"
++#include "third_party/blink/renderer/core/paint/paint_auto_dark_mode.h"
+ #include "third_party/blink/renderer/core/paint/paint_layer.h"
+ #include "third_party/blink/renderer/core/paint/paint_layer_scrollable_area.h"
+ #include "third_party/blink/renderer/core/style/computed_style_base_constants.h"
+@@ -161,6 +162,19 @@
+ 
+   LayoutObject::StyleDidChange(diff, old_style, new_style,
+                                style_change_context);
++
++  // Cra #3227: whether force dark lightens what is in the box depends on the
++  // box being dark (CraDarkGroundBehind), as a spoiler's is until it's hovered.
++  if (old_style && new_style.ForceDark()) {
++    const Color old_ground =
++        old_style->VisitedDependentColorFast(GetCSSPropertyBackgroundColor());
++    const Color new_ground =
++        new_style.VisitedDependentColorFast(GetCSSPropertyBackgroundColor());
++    if (old_ground != new_ground &&
++        (CraDarkGround(old_ground) || CraDarkGround(new_ground))) {
++      SetSubtreeShouldDoFullPaintInvalidation();
++    }
++  }
+   UpdateFromStyle();
+ 
+   // When an out-of-flow-positioned element changes its display between block

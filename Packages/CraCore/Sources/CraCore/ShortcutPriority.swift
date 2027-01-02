@@ -93,7 +93,7 @@ public enum ShortcutPriority: String, CaseIterable, Codable, Hashable, Sendable 
         "pasteAndGo",
         // ⇧⌘↑ and ⇧⌘↓: YouTube Shorts keeps every press of an arrow, whatever is held with it, and nothing opened
         // there (#2807). A page's own text field still gets them first (`pageFieldFirst`).
-        "addRightSplit", "addBottomSplit",
+        "addRightSplit", "addBottomSplit", TabReorder.up, TabReorder.down,
         // The focus moves between a split's panes while a page's field has the keys too; outside a split the page gets them.
         "focusPaneLeft", "focusPaneRight", "focusPaneUp", "focusPaneDown",
     ] + (1...9).flatMap { ["item\($0)", "space\($0)", "moveTabToSpace\($0)"] })

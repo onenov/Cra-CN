@@ -1,0 +1,14 @@
+{"format": 1, "source": "CallWindowWatch.swift", "functions": [
+{"id": "CallWindowWatch.look(at:windows:)", "takes": [["self", "CallWindowWatch"], ["ms", "Int"], ["windows", "Int"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"ms":64,"self":{},"windows":63}, "out": {"self":{"changed":{"openedAt":64}}}},
+  {"name": "edge 2", "in": {"ms":0,"self":{},"windows":11}, "out": {"self":{"changed":{"openedAt":0}}}},
+  {"name": "edge 3", "in": {"ms":150,"self":{},"windows":999}, "out": {"self":{"changed":{"openedAt":150}}}},
+  {"name": "edge 4", "in": {"ms":1000,"self":{},"windows":500}, "out": {"self":{"changed":{"openedAt":1000}}}},
+  {"name": "edge 5", "in": {"ms":-200,"self":{},"windows":250}, "out": {"self":{"changed":{"openedAt":-200}}}},
+  {"name": "edge 6", "in": {"ms":15,"self":{},"windows":199}, "out": {"self":{"changed":{"openedAt":15}}}},
+  {"name": "from the tests 1", "in": {"ms":200,"self":{"closedAt":150,"openedAt":100},"windows":0}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "CallWindowWatch.summary", "takes": [["self", "CallWindowWatch"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": "no window opened"}
+]}
+]}

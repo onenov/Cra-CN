@@ -1,0 +1,97 @@
+{"format": 1, "source": "ExtensionProfiles.swift", "functions": [
+{"id": "ExtensionProfiles read and written", "takes": [["json", "ExtensionProfiles"]], "gives": "ExtensionProfiles", "cases": [
+  {"name": "file extension-profiles.json", "in": {"json":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile B0000000-0000-0000-0000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile B0000000-0000-0000-0000-000000000002"]}}, "out": {"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile B0000000-0000-0000-0000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile B0000000-0000-0000-0000-000000000002"]}},
+  {"name": "edge 1", "in": {"json":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": {"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}
+]},
+{"id": "ExtensionProfiles.add(folder:profiles:folderExisted:)", "takes": [["self", "ExtensionProfiles"], ["folder", "String"], ["profiles", "Set<String>?"], ["folderExisted", "Bool"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"folder":"a second import adds its profiles","folderExisted":false,"profiles":null,"self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"folder":"a","folderExisted":true,"profiles":["a"],"self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"folder":",Profile 1","folderExisted":false,"profiles":["Profile 1-/","a Profile 1"],"self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": {"self":{"changed":{",Profile 1":["Profile 1-/","a Profile 1"]}}}},
+  {"name": "edge 4", "in": {"folder":"Default","folderExisted":true,"profiles":["Default","imported for every profile: the list goes","*"],"self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"folder":"*,Default|Profile 2,*","folderExisted":false,"profiles":[],"self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": {"self":{"changed":{"*,Default|Profile 2,*":[]}}}},
+  {"name": "edge 6", "in": {"folder":"Profle 1","folderExisted":false,"profiles":["..","a"],"self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": {"self":{"changed":{"Profle 1":["..","a"]}}}},
+  {"name": "from the tests 1", "in": {"folder":"a","folderExisted":false,"profiles":["Profile 1"],"self":{}}, "out": {"self":{"changed":{"a":["Profile 1"]}}}},
+  {"name": "from the tests 2", "in": {"folder":"a","folderExisted":true,"profiles":["Default"],"self":{"a":["Profile 1"]}}, "out": {"self":{"changed":{"a":["Default","Profile 1"]}}}},
+  {"name": "from the tests 3", "in": {"folder":"a","folderExisted":true,"profiles":null,"self":{"a":["Default","Profile 1"]}}, "out": {"self":{"changed":{"a":null}}}},
+  {"name": "from the tests 4", "in": {"folder":"b","folderExisted":true,"profiles":["Profile 1"],"self":{"a":["Default","Profile 1"]}}, "out": {"self":{"changed":{}}}},
+  {"name": "word |", "in": {"folder":"*,||Profile 2,*","folderExisted":false,"profiles":[],"self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": {"self":{"changed":{"*,||Profile 2,*":[]}}}}
+]},
+{"id": "ExtensionProfiles.commandLineValue(forFolders:containers:storeInstalls:)", "takes": [["self", "ExtensionProfiles"], ["names", "[String]"], ["containers", "[String]"], ["storeInstalls", "[String: Set<String>]"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"containers":["Default Default","{\"a\":1}"],"names":["own"],"self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]},"storeInstalls":{}}, "out": null},
+  {"name": "edge 2", "in": {"containers":["oneDefault","DEFAULT","*"],"names":["]}"],"self":{"c":["Profile 2"]},"storeInstalls":{"two":["*,Default|Profile 2,*","one"]}}, "out": null},
+  {"name": "edge 3", "in": {"containers":["{\"a\":1}","Default","c","bitwardenProfile 1"],"names":["a folder that loaded everywhere keeps the other profles"],"self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]},"storeInstalls":{"/":["{}","Default","DEFAULT","a.c","c","mailto:a@example.com"],"Bitwarden":["custom",".","a,","bitwarden","no switch when every folder loads everywhere.an empty list loads nowhere","Profile "]}}, "out": null},
+  {"name": "edge 4", "in": {"containers":["Directorybasename","one*","one*"],"names":["_0","https://user:pw@example.com:8443/a%20b"],"self":{},"storeInstalls":{"Directorybasename":["[1,2]","about:blank","*","no switch when every folder loads everywhere"],"an empty list loads nowhere":["Defau"]}}, "out": null},
+  {"name": "edge 5", "in": {"containers":[],"names":[],"self":{},"storeInstalls":{}}, "out": null},
+  {"name": "edge 6", "in": {"containers":["an empty list loads nowhereDefault"],"names":["*,Default|Profile 2,*.a"],"self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]},"storeInstalls":{}}, "out": null},
+  {"name": "edge 7", "in": {"containers":[],"names":["*,Default|Profile 2,*.a"],"self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]},"storeInstalls":{}}, "out": null},
+  {"name": "edge 8", "in": {"containers":["Profile 1"],"names":["Profile 1","op","","my-extensi"],"self":{"a":["Default","Profile 1"]},"storeInstalls":{"_0":["Default","_0","Defaul"],"a":["c]}","https://www.example.com/path/page.html?q=1&b=two#part","cmd+shift+t","Default"],"one/*":["/","a","*,Default|Profile 2,*","loads nowhere: the folder can go"]}}, "out": null},
+  {"name": "edge 9", "in": {"containers":["https://github.com/crabrowser/cra/issues/131","{}.a","a*"],"names":["192.168.0.1","{\"a\":1",","],"self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]},"storeInstalls":{"http://localhost:3000":[],"{}.a":["_0"]}}, "out": null}
+]},
+{"id": "ExtensionProfiles.loads(folder:inProfile:)", "takes": [["self", "ExtensionProfiles"], ["folder", "String"], ["profile", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"folder":"some-folder","profile":"Profile 9","self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": true},
+  {"name": "from the tests 2", "in": {"folder":"aeblfdkhhhdcdjpifhhbdiojplfjncoa","profile":"Default","self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": false},
+  {"name": "from the tests 3", "in": {"folder":"a","profile":"Default","self":{"a":["Profile 1"]}}, "out": false},
+  {"name": "from the tests 4", "in": {"folder":"b","profile":"Default","self":{"a":["Profile 1"]}}, "out": true},
+  {"name": "from the tests 5", "in": {"folder":"a","profile":"Profile 1","self":{"a":["Profile 1"]}}, "out": true},
+  {"name": "from the tests 6", "in": {"folder":"bcjindcccaagfpapjjmafapmmgkkhgoa","profile":"Default","self":{}}, "out": true}
+]},
+{"id": "ExtensionProfiles.profiles(ofFolder:)", "takes": [["self", "ExtensionProfiles"], ["folder", "String"]], "gives": "Set<String>?", "cases": [
+  {"name": "from the tests 1", "in": {"folder":"some-folder","self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": null},
+  {"name": "from the tests 2", "in": {"folder":"aeblfdkhhhdcdjpifhhbdiojplfjncoa","self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": ["Profile 00000001-0000-4000-8000-000000000001"]},
+  {"name": "from the tests 3", "in": {"folder":"a","self":{}}, "out": null},
+  {"name": "from the tests 4", "in": {"folder":"a","self":{"a":["Profile 1"]}}, "out": ["Profile 1"]},
+  {"name": "from the tests 5", "in": {"folder":"b","self":{"a":["Profile 1"]}}, "out": null},
+  {"name": "from the tests 6", "in": {"folder":"b","self":{"a":["Default","Profile 1"]}}, "out": null}
+]},
+{"id": "ExtensionProfiles.remove(folder:)", "takes": [["self", "ExtensionProfiles"], ["folder", "String"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"folder":"no switch when every folder loads everywhere","self":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":["Profile 00000001-0000-4000-8000-000000000001"],"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":["Default","Profile 00000002-0000-4000-8000-000000000002"]}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"folder":"c","self":{"c":["Profile 2"]}}, "out": {"self":{"changed":{"c":null}}}}
+]},
+{"id": "ImportProfileMap.arcProfileFolder(_:)", "takes": [["profile", "(Any)?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"profile":true}, "out": null},
+  {"name": "edge 2", "in": {"profile":{"..":"Pofile ","_0":"}}}","directoryBasename":" : { "}}, "out": null},
+  {"name": "edge 3", "in": {"profile":[1,{"Default":"}}}-#FFF","directoryBasename":true},false]}, "out": null},
+  {"name": "edge 4", "in": {"profile":{"custom":[true,1,": {"],"directoryBasename":{"Default":3},"type":{"..":1}}}, "out": null},
+  {"name": "edge 5", "in": {"profile":[9]}, "out": null},
+  {"name": "edge 6", "in": {"profile":null}, "out": null},
+  {"name": "edge 7", "in": {"profile":24.01}, "out": null},
+  {"name": "edge 8", "in": {"profile":{"url":7}}, "out": null},
+  {"name": "edge 9", "in": {"profile":[[2,"true"]]}, "out": null},
+  {"name": "from the tests 1", "in": {"profile":{"default":true}}, "out": null},
+  {"name": "from the tests 2", "in": {"profile":{"custom":{"_0":{"directoryBasename":"Profile 2","machineID":"m"}}}}, "out": "Profile 2"}
+]},
+{"id": "ImportProfileMap.bindsProfiles", "takes": [["self", "ImportProfileMap"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"folders":{"Default":"Default","Profile 2":"Profile X"}}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"folders":{"Profile 3":"Default"}}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"folders":{"*":"Default","DefaultDefault":"_0","cmd+shift+t":"Profile "}}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"folders":{"*":"Default",",":"|","Default Default":"Default"}}}, "out": true},
+  {"name": "edge 5", "in": {"self":{"folders":{"*":"Default",",":"Default","Default Default":"Default"}}}, "out": false}
+]},
+{"id": "ImportProfileMap.craFolder(forSource:)", "takes": [["self", "ImportProfileMap"], ["source", "String?"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"folders":{}},"source":"Default"}, "out": "Default"},
+  {"name": "from the tests 2", "in": {"self":{"folders":{"Profile 3":"Default"}},"source":"Default"}, "out": "Default"},
+  {"name": "from the tests 3", "in": {"self":{"folders":{"Default":"Default","Profile 2":"Profile X"}},"source":"Default"}, "out": "Default"},
+  {"name": "edge 1", "in": {"self":{"folders":{"Profile ":"Profile 2","Profile 7":"directoryBasename"}},"source":null}, "out": "Default"},
+  {"name": "edge 2", "in": {"self":{"folders":{"/":"Profile 7","PROFILE 2":"  spaced  out ","Profile 2":"Profile B"}},"source":"Profile B"}, "out": "Default"},
+  {"name": "from the tests 4", "in": {"self":{"folders":{"Default":"Default","Profile 2":"Profile X"}},"source":"Profile 2"}, "out": "Profile X"},
+  {"name": "from the tests 5", "in": {"self":{"folders":{"Default":"Default","Profile 2":"Profile W"}},"source":"Profile 2"}, "out": "Profile W"},
+  {"name": "from the tests 6", "in": {"self":{"folders":{"Profile 2":"Profile A","Profile 7":"Profile B"}},"source":"Profile 2"}, "out": "Profile A"},
+  {"name": "from the tests 7", "in": {"self":{"folders":{"Profile 2":"Profile A","Profile 7":"Profile B"}},"source":"Profile 7"}, "out": "Profile B"}
+]},
+{"id": "ImportProfileMap.extensionProfiles(sources:allFolders:keepUnmapped:)", "takes": [["self", "ImportProfileMap"], ["sources", "Set<String>"], ["allFolders", "Set<String>"], ["keepUnmapped", "Bool"]], "gives": "Set<String>?", "cases": [
+  {"name": "edge 1", "in": {"allFolders":["Profile 7","DefaultProfile Mine"],"keepUnmapped":true,"self":{"folders":{"Defa":"Profile A","DefaultProfile Mine":"Profile A"}},"sources":["DEFAULT"]}, "out": null},
+  {"name": "edge 2", "in": {"allFolders":["a-Profile 5","ABOUT:BLANK","-1","Profile WDefault","Profile 5","cProfile 3"],"keepUnmapped":false,"self":{"folders":{"Default":"_0Default"}},"sources":["A","Default"]}, "out": ["Default","_0Default"]},
+  {"name": "edge 3", "in": {"allFolders":["DEFAULT","in every profile: loads everywhere, as before/_0","A","Default-an import that bound no profiles changes nothing"],"keepUnmapped":false,"self":{"folders":{"DEFAULT":"👩‍👩‍👧🇩🇰"}},"sources":["github.com/a/b","Default","👩‍👩‍👧🇩🇰","a","Profile 2"]}, "out": ["Default"]},
+  {"name": "edge 4", "in": {"allFolders":[","," Default ","||ads.example.com^","Profile 2","a/../../etc"],"keepUnmapped":true,"self":{"folders":{"a profile no imported space uses goes to Default":"a/../../etc"}},"sources":["Hello World","DEFAULT","Default"]}, "out": [" Default ",",","Default","Profile 2","||ads.example.com^"]},
+  {"name": "edge 5", "in": {"allFolders":["*Default"],"keepUnmapped":true,"self":{"folders":{"Default":"Default","Profile 2":"Profile X"}},"sources":["_0","*Default","[1,2]","Profile A","_0Default",".."]}, "out": null},
+  {"name": "edge 6", "in": {"allFolders":["3.5"],"keepUnmapped":false,"self":{"folders":{"Profile 3":"Default"}},"sources":["Profil","c","_0"]}, "out": null},
+  {"name": "edge 7", "in": {"allFolders":[],"keepUnmapped":true,"self":{"folders":{}},"sources":["-1"]}, "out": null},
+  {"name": "edge 8", "in": {"allFolders":["Profile MineProfile A"],"keepUnmapped":false,"self":{"folders":{}},"sources":["https://user:pw@example.com:8443/a%20b"]}, "out": null},
+  {"name": "edge 9", "in": {"allFolders":["*","a\nb\tc"],"keepUnmapped":true,"self":{"folders":{"..":"*","Profile 5.Default":"*","a/b/c.txt":"{\"a\":1}"}},"sources":["Profile WProfile W","|","Default"]}, "out": ["Default","a\nb\tc"]},
+  {"name": "edge 10", "in": {"allFolders":["custom","æøå É 日本語Profile A","PROFILE 2","Defau","HTTPS://USER:PW@EXAMPLE.COM:8443/A%20B",".."],"keepUnmapped":true,"self":{"folders":{",":"👩‍👩‍👧🇩🇰","Defaul":"_0","Profile AProfile 2":"a profile no imported space uses goes to Default"}},"sources":[]}, "out": null},
+  {"name": "from the tests 1", "in": {"allFolders":["Default","Profile Mine","Profile W"],"keepUnmapped":true,"self":{"folders":{"Default":"Default","Profile 2":"Profile W"}},"sources":["Default"]}, "out": ["Default","Profile Mine"]},
+  {"name": "from the tests 2", "in": {"allFolders":["Default","Profile A","Profile B"],"keepUnmapped":false,"self":{"folders":{"Profile 2":"Profile A","Profile 7":"Profile B"}},"sources":["Profile 2"]}, "out": ["Profile A"]},
+  {"name": "from the tests 3", "in": {"allFolders":["Default","Profile Mine","Profile W"],"keepUnmapped":true,"self":{"folders":{"Default":"Default","Profile 2":"Profile W"}},"sources":["Default","Profile 2"]}, "out": null},
+  {"name": "from the tests 4", "in": {"allFolders":["Default","Profile A","Profile B"],"keepUnmapped":false,"self":{"folders":{"Profile 2":"Profile A","Profile 7":"Profile B"}},"sources":["Default","Profile 2","Profile 7"]}, "out": null}
+]}
+]}

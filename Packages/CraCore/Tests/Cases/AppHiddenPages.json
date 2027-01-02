@@ -1,0 +1,32 @@
+{"format": 1, "source": "AppHiddenPages.swift", "functions": [
+{"id": "AppHiddenPages.displaySleepState(_:)", "takes": [["onlineDisplayAsleepFlags", "[Bool]"]], "gives": "AppHiddenPages.DisplaySleepState", "cases": [
+  {"name": "from the tests 1", "in": {"onlineDisplayAsleepFlags":[]}, "out": "unknown"},
+  {"name": "from the tests 2", "in": {"onlineDisplayAsleepFlags":[true]}, "out": "asleep"},
+  {"name": "from the tests 3", "in": {"onlineDisplayAsleepFlags":[true,true]}, "out": "asleep"},
+  {"name": "from the tests 4", "in": {"onlineDisplayAsleepFlags":[false]}, "out": "awake"},
+  {"name": "edge 1", "in": {"onlineDisplayAsleepFlags":[true,false,true,true,false,false]}, "out": "awake"},
+  {"name": "edge 2", "in": {"onlineDisplayAsleepFlags":[true,true,true,true,true,true]}, "out": "asleep"}
+]},
+{"id": "AppHiddenPages.nextDisplaySleep(current:event:)", "takes": [["current", "Bool"], ["event", "AppHiddenPages.DisplaySleepEvent"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"current":true,"event":"didWake"}, "out": false},
+  {"name": "from the tests 2", "in": {"current":false,"event":{"initial":["awake"]}}, "out": false},
+  {"name": "from the tests 3", "in": {"current":true,"event":{"recheck":["awake",true]}}, "out": false},
+  {"name": "from the tests 4", "in": {"current":true,"event":"didSleep"}, "out": true},
+  {"name": "from the tests 5", "in": {"current":false,"event":{"initial":["asleep"]}}, "out": true},
+  {"name": "from the tests 6", "in": {"current":false,"event":{"initial":["unknown"]}}, "out": false},
+  {"name": "from the tests 7", "in": {"current":true,"event":{"recheck":["asleep",true]}}, "out": true},
+  {"name": "from the tests 8", "in": {"current":true,"event":{"recheck":["awake",false]}}, "out": true},
+  {"name": "from the tests 9", "in": {"current":false,"event":{"recheck":["asleep",true]}}, "out": false},
+  {"name": "from the tests 10", "in": {"current":true,"event":{"recheck":["unknown",true]}}, "out": true}
+]},
+{"id": "AppHiddenPages.viewHidden(appHidden:displaysAsleep:inOwnSpace:)", "takes": [["appHidden", "Bool"], ["displaysAsleep", "Bool"], ["inOwnSpace", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"appHidden":true,"displaysAsleep":true,"inOwnSpace":true}, "out": true},
+  {"name": "from the tests 2", "in": {"appHidden":true,"displaysAsleep":false,"inOwnSpace":true}, "out": false},
+  {"name": "from the tests 3", "in": {"appHidden":false,"displaysAsleep":true,"inOwnSpace":true}, "out": true},
+  {"name": "from the tests 4", "in": {"appHidden":true,"displaysAsleep":true,"inOwnSpace":false}, "out": true},
+  {"name": "from the tests 5", "in": {"appHidden":false,"displaysAsleep":true,"inOwnSpace":false}, "out": true},
+  {"name": "from the tests 6", "in": {"appHidden":true,"displaysAsleep":false,"inOwnSpace":false}, "out": true},
+  {"name": "from the tests 7", "in": {"appHidden":false,"displaysAsleep":false,"inOwnSpace":false}, "out": false},
+  {"name": "edge 1", "in": {"appHidden":false,"displaysAsleep":false,"inOwnSpace":true}, "out": false}
+]}
+]}

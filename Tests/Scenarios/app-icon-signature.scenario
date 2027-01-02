@@ -5,6 +5,7 @@
 # Midnight comes in through the argument domain and appIcon= picks without remembering, so the run never writes the
 # defaults the installed Cra reads. strict= is what `codesign --verify --strict` says of the app.
 # promise: #724 #1393 #1662 #1746 #2935
+requires alone every Cra started from this app takes the leftover icon off, so one starting beside it got there first (Nightly 53056514500, 1 Jan 2027)
 home
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
 arg -appIcon

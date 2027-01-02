@@ -1,0 +1,13 @@
+{"format": 1, "source": "PagelessDownload.swift", "functions": [
+{"id": "PagelessDownload.window(_:incognito:)", "takes": [["windows", "[PagelessDownload.Window]"], ["incognito", "Bool"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"incognito":true,"windows":[{"inUse":true,"incognito":true,"lists":false},{"inUse":false,"incognito":true,"lists":true},{"inUse":false,"incognito":false,"lists":false},{"inUse":false,"incognito":true,"lists":false},{"inUse":false,"incognito":false,"lists":false},{"inUse":false,"incognito":true,"lists":true}]}, "out": 1},
+  {"name": "edge 2", "in": {"incognito":false,"windows":[{"inUse":true,"incognito":false,"lists":true},{"inUse":true,"incognito":true,"lists":true}]}, "out": 0},
+  {"name": "edge 3", "in": {"incognito":true,"windows":[{"inUse":false,"incognito":true,"lists":true}]}, "out": 0},
+  {"name": "edge 4", "in": {"incognito":false,"windows":[{"inUse":true,"incognito":true,"lists":true},{"inUse":true,"incognito":true,"lists":true}]}, "out": null},
+  {"name": "edge 5", "in": {"incognito":false,"windows":[{"inUse":true,"incognito":true,"lists":true},{"inUse":false,"incognito":true,"lists":false},{"inUse":false,"incognito":true,"lists":false}]}, "out": null},
+  {"name": "edge 6", "in": {"incognito":true,"windows":[]}, "out": null},
+  {"name": "edge 7", "in": {"incognito":false,"windows":[{"inUse":true,"incognito":true,"lists":true},{"inUse":false,"incognito":true,"lists":true},{"inUse":false,"incognito":true,"lists":false},{"inUse":true,"incognito":false,"lists":true}]}, "out": 3},
+  {"name": "edge 8", "in": {"incognito":false,"windows":[{"inUse":true,"incognito":true,"lists":false}]}, "out": null},
+  {"name": "edge 9", "in": {"incognito":false,"windows":[{"inUse":true,"incognito":true,"lists":false},{"inUse":true,"incognito":true,"lists":true},{"inUse":true,"incognito":true,"lists":true}]}, "out": null}
+]}
+]}

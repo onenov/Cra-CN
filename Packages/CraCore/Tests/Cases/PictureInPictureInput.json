@@ -1,0 +1,15 @@
+{"format": 1, "source": "PictureInPictureInput.swift", "functions": [
+{"id": "PictureInPictureInput.chromiumCanBecomeKey", "takes": [], "gives": "Bool", "cases": [
+  {"name": "value", "out": false}
+]},
+{"id": "PictureInPictureInput.chromiumTakes(_:)", "takes": [["kind", "PictureInPictureInput.Kind"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"kind":"key"}, "out": false},
+  {"name": "from the tests 2", "in": {"kind":"scroll"}, "out": false},
+  {"name": "from the tests 3", "in": {"kind":"system"}, "out": true},
+  {"name": "from the tests 4", "in": {"kind":"gesture"}, "out": false},
+  {"name": "from the tests 5", "in": {"kind":"mouseMove"}, "out": false},
+  {"name": "from the tests 6", "in": {"kind":"mouseButton"}, "out": false},
+  {"name": "from the tests 7", "in": {"kind":"cursorUpdate"}, "out": false},
+  {"name": "from the tests 8", "in": {"kind":"trackingArea"}, "out": false}
+]}
+]}

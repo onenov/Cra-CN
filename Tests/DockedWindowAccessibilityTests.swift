@@ -36,6 +36,7 @@ enum DockedWindowAccessibilityTests {
         detachedWindowIsAWindowAgain(browser: browser, page: page, deep: deep)
         attachingNoWindowIsHarmless(browser: browser)
         attachThatThrowsIsCaught(browser: browser)
+        actionThatThrowsIsCaught()
         unseenWindowIsNoWindowManagersWindow()
         focusedWindowCanBePictureInPicture()
 
@@ -159,6 +160,30 @@ enum DockedWindowAccessibilityTests {
         expect(craAttachChildWindow(browser, tip, ordered: .above) == nil && tip.isVisible, "attaching it again shows it")
         DockedWindowAccessibility.debugAttachThrows(0)
         for w in [thrown, next, tip] { browser.removeChildWindow(w); w.orderOut(nil) }
+    }
+
+    // promise: crash-writing-tools-no-view
+    /// Writing Tools raised when its row was picked in a page's menu and the text was gone, and Cra quit. Cra sends that
+    /// action with the exception caught; one that doesn't throw reaches its target and answers as `sendAction` does.
+    @MainActor
+    private static func actionThatThrowsIsCaught() {
+        let target = ActionTarget()
+        var sent: ObjCBool = true
+        let thrown = craSendActionCatching(NSApp, NSApplication.self, #selector(ActionTarget.throwing(_:)), target, nil, &sent)
+        expect(thrown == "NSInvalidArgumentException: nil view provided", "a throwing action is caught and named")
+        expect(!sent.boolValue, "a throwing action wasn't sent")
+        let none = craSendActionCatching(NSApp, NSApplication.self, #selector(ActionTarget.counting(_:)), target, nil, &sent)
+        expect(none == nil && sent.boolValue && target.count == 1, "an action that doesn't throw runs once and was sent")
+        _ = craSendActionCatching(NSApp, NSApplication.self, Selector(("craNobodyAnswersThis:")), target, nil, &sent)
+        expect(!sent.boolValue, "an action its target doesn't know wasn't sent")
+    }
+
+    private final class ActionTarget: NSObject {
+        var count = 0
+        @objc func counting(_ sender: Any?) { count += 1 }
+        @objc func throwing(_ sender: Any?) {
+            NSException(name: .invalidArgumentException, reason: "nil view provided").raise()
+        }
     }
 
     // promise: #1008

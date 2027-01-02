@@ -1,0 +1,86 @@
+{"format": 1, "source": "Perf/PerfPageText.swift", "functions": [
+{"id": "PerfPageText.detail(_:)", "takes": [["s", "PerfStall"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"s":{"active":true,"at":101.7,"freeze":true,"kind":"long","marks":["swipe-begin","page-shown"],"mode":"default","ms":1200,"onScreen":true,"site":"video.example.com"}}, "out": "video.example.com · after swipe-begin → page-shown"},
+  {"name": "edge 2", "in": {"s":{"at":50,"freeze":true,"kind":"stall","marks":["Page proces"],"mode":"default","ms":300,"site":"video.example.com"}}, "out": "video.example.com · after Page proces"},
+  {"name": "edge 3", "in": {"s":{"active":true,"at":200,"freeze":false,"kind":"hang","marks":[],"mode":"tracking","ms":4000,"onScreen":false,"site":"video.example.com"}}, "out": "video.example.com"},
+  {"name": "edge 4", "in": {"s":{"active":false,"at":31,"freeze":false,"kind":"long","marks":["a/b/c.txtunresponsive","Page proc","after a → bmodal","dfault"],"mode":"runaway","ms":15.5,"onScreen":true}}, "out": "after a/b/c.txtunresponsive → Page proc → after a → bmodal → dfault"},
+  {"name": "edge 5", "in": {"s":{"active":false,"at":8.559,"freeze":true,"kind":"long","marks":["file:///Users/me/.pdf","runaway","about:blank","OTHER"],"mode":"file:///Users/me/.pdf","ms":0.01,"site":"modal"}}, "out": "modal · after file:///Users/me/.pdf → runaway → about:blank → OTHER"},
+  {"name": "edge 6", "in": {"s":{"active":true,"at":200,"freeze":true,"kind":"stall","marks":["default"," cmd+shift+t ","javascript:alert(1)Page process ","a\nb\tcdefault"],"mode":"something new","ms":0,"site":"so"}}, "out": "so · after default →  cmd+shift+t  → javascript:alert(1)Page process  → a\nb\tcdefault"},
+  {"name": "edge 7", "in": {"s":{"at":50,"freeze":true,"kind":"stall","marks":[],"mode":"default","ms":300,"onScreen":null,"site":"video.example.com"}}, "out": "video.example.com"},
+  {"name": "edge 8", "in": {"s":{"active":true,"at":200,"freeze":false,"kind":"hang","marks":[],"mode":"tracking","ms":4000,"onScreen":false,"site":null}}, "out": ""},
+  {"name": "edge 9", "in": {"s":{"active":null,"at":200,"freeze":false,"kind":"hang","marks":[],"mode":"tracking","ms":4000,"onScreen":false,"site":null}}, "out": ""},
+  {"name": "from the tests 1", "in": {"s":{"at":1,"freeze":false,"kind":"stall","marks":[],"mode":"modal","ms":1500}}, "out": ""},
+  {"name": "from the tests 2", "in": {"s":{"at":1,"freeze":false,"kind":"stall","marks":["a"],"mode":"modal","ms":1500}}, "out": "after a"},
+  {"name": "from the tests 3", "in": {"s":{"at":1,"freeze":false,"kind":"stall","marks":["a","b"],"mode":"modal","ms":1500}}, "out": "after a → b"}
+]},
+{"id": "PerfPageText.name(_:)", "takes": [["kind", "PerfProcessKind"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"kind":"browser"}, "out": "Cra"},
+  {"name": "edge 2", "in": {"kind":"renderer"}, "out": "Pages"},
+  {"name": "edge 3", "in": {"kind":"utility"}, "out": "Network, storage, audio"},
+  {"name": "edge 4", "in": {"kind":"gpu"}, "out": "GPU"},
+  {"name": "edge 5", "in": {"kind":"other"}, "out": "Other"}
+]},
+{"id": "PerfPageText.name(_:) (PerfSystemSample.Pressure) -> String", "takes": [["pressure", "PerfSystemSample.Pressure"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"pressure":"normal"}, "out": "Normal"},
+  {"name": "edge 2", "in": {"pressure":"critical"}, "out": "Critical"},
+  {"name": "edge 3", "in": {"pressure":"warning"}, "out": "Warning"},
+  {"name": "edge 4", "in": {"pressure":"unknown"}, "out": "Unknown"}
+]},
+{"id": "PerfPageText.pass(_:mode:)", "takes": [["ms", "Double"], ["mode", "String?"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"mode":"modal","ms":3100}, "out": "3.1 s (modal)"},
+  {"name": "from the tests 2", "in": {"mode":"tracking","ms":4000}, "out": "4.0 s (tracking)"},
+  {"name": "edge 1", "in": {"mode":null,"ms":3100}, "out": "3.1 s"},
+  {"name": "edge 2", "in": {"mode":"load","ms":3100}, "out": "3.1 s (load)"},
+  {"name": "edge 3", "in": {"mode":"load","ms":25.968}, "out": "26 ms (load)"},
+  {"name": "edge 4", "in": {"mode":"launch","ms":3100}, "out": "3.1 s (launch)"},
+  {"name": "edge 5", "in": {"mode":"default","ms":3100.01}, "out": "3.1 s (default)"},
+  {"name": "from the tests 3", "in": {"mode":"modal","ms":0}, "out": "0 ms (modal)"}
+]},
+{"id": "PerfPageText.temperature(_:)", "takes": [["state", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"state":"unresponsive"}, "out": "Unknown"},
+  {"name": "edge 2", "in": {"state":"critical"}, "out": "Critical"},
+  {"name": "edge 3", "in": {"state":"fair"}, "out": "Fair"},
+  {"name": "edge 4", "in": {"state":"nominal"}, "out": "Nominal"},
+  {"name": "edge 5", "in": {"state":"serious"}, "out": "Serious"}
+]},
+{"id": "PerfPageText.title(_:)", "takes": [["s", "PerfStall"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"s":{"at":50,"freeze":true,"kind":"stall","marks":[],"mode":"default","ms":300,"site":" responsive again "}}, "out": "Stall 300 ms"},
+  {"name": "edge 2", "in": {"s":{"active":true,"at":0,"freeze":true,"kind":"hang","marks":["0","Unknown"],"mode":"Freeze ","ms":100,"onScreen":false,"site":"Unknown"}}, "out": "Freeze 100 ms"},
+  {"name": "edge 3", "in": {"s":{"active":true,"at":3100,"freeze":false,"kind":"hang","marks":["launch","modal","Modal"],"mode":"Unknown","ms":16,"onScreen":false,"site":"MODAL"}}, "out": "Busy Unknown loop 16 ms"},
+  {"name": "edge 4", "in": {"s":{"active":true,"at":1500,"freeze":true,"kind":"stall","marks":["-1","tracking/[1,2]","tracking"],"mode":"responsive again","ms":63}}, "out": "Stall 63 ms"},
+  {"name": "edge 5", "in": {"s":{"active":true,"at":200,"freeze":false,"kind":"hang","marks":[],"mode":"tracking","ms":4000,"onScreen":true,"site":"video.example.com"}}, "out": "Busy tracking loop 4.0 s"},
+  {"name": "edge 6", "in": {"s":{"active":true,"at":101.7,"freeze":true,"kind":"long","marks":["swipe-begin","page-shown"],"mode":"default","ms":1200,"onScreen":true,"site":"video.example.com"}}, "out": "Freeze 1.2 s"},
+  {"name": "edge 7", "in": {"s":{"active":false,"at":3099,"freeze":true,"kind":"stall","marks":["{\"a\":1}"],"mode":"launch sub.example.co.uk","ms":10000}}, "out": "Stall 10.0 s"},
+  {"name": "edge 8", "in": {"s":{"active":true,"at":1,"freeze":false,"kind":"long","marks":[],"mode":"error ","ms":500,"onScreen":true}}, "out": "Busy error  loop 500 ms"},
+  {"name": "edge 9", "in": {"s":{"active":false,"at":14,"freeze":false,"kind":"hang","marks":[],"mode":"launch","ms":1,"site":"default"}}, "out": "Busy launch loop 1 ms"},
+  {"name": "edge 10", "in": {"s":{"at":50,"freeze":true,"kind":"stall","marks":[],"mode":"default","ms":300,"onScreen":null,"site":"video.example.com"}}, "out": "Stall 300 ms"},
+  {"name": "edge 11", "in": {"s":{"active":true,"at":0.99,"freeze":true,"kind":"stall","marks":[],"mode":"load","ms":1.99,"onScreen":false,"site":"cmd+shift+t"}}, "out": "Stall 2 ms"},
+  {"name": "from the tests 1", "in": {"s":{"at":1,"freeze":false,"kind":"stall","marks":[],"mode":"modal","ms":1500}}, "out": "Busy modal loop 1.5 s"},
+  {"name": "from the tests 2", "in": {"s":{"at":1,"freeze":false,"kind":"stall","marks":[],"mode":"other","ms":1500}}, "out": "Busy other loop 1.5 s"},
+  {"name": "from the tests 3", "in": {"s":{"at":1,"freeze":true,"kind":"hang","marks":[],"mode":"default","ms":1500}}, "out": "Freeze 1.5 s"},
+  {"name": "from the tests 4", "in": {"s":{"at":1,"freeze":false,"kind":"stall","marks":[],"mode":"launch","ms":1500}}, "out": "Busy launch loop 1.5 s"},
+  {"name": "from the tests 5", "in": {"s":{"at":1,"freeze":true,"kind":"stall","marks":[],"mode":"default","ms":1500}}, "out": "Stall 1.5 s"},
+  {"name": "from the tests 6", "in": {"s":{"at":1,"freeze":false,"kind":"stall","marks":[],"mode":"tracking","ms":1500}}, "out": "Busy tracking loop 1.5 s"}
+]},
+{"id": "PerfPageText.title(_:) (PerfEvent) -> String", "takes": [["e", "PerfEvent"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"e":{"at":1300,"detail":"runaway","kind":"runaway","site":"www.instagram.com"}}, "out": "Tab put to sleep, it used too much memory (runaway)"},
+  {"name": "edge 2", "in": {"e":{"at":101.7,"detail":"after page-shown","kind":"freeze","ms":1200,"site":" modal "}}, "out": "Load failed (after page-shown)"},
+  {"name": "edge 3", "in": {"e":{"at":310,"detail":"error -105","kind":"load"}}, "out": "Load failed (error -105)"},
+  {"name": "edge 4", "in": {"e":{"at":300,"detail":"crashed","kind":"renderer","site":"video.example.com"}}, "out": "Page process crashed"},
+  {"name": "edge 5", "in": {"e":{"at":310,"detail":"error -105","kind":"a\nb\tccommon"}}, "out": "Load failed (error -105)"},
+  {"name": "edge 6", "in": {"e":{"at":30,"detail":"a\nb\tc","kind":"crasheda,b;c","ms":30,"site":"a\nb\tc"}}, "out": "Load failed (a\nb\tc)"},
+  {"name": "edge 7", "in": {"e":{"at":1300,"detail":"8.3 GB","kind":"runaway","ms":null,"site":null}}, "out": "Tab put to sleep, it used too much memory (8.3 GB)"},
+  {"name": "edge 8", "in": {"e":{"at":300,"detail":"192.168.0.1","kind":"renderer","site":"video.example.com"}}, "out": "Page process 192.168.0.1"},
+  {"name": "edge 9", "in": {"e":{"at":1300,"detail":"8.3 GB","kind":"runaway","ms":null,"site":"www.instagram.com"}}, "out": "Tab put to sleep, it used too much memory (8.3 GB)"},
+  {"name": "edge 10", "in": {"e":{"at":101.7,"detail":"{\"a\":1}modal","kind":"freeze","ms":1200,"site":"video.example.com"}}, "out": "Load failed ({\"a\":1}modal)"},
+  {"name": "edge 11", "in": {"e":{"at":60.01,"detail":"Busy tracking loop ","kind":"chrome://settingshttps://github.com/crabrowser/cra/issues/2486","ms":36.043,"site":"error -105"}}, "out": "Load failed (Busy tracking loop )"},
+  {"name": "from the tests 1", "in": {"e":{"at":1,"detail":"-105","kind":"load"}}, "out": "Load failed (-105)"},
+  {"name": "from the tests 2", "in": {"e":{"at":1,"detail":"killed","kind":"renderer"}}, "out": "Page process killed"},
+  {"name": "from the tests 3", "in": {"e":{"at":1,"detail":"unresponsive","kind":"renderer"}}, "out": "Page process unresponsive"},
+  {"name": "from the tests 4", "in": {"e":{"at":1,"detail":"launch failed","kind":"renderer"}}, "out": "Page process launch failed"},
+  {"name": "from the tests 5", "in": {"e":{"at":1,"detail":"out of memory","kind":"renderer"}}, "out": "Page process out of memory"},
+  {"name": "from the tests 6", "in": {"e":{"at":1,"detail":"responsive again","kind":"renderer"}}, "out": "Page process responsive again"},
+  {"name": "from the tests 7", "in": {"e":{"at":1,"detail":"integrity failure","kind":"renderer"}}, "out": "Page process integrity failure"},
+  {"name": "from the tests 8", "in": {"e":{"at":1,"detail":"abnormal termination","kind":"renderer"}}, "out": "Page process abnormal termination"}
+]}
+]}

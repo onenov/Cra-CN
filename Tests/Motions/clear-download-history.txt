@@ -1,0 +1,31 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+DownloadProgressBadgeView strokeEnd 200 ms curve 0.25,0.10,0.25,1.00
+FlippedView group 810 ms: opacity 810 ms keyframes 67 linear
+FlippedView group 810 ms: position 810 ms keyframes 67 linear
+FlippedView group 810 ms: transform 810 ms keyframes 67 linear
+LibraryButtonView group 150 ms: opacity 1.00→0.00 150 ms linear
+LibraryButtonView group 150 ms: position 150 ms linear
+LibraryButtonView group 150 ms: transform.rotation.z 150 ms linear
+LibraryButtonView group 150 ms: transform.scale 150 ms linear
+LibraryGlyphView transform 250 ms keyframes 3 linear
+LibraryGlyphView transform.translation.y 400 ms keyframes 5 linear
+MainWindowController.takeBinIfHidden SwiftUI 150 ms curve 0.00,0.00,0.58,1.00
+NSView contents 250 ms curve 0.25,0.10,0.25,1.00
+NSView opacity 0.00→1.00 150 ms linear
+NSView opacity 200 ms curve 0.25,0.10,0.25,1.00
+NSView position.y 400 ms keyframes 25 linear
+NSView transform.translation.y 400 ms keyframes 5 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+SidebarLabel transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill opacity 1.00→0.00 60 ms curve 0.42,0.00,1.00,1.00
+SidebarURLPill transform.translation.x 60 ms curve 0.00,0.00,0.58,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+TabRowView position 220 ms curve 0.25,0.10,0.25,1.00

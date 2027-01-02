@@ -1,14 +1,24 @@
 import SwiftUI
 
+extension ForceClickPeek {
+    /// The value of `systemPreference` now, nil when never chosen.
+    static var system: Bool? {
+        UserDefaults.standard.object(forKey: systemPreference).map { _ in UserDefaults.standard.bool(forKey: systemPreference) }
+    }
+}
+
 /// Settings ▸ Tabs & Links ▸ Views: Arc's Links tab (Arc 1.172.2, GitHub #372) without its last card. A picture band,
 /// a line on Little Windows and the switches that open one, a rule, a line on Peek and its switches, then Split View.
 /// Air Traffic Control and the other link rows are on Behavior, where new tabs go on New tabs (Pacct's mockups, 11 Dec
 /// 2026). Every switch has a picture of what it does (Victor, 30 Nov 2026; Pictures/LinksPictures.swift).
 struct LinksPane: View {
     @Environment(SidebarStore.self) private var store
+    /// macOS's own force click setting, read again when Cra comes back from System Settings.
+    @State private var systemForceClick = ForceClickPeek.system
 
     var body: some View {
         @Bindable var store = store
+        let forceClickOff = ForceClickPeek.offNote(system: systemForceClick)
         SettingsScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 LinksHero()
@@ -64,6 +74,16 @@ struct LinksPane: View {
                         SettingsSwitchRow("Open a Peek window when clicking on links with Shift held",
                                           detail: "⇧-click opens a link in a Peek over the page.",
                                           isOn: $store.settings.peekOnShiftClick) { SettingsArt.peekOnShiftClick }
+                        SettingsCardDivider()
+                        // Not in Arc: a force click peeks, on or off apart from Shift-click (ForceClickPeek).
+                        SettingsSwitchRow("Force Touch to Peek",
+                                          detail: "Press deeper on a link to open it in a Peek over the page.",
+                                          instead: forceClickOff,
+                                          isOn: $store.settings.peekOnForceClick) { SettingsArt.peekOnForceClick }
+                            .maxReasonProbe(forceClickOff ?? "Force Touch works")
+                            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                                systemForceClick = ForceClickPeek.system
+                            }
                         SettingsCardDivider()
                         SettingsSwitchRow("Open a Peek window when clicking on links to other sites",
                                           detail: "Links to other sites from pinned tabs open in a Peek.",

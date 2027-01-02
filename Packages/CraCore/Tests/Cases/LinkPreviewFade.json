@@ -1,0 +1,36 @@
+{"format": 1, "source": "LinkPreviewFade.swift", "functions": [
+{"id": "LinkPreviewFade.fadeEnded()", "takes": [["self", "LinkPreviewFade"]], "gives": "LinkPreviewFade.Step", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"state":"hidden"}}, "out": {"result":"nothing","self":{"changed":{}}}}
+]},
+{"id": "LinkPreviewFade.fadeIn", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.12}
+]},
+{"id": "LinkPreviewFade.fadeOut", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "LinkPreviewFade.hide(at:)", "takes": [["self", "LinkPreviewFade"], ["now", "Double"]], "gives": "LinkPreviewFade.Step", "cases": [
+  {"name": "from the tests 1", "in": {"now":1,"self":{"state":"shown"}}, "out": {"result":"nothing","self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"now":0.14,"self":{"state":"fadingIn"}}, "out": {"result":"nothing","self":{"changed":{}}}}
+]},
+{"id": "LinkPreviewFade.hideDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]},
+{"id": "LinkPreviewFade.isOnScreen", "takes": [["self", "LinkPreviewFade"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": false}
+]},
+{"id": "LinkPreviewFade.opacity(at:)", "takes": [["self", "LinkPreviewFade"], ["now", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"now":1,"self":{"state":"shown"}}, "out": 0},
+  {"name": "from the tests 2", "in": {"now":1.1,"self":{"state":"shown"}}, "out": 0}
+]},
+{"id": "LinkPreviewFade.show(at:)", "takes": [["self", "LinkPreviewFade"], ["now", "Double"]], "gives": "LinkPreviewFade.Step", "cases": [
+  {"name": "from the tests 1", "in": {"now":5,"self":{"state":"shown"}}, "out": {"result":{"wait":[0.08]},"self":{"changed":{"state":"waitingToShow"}}}},
+  {"name": "from the tests 2", "in": {"now":0.2,"self":{"state":"hidden"}}, "out": {"result":{"wait":[0.08]},"self":{"changed":{"state":"waitingToShow"}}}}
+]},
+{"id": "LinkPreviewFade.showDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.08}
+]},
+{"id": "LinkPreviewFade.waitEnded(at:)", "takes": [["self", "LinkPreviewFade"], ["now", "Double"]], "gives": "LinkPreviewFade.Step", "cases": [
+  {"name": "from the tests 1", "in": {"now":5,"self":{"state":"shown"}}, "out": {"result":"nothing","self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"now":0.08,"self":{"state":"waitingToShow"}}, "out": {"result":"nothing","self":{"changed":{}}}}
+]}
+]}

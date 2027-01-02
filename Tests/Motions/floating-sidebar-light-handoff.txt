@@ -1,0 +1,32 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer colors 300 ms spring mass=1.00 stiffness=939 damping=61.3
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+FloatingSidebar.refreshAfterGroundSettles frames 210 ms
+NSView group 300 ms: filters.spaceInk.inputSaturation 300 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView group 300 ms: opacity -0.25→0.00 300 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView group 300 ms: opacity 0.25→0.00 300 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView position.x 100 ms curve 0.14,0.00,0.53,1.00
+NSView position.x 280 ms spring mass=1.00 stiffness=1134 damping=54.9
+NSView position.x 300 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView position.x 400 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+PagedGradientView colors 300 ms spring mass=1.00 stiffness=939 damping=61.3
+PagedGradientView colors 400 ms spring mass=1.00 stiffness=939 damping=61.3
+ShellView.animateSidebar frames 260 ms
+SidebarLabel transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill opacity 0.40→1.00 80 ms curve 0.00,0.00,1.00,1.00
+SidebarURLPill opacity 1.00→0.00 60 ms curve 0.42,0.00,1.00,1.00
+SidebarURLPill transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill transform.translation.x 60 ms curve 0.00,0.00,0.58,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+_TtC3CraP33_F28105A05D1C785FB2F7530C7D90356028SidebarAddressAccessoryStrip opacity 0.00→1.00 150 ms curve 0.00,0.00,0.58,1.00
+_TtC3CraP33_F28105A05D1C785FB2F7530C7D90356028SidebarAddressAccessoryStrip opacity 1.00→0.00 150 ms curve 0.00,0.00,0.58,1.00
+_TtCC3Cra14DividerRowViewP33_F63F5AF9CB0B73F37A5DE6B2FA2A5AFB11ClearButton opacity 150 ms curve 0.25,0.10,0.25,1.00

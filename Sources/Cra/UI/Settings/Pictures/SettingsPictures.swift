@@ -82,6 +82,42 @@ extension SettingsArt {
         }
     }
 
+    /// #3250: two tabs gathered under a name, with the tab on screen still loose above them.
+    static var autoTidyTabs: some View {
+        let t = ArtTint.sky
+        return ArtCanvas(tint: t) {
+            ArtSidebar(tint: t) {
+                ArtTabRow(favicon: red, title: 0.55, selected: true, height: 7)
+                ArtTabRow(favicon: yellow, title: 0.4, height: 7)
+                Capsule().fill(Color.black.opacity(0.35)).frame(width: 18, height: 2.5).padding(.leading, 3).padding(.top, 2)
+                ArtTabRow(favicon: blue, title: 0.6, height: 7)
+                ArtTabRow(favicon: green, title: 0.5, height: 7)
+            }
+            .at(18, 3)
+        }
+    }
+
+    /// Discussion #2536: a pinned folder as Arc has it, its tab one level in, and under the line a group on its card.
+    static var todayOnlyCards: some View {
+        let t = ArtTint.peach
+        return ArtCanvas(tint: t) {
+            ArtSidebar(tint: t) {
+                ArtTabRow(title: 0.5, symbol: "folder", height: 7)
+                ArtTabRow(favicon: blue, width: 41, title: 0.55, height: 7).padding(.leading, 5)
+                Rectangle().fill(Color.white.opacity(0.6)).frame(width: 46, height: 0.6)
+                VStack(alignment: .leading, spacing: 1) {
+                    ArtTabRow(favicon: green, width: 42, title: 0.5, height: 7)
+                    ArtTabRow(favicon: green, width: 42, title: 0.6, selected: true, height: 7)
+                    ArtTabRow(favicon: yellow, width: 42, title: 0.45, height: 7)
+                }
+                .padding(2)
+                .background(RoundedRectangle(cornerRadius: 3.5, style: .continuous).fill(Color.black.opacity(0.07))
+                    .overlay(RoundedRectangle(cornerRadius: 3.5, style: .continuous).stroke(Color.black.opacity(0.1), lineWidth: 0.5)))
+            }
+            .at(18, 3)
+        }
+    }
+
     /// Site icons on folders (Discord, Ady): two folders on cards, the open one on its card, each with the site icon of its
     /// first tab as in Dia, or with the switch off Arc's folder (GroupIcon).
     static func siteIconsOnFolders(_ on: Bool) -> some View {

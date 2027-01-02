@@ -1,0 +1,42 @@
+# promise: #3159
+# ⌥← and ⌥→ in an address stop at the periods of the host, as in Safari, so one part of it can be changed; they took the
+# whole host as one word. ⌥⌫ deletes one part. In the address edited in the sidebar with real keys, and in the command
+# bar with the commands those keys send.
+budget rss=850 stalls50=35
+port 48736
+arg --host-resolver-rules=MAP beta.apple.com 127.0.0.1
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"showToolbar":false,"editAddressInPlace":true,"searchSuggestions":false}
+cra://debug?windowSize=1200x800
+cra://open?url=http://beta.apple.com:48736/page.html
+expect-log loaded beta.apple.com \(HTTP 200\)
+wait 1
+
+# From the start, past "http" and "beta", then a letter there.
+cra://debug?urlFieldEdit=click
+wait 0.5
+cra://debug?key=%EF%9C%82,123,11010048
+wait 0.2
+cra://debug?key=%EF%9C%83,124,11010048
+wait 0.2
+cra://debug?key=%EF%9C%83,124,11010048
+wait 0.2
+cra://debug?key=x,7,0
+until-log cra://debug?urlFieldEdit=state url field state: editing http://betax\.apple\.com:48736/page\.html, command bar closed
+# ⌥⌫ takes that part only.
+cra://debug?key=%7F,51,524288
+until-log cra://debug?urlFieldEdit=state url field state: editing http://\.apple\.com:48736/page\.html, command bar closed
+cra://debug?urlFieldEdit=escape:x
+
+cra://commandbar
+wait 1
+cra://debug?commandBarEdit=chat.labnotes.org/some/path
+cra://debug?commandBarCommands=moveToBeginningOfLine,moveWordRight&label=first
+expect-log command bar commands first: .*field="chat\.labnotes\.org/some/path" selected=4\+0$
+cra://debug?commandBarCommands=moveWordRight&label=second
+expect-log command bar commands second: .* selected=13\+0$
+cra://debug?commandBarCommands=moveToEndOfLine,moveWordLeft,moveWordLeft,moveWordLeft&label=back
+expect-log command bar commands back: .* selected=14\+0$
+cra://debug?commandBarCommands=moveWordLeftAndModifySelection&label=select
+expect-log command bar commands select: .* selected=5\+9$
+cra://debug?commandBarCommands=moveRight,deleteWordBackward&label=delete
+expect-log command bar commands delete: .*field="chat\.org/some/path" selected=5\+0$

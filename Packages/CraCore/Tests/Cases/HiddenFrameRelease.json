@@ -1,0 +1,48 @@
+{"format": 1, "source": "HiddenFrameRelease.swift", "functions": [
+{"id": "HiddenFrameRelease.afterPageChange", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "HiddenFrameRelease.doneSteps(shown:)", "takes": [["shown", "Bool"]], "gives": "[HiddenFrameRelease.WindowStep]", "cases": [
+  {"name": "from the tests 1", "in": {"shown":true}, "out": ["detach","opaque",{"clickThrough":[false]}]},
+  {"name": "from the tests 2", "in": {"shown":false}, "out": ["orderOut","detach","opaque",{"clickThrough":[false]}]}
+]},
+{"id": "HiddenFrameRelease.drawSteps", "takes": [], "gives": "[HiddenFrameRelease.WindowStep]", "cases": [
+  {"name": "value", "out": ["transparent",{"clickThrough":[true]},"attachBelow"]}
+]},
+{"id": "HiddenFrameRelease.due(_:visible:now:evictedAfter:)", "takes": [["hidden", "[HiddenFrameRelease.Tab]"], ["visible", "Int"], ["now", "Date"], ["evictedAfter", "Double"]], "gives": "[UUID]", "cases": [
+  {"name": "edge 1", "in": {"evictedAfter":2.609,"hidden":[{"hiddenAt":"2025-12-16T12:00:00Z","id":"00000001-0000-4000-8000-000000000001"},{"hiddenAt":"2026-01-13T12:00:00Z","id":"00000004-0000-4000-8000-000000000004"}],"now":"2026-01-15T12:00:00Z","visible":0}, "out": ["00000004-0000-4000-8000-000000000004","00000001-0000-4000-8000-000000000001"]},
+  {"name": "edge 2", "in": {"evictedAfter":-1,"hidden":[{"hiddenAt":"2026-02-04T12:00:00Z","id":"00000001-0000-4000-8000-000000000001","releasedFor":null},{"hiddenAt":"2026-01-15T11:59:59Z","id":"00000006-0000-4000-8000-000000000006","releasedFor":"2026-02-04T12:00:20Z"}],"now":"2026-01-15T11:59:58Z","visible":0}, "out": ["00000006-0000-4000-8000-000000000006"]},
+  {"name": "edge 3", "in": {"evictedAfter":1,"hidden":[{"hiddenAt":"2026-01-15T12:59:59Z","id":"00000006-0000-4000-8000-000000000006","releasedFor":"2026-01-22T12:59:59Z"}],"now":"2026-01-15T11:58:59Z","visible":4}, "out": []},
+  {"name": "edge 4", "in": {"evictedAfter":0,"hidden":[],"now":"2026-01-15T11:00:00Z","visible":0}, "out": []},
+  {"name": "edge 5", "in": {"evictedAfter":12,"hidden":[{"hiddenAt":"2025-01-15T12:00:00Z","id":"00000001-0000-4000-8000-000000000001"},{"hiddenAt":"2026-01-15T11:58:59Z","id":"00000001-0000-4000-8000-000000000001"},{"hiddenAt":"1970-01-01T00:00:00Z","id":"00000001-0000-4000-8000-000000000001"}],"now":"2026-01-15T12:00:10Z","visible":-1}, "out": ["00000001-0000-4000-8000-000000000001","00000001-0000-4000-8000-000000000001","00000001-0000-4000-8000-000000000001"]},
+  {"name": "edge 6", "in": {"evictedAfter":11,"hidden":[{"hiddenAt":"2026-01-15T11:59:56Z","id":"00000007-0000-4000-8000-000000000007","releasedFor":null}],"now":"2026-01-15T12:00:04Z","visible":72}, "out": ["00000007-0000-4000-8000-000000000007"]},
+  {"name": "edge 7", "in": {"evictedAfter":0,"hidden":[{"hiddenAt":"2026-01-15T12:00:00Z","id":"00000004-0000-4000-8000-000000000004","releasedFor":"2026-01-16T12:00:00Z"},{"hiddenAt":"2026-01-15T09:00:00Z","id":"00000003-0000-4000-8000-000000000003","releasedFor":"2026-01-15T12:00:00.500Z"},{"hiddenAt":"2026-01-15T12:00:01Z","id":"00000003-0000-4000-8000-000000000003","releasedFor":null},{"hiddenAt":"2026-01-15T12:00:59Z","id":"00000006-0000-4000-8000-000000000006","releasedFor":"2026-01-15T12:59:59Z"}],"now":"2026-01-15T15:00:00Z","visible":0}, "out": ["00000006-0000-4000-8000-000000000006","00000003-0000-4000-8000-000000000003","00000004-0000-4000-8000-000000000004","00000003-0000-4000-8000-000000000003"]},
+  {"name": "edge 8", "in": {"evictedAfter":5,"hidden":[{"hiddenAt":"2026-01-15T12:00:00Z","id":"00000008-0000-4000-8000-000000000008","releasedFor":"2025-01-15T12:00:00Z"},{"hiddenAt":"2026-01-16T12:00:00Z","id":"00000008-0000-4000-8000-000000000008","releasedFor":"2026-01-15T11:52:00Z"}],"now":"2026-01-15T12:00:59Z","visible":800}, "out": ["00000008-0000-4000-8000-000000000008","00000008-0000-4000-8000-000000000008"]},
+  {"name": "edge 9", "in": {"evictedAfter":0.01,"hidden":[{"hiddenAt":"2026-01-16T12:00:00Z","id":"00000002-0000-4000-8000-000000000002","releasedFor":"2026-01-16T12:00:00Z"},{"hiddenAt":"2026-01-23T12:00:00Z","id":"00000006-0000-4000-8000-000000000006","releasedFor":"2026-01-23T12:00:00Z"}],"now":"2026-01-15T12:00:59Z","visible":0}, "out": []},
+  {"name": "edge 10", "in": {"evictedAfter":2,"hidden":[{"hiddenAt":"2026-01-15T12:00:00.500Z","id":"00000006-0000-4000-8000-000000000006","releasedFor":"2026-01-15T12:00:00.500Z"},{"hiddenAt":"2026-01-16T12:00:00Z","id":"00000008-0000-4000-8000-000000000008","releasedFor":"2026-01-16T12:00:01Z"}],"now":"2026-01-15T12:00:00.500Z","visible":9}, "out": ["00000008-0000-4000-8000-000000000008"]},
+  {"name": "from the tests 1", "in": {"evictedAfter":630,"hidden":[{"hiddenAt":"1970-01-12T13:43:40Z","id":"00000001-0000-4000-8000-000000000001","releasedFor":null},{"hiddenAt":"1970-01-12T13:35:40Z","id":"00000002-0000-4000-8000-000000000002","releasedFor":null}],"now":"1970-01-12T13:46:40Z","visible":1}, "out": ["00000002-0000-4000-8000-000000000002"]},
+  {"name": "from the tests 2", "in": {"evictedAfter":630,"hidden":[{"hiddenAt":"1970-01-12T13:26:40Z","id":"00000001-0000-4000-8000-000000000001","releasedFor":"1970-01-12T13:26:40Z"},{"hiddenAt":"1970-01-12T13:26:40Z","id":"00000002-0000-4000-8000-000000000002","releasedFor":null}],"now":"1970-01-12T13:46:40Z","visible":1}, "out": ["00000002-0000-4000-8000-000000000002"]},
+  {"name": "from the tests 3", "in": {"evictedAfter":630,"hidden":[{"hiddenAt":"1970-01-12T13:45:40Z","id":"00000001-0000-4000-8000-000000000001","releasedFor":null},{"hiddenAt":"1970-01-12T13:44:40Z","id":"00000002-0000-4000-8000-000000000002","releasedFor":null},{"hiddenAt":"1970-01-12T13:43:40Z","id":"00000003-0000-4000-8000-000000000003","releasedFor":null},{"hiddenAt":"1970-01-12T13:42:40Z","id":"00000004-0000-4000-8000-000000000004","releasedFor":null}],"now":"1970-01-12T13:46:40Z","visible":1}, "out": []}
+]},
+{"id": "HiddenFrameRelease.evictedAfter", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 630}
+]},
+{"id": "HiddenFrameRelease.pass(_:)", "takes": [["due", "[UUID]"]], "gives": "(now: [UUID], more: Bool)", "cases": [
+  {"name": "edge 1", "in": {"due":["00000005-0000-4000-8000-000000000005"]}, "out": {"more":false,"now":["00000005-0000-4000-8000-000000000005"]}},
+  {"name": "edge 2", "in": {"due":["00000001-0000-4000-8000-000000000001","00000003-0000-4000-8000-000000000003"]}, "out": {"more":false,"now":["00000001-0000-4000-8000-000000000001","00000003-0000-4000-8000-000000000003"]}},
+  {"name": "edge 3", "in": {"due":["00000003-0000-4000-8000-000000000003","00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008","00000003-0000-4000-8000-000000000003"]}, "out": {"more":false,"now":["00000003-0000-4000-8000-000000000003","00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008","00000003-0000-4000-8000-000000000003"]}},
+  {"name": "edge 4", "in": {"due":["00000004-0000-4000-8000-000000000004","00000004-0000-4000-8000-000000000004","00000004-0000-4000-8000-000000000004"]}, "out": {"more":false,"now":["00000004-0000-4000-8000-000000000004","00000004-0000-4000-8000-000000000004","00000004-0000-4000-8000-000000000004"]}},
+  {"name": "edge 5", "in": {"due":["00000004-0000-4000-8000-000000000004"]}, "out": {"more":false,"now":["00000004-0000-4000-8000-000000000004"]}},
+  {"name": "edge 6", "in": {"due":["00000006-0000-4000-8000-000000000006"]}, "out": {"more":false,"now":["00000006-0000-4000-8000-000000000006"]}},
+  {"name": "from the tests 1", "in": {"due":[]}, "out": {"more":false,"now":[]}}
+]},
+{"id": "HiddenFrameRelease.passGap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.4}
+]},
+{"id": "HiddenFrameRelease.perPass", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "HiddenFrameRelease.savedFrames", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 5}
+]}
+]}

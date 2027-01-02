@@ -1,0 +1,260 @@
+{"format": 1, "source": "ExtensionHotReload.swift", "functions": [
+{"id": "ExtensionHotReloadConfig read and written", "takes": [["json", "ExtensionHotReloadConfig"]], "gives": "ExtensionHotReloadConfig", "cases": [
+  {"name": "file extension-hot-reload.json", "in": {"json":{"entries":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}},"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}}}}, "out": {"entries":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}},"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}}}},
+  {"name": "edge 1", "in": {"json":{"entries":{"mailto:a@example.com":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"3.5"}}}}}}, "out": {"entries":{"mailto:a@example.com":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"3.5"}}}}}},
+  {"name": "edge 2", "in": {"json":{"entries":{}}}, "out": {"entries":{}}},
+  {"name": "edge 3", "in": {"json":{"entries":{" / ":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}},"/":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"NAME","sourcePath":"Thumbs.dba"}}}}}}, "out": {"entries":{" / ":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}},"/":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"NAME","sourcePath":"Thumbs.dba"}}}}}},
+  {"name": "edge 4", "in": {"json":{"entries":{"/":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}}}, "out": {"entries":{"/":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}}},
+  {"name": "edge 5", "in": {"json":{"entries":{".git":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":".git"}}},"The source folder is no longer available.":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}},"a,b;c":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":".backu"}}}}}}, "out": {"entries":{".git":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":".git"}}},"The source folder is no longer available.":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}},"a,b;c":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":".backu"}}}}}},
+  {"name": "edge 6", "in": {"json":{"entries":{"":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}," a\nb\tc":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": {"entries":{"":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}," a\nb\tc":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}},
+  {"name": "edge 7", "in": {"json":{"entries":{"-manifest_version":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},".failed":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"1Symlink “","sourcePath":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}},".swp":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"/","sourcePath":".staging"}}}}}}, "out": {"entries":{"-manifest_version":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},".failed":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"1Symlink “","sourcePath":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}},".swp":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"/","sourcePath":".staging"}}}}}},
+  {"name": "edge 8", "in": {"json":{"entries":{"":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":" a\n"}}}," a\nb\tc ":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"<b class=\"x\">&amp;</b>"}}}}}}, "out": {"entries":{"":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":" a\n"}}}," a\nb\tc ":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"<b class=\"x\">&amp;</b>"}}}}}},
+  {"name": "edge 9", "in": {"json":{"entries":{" null{\"a\":1} ":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"null{\"a\":1}":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}}, "out": {"entries":{" null{\"a\":1} ":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"null{\"a\":1}":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}},
+  {"name": "edge 10", "in": {"json":{"entries":{"/":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}},"Thumbs.db":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}},"manifest.json is missing.1":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": {"entries":{"/":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}},"Thumbs.db":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}},"manifest.json is missing.1":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}
+]},
+{"id": "ExtensionHotReloadConfig.Entry read and written", "takes": [["json", "ExtensionHotReloadConfig.Entry"]], "gives": "ExtensionHotReloadConfig.Entry", "cases": [
+  {"name": "edge 1", "in": {"json":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}, "out": {"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}},
+  {"name": "edge 2", "in": {"json":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"manifest_version","sourcePath":"null"}}}}, "out": {"enabled":true,"kind":{"unpackedCopy":{"folderName":"manifest_version","sourcePath":"null"}}}},
+  {"name": "edge 3", "in": {"json":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"namea\nb\tc"}}}}, "out": {"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"namea\nb\tc"}}}},
+  {"name": "edge 4", "in": {"json":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}}, "out": {"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}},
+  {"name": "edge 5", "in": {"json":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}}, "out": {"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}},
+  {"name": "edge 6", "in": {"json":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"/"}}}}, "out": {"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"/"}}}},
+  {"name": "edge 7", "in": {"json":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}, "out": {"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}},
+  {"name": "edge 8", "in": {"json":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}, "out": {"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}},
+  {"name": "edge 9", "in": {"json":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}, "out": {"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}},
+  {"name": "edge 10", "in": {"json":{"enabled":false,"kind":{"unpackedCopy":{"folderName":" ” points outside the extension folder. ","sourcePath":"/"}}}}, "out": {"enabled":false,"kind":{"unpackedCopy":{"folderName":" ” points outside the extension folder. ","sourcePath":"/"}}}}
+]},
+{"id": "ExtensionHotReloadConfig.Kind read and written", "takes": [["json", "ExtensionHotReloadConfig.Kind"]], "gives": "ExtensionHotReloadConfig.Kind", "cases": [
+  {"name": "edge 1", "in": {"json":{"unpackedCopy":{"folderName":".#","sourcePath":".#"}}}, "out": {"unpackedCopy":{"folderName":".#","sourcePath":".#"}}},
+  {"name": "edge 2", "in": {"json":{"chromeUnpacked":{"sourcePath":"%2F%zz"}}}, "out": {"chromeUnpacked":{"sourcePath":"%2F%zz"}}},
+  {"name": "edge 3", "in": {"json":{"chromeUnpacked":{"sourcePath":"  spaced  out a\nb\tc"}}}, "out": {"chromeUnpacked":{"sourcePath":"  spaced  out a\nb\tc"}}},
+  {"name": "edge 4", "in": {"json":{"chromeUnpacked":{"sourcePath":"<b class=\"x\">&amp;</b>"}}}, "out": {"chromeUnpacked":{"sourcePath":"<b class=\"x\">&amp;</b>"}}},
+  {"name": "edge 5", "in": {"json":{"unpackedCopy":{"folderName":"æøå É 日本語https://www.example.com/path/page.html?q=1&b=two#part","sourcePath":"<b class=\"x\">&amp;</b>.<b class=\"x\">&amp;</b>"}}}, "out": {"unpackedCopy":{"folderName":"æøå É 日本語https://www.example.com/path/page.html?q=1&b=two#part","sourcePath":"<b class=\"x\">&amp;</b>.<b class=\"x\">&amp;</b>"}}},
+  {"name": "edge 6", "in": {"json":{"chromeUnpacked":{"sourcePath":"manifest.jsona,b;c"}}}, "out": {"chromeUnpacked":{"sourcePath":"manifest.jsona,b;c"}}},
+  {"name": "edge 7", "in": {"json":{"chromeUnpacked":{"sourcePath":"👩‍👩‍🇩🇰"}}}, "out": {"chromeUnpacked":{"sourcePath":"👩‍👩‍🇩🇰"}}},
+  {"name": "edge 8", "in": {"json":{"unpackedCopy":{"folderName":"/","sourcePath":"The source folde is no longer available."}}}, "out": {"unpackedCopy":{"folderName":"/","sourcePath":"The source folde is no longer available."}}},
+  {"name": "edge 9", "in": {"json":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}, "out": {"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},
+  {"name": "edge 10", "in": {"json":{"unpackedCopy":{"folderName":"Hel","sourcePath":".git"}}}, "out": {"unpackedCopy":{"folderName":"Hel","sourcePath":".git"}}}
+]},
+{"id": "ExtensionHotReloadConfig.Kind.folderName", "takes": [["self", "ExtensionHotReloadConfig.Kind"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":{"unpackedCopy":{"folderName":"The extension folder is too large to copy safely.","sourcePath":"The source folder is no longer available."}}}, "out": "The extension folder is too large to copy safely."},
+  {"name": "edge 2", "in": {"self":{"chromeUnpacked":{"sourcePath":"chrome://settings//"}}}, "out": null},
+  {"name": "edge 3", "in": {"self":{"chromeUnpacked":{"sourcePath":"a\nb\tc"}}}, "out": null},
+  {"name": "edge 4", "in": {"self":{"chromeUnpacked":{"sourcePath":"{\"a\":1}.manifest_version must be 2 or 3."}}}, "out": null},
+  {"name": "edge 5", "in": {"self":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}, "out": "my-ext"},
+  {"name": "edge 6", "in": {"self":{"unpackedCopy":{"folderName":"Thumbs.db","sourcePath":"Thumbs.db"}}}, "out": "Thumbs.db"}
+]},
+{"id": "ExtensionHotReloadConfig.Kind.isCommandLineCopy", "takes": [["self", "ExtensionHotReloadConfig.Kind"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"unpackedCopy":{"folderName":" name ","sourcePath":"%"}}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"chromeUnpacked":{"sourcePath":"Hello World"}}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"unpackedCopy":{"folderName":"/","sourcePath":"a\nb\tc./"}}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"unpackedCopy":{"folderName":"<B CLASS=\"X\">&AMP;</B>","sourcePath":"<b class=\"x\">&amp;</b>"}}}, "out": true},
+  {"name": "edge 5", "in": {"self":{"unpackedCopy":{"folderName":"https://www.example.com/path/page.html?q=1&b=two#part","sourcePath":"/{\"a\":1}"}}}, "out": true}
+]},
+{"id": "ExtensionHotReloadConfig.Kind.sourcePath", "takes": [["self", "ExtensionHotReloadConfig.Kind"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}, "out": "/Users/someone/code/other"},
+  {"name": "edge 2", "in": {"self":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}, "out": "/dev/my-ext"},
+  {"name": "edge 3", "in": {"self":{"unpackedCopy":{"folderName":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.backup","sourcePath":"a\nb\tc"}}}, "out": "a\nb\tc"},
+  {"name": "edge 4", "in": {"self":{"chromeUnpacked":{"sourcePath":"{\"a\":1}/<b class=\"x\">&amp;</b>"}}}, "out": "{\"a\":1}/<b class=\"x\">&amp;</b>"},
+  {"name": "edge 5", "in": {"self":{"unpackedCopy":{"folderName":"👩‍👩‍👧🇩🇰{\"a\":1}","sourcePath":"Symlink “"}}}, "out": "Symlink “"},
+  {"name": "edge 6", "in": {"self":{"unpackedCopy":{"folderName":".swo","sourcePath":"/"}}}, "out": "/"}
+]},
+{"id": "ExtensionHotReloadConfig.entry(for:)", "takes": [["self", "ExtensionHotReloadConfig"], ["id", "String"]], "gives": "ExtensionHotReloadConfig.Entry?", "cases": [
+  {"name": "from the tests 1", "in": {"id":"ext-b","self":{"entries":{"ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": null},
+  {"name": "from the tests 2", "in": {"id":"ext-a","self":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": {"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}},
+  {"name": "from the tests 3", "in": {"id":"ext-b","self":{"entries":{"ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-b":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}}, "out": {"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}},
+  {"name": "edge 1", "in": {"id":"/dev/my-ext","self":{"entries":{}}}, "out": null},
+  {"name": "edge 2", "in": {"id":"manifest.json","self":{"entries":{" Ignore policy filters VCS, node_modules, editor temps, and external paths ":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"pfjdepjjfjjahkjfpkcgfmfhmnakjfbadist"}}}}}}, "out": null},
+  {"name": "edge 3", "in": {"id":"/","self":{"entries":{"ext-a/ext-b":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"manifest.json has no version.","sourcePath":"” points outide the extension folder."}}},"ext-c":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}},"manifest_version":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": null},
+  {"name": "edge 4", "in": {"id":"/dev/unpacked","self":{"entries":{" a\nb\tc ":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"1","sourcePath":"/"}}},"%2F%zz":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"/dev/unpacked":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": {"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}
+]},
+{"id": "ExtensionHotReloadConfig.hasEnabledTargets", "takes": [["self", "ExtensionHotReloadConfig"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"entries":{}}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"entries":{"example.com":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"versi":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"ext-a"}}}}}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"entries":{"-1":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}}}}, "out": true},
+  {"name": "edge 5", "in": {"self":{"entries":{"-1":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"ext-a","sourcePath":".DS_STORE"}}},"a\nb\tc":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":".pat"}}}}}}, "out": false},
+  {"name": "edge 6", "in": {"self":{"entries":{"/":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}},"[1,2]":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": true},
+  {"name": "edge 7", "in": {"self":{"entries":{"  ":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"a\nb\tc","sourcePath":"/dev/my-ext"}}},"#ff8800":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-c":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"/","sourcePath":"ext-c"}}}}}}, "out": true},
+  {"name": "edge 8", "in": {"self":{"entries":{" ext-a ":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":".PART"}}},"/":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}},"ext-b/ext-b":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"The source folder is no longer available./dev/my-ext","sourcePath":"/"}}}}}}, "out": true}
+]},
+{"id": "ExtensionHotReloadConfig.isEmpty", "takes": [["self", "ExtensionHotReloadConfig"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"entries":{"http://localhost:3000.git/HEAD":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"{}","sourcePath":"copy"}}}}}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"entries":{}}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-c":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"entries":{"The source folder is no longer available.":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}}}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"entries":{" / ":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"{","sourcePath":": false, "}}},", ":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"Profile B0000000-0000-0000-0000-000000000001"}}},"0":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":", "}}}}}}, "out": false},
+  {"name": "edge 6", "in": {"self":{"entries":{".backup":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"manifest_v","sourcePath":".backup"}}},"], ":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"manifest_version must be 2 or 3.":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}}}, "out": false},
+  {"name": "edge 7", "in": {"self":{"entries":{"ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"sub.example.co.uk":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"sub.example.co.uk","sourcePath":"a\nb\tc"}}},"windows-legacy.json":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}}}, "out": false},
+  {"name": "edge 8", "in": {"self":{"entries":{"{\"a\":1}":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}}}, "out": false}
+]},
+{"id": "ExtensionHotReloadConfig.isEnabled(id:)", "takes": [["self", "ExtensionHotReloadConfig"], ["id", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"id":"ext-a","self":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": false},
+  {"name": "edge 1", "in": {"id":"example.com","self":{"entries":{}}}, "out": false},
+  {"name": "edge 2", "in": {"id":"/dev/my","self":{"entries":{"/":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"my-ext"}}},"ext-a":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}}}}, "out": false},
+  {"name": "edge 3", "in": {"id":"my-ext-007","self":{"entries":{"ext-a":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"what is this?"}}}}}}, "out": false},
+  {"name": "edge 4", "in": {"id":"ext-a","self":{"entries":{" /dev/my-ext ":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"/dev/my-ext":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}},"ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": true},
+  {"name": "edge 5", "in": {"id":"Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","self":{"entries":{".failed":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-a-my-ext":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-aext-a":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}}, "out": false},
+  {"name": "edge 6", "in": {"id":"name","self":{"entries":{"name":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"sub.example.co.ukext-a","sourcePath":"<b class=\"x\">&amp;</b>"}}}}}}, "out": true},
+  {"name": "edge 7", "in": {"id":"ext-a","self":{"entries":{"/dev/my-ext":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"/","sourcePath":"<b class=\"x\">&amp;</b>"}}},"<b class=\"x\">&amp;</b>":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}}}, "out": false}
+]},
+{"id": "ExtensionHotReloadConfig.prune(keeping:)", "takes": [["self", "ExtensionHotReloadConfig"], ["installedIDs", "Set<String>"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"installedIDs":["ext-a"],"self":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"installedIDs":["ext-a"],"self":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-c":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}}},
+  {"name": "edge 1", "in": {"installedIDs":[".backup"],"self":{"entries":{}}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"installedIDs":["ext-a","node_modules/pkg/index.js.ext-a"],"self":{"entries":{"ext-b":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{}}}}},
+  {"name": "edge 3", "in": {"installedIDs":["/","","Ignore policy filters VCS, node_modules, editor temps, and external paths"],"self":{"entries":{"":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}},".git":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}},"ext-a.ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{"":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}}}},
+  {"name": "edge 4", "in": {"installedIDs":["ext-c"],"self":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{}}}}},
+  {"name": "edge 5", "in": {"installedIDs":[],"self":{"entries":{" ext-a ":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}},"https://example.com":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{}}}}},
+  {"name": "edge 6", "in": {"installedIDs":["EXT-C","node_modules/pkg/index.js","Thumbs.db",".backupext-a","Ignore policy filters vcs, node_modules, editor temps, and external paths","manifest.json is not valid JSON."],"self":{"entries":{".git/HEAD":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"a\nb\tc"}}},"Ignore policy filters VCS, node_modules, editor temps, and external paths":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}},"a\nb\tc":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{}}}}},
+  {"name": "edge 7", "in": {"installedIDs":["/","ext-a",".backup","http://localhost:3000"],"self":{"entries":{"Ignore policy filters VCS, node_modules, editor temps, and external paths":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"example.com"}}},"example.com":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"{\"a\":1}"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{}}}}}
+]},
+{"id": "ExtensionHotReloadConfig.recordUnpackedCopy(id:folderName:sourcePath:)", "takes": [["self", "ExtensionHotReloadConfig"], ["id", "String"], ["folderName", "String"], ["sourcePath", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"folderName":"my-ext","id":"ext-a","self":{"entries":{}},"sourcePath":"/dev/my-ext"}, "out": {"result":true,"self":{"changed":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}}},
+  {"name": "from the tests 2", "in": {"folderName":"my-ext","id":"ext-a","self":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}},"sourcePath":"/dev/my-ext"}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 1", "in": {"folderName":"/","id":"FILE:///USERS/ME/A.PDF","self":{"entries":{"%2F%zz":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}},"/dev/my-ext ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"github.com/a/b":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}},"sourcePath":"github.com/a/b"}, "out": {"result":true,"self":{"changed":{"entries":{"%2F%zz":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}},"/dev/my-ext ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"FILE:///USERS/ME/A.PDF":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"/","sourcePath":"github.com/a/b"}}},"github.com/a/b":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}}}}},
+  {"name": "edge 2", "in": {"folderName":"/","id":"Thumbs.db","self":{"entries":{"ext-a":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"http://localhost:3000"}}}}},"sourcePath":"http://localhost:3000"}, "out": {"result":true,"self":{"changed":{"entries":{"Thumbs.db":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"/","sourcePath":"http://localhost:3000"}}},"ext-a":{"enabled":false,"kind":{"chromeUnpacked":{"sourcePath":"http://localhost:3000"}}}}}}}},
+  {"name": "edge 3", "in": {"folderName":"Config defaults empty, records copies disabled, and prunes cleanly","id":"The extension folder is too large to copy safely.","self":{"entries":{"My-ext":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"[1,2]":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":".part"}}},"ext-a-.backup":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}},"sourcePath":"/dev/my-ext"}, "out": {"result":true,"self":{"changed":{"entries":{"My-ext":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"The extension folder is too large to copy safely.":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"Config defaults empty, records copies disabled, and prunes cleanly","sourcePath":"/dev/my-ext"}}},"[1,2]":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":".part"}}},"ext-a-.backup":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}}},
+  {"name": "edge 4", "in": {"folderName":"1","id":".failed","self":{"entries":{"ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-b":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}},"sourcePath":"ext-a"}, "out": {"result":true,"self":{"changed":{"entries":{".failed":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"1","sourcePath":"ext-a"}}},"ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-b":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}}}}
+]},
+{"id": "ExtensionHotReloadConfig.remove(id:)", "takes": [["self", "ExtensionHotReloadConfig"], ["id", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"id":"ext-a","self":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{}}}}},
+  {"name": "edge 1", "in": {"id":"[1,2]ext-c","self":{"entries":{}}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"id":"..","self":{"entries":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}},"pfjdepjjfjjahkjfpkcgfmfhmnakjfba":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}}}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"id":"ext-c./","self":{"entries":{"ext-a":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}}}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"id":"Manifest.json is not valid json.","self":{"entries":{".tmp":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"manifest.json is not valid JSON.":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"id":".backup","self":{"entries":{".backup":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{}}}}},
+  {"name": "edge 6", "in": {"id":"ext-a/dev/my-ext","self":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-c":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"ext-c","sourcePath":"<B CLASS=\"X\">&AMP;</B>"}}}}}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"id":"ext-a","self":{"entries":{" ext-c ":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}},"/":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"ext-a"}}},"ex-a":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}}}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "ExtensionHotReloadConfig.setEnabled(_:id:kind:)", "takes": [["self", "ExtensionHotReloadConfig"], ["enabled", "Bool"], ["id", "String"], ["kind", "ExtensionHotReloadConfig.Kind"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"enabled":true,"id":"ext-b","kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}},"self":{"entries":{"ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{"ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-b":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}}}},
+  {"name": "from the tests 2", "in": {"enabled":false,"id":"ext-b","kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}},"self":{"entries":{"ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"enabled":false,"id":"ext-b","kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}},"self":{"entries":{"ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-b":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{"ext-a":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}}},
+  {"name": "edge 1", "in": {"enabled":false,"id":"%2F%zzmy-ext","kind":{"chromeUnpacked":{"sourcePath":"👩‍‍👧🇩🇰"}},"self":{"entries":{}}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"enabled":false,"id":"EXT-A","kind":{"chromeUnpacked":{"sourcePath":"ext-a"}},"self":{"entries":{"ext-a":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"ext-a"}}}}}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"enabled":false,"id":"ext-aext-a","kind":{"unpackedCopy":{"folderName":" <b class=\"x\">&amp;</b> ","sourcePath":"ext-b./"}},"self":{"entries":{"/DEV/MY-EXT":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"true":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{"/DEV/MY-EXT":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-aext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":" <b class=\"x\">&amp;</b> ","sourcePath":"ext-b./"}}},"true":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"dist","sourcePath":"/Users/someone/code/my-extension/dist"}}}}}}}},
+  {"name": "edge 4", "in": {"enabled":false,"id":"ext-a","kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}},"self":{"entries":{}}}, "out": {"result":true,"self":{"changed":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}}},
+  {"name": "edge 5", "in": {"enabled":false,"id":"a\nb\tcext-b","kind":{"unpackedCopy":{"folderName":"a\nb\tcext-b","sourcePath":"ext-aext-b"}},"self":{"entries":{}}}, "out": {"result":true,"self":{"changed":{"entries":{"a\nb\tcext-b":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"a\nb\tcext-b","sourcePath":"ext-aext-b"}}}}}}}},
+  {"name": "edge 6", "in": {"enabled":false,"id":"manifest.json has no name.","kind":{"chromeUnpacked":{"sourcePath":"/dev/my-ext"}},"self":{"entries":{"manifest.json has no name.":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/Users/someone/code/other"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{}}}}},
+  {"name": "edge 7", "in": {"enabled":true,"id":"/","kind":{"chromeUnpacked":{"sourcePath":"/"}},"self":{"entries":{"%2F%zz":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"manfest_version must be 2 or 3.","sourcePath":".."}}},".failed":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}},"ext-c":{"enabled":true,"kind":{"unpackedCopy":{"folderName":".sw","sourcePath":"ext-a"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{"%2F%zz":{"enabled":true,"kind":{"unpackedCopy":{"folderName":"manfest_version must be 2 or 3.","sourcePath":".."}}},".failed":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}},"/":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/"}}},"ext-c":{"enabled":true,"kind":{"unpackedCopy":{"folderName":".sw","sourcePath":"ext-a"}}}}}}}},
+  {"name": "from the tests 4", "in": {"enabled":true,"id":"ext-c","kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}},"self":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}}}}}, "out": {"result":true,"self":{"changed":{"entries":{"ext-a":{"enabled":false,"kind":{"unpackedCopy":{"folderName":"my-ext","sourcePath":"/dev/my-ext"}}},"ext-c":{"enabled":true,"kind":{"chromeUnpacked":{"sourcePath":"/dev/unpacked"}}}}}}}}
+]},
+{"id": "HotReloadCoalescer.debounceFired()", "takes": [["self", "HotReloadCoalescer"]], "gives": "HotReloadCoalescer.Action", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"phase":"idle"}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"self":{"phase":"debouncing"}}, "out": {"result":"startReload","self":{"changed":{"phase":"reloading"}}}},
+  {"name": "from the tests 3", "in": {"self":{"phase":"reloadingWithPending"}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 1", "in": {"self":{"phase":"reloading"}}, "out": {"result":"none","self":{"changed":{}}}}
+]},
+{"id": "HotReloadCoalescer.defaultDebounceInterval", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.3}
+]},
+{"id": "HotReloadCoalescer.eventReceived()", "takes": [["self", "HotReloadCoalescer"]], "gives": "HotReloadCoalescer.Action", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"phase":"idle"}}, "out": {"result":"scheduleDebounce","self":{"changed":{"phase":"debouncing"}}}},
+  {"name": "from the tests 2", "in": {"self":{"phase":"reloading"}}, "out": {"result":"none","self":{"changed":{"phase":"reloadingWithPending"}}}},
+  {"name": "from the tests 3", "in": {"self":{"phase":"debouncing"}}, "out": {"result":"scheduleDebounce","self":{"changed":{}}}},
+  {"name": "from the tests 4", "in": {"self":{"phase":"reloadingWithPending"}}, "out": {"result":"none","self":{"changed":{}}}}
+]},
+{"id": "HotReloadCoalescer.reloadFinished()", "takes": [["self", "HotReloadCoalescer"]], "gives": "HotReloadCoalescer.Action", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"phase":"idle"}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"self":{"phase":"reloading"}}, "out": {"result":"none","self":{"changed":{"phase":"idle"}}}},
+  {"name": "from the tests 3", "in": {"self":{"phase":"reloadingWithPending"}}, "out": {"result":"scheduleDebounce","self":{"changed":{"phase":"debouncing"}}}},
+  {"name": "edge 1", "in": {"self":{"phase":"debouncing"}}, "out": {"result":"none","self":{"changed":{}}}}
+]},
+{"id": "HotReloadCoalescer.reset()", "takes": [["self", "HotReloadCoalescer"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"phase":"debouncing"}}, "out": {"self":{"changed":{"phase":"idle"}}}},
+  {"name": "edge 1", "in": {"self":{"phase":"idle"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{"phase":"reloading"}}, "out": {"self":{"changed":{"phase":"idle"}}}},
+  {"name": "edge 3", "in": {"self":{"phase":"reloadingWithPending"}}, "out": {"self":{"changed":{"phase":"idle"}}}}
+]},
+{"id": "HotReloadIgnorePolicy.shouldIgnore(absolutePath:root:)", "takes": [["absolutePath", "String"], ["root", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"absolutePath":"/tmp/ext","root":"/tmp/ext"}, "out": false},
+  {"name": "from the tests 2", "in": {"absolutePath":"/tmp/ext/.git/index","root":"/tmp/ext"}, "out": true},
+  {"name": "from the tests 3", "in": {"absolutePath":"/tmp/ext/dist/popup.js","root":"/tmp/ext/"}, "out": false},
+  {"name": "from the tests 4", "in": {"absolutePath":"/tmp/ext2/manifest.json","root":"/tmp/ext"}, "out": true},
+  {"name": "from the tests 5", "in": {"absolutePath":"/private/tmp/cra-gone/a.js","root":"/private/tmp/cra-gone"}, "out": false},
+  {"name": "edge 1", "in": {"absolutePath":"dist/background.js 0","root":"/"}, "out": false},
+  {"name": "edge 2", "in": {"absolutePath":"/","root":""}, "out": false},
+  {"name": "edge 3", "in": {"absolutePath":"manifest.json~","root":"/"}, "out": true},
+  {"name": "edge 4", "in": {"absolutePath":"src/.#background.js/dist/bundle.part","root":""}, "out": true},
+  {"name": "edge 5", "in": {"absolutePath":"src/app.js.swp.well-known/info.json","root":"/"}, "out": false},
+  {"name": "word .DS_Store", "in": {"absolutePath":".DS_Store","root":""}, "out": true},
+  {"name": "word .swo", "in": {"absolutePath":".swo","root":""}, "out": true},
+  {"name": "word .tmp", "in": {"absolutePath":".tmp","root":""}, "out": true},
+  {"name": "word Thumbs.db", "in": {"absolutePath":"Thumbs.db","root":""}, "out": true},
+  {"name": "word ~", "in": {"absolutePath":"/tmp/ext/~/index","root":"/tmp/ext"}, "out": true}
+]},
+{"id": "HotReloadIgnorePolicy.shouldIgnore(relativePath:)", "takes": [["relativePath", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"relativePath":""}, "out": false},
+  {"name": "from the tests 2", "in": {"relativePath":"sub"}, "out": false},
+  {"name": "from the tests 3", "in": {"relativePath":"sub/loop"}, "out": false},
+  {"name": "from the tests 4", "in": {"relativePath":"temp.swp"}, "out": true},
+  {"name": "from the tests 5", "in": {"relativePath":".git"}, "out": true},
+  {"name": "from the tests 6", "in": {"relativePath":"_metadata"}, "out": true},
+  {"name": "from the tests 7", "in": {"relativePath":"../escape.js"}, "out": true},
+  {"name": "from the tests 8", "in": {"relativePath":"src/_metadata/a.js"}, "out": false},
+  {"name": "from the tests 9", "in": {"relativePath":"src/.#background.js"}, "out": true},
+  {"name": "edge 1", "in": {"relativePath":".swo"}, "out": true},
+  {"name": "from the tests 10", "in": {"relativePath":"sub/Thumbs.db"}, "out": true},
+  {"name": "word .DS_Store", "in": {"relativePath":".DS_Store"}, "out": true},
+  {"name": "word .part", "in": {"relativePath":".part"}, "out": true},
+  {"name": "word .tmp", "in": {"relativePath":".tmp"}, "out": true},
+  {"name": "word ~", "in": {"relativePath":"~"}, "out": true}
+]},
+{"id": "HotReloadStatus.errorMessage", "takes": [["self", "HotReloadStatus"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":"watching"}, "out": null},
+  {"name": "edge 2", "in": {"self":{"failed":["cra-sync-/"]}}, "out": "cra-sync-/"},
+  {"name": "edge 3", "in": {"self":"idle"}, "out": null},
+  {"name": "edge 4", "in": {"self":"reloaded"}, "out": null},
+  {"name": "edge 5", "in": {"self":"reloading"}, "out": null},
+  {"name": "edge 6", "in": {"self":{"failed":["Https://www.example.com/path/page.html?q=1&b=two#part"]}}, "out": "Https://www.example.com/path/page.html?q=1&b=two#part"}
+]},
+{"id": "HotReloadSyncLimits.Failure.message", "takes": [["self", "HotReloadSyncLimits.Failure"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"tooLarge":[6]}}, "out": "The extension folder is too large to copy safely."},
+  {"name": "edge 2", "in": {"self":{"symlinkLoop":[".backup:"]}}, "out": "Symlink “.backup:” forms a folder loop."},
+  {"name": "edge 3", "in": {"self":"sourceMissing"}, "out": "The source folder is no longer available."},
+  {"name": "edge 4", "in": {"self":{"tooManyFiles":[3]}}, "out": "The extension folder has too many files to copy safely."},
+  {"name": "edge 5", "in": {"self":{"symlinkEscapesRoot":["tab_open"]}}, "out": "Symlink “tab_open” points outside the extension folder."},
+  {"name": "edge 6", "in": {"self":{"symlinkLoop":["authorization:-32600,"]}}, "out": "Symlink “authorization:-32600,” forms a folder loop."}
+]},
+{"id": "HotReloadSyncLimits.isWithinRoot(_:rootPath:)", "takes": [["candidatePath", "String"], ["rootPath", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"candidatePath":"/tmp/ext/a.js","rootPath":"/tmp/ext"}, "out": true},
+  {"name": "from the tests 2", "in": {"candidatePath":"/tmp/cra-sync-00000001-0000-4000-8000-000000000001/src","rootPath":"/tmp/cra-sync-00000001-0000-4000-8000-000000000001/src"}, "out": true},
+  {"name": "edge 1", "in": {"candidatePath":"file:///Users/me/a.pdf","rootPath":"/"}, "out": true},
+  {"name": "from the tests 3", "in": {"candidatePath":"/tmp/ext2/a.js","rootPath":"/tmp/ext"}, "out": false}
+]},
+{"id": "HotReloadSyncLimits.maxDepth", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 64}
+]},
+{"id": "HotReloadSyncLimits.maxFiles", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 5000}
+]},
+{"id": "HotReloadSyncLimits.maxTotalBytes", "takes": [], "gives": "UInt64", "cases": [
+  {"name": "value", "out": 104857600}
+]},
+{"id": "HotReloadSyncLimits.normalizedPath(_:)", "takes": [["path", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"path":"/tmp/ext"}, "out": "/tmp/ext"},
+  {"name": "from the tests 2", "in": {"path":"/tmp/ext/a.js"}, "out": "/tmp/ext/a.js"},
+  {"name": "from the tests 3", "in": {"path":"/tmp/ext2/a.js"}, "out": "/tmp/ext2/a.js"},
+  {"name": "from the tests 4", "in": {"path":"/tmp/ext/dist/popup.js"}, "out": "/tmp/ext/dist/popup.js"},
+  {"name": "from the tests 5", "in": {"path":"/tmp/ext2/manifest.json"}, "out": "/tmp/ext2/manifest.json"},
+  {"name": "from the tests 6", "in": {"path":"/tmp/cra-sync-00000001-0000-4000-8000-000000000001/src"}, "out": "/tmp/cra-sync-00000001-0000-4000-8000-000000000001/src"},
+  {"name": "word /", "in": {"path":"/"}, "out": "/"}
+]},
+{"id": "HotReloadSyncLimits.realPath(_:)", "takes": [["path", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"path":"/tmp"}, "out": "/private/tmp"},
+  {"name": "from the tests 2", "in": {"path":"/no/such/folder"}, "out": "/no/such/folder"},
+  {"name": "from the tests 3", "in": {"path":"/tmp/cra-real-00000001-0000-4000-8000-000000000001/link/ext"}, "out": "/tmp/cra-real-00000001-0000-4000-8000-000000000001/link/ext"},
+  {"name": "edge 1", "in": {"path":"link"}, "out": "link"},
+  {"name": "edge 2", "in": {"path":"a,b;c"}, "out": "a,b;c"},
+  {"name": "edge 3", "in": {"path":"cra-real-"}, "out": "cra-real-"}
+]},
+{"id": "ManifestSanityCheck.Reason.message", "takes": [["self", "ManifestSanityCheck.Reason"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"missingFolder"}, "out": "The source folder is no longer available."},
+  {"name": "edge 2", "in": {"self":"invalidJSON"}, "out": "manifest.json is not valid JSON."},
+  {"name": "edge 3", "in": {"self":"missingName"}, "out": "manifest.json has no name."},
+  {"name": "edge 4", "in": {"self":"missingVersion"}, "out": "manifest.json has no version."},
+  {"name": "edge 5", "in": {"self":"missingManifest"}, "out": "manifest.json is missing."},
+  {"name": "edge 6", "in": {"self":"unsupportedManifestVersion"}, "out": "manifest_version must be 2 or 3."}
+]}
+]}

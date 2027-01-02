@@ -1,0 +1,20 @@
+{"format": 1, "source": "ReloadClick.swift", "functions": [
+{"id": "ReloadClick.action(commandHeld:shiftHeld:byMouse:middleButton:)", "takes": [["commandHeld", "Bool"], ["shiftHeld", "Bool"], ["byMouse", "Bool"], ["middleButton", "Bool"]], "gives": "ReloadClick.Action", "cases": [
+  {"name": "edge 1", "in": {"byMouse":false,"commandHeld":false,"middleButton":false,"shiftHeld":false}, "out": "reload"},
+  {"name": "edge 2", "in": {"byMouse":false,"commandHeld":false,"middleButton":true,"shiftHeld":false}, "out": {"duplicate":{"select":false}}},
+  {"name": "edge 3", "in": {"byMouse":false,"commandHeld":true,"middleButton":false,"shiftHeld":false}, "out": "reload"},
+  {"name": "edge 4", "in": {"byMouse":true,"commandHeld":false,"middleButton":false,"shiftHeld":false}, "out": "reload"},
+  {"name": "edge 5", "in": {"byMouse":true,"commandHeld":false,"middleButton":true,"shiftHeld":false}, "out": {"duplicate":{"select":false}}},
+  {"name": "edge 6", "in": {"byMouse":false,"commandHeld":false,"middleButton":false,"shiftHeld":true}, "out": "reload"},
+  {"name": "edge 7", "in": {"byMouse":false,"commandHeld":false,"middleButton":true,"shiftHeld":true}, "out": {"duplicate":{"select":true}}},
+  {"name": "edge 8", "in": {"byMouse":true,"commandHeld":false,"middleButton":false,"shiftHeld":true}, "out": "reload"},
+  {"name": "edge 9", "in": {"byMouse":true,"commandHeld":false,"middleButton":true,"shiftHeld":true}, "out": {"duplicate":{"select":true}}},
+  {"name": "edge 10", "in": {"byMouse":false,"commandHeld":true,"middleButton":true,"shiftHeld":false}, "out": {"duplicate":{"select":false}}},
+  {"name": "edge 11", "in": {"byMouse":true,"commandHeld":true,"middleButton":false,"shiftHeld":false}, "out": {"duplicate":{"select":false}}},
+  {"name": "edge 12", "in": {"byMouse":true,"commandHeld":true,"middleButton":true,"shiftHeld":false}, "out": {"duplicate":{"select":false}}},
+  {"name": "edge 13", "in": {"byMouse":false,"commandHeld":true,"middleButton":false,"shiftHeld":true}, "out": "reload"},
+  {"name": "edge 14", "in": {"byMouse":false,"commandHeld":true,"middleButton":true,"shiftHeld":true}, "out": {"duplicate":{"select":true}}},
+  {"name": "edge 15", "in": {"byMouse":true,"commandHeld":true,"middleButton":false,"shiftHeld":true}, "out": {"duplicate":{"select":true}}},
+  {"name": "edge 16", "in": {"byMouse":true,"commandHeld":true,"middleButton":true,"shiftHeld":true}, "out": {"duplicate":{"select":true}}}
+]}
+]}

@@ -1,0 +1,73 @@
+{"format": 1, "source": "OutsideReach.swift", "functions": [
+{"id": "DiagnosticsSettings.choices", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["adBlocker","appLinks","autoArchive","calendarMeetingLink","crashReports","glassStyle","language","littleWindowArchiveAfter","newTabOpens","nowPlayingStyle","nowPlayingTint","readerFont","readerTheme","readerWidth","searchEngine","selectedTabGlow","sidebarCloseDirection","sidebarDensity","sidebarSide","tabSleepAfter","websiteAppearance"]}
+]},
+{"id": "DiagnosticsSettings.shared(_:)", "takes": [["settings", "[String: Any]"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"settings":{"-":{},"readerTheme":false}}, "out": {"-":0,"readerTheme":false}},
+  {"name": "edge 2", "in": {"settings":{"adBlocker":10,"language":"-"}}, "out": {"adBlocker":10,"language":"-"}},
+  {"name": "edge 3", "in": {"settings":{"glassStyle":[]}}, "out": {"glassStyle":0}},
+  {"name": "edge 4", "in": {"settings":{" http://localhost:3000 ":true,"_":{},"memberName":0}}, "out": {" http://localhost:3000 ":true,"_":0,"memberName":0}},
+  {"name": "edge 5", "in": {"settings":{"calendarMeetingLink":"https://exa","meberName":" ","newTabPageAddress":"https://example.com"}}, "out": {"calendarMeetingLink":"set","meberName":"set","newTabPageAddress":"set"}},
+  {"name": "edge 6", "in": {"settings":{"An embed":64,"https://secret-tab.example":{"Secretname":[[],null,null],"searchSuggestions":"tinted-9"}}}, "out": {"An embed":64,"https://secret-tab.example":2}},
+  {"name": "edge 7", "in": {"settings":{" javascript:alert(1) ":{"secret-home.example":11},"NEWTABOPENS":"secret","https://secret-search.example/?q=%s":"searchEngine"}}, "out": {" javascript:alert(1) ":1,"NEWTABOPENS":"set","https://secret-search.example/?q=%s":"set"}},
+  {"name": "edge 8", "in": {"settings":{"adBlocker":"0","language":"-"}}, "out": {"adBlocker":"0","language":"-"}},
+  {"name": "edge 9", "in": {"settings":{"nowPlayingStyle":"secret-home.example","secret-bar.example":false}}, "out": {"nowPlayingStyle":"set","secret-bar.example":false}},
+  {"name": "edge 10", "in": {"settings":{"Applinks":null,"homeHiddenSites":{"glassStyle":{"homeHiddenSites":[" homeHiddenSites ","cra-safari-"],"name":" home"},"siteSearchAddresses":"Hello World"}}}, "out": {"Applinks":null,"homeHiddenSites":2}},
+  {"name": "edge 11", "in": {"settings":{"[1,2]":{"adBlocker":1},"adBlocker":0}}, "out": {"[1,2]":1,"adBlocker":0}}
+]},
+{"id": "ImportLeftovers.folderName(pid:)", "takes": [["pid", "Int32"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"pid":10}, "out": "cra-safari-10-<a new id>"},
+  {"name": "edge 2", "in": {"pid":7200}, "out": "cra-safari-7200-<a new id>"},
+  {"name": "edge 3", "in": {"pid":505}, "out": "cra-safari-505-<a new id>"},
+  {"name": "edge 4", "in": {"pid":7201}, "out": "cra-safari-7201-<a new id>"},
+  {"name": "edge 5", "in": {"pid":7300}, "out": "cra-safari-7300-<a new id>"},
+  {"name": "edge 6", "in": {"pid":5}, "out": "cra-safari-5-<a new id>"}
+]},
+{"id": "ImportLeftovers.isLeftOver(_:modified:now:isRunning:)", "takes": [["name", "String"], ["modified", "Date"], ["now", "Date"], ["isRunning", "(Int32) -> Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"isRunning":{"else":true,"table":[[[0],true],[[4],false]]},"modified":"2026-01-15T13:00:00Z","name":"an older Cra's name says no process: it may be in use","now":"2026-01-10T13:00:00Z"}, "out": false},
+  {"name": "edge 2", "in": {"isRunning":{"else":true,"table":[[[413],false]]},"modified":"2025-12-16T12:00:00Z","name":"This pagecra-safari-412-","now":"2026-01-15T12:00:05Z"}, "out": false},
+  {"name": "edge 3", "in": {"isRunning":{"else":true,"table":[[[0],false],[[254],true],[[250],false],[[3600],true],[[125],true],[[419],true],[[8],true]]},"modified":"2026-01-15T12:00:01Z","name":"  spaced  out ","now":"2026-01-15T17:00:00Z"}, "out": false},
+  {"name": "edge 4", "in": {"isRunning":{"else":true,"table":[]},"modified":"2026-01-15T12:00:00Z","name":"cra-safari-412-an older Cra's name says no process: it may be in use","now":"2026-01-13T12:00:00Z"}, "out": false},
+  {"name": "edge 5", "in": {"isRunning":{"else":false,"table":[[[413],false],[[-60],true],[[5],true],[[-1],true],[[2],false],[[0],false],[[206],true],[[128],false]]},"modified":"2026-01-15T12:00:05Z","name":"0","now":"2026-01-16T12:00:00Z"}, "out": false},
+  {"name": "edge 6", "in": {"isRunning":{"else":true,"table":[[[2],false],[[-50],false],[[3599],false]]},"modified":"2026-01-15T12:06:52Z","name":"cra-safari--github.com/a/b","now":"2026-01-15T12:00:00Z"}, "out": false},
+  {"name": "edge 7", "in": {"isRunning":{"else":true,"table":[[[32],false],[[720],true],[[-1],true],[[3600],false],[[4],true],[[3],true],[[1],true]]},"modified":"2026-01-15T12:00:00.500Z","name":"null","now":"2026-01-15T12:00:00.500Z"}, "out": false},
+  {"name": "edge 8", "in": {"isRunning":{"else":false,"table":[[[7],false],[[3],false],[[1],false],[[3601],false],[[64],false],[[3600],true],[[206],true],[[7200],false]]},"modified":"2016-03-08T12:00:00Z","name":"A","now":"2016-03-08T12:00:00.500Z"}, "out": false},
+  {"name": "from the tests 1", "in": {"isRunning":{"else":false,"table":[]},"modified":"2026-12-29T23:05:07.357Z","name":"something-else","now":"2026-12-30T01:05:07.357Z"}, "out": false},
+  {"name": "from the tests 2", "in": {"isRunning":{"else":false,"table":[]},"modified":"2026-12-29T23:05:07.357Z","name":"cra-safari-00000001-0000-4000-8000-000000000001","now":"2026-12-30T01:05:07.357Z"}, "out": true},
+  {"name": "from the tests 3", "in": {"isRunning":{"else":false,"table":[]},"modified":"2026-12-30T01:05:02.357Z","name":"cra-safari-00000001-0000-4000-8000-000000000001","now":"2026-12-30T01:05:07.357Z"}, "out": false},
+  {"name": "from the tests 4", "in": {"isRunning":{"else":true,"table":[[[412],true]]},"modified":"2026-12-30T01:05:02.357Z","name":"cra-safari-412-00000001-0000-4000-8000-000000000001","now":"2026-12-30T01:05:07.357Z"}, "out": false},
+  {"name": "from the tests 5", "in": {"isRunning":{"else":false,"table":[[[412],false]]},"modified":"2026-12-30T01:05:02.357Z","name":"cra-safari-412-00000001-0000-4000-8000-000000000001","now":"2026-12-30T01:05:07.357Z"}, "out": true}
+]},
+{"id": "MobilePageDialog.title(frameHost:isMainFrame:)", "takes": [["frameHost", "String"], ["isMainFrame", "Bool"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"frameHost":"A","isMainFrame":false}, "out": "An embedded page at a"},
+  {"name": "edge 2", "in": {"frameHost":"","isMainFrame":false}, "out": "An embedded page"},
+  {"name": "edge 3", "in": {"frameHost":"","isMainFrame":true}, "out": "This page"},
+  {"name": "edge 4", "in": {"frameHost":"Www.example.com","isMainFrame":true}, "out": "example.com"},
+  {"name": "edge 5", "in": {"frameHost":" An embedded page ","isMainFrame":true}, "out": " an embedded page "},
+  {"name": "edge 6", "in": {"frameHost":"key=value","isMainFrame":false}, "out": "An embedded page at key=value"}
+]},
+{"id": "ShownPageAddress.showsNow(_:committed:)", "takes": [["address", "String"], ["committed", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"address":"cra-safari-","committed":""}, "out": false},
+  {"name": "edge 2", "in": {"address":"/private/tmp/own/mcp-exports/page.pdf","committed":null}, "out": true},
+  {"name": "from the tests 1", "in": {"address":"https://evil.example/#more","committed":"https://evil.example/#more"}, "out": true}
+]},
+{"id": "ShownPageAddress.whileLoading(_:page:isLoading:)", "takes": [["address", "URL?"], ["page", "URL?"], ["isLoading", "Bool"]], "gives": "URL?", "cases": [
+  {"name": "edge 1", "in": {"address":"https://evil.example/","isLoading":true,"page":"JAVASCRIPT:ALERT(1)"}, "out": "JAVASCRIPT:ALERT(1)"},
+  {"name": "edge 2", "in": {"address":"https://bank.example/","isLoading":true,"page":null}, "out": "https://bank.example/"},
+  {"name": "edge 3", "in": {"address":null,"isLoading":false,"page":null}, "out": null},
+  {"name": "edge 4", "in": {"address":"about:blank","isLoading":true,"page":"HTTPS://BANK.EXAMPLE/"}, "out": "HTTPS://BANK.EXAMPLE/"},
+  {"name": "edge 5", "in": {"address":null,"isLoading":true,"page":"about:blank"}, "out": "about:blank"},
+  {"name": "edge 6", "in": {"address":"192.168.0.1","isLoading":false,"page":null}, "out": "192.168.0.1"},
+  {"name": "from the tests 1", "in": {"address":"https://bank.example/","isLoading":true,"page":"https://evil.example/"}, "out": "https://evil.example/"},
+  {"name": "from the tests 2", "in": {"address":"https://bank.example/","isLoading":false,"page":"https://bank.example/"}, "out": "https://bank.example/"}
+]},
+{"id": "SigningRequirement.text(team:)", "takes": [["team", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"team":"memberName"}, "out": null},
+  {"name": "edge 2", "in": {"team":"READERFONT"}, "out": "anchor apple generic and certificate leaf[subject.OU] = \"READERFONT\""},
+  {"name": "edge 3", "in": {"team":"Hello Worl"}, "out": null},
+  {"name": "edge 4", "in": {"team":"SECRET-KEY"}, "out": null},
+  {"name": "edge 5", "in": {"team":"AB12CD34E\""}, "out": null},
+  {"name": "edge 6", "in": {"team":"AB12CD34EF"}, "out": "anchor apple generic and certificate leaf[subject.OU] = \"AB12CD34EF\""},
+  {"name": "from the tests 1", "in": {"team":""}, "out": null}
+]}
+]}

@@ -1,0 +1,22 @@
+{"format": 1, "source": "KeyWindowMismatch.swift", "functions": [
+{"id": "EarlyKeyNews.lostKey()", "takes": [["self", "EarlyKeyNews"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "EarlyKeyNews.tellsAgain(appActive:saysItIsKey:)", "takes": [["self", "EarlyKeyNews"], ["appActive", "Bool"], ["saysItIsKey", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"appActive":true,"saysItIsKey":true,"self":{}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "EarlyKeyNews.told(saysItIsKey:)", "takes": [["self", "EarlyKeyNews"], ["saysItIsKey", "Bool"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"saysItIsKey":true,"self":{}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"saysItIsKey":false,"self":{}}, "out": {"self":{"changed":{"waits":true}}}}
+]},
+{"id": "KeyWindowMismatch.tellsWindow(appActive:isAppsKeyWindow:saysItIsKey:)", "takes": [["appActive", "Bool"], ["isAppsKeyWindow", "Bool"], ["saysItIsKey", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"appActive":false,"isAppsKeyWindow":false,"saysItIsKey":false}, "out": false},
+  {"name": "edge 2", "in": {"appActive":true,"isAppsKeyWindow":true,"saysItIsKey":false}, "out": true},
+  {"name": "edge 3", "in": {"appActive":false,"isAppsKeyWindow":false,"saysItIsKey":true}, "out": false},
+  {"name": "edge 4", "in": {"appActive":false,"isAppsKeyWindow":true,"saysItIsKey":false}, "out": false},
+  {"name": "edge 5", "in": {"appActive":false,"isAppsKeyWindow":true,"saysItIsKey":true}, "out": false},
+  {"name": "edge 6", "in": {"appActive":true,"isAppsKeyWindow":false,"saysItIsKey":false}, "out": false},
+  {"name": "edge 7", "in": {"appActive":true,"isAppsKeyWindow":false,"saysItIsKey":true}, "out": false},
+  {"name": "edge 8", "in": {"appActive":true,"isAppsKeyWindow":true,"saysItIsKey":true}, "out": false}
+]}
+]}

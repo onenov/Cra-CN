@@ -1,0 +1,24 @@
+{"format": 1, "source": "DeveloperAddressEdit.swift", "functions": [
+{"id": "DeveloperAddressEdit.draft(after:text:tabID:url:shownURL:)", "takes": [["ending", "DeveloperAddressEdit.Ending"], ["text", "String"], ["tabID", "UUID?"], ["url", "String"], ["shownURL", "String"]], "gives": "DeveloperAddressEdit.Draft?", "cases": [
+  {"name": "edge 1", "in": {"ending":"cancel","shownURL":"true","tabID":"00000005-0000-4000-8000-000000000005","text":" 192.168.0.1 ","url":"github.com/a/bhttps://github.com/crabrowser/cra/issues/1736"}, "out": null},
+  {"name": "edge 2", "in": {"ending":"blur","shownURL":"https://мысдобройодежды.рф/aaaa","tabID":"00000005-0000-4000-8000-000000000005","text":"A","url":"https://xn--d1acpjx3f.xn--p1ai/"}, "out": {"tabID":"00000005-0000-4000-8000-000000000005","text":"A","url":"https://xn--d1acpjx3f.xn--p1ai/"}},
+  {"name": "edge 3", "in": {"ending":"blur","shownURL":"192.168.0.1","tabID":"00000002-0000-4000-8000-000000000002","text":"a","url":"a"}, "out": null},
+  {"name": "edge 4", "in": {"ending":"commit","shownURL":"../../etc","tabID":"00000004-0000-4000-8000-000000000004","text":" 007 ","url":"1"}, "out": null},
+  {"name": "edge 5", "in": {"ending":"commit","shownURL":"https://example.com/","tabID":null,"text":"https://example.com/","url":" https://github.com/crabrowser/cra/issues/1736 "}, "out": null},
+  {"name": "edge 6", "in": {"ending":"blur","shownURL":"file:///Users/me/a.pdf","tabID":"00000002-0000-4000-8000-000000000002","text":"👩‍👩‍👧🇩🇰","url":"a"}, "out": {"tabID":"00000002-0000-4000-8000-000000000002","text":"👩‍👩‍👧🇩🇰","url":"a"}},
+  {"name": "from the tests 1", "in": {"ending":"blur","shownURL":"https://github.com/VictorKildahl/cra","tabID":null,"text":"https://github.com/VictorKildahl/craaaaa","url":"https://github.com/VictorKildahl/cra"}, "out": null}
+]},
+{"id": "DeveloperAddressEdit.kept(_:tabID:url:)", "takes": [["draft", "DeveloperAddressEdit.Draft?"], ["tabID", "UUID?"], ["url", "String"]], "gives": "DeveloperAddressEdit.Draft?", "cases": [
+  {"name": "edge 1", "in": {"draft":{"tabID":"00000002-0000-4000-8000-000000000002","text":"aaaa","url":"e"},"tabID":null,"url":"aaaa"}, "out": null},
+  {"name": "edge 2", "in": {"draft":{"tabID":"00000008-0000-4000-8000-000000000008","text":"/issues","url":"/issues"},"tabID":"00000008-0000-4000-8000-000000000008","url":"/issues"}, "out": {"tabID":"00000008-0000-4000-8000-000000000008","text":"/issues","url":"/issues"}},
+  {"name": "edge 3", "in": {"draft":null,"tabID":null,"url":"aaaa"}, "out": null},
+  {"name": "edge 4", "in": {"draft":null,"tabID":"00000004-0000-4000-8000-000000000004","url":"aaaa"}, "out": null},
+  {"name": "edge 5", "in": {"draft":{"tabID":"00000002-0000-4000-8000-000000000002","text":"https://user:pw@example.com:8443/a%20b","url":"/issues"},"tabID":"00000002-0000-4000-8000-000000000002","url":"/issues"}, "out": {"tabID":"00000002-0000-4000-8000-000000000002","text":"https://user:pw@example.com:8443/a%20b","url":"/issues"}},
+  {"name": "edge 6", "in": {"draft":{"tabID":"00000002-0000-4000-8000-000000000002","text":"aaaa","url":"aaaa"},"tabID":"00000002-0000-4000-8000-000000000002","url":"aaaa"}, "out": {"tabID":"00000002-0000-4000-8000-000000000002","text":"aaaa","url":"aaaa"}},
+  {"name": "from the tests 1", "in": {"draft":{"tabID":"00000001-0000-4000-8000-000000000001","text":"https://github.com/VictorKildahl/craaaaa","url":"https://github.com/VictorKildahl/cra"},"tabID":"00000002-0000-4000-8000-000000000002","url":"https://github.com/VictorKildahl/cra"}, "out": null}
+]},
+{"id": "DeveloperAddressEdit.opensSuggestions(text:startedWith:)", "takes": [["text", "String"], ["startedWith", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"startedWith":"null","text":"true"}, "out": true},
+  {"name": "edge 2", "in": {"startedWith":"https://github.com/crabrowser/cra/issues/1736","text":"https://github.com/crabrowser/cra/issues/1736"}, "out": false}
+]}
+]}

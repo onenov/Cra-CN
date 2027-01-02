@@ -1,0 +1,12 @@
+{"format": 1, "source": "FindBarKeys.swift", "functions": [
+{"id": "FindBarKeys.barKeeps(fromItsOwnPage:onPress:)", "takes": [["fromItsOwnPage", "Bool"], ["onPress", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"fromItsOwnPage":true,"onPress":true}, "out": false},
+  {"name": "from the tests 2", "in": {"fromItsOwnPage":true,"onPress":false}, "out": true},
+  {"name": "from the tests 3", "in": {"fromItsOwnPage":false,"onPress":false}, "out": false},
+  {"name": "edge 1", "in": {"fromItsOwnPage":false,"onPress":true}, "out": false}
+]},
+{"id": "FindBarKeys.tabLeavesField(buttonTakesKeys:)", "takes": [["buttonTakesKeys", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"buttonTakesKeys":true}, "out": true},
+  {"name": "from the tests 2", "in": {"buttonTakesKeys":false}, "out": false}
+]}
+]}

@@ -26,9 +26,16 @@ final class DownloadsFolderWatcher {
         self.store = store
         self.scheduler = scheduler
         // Hide from Cra keeps a file off the list, here as on Library ▸ Media: read again without it.
-        observeChanges(of: { [weak store] in store?.settings.mediaHidden ?? [] }) { [weak self] _ in
+        DownloadHistory.shared.folderCleared = { [weak store] in store?.settings.downloadsClearedAt = $0 }
+        observeChanges(of: { [weak store] in Off(hidden: store?.settings.mediaHidden ?? [], clearedAt: store?.settings.downloadsClearedAt) }) { [weak self] _ in
             if self?.watched != nil { self?.read() }
         }
+    }
+
+    /// What keeps a file of the folder off the list.
+    private struct Off: Equatable {
+        var hidden: [String]
+        var clearedAt: Date?
     }
 
     /// The list may show now: the first time, watch the folder; each time, read it, since the folder's watch hears
@@ -66,9 +73,9 @@ final class DownloadsFolderWatcher {
         guard let store, let folder = watched else { return }
         if reading { readAgain = true; return }
         reading = true
-        let hidden = Set(store.settings.mediaHidden)
+        let hidden = Set(store.settings.mediaHidden), clearedAt = store.settings.downloadsClearedAt
         Task.detached(priority: .utility) {
-            let files = Self.newest(in: folder.path, hidden: hidden)
+            let files = Self.newest(in: folder.path, hidden: hidden, clearedAt: clearedAt)
             await MainActor.run {
                 let watcher = DownloadsFolderWatcher.shared
                 watcher.reading = false
@@ -88,8 +95,8 @@ final class DownloadsFolderWatcher {
 
     /// The folder's top level, one name at a time (readdir, as MediaFolderScan reads Library ▸ Media's folders), each
     /// file or folder with the date it last changed. Links are left out, and so is what the Finder hides.
-    nonisolated static func newest(in folder: String, hidden: Set<String>) -> [DownloadsFolderFeed.File] {
-        var newest = DownloadsFolderFeed.Newest(hidden: hidden)
+    nonisolated static func newest(in folder: String, hidden: Set<String>, clearedAt: Date? = nil) -> [DownloadsFolderFeed.File] {
+        var newest = DownloadsFolderFeed.Newest(hidden: hidden, clearedAt: clearedAt)
         guard let real = realpath(folder, nil) else { return [] }
         // The folder's path as given, so the rows' paths match the downloads' own (DownloadList.tray takes each file once).
         let prefix = folder.hasSuffix("/") ? folder : folder + "/"

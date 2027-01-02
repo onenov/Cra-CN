@@ -1,0 +1,246 @@
+{"format": 1, "source": "SidebarHeaderLayout.swift", "functions": [
+{"id": "SidebarHeaderLayout.Glass.centre", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 26}
+]},
+{"id": "SidebarHeaderLayout.Glass.forwardReveal", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.18}
+]},
+{"id": "SidebarHeaderLayout.Glass.gap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "SidebarHeaderLayout.Glass.height", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 52}
+]},
+{"id": "SidebarHeaderLayout.Glass.historyResize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "SidebarHeaderLayout.Glass.inset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "SidebarHeaderLayout.Glass.isNarrow(width:fullscreen:developer:)", "takes": [["width", "Double"], ["fullscreen", "Bool"], ["developer", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"developer":true,"fullscreen":false,"width":-1}, "out": true},
+  {"name": "edge 2", "in": {"developer":false,"fullscreen":true,"width":176}, "out": true},
+  {"name": "edge 3", "in": {"developer":false,"fullscreen":false,"width":208.593}, "out": true},
+  {"name": "edge 4", "in": {"developer":false,"fullscreen":true,"width":257}, "out": false},
+  {"name": "from the tests 1", "in": {"developer":true,"fullscreen":true,"width":194}, "out": true},
+  {"name": "from the tests 2", "in": {"developer":true,"fullscreen":true,"width":195}, "out": false},
+  {"name": "from the tests 3", "in": {"developer":true,"fullscreen":false,"width":263}, "out": false},
+  {"name": "from the tests 4", "in": {"developer":false,"fullscreen":false,"width":177}, "out": true},
+  {"name": "from the tests 5", "in": {"developer":false,"fullscreen":false,"width":245}, "out": false}
+]},
+{"id": "SidebarHeaderLayout.Glass.menuWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 18}
+]},
+{"id": "SidebarHeaderLayout.Glass.narrowBelow", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 245}
+]},
+{"id": "SidebarHeaderLayout.Glass.navButtons(width:canGoForward:developer:fullscreen:)", "takes": [["width", "Double"], ["canGoForward", "Bool"], ["developer", "Bool"], ["fullscreen", "Bool"]], "gives": "[(x: Double, size: Double)]", "cases": [
+  {"name": "edge 1", "in": {"canGoForward":false,"developer":true,"fullscreen":true,"width":0.91}, "out": [{"size":0,"x":-31.09},{"size":0,"x":-31.09},{"size":0,"x":-25.09}]},
+  {"name": "edge 2", "in": {"canGoForward":true,"developer":false,"fullscreen":false,"width":3}, "out": [{"size":0,"x":-11},{"size":0,"x":-11},{"size":0,"x":-5}]},
+  {"name": "edge 3", "in": {"canGoForward":false,"developer":false,"fullscreen":false,"width":187}, "out": [{"size":30,"x":113},{"size":30,"x":113},{"size":30,"x":149}]},
+  {"name": "edge 4", "in": {"canGoForward":true,"developer":true,"fullscreen":false,"width":208}, "out": [{"size":31,"x":83},{"size":31,"x":114},{"size":31,"x":151}]},
+  {"name": "edge 5", "in": {"canGoForward":true,"developer":true,"fullscreen":true,"width":24}, "out": [{"size":0,"x":-8},{"size":0,"x":-8},{"size":0,"x":-2}]},
+  {"name": "edge 6", "in": {"canGoForward":false,"developer":true,"fullscreen":false,"width":3}, "out": [{"size":0,"x":-29},{"size":0,"x":-29},{"size":0,"x":-23}]},
+  {"name": "from the tests 1", "in": {"canGoForward":true,"developer":false,"fullscreen":true,"width":177}, "out": [{"size":36,"x":55},{"size":36,"x":91},{"size":36,"x":133}]},
+  {"name": "from the tests 2", "in": {"canGoForward":true,"developer":false,"fullscreen":false,"width":164}, "out": [{"size":23,"x":81},{"size":23,"x":104},{"size":23,"x":133}]}
+]},
+{"id": "SidebarHeaderLayout.Glass.size", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 36}
+]},
+{"id": "SidebarHeaderLayout.Glass.toggleX", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 81}
+]},
+{"id": "SidebarHeaderLayout.Glass.toggleX(fullscreen:)", "takes": [["fullscreen", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"fullscreen":false}, "out": 81},
+  {"name": "edge 2", "in": {"fullscreen":true}, "out": 13}
+]},
+{"id": "SidebarHeaderLayout.Glass.usesFieldFill(dark:)", "takes": [["self", "SidebarHeaderLayout.Glass"], ["dark", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"dark":false,"self":{"reduceTransparency":false,"settings":{"liquidGlassSidebarButtons":true,"liquidGlassSidebarControls":true},"supported":true}}, "out": false},
+  {"name": "edge 2", "in": {"dark":false,"self":{"reduceTransparency":false,"settings":{"liquidGlassCommandBar":true,"liquidGlassSidebarButtons":true,"liquidGlassSidebarControls":true},"supported":true}}, "out": false},
+  {"name": "edge 3", "in": {"dark":true,"self":{"reduceTransparency":false,"settings":{"glassStyle":"clear","liquidGlassSidebarButtons":true,"liquidGlassSidebarControls":true},"supported":true}}, "out": false}
+]},
+{"id": "SidebarHeaderLayout.Glass.usesMacOSGlass(dark:)", "takes": [["self", "SidebarHeaderLayout.Glass"], ["dark", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"dark":true,"self":{"reduceTransparency":false,"settings":{"linksStayInPinnedFolders":true,"liquidGlassCommandBar":true,"liquidGlassSidebarButtons":true,"liquidGlassSidebarControls":true,"littleWindowArchiveAfter":"twelveHours","littleWindowInSpaceColor":true},"supported":true}}, "out": false},
+  {"name": "edge 2", "in": {"dark":false,"self":{"reduceTransparency":false,"settings":{"linksStayInPinnedFolders":true,"liquidGlassCommandBar":false,"liquidGlassSidebarButtons":true,"liquidGlassSidebarControls":true,"littleWindowArchiveAfter":"twelveHours","littleWindowInSpaceColor":true},"supported":true}}, "out": true}
+]},
+{"id": "SidebarHeaderLayout.developerButtonHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 32}
+]},
+{"id": "SidebarHeaderLayout.developerButtons(width:)", "takes": [["width", "Double"]], "gives": "[(x: Double, width: Double)]", "cases": [
+  {"name": "edge 1", "in": {"width":155}, "out": [{"width":32,"x":48},{"width":32,"x":82},{"width":19,"x":116},{"width":14,"x":135}]},
+  {"name": "edge 2", "in": {"width":20}, "out": [{"width":32,"x":-87},{"width":32,"x":-53},{"width":19,"x":-19},{"width":14,"x":0}]},
+  {"name": "edge 3", "in": {"width":25.25}, "out": [{"width":32,"x":-81.75},{"width":32,"x":-47.75},{"width":19,"x":-13.75},{"width":14,"x":5.25}]},
+  {"name": "edge 4", "in": {"width":-255}, "out": [{"width":32,"x":-362},{"width":32,"x":-328},{"width":19,"x":-294},{"width":14,"x":-275}]},
+  {"name": "edge 5", "in": {"width":11}, "out": [{"width":32,"x":-96},{"width":32,"x":-62},{"width":19,"x":-28},{"width":14,"x":-9}]},
+  {"name": "edge 6", "in": {"width":255}, "out": [{"width":32,"x":148},{"width":32,"x":182},{"width":19,"x":216},{"width":14,"x":235}]}
+]},
+{"id": "SidebarHeaderLayout.edgeInset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "SidebarHeaderLayout.hitOutset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "SidebarHeaderLayout.hitSpans(width:afterLights:developer:)", "takes": [["width", "Double"], ["afterLights", "Double"], ["developer", "Bool"]], "gives": "[ClosedRange<Double>]", "cases": [
+  {"name": "edge 1", "in": {"afterLights":1.5,"developer":false,"width":0.5}, "out": [[-122.5,-88.5],[-88.5,-58.5],[-60.5,-30.5],[-32.5,-2.5]]},
+  {"name": "edge 2", "in": {"afterLights":101,"developer":true,"width":1234.49}, "out": [[100,134],[1127.49,1161.49],[1161.49,1195.49],[1195.49,1229.49]]},
+  {"name": "edge 3", "in": {"afterLights":11.245,"developer":true,"width":7}, "out": [[-135,-101],[-82,-52],[-54,-24],[-26,4]]},
+  {"name": "edge 4", "in": {"afterLights":1,"developer":false,"width":33}, "out": [[-90,-56],[-56,-26],[-28,2],[0,30]]},
+  {"name": "edge 5", "in": {"afterLights":-0.5,"developer":false,"width":1}, "out": [[-122,-88],[-88,-58],[-60,-30],[-32,-2]]},
+  {"name": "edge 6", "in": {"afterLights":-24,"developer":true,"width":3599}, "out": [[-25,9],[3492,3526],[3526,3560],[3560,3594]]},
+  {"name": "from the tests 1", "in": {"afterLights":79,"developer":false,"width":212}, "out": [[71,105],[105,139],[139,173],[173,207]]}
+]},
+{"id": "SidebarHeaderLayout.isNarrow(width:)", "takes": [["width", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"width":219}, "out": false},
+  {"name": "edge 2", "in": {"width":1.49}, "out": true},
+  {"name": "from the tests 1", "in": {"width":164}, "out": true}
+]},
+{"id": "SidebarHeaderLayout.narrowBelow", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 212}
+]},
+{"id": "SidebarHeaderLayout.narrowEdgeInset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "SidebarHeaderLayout.navButtons(width:)", "takes": [["width", "Double"]], "gives": "[(x: Double, size: Double)]", "cases": [
+  {"name": "edge 1", "in": {"width":23.4}, "out": [{"size":28,"x":-64.6},{"size":28,"x":-36.599999999999994},{"size":28,"x":-8.599999999999994}]},
+  {"name": "edge 2", "in": {"width":2}, "out": [{"size":28,"x":-86},{"size":28,"x":-58},{"size":28,"x":-30}]},
+  {"name": "edge 3", "in": {"width":32}, "out": [{"size":28,"x":-56},{"size":28,"x":-28},{"size":28,"x":0}]},
+  {"name": "edge 4", "in": {"width":1.5}, "out": [{"size":28,"x":-86.5},{"size":28,"x":-58.5},{"size":28,"x":-30.5}]},
+  {"name": "edge 5", "in": {"width":246}, "out": [{"size":32,"x":140},{"size":32,"x":174},{"size":32,"x":208}]},
+  {"name": "edge 6", "in": {"width":211}, "out": [{"size":28,"x":123},{"size":28,"x":151},{"size":28,"x":179}]}
+]},
+{"id": "SidebarHeaderLayout.titleRowBox(centre:height:)", "takes": [["centre", "Double"], ["height", "Double"]], "gives": "(y: Double, glyphDrop: Double)", "cases": [
+  {"name": "edge 1", "in": {"centre":16,"height":18}, "out": {"glyphDrop":1,"y":6}},
+  {"name": "edge 2", "in": {"centre":1.1,"height":30}, "out": {"glyphDrop":1,"y":-14.9}},
+  {"name": "edge 3", "in": {"centre":2,"height":2}, "out": {"glyphDrop":1,"y":0}},
+  {"name": "edge 4", "in": {"centre":98.99,"height":97.99}, "out": {"glyphDrop":1,"y":48.995}},
+  {"name": "edge 5", "in": {"centre":2.49,"height":33}, "out": {"glyphDrop":1,"y":-15.01}},
+  {"name": "edge 6", "in": {"centre":3.319,"height":41}, "out": {"glyphDrop":1,"y":-18.181}}
+]},
+{"id": "SidebarHeaderLayout.titleRowBoxRaise", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "SidebarHeaderLayout.titleRowButtons(toolbarShown:splitShown:developerMode:)", "takes": [["toolbarShown", "Bool"], ["splitShown", "Bool"], ["developerMode", "Bool"]], "gives": "SidebarHeaderLayout.TitleRowButtons", "cases": [
+  {"name": "edge 1", "in": {"developerMode":false,"splitShown":false,"toolbarShown":false}, "out": "navigation"},
+  {"name": "edge 2", "in": {"developerMode":true,"splitShown":false,"toolbarShown":false}, "out": "developer"},
+  {"name": "edge 3", "in": {"developerMode":false,"splitShown":true,"toolbarShown":false}, "out": "toggleOnly"},
+  {"name": "edge 4", "in": {"developerMode":true,"splitShown":true,"toolbarShown":false}, "out": "developer"},
+  {"name": "edge 5", "in": {"developerMode":false,"splitShown":false,"toolbarShown":true}, "out": "toggleOnly"},
+  {"name": "edge 6", "in": {"developerMode":true,"splitShown":false,"toolbarShown":true}, "out": "developer"},
+  {"name": "edge 7", "in": {"developerMode":false,"splitShown":true,"toolbarShown":true}, "out": "toggleOnly"},
+  {"name": "edge 8", "in": {"developerMode":true,"splitShown":true,"toolbarShown":true}, "out": "developer"}
+]},
+{"id": "SidebarHeaderLayout.toggleAfterLights", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 77}
+]},
+{"id": "SidebarHeaderLayout.toggleGlyphDrop", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "SidebarHeaderLayout.toggleInFullscreen", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "SidebarHeaderLayout.toggleX(width:afterLights:developer:toggleSize:)", "takes": [["width", "Double"], ["afterLights", "Double"], ["developer", "Bool"], ["toggleSize", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"afterLights":157.149,"developer":false,"toggleSize":0,"width":51}, "out": -39},
+  {"name": "edge 2", "in": {"afterLights":-0.51,"developer":true,"toggleSize":101,"width":0.51}, "out": -209.49},
+  {"name": "edge 3", "in": {"afterLights":0,"developer":true,"toggleSize":0.15,"width":500}, "out": 0},
+  {"name": "edge 4", "in": {"afterLights":220,"developer":true,"toggleSize":401,"width":400}, "out": -110},
+  {"name": "edge 5", "in": {"afterLights":107.15,"developer":false,"toggleSize":73.5,"width":73.5}, "out": -90},
+  {"name": "edge 6", "in": {"afterLights":175,"developer":true,"toggleSize":111.442,"width":99}, "out": -121.442},
+  {"name": "from the tests 1", "in": {"afterLights":77,"developer":false,"toggleSize":32,"width":212}, "out": 72}
+]},
+{"id": "SidebarMoreMenu.arrowGap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "SidebarMoreMenu.arrowHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "SidebarMoreMenu.arrowWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "SidebarMoreMenu.cornerRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "SidebarMoreMenu.fill(shadedDark:)", "takes": [["ink", "RGB"]], "gives": "RGB", "cases": [
+  {"name": "edge 1", "in": {"ink":{"b":0.5403215219127563,"g":0.7432217228425162,"r":0.7482556758338751}}, "out": {"b":0.08104822828691344,"g":0.11148325842637742,"r":0.11223835137508126}},
+  {"name": "edge 2", "in": {"ink":{"b":96,"g":156,"r":-0.009999}}, "out": {"b":1,"g":1,"r":0}},
+  {"name": "edge 3", "in": {"ink":{"b":0,"g":0,"r":0}}, "out": {"b":0,"g":0,"r":0}},
+  {"name": "edge 4", "in": {"ink":{"b":60.64,"g":0,"r":0}}, "out": {"b":1,"g":0,"r":0}},
+  {"name": "edge 5", "in": {"ink":{"b":0.9174261004306696,"g":32,"r":0.9806807086953031}}, "out": {"b":0.13761391506460044,"g":1,"r":0.14710210630429546}},
+  {"name": "edge 6", "in": {"ink":{"b":4.01,"g":71,"r":6.469}}, "out": {"b":0.6014999999999999,"g":1,"r":0.97035}},
+  {"name": "from the tests 1", "in": {"ink":{"b":-0.08,"g":0.336,"r":0.437}}, "out": {"b":0,"g":0.0504,"r":0.06555}}
+]},
+{"id": "SidebarMoreMenu.height(rows:)", "takes": [["rows", "Int"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"rows":212}, "out": 8496},
+  {"name": "edge 2", "in": {"rows":-70}, "out": -2784},
+  {"name": "edge 3", "in": {"rows":134}, "out": 5376},
+  {"name": "edge 4", "in": {"rows":40}, "out": 1616},
+  {"name": "edge 5", "in": {"rows":13}, "out": 536},
+  {"name": "edge 6", "in": {"rows":800}, "out": 32016}
+]},
+{"id": "SidebarMoreMenu.highlight(shadedDark:)", "takes": [["ink", "RGB"]], "gives": "RGB", "cases": [
+  {"name": "edge 1", "in": {"ink":{"b":95.99,"g":81,"r":0.08}}, "out": {"b":1,"g":1,"r":0.1646956}},
+  {"name": "edge 2", "in": {"ink":{"b":254,"g":81,"r":70.15}}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "edge 3", "in": {"ink":{"b":-11,"g":255,"r":-81}}, "out": {"b":0,"g":1,"r":0}},
+  {"name": "edge 4", "in": {"ink":{"b":-0.85,"g":-0.85,"r":-0.85}}, "out": {"b":0,"g":0,"r":0}},
+  {"name": "edge 5", "in": {"ink":{"b":0.8166274509803921,"g":0.9538823529411765,"r":-0.5}}, "out": {"b":0.4841672423529411,"g":0.5436940070588235,"r":0}},
+  {"name": "edge 6", "in": {"ink":{"b":0.04294116977972451,"g":0.057058827405558954,"r":0.019999977763698745}}, "out": {"b":0.14862337062761763,"g":0.15474612815165392,"r":0.13867389035622732}}
+]},
+{"id": "SidebarMoreMenu.highlightRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "SidebarMoreMenu.iconCentre", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 27.5}
+]},
+{"id": "SidebarMoreMenu.inset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "SidebarMoreMenu.placement(button:size:window:screen:)", "takes": [["button", "CGRect"], ["size", "CGSize"], ["window", "CGRect"], ["screen", "CGRect"]], "gives": "(origin: CGPoint, arrowX: CGFloat)", "cases": [
+  {"name": "edge 1", "in": {"button":{"height":740,"width":4.022,"x":32,"y":5},"screen":{"height":0,"width":14,"x":160,"y":741},"size":{"height":70.805,"width":70.795},"window":{"height":0.99,"width":1.99,"x":8.925,"y":70.805}}, "out": {"arrowX":18,"origin":{"x":160,"y":-75.805}}},
+  {"name": "edge 2", "in": {"button":{"height":28,"width":14,"x":16,"y":15.99},"screen":{"height":67,"width":739,"x":1.99,"y":7.536},"size":{"height":2.51,"width":0},"window":{"height":1.99,"width":27.51,"x":16.99,"y":2}}, "out": {"arrowX":-18,"origin":{"x":"Infinity","y":3.4800000000000004}}},
+  {"name": "edge 3", "in": {"button":{"height":2,"width":1,"x":741,"y":741},"screen":{"height":211,"width":1,"x":160.01,"y":134},"size":{"height":742,"width":30},"window":{"height":741,"width":5,"x":28,"y":9}}, "out": {"arrowX":12,"origin":{"x":160.01,"y":-11}}},
+  {"name": "edge 4", "in": {"button":{"height":51,"width":2,"x":7,"y":8},"screen":{"height":1440,"width":2,"x":369.995,"y":50},"size":{"height":10,"width":14},"window":{"height":739.99,"width":10,"x":1440,"y":9}}, "out": {"arrowX":-4,"origin":{"x":369.995,"y":-12}}},
+  {"name": "edge 5", "in": {"button":{"height":31,"width":160,"x":134,"y":652.186},"screen":{"height":0.9,"width":740,"x":0,"y":0.49},"size":{"height":160,"width":740},"window":{"height":28,"width":320,"x":24,"y":73.726}}, "out": {"arrowX":214,"origin":{"x":0,"y":482.18600000000004}}},
+  {"name": "edge 6", "in": {"button":{"height":160.01,"width":534.834,"x":13.99,"y":14.99},"screen":{"height":134,"width":159,"x":103,"y":3},"size":{"height":2,"width":535.834},"window":{"height":200,"width":134.01,"x":535.834,"y":50.01}}, "out": {"arrowX":178.40699999999998,"origin":{"x":103,"y":2.99}}},
+  {"name": "from the tests 1", "in": {"button":{"height":28,"width":28,"x":-148,"y":740},"screen":{"height":880,"width":1440,"x":-1440,"y":0},"size":{"height":102,"width":353},"window":{"height":880,"width":1440,"x":-1440,"y":0}}, "out": {"arrowX":219,"origin":{"x":-353,"y":628}}}
+]},
+{"id": "SidebarMoreMenu.rowHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "SidebarMoreMenu.rows(developerMode:)", "takes": [["developerMode", "Bool"]], "gives": "[SidebarMoreMenu.Row]", "cases": [
+  {"name": "edge 1", "in": {"developerMode":false}, "out": [{"action":"reload","needsTab":true,"title":"Reload"},{"action":"toggleSidebar","needsTab":false,"title":"Toggle Sidebar"}]},
+  {"name": "edge 2", "in": {"developerMode":true}, "out": [{"action":"reload","needsTab":true,"title":"Reload"},{"action":"hardReload","needsTab":true,"title":"Force Reload"},{"action":"clearCookies","needsTab":true,"title":"Clear Cookies"},{"action":"toggleSidebar","needsTab":false,"title":"Toggle Sidebar"}]}
+]},
+{"id": "SidebarMoreMenu.shortcutGap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "SidebarMoreMenu.shortcutTrailing", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 21}
+]},
+{"id": "SidebarMoreMenu.titleX", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 50.5}
+]},
+{"id": "SidebarMoreMenu.tones(theme:dark:)", "takes": [["theme", "SpaceTheme"], ["dark", "Bool"]], "gives": "ArcMenuTones", "cases": [
+  {"name": "edge 1", "in": {"dark":true,"theme":{"accent":"toggleSidebar","appearance":"reload","dark":{"accent":"%2F%zz","extendedColors":[[]],"intensity":1002,"noise":0.9,"solid":true,"vibrant":true},"extendedColors":[[29,13],[0.09,0],[5,100]],"intensity":1001,"key":["Toggle ","file:///Users/me/a.pdf","lig"],"lightTranslucency":true,"noise":1002,"solid":true,"vibrant":true}}, "out": {"disabled":{"b":0.5058823529411764,"g":0.47058823529411764,"r":0.4745098039215686},"fill":{"b":0.05237852684184792,"g":0.052378536946603244,"r":0.052378524315658724},"hover":{"b":0.2814420346578349,"g":0.28144206387371395,"r":0.2814420273538641},"ink":{"b":1,"g":1,"r":1},"separator":{"b":0.2814420346578349,"g":0.28144206387371395,"r":0.2814420273538641},"shortcut":{"b":0.33666496878929364,"g":0.33666497586262234,"r":0.33666496702096116}}},
+  {"name": "edge 2", "in": {"dark":false,"theme":{"accent":"#F8D558","appearance":"light","colors":["#F8D558","#F8D558"],"intensity":0.8,"lightTranslucency":null,"noise":0,"solid":true,"vibrant":false}}, "out": {"disabled":{"b":0.6705882352941176,"g":0.6705882352941176,"r":0.6705882352941176},"fill":{"b":0.9891943556519897,"g":0.9933684715122825,"r":0.9943732138691753},"hover":{"b":0.7838871130397929,"g":0.8673694302456492,"r":0.8874642773835067},"ink":{"b":0,"g":0,"r":0},"separator":{"b":0.7838871130397929,"g":0.8673694302456492,"r":0.8874642773835067},"shortcut":{"b":0.5677742260795857,"g":0.7347388604912982,"r":0.7749285547670136}}},
+  {"name": "edge 3", "in": {"dark":true,"theme":{"accent":"#0000B5","appearance":"light","colors":["#5567CB","#76FFC4"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}}, "out": {"disabled":{"b":0.5058823529411764,"g":0.47058823529411764,"r":0.4745098039215686},"fill":{"b":0.10647058237463254,"g":0,"r":0},"hover":{"b":0.4378383948197751,"g":0.13,"r":0.13},"ink":{"b":1,"g":1,"r":1},"separator":{"b":0.4378383948197751,"g":0.13,"r":0.13},"shortcut":{"b":0.37452940766224285,"g":0.30000000000000004,"r":0.30000000000000004}}},
+  {"name": "edge 4", "in": {"dark":true,"theme":{"accent":"#FFCBD1","appearance":"light","colors":["#FFCBD1","#FFCBD1"],"extendedColors":[[3.5,21]],"intensity":0.8,"noise":0,"solid":true,"vibrant":false}}, "out": {"disabled":{"b":0.5058823529411764,"g":0.47058823529411764,"r":0.4745098039215686},"fill":{"b":0.021087042276547004,"g":0,"r":0.10833462856922593},"hover":{"b":0.19096896533418037,"g":0.10461572947217518,"r":0.4432279115822029},"ink":{"b":1,"g":1,"r":1},"separator":{"b":0.19096896533418037,"g":0.10461572947217518,"r":0.4432279115822029},"shortcut":{"b":0.3147609295935829,"g":0.30000000000000004,"r":0.3758342399984582}}},
+  {"name": "edge 5", "in": {"dark":false,"theme":{"accent":"light fill: -mailto:a@example.com","appearance":"Reload","dark":{"accent":"#01021F","colors":["#2B2734","#2B2734"],"intensity":1,"noise":0,"solid":false,"vibrant":false},"extendedColors":[[0.51]],"intensity":0.51,"key":["LIGHT"],"lightTranslucency":false,"noise":2.01,"overlay":"sand","solid":true,"vibrant":false,"wheel":"analogous"}}, "out": {"disabled":{"b":0.6705882352941176,"g":0.6705882352941176,"r":0.6705882352941176},"fill":{"b":0.9934919017894566,"g":0.9934919024631069,"r":0.993491901621044},"hover":{"b":0.8698380357891305,"g":0.8698380492621376,"r":0.8698380324208783},"ink":{"b":0,"g":0,"r":0},"separator":{"b":0.8698380357891305,"g":0.8698380492621376,"r":0.8698380324208783},"shortcut":{"b":0.7396760715782611,"g":0.7396760985242753,"r":0.7396760648417566}}},
+  {"name": "edge 6", "in": {"dark":false,"theme":{"accent":"#005400","appearance":"light","colors":["#4D864D","#336A33"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}}, "out": {"disabled":{"b":0.6705882352941176,"g":0.6705882352941176,"r":0.6705882352941176},"fill":{"b":0.9899999987181574,"g":0.9932941178877951,"r":0.9899999969313866},"hover":{"b":0.7999999743631467,"g":0.8658823577559009,"r":0.7999999386277321},"ink":{"b":0,"g":0,"r":0},"separator":{"b":0.7999999743631467,"g":0.8658823577559009,"r":0.7999999386277321},"shortcut":{"b":0.5999999487262935,"g":0.7317647155118019,"r":0.5999998772554642}}},
+  {"name": "from the tests 1", "in": {"dark":true,"theme":{"appearance":"light","colors":["#E9B300"],"intensity":0.5,"noise":0,"solid":false,"vibrant":false}}, "out": {"disabled":{"b":0.5058823529411764,"g":0.47058823529411764,"r":0.4745098039215686},"fill":{"b":0,"g":0.049591720207474765,"r":0.06760967794873471},"hover":{"b":0.10781975312674386,"g":0.2733845406358718,"r":0.3254798618531767},"ink":{"b":1,"g":1,"r":1},"separator":{"b":0.10781975312674386,"g":0.2733845406358718,"r":0.3254798618531767},"shortcut":{"b":0.30000000000000004,"g":0.33471420414523234,"r":0.3473267745641143}}},
+  {"name": "from the tests 2", "in": {"dark":false,"theme":{"appearance":"light","colors":["#E9B300"],"intensity":0.5,"noise":0,"solid":false,"vibrant":false}}, "out": {"disabled":{"b":0.6705882352941176,"g":0.6705882352941176,"r":0.6705882352941176},"fill":{"b":0.9894885749922583,"g":0.9933061146804983,"r":0.994507311863249},"hover":{"b":0.7897714998451648,"g":0.8661222936099664,"r":0.8901462372649797},"ink":{"b":0,"g":0,"r":0},"separator":{"b":0.7897714998451648,"g":0.8661222936099664,"r":0.8901462372649797},"shortcut":{"b":0.5795429996903296,"g":0.7322445872199327,"r":0.7802924745299593}}}
+]},
+{"id": "SidebarMoreMenu.width", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 200}
+]},
+{"id": "SidebarMoreMenu.width(for:)", "takes": [["rows", "[(title: Double, shortcut: Double)]"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"rows":[{"shortcut":-200,"title":74},{"shortcut":178,"title":115},{"shortcut":178,"title":-200},{"shortcut":212.99,"title":182},{"shortcut":383.349,"title":-0.75},{"shortcut":-64,"title":20.99}]}, "out": 472},
+  {"name": "edge 2", "in": {"rows":[{"shortcut":0.01,"title":193},{"shortcut":0,"title":71}]}, "out": 271},
+  {"name": "edge 3", "in": {"rows":[{"shortcut":0.75,"title":0.75}]}, "out": 200},
+  {"name": "edge 4", "in": {"rows":[]}, "out": 200},
+  {"name": "edge 5", "in": {"rows":[{"shortcut":73,"title":74},{"shortcut":0.41,"title":199}]}, "out": 277},
+  {"name": "edge 6", "in": {"rows":[{"shortcut":1.9,"title":0},{"shortcut":-1440,"title":0.25}]}, "out": 200},
+  {"name": "edge 7", "in": {"rows":[{"shortcut":5.431,"title":8.348},{"shortcut":9.348,"title":8.348},{"shortcut":182,"title":9.358}]}, "out": 268},
+  {"name": "edge 8", "in": {"rows":[{"shortcut":0.5,"title":179},{"shortcut":2.49,"title":74},{"shortcut":71.98,"title":71.99},{"shortcut":0.5,"title":149},{"shortcut":0.152,"title":0},{"shortcut":213.99,"title":0.152}]}, "out": 291},
+  {"name": "from the tests 1", "in": {"rows":[{"shortcut":55,"title":100}]}, "out": 232},
+  {"name": "from the tests 2", "in": {"rows":[{"shortcut":0,"title":225.2}]}, "out": 297}
+]}
+]}

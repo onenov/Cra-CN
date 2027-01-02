@@ -6,6 +6,15 @@ import Testing
 struct CommandBarDedupeTests {
     typealias Row = CommandBarDedupe.Row
 
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3131"), arguments: ["example.com", "[::1]"])
+    func encodedSlashStaysInItsPathSegment(host: String) {
+        let address = "\(host)/a%2Fb"
+        let url = "https://" + address
+        #expect(CommandBarDedupe.completionAddress(url + "/") == address)
+        #expect(CommandBarDedupe.comparableURL(url + "/?q=1#top") == url + "?q=1#top")
+        #expect(CommandBarDedupe.comparableURL(url + "/") != CommandBarDedupe.comparableURL("https://\(host)/a/b/"))
+    }
+
     @Test func comparableAddress() {
         #expect(CommandBarDedupe.comparableURL("https://www.semrush.com/projects/") == "https://semrush.com/projects")
         #expect(CommandBarDedupe.comparableURL("https://semrush.com/projects") == "https://semrush.com/projects")
@@ -80,7 +89,7 @@ struct CommandBarDedupeTests {
     private static func refComparableURL(_ url: String) -> String {
         guard var c = URLComponents(string: url), let host = c.host?.lowercased() else { return url }
         c.host = host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
-        if c.path.hasSuffix("/") { c.path.removeLast() }
+        if c.percentEncodedPath.hasSuffix("/") { c.percentEncodedPath.removeLast() }
         return c.string ?? url
     }
 

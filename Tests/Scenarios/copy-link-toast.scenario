@@ -1,0 +1,24 @@
+# promise: #3156
+# Copy Link Address in a page's right-click menu shows Cra's own toast at the top right, not Chrome's "Link copied" pill
+# in the middle of the page. The right-click goes through Chromium's real menu and the hook picks the row; the test copy
+# copies to a pasteboard of its own. Engine -46 and later.
+budget rss=700 stalls50=10
+env CRA_TEST_PASTEBOARD=cra.scenario.copy-link-toast
+cra://debug?setPasteboard=start
+cra://open?url=${ORIGIN}/whole-page-link.html
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?nextPageMenuCommand=IDC_CONTENT_CONTEXT_COPYLINKLOCATION
+expect-log Cra next page menu command IDC_CONTENT_CONTEXT_COPYLINKLOCATION: set
+cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mousePressed","x":200,"y":200,"button":"right","clickCount":1}
+cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mouseReleased","x":200,"y":200,"button":"right","clickCount":1}
+expect-log Cra page menu runs command
+# Both are read before either is checked: Chrome's pill is gone after a few seconds, so a read after a failed check
+# would always find none.
+wait 0.5
+cra://debug?toastShown=copied
+cra://debug?chromeToast=copied
+expect-log toast shown copied: yes 'Copied Link'$
+expect-log Cra chrome toast copied: none$
+cra://debug?pasteboard=copied
+expect-log pasteboard copied: .*127\.0\.0\.1

@@ -1,3 +1,4 @@
+import CoreGraphics
 import CraCore
 import Testing
 
@@ -18,6 +19,17 @@ struct TitleBarDoubleClickTests {
         #expect(!TitleBarDoubleClick.runs(clickCount: 1, dragged: false), "a single click focuses the pane")
         #expect(!TitleBarDoubleClick.runs(clickCount: 2, dragged: true), "a drag moves the window")
         #expect(!TitleBarDoubleClick.runs(clickCount: 3, dragged: false))
+    }
+
+    /// macOS 27 zooms for the double click itself, before the release reaches the toolbar: Cra zoomed a second time and the
+    /// window went straight back.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/685"))
+    func notASecondTimeWhenMacOSRanIt() {
+        let window = CGRect(x: 164, y: -795, width: 1000, height: 700), zoomed = CGRect(x: 0, y: -1039, width: 1728, height: 1008)
+        #expect(TitleBarDoubleClick.macOSRanIt(frameAtFirstClick: window, frame: zoomed))
+        #expect(TitleBarDoubleClick.macOSRanIt(frameAtFirstClick: zoomed, frame: window), "a zoomed window back to its size")
+        #expect(!TitleBarDoubleClick.macOSRanIt(frameAtFirstClick: window, frame: window), "macOS 26 leaves it to Cra")
+        #expect(!TitleBarDoubleClick.macOSRanIt(frameAtFirstClick: nil, frame: window), "no click seen")
     }
 }
 

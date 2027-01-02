@@ -275,6 +275,55 @@ struct SidebarModelTests {
         #expect(settings.allowsAutoPictureInPicture(url: "http://media.home/"))
     }
 
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3043"))
+    func automaticPictureInPictureResumesAtLocalMidnight() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "America/New_York"))
+        let today = try #require(calendar.date(from: DateComponents(year: 2026, month: 3, day: 8, hour: 1)))
+        let midnight = try #require(calendar.date(from: DateComponents(year: 2026, month: 3, day: 9)))
+        let url = "http://media.home/video"
+        var settings = try JSONDecoder().decode(AppSettings.self, from: Data("{}".utf8))
+        #expect(settings.allowsAutoPictureInPicture(url: url, now: today))
+        settings.pauseAutoPictureInPictureToday(url: url, now: today, calendar: calendar)
+        let saved = try JSONEncoder().encode(settings)
+        let restored = try JSONDecoder().decode(AppSettings.self, from: saved)
+        #expect(!restored.allowsAutoPictureInPicture(url: "http://media.home/other", now: midnight.addingTimeInterval(-1)))
+        #expect(restored.allowsAutoPictureInPicture(url: "https://other.home/", now: today))
+        #expect(restored.showsAutoPictureInPicture(url: url, now: today))
+        #expect(restored.allowsAutoPictureInPicture(url: url, now: midnight))
+        #expect(!restored.showsAutoPictureInPicture(url: url, now: midnight))
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3043"))
+    func automaticPictureInPictureSwitchEndsPauseEarly() {
+        let url = "https://media.example/watch"
+        let now = Date(timeIntervalSince1970: 1000)
+        var settings = AppSettings()
+        settings.autoPictureInPicture = false
+        settings.toggleAutoPictureInPicture(url: url, now: now)
+        settings.pauseAutoPictureInPictureToday(url: url, now: now)
+        #expect(!settings.allowsAutoPictureInPicture(url: url, now: now))
+        #expect(settings.allowsAutoPictureInPicture(url: url, now: now.addingTimeInterval(86400)))
+        settings.toggleAutoPictureInPicture(url: url, now: now)
+        #expect(settings.allowsAutoPictureInPicture(url: url, now: now))
+        #expect(!settings.autoPictureInPicture)
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3043"))
+    func automaticPictureInPictureIndefiniteChoiceReplacesPause() throws {
+        let url = "https://media.example/watch"
+        let site = try #require(AppSettings.siteKey(for: url))
+        var settings = AppSettings()
+        settings.pauseAutoPictureInPictureToday(url: url)
+        settings.setAutoPictureInPicture(false, site: site)
+        settings.setAutoPictureInPicture(false, site: site)
+        #expect(settings.autoPictureInPictureSites == [site: false])
+        #expect(!settings.allowsAutoPictureInPicture(url: url, now: .distantFuture))
+        settings.toggleAutoPictureInPicture(url: url)
+        #expect(settings.allowsAutoPictureInPicture(url: url))
+        #expect(settings.autoPictureInPictureSites.isEmpty)
+    }
+
     /// #326 (CallMeAl3x): the Site Control Center's Automatic Picture-In-Picture switch is per site
     /// in Arc. Turning it off on music.youtube.com left youtube.com, every other site and Settings ▸
     /// Tabs' "Enable Picture in Picture when you leave a video tab" (the default) as they were.
@@ -351,6 +400,22 @@ struct SidebarModelTests {
         let normal = WindowSession(focusedSpaceID: Self.space)
         let prefs = WindowPrefs(sidebarWidth: 300, windows: [normal, WindowSession(isIncognito: true)])
         #expect(prefs.withoutIncognito.windows == [normal] && prefs.withoutIncognito.sidebarWidth == 300)
+    }
+
+    /// "Restore windows from the last session" off keeps the window in use last. Which one that was wasn't saved, so the
+    /// oldest came back, at its own size.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3106"))
+    func theWindowInUseLastIsSaved() throws {
+        let first = WindowSession(focusedSpaceID: Self.space), second = WindowSession(focusedSpaceID: Self.space)
+        let incognito = WindowSession(isIncognito: true)
+        let two = WindowPrefs(windows: [first, second, incognito])
+        let saved = two.saved(lastUsed: second.id)
+        #expect(saved.windows == [first, second] && saved.lastUsedWindow == second.id)
+        #expect(try JSONDecoder().decode(WindowPrefs.self, from: JSONEncoder().encode(saved)).lastUsedWindow == second.id)
+        #expect(two.saved(lastUsed: incognito.id).lastUsedWindow == nil, "an incognito window never comes back")
+        // With one window there is nothing to tell apart: the file stays as it was.
+        let one = WindowPrefs(windows: [first])
+        #expect(one.saved(lastUsed: first.id) == one)
     }
 
     @Test func archivedItemIsKnownByItsItem() {

@@ -1,0 +1,21 @@
+{"format": 1, "source": "PictureInPictureFingers.swift", "functions": [
+{"id": "PictureInPictureFingers.magnify(_:swipeMoved:)", "takes": [["self", "PictureInPictureFingers"], ["phase", "PictureInPictureFingers.Phase"], ["swipeMoved", "Bool"]], "gives": "PictureInPictureFingers.Step", "cases": [
+  {"name": "from the tests 1", "in": {"phase":"began","self":{"holder":"swipe"},"swipeMoved":true}, "out": {"result":{"startPinch":{"fromSwipe":false}},"self":{"changed":{"holder":"pinch"}}}},
+  {"name": "from the tests 2", "in": {"phase":"none","self":{"holder":"pinch"},"swipeMoved":false}, "out": {"result":{"pinchOnce":{"fromSwipe":false}},"self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"phase":"ended","self":{"holder":"pinch"},"swipeMoved":false}, "out": {"result":"ignore","self":{"changed":{}}}},
+  {"name": "from the tests 4", "in": {"phase":"mayBegin","self":{"holder":"swipe"},"swipeMoved":false}, "out": {"result":"ignore","self":{"changed":{}}}},
+  {"name": "from the tests 5", "in": {"phase":"changed","self":{"holder":"swipe"},"swipeMoved":true}, "out": {"result":{"startPinch":{"fromSwipe":false}},"self":{"changed":{"holder":"pinch"}}}},
+  {"name": "from the tests 6", "in": {"phase":"cancelled","self":{"holder":"swipe"},"swipeMoved":false}, "out": {"result":"ignore","self":{"changed":{}}}}
+]},
+{"id": "PictureInPictureFingers.reset()", "takes": [["self", "PictureInPictureFingers"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"holder":"pinch"}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "PictureInPictureFingers.scroll(_:)", "takes": [["self", "PictureInPictureFingers"], ["phase", "PictureInPictureFingers.Phase"]], "gives": "PictureInPictureFingers.Step", "cases": [
+  {"name": "from the tests 1", "in": {"phase":"began","self":{"holder":"pinch"}}, "out": {"result":"startSwipe","self":{"changed":{"holder":"swipe"}}}},
+  {"name": "from the tests 2", "in": {"phase":"ended","self":{"holder":"pinch"}}, "out": {"result":"ignore","self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"phase":"changed","self":{"holder":"pinch"}}, "out": {"result":"swipe","self":{"changed":{"holder":"swipe"}}}},
+  {"name": "from the tests 4", "in": {"phase":"none","self":{"holder":"nothing"}}, "out": {"result":"ignore","self":{"changed":{}}}},
+  {"name": "from the tests 5", "in": {"phase":"mayBegin","self":{"holder":"pinch"}}, "out": {"result":"startSwipe","self":{"changed":{"holder":"swipe"}}}},
+  {"name": "from the tests 6", "in": {"phase":"cancelled","self":{"holder":"nothing"}}, "out": {"result":"ignore","self":{"changed":{}}}}
+]}
+]}

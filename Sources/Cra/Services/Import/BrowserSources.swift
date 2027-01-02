@@ -1,7 +1,7 @@
 import AppKit
 
 /// A browser the import can read: Dia's list (Arc, Brave, Chrome, Edge,
-/// Firefox, Opera, Opera GX, Safari) plus Dia itself, Vivaldi, Chromium, Helium, Yab, Ardia, Phi, Crest and Zen.
+/// Firefox, Opera, Opera GX, Safari) plus Dia itself, Vivaldi, Chromium, Helium, Aside, Yab, Ardia, Phi, Crest and Zen.
 struct ImportSource: Identifiable, Hashable {
     enum Kind: Hashable {
         /// Arc and Dia: their own sidebar stores, and a Chromium profile for passwords and cookies.
@@ -94,6 +94,7 @@ struct ImportSource: Identifiable, Hashable {
         chromium("chromium", "Chromium", "org.chromium.Chromium", "Chromium", account: "Chromium"),
         // Helium renames its Keychain item instead of using "<Name> Safe Storage".
         chromium("helium", "Helium", "net.imput.helium", "net.imput.helium", account: "Helium", service: "Helium Storage Key"),
+        chromium("aside", "Aside", "at.studio.AsideBrowser", "Aside", account: "Aside"),
         ImportSource(id: "yab", name: "Yab", bundleID: "dev.serafim.fast", kind: .yab, dataDir: YabImporter.userData,
                      keychainService: "Yab Safe Storage", keychainAccount: "Yab", ownFolder: YabImporter.supportDir),
         ImportSource(id: "ardia", name: "Ardia", bundleID: "com.ardia.browser", kind: .ardia, dataDir: ArdiaImporter.userData,

@@ -140,7 +140,7 @@ struct SpaceEditorView: View {
         }
     }
 
-    /// The icon as the sidebar draws it: an emoji, a symbol in the space's text colour, or the user's picture, in that colour too when it's of one.
+    /// The icon as the sidebar draws it: an emoji, a symbol in the space's text colour, or the user's picture, in that colour too when it's black, white or grey.
     @ViewBuilder
     private func glyph(size: CGFloat, color: Color) -> some View {
         switch icon {

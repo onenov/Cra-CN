@@ -147,4 +147,18 @@ public enum LittleWindowRaise {
         if isKey && clickedIfKey { return false }
         return stack.contains { $0.number == number } && stack.contains { $0.number == anchor }
     }
+
+    /// The window browser window `number` goes back behind: `anchor`, the other app's window that covered it. When that one
+    /// came in front of the Little Window meanwhile (a click in the app the link came from), just behind it is in front of
+    /// the Little Window, and the browser window came out over it and stayed there (#500): it goes behind the Little Window
+    /// then, or stays where it is (nil) when it is behind that already. `olderInFront`: the Little Windows that were in front
+    /// of the browser window before; it goes behind the hindmost of them too, not between them and the new one (#1771).
+    public static func goesBehind(_ number: Int, anchor: Int, littleWindow: Int?, olderInFront: [Int] = [],
+                                  in stack: [StackedWindow]) -> Int? {
+        func place(_ n: Int) -> Int? { stack.firstIndex { $0.number == n } }
+        let littles = (olderInFront + [littleWindow].compactMap { $0 }).compactMap(place)
+        guard let hindmost = littles.max(), let other = place(anchor), other < hindmost else { return anchor }
+        guard let mine = place(number), mine < hindmost else { return nil }
+        return stack[hindmost].number
+    }
 }

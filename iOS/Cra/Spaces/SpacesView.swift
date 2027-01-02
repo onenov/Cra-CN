@@ -18,6 +18,8 @@ final class SpacesModel: ObservableObject {
     var looked: (UUID) -> Void = { _ in }
     /// "Save links to Cra from other apps!" stands in front of the Spaces (asked once).
     @Published var asksToShare = false
+    /// What a folder's Delete Folder or Move to ▸ asks first.
+    @Published var question: MobileFolderQuestion?
     /// Opens a tab's address here, with the Space it is in.
     var open: (String, UUID) -> Void = { _, _ in }
     /// A Space's New Tab: a search for a tab of that Space, which goes to its Today on the Mac once left.
@@ -88,9 +90,43 @@ final class SpacesModel: ObservableObject {
         SyncedSidebar.removeTab(tab) { [weak self] document in withAnimation(.easeInOut(duration: 0.25)) { self?.state = .spaces(document) } }
     }
 
-    func rename(_ tab: UUID, to name: String) {
+    func rename(_ tab: UUID, from shown: String, to name: String) {
+        if MobileSpaces.canEditFolder(tab, in: spaces) {
+            return SyncedSidebar.renameFolder(tab, from: shown, to: name) { [weak self] in self?.state = .spaces($0) }
+        }
         guard MobileSpaces.canEdit(tab, in: spaces) else { return }
-        SyncedSidebar.renameTab(tab, to: name) { [weak self] in self?.state = .spaces($0) }
+        SyncedSidebar.renameTab(tab, from: shown, to: name) { [weak self] in self?.state = .spaces($0) }
+    }
+
+    /// A folder's long-press menu (X, @jst_tan 30 Dec 2026): each goes to the Mac as a tab's do, after its question if it
+    /// has one.
+    func deleteFolder(_ folder: UUID) {
+        guard case .spaces(let document) = state, canEdit(folder) else { return }
+        question = MobileFolderQuestion.deleting(folder, in: document)
+        if question == nil { carryOut(.delete, on: folder) }
+    }
+
+    func moveFolder(_ folder: UUID, to space: UUID) {
+        guard case .spaces(let document) = state, canEdit(folder) else { return }
+        question = MobileFolderQuestion.moving(folder, to: space, in: document)
+        if question == nil { carryOut(.move(to: space), on: folder) }
+    }
+
+    func carryOut(_ action: MobileFolderQuestion.Action, on folder: UUID) {
+        guard canEdit(folder) else { return }
+        let shown: (SidebarDocument) -> Void = { [weak self] document in
+            withAnimation(.easeInOut(duration: 0.25)) { self?.state = .spaces(document) }
+        }
+        switch action {
+        case .delete: SyncedSidebar.deleteFolder(folder, shown: shown)
+        case .move(let space): SyncedSidebar.moveFolder(folder, to: space, shown: shown)
+        }
+    }
+
+    /// Whether a tab's or folder's menu still holds: not once its Space locked or the Mac took it away.
+    func canEdit(_ row: UUID) -> Bool {
+        let spaces = spaces
+        return MobileSpaces.canEdit(row, in: spaces) || MobileSpaces.canEditFolder(row, in: spaces)
     }
 
     /// "Set up" keeps the prompt behind the how-to sheet (Arc's pushed-back card shows it) until
@@ -122,8 +158,10 @@ final class SpacesModel: ObservableObject {
 struct SpacesView: View {
     @ObservedObject var model: SpacesModel
     @Environment(\.colorScheme) private var scheme
-    /// The tab whose name is being edited, and the name as typed.
+    /// The tab or folder whose name is being edited, and the name as typed.
     @State private var renamed: UUID?
+    /// The name the box opened on: saved untouched, it changes nothing (#3127).
+    @State private var renamedFrom = ""
     @State private var name = ""
 
     /// Measured on the 440 pt screen: name and close disc centred 40 pt below the sheet's top,
@@ -186,10 +224,16 @@ struct SpacesView: View {
         .alert(L10n.tr("Rename"), isPresented: Binding(get: { renamed != nil }, set: { if !$0 { renamed = nil } }), presenting: renamed) { tab in
             TextField(L10n.tr("Name"), text: $name)
             Button(L10n.tr("Cancel"), role: .cancel) {}
-            Button(L10n.tr("Save")) { model.rename(tab, to: name) }
+            Button(L10n.tr("Save")) { model.rename(tab, from: renamedFrom, to: name) }
         }
         // The box has the tab's name in it: it goes as the tab's Space locks.
-        .onChange(of: renamed.map { MobileSpaces.canEdit($0, in: spaces) }) { _, can in if can == false { renamed = nil } }
+        .onChange(of: renamed.map(model.canEdit)) { _, can in if can == false { renamed = nil } }
+        .alert(model.question?.title ?? "", isPresented: Binding(get: { model.question != nil }, set: { if !$0 { model.question = nil } }),
+               presenting: model.question) { question in
+            Button(L10n.tr("Cancel"), role: .cancel) {}
+            Button(question.confirm, role: question.action == .delete ? .destructive : nil) { model.carryOut(question.action, on: question.folder) }
+        } message: { Text($0.message) }
+        .onChange(of: model.question.map { model.canEdit($0.folder) }) { _, can in if can == false { model.question = nil } }
     }
 
     /// `-CraSyncedRowTypeReadout YES`: a hidden `synced-row-type` element says the rows' type and where their icons and
@@ -289,6 +333,7 @@ struct SpacesView: View {
                                                                edge: palette.folderEdge, look: row.folder))
             }
             .buttonStyle(.plain)
+            .contextMenu { if row.isEditableFolder { folderMenu(row, in: space) } }
             .accessibilityValue(folderValue(open: open, look: row.folder))
             .accessibilityIdentifier("space-folder-\(row.title)")
         case .tab(let url):
@@ -298,7 +343,7 @@ struct SpacesView: View {
             .buttonStyle(.plain)
             .contextMenu {
                 if row.isEditable {
-                    Button { name = row.title; renamed = row.id } label: { Label(L10n.tr("Edit…"), systemImage: "pencil") }
+                    Button { name = row.title; renamedFrom = row.title; renamed = row.id } label: { Label(L10n.tr("Edit…"), systemImage: "pencil") }
                         .accessibilityIdentifier("space-tab-edit")
                     Button(role: .destructive) { model.remove(row.id) } label: { Label(L10n.tr("Remove"), systemImage: "trash") }
                         .accessibilityIdentifier("space-tab-remove")
@@ -306,6 +351,27 @@ struct SpacesView: View {
             }
             .accessibilityIdentifier("space-tab-\(row.title)")
         }
+    }
+
+    /// The Mac's folder menu, what of it the phone has: Rename…, Move to ▸ with ✓ on the folder's own Space, Delete Folder.
+    @ViewBuilder private func folderMenu(_ row: MobileSpaces.Row, in space: UUID) -> some View {
+        Button { name = row.title; renamedFrom = row.title; renamed = row.id } label: { Label(L10n.tr("Rename…"), systemImage: "pencil") }
+            .accessibilityIdentifier("space-folder-rename")
+        let spaces = model.spaces
+        if spaces.count > 1 {
+            Menu {
+                ForEach(spaces) { to in
+                    Toggle(isOn: Binding(get: { to.id == space }, set: { _ in if to.id != space { model.moveFolder(row.id, to: to.id) } })) {
+                        Label { Text(to.title) } icon: {
+                            if let icon = BrowserViewController.spaceIcon(emoji: to.emoji, symbol: to.symbol) { Image(uiImage: icon) }
+                        }
+                    }
+                }
+            } label: { Label(L10n.tr("Move to"), systemImage: "folder") }
+                .accessibilityIdentifier("space-folder-move")
+        }
+        Button(role: .destructive) { model.deleteFolder(row.id) } label: { Label(L10n.tr("Delete Folder"), systemImage: "trash") }
+            .accessibilityIdentifier("space-folder-delete")
     }
 
     /// Open or Closed; `-CraFolderGlyphReadout YES` adds what the glyph draws for a UI test (#1446): "star inside",

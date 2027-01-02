@@ -2,7 +2,8 @@ import CoreGraphics
 import Foundation
 
 /// Arc Search's easter egg: the logo on the empty home screen spins like a fidget spinner when
-/// flicked, slows down by itself and settles upright with a small bounce.
+/// flicked, slows down by itself and settles upright with a small bounce. Pulled by its centre it comes off its place
+/// (`Pull`), whatever its spin is doing.
 public enum MobileFidget {
     /// The spin loses speed with this time constant, in seconds. Arc Search's, measured frame by frame in 60fps.design's
     /// clip: in both flicks the angle left to upright shrinks at 2.0 a second.
@@ -92,5 +93,73 @@ public enum MobileFidget {
     /// How many quarter turns lie between two angles: one tick of the haptics for each.
     public static func quarterTurns(from: Double, to: Double) -> Int {
         abs(Int((to / (.pi / 2)).rounded(.down)) - Int((from / (.pi / 2)).rounded(.down)))
+    }
+
+    /// Whether a finger that lands this far from the logo's centre pulls it off its place; further out it turns it. In
+    /// 60fps.design's clip the logo grows before it moves when it is pulled and not at all when it is flicked, so neither
+    /// the finger's speed nor its direction decides. The clip shows no finger: 33 pt, half the way to the logo's edge,
+    /// is Cra's choice.
+    public static func pulls(x: Double, y: Double) -> Bool {
+        hypot(x, y) < 33
+    }
+
+    /// How much larger the logo is while it is held, and the spring it grows and shrinks on. Measured in the clip.
+    public static let heldScale: Double = 1.2
+    static let growth = MobileMotion.Spring(response: 0.2, dampingRatio: 1)
+    /// Brings the logo back to its place. Fitted to both pulls in the clip, to within 1 pt.
+    static let homing = MobileMotion.Spring(response: 0.5, dampingRatio: 0.52)
+
+    /// The logo off its place: under the finger, then on its way back. The spin goes on by itself meanwhile, as in the
+    /// clip, where a logo picked up 18° before upright kept slowing down at the same rate.
+    public struct Pull: Equatable, Sendable {
+        /// From its place, in points.
+        public private(set) var offset = CGVector.zero
+        public private(set) var scale = 1.0
+        public private(set) var isHeld = false
+        private var velocity = CGVector.zero
+        private var scaleSpeed = 0.0
+        /// Where it was as the finger landed, and when the finger last moved.
+        private var caught = CGVector.zero
+        private var movedAt = 0.0
+
+        public init() {}
+
+        /// A finger lands on it, at rest or on its way back.
+        public mutating func hold(at time: Double) {
+            (isHeld, caught, velocity, movedAt) = (true, offset, .zero, time)
+        }
+
+        /// The finger is this far from where it landed.
+        public mutating func drag(x: Double, y: Double, at time: Double) {
+            // Touches come once a screen refresh: any closer, one was handled late and would throw the logo too far.
+            let elapsed = max(1.0 / 120, time - movedAt), next = CGVector(dx: caught.dx + x, dy: caught.dy + y)
+            velocity.dx = velocity.dx * 0.5 + (next.dx - offset.dx) / elapsed * 0.5
+            velocity.dy = velocity.dy * 0.5 + (next.dy - offset.dy) / elapsed * 0.5
+            (offset, movedAt) = (next, time)
+        }
+
+        /// It keeps the finger's speed, as in the clip, unless the finger had stopped.
+        public mutating func release(at time: Double) {
+            isHeld = false
+            if time - movedAt >= 0.1 { velocity = .zero }
+        }
+
+        /// One frame later.
+        public mutating func advance(elapsed: Double) {
+            let size = isHeld ? heldScale : 1
+            let grown = growth.step(offset: scale - size, velocity: scaleSpeed, after: elapsed)
+            (scale, scaleSpeed) = (size + grown.offset, grown.velocity)
+            if abs(grown.offset) < 0.001, abs(scaleSpeed) < 0.01 { (scale, scaleSpeed) = (size, 0) }
+            guard !isHeld else { return }
+            let x = homing.step(offset: offset.dx, velocity: velocity.dx, after: elapsed)
+            let y = homing.step(offset: offset.dy, velocity: velocity.dy, after: elapsed)
+            (offset, velocity) = (CGVector(dx: x.offset, dy: y.offset), CGVector(dx: x.velocity, dy: y.velocity))
+            if hypot(offset.dx, offset.dy) < 0.1, hypot(velocity.dx, velocity.dy) < 2 { (offset, velocity) = (.zero, .zero) }
+        }
+
+        /// Nothing to draw until the finger moves: held and grown, or back in its place.
+        public var isStill: Bool {
+            isHeld ? scale == heldScale : scale == 1 && offset == .zero
+        }
     }
 }

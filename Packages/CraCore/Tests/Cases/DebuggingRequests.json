@@ -1,0 +1,14 @@
+{"format": 1, "source": "DebuggingRequests.swift", "functions": [
+{"id": "DebuggingRequests.add()", "takes": [["self", "DebuggingRequests"]], "gives": "(id: Int, asks: Bool)", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"result":{"asks":true,"id":1},"self":{"changed":{"waiting":[1]}}}}
+]},
+{"id": "DebuggingRequests.answer(allow:)", "takes": [["self", "DebuggingRequests"], ["allow", "Bool"]], "gives": "DebuggingRequests.Outcome", "cases": [
+  {"name": "edge 1", "in": {"allow":false,"self":{}}, "out": {"result":{"allowed":null,"asksAgain":false,"refused":[]},"self":{"changed":{}}}}
+]},
+{"id": "DebuggingRequests.message", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "It will see and control everything open in Cra, including the sites you’re signed in to. Allow it only if you just started the tool yourself. You can turn this off at chrome:/⁠/⁠inspect."}
+]},
+{"id": "DebuggingRequests.title", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Let a tool on this Mac control Cra?"}
+]}
+]}

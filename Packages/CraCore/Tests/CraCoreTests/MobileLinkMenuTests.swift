@@ -3,6 +3,18 @@ import Testing
 @testable import CraCore
 
 struct MobileLinkMenuTests {
+    /// The menu waits as long as iOS's own, however early WebKit asks for it, and only for the finger that holds the link.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3256"))
+    func theMenuWaitsForTheHold() {
+        #expect(abs(MobileLinkMenu.wait(heldFor: 0.16) - 0.58) < 0.001)
+        #expect(MobileLinkMenu.wait(heldFor: 2) == 0)
+        #expect(MobileLinkMenu.wait(heldFor: nil) == 0, "a secondary click opens it at once")
+        #expect(MobileLinkMenu.opens(samePress: true, held: true, moved: 4))
+        #expect(!MobileLinkMenu.opens(samePress: true, held: false, moved: 0), "lifted before then")
+        #expect(!MobileLinkMenu.opens(samePress: false, held: true, moved: 0), "another press")
+        #expect(!MobileLinkMenu.opens(samePress: true, held: true, moved: 40), "a scroll")
+    }
+
     /// Arc Search's help centre: touch and hold a link, "Open in New Tab" or "Open in Background
     /// Tab"; Victor added "Open in Incognito" (#572). The other rows' words and the order are Arc
     /// Search's, from its menu's screenshot (#2269).

@@ -123,7 +123,7 @@ wait 1
 cra://debug?groupIcons=off-again
 expect-log group icons off-again: Project=folder, Trip=folder, Design=folder, Archive=folder, Empty=folder, Group 1=folder, Group 2=folder$
 cra://debug?folderMenu=2&label=trip-off
-expect-log folder menu trip-off: Change Icon…\|Rename…\|New Folder Inside\|Icon Color ▸\|
+expect-log folder menu trip-off: Change Icon…\|Rename…\|New Folder Inside\|Turn “[^|]*” into Space\|Icon Color ▸\|
 cra://debug?folderCardsOn=1
 wait 1
 cra://debug?groupIcons=back

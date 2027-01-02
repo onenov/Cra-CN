@@ -5,9 +5,13 @@ import Foundation
 /// files, and Chrome stopped on its checks on that folder (crash-app-replaced-at-launch, a crash report from 1.0.1).
 /// Before Chrome starts, Cra looks at the file Chrome reads first. When it's gone, Cra waits for the copy that
 /// replaces it, opens that one and quits; the helpers' side is the engine's (crash-helper-app-replaced).
+///
+/// The same Chrome in both copies leaves those files in place, and then macOS is what minds: a process whose app on disk
+/// is another build doesn't get its Keychain items. Chrome started without its key and threw away every cookie and
+/// extension it couldn't read (#3313).
 public enum AppReplacedAtLaunch {
     public enum Step: Equatable, Sendable {
-        /// The engine is whole: Chrome starts.
+        /// The engine is whole and the app on disk is this one: Chrome starts.
         case start
         /// Look again in a moment.
         case wait
@@ -24,9 +28,9 @@ public enum AppReplacedAtLaunch {
     /// Set on the Cra this one opens: a copy that finds its engine gone again quits instead of opening another.
     public static let reopenedKey = "CRA_REOPENED_AFTER_REPLACE"
 
-    /// What a starting Cra does, from whether its own engine's files are there.
-    public static func atLaunch(engineWhole: Bool, reopened: Bool) -> Step {
-        if engineWhole { return .start }
+    /// What a starting Cra does, from whether its own engine's files are there and the app on disk is another build now.
+    public static func atLaunch(engineWhole: Bool, codeChanged: Bool = false, reopened: Bool) -> Step {
+        if engineWhole, !codeChanged { return .start }
         return reopened ? .quit : .wait
     }
 

@@ -1,0 +1,47 @@
+{"format": 1, "source": "PageZoomSteps.swift", "functions": [
+{"id": "PageZoomSteps.factor(level:)", "takes": [["level", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"level":0}, "out": 1},
+  {"name": "from the tests 2", "in": {"level":2.223901085741545}, "out": 1.5},
+  {"name": "edge 1", "in": {"level":10000}, "out": "Infinity"},
+  {"name": "from the tests 3", "in": {"level":3.069389038663465}, "out": 1.7499999999999998},
+  {"name": "from the tests 4", "in": {"level":5.025685102665476}, "out": 2.5},
+  {"name": "from the tests 5", "in": {"level":6.025685102665476}, "out": 3}
+]},
+{"id": "PageZoomSteps.label(level:)", "takes": [["level", "Double"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"level":0}, "out": "100%"},
+  {"name": "from the tests 2", "in": {"level":2.223901085741545}, "out": "150%"},
+  {"name": "from the tests 3", "in": {"level":3.069389038663465}, "out": "175%"},
+  {"name": "from the tests 4", "in": {"level":5.025685102665476}, "out": "250%"},
+  {"name": "from the tests 5", "in": {"level":6.025685102665476}, "out": "300%"},
+  {"name": "from the tests 6", "in": {"level":8.827469119589406}, "out": "500%"},
+  {"name": "from the tests 7", "in": {"level":-6.025685102665476}, "out": "33%"},
+  {"name": "from the tests 8", "in": {"level":0.5227586988632231}, "out": "110%"},
+  {"name": "from the tests 9", "in": {"level":1.2239010857415449}, "out": "125%"},
+  {"name": "from the tests 10", "in": {"level":3.8017840169239308}, "out": "200%"},
+  {"name": "from the tests 11", "in": {"level":7.6035680338478615}, "out": "400%"},
+  {"name": "from the tests 12", "in": {"level":-0.5778829311823857}, "out": "90%"},
+  {"name": "from the tests 13", "in": {"level":-1.2239010857415447}, "out": "80%"},
+  {"name": "from the tests 14", "in": {"level":-1.5778829311823859}, "out": "75%"}
+]},
+{"id": "PageZoomSteps.level(factor:)", "takes": [["factor", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"factor":1}, "out": 0},
+  {"name": "from the tests 2", "in": {"factor":0.5}, "out": -3.8017840169239308},
+  {"name": "edge 1", "in": {"factor":0}, "out": "-Infinity"},
+  {"name": "edge 2", "in": {"factor":-1}, "out": "NaN"},
+  {"name": "from the tests 3", "in": {"factor":2}, "out": 3.8017840169239308},
+  {"name": "from the tests 4", "in": {"factor":3}, "out": 6.025685102665476}
+]},
+{"id": "PageZoomSteps.next(from:zoomIn:)", "takes": [["level", "Double"], ["zoomIn", "Bool"]], "gives": "Double?", "cases": [
+  {"name": "from the tests 1", "in": {"level":0,"zoomIn":true}, "out": 0.5227586988632231},
+  {"name": "from the tests 2", "in": {"level":0.5,"zoomIn":false}, "out": 0},
+  {"name": "from the tests 3", "in": {"level":8.827469119589406,"zoomIn":true}, "out": null},
+  {"name": "from the tests 4", "in": {"level":1,"zoomIn":true}, "out": 1.2239010857415449},
+  {"name": "from the tests 5", "in": {"level":0,"zoomIn":false}, "out": -0.5778829311823857},
+  {"name": "from the tests 6", "in": {"level":2.223901085741545,"zoomIn":true}, "out": 3.069389038663465},
+  {"name": "from the tests 7", "in": {"level":-6.025685102665476,"zoomIn":false}, "out": -7.6035680338478615},
+  {"name": "from the tests 8", "in": {"level":-7.6035680338478615,"zoomIn":false}, "out": null}
+]},
+{"id": "PageZoomSteps.presetFactors", "takes": [], "gives": "[Double]", "cases": [
+  {"name": "value", "out": [0.25,0.3333333333333333,0.5,0.6666666666666666,0.75,0.8,0.9,1,1.1,1.25,1.5,1.75,2,2.5,3,4,5]}
+]}
+]}

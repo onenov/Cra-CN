@@ -1,0 +1,49 @@
+{"format": 1, "source": "MouseButtonSpaceSwitch.swift", "functions": [
+{"id": "MouseButtonSpaceSwitch.action(offset:pointerOverSidebar:editingText:isRepeat:typedOnKeyboard:)", "takes": [["offset", "Int"], ["pointerOverSidebar", "Bool"], ["editingText", "Bool"], ["isRepeat", "Bool"], ["typedOnKeyboard", "Bool"]], "gives": "MouseButtonSpaceSwitch.Action?", "cases": [
+  {"name": "edge 1", "in": {"editingText":true,"isRepeat":false,"offset":12,"pointerOverSidebar":true,"typedOnKeyboard":true}, "out": null},
+  {"name": "edge 2", "in": {"editingText":false,"isRepeat":false,"offset":0,"pointerOverSidebar":true,"typedOnKeyboard":false}, "out": {"switchSpace":[0]}},
+  {"name": "edge 3", "in": {"editingText":false,"isRepeat":true,"offset":1,"pointerOverSidebar":true,"typedOnKeyboard":false}, "out": "swallow"},
+  {"name": "edge 4", "in": {"editingText":false,"isRepeat":false,"offset":1440,"pointerOverSidebar":false,"typedOnKeyboard":false}, "out": {"history":[1440]}},
+  {"name": "edge 5", "in": {"editingText":false,"isRepeat":false,"offset":0,"pointerOverSidebar":false,"typedOnKeyboard":false}, "out": {"history":[0]}},
+  {"name": "edge 6", "in": {"editingText":false,"isRepeat":false,"offset":255,"pointerOverSidebar":true,"typedOnKeyboard":false}, "out": {"switchSpace":[255]}},
+  {"name": "from the tests 1", "in": {"editingText":false,"isRepeat":false,"offset":1,"pointerOverSidebar":true,"typedOnKeyboard":true}, "out": null}
+]},
+{"id": "MouseButtonSpaceSwitch.back", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "MouseButtonSpaceSwitch.backKeyCode", "takes": [], "gives": "UInt16", "cases": [
+  {"name": "value", "out": 123}
+]},
+{"id": "MouseButtonSpaceSwitch.forward", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "MouseButtonSpaceSwitch.forwardKeyCode", "takes": [], "gives": "UInt16", "cases": [
+  {"name": "value", "out": 124}
+]},
+{"id": "MouseButtonSpaceSwitch.offset(buttonNumber:)", "takes": [["buttonNumber", "Int"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"buttonNumber":6}, "out": null},
+  {"name": "edge 2", "in": {"buttonNumber":3}, "out": -1},
+  {"name": "edge 3", "in": {"buttonNumber":4}, "out": 1}
+]},
+{"id": "MouseButtonSpaceSwitch.offset(key:keyCode:modifiers:)", "takes": [["key", "String"], ["keyCode", "UInt16"], ["modifiers", "UInt"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"key":"  SPACED  OUT ","keyCode":3,"modifiers":0}, "out": null},
+  {"name": "from the tests 1", "in": {"key":"","keyCode":123,"modifiers":524288}, "out": -1},
+  {"name": "from the tests 2", "in": {"key":"","keyCode":124,"modifiers":524288}, "out": 1},
+  {"name": "from the tests 3", "in": {"key":"[","keyCode":33,"modifiers":524288}, "out": null},
+  {"name": "from the tests 4", "in": {"key":"","keyCode":123,"modifiers":524288}, "out": -1},
+  {"name": "from the tests 5", "in": {"key":"","keyCode":124,"modifiers":524288}, "out": 1}
+]},
+{"id": "MouseButtonSpaceSwitch.offset(swipeDeltaX:deltaY:)", "takes": [["dx", "Double"], ["dy", "Double"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"dx":0,"dy":7}, "out": null},
+  {"name": "edge 2", "in": {"dx":4,"dy":3.99}, "out": -1},
+  {"name": "edge 3", "in": {"dx":1.25,"dy":1.9}, "out": null},
+  {"name": "edge 4", "in": {"dx":-1.01,"dy":0}, "out": 1},
+  {"name": "from the tests 1", "in": {"dx":1,"dy":0}, "out": -1},
+  {"name": "from the tests 2", "in": {"dx":-1,"dy":0}, "out": 1},
+  {"name": "from the tests 3", "in": {"dx":0.2,"dy":0}, "out": null}
+]},
+{"id": "MouseButtonSpaceSwitch.typedOnKeyboard(sourcePID:)", "takes": [["sourcePID", "Int64"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"sourcePID":1}, "out": false},
+  {"name": "edge 2", "in": {"sourcePID":0}, "out": true}
+]}
+]}

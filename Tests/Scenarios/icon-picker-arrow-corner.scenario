@@ -1,0 +1,36 @@
+# promise: #3114
+# Change Space Icon… in a window at the left edge of the screen: macOS moves the picker in from the edge and left its arrow
+# on the space's icon, on the picker's rounded corner, which macOS 27 bends into a horn. The arrow now stands where the
+# corner ends, 32 pt in, over the space's name. A folder's and a tab's picker do the same. With room on the left it points at the icon.
+budget rss=800 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+seed sidebar.json {"version": 1, "spaceOrder": ["A0000000-0000-0000-0000-000000000001", "A0000000-0000-0000-0000-000000000002"], "spaces": [{"id": "A0000000-0000-0000-0000-000000000001", "title": "Home", "emoji": "\ud83c\udfe0", "theme": {"colors": ["#8389FF", "#8389FF"], "intensity": 0.5, "noise": 0, "appearance": "light", "accent": "#8389FF", "solid": true, "key": ["#8389FF"]}, "favoritesContainerID": "C0000000-0000-0000-0000-000000000011", "pinnedContainerID": "C0000000-0000-0000-0000-000000000012", "todayContainerID": "C0000000-0000-0000-0000-000000000013", "createdAt": "2026-11-06T08:00:00Z"}, {"id": "A0000000-0000-0000-0000-000000000002", "title": "Work", "emoji": "", "symbol": "cloud.sun.rain", "theme": {"colors": ["#8389FF", "#8389FF"], "intensity": 0.5, "noise": 0, "appearance": "light", "accent": "#8389FF", "solid": true, "key": ["#8389FF"]}, "favoritesContainerID": "C0000000-0000-0000-0000-000000000021", "pinnedContainerID": "C0000000-0000-0000-0000-000000000022", "todayContainerID": "C0000000-0000-0000-0000-000000000023", "createdAt": "2026-11-06T08:00:00Z"}], "items": [{"id": "C0000000-0000-0000-0000-000000000011", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"container": {"_0": {"favorites": {"spaceID": "A0000000-0000-0000-0000-000000000001"}}}}}, {"id": "C0000000-0000-0000-0000-000000000012", "children": ["F0000000-0000-0000-0000-000000000001", "F0000000-0000-0000-0000-000000000201"], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"container": {"_0": {"pinned": {"spaceID": "A0000000-0000-0000-0000-000000000001"}}}}}, {"id": "C0000000-0000-0000-0000-000000000013", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"container": {"_0": {"today": {"spaceID": "A0000000-0000-0000-0000-000000000001"}}}}}, {"id": "F0000000-0000-0000-0000-000000000001", "parentID": "C0000000-0000-0000-0000-000000000012", "title": "Reading", "children": ["F0000000-0000-0000-0000-000000000101", "F0000000-0000-0000-0000-000000000002"], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"folder": {}}}, {"id": "F0000000-0000-0000-0000-000000000101", "parentID": "F0000000-0000-0000-0000-000000000001", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"tab": {"_0": {"url": "http://127.0.0.1/page.html?n=read-1", "savedURL": "http://127.0.0.1/page.html?n=read-1", "savedTitle": "Article 1"}}}}, {"id": "F0000000-0000-0000-0000-000000000102", "parentID": "F0000000-0000-0000-0000-000000000002", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"tab": {"_0": {"url": "http://127.0.0.1/page.html?n=read-2", "savedURL": "http://127.0.0.1/page.html?n=read-2", "savedTitle": "Article 2"}}}}, {"id": "F0000000-0000-0000-0000-000000000002", "parentID": "F0000000-0000-0000-0000-000000000001", "title": "Nested", "children": ["F0000000-0000-0000-0000-000000000102"], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"folder": {}}}, {"id": "C0000000-0000-0000-0000-000000000021", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"container": {"_0": {"favorites": {"spaceID": "A0000000-0000-0000-0000-000000000002"}}}}}, {"id": "C0000000-0000-0000-0000-000000000022", "children": ["F0000000-0000-0000-0000-000000000202"], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"container": {"_0": {"pinned": {"spaceID": "A0000000-0000-0000-0000-000000000002"}}}}}, {"id": "C0000000-0000-0000-0000-000000000023", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"container": {"_0": {"today": {"spaceID": "A0000000-0000-0000-0000-000000000002"}}}}}, {"id": "F0000000-0000-0000-0000-000000000201", "parentID": "C0000000-0000-0000-0000-000000000012", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"tab": {"_0": {"url": "http://127.0.0.1/page.html?n=stay", "savedURL": "http://127.0.0.1/page.html?n=stay", "savedTitle": "stay"}}}}, {"id": "F0000000-0000-0000-0000-000000000202", "parentID": "C0000000-0000-0000-0000-000000000022", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"tab": {"_0": {"url": "http://127.0.0.1/page.html?n=work", "savedURL": "http://127.0.0.1/page.html?n=work", "savedTitle": "work"}}}}]}
+cra://open?url=${PAGE}?n=icon-picker-arrow
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?windowSize=1200x800
+cra://debug?windowAtEdge=left
+expect-log window at the screen's left: 0
+wait 1
+cra://debug?listMenu=space&run=Change%20Space%20Icon%E2%80%A6
+until-log cra://debug?iconPickerArrow=edge icon.picker.arrow.edge:.corner=
+expect-log icon picker arrow edge: corner=32 left=\d\d?$
+cra://debug?key=%1B,53,0
+until-log cra://debug?iconPicker=shut icon.picker.shut:.closed$
+
+cra://debug?folderMenu=1&label=reading&run=Change%20Icon%E2%80%A6
+until-log cra://debug?iconPickerArrow=folder icon.picker.arrow.folder:.corner=
+expect-log icon picker arrow folder: corner=(3[2-9]|[4-9]\d) left=\d\d?$
+cra://debug?key=%1B,53,0
+until-log cra://debug?iconPicker=shut2 icon.picker.shut2:.closed$
+
+cra://debug?tabMenu=1&label=tab&run=Change%20Icon%E2%80%A6
+until-log cra://debug?iconPickerArrow=tab icon.picker.arrow.tab:.corner=
+expect-log icon picker arrow tab: corner=(3[2-9]|[4-9]\d) left=\d\d?$
+cra://debug?key=%1B,53,0
+until-log cra://debug?iconPicker=shut3 icon.picker.shut3:.closed$
+
+cra://debug?windowAtEdge=right
+wait 1
+cra://debug?listMenu=space&run=Change%20Space%20Icon%E2%80%A6
+until-log cra://debug?iconPickerArrow=room icon.picker.arrow.room:.corner=
+expect-log icon picker arrow room: corner=144 left=\d\d\d+$

@@ -1,0 +1,32 @@
+{"format": 1, "source": "FindBarButtons.swift", "functions": [
+{"id": "FindBarButtons.cornerRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "FindBarButtons.frames(in:count:)", "takes": [["size", "CGSize"], ["count", "Int"]], "gives": "[CGRect]", "cases": [
+  {"name": "from the tests 1", "in": {"count":0,"size":{"height":38,"width":300}}, "out": []},
+  {"name": "from the tests 2", "in": {"count":3,"size":{"height":38,"width":300}}, "out": [{"height":26,"width":26,"x":271,"y":6},{"height":26,"width":26,"x":245,"y":6},{"height":26,"width":26,"x":219,"y":6}]},
+  {"name": "edge 1", "in": {"count":1,"size":{"height":1,"width":1}}, "out": [{"height":26,"width":26,"x":-28,"y":-13}]},
+  {"name": "edge 2", "in": {"count":2,"size":{"height":0.009999,"width":96.22}}, "out": [{"height":26,"width":26,"x":67.22,"y":-13},{"height":26,"width":26,"x":41.22,"y":-13}]},
+  {"name": "edge 3", "in": {"count":7,"size":{"height":26,"width":1}}, "out": [{"height":26,"width":26,"x":-28,"y":0},{"height":26,"width":26,"x":-54,"y":0},{"height":26,"width":26,"x":-80,"y":0},{"height":26,"width":26,"x":-106,"y":0},{"height":26,"width":26,"x":-132,"y":0},{"height":26,"width":26,"x":-158,"y":0},{"height":26,"width":26,"x":-184,"y":0}]},
+  {"name": "edge 4", "in": {"count":1,"size":{"height":26,"width":1}}, "out": [{"height":26,"width":26,"x":-28,"y":0}]},
+  {"name": "edge 5", "in": {"count":30,"size":{"height":26,"width":1}}, "out": [{"height":26,"width":26,"x":-28,"y":0},{"height":26,"width":26,"x":-54,"y":0},{"height":26,"width":26,"x":-80,"y":0},{"height":26,"width":26,"x":-106,"y":0},{"height":26,"width":26,"x":-132,"y":0},{"height":26,"width":26,"x":-158,"y":0},{"height":26,"width":26,"x":-184,"y":0},{"height":26,"width":26,"x":-210,"y":0},{"height":26,"width":26,"x":-236,"y":0},{"height":26,"width":26,"x":-262,"y":0},{"height":26,"width":26,"x":-288,"y":0},{"height":26,"width":26,"x":-314,"y":0},{"height":26,"width":26,"x":-340,"y":0},{"height":26,"width":26,"x":-366,"y":0},{"height":26,"width":26,"x":-392,"y":0},{"height":26,"width":26,"x":-418,"y":0},{"height":26,"width":26,"x":-444,"y":0},{"height":26,"width":26,"x":-470,"y":0},{"height":26,"width":26,"x":-496,"y":0},{"height":26,"width":26,"x":-522,"y":0},{"height":26,"width":26,"x":-548,"y":0},{"height":26,"width":26,"x":-574,"y":0},{"height":26,"width":26,"x":-600,"y":0},{"height":26,"width":26,"x":-626,"y":0},{"height":26,"width":26,"x":-652,"y":0},{"height":26,"width":26,"x":-678,"y":0},{"height":26,"width":26,"x":-704,"y":0},{"height":26,"width":26,"x":-730,"y":0},{"height":26,"width":26,"x":-756,"y":0},{"height":26,"width":26,"x":-782,"y":0}]}
+]},
+{"id": "FindBarButtons.hoverFill(dark:)", "takes": [["dark", "Bool"]], "gives": "(white: CGFloat, alpha: CGFloat)", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true}, "out": {"alpha":0.1,"white":1}},
+  {"name": "from the tests 2", "in": {"dark":false}, "out": {"alpha":0.06,"white":0}}
+]},
+{"id": "FindBarButtons.leadingEdge(in:count:)", "takes": [["size", "CGSize"], ["count", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"count":3,"size":{"height":38,"width":300}}, "out": 219},
+  {"name": "edge 1", "in": {"count":6,"size":{"height":7,"width":0.666667}}, "out": -158.333333},
+  {"name": "edge 2", "in": {"count":-32,"size":{"height":25,"width":3}}, "out": 0},
+  {"name": "edge 3", "in": {"count":38,"size":{"height":19.01,"width":0.01}}, "out": -990.99},
+  {"name": "edge 4", "in": {"count":299,"size":{"height":301,"width":301}}, "out": -7476},
+  {"name": "edge 5", "in": {"count":8,"size":{"height":7.01,"width":2}}, "out": -209}
+]},
+{"id": "FindBarButtons.side", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 26}
+]},
+{"id": "FindBarButtons.trailingInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 3}
+]}
+]}

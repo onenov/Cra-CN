@@ -1,0 +1,25 @@
+{"format": 1, "source": "ErrorPageTitle.swift", "functions": [
+{"id": "ErrorPageTitle.committed()", "takes": [["self", "ErrorPageTitle"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "ErrorPageTitle.failed()", "takes": [["self", "ErrorPageTitle"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{"showsErrorPage":true}}}}
+]},
+{"id": "ErrorPageTitle.leaves()", "takes": [["self", "ErrorPageTitle"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "ErrorPageTitle.namesTab", "takes": [["self", "ErrorPageTitle"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": true}
+]},
+{"id": "ErrorPageTitle.title(failedURL:)", "takes": [["failedURL", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"failedURL":"  "}, "out": "  "},
+  {"name": "edge 2", "in": {"failedURL":"http://127.0.0.1:47199/?n=refused-null"}, "out": "127.0.0.1"},
+  {"name": "edge 3", "in": {"failedURL":"https://example.com/"}, "out": "example.com"},
+  {"name": "edge 4", "in": {"failedURL":"http://local"}, "out": "local"},
+  {"name": "edge 5", "in": {"failedURL":"aPinned home"}, "out": "aPinned home"},
+  {"name": "edge 6", "in": {"failedURL":"h"}, "out": "h"},
+  {"name": "from the tests 1", "in": {"failedURL":"file:///tmp/gone.html"}, "out": "file:///tmp/gone.html"},
+  {"name": "from the tests 2", "in": {"failedURL":"http://localhost:8497/page.html"}, "out": "localhost"},
+  {"name": "from the tests 3", "in": {"failedURL":"https://xn--90afbaegsvtbbvj3lm.xn--p1ai/a"}, "out": "мысдобройодежды.рф"}
+]}
+]}

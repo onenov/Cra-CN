@@ -1,0 +1,7 @@
+# promise: #3313
+# An update installs as Cra opens (the flags page's Relaunch with an update waiting): the Cra that started is the old
+# build, the app on disk the new one. macOS refuses such a Cra its Keychain key, and Chromium then drops every sign-in
+# and extension. Cra opens the new copy and quits before Chromium starts.
+app-swapped
+cra://open?url=${PAGE}?n=after
+expect-log GET /page\.html\?n=after

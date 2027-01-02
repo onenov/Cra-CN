@@ -1,0 +1,64 @@
+{"format": 1, "source": "SidebarAddressEdit.swift", "functions": [
+{"id": "SidebarAddressEdit.click(editInPlace:hasTab:)", "takes": [["editInPlace", "Bool"], ["hasTab", "Bool"]], "gives": "SidebarAddressEdit.Click", "cases": [
+  {"name": "from the tests 1", "in": {"editInPlace":true,"hasTab":true}, "out": "editInPlace"},
+  {"name": "from the tests 2", "in": {"editInPlace":false,"hasTab":true}, "out": "commandBarEditURL"},
+  {"name": "edge 1", "in": {"editInPlace":false,"hasTab":false}, "out": "commandBarNewTab"},
+  {"name": "edge 2", "in": {"editInPlace":true,"hasTab":false}, "out": "commandBarNewTab"}
+]},
+{"id": "SidebarAddressEdit.commit(typed:currentURL:pinned:typedHosts:searchURL:)", "takes": [["typed", "String"], ["currentURL", "String"], ["pinned", "Bool"], ["typedHosts", "Set<String>"], ["searchURL", "(String) -> String"]], "gives": "SidebarAddressEdit.Commit", "cases": [
+  {"name": "edge 1", "in": {"currentURL":"https://www.example.com/pat/page.html?q=1&b=two#part","pinned":false,"searchURL":{"else":"go/docs","table":[[["HELLO WORLD"],"https://search.test/?q=cra+browser"],[["about:blank"],"a,b"],[["ab"],"*.example.com"]]},"typed":"true","typedHosts":["HELLO WORLD","about:blank"]}, "out": {"load":["go/docs"]}},
+  {"name": "edge 2", "in": {"currentURL":"github.com/a/b","pinned":false,"searchURL":{"else":"-1","table":[[["münchen.de"],"search:"]]},"typed":"münchen.de","typedHosts":["MÜNCHEN.DE"]}, "out": {"load":["https://münchen.de"]}},
+  {"name": "edge 3", "in": {"currentURL":"go/docsgo","pinned":false,"searchURL":{"else":"cra browser","table":[[["https://other.test"],"||ads.example.com^"],[["nullhttps://example.com/"],"https://other.test"],[[" \n"],"https://example.org/a"]]},"typed":"nullhttps://example.com/","typedHosts":["https://other.test"," \n"]}, "out": {"load":["nullhttps://example.com/"]}},
+  {"name": "edge 4", "in": {"currentURL":"javascript:alert(1)","pinned":true,"searchURL":{"else":"chroe://settings","table":[[["true"],"españa.com"],[["https://example.com/"],"españa.com/tmp/a b.html"],[["españa.com"],"https://github.com/crabrowser/cra/issues/344  other.test  "],[["https://github.com/crabrowser/cra/issues/344  other.test  "],"007"]]},"typed":"a/b/c.txt","typedHosts":["0","https://example.com/"]}, "out": {"newTab":["chroe://settings"]}},
+  {"name": "edge 5", "in": {"currentURL":"xn--r8jz45g.xn--zckzah","pinned":false,"searchURL":{"else":"search:go/docs","table":[[["null"],"A"],[["o"],"0"]]},"typed":"-1","typedHosts":["othr.test","o"]}, "out": {"load":["search:go/docs"]}},
+  {"name": "edge 6", "in": {"currentURL":"SEARCH:","pinned":false,"searchURL":{"else":"https://user:pw@example.com:8443/a%20b","table":[[["SEARCH:"]," key=value "],[["example.com"]," key=alue "],[[" key=alue "],"españa.com.||ads.example.com^"],[[" key=value "],"https://searh.test/?q=cra+browser"],[["https://github.com/crabrowser/cra/issues/344/#FFF"],"search:"],[["españa.com.||ads.example.com^"]," key=value cra browser"],[["https://searh.test/?q=cra+browser"],"chrome://settings"]]},"typed":"xn--mnchen-3ya.de-192.168.0.1","typedHosts":["españa.com.||ads.example.com^","example.com"]}, "out": {"load":["https://user:pw@example.com:8443/a%20b"]}},
+  {"name": "edge 7", "in": {"currentURL":"a,b;c","pinned":false,"searchURL":{"else":"007","table":[[["<B CLASS=\"X\">&AMP;</B>"],"xn--mnchen-3ya.de../../etc"]]},"typed":"*.example.com","typedHosts":["<B CLASS=\"X\">&AMP;</B>","<b class=\"x\">&amp;</b>"]}, "out": {"load":["007"]}},
+  {"name": "edge 8", "in": {"currentURL":" \n","pinned":false,"searchURL":{"else":"","table":[[[" \n"],"  spaced  out "]]},"typed":"","typedHosts":[]}, "out": "none"},
+  {"name": "edge 9", "in": {"currentURL":"go","pinned":false,"searchURL":{"else":"https://github.com/crabrowser/cra/issues/900","table":[]},"typed":"se","typedHosts":["search:go/docs","github.com/a/b"]}, "out": {"load":["https://github.com/crabrowser/cra/issues/900"]}},
+  {"name": "edge 10", "in": {"currentURL":"||ads.example.com^","pinned":true,"searchURL":{"else":"1","table":[[["https://search.test/?q=cra+browser"],"3.5"],[["go/docs.about:blank"],"file:///tmp/a%20b.html*.example.com"],[["||ads.example.com^"],"a\nb"],[["a/b/c.txt"],"cra browser"],[["Hello Worldxn--mnchen-3ya.de"],"españa.com"],[["192.168.0.1"],"ESPAÑA.COM"]]},"typed":"192.168.0.1","typedHosts":["Hello Worldxn--mnchen-3ya.de"]}, "out": {"newTab":["http://192.168.0.1"]}}
+]},
+{"id": "SidebarAddressEdit.toolbarClick(developer:editInPlace:hasTab:)", "takes": [["developer", "Bool"], ["editInPlace", "Bool"], ["hasTab", "Bool"]], "gives": "SidebarAddressEdit.Click", "cases": [
+  {"name": "from the tests 1", "in": {"developer":true,"editInPlace":true,"hasTab":true}, "out": "editInPlace"},
+  {"name": "from the tests 2", "in": {"developer":true,"editInPlace":false,"hasTab":true}, "out": "editInPlace"},
+  {"name": "from the tests 3", "in": {"developer":false,"editInPlace":false,"hasTab":true}, "out": "commandBarEditURL"},
+  {"name": "edge 1", "in": {"developer":false,"editInPlace":false,"hasTab":false}, "out": "commandBarNewTab"},
+  {"name": "from the tests 4", "in": {"developer":false,"editInPlace":true,"hasTab":true}, "out": "editInPlace"},
+  {"name": "edge 2", "in": {"developer":false,"editInPlace":true,"hasTab":false}, "out": "commandBarNewTab"},
+  {"name": "edge 3", "in": {"developer":true,"editInPlace":false,"hasTab":false}, "out": "commandBarNewTab"},
+  {"name": "edge 4", "in": {"developer":true,"editInPlace":true,"hasTab":false}, "out": "commandBarNewTab"}
+]},
+{"id": "SidebarAddressEdit.toolbarClick(developer:editInPlace:suggestionsUnder:hasTab:)", "takes": [["developer", "Bool"], ["editInPlace", "Bool"], ["suggestionsUnder", "Bool"], ["hasTab", "Bool"]], "gives": "SidebarAddressEdit.Click", "cases": [
+  {"name": "from the tests 1", "in": {"developer":true,"editInPlace":true,"hasTab":true,"suggestionsUnder":true}, "out": "commandBarEditURL"},
+  {"name": "from the tests 2", "in": {"developer":true,"editInPlace":true,"hasTab":true,"suggestionsUnder":false}, "out": "editInPlace"},
+  {"name": "from the tests 3", "in": {"developer":false,"editInPlace":false,"hasTab":false,"suggestionsUnder":true}, "out": "commandBarNewTab"},
+  {"name": "from the tests 4", "in": {"developer":true,"editInPlace":false,"hasTab":true,"suggestionsUnder":false}, "out": "editInPlace"},
+  {"name": "from the tests 5", "in": {"developer":false,"editInPlace":true,"hasTab":true,"suggestionsUnder":true}, "out": "commandBarEditURL"},
+  {"name": "from the tests 6", "in": {"developer":true,"editInPlace":false,"hasTab":true,"suggestionsUnder":true}, "out": "commandBarEditURL"},
+  {"name": "from the tests 7", "in": {"developer":false,"editInPlace":false,"hasTab":true,"suggestionsUnder":true}, "out": "commandBarEditURL"},
+  {"name": "from the tests 8", "in": {"developer":false,"editInPlace":true,"hasTab":true,"suggestionsUnder":false}, "out": "editInPlace"},
+  {"name": "from the tests 9", "in": {"developer":false,"editInPlace":false,"hasTab":true,"suggestionsUnder":false}, "out": "commandBarEditURL"},
+  {"name": "edge 1", "in": {"developer":false,"editInPlace":false,"hasTab":false,"suggestionsUnder":false}, "out": "commandBarNewTab"},
+  {"name": "edge 2", "in": {"developer":false,"editInPlace":true,"hasTab":false,"suggestionsUnder":false}, "out": "commandBarNewTab"},
+  {"name": "edge 3", "in": {"developer":false,"editInPlace":true,"hasTab":false,"suggestionsUnder":true}, "out": "commandBarNewTab"},
+  {"name": "edge 4", "in": {"developer":true,"editInPlace":false,"hasTab":false,"suggestionsUnder":false}, "out": "commandBarNewTab"},
+  {"name": "edge 5", "in": {"developer":true,"editInPlace":false,"hasTab":false,"suggestionsUnder":true}, "out": "commandBarNewTab"},
+  {"name": "edge 6", "in": {"developer":true,"editInPlace":true,"hasTab":false,"suggestionsUnder":false}, "out": "commandBarNewTab"},
+  {"name": "edge 7", "in": {"developer":true,"editInPlace":true,"hasTab":false,"suggestionsUnder":true}, "out": "commandBarNewTab"}
+]},
+{"id": "SidebarAddressOutsideClick.closesBar(barOpen:inFloatingSidebar:)", "takes": [["barOpen", "Bool"], ["inFloatingSidebar", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"barOpen":true,"inFloatingSidebar":true}, "out": true},
+  {"name": "from the tests 2", "in": {"barOpen":false,"inFloatingSidebar":true}, "out": false},
+  {"name": "from the tests 3", "in": {"barOpen":true,"inFloatingSidebar":false}, "out": false},
+  {"name": "edge 1", "in": {"barOpen":false,"inFloatingSidebar":false}, "out": false}
+]},
+{"id": "SidebarAddressOutsideClick.endsEdit(editing:inSidebarsWindow:onField:)", "takes": [["editing", "Bool"], ["inSidebarsWindow", "Bool"], ["onField", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"editing":true,"inSidebarsWindow":true,"onField":true}, "out": false},
+  {"name": "from the tests 2", "in": {"editing":true,"inSidebarsWindow":true,"onField":false}, "out": true},
+  {"name": "from the tests 3", "in": {"editing":false,"inSidebarsWindow":true,"onField":false}, "out": false},
+  {"name": "from the tests 4", "in": {"editing":true,"inSidebarsWindow":false,"onField":false}, "out": false},
+  {"name": "edge 1", "in": {"editing":false,"inSidebarsWindow":false,"onField":false}, "out": false},
+  {"name": "edge 2", "in": {"editing":false,"inSidebarsWindow":false,"onField":true}, "out": false},
+  {"name": "edge 3", "in": {"editing":false,"inSidebarsWindow":true,"onField":true}, "out": false},
+  {"name": "edge 4", "in": {"editing":true,"inSidebarsWindow":false,"onField":true}, "out": false}
+]}
+]}

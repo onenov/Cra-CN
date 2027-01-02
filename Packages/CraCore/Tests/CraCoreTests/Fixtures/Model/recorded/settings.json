@@ -64,6 +64,7 @@
   "openLinksInForeground" : false,
   "peekInEveryTab" : true,
   "peekLinksToOtherSites" : false,
+  "peekOnForceClick" : false,
   "peekOnShiftClick" : false,
   "perfHidesSiteNames" : true,
   "perfRecording" : false,

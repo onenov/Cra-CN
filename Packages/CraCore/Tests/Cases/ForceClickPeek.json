@@ -1,0 +1,26 @@
+{"format": 1, "source": "ForceClickPeek.swift", "functions": [
+{"id": "ForceClickPeek.isOn(setting:system:)", "takes": [["setting", "Bool"], ["system", "Bool?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"setting":false,"system":null}, "out": false},
+  {"name": "edge 2", "in": {"setting":false,"system":false}, "out": false},
+  {"name": "edge 3", "in": {"setting":true,"system":null}, "out": true},
+  {"name": "edge 4", "in": {"setting":false,"system":true}, "out": false},
+  {"name": "edge 5", "in": {"setting":true,"system":false}, "out": false},
+  {"name": "edge 6", "in": {"setting":true,"system":true}, "out": true}
+]},
+{"id": "ForceClickPeek.link(_:modifiers:surface:enabled:)", "takes": [["status", "String"], ["modifiers", "UInt"], ["surface", "LinkPreview.Surface"], ["enabled", "Bool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"enabled":true,"modifiers":20,"status":"HTTPS://EXAMPLE.COM/A","surface":"littleWindow"}, "out": null},
+  {"name": "edge 2", "in": {"enabled":true,"modifiers":20,"status":"https://example.com/a","surface":"tab"}, "out": "https://example.com/a"},
+  {"name": "edge 3", "in": {"enabled":true,"modifiers":0,"status":"a","surface":"littleWindow"}, "out": null},
+  {"name": "edge 4", "in": {"enabled":false,"modifiers":1,"status":"https://example.com/a/https://example.com/a","surface":"peek"}, "out": null},
+  {"name": "edge 5", "in": {"enabled":false,"modifiers":101,"status":"#FFF","surface":"webKitFrame"}, "out": null},
+  {"name": "edge 6", "in": {"enabled":false,"modifiers":200,"status":"https://example.com/a https://example.com/a","surface":"webKitFrame"}, "out": null}
+]},
+{"id": "ForceClickPeek.offNote(system:)", "takes": [["system", "Bool?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"system":false}, "out": "Set Look up to Force Click in macOS’ Trackpad settings to use this."},
+  {"name": "edge 2", "in": {"system":null}, "out": null},
+  {"name": "edge 3", "in": {"system":true}, "out": null}
+]},
+{"id": "ForceClickPeek.systemPreference", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "com.apple.trackpad.forceClick"}
+]}
+]}

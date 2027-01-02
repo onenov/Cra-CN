@@ -192,6 +192,7 @@ final class UpdaterWindowController {
 final class UpdatePrewarmer {
     init(clock: Scheduler) {}
     func staged(build: String) {}
+    func abandon() {}
 }
 
 @MainActor
@@ -239,10 +240,19 @@ enum IdleTimersPrefsTests {
         await testCoalescedRefreshAbortAndForceEdgeCases()
         await testSoftwareUpdaterBundleCheckTimerLifecycle()
         testSoftwareUpdaterPrepareLaunchFlags()
+        testAnUpdateStillToInstallIsKnownAtLaunch()
         testCardLinksUnlockTheirSpaceFirst()
         testUpdateIsNotedAsCraStarts()
         testOnlyTheUpdatedCraTakesTheUpdateNote()
+        testThisMacSaysWhetherItsKeychainIsLocked()
+        let screen = SoftwareUpdater.screenLocked, keychain = SoftwareUpdater.keychainLocked
+        SoftwareUpdater.screenLocked = { false }
+        SoftwareUpdater.keychainLocked = { false }
         testAutomaticRestartWaitsForPagesAndDownloads()
+        testAutomaticRestartWaitsOutADarkWake()
+        testRefusedKeychainMakesTheNextLaunchANormalOne()
+        SoftwareUpdater.screenLocked = screen
+        SoftwareUpdater.keychainLocked = keychain
         testTranslatedSitePromptsResetCoversContainers()
         print("Idle timers and prefs: \(checks) checks passed")
     }
@@ -1053,6 +1063,24 @@ enum IdleTimersPrefsTests {
         expect(updater.launchedByAutoUpdate, "prepareLaunchFlags is idempotent on repeated calls")
     }
 
+    // promise: #3313
+    /// Cra opened again before the update it noted has installed. A test copy on a data folder of its own doesn't ask.
+    @MainActor
+    private static func testAnUpdateStillToInstallIsKnownAtLaunch() {
+        let suite = "cra-update-coming-\(UUID().uuidString)"
+        let d = UserDefaults(suiteName: suite)!
+        defer { d.removePersistentDomain(forName: suite) }
+        func coming(_ build: String, dataFolder: String? = nil) -> Bool {
+            SoftwareUpdater.updateIsComing(environment: dataFolder.map { ["CRA_DATA_DIR": $0] } ?? [:], defaults: d,
+                                           bundleID: UpdateMarker.installedBundleID, build: build)
+        }
+        expect(!coming("1000"), "no update was noted")
+        d.set("1001", forKey: "updateSummaryPendingBuild")
+        expect(coming("1000"), "the old build runs again before the noted one is in place")
+        expect(!coming("1001"), "the noted build itself has nothing to wait for")
+        expect(!coming("1000", dataFolder: "/tmp/cra-scenario.x"), "another copy's note is not this one's")
+    }
+
     // promise: #2850
     /// The "Cra updated!" card's links unlock the space they open in first: the one Air Traffic Control routes the address
     /// to, else the one in use. Refused, nothing opens and Star on GitHub stays on the card.
@@ -1187,6 +1215,114 @@ enum IdleTimersPrefsTests {
         clock.advance(by: 1)
         app.pageQuestions.removeFirst()(false)
         expect(installs == 1 && app.relaunches == 1, "with nothing to lose the update restarts Cra")
+    }
+
+    /// SecKeychainGetStatus is deprecated: were macOS to stop answering it, a locked Keychain would hold no update back.
+    @MainActor
+    private static func testThisMacSaysWhetherItsKeychainIsLocked() {
+        // GitHub's Macs may have no login Keychain.
+        expect(SoftwareUpdater.keychainLocked() != nil || ProcessInfo.processInfo.environment["CI"] != nil, "macOS says whether the Keychain is locked")
+    }
+
+    /// The updated Cra couldn't read its Keychain item and closed before prepareLaunchFlags: opened by hand it isn't an
+    /// automatic restart any more, so it can't close itself again (PR #3214). The update itself is still noted.
+    @MainActor
+    private static func testRefusedKeychainMakesTheNextLaunchANormalOne() {
+        let suite = "CraRefusedTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let read = SoftwareUpdater.systemCapabilities
+        defer { SoftwareUpdater.systemCapabilities = read }
+        SoftwareUpdater.systemCapabilities = { 0b1111 }
+        func automatic() -> Bool {
+            SoftwareUpdater.waitToOpenProfileAfterAutomaticUpdate(dataFolder: nil, bundleID: UpdateMarker.installedBundleID, defaults: defaults) {
+                expect(false, "awake and unlocked, nothing waits")
+            }
+        }
+        defaults.set(true, forKey: "automaticUpdateWillRelaunchApp")
+        defaults.set("1001", forKey: "updateSummaryPendingBuild")
+        SoftwareUpdater.keychainLocked = { false }
+        expect(automatic(), "the updated Cra starts as the automatic restart")
+        SoftwareUpdater.forgetAutomaticRestart(defaults: defaults)
+        expect(!automatic(), "the next launch is the person's own")
+        expect(defaults.string(forKey: "updateSummaryPendingBuild") == "1001", "and still says what was updated")
+    }
+
+    /// In a dark wake macOS cannot show a Keychain prompt, so a Cra restarted then can't read its cookies' key (PR #3107): the
+    /// update waits for a full wake, also when the Mac fell asleep while the pages answered.
+    @MainActor
+    private static func testAutomaticRestartWaitsOutADarkWake() {
+        setenv("CRA_UPDATE_IDLE_SECONDS", "0", 1)
+        let read = SoftwareUpdater.systemCapabilities
+        // GitHub's virtual Macs may not say.
+        expect(read() != nil || ProcessInfo.processInfo.environment["CI"] != nil, "this Mac says what it has awake")
+        expect(!UpdateRestartHold.isDarkWake(capabilities: read()), "and it is fully awake while the tests run")
+        defer {
+            unsetenv("CRA_UPDATE_IDLE_SECONDS")
+            SoftwareUpdater.systemCapabilities = read
+            for key in ["automaticUpdateWillRelaunchApp", "updateSummaryPendingBuild"] { UserDefaults.standard.removeObject(forKey: key) }
+        }
+        // The older build may already have handed off to Sparkle when the Mac goes to sleep.
+        let suite = "CraWakeTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let marker = "automaticUpdateWillRelaunchApp"
+        SoftwareUpdater.screenLocked = { true }
+        SoftwareUpdater.keychainLocked = { true }
+        var pauses = 0
+        func launch(_ folder: String? = nil) -> Bool {
+            SoftwareUpdater.waitToOpenProfileAfterAutomaticUpdate(
+                dataFolder: folder, bundleID: UpdateMarker.installedBundleID, defaults: defaults
+            ) {
+                pauses += 1
+                expect(pauses <= 3, "startup finishes after the Keychain unlocks")
+                if pauses == 2 { SoftwareUpdater.systemCapabilities = { 0b1111 } }
+                if pauses == 3 { SoftwareUpdater.keychainLocked = { false } }
+            }
+        }
+        SoftwareUpdater.systemCapabilities = { 0b1001 }
+        expect(!launch(), "a manual launch keeps the lazy Keychain lookup")
+        defaults.set(true, forKey: marker)
+        expect(!launch("/tmp/another-cra"), "another data folder does not take the update marker")
+        expect(pauses == 0, "manual launches and separate data folders do not wait")
+        expect(launch(), "the updated Cra must check its Keychain item after the wait")
+        expect(pauses == 3 && defaults.bool(forKey: marker), "startup waits through full wake for Keychain unlock and keeps the marker")
+        expect(launch(), "an awake automatic launch still checks the item")
+        SoftwareUpdater.systemCapabilities = { nil }
+        expect(launch(), "unknown power state still checks the item")
+        expect(pauses == 3, "a locked screen alone does not delay startup")
+
+        let clock = ManualScheduler()
+        let app = AppDelegate(clock: clock)
+        let updater = SoftwareUpdater()
+        updater.start(app: app)
+        updater.automaticallyUpdates = true
+        var installs = 0
+        let item = SUAppcastItem()
+        (item.displayVersionString, item.versionString) = ("9.9.9", "999")
+        SoftwareUpdater.systemCapabilities = { 0b1001 }
+        _ = updater.updater(SPUUpdater(hostBundle: .main, applicationBundle: .main, userDriver: updater, delegate: updater),
+                            willInstallUpdateOnQuit: item) { installs += 1 }
+
+        clock.advance(by: 5)
+        expect(app.pageQuestions.isEmpty && installs == 0, "a dark wake holds the restart, before the pages are asked")
+        SoftwareUpdater.systemCapabilities = { 0b1111 }
+        clock.advance(by: 1)
+        expect(app.pageQuestions.count == 1, "the next full wake goes on with it")
+        SoftwareUpdater.keychainLocked = { true }
+        app.pageQuestions.removeFirst()(false)
+        clock.advance(by: 1)
+        expect(app.pageQuestions.isEmpty && installs == 0, "a locked Keychain holds the update both after and before asking pages")
+        SoftwareUpdater.screenLocked = { false }
+        clock.advance(by: 1)
+        expect(app.pageQuestions.count == 1, "with a usable screen macOS can ask for a password")
+        SoftwareUpdater.systemCapabilities = { 0b1001 }
+        app.pageQuestions.removeFirst()(false)
+        expect(installs == 0 && app.relaunches == 0, "asleep and in a dark wake by the time they answered, it waits again")
+        SoftwareUpdater.systemCapabilities = { 0b1111 }
+        clock.advance(by: 1)
+        app.pageQuestions.removeFirst()(false)
+        expect(installs == 1 && app.relaunches == 1, "and restarts Cra at the wake after")
     }
 
     @MainActor

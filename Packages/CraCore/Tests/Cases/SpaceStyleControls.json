@@ -1,0 +1,134 @@
+{"format": 1, "source": "SpaceStyleControls.swift", "functions": [
+{"id": "SpaceStyleControls.dialCentre(noise:)", "takes": [["noise", "Double"]], "gives": "SpaceStyleControls.DialCentre", "cases": [
+  {"name": "edge 1", "in": {"noise":1}, "out": "grain"},
+  {"name": "edge 2", "in": {"noise":8.067}, "out": "grain"},
+  {"name": "edge 3", "in": {"noise":-0.15}, "out": "emptyRing"},
+  {"name": "from the tests 1", "in": {"noise":0}, "out": "emptyRing"}
+]},
+{"id": "SpaceStyleControls.dialClick(noise:texture:)", "takes": [["noise", "Double"], ["texture", "ThemeOverlay"]], "gives": "(noise: Double, texture: ThemeOverlay)", "cases": [
+  {"name": "edge 1", "in": {"noise":0.01,"texture":"sand"}, "out": {"noise":0.01,"texture":"denim"}},
+  {"name": "edge 2", "in": {"noise":0,"texture":"denim"}, "out": {"noise":0.8,"texture":"grain"}},
+  {"name": "edge 3", "in": {"noise":256,"texture":"tweed"}, "out": {"noise":0,"texture":"tweed"}},
+  {"name": "edge 4", "in": {"noise":0.35,"texture":"grain"}, "out": {"noise":0.35,"texture":"sand"}},
+  {"name": "edge 5", "in": {"noise":12.7,"texture":"sand"}, "out": {"noise":12.7,"texture":"denim"}},
+  {"name": "edge 6", "in": {"noise":8,"texture":"grain"}, "out": {"noise":8,"texture":"sand"}},
+  {"name": "from the tests 1", "in": {"noise":0.8,"texture":"tweed"}, "out": {"noise":0,"texture":"tweed"}}
+]},
+{"id": "SpaceStyleControls.dialClickOn", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "SpaceStyleControls.dialSteps", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 20}
+]},
+{"id": "SpaceStyleControls.dialValue(turn:)", "takes": [["turn", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"turn":488}, "out": 1},
+  {"name": "edge 2", "in": {"turn":-8}, "out": 0},
+  {"name": "edge 3", "in": {"turn":0.79}, "out": 0.8},
+  {"name": "edge 4", "in": {"turn":0.12}, "out": 0.1},
+  {"name": "edge 5", "in": {"turn":0.5}, "out": 0.5},
+  {"name": "edge 6", "in": {"turn":0.15}, "out": 0.15},
+  {"name": "from the tests 1", "in": {"turn":0.99}, "out": 1},
+  {"name": "from the tests 2", "in": {"turn":0.012}, "out": 0}
+]},
+{"id": "SpaceStyleControls.disabledLook(lightCard:)", "takes": [["lightCard", "Bool"]], "gives": "SpaceStyleControls.DisabledLook", "cases": [
+  {"name": "edge 1", "in": {"lightCard":false}, "out": {"dots":0.18,"ring":0.12,"track":0.1,"wave":0.25}},
+  {"name": "edge 2", "in": {"lightCard":true}, "out": {"dots":0.15,"ring":0.15,"track":0.08,"wave":0.15}}
+]},
+{"id": "SpaceStyleControls.dotLit(_:of:noise:)", "takes": [["i", "Int"], ["count", "Int"], ["noise", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"count":7,"i":7,"noise":23}, "out": true},
+  {"name": "edge 2", "in": {"count":10000,"i":-13,"noise":1.5}, "out": true},
+  {"name": "edge 3", "in": {"count":-20,"i":999,"noise":1}, "out": false},
+  {"name": "from the tests 1", "in": {"count":24,"i":0,"noise":0}, "out": false},
+  {"name": "from the tests 2", "in": {"count":24,"i":13,"noise":0.5}, "out": false}
+]},
+{"id": "SpaceStyleControls.emptyRingTone", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.18}
+]},
+{"id": "SpaceStyleControls.enabled(key:)", "takes": [["key", "[String]"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"key":[" %2F%zz "," %2F%zz #E63333","http://localhost:3000","http://localhost:3000"]}, "out": true},
+  {"name": "edge 2", "in": {"key":["{\"a\":1}"]}, "out": true},
+  {"name": "edge 3", "in": {"key":["#E63333#2861B3","#E63333/-1"]}, "out": true},
+  {"name": "edge 4", "in": {"key":[]}, "out": false}
+]},
+{"id": "SpaceStyleControls.grainStep", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.05}
+]},
+{"id": "SpaceStyleControls.heldScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.1}
+]},
+{"id": "SpaceStyleControls.heldSpring", "takes": [], "gives": "(response: Double, damping: Double)", "cases": [
+  {"name": "value", "out": {"damping":0.9,"response":0.25}}
+]},
+{"id": "SpaceStyleControls.intensityStep", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "SpaceStyleControls.knobHoverScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.1}
+]},
+{"id": "SpaceStyleControls.knobPressedScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.92}
+]},
+{"id": "SpaceStyleControls.knobScale(_:hovered:dragging:)", "takes": [["knob", "Int"], ["hovered", "Int?"], ["dragging", "Int?"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"dragging":1,"hovered":null,"knob":0}, "out": 1.1},
+  {"name": "edge 2", "in": {"dragging":0,"hovered":400,"knob":401}, "out": 1.1},
+  {"name": "edge 3", "in": {"dragging":null,"hovered":null,"knob":3}, "out": 1},
+  {"name": "edge 4", "in": {"dragging":1,"hovered":-3,"knob":1}, "out": 0.92},
+  {"name": "from the tests 1", "in": {"dragging":null,"hovered":1,"knob":0}, "out": 1.1}
+]},
+{"id": "SpaceStyleControls.litDotTone", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.55}
+]},
+{"id": "SpaceStyleControls.thumbSize(value:held:)", "takes": [["value", "Double"], ["held", "Bool"]], "gives": "CGSize", "cases": [
+  {"name": "edge 1", "in": {"held":true,"value":999.99}, "out": {"height":58.52000000000001,"width":28.05}},
+  {"name": "edge 2", "in": {"held":false,"value":7}, "out": {"height":53.2,"width":25.5}},
+  {"name": "edge 3", "in": {"held":true,"value":0.5}, "out": {"height":51.535000000000004,"width":20.35}},
+  {"name": "edge 4", "in": {"held":true,"value":0.99}, "out": {"height":58.380300000000005,"width":27.896}},
+  {"name": "edge 5", "in": {"held":false,"value":0.5}, "out": {"height":46.85,"width":18.5}},
+  {"name": "edge 6", "in": {"held":true,"value":-0.3}, "out": {"height":44.550000000000004,"width":12.65}},
+  {"name": "from the tests 1", "in": {"held":true,"value":0}, "out": {"height":44.550000000000004,"width":12.65}}
+]},
+{"id": "SpaceStyleControls.ticks(from:to:step:)", "takes": [["old", "Double"], ["new", "Double"], ["step", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"new":256,"old":0.13,"step":0.1}, "out": true},
+  {"name": "edge 2", "in": {"new":100,"old":7,"step":13.99}, "out": false},
+  {"name": "edge 3", "in": {"new":0.45,"old":-0.97,"step":0.46}, "out": true},
+  {"name": "edge 4", "in": {"new":3,"old":2,"step":1}, "out": false},
+  {"name": "edge 5", "in": {"new":0.45,"old":0.45,"step":13}, "out": false},
+  {"name": "edge 6", "in": {"new":0.46,"old":0.45,"step":0.014}, "out": false},
+  {"name": "from the tests 1", "in": {"new":0.5,"old":0.5,"step":0.1}, "out": false}
+]},
+{"id": "SpaceStyleControls.toggleGlyphScale(chosen:hovered:)", "takes": [["chosen", "Bool"], ["hovered", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"chosen":false,"hovered":false}, "out": 1},
+  {"name": "edge 2", "in": {"chosen":false,"hovered":true}, "out": 1.06},
+  {"name": "edge 3", "in": {"chosen":true,"hovered":false}, "out": 1},
+  {"name": "edge 4", "in": {"chosen":true,"hovered":true}, "out": 1}
+]},
+{"id": "SpaceStyleControls.toggleHoverGlyphScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.06}
+]},
+{"id": "SpaceStyleControls.toggleTileShown(chosen:hovered:)", "takes": [["chosen", "Bool"], ["hovered", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"chosen":false,"hovered":false}, "out": false},
+  {"name": "edge 2", "in": {"chosen":false,"hovered":true}, "out": true},
+  {"name": "edge 3", "in": {"chosen":true,"hovered":false}, "out": true},
+  {"name": "edge 4", "in": {"chosen":true,"hovered":true}, "out": true}
+]},
+{"id": "SpaceStyleControls.trackInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10.5}
+]},
+{"id": "SpaceStyleControls.unlitDotTone", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.18}
+]},
+{"id": "SpaceStyleControls.waveAmplitude(value:)", "takes": [["value", "Double"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"value":100}, "out": 14.25},
+  {"name": "edge 2", "in": {"value":0}, "out": 0},
+  {"name": "edge 3", "in": {"value":0.92}, "out": 13.110000000000001},
+  {"name": "edge 4", "in": {"value":0.91}, "out": 12.967500000000001},
+  {"name": "edge 5", "in": {"value":0.55}, "out": 7.8375},
+  {"name": "edge 6", "in": {"value":0.001}, "out": 0.01425}
+]},
+{"id": "SpaceStyleControls.waveLine", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "SpaceStyleControls.waveMaxAmplitude", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 14.25}
+]}
+]}

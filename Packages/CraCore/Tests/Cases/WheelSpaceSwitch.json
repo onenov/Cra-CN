@@ -1,0 +1,65 @@
+{"format": 1, "source": "WheelSpaceSwitch.swift", "functions": [
+{"id": "WheelSpaceSwitch.cooldown", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]},
+{"id": "WheelSpaceSwitch.distance", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "WheelSpaceSwitch.menuTarget(step:index:count:inLibrary:libraryAllowed:)", "takes": [["step", "Int"], ["index", "Int"], ["count", "Int"], ["inLibrary", "Bool"], ["libraryAllowed", "Bool"]], "gives": "WheelSpaceSwitch.Target?", "cases": [
+  {"name": "from the tests 1", "in": {"count":3,"inLibrary":true,"index":0,"libraryAllowed":true,"step":1}, "out": "closeLibrary"},
+  {"name": "from the tests 2", "in": {"count":2,"inLibrary":false,"index":1,"libraryAllowed":true,"step":1}, "out": {"space":[0]}},
+  {"name": "from the tests 3", "in": {"count":1,"inLibrary":false,"index":0,"libraryAllowed":true,"step":1}, "out": null},
+  {"name": "from the tests 4", "in": {"count":3,"inLibrary":false,"index":1,"libraryAllowed":true,"step":1}, "out": {"space":[2]}},
+  {"name": "from the tests 5", "in": {"count":2,"inLibrary":false,"index":0,"libraryAllowed":true,"step":-1}, "out": {"space":[1]}},
+  {"name": "from the tests 6", "in": {"count":4,"inLibrary":false,"index":0,"libraryAllowed":true,"step":-1}, "out": {"space":[3]}},
+  {"name": "from the tests 7", "in": {"count":3,"inLibrary":true,"index":0,"libraryAllowed":true,"step":-1}, "out": null}
+]},
+{"id": "WheelSpaceSwitch.pagingDelta(dx:dy:shift:)", "takes": [["dx", "CGFloat"], ["dy", "CGFloat"], ["shift", "Bool"]], "gives": "CGFloat?", "cases": [
+  {"name": "from the tests 1", "in": {"dx":0,"dy":0,"shift":true}, "out": null},
+  {"name": "from the tests 2", "in": {"dx":-3,"dy":0,"shift":true}, "out": -3},
+  {"name": "from the tests 3", "in": {"dx":0,"dy":-2,"shift":true}, "out": -2},
+  {"name": "from the tests 4", "in": {"dx":-3,"dy":-3,"shift":true}, "out": -3},
+  {"name": "from the tests 5", "in": {"dx":0,"dy":-2,"shift":false}, "out": null},
+  {"name": "edge 1", "in": {"dx":201,"dy":200.99,"shift":true}, "out": 201},
+  {"name": "edge 2", "in": {"dx":1.25,"dy":0.9,"shift":false}, "out": 1.25}
+]},
+{"id": "WheelSpaceSwitch.pause", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.05}
+]},
+{"id": "WheelSpaceSwitch.sidebarLines(precise:phased:scrollingDX:scrollingDY:lineDX:shift:swipeOff:)", "takes": [["precise", "Bool"], ["phased", "Bool"], ["scrollingDX", "CGFloat"], ["scrollingDY", "CGFloat"], ["lineDX", "CGFloat"], ["shift", "Bool"], ["swipeOff", "Bool"]], "gives": "CGFloat?", "cases": [
+  {"name": "from the tests 1", "in": {"lineDX":0,"phased":false,"precise":false,"scrollingDX":0,"scrollingDY":-2,"shift":true,"swipeOff":true}, "out": null},
+  {"name": "from the tests 2", "in": {"lineDX":0,"phased":true,"precise":false,"scrollingDX":2,"scrollingDY":0,"shift":false,"swipeOff":false}, "out": 2},
+  {"name": "from the tests 3", "in": {"lineDX":0.5,"phased":false,"precise":true,"scrollingDX":5,"scrollingDY":0,"shift":false,"swipeOff":false}, "out": 0.5},
+  {"name": "from the tests 4", "in": {"lineDX":0,"phased":false,"precise":false,"scrollingDX":0,"scrollingDY":-2,"shift":true,"swipeOff":false}, "out": -2},
+  {"name": "from the tests 5", "in": {"lineDX":0,"phased":true,"precise":false,"scrollingDX":0,"scrollingDY":-3,"shift":false,"swipeOff":false}, "out": null},
+  {"name": "edge 1", "in": {"lineDX":0,"phased":false,"precise":true,"scrollingDX":0.25,"scrollingDY":1e-06,"shift":true,"swipeOff":true}, "out": null},
+  {"name": "edge 2", "in": {"lineDX":501,"phased":true,"precise":false,"scrollingDX":4,"scrollingDY":4,"shift":true,"swipeOff":false}, "out": 4},
+  {"name": "edge 3", "in": {"lineDX":0,"phased":false,"precise":true,"scrollingDX":0.25,"scrollingDY":1e-06,"shift":true,"swipeOff":false}, "out": 0},
+  {"name": "edge 4", "in": {"lineDX":0.306,"phased":false,"precise":true,"scrollingDX":0.306,"scrollingDY":-0.306,"shift":false,"swipeOff":true}, "out": null},
+  {"name": "from the tests 6", "in": {"lineDX":0,"phased":false,"precise":true,"scrollingDX":0,"scrollingDY":5,"shift":false,"swipeOff":false}, "out": null},
+  {"name": "from the tests 7", "in": {"lineDX":0,"phased":false,"precise":false,"scrollingDX":2,"scrollingDY":0,"shift":false,"swipeOff":false}, "out": 2},
+  {"name": "from the tests 8", "in": {"lineDX":0,"phased":false,"precise":false,"scrollingDX":0,"scrollingDY":-2,"shift":false,"swipeOff":false}, "out": null},
+  {"name": "from the tests 9", "in": {"lineDX":-0.5,"phased":true,"precise":true,"scrollingDX":-5,"scrollingDY":0,"shift":false,"swipeOff":false}, "out": null}
+]},
+{"id": "WheelSpaceSwitch.step(dx:inverted:at:)", "takes": [["self", "WheelSpaceSwitch"], ["dx", "CGFloat"], ["inverted", "Bool"], ["time", "Double"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"dx":-1,"inverted":false,"self":{"cumulativeDistance":0,"lastEventTime":10,"lastTriggerTime":10},"time":10.03}, "out": {"result":0,"self":{"changed":{"cumulativeDistance":-1,"lastEventTime":10.03}}}},
+  {"name": "from the tests 2", "in": {"dx":-3,"inverted":false,"self":{"cumulativeDistance":0,"lastEventTime":10,"lastTriggerTime":10},"time":10.23}, "out": {"result":1,"self":{"changed":{"lastEventTime":10.23,"lastTriggerTime":10.23}}}},
+  {"name": "from the tests 3", "in": {"dx":0,"inverted":false,"self":{"cumulativeDistance":-1,"lastEventTime":10,"lastTriggerTime":"-Infinity"},"time":10.02}, "out": {"result":0,"self":{"changed":{}}}},
+  {"name": "from the tests 4", "in": {"dx":-0.5,"inverted":false,"self":{"cumulativeDistance":-0.5,"lastEventTime":1,"lastTriggerTime":"-Infinity"},"time":1.01}, "out": {"result":0,"self":{"changed":{"cumulativeDistance":-0.5,"lastEventTime":1.01}}}},
+  {"name": "from the tests 5", "in": {"dx":1,"inverted":true,"self":{"cumulativeDistance":0,"lastEventTime":"-Infinity","lastTriggerTime":"-Infinity"},"time":10}, "out": {"result":0,"self":{"changed":{"cumulativeDistance":1,"lastEventTime":10}}}},
+  {"name": "edge 1", "in": {"dx":3.233,"inverted":true,"self":{},"time":0}, "out": {"result":1,"self":{"changed":{"lastEventTime":0,"lastTriggerTime":0}}}},
+  {"name": "from the tests 6", "in": {"dx":2,"inverted":true,"self":{"cumulativeDistance":0,"lastEventTime":"-Infinity","lastTriggerTime":"-Infinity"},"time":10}, "out": {"result":1,"self":{"changed":{"lastEventTime":10,"lastTriggerTime":10}}}},
+  {"name": "from the tests 7", "in": {"dx":-2,"inverted":true,"self":{"cumulativeDistance":0,"lastEventTime":"-Infinity","lastTriggerTime":"-Infinity"},"time":10}, "out": {"result":-1,"self":{"changed":{"lastEventTime":10,"lastTriggerTime":10}}}}
+]},
+{"id": "WheelSpaceSwitch.target(step:index:count:inLibrary:libraryAllowed:)", "takes": [["step", "Int"], ["index", "Int"], ["count", "Int"], ["inLibrary", "Bool"], ["libraryAllowed", "Bool"]], "gives": "WheelSpaceSwitch.Target?", "cases": [
+  {"name": "from the tests 1", "in": {"count":3,"inLibrary":true,"index":0,"libraryAllowed":true,"step":1}, "out": "closeLibrary"},
+  {"name": "from the tests 2", "in": {"count":3,"inLibrary":false,"index":0,"libraryAllowed":true,"step":1}, "out": {"space":[1]}},
+  {"name": "from the tests 3", "in": {"count":1,"inLibrary":false,"index":0,"libraryAllowed":true,"step":-1}, "out": "openLibrary"},
+  {"name": "from the tests 4", "in": {"count":1,"inLibrary":false,"index":0,"libraryAllowed":true,"step":1}, "out": null},
+  {"name": "edge 1", "in": {"count":128,"inLibrary":false,"index":1,"libraryAllowed":false,"step":8}, "out": {"space":[9]}},
+  {"name": "edge 2", "in": {"count":9,"inLibrary":false,"index":4,"libraryAllowed":true,"step":3}, "out": {"space":[7]}},
+  {"name": "from the tests 5", "in": {"count":3,"inLibrary":false,"index":1,"libraryAllowed":true,"step":0}, "out": null},
+  {"name": "from the tests 6", "in": {"count":3,"inLibrary":true,"index":0,"libraryAllowed":true,"step":-1}, "out": null},
+  {"name": "from the tests 7", "in": {"count":2,"inLibrary":false,"index":0,"libraryAllowed":false,"step":-1}, "out": null}
+]}
+]}

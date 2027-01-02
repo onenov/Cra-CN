@@ -1,0 +1,3 @@
+#3087  Packages/CraCore/Tests/CraCoreTests/TabReorderTests.swift::aRowGoesOnePlaceAndStopsAtTheEnds  231c3482f796
+#3087  Tests/Scenarios/move-tab-up-down.scenario  1b5190bb18b4
+#3087  Tests/StoreTests.swift::moveTabUpAndDown  4a18f03ee5df

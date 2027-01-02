@@ -1,0 +1,8 @@
+{"format": 1, "source": "PopupFilters.swift", "functions": [
+{"id": "PopupFilters.blocks(url:opener:)", "takes": [["self", "PopupFilters"], ["url", "String"], ["opener", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"opener":"About:blank","self":{},"url":"https://ok.streams.example/@@||ads.example^$popup,domain=shop.example"}, "out": false}
+]},
+{"id": "PopupFilters.isEmpty", "takes": [["self", "PopupFilters"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": true}
+]}
+]}

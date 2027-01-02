@@ -335,6 +335,16 @@ public enum MobileBrowseForMe {
         return allowed
     }()
 
+    /// The file a tab's answer is saved in, in the folder of answers.
+    public static func answerFile(of tab: UUID) -> String { "\(tab.uuidString).html" }
+
+    /// Of the saved answers' `files`, those to delete: every one but those of `tabs`, the open and archived ones. An
+    /// answer has its question in it, so it goes with its tab (#3232).
+    public static func leftoverAnswers(among files: [String], tabs: some Sequence<UUID>) -> [String] {
+        let kept = Set(tabs.map(answerFile))
+        return files.filter { !kept.contains($0) }
+    }
+
     /// The tab's address for a Browse for Me page: not a web address, so nothing loads it by accident.
     /// Follow-up chips carry their prior turns as query items so context survives tab creation and relaunch.
     public static func tabAddress(query: String, context: [Turn] = []) -> String {

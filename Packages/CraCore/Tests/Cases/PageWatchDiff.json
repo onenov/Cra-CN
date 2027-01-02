@@ -1,0 +1,83 @@
+{"format": 1, "source": "PageWatchDiff.swift", "functions": [
+{"id": "PageWatchDiff.focused(on:amountsFirst:)", "takes": [["self", "PageWatchDiff"], ["query", "String"], ["amountsFirst", "Bool"]], "gives": "PageWatchDiff", "cases": [
+  {"name": "edge 1", "in": {"amountsFirst":false,"query":"a/b/c.txt","self":{"new":["the same change"],"old":["the same change/a\nb\tc","THE LINE WITH THE QUESTION'S WORDS LEADS: ","\n","the line with the question's words leads: in page order the line is cut off","+","The same change"]}}, "out": {"added":[],"addedCount":0,"removed":["the same change/a\nb\tc","THE LINE WITH THE QUESTION'S WORDS LEADS: ","\n","the line with the question's words leads: in page order the line is cut off","+"],"removedCount":5}},
+  {"name": "edge 2", "in": {"amountsFirst":false,"query":", count: $0 + 1))","self":{"new":[" what is this? "," WHAT IS THIS? "," "],"old":["€279,99"]}}, "out": {"added":[" what is this? "," WHAT IS THIS? "," "],"addedCount":3,"removed":["€279,99"],"removedCount":1}},
+  {"name": "edge 3", "in": {"amountsFirst":false,"query":"\n","self":{"new":["Tickets from Friday#FFF","æøå É 日本語the rest in page order",", count: $0 + 1))","+","\n","279,99"],"old":["Tickets from Friday#FFF","Tickets from Friday#FFF"]}}, "out": {"added":["æøå É 日本語the rest in page order",", count: $0 + 1))","+","\n","279,99"],"addedCount":5,"removed":["Tickets from Friday#FFF"],"removedCount":1}},
+  {"name": "edge 4", "in": {"amountsFirst":false,"query":"*.example.com","self":{"new":["Concert in town ","what is this?",", count: $0 + 1))"],"old":[" Concert in town ","the rest in page order","THE REST IN PAGE ORDER","the rest in page order","what is this?","chrome://settings"]}}, "out": {"added":["Concert in town ",", count: $0 + 1))"],"addedCount":2,"removed":[" Concert in town ","the rest in page order","THE REST IN PAGE ORDER","the rest in page order","chrome://settings"],"removedCount":5}},
+  {"name": "edge 5", "in": {"amountsFirst":true,"query":"","self":{"new":[],"old":["the same change"]}}, "out": {"added":[],"addedCount":0,"removed":["the same change"],"removedCount":1}},
+  {"name": "edge 6", "in": {"amountsFirst":false,"query":"*.example.comthe same change","self":{"new":["Concert in town ","\n"],"old":["1","€279,99"]}}, "out": {"added":["Concert in town ","\n"],"addedCount":2,"removed":["1","€279,99"],"removedCount":2}},
+  {"name": "edge 7", "in": {"amountsFirst":true,"query":"the line with the question's words leads: ","self":{"new":["in page order the line is cut off"],"old":["\n"]}}, "out": {"added":["in page order the line is cut off"],"addedCount":1,"removed":["\n"],"removedCount":1}},
+  {"name": "edge 8", "in": {"amountsFirst":true,"query":"+","self":{"new":[],"old":[]}}, "out": {"added":[],"addedCount":0,"removed":[],"removedCount":0}},
+  {"name": "edge 9", "in": {"amountsFirst":false,"query":", count: $0 + 1))","self":{"new":["-","<b class=\"x\">&amp;</b>","the same change"],"old":["-","the same change"]}}, "out": {"added":["<b class=\"x\">&amp;</b>"],"addedCount":1,"removed":[],"removedCount":0}}
+]},
+{"id": "PageWatchDiff.isEmpty", "takes": [["self", "PageWatchDiff"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"new":[" + ","Out of stock","A"],"old":["Sold out","\n"," \n\t\n","https://example.com/"]}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"new":["-1"],"old":["Kettle\nPrice: $120\nIn stock\nReviews"]}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"new":["<url>https://a.example.com/</url>","Price: $120","Price: $120","true","Price: $120","sub.exmple.co.uk"],"old":["æøå É 日本語","mailto:a@example.com"]}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"new":[],"old":[""]}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"new":["<url>https://a.example.com/</url>","Kettle\nPrice: $120\nIn stock\nReviews\n"],"old":["%","x","%","\n"]}}, "out": false},
+  {"name": "edge 6", "in": {"self":{"new":["👩‍👩‍👧🇩🇰A","A",""],"old":["👩‍👩‍👧🇩🇰","\n","","A"]}}, "out": false},
+  {"name": "edge 7", "in": {"self":{"new":[" A ","Sold out","\n"," spaced  out "],"old":["Sold out"]}}, "out": false},
+  {"name": "edge 8", "in": {"self":{"new":["Kettle | example shop","github.com/a/b","Price: $120Price: $120","ReviewsSold out","\n","it is back in stock"],"old":["007","sub.example.co.uk","ReviewsSold out","sb.example.co.uk","\n","Kettle | example shop"]}}, "out": false}
+]},
+{"id": "PageWatchDiff.isTruncated", "takes": [["self", "PageWatchDiff"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"new":["Null","Price: $95","Out of stock"],"old":["Kettle"]}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"new":["Price: $95","Headline number "],"old":["Story ","Tickets for the Berlin concert are on sale nowPrice: $95","\n    KETTLE\n\n  Price:      $120\n\n\tIn  stock   \n\nreviews\n"]}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"new":[],"old":["\n","Price: $95Price: $120"]}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"new":["Kettlethe same change"],"old":["\n"]}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"new":["THE LINE WITH THE QUESTION'S WORDS LEADS: "],"old":[]}}, "out": false},
+  {"name": "edge 6", "in": {"self":{"new":[" ","OUT OF STOCK","Line ","../../etc","Another story, number ","-"],"old":["Another story, number "]}}, "out": false},
+  {"name": "edge 7", "in": {"self":{"new":["\n","-"],"old":["\n"," ","Front pag","Price: $120.Kettle\nPrice: $120\nIn stock\nReviews","example.com","example.com"]}}, "out": false},
+  {"name": "edge 8", "in": {"self":{"new":["exampl","Kettle","EXAMPLE.COM"],"old":["Another story, number ","Tickets for the Berlin concert are on sale now","","Kettle","example.com","A"]}}, "out": false}
+]},
+{"id": "PageWatchDiff.lines(from:)", "takes": [["text", "String"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"text":"Kettle\nPrice: $95\nIn stock"}, "out": ["Kettle","Price: $95","In stock"]},
+  {"name": "edge 1", "in": {"text":"a\nb\t"}, "out": ["a","b"]},
+  {"name": "edge 2", "in": {"text":"EnglishHello World"}, "out": ["EnglishHello World"]},
+  {"name": "edge 3", "in": {"text":"X"}, "out": ["X"]},
+  {"name": "edge 4", "in": {"text":"-1"}, "out": ["-1"]},
+  {"name": "edge 5", "in": {"text":" "}, "out": []},
+  {"name": "edge 6", "in": {"text":" \n "}, "out": []},
+  {"name": "edge 7", "in": {"text":"  Kettle  \n\n\t Price:   $120 \r\nPrice: $120\nprice: $120\n In stock\nKettle Notify me"}, "out": ["Kettle","Price: $120","In stock","Kettle Notify me"]}
+]},
+{"id": "PageWatchDiff.maximumLineLength", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 300}
+]},
+{"id": "PageWatchDiff.maximumLines", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "PageWatchDiff.maximumSnapshotBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 32768}
+]},
+{"id": "PageWatchDiff.removes(_:)", "takes": [["self", "PageWatchDiff"], ["line", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"line":"+","self":{"new":["-"," about:blank ","\n"],"old":["+","+","+"]}}, "out": true},
+  {"name": "edge 2", "in": {"line":"+","self":{"new":["+"," "],"old":["http://localhos","+"," "]}}, "out": false},
+  {"name": "edge 3", "in": {"line":"https://user:pw@example.com:8443/a%20b","self":{"new":["0"],"old":["\n","\n","\n","about:blank","%2F%zz","-"]}}, "out": false},
+  {"name": "edge 4", "in": {"line":"%2F%zz","self":{"new":["\n","+"],"old":["+","\n"]}}, "out": false},
+  {"name": "edge 5", "in": {"line":" ","self":{"new":[],"old":[]}}, "out": false},
+  {"name": "edge 6", "in": {"line":"-","self":{"new":["-"],"old":[]}}, "out": false},
+  {"name": "edge 7", "in": {"line":"\n","self":{"new":["\n","-","1"],"old":[" "]}}, "out": false},
+  {"name": "edge 8", "in": {"line":"\n","self":{"new":[" ","","true","\n","\n","\n"],"old":["\n","","\n","\n"]}}, "out": false},
+  {"name": "edge 9", "in": {"line":"\n","self":{"new":["sub.example.co.uk","+"],"old":["sub.example.co.uk","\n"," sub.example.co.uk "]}}, "out": true}
+]},
+{"id": "PageWatchDiff.signature", "takes": [["self", "PageWatchDiff"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"new":[" ","kettle"],"old":["mailto:a@example.com"]}}, "out": "19d978a3ba3832c5"},
+  {"name": "edge 2", "in": {"self":{"new":[" New: green ","ba"," new: green ","\n","\n","6cff37092fca41e0"],"old":[" -1 "," "]}}, "out": "581c51f678e014c"},
+  {"name": "edge 3", "in": {"self":{"new":["\n"],"old":["Item 59 sold","b"]}}, "out": "8e2dd3e4a2731897"},
+  {"name": "edge 4", "in": {"self":{"new":[" Item 59 sold ","github.com/a/b"],"old":["Item 59 sold","   ","New: g","Item 59 sold"]}}, "out": "5038e3464e587952"},
+  {"name": "edge 5", "in": {"self":{"new":[],"old":["+","b"]}}, "out": "31624b7db2321590"},
+  {"name": "edge 6", "in": {"self":{"new":[],"old":["file:///Users/me/a.pdf"]}}, "out": "659d53f6acb358f6"},
+  {"name": "edge 7", "in": {"self":{"new":["b"," Item ","Item ","bItem ","-","Item "],"old":["\n","  spaced  out ","Item ","b"]}}, "out": "4f8957a58c8c04a5"},
+  {"name": "edge 8", "in": {"self":{"new":["-","Item 59 soldwhatever the order and case","-","A"," ","key=value"],"old":[" new","\n","\n","-"]}}, "out": "4412a3f138b61f9d"}
+]},
+{"id": "PageWatchDiff.snapshot(_:)", "takes": [["lines", "[String]"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"lines":["Kettle","Price: $95","In stock"]}, "out": ["Kettle","Price: $95","In stock"]},
+  {"name": "edge 1", "in": {"lines":["1"]}, "out": ["1"]},
+  {"name": "edge 2", "in": {"lines":["\n","New: green","CMD+SHIFT+T"]}, "out": ["New: green","CMD+SHIFT+T"]},
+  {"name": "edge 3", "in": {"lines":["\nEnglish","👩‍👩‍"]}, "out": ["English","👩‍👩‍"]},
+  {"name": "edge 4", "in": {"lines":["\n","-","-"]}, "out": ["-"]},
+  {"name": "edge 5", "in": {"lines":["","-"]}, "out": ["-"]},
+  {"name": "edge 6", "in": {"lines":["\n","$279.99"]}, "out": ["$279.99"]},
+  {"name": "edge 7", "in": {"lines":["\n"," ","  ","Kettle price $349.99"]}, "out": ["Kettle price $349.99"]}
+]}
+]}

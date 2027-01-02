@@ -125,6 +125,13 @@ final class FavoritePreviewCard {
     /// preview does, and keeps it out while the pointer is on the card (#2157).
     func hangs(from host: NSWindow?) -> Bool { host != nil && panel?.parent === host }
 
+    /// The sidebar of `window` is about to slide, to the Library or another space (#3210): its card, up or on its way, goes.
+    /// A floating sidebar's panel is a child of its window.
+    func sidebarWillMove(in window: NSWindow?) {
+        guard let window, let host = panel?.parent ?? tile?.window, host === window || host.parent === window else { return }
+        dismiss(animated: false)
+    }
+
     /// The window it hangs from went away (the floating sidebar went in): the card goes with it, not back with the
     /// next reveal (#2157).
     func hostGoesAway(_ host: NSWindow?) {
@@ -406,137 +413,6 @@ extension FavoritePreviewCard.Target {
         }
         t.beside = beside
         return t
-    }
-}
-
-// MARK: - Join reminder
-
-/// Live Calendar's Show Next Meeting Link: from the chosen lead (Arc's default, two minutes
-/// before) until the call ends, a card beside the Calendar favorite names the meeting with a Join
-/// button and a close button (Arc's LiveCalendarReminder; its look isn't visible in Arc 1.172.1,
-/// whose calendar no longer reads, so the card is Cra's, in the preview card's style).
-@MainActor
-final class MeetingReminder {
-    static let shared = MeetingReminder()
-    private var panel: PreviewPanel?
-    private var shown: String?
-    /// The tile the card hangs beside: only it changes or closes the card while it's on screen (#758).
-    private weak var owner: NSView?
-
-    /// In a visible window's current space: a Calendar favorite in another space's column isn't, nor is one in a window
-    /// on another desktop, where the card took macOS to that desktop as a meeting began (#1930).
-    private static func isOnScreen(_ tile: NSView) -> Bool {
-        guard let window = tile.window, window.isVisible, window.takesHoverPanels, !tile.isHiddenOrHasHiddenAncestor else { return false }
-        return !tile.visibleRect.isEmpty
-    }
-
-    func update(tile: NSView, favorite: String?, events: [CalendarPreview.Event], timing: CalendarPreview.LinkTiming, join: @escaping (String) -> Void) {
-        let meeting = favorite == nil ? nil : CalendarPreview.meetingToJoin(in: events, now: Date(), timing: timing,
-                                                                            dismissed: LiveCalendarClient.shared.dismissed)
-        let step = MeetingCardStep.next(shown: shown, ownerIsCaller: owner === tile, ownerOnScreen: owner.map(Self.isOnScreen) ?? false,
-                                        callerOnScreen: Self.isOnScreen(tile), meeting: meeting.map(CalendarPreview.key))
-        switch step {
-        case .leave: return
-        case .close: close(); return
-        case .update, .show: break
-        }
-        guard let meeting, let url = meeting.meetingURL, let window = tile.window else { return }
-        let view = AnyView(MeetingReminderView(event: meeting, now: Date(),
-                                               join: { [weak self] in self?.close(); LiveCalendarClient.shared.dismiss(meeting); join(url) },
-                                               dismiss: { [weak self] in self?.close(); LiveCalendarClient.shared.dismiss(meeting) }))
-        if step == .update, let panel {
-            panel.replace(view)
-            Self.hang(panel, beside: tile, in: window)
-            return
-        }
-        close()
-        let p = PreviewPanel(content: view)
-        Self.hang(p, beside: tile, in: window)
-        p.open()
-        panel = p
-        shown = CalendarPreview.key(meeting)
-        owner = tile
-        opened += 1
-        // Never the meeting's title or link: the user's own calendar, which went out with Export Diagnostics (#2303).
-        CraLog.note("meeting link shown")
-    }
-
-    /// The card beside `tile`, on the window the tile is in now. The tile goes from the docked sidebar into the
-    /// floating one and back (⌘S, the pointer at the edge), each its own window: a card left on the other window
-    /// hung where the tile had been, or hid with the floating sidebar and stayed hidden (#1983).
-    private static func hang(_ panel: PreviewPanel, beside tile: NSView, in window: NSWindow) {
-        let t = window.convertToScreen(tile.convert(tile.bounds, to: nil))
-        panel.place(cardTopLeft: NSPoint(x: window.sidebarSide.cardMinX(beside: t, gap: -4, width: panel.cardFrame.width), y: t.minY + 3.5))
-        guard panel.parent !== window else { return }
-        panel.parent?.removeChildWindow(panel)
-        window.addChildWindow(panel, ordered: .above)
-        panel.order(.above, relativeTo: window.windowNumber)
-    }
-
-    /// The tile that put the card up went into another window: the card follows it now, not at the next tick.
-    func tileMoved(_ tile: NSView, refresh: () -> Void) {
-        guard owner === tile, panel != nil else { return }
-        refresh()
-    }
-
-    func close() {
-        panel?.close(animated: true)
-        panel = nil
-        shown = nil
-        owner = nil
-    }
-
-    /// cra://debug?meetingCard (#758): "shown=<0|1> visible=<0|1> opened=<n>", n the cards put up so far.
-    var debugState: String { "shown=\(shown == nil ? 0 : 1) visible=\(panel?.isVisible == true ? 1 : 0) opened=\(opened)" }
-    /// " card=<minX>…<maxX> tile=<minX>…<maxX> window=<minX>…<maxX> beside=<0|1>" in screen points, after debugState's line,
-    /// while a card is up (#1983).
-    var debugPlace: String {
-        guard let panel, let tile = owner, let window = tile.window else { return "" }
-        let c = panel.cardFrame, t = window.convertToScreen(tile.convert(tile.bounds, to: nil)), w = window.frame
-        func r(_ a: CGFloat, _ b: CGFloat) -> String { "\(Int(a.rounded()))…\(Int(b.rounded()))" }
-        // Beside: the card hangs on the tile's window, the tile is inside it and the card starts where Arc's does beside it.
-        let beside = panel.parent === window && t.minX >= w.minX - 0.5 && t.maxX <= w.maxX + 0.5
-            && abs(c.minX - window.sidebarSide.cardMinX(beside: t, gap: -4, width: c.width)) <= 1
-        return " card=\(r(c.minX, c.maxX)) tile=\(r(t.minX, t.maxX)) window=\(r(w.minX, w.maxX)) beside=\(beside ? 1 : 0)"
-    }
-    private var opened = 0
-}
-
-private struct MeetingReminderView: View {
-    let event: CalendarPreview.Event
-    let now: Date
-    let join: () -> Void
-    let dismiss: () -> Void
-
-    private var when: String {
-        let s = Int(event.start.timeIntervalSince(now))
-        if s <= 0 { return L10n.tr("Now · \(CalendarPreview.timeRange(event))") }
-        return L10n.tr("In \(max(1, Int(ceil(Double(s) / 60)))) min · \(CalendarPreview.timeRange(event))")
-    }
-
-    var body: some View {
-        CardStyle.card(
-            HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(event.title).font(.system(size: 13, weight: .semibold)).foregroundStyle(CardStyle.text).lineLimit(1)
-                    Text(when).font(.system(size: 11)).foregroundStyle(CardStyle.secondary).lineLimit(1)
-                }
-                Spacer(minLength: 0)
-                Text(L10n.tr("Join")).font(.system(size: 12, weight: .semibold))
-                    .padding(.horizontal, 12).padding(.vertical, 5)
-                    .background(Capsule().fill(CalendarPreviewView.nowColor))
-                    .foregroundStyle(.black.opacity(0.85))
-                    .contentShape(Capsule())
-                    .onTapGesture(perform: join)
-                    .accessibilityAddTraits(.isButton)
-                Image(systemName: "xmark").font(.system(size: 10, weight: .bold)).foregroundStyle(CardStyle.secondary)
-                    .frame(width: 18, height: 18).contentShape(Rectangle())
-                    .onTapGesture(perform: dismiss)
-                    .accessibilityLabel(L10n.tr("Dismiss"))
-                    .accessibilityAddTraits(.isButton)
-            }
-            .padding(.horizontal, FavoritePreviewMetrics.inset).padding(.vertical, 10)
-            .frame(width: FavoritePreviewMetrics.width))
     }
 }
 
@@ -912,7 +788,7 @@ struct CalendarPreviewView: View {
     }
 
     private func nowY(_ hour: CGFloat) -> CGFloat {
-        CGFloat(now.timeIntervalSince(Calendar.current.startOfDay(for: now)) / 3600) * hour
+        CalendarPreview.rows(to: now, day: now) * hour
     }
 
     private func nowLine(width: CGFloat) -> some View {

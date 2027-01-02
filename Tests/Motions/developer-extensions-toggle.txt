@@ -1,0 +1,17 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+ToolbarGlyphButton backgroundColor 150 ms curve 0.00,0.00,0.58,1.00
+_TtC3CraP33_595F8506FD7AD2B37ACFFBDD95C7ABA420DeveloperMenuSurface group 140 ms: opacity 0.00→1.00 140 ms linear
+_TtC3CraP33_595F8506FD7AD2B37ACFFBDD95C7ABA420DeveloperMenuSurface group 140 ms: sublayerTransform 140 ms linear
+_TtC3CraP33_595F8506FD7AD2B37ACFFBDD95C7ABA420DeveloperMenuSurface group 80 ms: opacity 1.00→0.00 80 ms linear
+_TtC3CraP33_595F8506FD7AD2B37ACFFBDD95C7ABA420DeveloperMenuSurface group 80 ms: sublayerTransform 80 ms linear

@@ -21,6 +21,28 @@ struct UpdateRestartHoldTests {
         #expect(UpdateRestartHold.asksPages(heldAt: now.addingTimeInterval(-600), now: now))
     }
 
+    /// Only a wake without graphics is a dark one: a display that has merely gone off, or a Mac that doesn't say, holds
+    /// no update (PR #3107).
+    @Test func aDarkWakeIsAWakeWithoutGraphics() {
+        #expect(UpdateRestartHold.isDarkWake(capabilities: 0b0001))
+        #expect(UpdateRestartHold.isDarkWake(capabilities: 0b1001), "with the network, as for Power Nap")
+        #expect(!UpdateRestartHold.isDarkWake(capabilities: 0b1111), "fully awake, the display on or off")
+        #expect(!UpdateRestartHold.isDarkWake(capabilities: nil))
+        #expect(!UpdateRestartHold.isDarkWake(capabilities: 0))
+    }
+
+    @Test func fullWakeCanPrecedeLoginKeychainUnlock() {
+        func held(_ capabilities: Int?, screen: Bool, keychain: Bool?) -> Bool {
+            UpdateRestartHold.profileBlocker(capabilities: capabilities, screenLocked: screen, keychainLocked: keychain) != nil
+        }
+        #expect(held(0b1001, screen: false, keychain: false))
+        #expect(held(0b1111, screen: true, keychain: true))
+        #expect(held(nil, screen: true, keychain: true))
+        #expect(!held(0b1111, screen: true, keychain: false))
+        #expect(!held(0b1111, screen: false, keychain: true))
+        #expect(!held(0b1111, screen: true, keychain: nil))
+    }
+
     /// The question itself, against a page's stand-in: `handler` is what its beforeunload does with the event.
     private func answer(touched: Bool, handler: String) -> String? {
         let js = JSContext()!

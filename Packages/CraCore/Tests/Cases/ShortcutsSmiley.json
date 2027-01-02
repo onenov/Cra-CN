@@ -1,0 +1,43 @@
+{"format": 1, "source": "ShortcutsSmiley.swift", "functions": [
+{"id": "ShortcutsSmiley.Pose.rest", "takes": [], "gives": "ShortcutsSmiley.Pose", "cases": [
+  {"name": "value", "out": {"left":1,"right":1,"tilt":0,"x":0,"y":0}}
+]},
+{"id": "ShortcutsSmiley.duration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "ShortcutsSmiley.eyeFoot", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "ShortcutsSmiley.eyeHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12.5}
+]},
+{"id": "ShortcutsSmiley.eyeX", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5.25}
+]},
+{"id": "ShortcutsSmiley.mouthPull", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 15.5}
+]},
+{"id": "ShortcutsSmiley.mouthX", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "ShortcutsSmiley.mouthY", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8.9}
+]},
+{"id": "ShortcutsSmiley.neck", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 3.4}
+]},
+{"id": "ShortcutsSmiley.pose(at:)", "takes": [["time", "Double"]], "gives": "ShortcutsSmiley.Pose", "cases": [
+  {"name": "from the tests 1", "in": {"time":0}, "out": {"left":1,"right":1,"tilt":0,"x":0,"y":0}},
+  {"name": "from the tests 2", "in": {"time":1}, "out": {"left":0,"right":0,"tilt":1.7142857142857144,"x":-0.049999999999999996,"y":0.6428571428571428}},
+  {"name": "from the tests 3", "in": {"time":0.1}, "out": {"left":1,"right":1,"tilt":0,"x":0,"y":0}},
+  {"name": "from the tests 4", "in": {"time":2}, "out": {"left":0.45,"right":0.45,"tilt":0.7,"x":0.75,"y":0}},
+  {"name": "from the tests 5", "in": {"time":3.2}, "out": {"left":1,"right":1,"tilt":3.4,"x":0.7,"y":0}},
+  {"name": "from the tests 6", "in": {"time":3}, "out": {"left":1,"right":0.05833333333333246,"tilt":9.7,"x":3.5,"y":-0.2}},
+  {"name": "from the tests 7", "in": {"time":4}, "out": {"left":1,"right":1,"tilt":0,"x":0,"y":0}},
+  {"name": "from the tests 8", "in": {"time":1.6}, "out": {"left":1,"right":1,"tilt":4.788235294117647,"x":-1.4,"y":-1.9705882352941175}},
+  {"name": "from the tests 9", "in": {"time":1.93}, "out": {"left":0,"right":0,"tilt":1.8,"x":-0.3,"y":-0.6}}
+]},
+{"id": "ShortcutsSmiley.stroke", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]}
+]}

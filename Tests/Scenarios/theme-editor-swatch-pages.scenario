@@ -2,8 +2,11 @@
 # The theme editor's paging arrows slide the swatch row to the page before or after, as Arc does (giladgd's
 # recording on #2206), and stop at either end. The slide itself is CraCore's SpaceColorPresets.pageSlideResponse;
 # this checks the arrows' action moves the row a page at a time.
+requires keyboard the theme editor's panel
 budget rss=800 stalls50=20
 pace 0.5
+# The same on a light Mac: which fades it takes depends on the appearance it starts in.
+cra://debug?systemAppearance=dark
 cra://debug?windowSize=1280x800
 wait 2
 cra://debug?activate=1

@@ -1,0 +1,20 @@
+{"format": 1, "source": "ToolbarAddressPlacement.swift", "functions": [
+{"id": "ToolbarAddressPlacement.frame(shown:full:editing:barWidth:leftEnd:rightStart:copyWidth:)", "takes": [["shown", "CGFloat"], ["full", "CGFloat"], ["editing", "Bool"], ["barWidth", "CGFloat"], ["leftEnd", "CGFloat"], ["rightStart", "CGFloat"], ["copyWidth", "CGFloat"]], "gives": "(x: CGFloat, width: CGFloat)", "cases": [
+  {"name": "edge 1", "in": {"barWidth":9,"copyWidth":300.01,"editing":false,"full":11,"leftEnd":122.782,"rightStart":5.264,"shown":320.01}, "out": {"width":0,"x":136.78199999999998}},
+  {"name": "edge 2", "in": {"barWidth":0,"copyWidth":8,"editing":true,"full":0.63,"leftEnd":25,"rightStart":174.01,"shown":10}, "out": {"width":10,"x":33}},
+  {"name": "edge 3", "in": {"barWidth":806,"copyWidth":98,"editing":true,"full":0.5,"leftEnd":97,"rightStart":174,"shown":339}, "out": {"width":61,"x":105}},
+  {"name": "edge 4", "in": {"barWidth":1.9,"copyWidth":1234.5,"editing":false,"full":1234.5,"leftEnd":-0.01,"rightStart":0,"shown":199.99}, "out": {"width":0,"x":13.99}},
+  {"name": "edge 5", "in": {"barWidth":1e-06,"copyWidth":11,"editing":false,"full":1.1,"leftEnd":499,"rightStart":2,"shown":99}, "out": {"width":0,"x":513}},
+  {"name": "edge 6", "in": {"barWidth":680,"copyWidth":0.5,"editing":true,"full":633.822,"leftEnd":1.1,"rightStart":319,"shown":680}, "out": {"width":301.9,"x":9.100000000000023}},
+  {"name": "from the tests 1", "in": {"barWidth":806,"copyWidth":0,"editing":true,"full":300,"leftEnd":160,"rightStart":680,"shown":120}, "out": {"width":300,"x":253}},
+  {"name": "from the tests 2", "in": {"barWidth":340,"copyWidth":20,"editing":false,"full":180,"leftEnd":120,"rightStart":250,"shown":98}, "out": {"width":98,"x":134}}
+]},
+{"id": "ToolbarAddressPlacement.x(width:barWidth:leftEnd:rightStart:gap:)", "takes": [["width", "CGFloat"], ["barWidth", "CGFloat"], ["leftEnd", "CGFloat"], ["rightStart", "CGFloat"], ["gap", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"barWidth":17,"gap":800,"leftEnd":889.01,"rightStart":18,"width":889}, "out": 1689.01},
+  {"name": "edge 2", "in": {"barWidth":842.17,"gap":243.5,"leftEnd":842.17,"rightStart":64,"width":20}, "out": 1085.67},
+  {"name": "edge 3", "in": {"barWidth":200,"gap":5,"leftEnd":440,"rightStart":0.23,"width":0.24}, "out": 445},
+  {"name": "edge 4", "in": {"barWidth":0.9,"gap":1439.99,"leftEnd":-440,"rightStart":0.9,"width":0.9}, "out": 999.99},
+  {"name": "edge 5", "in": {"barWidth":1.5,"gap":-1234.5,"leftEnd":1.49,"rightStart":-0.5,"width":1.5}, "out": 0},
+  {"name": "edge 6", "in": {"barWidth":3600,"gap":12,"leftEnd":181,"rightStart":-134,"width":3600}, "out": 193}
+]}
+]}

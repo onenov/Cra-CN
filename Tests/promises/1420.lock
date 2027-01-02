@@ -1,5 +1,5 @@
 #1420  Tests/FloatingSidebarTests.swift::equivalentLightMaterialsDoNotNeedACover  82fa05885037
-#1420  Tests/FloatingSidebarTests.swift::hiddenSidebarForgetsTheSwipe  6f2f3295837e
+#1420  Tests/FloatingSidebarTests.swift::hiddenSidebarForgetsTheSwipe  c81fdda49c61
 #1420  Tests/FloatingSidebarTests.swift::mixedGroundFinishesAndCancels  a12f33a93333
 #1420  Tests/FloatingSidebarTests.swift::nativeLightMaterialSurvivesSpaceSwipe  0ffed78f4c72
 #1420  Tests/FloatingSidebarTests.swift::sharedGroundFollowsAndSettles  4982caa7143b

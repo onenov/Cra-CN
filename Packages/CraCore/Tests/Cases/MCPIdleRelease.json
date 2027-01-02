@@ -1,0 +1,20 @@
+{"format": 1, "source": "MCPIdleRelease.swift", "functions": [
+{"id": "MCPIdleRelease.ask(open:quiet:now:)", "takes": [["open", "Int"], ["quiet", "[(id: String, since: Date)]"], ["now", "Date"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"now":"2026-01-15T12:00:59Z","open":8,"quiet":[{"id":"https://github.com/crabrowser/cra/issues/459","since":"2025-09-12T12:00:00Z"}]}, "out": []},
+  {"name": "edge 2", "in": {"now":"2015-02-02T12:00:00Z","open":-1,"quiet":[{"id":"file:///Users/me/a.pdf","since":"2026-01-15T11:59:59Z"},{"id":"https://github.com/crabrowser/cra/issu","since":"2026-01-15T11:58:59Z"},{"id":" https://github.com/crabrowser/cra/issues/459 ","since":"2026-01-17T12:00:00Z"},{"id":"{\"a\":1","since":"2026-01-15T12:00:59Z"}]}, "out": []},
+  {"name": "edge 3", "in": {"now":"2026-01-15T12:00:00Z","open":26,"quiet":[{"id":"../../etc","since":"2026-01-15T12:00:01Z"},{"id":"https://g","since":"2026-01-15T12:00:00.500Z"},{"id":"https://github.com/crabrowser/cra/issues/459-a,b;c","since":"1911-12-18T20:00:00Z"}]}, "out": ["https://github.com/crabrowser/cra/issues/459-a,b;c"]},
+  {"name": "edge 4", "in": {"now":"2025-01-15T12:00:00Z","open":4999,"quiet":[]}, "out": []},
+  {"name": "edge 5", "in": {"now":"2026-01-22T12:00:00Z","open":4000,"quiet":[{"id":"https://git","since":"2026-01-15T12:59:59Z"},{"id":"https://github.com/crabrowser/cra/issues/459","since":"2026-01-15T12:00:00Z"}]}, "out": ["https://github.com/crabrowser/cra/issues/459","https://git"]},
+  {"name": "edge 6", "in": {"now":"2026-01-15T14:00:00Z","open":1000,"quiet":[{"id":"https://github.com/crabrowser/cra/issues/459","since":"2026-01-16T02:59:00Z"},{"id":"https://example.com/","since":"2026-01-15T12:59:59Z"},{"id":"https://github.com/crabrowser/cra/issues/459","since":"2024-02-21T01:20:00Z"},{"id":"👩‍👩‍👧🇩🇰","since":"2026-01-15T12:00:00Z"}]}, "out": ["https://github.com/crabrowser/cra/issues/459","👩‍👩‍👧🇩🇰","https://example.com/"]},
+  {"name": "edge 7", "in": {"now":"2140-02-14T04:00:00Z","open":2000,"quiet":[{"id":"github.com/a/b","since":"2026-01-15T11:00:00Z"},{"id":"||ads.example.com^","since":"2026-01-15T12:00:32Z"},{"id":"cmd+shift+t","since":"2026-01-15T12:59:59Z"},{"id":"https://github.com/crabrowser/cra/issues/459","since":"2026-01-22T12:00:00Z"},{"id":"https://github.com/crabrowser/cra/issues/459","since":"2026-01-15T11:58:59Z"},{"id":"a","since":"2026-01-18T11:00:00Z"},{"id":"  spaced  out ","since":"2026-01-15T12:00:00Z"},{"id":"https://github.com/crabrowser/cra/issues/459javascript:alert(1)","since":"2026-01-15T12:00:00.500Z"}]}, "out": ["github.com/a/b","https://github.com/crabrowser/cra/issues/459","  spaced  out ","https://github.com/crabrowser/cra/issues/459javascript:alert(1)","||ads.example.com^","cmd+shift+t","a","https://github.com/crabrowser/cra/issues/459"]},
+  {"name": "edge 8", "in": {"now":"2026-01-15T12:00:00.500Z","open":100,"quiet":[{"id":"https://github.com/crabrowser/cra/issues/459","since":"2026-01-22T12:00:00Z"}]}, "out": []},
+  {"name": "edge 9", "in": {"now":"2026-01-15T13:06:40Z","open":26,"quiet":[{"id":"https://github.com/crabrowser/cra/issues/459","since":"2026-01-14T13:00:00Z"},{"id":"https://github.com/crabrowsr/cra/issues/459","since":"1970-01-01T00:00:00Z"},{"id":"https://user:pw@example.com:8443/a%20b","since":"2026-01-15T12:00:01Z"}]}, "out": ["https://github.com/crabrowsr/cra/issues/459","https://github.com/crabrowser/cra/issues/459","https://user:pw@example.com:8443/a%20b"]},
+  {"name": "edge 10", "in": {"now":"2026-01-15T12:00:00.500Z","open":3,"quiet":[{"id":"javascript","since":"2026-01-15T12:00:00.500Z"},{"id":"JAVASCRIPT","since":"2026-01-15T11:58:59.500Z"},{"id":"https://github.com/crabrowser/cra/issues/459","since":"2026-01-15T12:00:00Z"},{"id":"https://github.com/crabrowser/cra/issues/459","since":"2026-01-15T11:00:00Z"}]}, "out": []}
+]},
+{"id": "MCPIdleRelease.nearlyFull", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "MCPIdleRelease.quietFor", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 900}
+]}
+]}

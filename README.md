@@ -30,11 +30,11 @@
   <sub><a href="https://youtu.be/6S7i6Ilytaw">观看 Cra 1.0 介绍视频</a></sub>
 </p>
 
-本仓库维护 Cra 的 macOS 多语言版。在“设置 → 通用 → 界面语言”中可选择跟随系统、简体中文、繁體中文、English、日本語、한국어、français 或 русский。点按“重新启动 Cra”后生效。网站语言可在“个人资料”中单独设置。
+本仓库维护 Cra 的 macOS 多语言版。在“设置 → 通用 → 界面语言”中可选择跟随系统、简体中文、繁體中文、English、日本語、한국어、français、русский、Türkçe 或 Українська。点按“重新启动 Cra”后生效。网站语言可在“个人资料”中单独设置。
 
 界面语言包位于 `resources/l10n/<语言代码>.lproj/`。`Localizable.strings` 保存界面文案，`Localizable.stringsdict` 保存复数形式。用 `python3 scripts/l10n.py status` 查看覆盖率，用 `python3 scripts/l10n.py check` 检查占位符和复数规则。启用的语言由 `resources/l10n/shipped.txt` 管理。
 
-按上游项目的说明，Arc 将于 2026 年 12 月 22 日停止服务。Cra 保留了 Arc 的空间、收藏和命令栏，固定标签页记得最初的网址，“今天”里的标签页可以自动归档。分屏、小窗和熟悉的键盘快捷键也都在。一次导入 Arc 侧栏，就能接着上次的进度继续浏览。
+按上游项目的说明，Arc 已于 2026 年 12 月 22 日停止服务。Cra 保留了 Arc 的空间、收藏和命令栏，固定标签页记得最初的网址，“今天”里的标签页可以自动归档。分屏、小窗和熟悉的键盘快捷键也都在。一次导入 Arc 侧栏，就能接着上次的进度继续浏览。
 
 Cra 用 Swift、AppKit 和 SwiftUI 编写。底层使用 Chrome 的浏览器框架，并将 Cra 自己的功能集成到框架中，因此网站和 Chrome 扩展可以像在 Chrome 中一样运行。
 
@@ -83,7 +83,7 @@ brew install --cask cra
 | 链接预览（Peek） | ✅ |
 | Netflix、Disney+、Spotify 等受 DRM 保护的流媒体 | 通过 Safari 引擎和 Apple FairPlay 播放。已验证登录后能播放 [Disney+ 和 Prime Video](docs/protected-media.md#confirmed-playing)。其他网站遇到 [Widevine 播放失败](docs/protected-media.md#widevine-that-fails)时，也会自动切换到 Safari 引擎并保留登录状态。 |
 | 笔记（Notes） | Cra 未收录此功能。Arc 本身也已停止支持新建笔记。 |
-| Arc Max | 支持针对当前页面提问、即时链接、整理标签页、整理标签页标题、整理下载项和 5 秒预览。这些功能使用 Mac 本机的 Apple Intelligence，只有即时链接会把查询词发送给搜索引擎。 |
+| Arc Max | 支持针对当前页面提问、即时链接、整理标签页、整理标签页标题、整理下载项、通知我和 5 秒预览。这些功能使用 Mac 本机的 Apple Intelligence，只有即时链接会把查询词发送给搜索引擎。 |
 
 后续计划见[项目路线图](https://crabrowser.app/roadmap)。
 
@@ -95,12 +95,13 @@ brew install --cask cra
 
 | 来源 | 可导入的内容 |
 |---|---|
-| Arc | 空间、固定标签页、文件夹、收藏、归档、密码和登录状态。 |
+| Arc | 空间、固定标签页、文件夹、分屏、收藏、归档、历史记录、Boost、密码、登录状态和扩展。 |
 | Yab、Ardia | 空间、固定标签页、文件夹、收藏、登录状态和扩展，还支持从 Ardia 导入密码。有独立登录状态的空间会对应一个 Cra 个人资料。 |
 | Phi | 空间、固定标签页、文件夹、收藏、密码、登录状态和扩展。不同 Phi 个人资料中的空间会对应到各自的 Cra 个人资料。 |
 | Crest | 空间、收藏、固定标签页、文件夹、打开和已归档的标签页、密码、登录状态和扩展。Crest 的各个空间有独立的登录状态，因此从第二个空间起，每个空间都会分配独立的 Cra 个人资料。 |
 | Dia、Chrome、Brave、Edge、Opera、Vivaldi、Chromium、Helium | 标签页、书签、历史记录、密码、登录状态和扩展。 |
 | Zen、Firefox | 打开的标签页、书签和历史记录。Zen 还支持导入空间、常驻标签页（Essentials）和固定标签页。 |
+| Aside | 标签页、书签、历史记录、登录状态和扩展。 |
 | Safari | 通过 Safari 的“文件 › 导出浏览数据”导出的书签、历史记录和密码。 |
 
 同名空间会合并，已有标签页会跳过。导入向导中的每一步都可以跳过。
@@ -191,6 +192,6 @@ Cra 采用 [MIT 许可证](LICENSE)。Arc 是 The Browser Company 的商标。Cr
 
 ### macOS 自建更新源
 
-正式版从 `https://io.orevx.com/update/Browser/Cra/current/` 下的 Sparkle 清单检查更新。维护版只发布一个版本，Apple 芯片使用 `appcast.xml`，Intel 使用 `appcast-intel.xml`。安装包、更新 ZIP 和差分包放在 `Cra/<版本>/`，发布索引为 `Cra/manifest.json`。用 `scripts/release.sh` 生成分发文件，签名私钥通过 `CRA_SPARKLE_KEY_FILE` 指定，CI 也可使用 `SPARKLE_PRIVATE_KEY`。
+正式版从 `https://io.orevx.com/App/Cra/current/` 下的 Sparkle 清单检查更新。维护版只发布一个版本，Apple 芯片使用 `appcast.xml`，Intel 使用 `appcast-intel.xml`。安装包、更新 ZIP 和差分包放在 `Cra/<版本>/`，发布索引为 `Cra/manifest.json`。用 `scripts/release.sh` 生成分发文件，签名私钥通过 `CRA_SPARKLE_KEY_FILE` 指定，CI 也可使用 `SPARKLE_PRIVATE_KEY`。
 
 发布时上传两个架构的清单和对应的签名包。NAS 发布脚本为旧客户端同步生成同内容的兼容清单。无需单独指定稳定版。

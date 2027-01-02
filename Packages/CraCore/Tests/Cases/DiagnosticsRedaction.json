@@ -1,0 +1,17 @@
+{"format": 1, "source": "DiagnosticsRedaction.swift", "functions": [
+{"id": "DiagnosticsRedaction.isCraCrashReport(_:)", "takes": [["fileName", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"fileName":"cmd+shift+t"}, "out": false},
+  {"name": "edge 2", "in": {"fileName":"Cra Helper"}, "out": true},
+  {"name": "from the tests 1", "in": {"fileName":"Cra-old.ips"}, "out": true}
+]},
+{"id": "DiagnosticsRedaction.redact(_:home:)", "takes": [["text", "String"], ["home", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"home":"Craft-2026-11-01-120000.ips","text":"#, "}, "out": "#, "},
+  {"name": "edge 2", "in": {"home":"1","text":"file:///Users/me/a.pdf"}, "out": "file:///Users/me/a.pdf"},
+  {"name": "edge 3", "in": {"home":"true","text":"1"}, "out": "1"},
+  {"name": "edge 4", "in": {"home":"{","text":"https://example.com"}, "out": "https://example.com"},
+  {"name": "edge 5", "in": {"home":"#, ","text":"Safari-2026-11-01-120000.ips/\\/"}, "out": "Safari-2026-11-01-120000.ips/\\/"},
+  {"name": "edge 6", "in": {"home":"\\b([A-Za-z][A-Za-z0-9+.-]*://)[^/\\s","text":"} ~/Library/Logs~"}, "out": "} ~/Library/Logs~"},
+  {"name": "from the tests 1", "in": {"home":"/Users/someone","text":"ftp://me@files.example.com"}, "out": "ftp://files.example.com"},
+  {"name": "word (--auth-server-allowlist=)[^s", "in": {"home":"true","text":"(--auth-server-allowlist=)[^s"}, "out": "(--auth-server-allowlist=(set by IT)"}
+]}
+]}

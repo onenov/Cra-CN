@@ -1,0 +1,27 @@
+{"format": 1, "source": "ActionSearchScope.swift", "functions": [
+{"id": "ActionSearchScope.lists(actionID:inCommandBar:)", "takes": [["actionID", "String"], ["inCommandBar", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"actionID":"👩‍👩‍👧🇩🇰toggleSidebar","inCommandBar":false}, "out": false},
+  {"name": "edge 2", "in": {"actionID":"close","inCommandBar":true}, "out": true},
+  {"name": "from the tests 1", "in": {"actionID":"newTab","inCommandBar":true}, "out": false},
+  {"name": "from the tests 2", "in": {"actionID":"nextTab","inCommandBar":false}, "out": true},
+  {"name": "word editURL", "in": {"actionID":"editURL","inCommandBar":true}, "out": false}
+]},
+{"id": "ActionSearchScope.name", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Actions"}
+]},
+{"id": "ActionSearchScope.onlyInTheScope", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["closeWindow","inspectElement","jsConsole","newWindow","nextSpace","nextTab","previousSpace","previousTab"]}
+]},
+{"id": "ActionSearchScope.reopensTheBar", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["editURL","newTab"]}
+]},
+{"id": "ActionSearchScope.score(_:typed:words:)", "takes": [["score", "Double"], ["typed", "String"], ["words", "[String]"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"score":128,"typed":"nextTab","words":["archive","closeWindow"]}, "out": 128},
+  {"name": "edge 2", "in": {"score":99,"typed":"named","words":["previousSpace"]}, "out": 99},
+  {"name": "edge 3", "in": {"score":4,"typed":"*.example.","words":[]}, "out": 4},
+  {"name": "edge 4", "in": {"score":9.01,"typed":"previousTab","words":["previousTab","close"]}, "out": 10.01},
+  {"name": "edge 5", "in": {"score":0,"typed":"sidebar","words":["close","Sidebar","nextTab","inspectElement"]}, "out": 0},
+  {"name": "edge 6", "in": {"score":81,"typed":"previousTab","words":["https://github.com/crabrowser/cra/issues/195.add-split-view","https://github.com/crabrowser/cra/issues/195","named","reload"]}, "out": 81},
+  {"name": "from the tests 1", "in": {"score":80,"typed":"close","words":["close","archive tab"]}, "out": 81}
+]}
+]}

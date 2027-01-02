@@ -1,0 +1,60 @@
+{"format": 1, "source": "MCPSessionKeeper.swift", "functions": [
+{"id": "MCPSessionKeeper.clampedGrace(_:defaultGrace:)", "takes": [["seconds", "Double"], ["defaultGrace", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"defaultGrace":30,"seconds":600}, "out": 600},
+  {"name": "edge 1", "in": {"defaultGrace":3,"seconds":100.01}, "out": 100.01},
+  {"name": "edge 2", "in": {"defaultGrace":1,"seconds":-0.01}, "out": 0},
+  {"name": "edge 3", "in": {"defaultGrace":3.01,"seconds":2.01}, "out": 2.01},
+  {"name": "edge 4", "in": {"defaultGrace":0,"seconds":50}, "out": 50},
+  {"name": "edge 5", "in": {"defaultGrace":101,"seconds":100}, "out": 100},
+  {"name": "from the tests 2", "in": {"defaultGrace":30,"seconds":-5}, "out": 0},
+  {"name": "from the tests 3", "in": {"defaultGrace":30,"seconds":"NaN"}, "out": 30}
+]},
+{"id": "MCPSessionKeeper.grace", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "MCPSessionKeeper.isHolding", "takes": [["self", "MCPSessionKeeper"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": false}
+]},
+{"id": "MCPSessionKeeper.isKept(_:)", "takes": [["self", "MCPSessionKeeper"], ["owner", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"owner":"00000001-0000-4000-8000-000000000001","self":{}}, "out": false}
+]},
+{"id": "MCPSessionKeeper.isValidName(_:)", "takes": [["name", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"name":"s1"}, "out": true},
+  {"name": "edge 1", "in": {"name":"Cra CLI,"}, "out": false}
+]},
+{"id": "MCPSessionKeeper.keptLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 32}
+]},
+{"id": "MCPSessionKeeper.key(clientName:signer:launcher:session:)", "takes": [["clientName", "String"], ["signer", "String"], ["launcher", "String"], ["session", "String"]], "gives": "MCPSessionKeeper.SessionKey?", "cases": [
+  {"name": "from the tests 1", "in": {"clientName":"Cra CLI","launcher":"1:1.0","session":"s1","signer":"team:A"}, "out": {"caller":{"clientName":"cra cli","launcher":"1:1.0","signer":"team:A"},"session":"s1"}},
+  {"name": "edge 1", "in": {"clientName":"%2F%zz","launcher":"default","session":" file:///Users/me/a.pdf ","signer":"Open"}, "out": null},
+  {"name": "from the tests 2", "in": {"clientName":"Cra CLI","launcher":"1:1.0","session":"s1","signer":"team:B"}, "out": {"caller":{"clientName":"cra cli","launcher":"1:1.0","signer":"team:B"},"session":"s1"}},
+  {"name": "edge 2", "in": {"clientName":"research","launcher":"Cra CLI","session":"open","signer":"s1default"}, "out": {"caller":{"clientName":"research","launcher":"Cra CLI","signer":"s1default"},"session":"open"}},
+  {"name": "edge 3", "in": {"clientName":"open","launcher":"K","session":"s1","signer":"https://user:pw@example.com:8443/a%20b"}, "out": {"caller":{"clientName":"open","launcher":"K","signer":"https://user:pw@example.com:8443/a%20b"},"session":"s1"}},
+  {"name": "edge 4", "in": {"clientName":"","launcher":"512:1733500000.25","session":"kept","signer":"opn"}, "out": {"caller":{"clientName":"","launcher":"512:1733500000.25","signer":"opn"},"session":"kept"}},
+  {"name": "from the tests 3", "in": {"clientName":"Cra CLI","launcher":"","session":"","signer":"x"}, "out": null},
+  {"name": "from the tests 4", "in": {"clientName":"Cra CLI","launcher":"512:1733500000.25","session":"","signer":"path:/tmp/x"}, "out": {"caller":{"clientName":"cra cli","launcher":"512:1733500000.25","signer":"path:/tmp/x"},"session":""}}
+]},
+{"id": "MCPSessionKeeper.listSessions(clientName:signer:launcher:now:)", "takes": [["self", "MCPSessionKeeper"], ["clientName", "String"], ["signer", "String"], ["launcher", "String"], ["now", "Date"]], "gives": "[MCPSessionKeeper.SessionInfo]", "cases": [
+  {"name": "edge 1", "in": {"clientName":"open","launcher":"open","now":"2026-01-15T12:01:00Z","self":{},"signer":"kept"}, "out": []},
+  {"name": "edge 2", "in": {"clientName":"||ads.example.com^","launcher":"","now":"2026-01-15T12:00:00Z","self":{},"signer":" cra cli "}, "out": []},
+  {"name": "edge 3", "in": {"clientName":"GITHUB.COM/A/B","launcher":"GITHUB.COM/A/B","now":"2026-01-15T12:00:00.500Z","self":{},"signer":"team:A"}, "out": []}
+]},
+{"id": "MCPSessionKeeper.maxGrace", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1800}
+]},
+{"id": "MCPSessionKeeper.perCallerKeptLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "MCPSessionKeeper.resolveOwned(clientName:signer:launcher:session:now:)", "takes": [["self", "MCPSessionKeeper"], ["clientName", "String"], ["signer", "String"], ["launcher", "String"], ["session", "String"], ["now", "Date"]], "gives": "UUID?", "cases": [
+  {"name": "edge 1", "in": {"clientName":"team:Ateam:B","launcher":"👩‍👩‍👧🇩🇰","now":"2026-01-15T12:10:00Z","self":{},"session":"teamAteam:B","signer":"team:Ateam:B"}, "out": null},
+  {"name": "edge 2", "in": {"clientName":"alphacra cli","launcher":"kept","now":"2026-01-15T12:00:00Z","self":{},"session":"te","signer":"kept"}, "out": null},
+  {"name": "edge 3", "in": {"clientName":"{\"A\":1}","launcher":"alpha","now":"2026-01-15T12:00:00.500Z","self":{},"session":"3.5team:B","signer":"{\"A\":1}"}, "out": null}
+]},
+{"id": "MCPSessionKeeper.sessionKey(for:)", "takes": [["self", "MCPSessionKeeper"], ["owner", "UUID"]], "gives": "MCPSessionKeeper.SessionKey?", "cases": [
+  {"name": "edge 1", "in": {"owner":"00000003-0000-4000-8000-000000000003","self":{}}, "out": null}
+]},
+{"id": "MCPSessionKeeper.sessionName(for:)", "takes": [["self", "MCPSessionKeeper"], ["owner", "UUID"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"owner":"00000006-0000-4000-8000-000000000006","self":{}}, "out": null}
+]}
+]}

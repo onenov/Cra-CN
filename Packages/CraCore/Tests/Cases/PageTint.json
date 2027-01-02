@@ -1,0 +1,81 @@
+{"format": 1, "source": "PageTint.swift", "functions": [
+{"id": "PageTint.arcGround(tinted:)", "takes": [["tinted", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"tinted":true}, "out": false},
+  {"name": "from the tests 2", "in": {"tinted":false}, "out": true}
+]},
+{"id": "PageTint.color(_:onCard:)", "takes": [["page", "String?"], ["onCard", "Bool"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"onCard":true,"page":"#0D1117"}, "out": null},
+  {"name": "from the tests 2", "in": {"onCard":false,"page":"#0D1117"}, "out": "#0D1117"},
+  {"name": "edge 1", "in": {"onCard":true,"page":null}, "out": null},
+  {"name": "from the tests 3", "in": {"onCard":false,"page":"#F6F8FA"}, "out": "#F6F8FA"},
+  {"name": "edge 2", "in": {"onCard":false,"page":"dark"}, "out": "dark"},
+  {"name": "edge 3", "in": {"onCard":false,"page":"a\nb\tc"}, "out": "a\nb\tc"}
+]},
+{"id": "PageTint.colors(enabled:fronts:keeping:)", "takes": [["enabled", "Bool"], ["fronts", "[UUID: (reported: String?, remembered: String?)]"], ["previous", "[UUID: String]"]], "gives": "[UUID: String]", "cases": [
+  {"name": "from the tests 1", "in": {"enabled":true,"fronts":[["00000001-0000-4000-8000-000000000001",{"remembered":null,"reported":"#FFFFFF"}],["00000002-0000-4000-8000-000000000002",{"remembered":null,"reported":null}],["00000003-0000-4000-8000-000000000003",{"remembered":"#FFFFFF","reported":null}]],"previous":[]}, "out": [["00000001-0000-4000-8000-000000000001","#FFFFFF"],["00000003-0000-4000-8000-000000000003","#FFFFFF"]]},
+  {"name": "from the tests 2", "in": {"enabled":true,"fronts":[["00000001-0000-4000-8000-000000000001",{"remembered":"#FFFFFF","reported":"#0D1117"}]],"previous":[]}, "out": [["00000001-0000-4000-8000-000000000001","#0D1117"]]},
+  {"name": "from the tests 3", "in": {"enabled":true,"fronts":[],"previous":[["00000001-0000-4000-8000-000000000001","#FFFFFF"]]}, "out": []},
+  {"name": "from the tests 4", "in": {"enabled":true,"fronts":[["00000001-0000-4000-8000-000000000001",{"remembered":"#zzz","reported":"none"}]],"previous":[]}, "out": []},
+  {"name": "from the tests 5", "in": {"enabled":true,"fronts":[["00000001-0000-4000-8000-000000000001",{"remembered":null,"reported":null}]],"previous":[["00000001-0000-4000-8000-000000000001","none"]]}, "out": []},
+  {"name": "from the tests 6", "in": {"enabled":true,"fronts":[["00000001-0000-4000-8000-000000000001",{"remembered":"#0D1117","reported":null}]],"previous":[["00000001-0000-4000-8000-000000000001","#FFFFFF"]]}, "out": [["00000001-0000-4000-8000-000000000001","#0D1117"]]},
+  {"name": "from the tests 7", "in": {"enabled":true,"fronts":[["00000001-0000-4000-8000-000000000001",{"remembered":null,"reported":null}]],"previous":[["00000001-0000-4000-8000-000000000001","#FFFFFF"]]}, "out": [["00000001-0000-4000-8000-000000000001","#FFFFFF"]]},
+  {"name": "from the tests 8", "in": {"enabled":false,"fronts":[["00000001-0000-4000-8000-000000000001",{"remembered":null,"reported":null}]],"previous":[["00000001-0000-4000-8000-000000000001","#FFFFFF"]]}, "out": []},
+  {"name": "edge 1", "in": {"enabled":true,"fronts":[["00000006-0000-4000-8000-000000000006",{"remembered":null,"reported":"#FFFFFF"}],["00000008-0000-4000-8000-000000000008",{"remembered":"%2F%zz","reported":"#F4F1EA"}],["00000003-0000-4000-8000-000000000003",{"remembered":"#FFFFFF","reported":"light"}]],"previous":[["00000007-0000-4000-8000-000000000007","#D1117-https://example.com/"]]}, "out": [["00000003-0000-4000-8000-000000000003","#FFFFFF"],["00000006-0000-4000-8000-000000000006","#FFFFFF"],["00000008-0000-4000-8000-000000000008","#F4F1EA"]]},
+  {"name": "edge 2", "in": {"enabled":false,"fronts":[["00000006-0000-4000-8000-000000000006",{"remembered":"#FFFFFF","reported":null}],["00000004-0000-4000-8000-000000000004",{"remembered":"192.18.0.1","reported":"#FFFFFF"}]],"previous":[["00000006-0000-4000-8000-000000000006","#FFFFFF"],["00000001-0000-4000-8000-000000000001","192.18.0.1#0D1117"],["00000007-0000-4000-8000-000000000007","dark"]]}, "out": []},
+  {"name": "edge 3", "in": {"enabled":true,"fronts":[["00000001-0000-4000-8000-000000000001",{"remembered":null,"reported":null}]],"previous":[]}, "out": []},
+  {"name": "edge 4", "in": {"enabled":true,"fronts":[["00000005-0000-4000-8000-000000000005",{"remembered":null,"reported":"github.com/a/b"}],["00000007-0000-4000-8000-000000000007",{"remembered":"0","reported":null}]],"previous":[]}, "out": []},
+  {"name": "from the tests 9", "in": {"enabled":true,"fronts":[["00000001-0000-4000-8000-000000000001",{"remembered":null,"reported":null}]],"previous":[["00000002-0000-4000-8000-000000000002","#FFFFFF"]]}, "out": []},
+  {"name": "from the tests 10", "in": {"enabled":true,"fronts":[["00000001-0000-4000-8000-000000000001",{"remembered":null,"reported":"#0D1117"}]],"previous":[["00000001-0000-4000-8000-000000000001","#FFFFFF"]]}, "out": [["00000001-0000-4000-8000-000000000001","#0D1117"]]},
+  {"name": "from the tests 11", "in": {"enabled":false,"fronts":[["00000001-0000-4000-8000-000000000001",{"remembered":null,"reported":"#FFFFFF"}],["00000002-0000-4000-8000-000000000002",{"remembered":null,"reported":null}],["00000003-0000-4000-8000-000000000003",{"remembered":"#FFFFFF","reported":null}]],"previous":[]}, "out": []}
+]},
+{"id": "PageTint.fadeBottom(_:_:progress:)", "takes": [["from", "Double?"], ["to", "Double?"], ["progress", "Double"]], "gives": "Double?", "cases": [
+  {"name": "from the tests 1", "in": {"from":0.4,"progress":0,"to":null}, "out": 0.4},
+  {"name": "from the tests 2", "in": {"from":null,"progress":0.5,"to":null}, "out": null},
+  {"name": "from the tests 3", "in": {"from":null,"progress":0.25,"to":0.4}, "out": 0.85},
+  {"name": "edge 1", "in": {"from":null,"progress":11,"to":0}, "out": 0},
+  {"name": "edge 2", "in": {"from":0.02,"progress":12,"to":0.85}, "out": 0.85},
+  {"name": "edge 3", "in": {"from":-1,"progress":1000,"to":-100}, "out": -100},
+  {"name": "edge 4", "in": {"from":0.26,"progress":52.7,"to":-0.84}, "out": -0.8400000000000001},
+  {"name": "from the tests 4", "in": {"from":0.4,"progress":1,"to":null}, "out": 1},
+  {"name": "from the tests 5", "in": {"from":0.4,"progress":0.5,"to":null}, "out": 0.7}
+]},
+{"id": "PageTint.fadeLength", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 320}
+]},
+{"id": "PageTint.forcedDark(_:tinted:)", "takes": [["forced", "Bool?"], ["tinted", "Bool"]], "gives": "Bool?", "cases": [
+  {"name": "from the tests 1", "in": {"forced":true,"tinted":true}, "out": null},
+  {"name": "from the tests 2", "in": {"forced":null,"tinted":false}, "out": null},
+  {"name": "from the tests 3", "in": {"forced":true,"tinted":false}, "out": true},
+  {"name": "from the tests 4", "in": {"forced":false,"tinted":true}, "out": null},
+  {"name": "edge 1", "in": {"forced":null,"tinted":true}, "out": null},
+  {"name": "edge 2", "in": {"forced":false,"tinted":false}, "out": false}
+]},
+{"id": "PageTint.glassFade(height:bottom:)", "takes": [["height", "Double"], ["bottom", "Double"]], "gives": "[(location: Double, alpha: Double)]", "cases": [
+  {"name": "from the tests 1", "in": {"bottom":0.3,"height":0}, "out": [{"alpha":1,"location":0},{"alpha":1,"location":1}]},
+  {"name": "from the tests 2", "in": {"bottom":1,"height":800}, "out": [{"alpha":1,"location":0},{"alpha":1,"location":0.065},{"alpha":1,"location":0.465},{"alpha":1,"location":1}]},
+  {"name": "edge 1", "in": {"bottom":0,"height":800}, "out": [{"alpha":1,"location":0},{"alpha":1,"location":0.065},{"alpha":0,"location":0.465},{"alpha":0,"location":1}]},
+  {"name": "edge 2", "in": {"bottom":8.01,"height":0.3}, "out": [{"alpha":1,"location":0},{"alpha":1,"location":1},{"alpha":8.01,"location":1},{"alpha":8.01,"location":1}]},
+  {"name": "from the tests 3", "in": {"bottom":0.3,"height":200}, "out": [{"alpha":1,"location":0},{"alpha":1,"location":0.26},{"alpha":0.3,"location":1},{"alpha":0.3,"location":1}]},
+  {"name": "from the tests 4", "in": {"bottom":0.44,"height":1000}, "out": [{"alpha":1,"location":0},{"alpha":1,"location":0.052},{"alpha":0.44,"location":0.372},{"alpha":0.44,"location":1}]}
+]},
+{"id": "PageTint.opaqueBand", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 52}
+]},
+{"id": "PageTint.theme(space:pageColor:enabled:)", "takes": [["space", "SpaceTheme"], ["pageColor", "String?"], ["enabled", "Bool"]], "gives": "SpaceTheme", "cases": [
+  {"name": "from the tests 1", "in": {"enabled":true,"pageColor":null,"space":{"appearance":"dark","colors":["#1C242B","#3A3660"],"intensity":1,"noise":0,"solid":false,"vibrant":false}}, "out": {"appearance":"dark","colors":["#1C242B","#3A3660"],"intensity":1,"noise":0,"solid":false,"vibrant":false}},
+  {"name": "from the tests 2", "in": {"enabled":true,"pageColor":"#F6F8FA","space":{"appearance":"dark","colors":["#1C242B","#3A3660"],"intensity":1,"noise":0,"solid":false,"vibrant":false}}, "out": {"appearance":"light","colors":["#F6F8FA","#F6F8FA"],"intensity":1,"noise":0,"solid":false,"vibrant":false}},
+  {"name": "from the tests 3", "in": {"enabled":true,"pageColor":"","space":{"accent":"#8389FF","appearance":"light","colors":["#8389FF","#8389FF"],"intensity":0.5,"key":["#8389FF"],"noise":0.1,"solid":true,"vibrant":false}}, "out": {"accent":"#8389FF","appearance":"light","colors":["#8389FF","#8389FF"],"intensity":0.5,"key":["#8389FF"],"noise":0.1,"solid":true,"vibrant":false}},
+  {"name": "from the tests 4", "in": {"enabled":true,"pageColor":"#F6F8FA","space":{"accent":"#8389FF","appearance":"auto","colors":["#8389FF","#8389FF"],"dark":{"colors":["#101010"],"intensity":1,"noise":0,"solid":false,"vibrant":false},"intensity":0.5,"key":["#8389FF"],"noise":0.1,"solid":true,"vibrant":false}}, "out": {"appearance":"light","colors":["#F6F8FA","#F6F8FA"],"intensity":1,"noise":0,"solid":false,"vibrant":false}},
+  {"name": "from the tests 5", "in": {"enabled":true,"pageColor":"#12345","space":{"accent":"#8389FF","appearance":"light","colors":["#8389FF","#8389FF"],"intensity":0.5,"key":["#8389FF"],"noise":0.1,"solid":true,"vibrant":false}}, "out": {"accent":"#8389FF","appearance":"light","colors":["#8389FF","#8389FF"],"intensity":0.5,"key":["#8389FF"],"noise":0.1,"solid":true,"vibrant":false}},
+  {"name": "edge 1", "in": {"enabled":false,"pageColor":null,"space":{"appearance":"#0D1117-dark","dark":{"accent":"#00FF00","colors":["#000000"],"intensity":1,"noise":0,"solid":false,"vibrant":false},"extendedColors":[[29.99],[]],"intensity":0.45,"key":["#24292F","0","dark"],"lightTranslucency":true,"noise":101,"overlay":"tweed","solid":true,"vibrant":false,"wheel":"analogous"}}, "out": {"appearance":"#0D1117-dark","colors":["#1C242B","#3A3660"],"dark":{"accent":"#00FF00","colors":["#000000"],"intensity":1,"noise":0,"solid":false,"vibrant":false},"extendedColors":[[29.99],[]],"intensity":0.45,"key":["#24292F","0","dark"],"lightTranslucency":true,"noise":101,"overlay":"tweed","solid":true,"vibrant":false,"wheel":"analogous"}},
+  {"name": "edge 2", "in": {"enabled":false,"pageColor":"#24292F","space":{"accent":"#0000FF","appearance":"light","colors":["#4D60F7","#33C4C4"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}}, "out": {"accent":"#0000FF","appearance":"light","colors":["#4D60F7","#33C4C4"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}},
+  {"name": "edge 3", "in": {"enabled":true,"pageColor":"#24292F-https://example.com/","space":{"accent":"https://example.com/","appearance":"#24292F","dark":{"accent":"#6CBAD9","colors":["#6CBAD9","#6CBAD9"],"intensity":0.8,"noise":0,"solid":true,"vibrant":false},"extendedColors":[[0.75,0.1],[]],"intensity":-0.9,"key":["dark","light","#FFD700","#24292F{\"a\":1}","[1","Cmd+shift+t"],"noise":-0.9,"overlay":"sand","solid":true,"vibrant":false,"wheel":"analogous"}}, "out": {"accent":"https://example.com/","appearance":"#24292F","colors":["#1C242B","#3A3660"],"dark":{"accent":"#6CBAD9","colors":["#6CBAD9","#6CBAD9"],"intensity":0.8,"noise":0,"solid":true,"vibrant":false},"extendedColors":[[0.75,0.1],[]],"intensity":-0.9,"key":["dark","light","#FFD700","#24292F{\"a\":1}","[1","Cmd+shift+t"],"noise":-0.9,"overlay":"sand","solid":true,"vibrant":false,"wheel":"analogous"}},
+  {"name": "edge 4", "in": {"enabled":false,"pageColor":null,"space":{"accent":"#0000FF","appearance":"light","colors":["#4D4DFF","#3333FF"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}}, "out": {"accent":"#0000FF","appearance":"light","colors":["#4D4DFF","#3333FF"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}},
+  {"name": "from the tests 6", "in": {"enabled":true,"pageColor":"#0D1117","space":{"appearance":"light","colors":["#1C242B","#3A3660"],"intensity":1,"noise":0,"solid":false,"vibrant":false}}, "out": {"appearance":"dark","colors":["#0D1117","#0D1117"],"intensity":1,"noise":0,"solid":false,"vibrant":false}},
+  {"name": "from the tests 7", "in": {"enabled":true,"pageColor":"#24292F","space":{"appearance":"dark","colors":["#1C242B","#3A3660"],"intensity":0.85,"noise":0.18,"solid":false,"vibrant":false}}, "out": {"appearance":"dark","colors":["#24292F","#24292F"],"intensity":1,"noise":0,"solid":false,"vibrant":false}},
+  {"name": "from the tests 8", "in": {"enabled":true,"pageColor":null,"space":{"accent":"#8389FF","appearance":"light","colors":["#8389FF","#8389FF"],"intensity":0.5,"key":["#8389FF"],"noise":0.1,"solid":true,"vibrant":false}}, "out": {"accent":"#8389FF","appearance":"light","colors":["#8389FF","#8389FF"],"intensity":0.5,"key":["#8389FF"],"noise":0.1,"solid":true,"vibrant":false}},
+  {"name": "from the tests 9", "in": {"enabled":true,"pageColor":"#000000","space":{"accent":"#8389FF","appearance":"light","colors":["#8389FF","#8389FF"],"intensity":0.5,"key":["#8389FF"],"noise":0.1,"solid":true,"vibrant":false}}, "out": {"appearance":"dark","colors":["#000000","#000000"],"intensity":1,"noise":0,"solid":false,"vibrant":false}},
+  {"name": "from the tests 10", "in": {"enabled":true,"pageColor":"#F6F8FA","space":{"accent":"#8389FF","appearance":"light","colors":["#8389FF","#8389FF"],"intensity":0.5,"key":["#8389FF"],"noise":0.1,"solid":true,"vibrant":false}}, "out": {"appearance":"light","colors":["#F6F8FA","#F6F8FA"],"intensity":1,"noise":0,"solid":false,"vibrant":false}},
+  {"name": "from the tests 11", "in": {"enabled":false,"pageColor":"#0D1117","space":{"accent":"#8389FF","appearance":"light","colors":["#8389FF","#8389FF"],"intensity":0.5,"key":["#8389FF"],"noise":0.1,"solid":true,"vibrant":false}}, "out": {"accent":"#8389FF","appearance":"light","colors":["#8389FF","#8389FF"],"intensity":0.5,"key":["#8389FF"],"noise":0.1,"solid":true,"vibrant":false}}
+]}
+]}

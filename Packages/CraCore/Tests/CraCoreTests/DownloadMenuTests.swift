@@ -37,6 +37,41 @@ struct DownloadMenuTests {
         #expect(DownloadMenu.sections(for: .live(live(1, cancelled: true)), fileExists: exists) == [[.hide]])
     }
 
+    /// A download without its file yet has its address to copy, for a download manager; a page's own data has none.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3133"))
+    func aDownloadWithoutItsFileHasItsLinkToCopy() {
+        func menu(_ url: String, paused: Bool = false, failed: Bool = false, cancelled: Bool = false, file: Bool = false) -> [[DownloadMenu.Action]] {
+            var l = live(1, paused: paused, failed: failed, cancelled: cancelled)
+            l.url = url
+            return DownloadMenu.sections(for: .live(l), fileExists: { _ in file })
+        }
+        let web = "https://example.com/big.dmg?key=1"
+        #expect(menu(web) == [[.copyLink], [.pause, .cancel]])
+        #expect(menu(web, file: true) == [[.copyLink, .showInFinder], [.pause, .cancel]])
+        #expect(menu(web, paused: true) == [[.copyLink], [.resume, .cancel]])
+        #expect(menu(web, failed: true) == [[.copyLink], [.hide]])
+        #expect(menu(web, cancelled: true) == [[.copyLink], [.hide]])
+        for own in ["", "blob:https://example.com/1f0c", "data:text/plain,hi"] {
+            #expect(menu(own) == [[.pause, .cancel]])
+            #expect(menu(own, failed: true) == [[.hide]])
+        }
+        #expect(DownloadMenu.title(.copyLink, kind: .diskImage, fileName: "big.dmg") == "Copy Download Link")
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3137"))
+    func webKitCanCancelAndCopyTheLinkButNotPauseOrReveal() {
+        var item = live(1)
+        item.isWebKit = true
+        #expect(DownloadMenu.sections(for: .live(item), fileExists: { _ in false }) == [[.cancel]])
+        #expect(DownloadMenu.sections(for: .live(item), fileExists: { _ in true }) == [[.cancel]])
+        item.url = "https://example.com/big.dmg?key=1"
+        #expect(DownloadMenu.sections(for: .live(item), fileExists: { _ in true }) == [[.copyLink], [.cancel]])
+        item.cancelled = true
+        #expect(DownloadMenu.sections(for: .live(item), fileExists: { _ in true }) == [[.copyLink], [.hide]])
+        item.url = "blob:https://example.com/1f0c"
+        #expect(DownloadMenu.sections(for: .live(item), fileExists: { _ in true }) == [[.hide]])
+    }
+
     @Test(arguments: [(DownloadMenu.Kind?.some(.image), "photo.heic", "Open Image"), (.pdf, "a.pdf", "Open PDF"),
                       (.zip, "a.zip", "Open Zip Archive"), (nil, "notes.txt", "Open txt"), (nil, "README", "Open File")])
     func openNamesTheKind(kind: DownloadMenu.Kind?, file: String, title: String) {

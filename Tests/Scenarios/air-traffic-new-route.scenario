@@ -1,0 +1,14 @@
+# New Route in the Air Traffic Control sheet with more routes than it shows: the route comes at the end, with its address
+# ready for typing, and the list scrolls to it (it stayed out of view: the scroll ran before the route had the focus).
+requires screen
+env CRA_TEST_BACKGROUND=0
+budget rss=700 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "linkRoutes": [{"id": "E0000000-0000-0000-0000-000000000001", "match": "contains", "host": true, "text": "route1.invalid", "destination": {"mostRecentSpace": {}}}, {"id": "E0000000-0000-0000-0000-000000000002", "match": "contains", "host": true, "text": "route2.invalid", "destination": {"mostRecentSpace": {}}}, {"id": "E0000000-0000-0000-0000-000000000003", "match": "contains", "host": true, "text": "route3.invalid", "destination": {"mostRecentSpace": {}}}, {"id": "E0000000-0000-0000-0000-000000000004", "match": "contains", "host": true, "text": "route4.invalid", "destination": {"mostRecentSpace": {}}}, {"id": "E0000000-0000-0000-0000-000000000005", "match": "contains", "host": true, "text": "route5.invalid", "destination": {"mostRecentSpace": {}}}, {"id": "E0000000-0000-0000-0000-000000000006", "match": "contains", "host": true, "text": "route6.invalid", "destination": {"mostRecentSpace": {}}}, {"id": "E0000000-0000-0000-0000-000000000007", "match": "contains", "host": true, "text": "route7.invalid", "destination": {"mostRecentSpace": {}}}, {"id": "E0000000-0000-0000-0000-000000000008", "match": "contains", "host": true, "text": "route8.invalid", "destination": {"mostRecentSpace": {}}}, {"id": "E0000000-0000-0000-0000-000000000009", "match": "contains", "host": true, "text": "route9.invalid", "destination": {"mostRecentSpace": {}}}]}
+cra://debug?activate=1
+app front
+wait 1
+cra://debug?airTrafficControl=${DATA}/new-route.png&airTrafficControlClick=380:46
+wait 2
+expect-log air traffic control addresses: route1\.invalid ; .* ; route9\.invalid ; $
+expect-log air traffic control last address: in view$
+reject-log fault:

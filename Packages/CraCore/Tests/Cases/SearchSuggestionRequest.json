@@ -1,0 +1,13 @@
+{"format": 1, "source": "SearchSuggestionRequest.swift", "functions": [
+{"id": "SearchSuggestionRequest.query(_:enabled:incognito:)", "takes": [["typed", "String"], ["enabled", "Bool"], ["incognito", "Bool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"enabled":true,"incognito":true,"typed":"://"}, "out": null},
+  {"name": "edge 2", "in": {"enabled":true,"incognito":false,"typed":"cra browser"}, "out": "cra browser"},
+  {"name": "edge 3", "in": {"enabled":true,"incognito":false,"typed":"what is this?"}, "out": "what is this?"},
+  {"name": "edge 4", "in": {"enabled":true,"incognito":false,"typed":"cra"}, "out": "cra"},
+  {"name": "edge 5", "in": {"enabled":true,"incognito":false,"typed":"CRA"}, "out": "CRA"},
+  {"name": "edge 6", "in": {"enabled":true,"incognito":false,"typed":"../../etc"}, "out": "../../etc"},
+  {"name": "from the tests 1", "in": {"enabled":true,"incognito":false,"typed":"  "}, "out": null},
+  {"name": "from the tests 2", "in": {"enabled":false,"incognito":false,"typed":"cra"}, "out": null},
+  {"name": "from the tests 3", "in": {"enabled":true,"incognito":false,"typed":"https://example.com"}, "out": null}
+]}
+]}

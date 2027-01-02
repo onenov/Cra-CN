@@ -129,7 +129,7 @@ final class DownloadProgressBadgeView: NSView {
         shown = nil
         // Arc's badge just goes as the file lands, with no check (#1747).
         guard DownloadBin.marksFinish(finished: finished) else { fadeOut(after: 0); return }
-        // Done: the ring fills and fades, the arrow gives way to a check that scales in.
+        // Done: the ring fills and fades, the arrow gives way to a check.
         CATransaction.begin()
         CATransaction.setAnimationDuration(reduce ? 0 : 0.2)
         ring.strokeEnd = 1
@@ -138,18 +138,7 @@ final class DownloadProgressBadgeView: NSView {
         arrow.opacity = 0
         check.opacity = 1
         CATransaction.commit()
-        if !reduce { pop(check, from: 0.4) }
         fadeOut(after: 1.2)
-    }
-
-    private func pop(_ l: CALayer, from scale: CGFloat) {
-        let a = CASpringAnimation(keyPath: "transform.scale")
-        a.fromValue = scale
-        a.toValue = 1
-        a.damping = 14
-        a.stiffness = 260
-        a.duration = a.settlingDuration
-        l.add(a, forKey: "pop")
     }
 
     private func fadeOut(after delay: TimeInterval) {

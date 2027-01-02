@@ -1,0 +1,38 @@
+# promise: #3127
+# A saved tab whose page keeps its title moving (TradingView's price). A double-click on its row opens the rename field
+# with the title in it; ended with nothing typed, it saved that title as the tab's own name, and the price stood still in
+# the sidebar from then on, on every page and after a relaunch. The same name changes nothing (TabRenameDialog.outcome),
+# also when the title moved on while the field was open. A name that is typed still stays.
+budget rss=800 stalls50=30
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+cra://debug?windowSize=1280x800
+cra://open?url=${PAGE}?n=price
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?pageJS=document.title='BTCUSD 45,175'
+until-log cra://debug?rowTitle=start&row=n=price row title start: 'BTCUSD 45,175'
+cra://action/pinTab
+wait 1
+
+# Return with nothing typed, the price moved on meanwhile.
+cra://action/renameTab
+until-log cra://debug?zoomLevel=1 zoom level .*keys go to NSTextView
+cra://debug?pageJS=document.title='BTCUSD 45,300'
+wait 0.5
+cra://debug?key=%0D,36,0
+expect-log sidebar rename: name unchanged
+until-log cra://debug?rowTitle=kept&row=n=price row title kept: 'BTCUSD 45,300'
+cra://debug?pageJS=document.title='BTCUSD 46,000'
+until-log cra://debug?rowTitle=live&row=n=price row title live: 'BTCUSD 46,000'
+
+# A typed name is the tab's own, whatever the page's title does.
+cra://action/renameTab
+until-log cra://debug?zoomLevel=2 zoom level .*keys go to NSTextView
+cra://key?chars=a&cmd=1
+cra://key?chars=Bitcoin
+cra://key?chars=%0D
+expect-log sidebar rename: new name, 7 characters
+cra://debug?pageJS=document.title='BTCUSD 47,000'
+wait 0.5
+cra://debug?rowTitle=named&row=n=price
+expect-log row title named: 'Bitcoin'
+cra://debug?checkStore=1

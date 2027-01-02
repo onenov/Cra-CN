@@ -69,6 +69,12 @@ public enum SettingsSearch {
         characters == "/" && modifiers.isDisjoint(with: [.command, .control, .option])
     }
 
+    /// Whether a key waits for the search field: it was typed after the search opened and before its field had the keyboard,
+    /// a turn later, or longer while Cra is busy. A shortcut doesn't: it isn't typed into the field.
+    public static func holds(searching: Bool, fieldReady: Bool, modifiers: KeyChord.Modifiers) -> Bool {
+        searching && !fieldReady && modifiers.isDisjoint(with: [.command, .control])
+    }
+
     public static func results(for query: String, in entries: [SettingsEntry] = SettingsIndex.entries,
                                limit: Int = 60) -> [SettingsEntry] {
         let terms = words(query)

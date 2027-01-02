@@ -1,6 +1,10 @@
 import AppKit
 import SwiftUI
 
+enum CraLog {
+    static func note(_ line: String) {}
+}
+
 @main
 enum DialogTests {
     private static var checks = 0
@@ -23,6 +27,7 @@ enum DialogTests {
         if let directory = ProcessInfo.processInfo.environment["CRA_DIALOG_SNAPSHOTS"] { try snapshots(in: directory) }
         checkEaselDeletion()
         checkArchiveClearing()
+        checkDownloadsClearing()
         checkLocalizedButtonRow()
         checkKeyBadges()
         checkReturnGlyphAtEveryScale()
@@ -137,6 +142,8 @@ enum DialogTests {
         dismissCustom?()
         expect(parent.attachedSheet == nil && !customPanel.isVisible, "closing custom content dismisses the native sheet")
         dismissCustom = nil
+
+        checkQuestionAfterSheet(over: parent)
 
         let permission = AppDialog(title: "example.com wants to use your camera", actions: [DialogAction("Allow"), DialogAction("Block", role: .cancel)])
         var permissionResponse: NSApplication.ModalResponse?
@@ -598,11 +605,23 @@ enum DialogTests {
                && dialog.actions.key(at: 0) == "↩" && dialog.actions.key(at: 1) == "ESC", "Return clears and Escape keeps the archive")
     }
 
+    // promise: #652
+    /// The question before Clear Downloads: it says the files stay, Clear Downloads is red on Return, Cancel on Escape.
+    @MainActor
+    private static func checkDownloadsClearing() {
+        let dialog = AppDialog.downloadsClearing()
+        expect(dialog.title == "Are you sure you’d like to Clear Downloads?"
+               && dialog.message == "This only empties the list. Your files stay on your Mac.", "Clear Downloads says what stays")
+        expect(dialog.actions.buttons.map(\.title) == ["Clear Downloads", "Cancel"] && dialog.actions.buttons[0].role == .destructive
+               && dialog.actions.key(at: 0) == "↩" && dialog.actions.key(at: 1) == "ESC", "Return clears and Escape keeps the downloads")
+    }
+
     @MainActor
     private static func snapshots(in directory: String) throws {
         let examples: [(String, AppDialog)] = [
             ("delete-easel", .easelDeletion()),
             ("clear-archive", .archiveClearing()),
+            ("clear-downloads", .downloadsClearing()),
             ("delete-space", AppDialog(title: "Delete your “Work main” Space?", message: "This will archive all the tabs and folders inside it.",
                                        actions: [DialogAction("Delete", role: .destructive), .cancel])),
             ("rename-profile", AppDialog(title: "Rename your Profile", message: "This won’t affect the names of any of the Spaces associated with this Profile.",
@@ -670,6 +689,33 @@ enum DialogTests {
             fatalError("Native dialog sheet missing")
         }
         return window
+    }
+
+    // promise: #3220
+    /// A question asked as another sheet closes (Share across Profiles… and its checklist) shows once that one has gone:
+    /// asked at once, it answers itself and never shows.
+    @MainActor
+    private static func checkQuestionAfterSheet(over parent: NSWindow) {
+        var asked = 0
+        AppDialog.afterSheet(over: parent) { asked += 1 }
+        expect(asked == 1, "with no sheet up, at once")
+        var close: (() -> Void)?
+        DialogPanel.present(over: parent) { dismiss in
+            close = dismiss
+            return Text("Checklist").frame(width: 450, height: 200)
+        }
+        var answer: NSApplication.ModalResponse?
+        AppDialog.afterSheet(over: parent) {
+            asked += 1
+            AppDialog(title: "Use Default’s settings?", actions: [DialogAction("Share"), .cancel]).present(over: parent) { answer = $0 }
+        }
+        RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.05))
+        expect(asked == 1 && answer == nil, "while the checklist is up the question waits")
+        close?()
+        RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.2))
+        expect(asked == 2 && answer == nil && sheet(over: parent).title == "Use Default’s settings?", "then it shows, once")
+        AppDialog.presented?.select(0)
+        expect(answer == .alertFirstButtonReturn && parent.attachedSheet == nil, "and takes its answer")
     }
 
     /// ⌘Q again while "Quit Cra?" runs modal answers Quit, as Arc's "Quit Arc?" takes it; the Quit menu item is off

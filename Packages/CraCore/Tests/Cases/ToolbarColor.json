@@ -1,0 +1,102 @@
+{"format": 1, "source": "ToolbarColor.swift", "functions": [
+{"id": "ToolbarColor.addressHover(light:)", "takes": [["light", "Bool"]], "gives": "ToolbarColor.Fill", "cases": [
+  {"name": "edge 1", "in": {"light":false}, "out": {"alpha":0.08,"white":1}},
+  {"name": "edge 2", "in": {"light":true}, "out": {"alpha":0.05,"white":0}}
+]},
+{"id": "ToolbarColor.cardRule(light:)", "takes": [["light", "Bool"]], "gives": "ToolbarColor.Fill?", "cases": [
+  {"name": "edge 1", "in": {"light":false}, "out": null},
+  {"name": "edge 2", "in": {"light":true}, "out": {"alpha":0.05,"white":0}}
+]},
+{"id": "ToolbarColor.hex(reported:remembered:canvas:)", "takes": [["reported", "String?"], ["remembered", "String?"], ["canvas", "String?"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"canvas":"","remembered":null,"reported":null}, "out": null},
+  {"name": "from the tests 2", "in": {"canvas":null,"remembered":"#205060","reported":""}, "out": "#205060"},
+  {"name": "from the tests 3", "in": {"canvas":"#000000","remembered":null,"reported":null}, "out": "#000000"},
+  {"name": "from the tests 4", "in": {"canvas":"#000000","remembered":"#205060","reported":""}, "out": "#205060"},
+  {"name": "from the tests 5", "in": {"canvas":null,"remembered":null,"reported":null}, "out": null},
+  {"name": "from the tests 6", "in": {"canvas":null,"remembered":"#zzz","reported":"none"}, "out": null},
+  {"name": "from the tests 7", "in": {"canvas":"#FFFFFF","remembered":null,"reported":null}, "out": null},
+  {"name": "from the tests 8", "in": {"canvas":null,"remembered":null,"reported":"#000000"}, "out": "#000000"},
+  {"name": "edge 1", "in": {"canvas":"","remembered":"","reported":"#2B6CB0-#000000"}, "out": null},
+  {"name": "from the tests 9", "in": {"canvas":null,"remembered":"","reported":null}, "out": null},
+  {"name": "from the tests 10", "in": {"canvas":null,"remembered":null,"reported":""}, "out": null},
+  {"name": "from the tests 11", "in": {"canvas":null,"remembered":"#0D1117","reported":null}, "out": "#0D1117"},
+  {"name": "from the tests 12", "in": {"canvas":null,"remembered":"#205060","reported":null}, "out": "#205060"},
+  {"name": "from the tests 13", "in": {"canvas":null,"remembered":"#FFFFFF","reported":null}, "out": "#FFFFFF"},
+  {"name": "from the tests 14", "in": {"canvas":null,"remembered":null,"reported":"#0D1117"}, "out": "#0D1117"},
+  {"name": "from the tests 15", "in": {"canvas":null,"remembered":null,"reported":"#1E2A44"}, "out": "#1E2A44"},
+  {"name": "from the tests 16", "in": {"canvas":null,"remembered":null,"reported":"#2E7D32"}, "out": "#2E7D32"}
+]},
+{"id": "ToolbarColor.hover(light:)", "takes": [["light", "Bool"]], "gives": "ToolbarColor.Fill", "cases": [
+  {"name": "edge 1", "in": {"light":false}, "out": {"alpha":0.1,"white":1}},
+  {"name": "edge 2", "in": {"light":true}, "out": {"alpha":0.05,"white":0}}
+]},
+{"id": "ToolbarColor.isLight(hex:)", "takes": [["hex", "String?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"hex":"#000000"}, "out": false},
+  {"name": "edge 1", "in": {"hex":""}, "out": true},
+  {"name": "edge 2", "in": {"hex":null}, "out": true},
+  {"name": "from the tests 2", "in": {"hex":"#F6F8FA"}, "out": true}
+]},
+{"id": "ToolbarSample.canvasRetries", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "ToolbarSample.canvasRetryDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]},
+{"id": "ToolbarSample.height", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "ToolbarSample.hex(rgba:)", "takes": [["rgba", "[UInt8]"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"rgba":[200,1,176,199]}, "out": "#C801B0"},
+  {"name": "edge 2", "in": {"rgba":[5]}, "out": null},
+  {"name": "edge 3", "in": {"rgba":[10,21]}, "out": null},
+  {"name": "edge 4", "in": {"rgba":[0,1,2,99,98,49]}, "out": "#000102"},
+  {"name": "edge 5", "in": {"rgba":[15,7,0,200,7,0]}, "out": "#0F0700"},
+  {"name": "edge 6", "in": {"rgba":[7,10,255,1]}, "out": "#070AFF"},
+  {"name": "from the tests 1", "in": {"rgba":[32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255,32,48,64,255]}, "out": "#203040"},
+  {"name": "from the tests 2", "in": {"rgba":[0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255]}, "out": "#0000FF"},
+  {"name": "from the tests 3", "in": {"rgba":[255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255,0,255]}, "out": "#2BD500"},
+  {"name": "from the tests 4", "in": {"rgba":[255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255,255,0,0,255]}, "out": "#FF0000"},
+  {"name": "from the tests 5", "in": {"rgba":[0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255,0,224,224,255]}, "out": "#00E0E0"}
+]},
+{"id": "ToolbarSample.hex(rgba:width:height:scale:scrollbarWidth:)", "takes": [["rgba", "[UInt8]"], ["width", "Int"], ["height", "Int"], ["scale", "Double"], ["scrollbarWidth", "Double"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"height":2,"rgba":[144,65],"scale":400,"scrollbarWidth":3,"width":-16}, "out": null},
+  {"name": "edge 2", "in": {"height":200,"rgba":[],"scale":-1439,"scrollbarWidth":20.1,"width":-1440}, "out": null},
+  {"name": "edge 3", "in": {"height":2,"rgba":[4,5,3,4,144,10],"scale":2,"scrollbarWidth":5,"width":801}, "out": null},
+  {"name": "edge 4", "in": {"height":200,"rgba":[12],"scale":1.01,"scrollbarWidth":1.25,"width":1}, "out": null},
+  {"name": "from the tests 1", "in": {"height":0,"rgba":[],"scale":2,"scrollbarWidth":0,"width":0}, "out": null}
+]},
+{"id": "ToolbarSample.onlyCanvas(rgba:canvas:)", "takes": [["rgba", "[UInt8]"], ["canvas", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"canvas":"#FFFFFF#000000","rgba":[12]}, "out": false},
+  {"name": "edge 2", "in": {"canvas":"#%02X%02X%02X","rgba":[2,2]}, "out": false},
+  {"name": "edge 3", "in": {"canvas":"chrome://settingsnothing captured is no blank frame","rgba":[3,199,127]}, "out": false},
+  {"name": "edge 4", "in": {"canvas":"#FFFFFF","rgba":[12,161,25,11,3,45]}, "out": false},
+  {"name": "from the tests 1", "in": {"canvas":"#FFFFFF","rgba":[]}, "out": false},
+  {"name": "from the tests 2", "in": {"canvas":"#FFFFFF","rgba":[255,255,255,255,255,255,255,255,32,33,34,255,255,255,255,255]}, "out": false},
+  {"name": "from the tests 3", "in": {"canvas":"#FFFFFF","rgba":[255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255]}, "out": true}
+]},
+{"id": "ToolbarSample.patch(imageWidth:imageHeight:scale:scrollbarWidth:)", "takes": [["imageWidth", "Int"], ["imageHeight", "Int"], ["scale", "Double"], ["scrollbarWidth", "Double"]], "gives": "ToolbarSample.Patch?", "cases": [
+  {"name": "edge 1", "in": {"imageHeight":3,"imageWidth":20,"scale":36.616,"scrollbarWidth":1525.843}, "out": null},
+  {"name": "edge 2", "in": {"imageHeight":65,"imageWidth":784,"scale":3.01,"scrollbarWidth":122}, "out": {"height":36,"width":6,"x":411,"y":0}},
+  {"name": "edge 3", "in": {"imageHeight":501,"imageWidth":501,"scale":502,"scrollbarWidth":100}, "out": null},
+  {"name": "edge 4", "in": {"imageHeight":1440,"imageWidth":112,"scale":-1,"scrollbarWidth":1.6}, "out": null},
+  {"name": "edge 5", "in": {"imageHeight":128,"imageWidth":128,"scale":0.069,"scrollbarWidth":136.264}, "out": {"height":1,"width":1,"x":118,"y":0}},
+  {"name": "edge 6", "in": {"imageHeight":1600,"imageWidth":1600,"scale":3.5,"scrollbarWidth":65}, "out": {"height":42,"width":7,"x":1365,"y":0}},
+  {"name": "from the tests 1", "in": {"imageHeight":200,"imageWidth":800,"scale":1,"scrollbarWidth":0}, "out": {"height":12,"width":2,"x":798,"y":0}}
+]},
+{"id": "ToolbarSample.readingHolds(navigationStartsWhenRead:navigationStartsNow:loading:)", "takes": [["navigationStartsWhenRead", "Int"], ["navigationStartsNow", "Int"], ["loading", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"loading":true,"navigationStartsNow":64,"navigationStartsWhenRead":4}, "out": false},
+  {"name": "edge 2", "in": {"loading":true,"navigationStartsNow":49,"navigationStartsWhenRead":49}, "out": false},
+  {"name": "edge 3", "in": {"loading":false,"navigationStartsNow":1,"navigationStartsWhenRead":1}, "out": true}
+]},
+{"id": "ToolbarSample.readsOnlyTheCanvas(reading:canvas:background:painted:)", "takes": [["reading", "String"], ["canvas", "String"], ["background", "String?"], ["painted", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"background":"A,b;c","canvas":"#000000","painted":true,"reading":"#000000"}, "out": false},
+  {"name": "edge 2", "in": {"background":null,"canvas":"#000000","painted":true,"reading":"192.168.0.1"}, "out": false},
+  {"name": "edge 3", "in": {"background":null,"canvas":"#000000","painted":false,"reading":"#000000"}, "out": true},
+  {"name": "from the tests 1", "in": {"background":"","canvas":"#000000","painted":false,"reading":"#000000"}, "out": true},
+  {"name": "from the tests 2", "in": {"background":"#000000","canvas":"#000000","painted":false,"reading":"#000000"}, "out": false},
+  {"name": "from the tests 3", "in": {"background":"#0D1117","canvas":"#FFFFFF","painted":false,"reading":"#ffffff"}, "out": true}
+]},
+{"id": "ToolbarSample.width", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]}
+]}

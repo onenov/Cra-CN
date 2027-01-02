@@ -1,0 +1,34 @@
+{"format": 1, "source": "MCPUploadTarget.swift", "functions": [
+{"id": "MCPUploadTarget.Choice.via", "takes": [["self", "MCPUploadTarget.Choice"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":"chooser"}, "out": "chooser"},
+  {"name": "edge 2", "in": {"self":{"component":[0]}}, "out": "component"},
+  {"name": "edge 3", "in": {"self":"itself"}, "out": null},
+  {"name": "edge 4", "in": {"self":{"refused":["component"]}}, "out": null},
+  {"name": "edge 5", "in": {"self":"label"}, "out": "label"},
+  {"name": "edge 6", "in": {"self":"inside"}, "out": "inside"}
+]},
+{"id": "MCPUploadTarget.choose(_:)", "takes": [["around", "MCPUploadTarget.Surroundings"]], "gives": "MCPUploadTarget.Choice", "cases": [
+  {"name": "from the tests 1", "in": {"around":{"components":[],"inside":0,"isButton":true,"isFileInput":false,"isOtherField":false,"labelsFileInput":false,"submitsForm":true}}, "out": {"refused":["No file input belongs to this element. Pass the file input, or the button, label or drop zone of its uploader (it may sit in the same shadow-root component)."]}},
+  {"name": "from the tests 2", "in": {"around":{"components":[1],"inside":0,"isButton":true,"isFileInput":false,"isOtherField":false,"labelsFileInput":false,"submitsForm":false}}, "out": {"component":[0]}},
+  {"name": "from the tests 3", "in": {"around":{"components":[0,1],"inside":0,"isButton":false,"isFileInput":false,"isOtherField":false,"labelsFileInput":false,"submitsForm":false}}, "out": {"component":[1]}},
+  {"name": "from the tests 4", "in": {"around":{"components":[1],"inside":0,"isButton":false,"isFileInput":false,"isOtherField":true,"labelsFileInput":false,"submitsForm":false}}, "out": {"refused":["That is a form field, not a file input. Pass the file input, or the button, label or drop zone of its uploader."]}},
+  {"name": "from the tests 5", "in": {"around":{"components":[],"inside":0,"isButton":false,"isFileInput":false,"isOtherField":false,"labelsFileInput":true,"submitsForm":false}}, "out": "label"},
+  {"name": "from the tests 6", "in": {"around":{"components":[],"inside":0,"isButton":false,"isFileInput":true,"isOtherField":false,"labelsFileInput":false,"submitsForm":false}}, "out": "itself"},
+  {"name": "from the tests 7", "in": {"around":{"components":[],"inside":0,"isButton":true,"isFileInput":false,"isOtherField":false,"labelsFileInput":false,"submitsForm":false}}, "out": "chooser"},
+  {"name": "from the tests 8", "in": {"around":{"components":[],"inside":1,"isButton":true,"isFileInput":false,"isOtherField":false,"labelsFileInput":false,"submitsForm":false}}, "out": "inside"},
+  {"name": "from the tests 9", "in": {"around":{"components":[],"inside":2,"isButton":true,"isFileInput":false,"isOtherField":false,"labelsFileInput":false,"submitsForm":false}}, "out": {"refused":["2 file inputs are inside this element. Pass one of them, or the button, label or drop zone of one uploader."]}},
+  {"name": "from the tests 10", "in": {"around":{"components":[0,2,1],"inside":0,"isButton":false,"isFileInput":false,"isOtherField":false,"labelsFileInput":false,"submitsForm":false}}, "out": {"refused":["This element's component holds 2 file inputs, so which one is meant can't be told. Pass a label of one, or a ref or selector inside one uploader."]}},
+  {"name": "edge 1", "in": {"around":{"components":[0,0,1],"inside":0,"isButton":false,"isFileInput":false,"isOtherField":false,"labelsFileInput":false,"submitsForm":false}}, "out": {"component":[2]}},
+  {"name": "from the tests 11", "in": {"around":{"components":[],"inside":0,"isButton":true,"isFileInput":false,"isOtherField":true,"labelsFileInput":false,"submitsForm":false}}, "out": {"refused":["That is a form field, not a file input. Pass the file input, or the button, label or drop zone of its uploader."]}},
+  {"name": "from the tests 12", "in": {"around":{"components":[2],"inside":0,"isButton":false,"isFileInput":false,"isOtherField":false,"labelsFileInput":true,"submitsForm":false}}, "out": "label"},
+  {"name": "from the tests 13", "in": {"around":{"components":[3],"inside":0,"isButton":false,"isFileInput":true,"isOtherField":false,"labelsFileInput":false,"submitsForm":false}}, "out": "itself"},
+  {"name": "from the tests 14", "in": {"around":{"components":[],"inside":0,"isButton":false,"isFileInput":false,"isOtherField":false,"labelsFileInput":false,"submitsForm":false}}, "out": {"refused":["No file input belongs to this element. Pass the file input, or the button, label or drop zone of its uploader (it may sit in the same shadow-root component)."]}},
+  {"name": "from the tests 15", "in": {"around":{"components":[1],"inside":2,"isButton":false,"isFileInput":false,"isOtherField":false,"labelsFileInput":false,"submitsForm":false}}, "out": {"refused":["2 file inputs are inside this element. Pass one of them, or the button, label or drop zone of one uploader."]}},
+  {"name": "from the tests 16", "in": {"around":{"components":[5],"inside":1,"isButton":false,"isFileInput":false,"isOtherField":false,"labelsFileInput":false,"submitsForm":false}}, "out": "inside"}
+]},
+{"id": "MCPUploadTarget.selectionConfirmed(requested:changeEvents:filesAtChange:)", "takes": [["requested", "Int"], ["changeEvents", "Int"], ["filesAtChange", "Int"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"changeEvents":0,"filesAtChange":0,"requested":1}, "out": false},
+  {"name": "from the tests 2", "in": {"changeEvents":1,"filesAtChange":0,"requested":2}, "out": false},
+  {"name": "from the tests 3", "in": {"changeEvents":1,"filesAtChange":2,"requested":2}, "out": true}
+]}
+]}

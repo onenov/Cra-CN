@@ -1,0 +1,57 @@
+# The browser window from outside: its looks, what VoiceOver gets of it and how its main movements go, all read by another
+# process (scripts/outside/outside.swift), so any app that is to stand in for Cra can be held to the same.
+requires real-mac films the window, which GitHub's virtual Mac draws at another rate
+requires screen
+env CRA_TEST_BACKGROUND=0
+budget rss=900 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "autoArchiveEnabled": false}
+seed sidebar.json {"version":1,"spaceOrder":["A0000000-0000-0000-0000-000000000001","A0000000-0000-0000-0000-000000000002"],"spaces":[{"id":"A0000000-0000-0000-0000-000000000001","title":"Home","emoji":"🏠","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]},"favoritesContainerID":"C0000000-0000-0000-0000-000000000011","pinnedContainerID":"C0000000-0000-0000-0000-000000000012","todayContainerID":"C0000000-0000-0000-0000-000000000013","createdAt":"2026-11-06T08:00:00Z"},{"id":"A0000000-0000-0000-0000-000000000002","title":"Work","emoji":"💼","theme":{"colors":["#2E8B57","#2E8B57"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#2E8B57","solid":true,"key":["#2E8B57"]},"favoritesContainerID":"C0000000-0000-0000-0000-000000000021","pinnedContainerID":"C0000000-0000-0000-0000-000000000022","todayContainerID":"C0000000-0000-0000-0000-000000000023","createdAt":"2026-11-06T08:00:00Z"}],"items":[{"id":"C0000000-0000-0000-0000-000000000011","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000012","children":["E0000000-0000-0000-0000-000000000009"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000013","children":["E0000000-0000-0000-0000-000000000001","E0000000-0000-0000-0000-000000000002","E0000000-0000-0000-0000-000000000003","F0000000-0000-0000-0000-000000000001","F0000000-0000-0000-0000-000000000002","E0000000-0000-0000-0000-000000000007"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"E0000000-0000-0000-0000-000000000009","parentID":"C0000000-0000-0000-0000-000000000012","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=pinned","savedURL":"http://127.0.0.1:9/?n=pinned","savedTitle":"Pinned"}}}},{"id":"E0000000-0000-0000-0000-000000000001","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=alpha","savedTitle":"Alpha"}}}},{"id":"E0000000-0000-0000-0000-000000000002","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=beta","savedTitle":"Beta"}}}},{"id":"E0000000-0000-0000-0000-000000000003","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=gamma","savedTitle":"Gamma"}}}},{"id":"F0000000-0000-0000-0000-000000000001","parentID":"C0000000-0000-0000-0000-000000000013","title":"Reading","children":["E0000000-0000-0000-0000-000000000004","E0000000-0000-0000-0000-000000000005"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"folder":{}},"tabGroup":true},{"id":"E0000000-0000-0000-0000-000000000004","parentID":"F0000000-0000-0000-0000-000000000001","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=wiki","savedTitle":"Wiki"}}}},{"id":"E0000000-0000-0000-0000-000000000005","parentID":"F0000000-0000-0000-0000-000000000001","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=docs","savedTitle":"Docs"}}}},{"id":"F0000000-0000-0000-0000-000000000002","parentID":"C0000000-0000-0000-0000-000000000013","title":"Archive","children":["E0000000-0000-0000-0000-000000000006"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"folder":{}},"groupColor":"orange"},{"id":"E0000000-0000-0000-0000-000000000006","parentID":"F0000000-0000-0000-0000-000000000002","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=old","savedTitle":"Old"}}}},{"id":"E0000000-0000-0000-0000-000000000007","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=delta","savedTitle":"Delta"}}}},{"id":"C0000000-0000-0000-0000-000000000021","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000002"}}}}},{"id":"C0000000-0000-0000-0000-000000000022","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000002"}}}}},{"id":"C0000000-0000-0000-0000-000000000023","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000002"}}}}}]}
+cra://debug?systemAppearance=light
+# The pointer off the window: what it rests on lights up.
+app front
+click screen-top move
+cra://debug?mainFrame=100,100,1200,760
+cra://open?url=${PAGE}?n=one
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 3
+# Both Spaces' windows are made before the films: the camera gets a new window a moment late, never the same moment.
+cra://action/space2
+wait 1
+cra://action/space1
+wait 1
+look window
+axtree window
+film sidebar-hides 1.2 cra://action/toggleSidebar
+wait 0.5
+film sidebar-shows 1.2 cra://action/toggleSidebar
+wait 0.5
+film command-bar-opens 1.2 cra://action/newTab
+wait 0.5
+axtree command-bar
+look command-bar
+film command-bar-closes 1.2 cra://dismiss
+wait 0.5
+film space-next 1.5 cra://action/space2
+wait 0.5
+look second-space
+cra://action/space1
+wait 1
+film folder-opens 1.2 cra://debug?folder=F0000000-0000-0000-0000-000000000002,1
+wait 0.5
+film folder-closes 1.2 cra://debug?folder=F0000000-0000-0000-0000-000000000002,0
+wait 0.5
+# Two panes of one colour each: the page's rows were drawn again at the new width 50 to 140 ms after the pane closed, which is
+# the engine's time, not the split's.
+cra://navigate?url=${ORIGIN}/plain-colour.html?one,2e7d32
+wait 2
+cra://action/addSplitView
+cra://navigate?url=${ORIGIN}/plain-colour.html?two,ef6c00
+# The command bar the split opened with goes. The new pane's toolbar takes its page's colour about three seconds after the
+# page opened, read off the drawn page: that is over before the films.
+cra://dismiss
+wait 6
+film split-flips 1.2 cra://action/flipSplitOrientation
+wait 0.5
+film split-closes 1.2 cra://action/closeSplitPane
+reject-log fault:

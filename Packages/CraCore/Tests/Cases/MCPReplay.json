@@ -1,0 +1,28 @@
+{"format": 1, "source": "MCPReplay.swift", "functions": [
+{"id": "MCPReplay.answer(method:url:body:mainDocument:)", "takes": [["self", "MCPReplay"], ["method", "String"], ["url", "String"], ["body", "String?"], ["mainDocument", "Bool"]], "gives": "MCPReplay.Answer", "cases": [
+  {"name": "edge 1", "in": {"body":"Failedname","mainDocument":true,"method":"3.5","self":{"id":"http://localhost:3000","ownerID":"00000005-0000-4000-8000-000000000005","recording":{"origin":"Http://localhost:3000","payloads":true,"sockets":[{"events":[{"atMs":200,"bytes":999,"kind":"error","text":null},{"atMs":0,"bytes":1000,"kind":"received","text":null}],"openedMs":200,"url":"GET"}]},"strict":false},"url":"/items"}, "out": {"result":"pass","self":{"changed":{}}}}
+]},
+{"id": "MCPReplay.mismatchLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 200}
+]},
+{"id": "MCPReplay.note(_:)", "takes": [["self", "MCPReplay"], ["mismatch", "MCPReplay.Mismatch"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"mismatch":{"method":"transfer-encoding","url":"contentTrust","what":""},"self":{"id":"mailto:a@example.com","ownerID":"00000007-0000-4000-8000-000000000007","recording":{"dropped":{},"exchanges":[],"origin":"http://localhost:3000","payloads":true,"sockets":[{"events":[{"atMs":0,"bytes":0,"kind":"open","text":null},{"atMs":0,"bytes":999,"kind":"error","text":null}],"openedMs":1000,"url":"{\"a\":1}"},{"events":[],"openedMs":2,"url":""}]},"strict":false}}, "out": {"self":{"changed":{"mismatches":[{"method":"transfer-encoding","url":"contentTrust","what":""}]}}}},
+  {"name": "word at", "in": {"mismatch":{"method":"transfer-encoding","url":"contentTrust","what":""},"self":{"id":"at","ownerID":"00000007-0000-4000-8000-000000000007","recording":{"dropped":{},"exchanges":[],"origin":"http://localhost:3000","payloads":true,"sockets":[{"events":[{"atMs":0,"bytes":0,"kind":"open","text":null},{"atMs":0,"bytes":999,"kind":"error","text":null}],"openedMs":1000,"url":"{\"a\":1}"},{"events":[],"openedMs":2,"url":""}]},"strict":false}}, "out": {"self":{"changed":{"mismatches":[{"method":"transfer-encoding","url":"contentTrust","what":""}]}}}},
+  {"name": "word mismatches", "in": {"mismatch":{"method":"transfer-encoding","url":"contentTrust","what":""},"self":{"id":"mismatches","ownerID":"00000007-0000-4000-8000-000000000007","recording":{"dropped":{},"exchanges":[],"origin":"http://localhost:3000","payloads":true,"sockets":[{"events":[{"atMs":0,"bytes":0,"kind":"open","text":null},{"atMs":0,"bytes":999,"kind":"error","text":null}],"openedMs":1000,"url":"{\"a\":1}"},{"events":[],"openedMs":2,"url":""}]},"strict":false}}, "out": {"self":{"changed":{"mismatches":[{"method":"transfer-encoding","url":"contentTrust","what":""}]}}}},
+  {"name": "word te", "in": {"mismatch":{"method":"transfer-encoding","url":"contentTrust","what":""},"self":{"id":"te","ownerID":"00000007-0000-4000-8000-000000000007","recording":{"dropped":{},"exchanges":[],"origin":"http://localhost:3000","payloads":true,"sockets":[{"events":[{"atMs":0,"bytes":0,"kind":"open","text":null},{"atMs":0,"bytes":999,"kind":"error","text":null}],"openedMs":1000,"url":"{\"a\":1}"},{"events":[],"openedMs":2,"url":""}]},"strict":false}}, "out": {"self":{"changed":{"mismatches":[{"method":"transfer-encoding","url":"contentTrust","what":""}]}}}}
+]},
+{"id": "MCPReplay.socketMismatches(_:)", "takes": [["value", "(Any)?"]], "gives": "[MCPReplay.Mismatch]", "cases": [
+  {"name": "edge 1", "in": {"value":{"no":[{"extra_message":{"name":"no","no":"url","what":"HTTP://LOCALHOST:3000"},"what":{"what":"te","x":" socket "}},"#ff8800",{}],"what":-7,"x":[{"socket":"ws://127.0.0.1:4001/new"},"what",false]}}, "out": []},
+  {"name": "edge 2", "in": {"value":null}, "out": []},
+  {"name": "edge 3", "in": {"value":[128,"url"]}, "out": []},
+  {"name": "edge 4", "in": {"value":[{"extra_message":["what",[]],"id":"socket"},{"socket":" no ","title":false,"url":false,"what":{"socket":900000000,"what":6}}]}, "out": []},
+  {"name": "edge 5", "in": {"value":[{}]}, "out": []},
+  {"name": "edge 6", "in": {"value":{"what":100}}, "out": []},
+  {"name": "edge 7", "in": {"value":{"extra_message":"  ","socket":"events","title":900000000,"what":null}}, "out": []},
+  {"name": "edge 8", "in": {"value":false}, "out": []},
+  {"name": "edge 9", "in": {"value":478005076.948}, "out": []}
+]},
+{"id": "MCPReplay.stopExpression", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "(function walk(w, out) {\n  try { if (w.__craReplay) out.push(...w.__craReplay.stop()); } catch (_) {}\n  for (let i = 0; i < w.length; i++) walk(w[i], out);\n  return out;\n})(window, [])"}
+]}
+]}

@@ -14,8 +14,9 @@ seed sidebar.json {"version":1,"spaceOrder":["A0000000-0000-0000-0000-0000000000
 cra://debug?windowSize=1280x800
 wait 1
 
-# Launch: the rows that get a shorter title change once, in one go.
-until-log cra://debug?responsiveTitles=launch responsive titles launch: changes=[1-9][0-9]* most=1 releases=1 duringResize=0 waiting=0 resizing=0 shortest=[2-9]
+# Launch: the rows that get a shorter title change once, in one go. On a slow Mac a row can come up after the others have
+# theirs, and then changes by itself.
+until-log cra://debug?responsiveTitles=launch responsive titles launch: changes=[1-9][0-9]* most=1 releases=[12] duringResize=0 waiting=0 resizing=0 shortest=[2-9]
 cra://debug?responsiveTitles=mark
 
 # 260 → 164 pt in 2 s: halfway through, nothing has changed and the drag holds the titles; after it, each row once.

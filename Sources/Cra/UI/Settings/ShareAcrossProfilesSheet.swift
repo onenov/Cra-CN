@@ -46,6 +46,7 @@ struct ShareAcrossProfilesSheet: View {
                 Button(L10n.tr("Share")) { done(ordered.map(\.folder).filter { $0 == home || picked.contains($0) }) }
                     .keyboardShortcut(.defaultAction)
                     .disabled(picked.isEmpty)
+                    .clickTarget("Share checked profiles")
             }
         }
         .padding(20)

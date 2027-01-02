@@ -1,0 +1,24 @@
+{"format": 1, "source": "SidebarSplitHold.swift", "functions": [
+{"id": "SidebarDragImage.componentKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "row"}
+]},
+{"id": "SidebarDragImage.scale", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "SidebarSplitHold.delay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "SidebarSplitHold.over(_:at:)", "takes": [["self", "SidebarSplitHold"], ["row", "UUID?"], ["now", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"now":2,"row":"00000002-0000-4000-8000-000000000002","self":{}}, "out": {"result":false,"self":{"changed":{"row":"00000002-0000-4000-8000-000000000002","since":2}}}},
+  {"name": "edge 2", "in": {"now":3.6,"row":null,"self":{}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"now":0,"row":"00000002-0000-4000-8000-000000000002","self":{}}, "out": {"result":false,"self":{"changed":{"row":"00000002-0000-4000-8000-000000000002"}}}},
+  {"name": "edge 4", "in": {"now":800,"row":"00000006-0000-4000-8000-000000000006","self":{}}, "out": {"result":false,"self":{"changed":{"row":"00000006-0000-4000-8000-000000000006","since":800}}}},
+  {"name": "edge 5", "in": {"now":1.3,"row":"00000001-0000-4000-8000-000000000001","self":{}}, "out": {"result":false,"self":{"changed":{"row":"00000001-0000-4000-8000-000000000001","since":1.3}}}},
+  {"name": "edge 6", "in": {"now":1,"row":"00000004-0000-4000-8000-000000000004","self":{}}, "out": {"result":false,"self":{"changed":{"row":"00000004-0000-4000-8000-000000000004","since":1}}}},
+  {"name": "from the tests 1", "in": {"now":4,"row":null,"self":{"row":"00000001-0000-4000-8000-000000000001","since":2.6}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "SidebarSplitHold.remaining(at:)", "takes": [["self", "SidebarSplitHold"], ["now", "Double"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"now":19.99,"self":{}}, "out": null},
+  {"name": "edge 2", "in": {"now":33,"self":{}}, "out": null}
+]}
+]}

@@ -87,7 +87,7 @@ final class EngineTabGroups {
         }
         let linked = Set(links.values.map(\.group))
         let before = links.mapValues { EngineTabGroup.inside($0, linked: linked, item: item) }
-        let update = EngineTabGroup.update(event, link: link, cards: cards, item: item, hasPage: { page($0) != nil })
+        let update = EngineTabGroup.update(event, link: link, cards: store.cards(for: link.group), item: item, hasPage: { page($0) != nil })
         var after = update.link
         if let name = update.rename {
             store.rename(link.group, to: name)
@@ -152,7 +152,7 @@ final class EngineTabGroups {
         let linked = Set(links.values.map(\.group))
         var edits: [(id: String, edit: EngineTabGroup.Edit, before: EngineTabGroup.Link)] = []
         for (id, before) in links {
-            let (edit, after) = EngineTabGroup.look(before, linked: linked, cards: store.settings.folderCards, item: { store.item($0) },
+            let (edit, after) = EngineTabGroup.look(before, linked: linked, cards: store.cards(for: before.group), item: { store.item($0) },
                                                     hasPage: hasLivePage)
             links[id] = after
             if let edit { edits.append((id, edit, before)) }

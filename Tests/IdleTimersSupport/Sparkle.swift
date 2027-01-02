@@ -29,6 +29,10 @@ public final class SUUpdatePermissionResponse: NSObject {
     public init(automaticUpdateChecks: Bool, sendSystemProfile: Bool) {}
 }
 
+public enum SPUUpdateCheck: Int {
+    case updates, updatesInBackground, updateInformation
+}
+
 @MainActor
 public protocol SPUUpdaterDelegate: AnyObject {
     func feedURLString(for updater: SPUUpdater) -> String?
@@ -36,6 +40,8 @@ public protocol SPUUpdaterDelegate: AnyObject {
                  immediateInstallationBlock: @escaping () -> Void) -> Bool
     func updater(_ updater: SPUUpdater, willInstallUpdate item: SUAppcastItem)
     func updater(_ updater: SPUUpdater, didAbortWithError error: Error)
+    func updaterShouldRelaunchApplication(_ updater: SPUUpdater) -> Bool
+    func updater(_ updater: SPUUpdater, didFinishUpdateCycleFor updateCheck: SPUUpdateCheck, error: Error?)
 }
 
 @MainActor
@@ -68,6 +74,8 @@ public final class SPUUpdater: NSObject {
 
     public init(hostBundle: Bundle, applicationBundle: Bundle, userDriver: SPUUserDriver, delegate: SPUUpdaterDelegate?) {}
     public func start() throws {}
+    public var sessionInProgress = false
     public func checkForUpdates() {}
+    public func checkForUpdatesInBackground() {}
     public func resetUpdateCycleAfterShortDelay() {}
 }

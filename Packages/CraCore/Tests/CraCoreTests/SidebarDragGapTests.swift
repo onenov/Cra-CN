@@ -388,6 +388,14 @@ struct SidebarDragGapTests {
         #expect(Gap.fillWidths(lists: [(width: 312, maxDepth: 1)], indent: 16) == Gap.fillWidths(width: 312, maxDepth: 1, indent: 16))
     }
 
+    /// "Show scroll bars: Always", as macOS does with a plain mouse: five picked tabs fold into one row, the list fits and
+    /// its scroll bar goes, so the rows are 8 pt wider than when the drag began. The stack had no picture that wide.
+    @Test func theFloatingRowIsDrawnWithAndWithoutAScrollBar() {
+        let widths = Gap.fillWidths(lists: [(width: 312, maxDepth: 0)], indent: 16, scroller: 8)
+        #expect(widths == [312, 304, 296, 288, 280])
+        #expect(Gap.fillWidths(lists: [(width: 312, maxDepth: 0)], indent: 16, scroller: 0) == [312, 296, 288])
+    }
+
     /// The row at rest a drop's place is found on (SpaceListView.resolve): each row takes the 1 pt between it and the
     /// next, half each, and nothing else. nil on a card's pad.
     func rowAtRest(_ y: CGFloat, _ frames: [CGRect]) -> Int? {

@@ -117,7 +117,7 @@ struct ShortcutChip: View {
                 .background(shape.fill(Self.color(recording ? ShortcutChipStyle.recordingFill : style.fill)))
                 .overlay(shape.strokeBorder(Self.color(style.edge), lineWidth: 1))
                 .overlay(shape.strokeBorder(Color.settingsAccent.opacity(ShortcutChipStyle.accentEdge(hovering: hovering, recording: recording)), lineWidth: 1))
-                .animation(.easeInOut(duration: ShortcutChipStyle.recordingFade), value: recording)
+                .motion(.easeInOut(duration: ShortcutChipStyle.recordingFade), value: recording)
                 .overlay { if recording, !ReduceMotion.isOn { ShortcutChipRing() } }
                 .contentShape(Rectangle())
         }

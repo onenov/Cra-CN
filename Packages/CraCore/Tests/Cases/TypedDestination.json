@@ -1,0 +1,24 @@
+{"format": 1, "source": "TypedDestination.swift", "functions": [
+{"id": "TypedDestination.of(loadsInSelectedTab:route:focused:group:onHomePage:)", "takes": [["loadsInSelectedTab", "Bool"], ["route", "UUID?"], ["focused", "UUID"], ["group", "UUID?"], ["onHomePage", "Bool"]], "gives": "TypedDestination", "cases": [
+  {"name": "from the tests 1", "in": {"focused":"00000001-0000-4000-8000-000000000001","group":"00000002-0000-4000-8000-000000000002","loadsInSelectedTab":true,"onHomePage":false,"route":null}, "out": {"group":["00000002-0000-4000-8000-000000000002"]}},
+  {"name": "from the tests 2", "in": {"focused":"00000001-0000-4000-8000-000000000001","group":"00000002-0000-4000-8000-000000000002","loadsInSelectedTab":false,"onHomePage":false,"route":"00000001-0000-4000-8000-000000000001"}, "out": {"group":["00000002-0000-4000-8000-000000000002"]}},
+  {"name": "from the tests 3", "in": {"focused":"00000001-0000-4000-8000-000000000001","group":"00000002-0000-4000-8000-000000000002","loadsInSelectedTab":false,"onHomePage":false,"route":"00000003-0000-4000-8000-000000000003"}, "out": {"routed":{"space":"00000003-0000-4000-8000-000000000003"}}},
+  {"name": "edge 1", "in": {"focused":"00000006-0000-4000-8000-000000000006","group":null,"loadsInSelectedTab":true,"onHomePage":false,"route":null}, "out": "selectedTab"},
+  {"name": "edge 2", "in": {"focused":"00000007-0000-4000-8000-000000000007","group":null,"loadsInSelectedTab":true,"onHomePage":true,"route":null}, "out": "selectedTab"},
+  {"name": "edge 3", "in": {"focused":"00000007-0000-4000-8000-000000000007","group":null,"loadsInSelectedTab":false,"onHomePage":true,"route":null}, "out": "newTab"},
+  {"name": "edge 4", "in": {"focused":"00000003-0000-4000-8000-000000000003","group":null,"loadsInSelectedTab":true,"onHomePage":true,"route":"00000005-0000-4000-8000-000000000005"}, "out": {"routed":{"space":"00000005-0000-4000-8000-000000000005"}}},
+  {"name": "from the tests 4", "in": {"focused":"00000001-0000-4000-8000-000000000001","group":null,"loadsInSelectedTab":true,"onHomePage":true,"route":"00000001-0000-4000-8000-000000000001"}, "out": "selectedTab"},
+  {"name": "from the tests 5", "in": {"focused":"00000001-0000-4000-8000-000000000001","group":null,"loadsInSelectedTab":true,"onHomePage":false,"route":"00000002-0000-4000-8000-000000000002"}, "out": "selectedTab"},
+  {"name": "from the tests 6", "in": {"focused":"00000001-0000-4000-8000-000000000001","group":"00000002-0000-4000-8000-000000000002","loadsInSelectedTab":false,"onHomePage":false,"route":null}, "out": {"group":["00000002-0000-4000-8000-000000000002"]}},
+  {"name": "from the tests 7", "in": {"focused":"00000001-0000-4000-8000-000000000001","group":null,"loadsInSelectedTab":false,"onHomePage":false,"route":"00000001-0000-4000-8000-000000000001"}, "out": "newTab"},
+  {"name": "from the tests 8", "in": {"focused":"00000001-0000-4000-8000-000000000001","group":null,"loadsInSelectedTab":false,"onHomePage":false,"route":"00000002-0000-4000-8000-000000000002"}, "out": {"routed":{"space":"00000002-0000-4000-8000-000000000002"}}}
+]},
+{"id": "TypedDestination.space(focused:)", "takes": [["self", "TypedDestination"], ["focused", "UUID"]], "gives": "UUID", "cases": [
+  {"name": "from the tests 1", "in": {"focused":"00000001-0000-4000-8000-000000000001","self":{"group":["00000002-0000-4000-8000-000000000002"]}}, "out": "00000001-0000-4000-8000-000000000001"},
+  {"name": "edge 1", "in": {"focused":"00000004-0000-4000-8000-000000000004","self":"newTab"}, "out": "00000004-0000-4000-8000-000000000004"},
+  {"name": "edge 2", "in": {"focused":"00000007-0000-4000-8000-000000000007","self":{"routed":{"space":"00000002-0000-4000-8000-000000000002"}}}, "out": "00000002-0000-4000-8000-000000000002"},
+  {"name": "edge 3", "in": {"focused":"00000008-0000-4000-8000-000000000008","self":"selectedTab"}, "out": "00000008-0000-4000-8000-000000000008"},
+  {"name": "edge 4", "in": {"focused":"00000003-0000-4000-8000-000000000003","self":"newTab"}, "out": "00000003-0000-4000-8000-000000000003"},
+  {"name": "edge 5", "in": {"focused":"00000007-0000-4000-8000-000000000007","self":"newTab"}, "out": "00000007-0000-4000-8000-000000000007"}
+]}
+]}

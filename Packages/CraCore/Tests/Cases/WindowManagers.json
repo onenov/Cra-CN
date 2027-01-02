@@ -1,0 +1,57 @@
+{"format": 1, "source": "WindowManagers.swift", "functions": [
+{"id": "WindowManagers.browserWindowSubrole(appKit:minimized:)", "takes": [["appKit", "String?"], ["minimized", "Bool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"appKit":null,"minimized":false}, "out": null},
+  {"name": "edge 2", "in": {"appKit":"AXWindow","minimized":true}, "out": "AXStandardWindow"},
+  {"name": "edge 3", "in": {"appKit":"AXSTANDARDWINDOW","minimized":false}, "out": "AXSTANDARDWINDOW"},
+  {"name": "edge 4", "in": {"appKit":"AXStandardWindowAXDialog","minimized":false}, "out": "AXStandardWindowAXDialog"},
+  {"name": "edge 5", "in": {"appKit":"[1,2]","minimized":false}, "out": "[1,2]"},
+  {"name": "edge 6", "in": {"appKit":"æøå É 日本語","minimized":false}, "out": "æøå É 日本語"},
+  {"name": "from the tests 1", "in": {"appKit":"AXDialog","minimized":false}, "out": "AXDialog"},
+  {"name": "from the tests 2", "in": {"appKit":"AXStandardWindow","minimized":false}, "out": "AXStandardWindow"}
+]},
+{"id": "WindowManagers.handles(_:)", "takes": [["window", "WindowManagers.Window"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"window":{"canMove":false,"canResize":true,"role":null,"subrole":"AXWindow"}}, "out": false},
+  {"name": "edge 2", "in": {"window":{"canMove":false,"canResize":true,"role":" AXStandardWindow ","subrole":"what is this?"}}, "out": false},
+  {"name": "edge 3", "in": {"window":{"canMove":false,"canResize":true,"role":null,"subrole":null}}, "out": false},
+  {"name": "edge 4", "in": {"window":{"canMove":false,"canResize":true,"role":"AXWindow","subrole":null}}, "out": false},
+  {"name": "edge 5", "in": {"window":{"canMove":true,"canResize":true,"role":"AXWindow","subrole":"AXStandardWindow"}}, "out": true},
+  {"name": "from the tests 1", "in": {"window":{"canMove":true,"canResize":true,"role":"AXGroup","subrole":null}}, "out": false},
+  {"name": "from the tests 2", "in": {"window":{"canMove":true,"canResize":true,"role":"AXWindow","subrole":"AXDialog"}}, "out": false},
+  {"name": "from the tests 3", "in": {"window":{"canMove":true,"canResize":false,"role":"AXWindow","subrole":"AXStandardWindow"}}, "out": false}
+]},
+{"id": "WindowManagers.keepsOutOfSight(alpha:ignoresMouse:docked:)", "takes": [["alpha", "Double"], ["ignoresMouse", "Bool"], ["docked", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"alpha":2.5,"docked":false,"ignoresMouse":true}, "out": false},
+  {"name": "edge 2", "in": {"alpha":0,"docked":true,"ignoresMouse":true}, "out": false},
+  {"name": "edge 3", "in": {"alpha":0,"docked":false,"ignoresMouse":true}, "out": true},
+  {"name": "from the tests 1", "in": {"alpha":0,"docked":false,"ignoresMouse":false}, "out": false},
+  {"name": "from the tests 2", "in": {"alpha":1,"docked":false,"ignoresMouse":false}, "out": false}
+]},
+{"id": "WindowManagers.settingsSubrole", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "AXDialog"}
+]},
+{"id": "WindowManagers.unseenSubrole", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "AXUnknown"}
+]},
+{"id": "WindowManagers.workspaceHolds(subrole:)", "takes": [["subrole", "String?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"subrole":null}, "out": false},
+  {"name": "from the tests 2", "in": {"subrole":"AXDialog"}, "out": true},
+  {"name": "from the tests 3", "in": {"subrole":"AXUnknown"}, "out": false},
+  {"name": "from the tests 4", "in": {"subrole":"AXFloatingWindow"}, "out": true},
+  {"name": "from the tests 5", "in": {"subrole":"AXStandardWindow"}, "out": true}
+]},
+{"id": "WindowManagers.yabaiSetsOpacity(role:subrole:)", "takes": [["role", "String?"], ["subrole", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"role":"http://localhost:3000","subrole":"*.example.com"}, "out": false},
+  {"name": "edge 2", "in": {"role":"AXWindow","subrole":null}, "out": false},
+  {"name": "edge 3", "in": {"role":null,"subrole":null}, "out": false},
+  {"name": "edge 4", "in": {"role":"AXWindow","subrole":"AXStandardWindow"}, "out": true},
+  {"name": "from the tests 1", "in": {"role":"AXWindow","subrole":"AXDialog"}, "out": true},
+  {"name": "from the tests 2", "in": {"role":"AXWindow","subrole":"AXUnknown"}, "out": false}
+]},
+{"id": "WindowManagers.yabaiTiles(role:subrole:)", "takes": [["role", "String?"], ["subrole", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"role":"yabai floats AXDialog automatically.AXWindow","subrole":"yabai floats AXDalog automatically.AXWindow"}, "out": false},
+  {"name": "edge 2", "in": {"role":"AXWindow","subrole":null}, "out": false},
+  {"name": "edge 3", "in": {"role":null,"subrole":null}, "out": false},
+  {"name": "edge 4", "in": {"role":"AXWindow","subrole":"AXStandardWindow"}, "out": true},
+  {"name": "from the tests 1", "in": {"role":"AXWindow","subrole":"AXDialog"}, "out": false}
+]}
+]}

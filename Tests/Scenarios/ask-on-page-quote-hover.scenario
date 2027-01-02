@@ -1,0 +1,22 @@
+# The pointer on "Find on Page" under a quote of Ask on Page: its arrow moves 4 pt along and the words get darker, as Arc's.
+requires screen
+env CRA_TEST_BACKGROUND=0
+env CRA_TIDY_FAKE_MODEL=1
+budget rss=900 stalls50=40
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "askOnPage": true}
+cra://debug?reduceMotion=off
+# Low on the screen: a dictation app's overlay over its top middle can take the pointer.
+cra://debug?mainFrame=60,440,1200,620
+cra://open?url=${ORIGIN}/ask.html
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?activate=1
+app front
+wait 1
+cra://action/find
+cra://debug?findQuery=How%20do%20reactions%20work%3F
+wait 1
+cra://debug?askQuery=How%20do%20reactions%20work%3F
+until-log cra://debug?askOnPage=asked ask asked: enabled=true canAsk=true messages=1 finished=true quotes=1 .*
+real hover askOnPageFindQuote
+wait 0.5
+reject-log fault:

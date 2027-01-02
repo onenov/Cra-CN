@@ -1,0 +1,17 @@
+# Settings ▸ Tabs & Links ▸ Links to other sites in apps on Stay in the App ("appLinks"): a link out of an installed app's own
+# pages opens in the app's window. web-app-window is the same link with the setting as it comes, which opens it in Cra.
+requires screen
+budget rss=900 stalls50=30
+home
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "appLinks": "stayInApp"}
+cra://open?url=${ORIGIN}/webapp/index.html
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?installApp=
+expect-log installed apps: Fixture App \(Default, launcher in Cra Apps\)
+cra://debug?openApp=Fixture%20App
+expect-log installed apps: opened Fixture App
+wait 4
+cra://debug?clickInApp=%23away
+expect-log app link: 127\.0\.0\.1 from an app of 127\.0\.0\.1 → the app
+expect-log GET /features\.html HTTP

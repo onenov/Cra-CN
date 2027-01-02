@@ -6,6 +6,7 @@
 #   scripts/test-update.sh manual     automatic updates off: "New Cra Version Available"
 #   scripts/test-update.sh idle       also restarts into the update by itself after 20 s
 #                                     without mouse or keyboard input
+#   scripts/test-update.sh newer      0.0.3 comes out while 0.0.2 waits: the click goes straight to 0.0.3
 #   scripts/test-update.sh again      reopen the old version without rebuilding
 #   scripts/test-update.sh stop       quit CraTest and stop the feed server
 # Signing the update uses the "cra" key in the login keychain (see docs/release.md).
@@ -39,8 +40,8 @@ make_copy() {  # make_copy <Cra.app> <out dir> [idle seconds]
 
 case "$MODE" in
   stop) stop; echo "Stopped."; exit 0 ;;
-  auto|manual|idle|again) ;;
-  *) echo "Usage: scripts/test-update.sh [auto|manual|idle|again|stop]" >&2; exit 1 ;;
+  auto|manual|idle|again|newer) ;;
+  *) echo "Usage: scripts/test-update.sh [auto|manual|idle|newer|again|stop]" >&2; exit 1 ;;
 esac
 
 stop
@@ -59,6 +60,18 @@ if [ "$MODE" != again ] || [ ! -d "$DIR/old.app" ]; then
   ditto -c -k --keepParent "$DIR/new/CraTest.app" "$DIR/feed/Cra.zip"
   printf '<h3>Cra 0.0.2</h3><ul><li>A test update served from your Mac.</li><li>Nothing here is real.</li></ul>' > "$DIR/notes.html"
   CRA_UPDATE_URL="http://127.0.0.1:$PORT/Cra.zip" scripts/appcast.sh "$DIR/feed/Cra.zip" "$DIR/new/CraTest.app" "$DIR/notes.html"
+fi
+
+cp "$DIR/feed/appcast.xml" "$DIR/first.xml" 2>/dev/null || true
+if [ "$MODE" = newer ]; then
+  # The same build under a later version, in a feed that takes the first one's place once 0.0.2 is downloaded.
+  rm -rf "$DIR/newer" && ditto "$DIR/new" "$DIR/newer"
+  /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 0.0.3" -c "Set :CFBundleVersion 1002" "$DIR/newer/CraTest.app/Contents/Info.plist"
+  codesign --force --sign - --entitlements resources/Cra.entitlements "$DIR/newer/CraTest.app" 2>/dev/null
+  ditto -c -k --keepParent "$DIR/newer/CraTest.app" "$DIR/feed/Cra-newer.zip"
+  CRA_UPDATE_URL="http://127.0.0.1:$PORT/Cra-newer.zip" scripts/appcast.sh "$DIR/feed/Cra-newer.zip" "$DIR/newer/CraTest.app" "$DIR/notes.html"
+  mv "$DIR/feed/appcast.xml" "$DIR/newer.xml"
+  cp "$DIR/first.xml" "$DIR/feed/appcast.xml"
 fi
 
 # Fresh state each run: the old version, onboarding done, no record of past checks.
@@ -88,3 +101,10 @@ cat <<EOF
   - After the update the sidebar says "Cra Updated!"; Cra ▸ Check for Updates… then says you're up to date.
 Run again with "again" to start over from 0.0.1, and "stop" when you're done.
 EOF
+if [ "$MODE" = newer ]; then
+  echo "Waiting for CraTest to download 0.0.2…"
+  for _ in $(seq 300); do grep -q '"GET /Cra.zip' "$DIR/server.log" && break; sleep 1; done
+  sleep 5
+  cp "$DIR/newer.xml" "$DIR/feed/appcast.xml"
+  echo "0.0.3 is out now. Click \"An update is ready!\": CraTest downloads 0.0.3 in the updater window and restarts into it."
+fi

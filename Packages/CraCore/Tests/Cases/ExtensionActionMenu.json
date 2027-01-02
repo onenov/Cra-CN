@@ -1,0 +1,55 @@
+{"format": 1, "source": "ExtensionActionMenu.swift", "functions": [
+{"id": "ExtensionActionMenu.Row.title", "takes": [["self", "ExtensionActionMenu.Row"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"icon"}, "out": "Icon"},
+  {"name": "edge 2", "in": {"self":{"name":["Icon",true]}}, "out": "Icon"},
+  {"name": "edge 3", "in": {"self":"manage"}, "out": "Manage Extension"},
+  {"name": "edge 4", "in": {"self":"pin"}, "out": "Pin"},
+  {"name": "edge 5", "in": {"self":"unpin"}, "out": "Unpin"},
+  {"name": "edge 6", "in": {"self":"remove"}, "out": "Remove from Cra"},
+  {"name": "edge 7", "in": {"self":"options"}, "out": "Options"},
+  {"name": "edge 8", "in": {"self":"ownItems"}, "out": ""},
+  {"name": "edge 9", "in": {"self":"webPermissions"}, "out": "View Web Permissions"},
+  {"name": "edge 10", "in": {"self":"separator"}, "out": ""},
+  {"name": "edge 11", "in": {"self":"siteAccess"}, "out": ""}
+]},
+{"id": "ExtensionActionMenu.managePage(id:)", "takes": [["id", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"id":" options.html "}, "out": "chrome://extensions/?id= options.html "},
+  {"name": "edge 2", "in": {"id":"chrome://extensions/?id="}, "out": "chrome://extensions/?id=chrome://extensions/?id="},
+  {"name": "edge 3", "in": {"id":"/chrome-extension://"}, "out": "chrome://extensions/?id=/chrome-extension://"},
+  {"name": "edge 4", "in": {"id":"/settings/index.html"}, "out": "chrome://extensions/?id=/settings/index.html"},
+  {"name": "edge 5", "in": {"id":"https://github.comcrabrowser/cra/issues/695"}, "out": "chrome://extensions/?id=https://github.comcrabrowser/cra/issues/695"},
+  {"name": "edge 6", "in": {"id":"null"}, "out": "chrome://extensions/?id=null"}
+]},
+{"id": "ExtensionActionMenu.optionsPage(id:path:)", "takes": [["id", "String"], ["path", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"id":"/settings/index.html%2F","path":"/settings/index.html%2F"}, "out": "chrome-extension:///settings/index.html%2F/settings/index.html%2F"},
+  {"name": "edge 2", "in": {"id":"Https://chromewebstore.google.com/detail/","path":" / "}, "out": "chrome-extension://Https://chromewebstore.google.com/detail// / "},
+  {"name": "edge 3", "in": {"id":"/settings/index.html","path":"/"}, "out": "chrome-extension:///settings/index.html/"},
+  {"name": "edge 4", "in": {"id":"chrome://extensions/?id=","path":"what is"}, "out": "chrome-extension://chrome://extensions/?id=/what is"},
+  {"name": "edge 5", "in": {"id":"chrome://extensions/?id=","path":" View Web Permissions "}, "out": "chrome-extension://chrome://extensions/?id=/ View Web Permissions "},
+  {"name": "edge 6", "in": {"id":"/settings/index.html","path":"tru"}, "out": "chrome-extension:///settings/index.html/tru"}
+]},
+{"id": "ExtensionActionMenu.rows(name:hasOptions:fromWebStore:pinned:)", "takes": [["name", "String"], ["hasOptions", "Bool"], ["fromWebStore", "Bool"], ["pinned", "Bool"]], "gives": "[ExtensionActionMenu.Row]", "cases": [
+  {"name": "from the tests 1", "in": {"fromWebStore":false,"hasOptions":false,"name":"A","pinned":true}, "out": [{"name":["A",false]},"separator","ownItems","siteAccess","remove","unpin","separator","manage","webPermissions","separator","icon"]},
+  {"name": "from the tests 2", "in": {"fromWebStore":true,"hasOptions":true,"name":"iCloud Passwords","pinned":false}, "out": [{"name":["iCloud Passwords",true]},"separator","ownItems","siteAccess","options","remove","pin","separator","manage","webPermissions"]},
+  {"name": "edge 1", "in": {"fromWebStore":false,"hasOptions":true,"name":"REMOVE FROM CRA","pinned":false}, "out": [{"name":["REMOVE FROM CRA",false]},"separator","ownItems","siteAccess","options","remove","pin","separator","manage","webPermissions"]},
+  {"name": "edge 2", "in": {"fromWebStore":true,"hasOptions":true,"name":"1Password","pinned":true}, "out": [{"name":["1Password",true]},"separator","ownItems","siteAccess","options","remove","unpin","separator","manage","webPermissions","separator","icon"]},
+  {"name": "edge 3", "in": {"fromWebStore":false,"hasOptions":false,"name":"1Password","pinned":true}, "out": [{"name":["1Password",false]},"separator","ownItems","siteAccess","remove","unpin","separator","manage","webPermissions","separator","icon"]},
+  {"name": "edge 4", "in": {"fromWebStore":true,"hasOptions":true,"name":"CHROME://EXTENSIONS/?ID=","pinned":true}, "out": [{"name":["CHROME://EXTENSIONS/?ID=",true]},"separator","ownItems","siteAccess","options","remove","unpin","separator","manage","webPermissions","separator","icon"]}
+]},
+{"id": "ExtensionActionMenu.webPermissionsPage(id:)", "takes": [["id", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"id":"Opt"}, "out": "chrome://settings/content/siteDetails?site=chrome-extension%3A%2F%2FOpt%2F"},
+  {"name": "edge 2", "in": {"id":"%2f"}, "out": "chrome://settings/content/siteDetails?site=chrome-extension%3A%2F%2F%2f%2F"},
+  {"name": "edge 3", "in": {"id":"MANAGE EXTENSION"}, "out": "chrome://settings/content/siteDetails?site=chrome-extension%3A%2F%2FMANAGE EXTENSION%2F"},
+  {"name": "edge 4", "in": {"id":"Remove from cra"}, "out": "chrome://settings/content/siteDetails?site=chrome-extension%3A%2F%2FRemove from cra%2F"},
+  {"name": "edge 5", "in": {"id":"chrome-extension://.chrome://settings/content/siteDetails?site=chrome-extension%3A%2F%2F"}, "out": "chrome://settings/content/siteDetails?site=chrome-extension%3A%2F%2Fchrome-extension://.chrome://settings/content/siteDetails?site=chrome-extension%3A%2F%2F%2F"},
+  {"name": "edge 6", "in": {"id":"  spaced  out "}, "out": "chrome://settings/content/siteDetails?site=chrome-extension%3A%2F%2F  spaced  out %2F"}
+]},
+{"id": "ExtensionActionMenu.webStorePage(id:)", "takes": [["id", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"id":"%2F"}, "out": "https://chromewebstore.google.com/detail/%2F"},
+  {"name": "edge 2", "in": {"id":"||ads.example.com^"}, "out": "https://chromewebstore.google.com/detail/||ads.example.com^"},
+  {"name": "edge 3", "in": {"id":"options.html"}, "out": "https://chromewebstore.google.com/detail/options.html"},
+  {"name": "edge 4", "in": {"id":""}, "out": "https://chromewebstore.google.com/detail/"},
+  {"name": "edge 5", "in": {"id":"chro"}, "out": "https://chromewebstore.google.com/detail/chro"},
+  {"name": "edge 6", "in": {"id":" View Web Permissions "}, "out": "https://chromewebstore.google.com/detail/ View Web Permissions "}
+]}
+]}

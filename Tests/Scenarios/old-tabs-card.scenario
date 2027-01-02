@@ -2,6 +2,7 @@
 # the Default profile, its Archive tabs after at Never and its Ask to clean up tabs seeded at Once a week, as a profile
 # starts at Never and shows no card (CleanUpTabsAsk.standard); each Space has Today tabs last looked at weeks ago; Night
 # is dark.
+# A card comes a moment after its Space does, so each first look at one asks again until it is there (until-log).
 # The card counts only the Space a window shows, from 10 tabs; Not Now and the ✕ hide it in that Space in every window,
 # and the card that comes back after one adds Don't Ask Again, which sets Ask to clean up tabs to Never. Clean Up Once
 # archives the tabs it counted; Clean Up Daily archives them and sets Archive tabs after to 24 hours, where the card no
@@ -43,8 +44,7 @@ cra://debug?sidebarWidth=328
 cra://action/newWindow
 wait 1
 cra://debug?focusSpace=Home&window=1
-cra://debug?oldTabsCard=home-second&window=1
-expect-log old tabs card home-second: 12 tabs, dontAskAgain=no, icons=12\+0, text=whole, buttons=side, links=side in Home; ask onceAWeek, archive never$
+until-log cra://debug?oldTabsCard=home-second&window=1 old tabs card home-second: 12 tabs, dontAskAgain=no, icons=12\+0, text=whole, buttons=side, links=side in Home; ask onceAWeek, archive never$
 cra://debug?oldTabsCardPress=close&window=1
 expect-log old tabs card: notNow, 0 tabs archived$
 cra://debug?oldTabsCard=home-hidden&window=0
@@ -63,8 +63,7 @@ expect-log old tabs card few: none in Few;
 # and drew a black glyph black on the dark card (the window batch of 2026-12-20): "9 as their rows, 0 light".
 # All 10 icons fit the row of a 328 pt sidebar, 10 × 21 − 5 = 205 pt of it, so every one of them is held against its row.
 cra://debug?focusSpace=Night&window=0
-cra://debug?oldTabsCard=night&window=0
-expect-log old tabs card night: 10 tabs, dontAskAgain=no, icons=10\+0, text=whole, buttons=side, links=side in Night; ask onceAWeek, archive never$
+until-log cra://debug?oldTabsCard=night&window=0 old tabs card night: 10 tabs, dontAskAgain=no, icons=10\+0, text=whole, buttons=side, links=side in Night; ask onceAWeek, archive never$
 cra://debug?oldTabsCardIcons=night-squares&window=0
 expect-log old tabs card icons night-squares: dark, 10 shown, 10 as their rows, 0 light$
 cra://debug?tabIcon=symbol:star.fill&tab=E0000000-0000-0000-0000-000000060001
@@ -75,8 +74,7 @@ expect-log old tabs card icons night-glyph: dark, 10 shown, 10 as their rows, 1 
 
 # Work: its Not Now was weeks ago, so the card is back with Don't Ask Again, which sets the profile's row to Never.
 cra://debug?focusSpace=Work&window=0
-cra://debug?oldTabsCard=work&window=0
-expect-log old tabs card work: 11 tabs, dontAskAgain=yes, icons=11\+0, text=whole, buttons=side, links=side in Work; ask onceAWeek, archive never$
+until-log cra://debug?oldTabsCard=work&window=0 old tabs card work: 11 tabs, dontAskAgain=yes, icons=11\+0, text=whole, buttons=side, links=side in Work; ask onceAWeek, archive never$
 # Two links on a card that came back: side by side they ask for 169 pt of the card's 148 at 164 pt, so they stack too.
 cra://debug?sidebarWidth=164
 cra://debug?oldTabsCard=work-narrow&window=0
@@ -96,8 +94,7 @@ cra://debug?oldTabsCard=work-never&window=0
 expect-log old tabs card work-never: none in Work; ask never, archive never$
 # The row back at Once a week brings it again; Not Now hides it for the week.
 cra://debug?askToCleanUpTabs=onceAWeek
-cra://debug?oldTabsCard=work-again&window=0
-expect-log old tabs card work-again: 11 tabs, dontAskAgain=yes, .* in Work; ask onceAWeek
+until-log cra://debug?oldTabsCard=work-again&window=0 old tabs card work-again: 11 tabs, dontAskAgain=yes, .* in Work; ask onceAWeek
 cra://debug?oldTabsCardPress=notNow&window=0
 expect-log old tabs card: notNow, 0 tabs archived$
 cra://debug?oldTabsCard=work-hidden&window=0
@@ -105,8 +102,7 @@ expect-log old tabs card work-hidden: none in Work;
 
 # Side: Clean Up Once archives its 10 tabs and changes no setting.
 cra://debug?focusSpace=Side&window=0
-cra://debug?oldTabsCard=side&window=0
-expect-log old tabs card side: 10 tabs, dontAskAgain=no, .* in Side;
+until-log cra://debug?oldTabsCard=side&window=0 old tabs card side: 10 tabs, dontAskAgain=no, .* in Side;
 cra://debug?oldTabsCardPress=cleanUpOnce&window=0
 expect-log old tabs card: cleanUpOnce, 10 tabs archived$
 cra://debug?oldTabsCard=side-clean&window=0
@@ -114,8 +110,7 @@ expect-log old tabs card side-clean: none in Side; ask onceAWeek, archive never$
 
 # More: Clean Up Daily archives its 10 tabs and sets Archive tabs after to 24 hours, where the card does not show.
 cra://debug?focusSpace=More&window=0
-cra://debug?oldTabsCard=more&window=0
-expect-log old tabs card more: 10 tabs, dontAskAgain=no, .* in More;
+until-log cra://debug?oldTabsCard=more&window=0 old tabs card more: 10 tabs, dontAskAgain=no, .* in More;
 cra://debug?oldTabsCardPress=cleanUpDaily&window=0
 expect-log old tabs card: cleanUpDaily, 10 tabs archived$
 cra://debug?oldTabsCard=more-daily&window=0

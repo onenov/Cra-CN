@@ -1,0 +1,29 @@
+{"format": 1, "source": "SidebarCreationMenuLayout.swift", "functions": [
+{"id": "SidebarCreationMenuLayout.arrowMargin", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 18}
+]},
+{"id": "SidebarCreationMenuLayout.buttonCentre", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 194}
+]},
+{"id": "SidebarCreationMenuLayout.place(button:size:window:screen:)", "takes": [["button", "CGRect"], ["size", "CGSize"], ["window", "CGRect"], ["screen", "CGRect"]], "gives": "SidebarCreationMenuLayout.Placement", "cases": [
+  {"name": "edge 1", "in": {"button":{"height":1.75,"width":0,"x":0,"y":10},"screen":{"height":100,"width":1066,"x":7.769,"y":7.779},"size":{"height":10,"width":20},"window":{"height":500,"width":11,"x":14,"y":3}}, "out": {"arrowX":18,"frame":{"height":10,"width":20,"x":20,"y":21.75}}},
+  {"name": "edge 2", "in": {"button":{"height":99,"width":42.022,"x":79.99,"y":233.046},"screen":{"height":799.99,"width":0.666667,"x":450,"y":-1},"size":{"height":79.99,"width":200},"window":{"height":75.118,"width":79.99,"x":-800,"y":80.99}}, "out": {"arrowX":18,"frame":{"height":79.99,"width":200,"x":454,"y":342.046}}},
+  {"name": "edge 3", "in": {"button":{"height":0,"width":0,"x":801,"y":801},"screen":{"height":100,"width":1066,"x":7.769,"y":7.779},"size":{"height":0,"width":0},"window":{"height":6,"width":2.5,"x":5,"y":801}}, "out": {"arrowX":18,"frame":{"height":0,"width":0,"x":11.769,"y":103.779}}},
+  {"name": "edge 4", "in": {"button":{"height":24,"width":0.487,"x":801,"y":801},"screen":{"height":12,"width":194,"x":945,"y":-805},"size":{"height":64,"width":801},"window":{"height":255,"width":945,"x":9,"y":805}}, "out": {"arrowX":18,"frame":{"height":64,"width":801,"x":949,"y":-861}}},
+  {"name": "edge 5", "in": {"button":{"height":1199,"width":6,"x":-136,"y":9},"screen":{"height":5,"width":9999,"x":1200,"y":16.906},"size":{"height":5,"width":1198},"window":{"height":6,"width":136,"x":-32,"y":863.74}}, "out": {"arrowX":18,"frame":{"height":5,"width":1198,"x":1204,"y":12.905999999999999}}},
+  {"name": "edge 6", "in": {"button":{"height":194,"width":266,"x":266,"y":156.113},"screen":{"height":267,"width":9,"x":286,"y":-60},"size":{"height":0,"width":0.01},"window":{"height":32,"width":100.01,"x":10,"y":1234.5}}, "out": {"arrowX":18,"frame":{"height":0,"width":0.01,"x":290,"y":203}}},
+  {"name": "from the tests 1", "in": {"button":{"height":28,"width":28,"x":0,"y":80},"screen":{"height":944,"width":1512,"x":0,"y":0},"size":{"height":296,"width":210},"window":{"height":800,"width":900,"x":-150,"y":60}}, "out": {"arrowX":18,"frame":{"height":296,"width":210,"x":4,"y":118}}}
+]},
+{"id": "SidebarCreationMenuLayout.screenInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "SidebarCreationMenuLayout.tailOffset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 3.5}
+]},
+{"id": "SidebarCreationMenuLayout.tipGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "SidebarCreationMenuLayout.windowInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]}
+]}

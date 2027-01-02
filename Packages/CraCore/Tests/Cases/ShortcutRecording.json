@@ -1,0 +1,18 @@
+{"format": 1, "source": "ShortcutRecording.swift", "functions": [
+{"id": "ShortcutConflicts.conflict(of:shortcuts:)", "takes": [["self", "ShortcutConflicts"], ["id", "String"], ["shortcuts", "[KeyChord]"]], "gives": "(shortcut: KeyChord, name: String)?", "cases": [
+  {"name": "edge 1", "in": {"id":"%2F%zzCapture Full Page","self":{"actions":[{"id":"ÆØÅ É 日本語","name":"afull","shortcuts":[]},{"id":"github.com/a/bnone","name":"*.example.com","shortcuts":[{"key":"\t","modifiers":262144},{"key":"3space2","modifiers":1}]},{"id":"æøå É 日本語","name":"NONE","shortcuts":[]},{"id":"<b class=\"x\">&amp;</b>","name":"afullnone","shortcuts":[{"key":"1","modifiers":262144}]}]},"shortcuts":[{"key":"<b class=\"x\">&amp;</b>","modifiers":1179648},{"key":"\u001b","modifiers":131072}]}, "out": null},
+  {"name": "edge 2", "in": {"id":"fullgithub.com/a/b","self":{"actions":[]},"shortcuts":[{"key":"../","modifiers":65}]}, "out": null},
+  {"name": "edge 3", "in": {"id":"ahttps://github.com/crabrowser/cra/issues/2156","self":{"actions":[{"id":"2","name":"2","shortcuts":[]}]},"shortcuts":[{"key":"a/Bookmarks","modifiers":30},{"key":"q","modifiers":15}]}, "out": null},
+  {"name": "edge 4", "in": {"id":"HTTPS://WWW.EXAMPLE.COM/PATH/PAGE.HTML?Q=1&B=TWO#PART","self":{"actions":[{"id":"aa","name":"Https://user:pw@example.com:8443/a%20b","shortcuts":[{"key":"https://example.com/","modifiers":2},{"key":"2","modifiers":393216}]},{"id":"a","name":"a","shortcuts":[{"key":"4","modifiers":1}]},{"id":"3-none","name":"  spaced  out ","shortcuts":[]},{"id":"Https://user:pw@example.com:8443/a%20b","name":"split-A","shortcuts":[]}]},"shortcuts":[{"key":"2","modifiers":393216},{"key":"\"a,b;c","modifiers":1179648},{"key":" ","modifiers":1048576}]}, "out": {"name":"Https://user:pw@example.com:8443/a%20b","shortcut":{"key":"2","modifiers":393216}}},
+  {"name": "edge 5", "in": {"id":"split","self":{"actions":[]},"shortcuts":[{"key":"https://github.com/crabrowser/cra/issues/2156","modifiers":131072}]}, "out": null},
+  {"name": "edge 6", "in": {"id":"⌃2 Add Split View","self":{"actions":[{"id":"0","name":"#ff8800","shortcuts":[{"key":"1","modifiers":262144}]},{"id":" *.example.com ","name":"split","shortcuts":[]},{"id":"nonefull","name":"about:blank","shortcuts":[]}]},"shortcuts":[{"key":"3","modifiers":3},{"key":"a","modifiers":1048576}]}, "out": null},
+  {"name": "edge 7", "in": {"id":"none.space2","self":{"actions":[]},"shortcuts":[{"key":"nonea","modifiers":100},{"key":" ","modifiers":100},{"key":"a\nb\tc","modifiers":2}]}, "out": null},
+  {"name": "edge 8", "in": {"id":"1","self":{"actions":[{"id":"-1space2","name":"<b class=\"x\">&amp;</b>","shortcuts":[{"key":"<b class=\"x\">&amp;</b>","modifiers":10000}]},{"id":"-1space2","name":"<b class=\"x\">&amp;</b>","shortcuts":[{"key":"space2","modifiers":83}]}]},"shortcuts":[{"key":" ","modifiers":83},{"key":"\b","modifiers":0}]}, "out": null},
+  {"name": "edge 9", "in": {"id":"A","self":{"actions":[{"id":"fullsplit","name":"fullsplit","shortcuts":[]}]},"shortcuts":[{"key":"\\","modifiers":262144}]}, "out": null}
+]},
+{"id": "ShortcutRecording.hold(_:)", "takes": [["self", "ShortcutRecording"], ["modifiers", "UInt"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"modifiers":65536,"self":{"action":"copyURL","held":null}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"modifiers":1048576,"self":{"action":"copyURL","held":null}}, "out": {"self":{"changed":{"held":["⌘"]}}}},
+  {"name": "from the tests 3", "in": {"modifiers":1310720,"self":{"action":"copyURL","held":["⌘"]}}, "out": {"self":{"changed":{"held":["⌃","⌘"]}}}}
+]}
+]}

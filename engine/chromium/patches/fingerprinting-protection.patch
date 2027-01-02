@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_content_browser_client.cc
-index fede000..9dc685b 100644
+index 699b3d4..e514fbf 100644
 --- a/chrome/browser/chrome_content_browser_client.cc
 +++ b/chrome/browser/chrome_content_browser_client.cc
 @@ -12,6 +12,7 @@
@@ -19,27 +19,53 @@ index fede000..9dc685b 100644
  #include "base/feature_list.h"
  #include "base/files/file_path.h"
  #include "base/functional/bind.h"
-@@ -4925,6 +4928,24 @@ void ChromeContentBrowserClient::OverrideWebPreferences(
+@@ -3422,6 +3425,32 @@ bool ChromeContentBrowserClient::IsPinchToZoomAllowed(
+   return true;
+ }
+ 
++namespace {
++
++// Cra: fingerprinting protection (Settings > Privacy), a pref Cra registers on
++// every profile; 0 when off. The seed is new each launch and differs per
++// profile, so a site can't match this profile's canvas, audio and so on to
++// another profile's or to an earlier launch; the top-level site is mixed in
++// where it's used.
++uint64_t CraFingerprintingSeed(Profile* profile) {
++  const PrefService::Preference* pref =
++      profile->GetPrefs()->FindPreference("cra.fingerprinting_protection");
++  if (!pref || !pref->GetValue()->is_bool() || !pref->GetValue()->GetBool()) {
++    return 0;
++  }
++  static const uint64_t launch_secret = base::RandUint64();
++  std::ostringstream id;
++  id << profile->GetPath().AsUTF8Unsafe();
++  if (profile->IsOffTheRecord()) {
++    id << "/" << profile->GetOTRProfileID();
++  }
++  const uint64_t seed =
++      base::HashInts64(launch_secret, base::FastHash(id.str()));
++  return seed ? seed : 1;
++}
++
++}  // namespace
++
+ void ChromeContentBrowserClient::UpdateRendererPreferencesForWorker(
+     content::BrowserContext* browser_context,
+     blink::RendererPreferences* out_prefs) {
+@@ -3434,6 +3463,7 @@ void ChromeContentBrowserClient::UpdateRendererPreferencesForWorker(
+     return;
+   }
+   renderer_preferences_util::UpdateFromSystemSettings(out_prefs, profile);
++  out_prefs->cra_fingerprinting_key = CraFingerprintingSeed(profile);
+ }
+ 
+ content::AllowServiceWorkerResult
+@@ -4920,6 +4950,9 @@ void ChromeContentBrowserClient::OverrideWebPreferences(
      web_prefs->strict_mixed_content_checking = true;
    }
  
-+  // Cra: fingerprinting protection (Settings > Privacy), a pref Cra registers
-+  // on every profile. The seed is new each launch and differs per profile, so
-+  // a site can't match this profile's canvas, audio and so on to another
-+  // profile's or to an earlier launch; Blink mixes in the top-level site.
-+  if (const PrefService::Preference* pref =
-+          prefs->FindPreference("cra.fingerprinting_protection");
-+      pref && pref->GetValue()->is_bool() && pref->GetValue()->GetBool()) {
-+    static const uint64_t launch_secret = base::RandUint64();
-+    std::ostringstream id;
-+    id << profile->GetPath().AsUTF8Unsafe();
-+    if (profile->IsOffTheRecord()) {
-+      id << "/" << profile->GetOTRProfileID();
-+    }
-+    const uint64_t seed =
-+        base::HashInts64(launch_secret, base::FastHash(id.str()));
-+    web_prefs->cra_fingerprinting_seed = seed ? seed : 1;
-+  }
++  // Cra: fingerprinting protection. Blink mixes in the top-level site.
++  web_prefs->cra_fingerprinting_seed = CraFingerprintingSeed(profile);
 +
    web_prefs->data_saver_enabled = IsDataSaverEnabled(profile);
    web_prefs->battery_saver_enabled = battery::IsBatterySaverEnabled();
@@ -57,6 +83,68 @@ index 27243c7..0b55000 100644
  };
  
  }  // namespace
+diff --git a/content/browser/service_worker/embedded_worker_instance.cc b/content/browser/service_worker/embedded_worker_instance.cc
+index 721bf7f..b3ed4fd 100644
+--- a/content/browser/service_worker/embedded_worker_instance.cc
++++ b/content/browser/service_worker/embedded_worker_instance.cc
+@@ -56,6 +56,7 @@
+ #include "net/cookies/site_for_cookies.h"
+ #include "services/metrics/public/cpp/ukm_source_id.h"
+ #include "services/network/public/mojom/client_security_state.mojom.h"
++#include "third_party/blink/public/common/fingerprinting_protection/cra_noise.h"
+ #include "third_party/blink/public/common/features.h"
+ #include "third_party/blink/public/common/service_worker/embedded_worker_status.h"
+ #include "third_party/blink/public/mojom/loader/url_loader_factory_bundle.mojom.h"
+@@ -411,6 +412,12 @@ void EmbeddedWorkerInstance::Start(
+   params->renderer_preferences = blink::RendererPreferences();
+   UpdateRendererPreferencesForWorkerHelper(
+       context_->wrapper()->browser_context(), &params->renderer_preferences);
++  // Cra: fingerprinting protection, the same key as the pages of the worker's
++  // top-level site.
++  params->renderer_preferences.cra_fingerprinting_key =
++      blink::cra_noise::KeyForSite(
++          params->renderer_preferences.cra_fingerprinting_key,
++          params->storage_key.top_level_site().GetURL().host());
+ 
+   {
+     // Create a RendererPreferenceWatcher to observe updates in the preferences.
+diff --git a/content/browser/worker_host/shared_worker_host.cc b/content/browser/worker_host/shared_worker_host.cc
+index bff93b8..1ee4d9e 100644
+--- a/content/browser/worker_host/shared_worker_host.cc
++++ b/content/browser/worker_host/shared_worker_host.cc
+@@ -63,6 +63,7 @@
+ #include "third_party/blink/public/common/features.h"
+ #include "third_party/blink/public/common/loader/url_loader_factory_bundle.h"
+ #include "third_party/blink/public/common/messaging/message_port_channel.h"
++#include "third_party/blink/public/common/fingerprinting_protection/cra_noise.h"
+ #include "third_party/blink/public/common/renderer_preferences/renderer_preferences.h"
+ #include "third_party/blink/public/mojom/devtools/console_message.mojom.h"
+ #include "third_party/blink/public/mojom/renderer_preference_watcher.mojom.h"
+@@ -376,6 +377,11 @@ void SharedWorkerHost::Start(
+   auto renderer_preferences = blink::RendererPreferences();
+   UpdateRendererPreferencesForWorkerHelper(
+       GetProcessHost()->GetBrowserContext(), &renderer_preferences);
++  // Cra: fingerprinting protection, the same key as the pages of the worker's
++  // top-level site.
++  renderer_preferences.cra_fingerprinting_key = blink::cra_noise::KeyForSite(
++      renderer_preferences.cra_fingerprinting_key,
++      GetWorkerStorageKey().top_level_site().GetURL().host());
+ 
+   // Create a RendererPreferenceWatcher to observe updates in the preferences.
+   mojo::PendingRemote<blink::mojom::RendererPreferenceWatcher> watcher_remote;
+diff --git a/third_party/blink/common/renderer_preferences/renderer_preferences_mojom_traits.cc b/third_party/blink/common/renderer_preferences/renderer_preferences_mojom_traits.cc
+index 63d141c..54911d5 100644
+--- a/third_party/blink/common/renderer_preferences/renderer_preferences_mojom_traits.cc
++++ b/third_party/blink/common/renderer_preferences/renderer_preferences_mojom_traits.cc
+@@ -77,6 +77,8 @@ bool StructTraits<blink::mojom::RendererPreferencesDataView,
+   if (!data.ReadAcceptLanguages(&out->accept_languages))
+     return false;
+ 
++  out->cra_fingerprinting_key = data.cra_fingerprinting_key();
++
+   out->send_subresource_notification = data.send_subresource_notification();
+ 
+ #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 diff --git a/third_party/blink/common/web_preferences/web_preferences_mojom_traits.cc b/third_party/blink/common/web_preferences/web_preferences_mojom_traits.cc
 index 180ee8b..78252e8 100644
 --- a/third_party/blink/common/web_preferences/web_preferences_mojom_traits.cc
@@ -69,6 +157,115 @@ index 180ee8b..78252e8 100644
    out->strict_mixed_content_checking = data.strict_mixed_content_checking();
    out->allow_geolocation_on_insecure_origins =
        data.allow_geolocation_on_insecure_origins();
+diff --git a/third_party/blink/public/common/BUILD.gn b/third_party/blink/public/common/BUILD.gn
+index 5fa29cb..cd5c2b0 100644
+--- a/third_party/blink/public/common/BUILD.gn
++++ b/third_party/blink/public/common/BUILD.gn
+@@ -150,6 +150,7 @@ source_set("headers") {
+     "fenced_frame/redacted_fenced_frame_config_mojom_traits.h",
+     "fetch/fetch_api_request_headers_map.h",
+     "fetch/fetch_api_request_headers_mojom_traits.h",
++    "fingerprinting_protection/cra_noise.h",
+     "fingerprinting_protection/noise_token.h",
+     "fingerprinting_protection/noise_token_mojom_traits.h",
+     "frame/delegated_capability_request_token.h",
+diff --git a/third_party/blink/public/common/fingerprinting_protection/cra_noise.h b/third_party/blink/public/common/fingerprinting_protection/cra_noise.h
+new file mode 100644
+index 0000000..acb9ac2
+--- /dev/null
++++ b/third_party/blink/public/common/fingerprinting_protection/cra_noise.h
+@@ -0,0 +1,60 @@
++// Copyright 2026 The Cra Authors
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++#ifndef THIRD_PARTY_BLINK_PUBLIC_COMMON_FINGERPRINTING_PROTECTION_CRA_NOISE_H_
++#define THIRD_PARTY_BLINK_PUBLIC_COMMON_FINGERPRINTING_PROTECTION_CRA_NOISE_H_
++
++#include <algorithm>
++#include <cstdint>
++#include <string_view>
++
++// The arithmetic of Cra's fingerprinting protection, with nothing of
++// Chromium's in it: Tests/test_fingerprinting_noise.py compiles it on its own.
++namespace blink::cra_noise {
++
++inline constexpr uint64_t kFnvOffset = 0xcbf29ce484222325ull;
++inline constexpr uint64_t kFnvPrime = 0x00000100000001b3ull;
++
++// The key for a top-level site (its registrable domain, or the host for IP
++// addresses and localhost) under a profile's seed. 0 only when |seed| is 0.
++inline uint64_t KeyForSite(uint64_t seed, std::string_view site) {
++  if (!seed) {
++    return 0;
++  }
++  uint64_t hash = (kFnvOffset ^ seed) * kFnvPrime;
++  for (char c : site) {
++    hash ^= static_cast<uint8_t>(c);
++    hash *= kFnvPrime;
++  }
++  return hash ? hash : 1;
++}
++
++inline uint64_t Mix(uint64_t h) {
++  h = (h ^ (h >> 30)) * 0xbf58476d1ce4e5b9ull;
++  h = (h ^ (h >> 27)) * 0x94d049bb133111ebull;
++  return h ^ (h >> 31);
++}
++
++// What a colour channel reads back as. The 256 levels fall into groups of four
++// neighbours, and each group reads back as one of its own members; the key
++// picks where the groups start and which member. So a level moves by three at
++// most and only the key and the level count: a pixel reads back the same alone
++// or in a whole canvas, there is no second answer to average with (#3227), and
++// a level that was read, drawn and read again stays put. 0 and 255 stay exact.
++inline uint8_t NoisedLevel(uint64_t key, uint8_t level) {
++  if (!key || level == 0 || level == 255) {
++    return level;
++  }
++  const int shift = static_cast<int>(Mix(key) & 3);
++  const int group = (level + shift) / 4;
++  const int first = std::max(group * 4 - shift, 1);
++  const int last = std::min(group * 4 - shift + 3, 254);
++  const uint64_t pick = Mix(key ^ ((group + 1) * 0x9e3779b97f4a7c15ull));
++  return static_cast<uint8_t>(first +
++                              pick % static_cast<uint64_t>(last - first + 1));
++}
++
++}  // namespace blink::cra_noise
++
++#endif  // THIRD_PARTY_BLINK_PUBLIC_COMMON_FINGERPRINTING_PROTECTION_CRA_NOISE_H_
+diff --git a/third_party/blink/public/common/renderer_preferences/renderer_preferences.h b/third_party/blink/public/common/renderer_preferences/renderer_preferences.h
+index 0fdf802..20ba7e5 100644
+--- a/third_party/blink/public/common/renderer_preferences/renderer_preferences.h
++++ b/third_party/blink/public/common/renderer_preferences/renderer_preferences.h
+@@ -67,6 +67,10 @@ struct BLINK_COMMON_EXPORT RendererPreferences {
+   std::vector<std::string> webrtc_local_ips_allowed_urls;
+   UserAgentOverride user_agent_override;
+   std::string accept_languages;
++  // Cra: fingerprinting protection for shared and service workers, which have
++  // no WebPreferences. The profile's seed, which the worker's host mixes with
++  // the worker's top-level site; 0 when off.
++  uint64_t cra_fingerprinting_key{0};
+   bool send_subresource_notification{false};
+ #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+   std::string system_font_family_name;
+diff --git a/third_party/blink/public/common/renderer_preferences/renderer_preferences_mojom_traits.h b/third_party/blink/public/common/renderer_preferences/renderer_preferences_mojom_traits.h
+index 3851a3a..d964a5e 100644
+--- a/third_party/blink/public/common/renderer_preferences/renderer_preferences_mojom_traits.h
++++ b/third_party/blink/public/common/renderer_preferences/renderer_preferences_mojom_traits.h
+@@ -178,6 +178,11 @@ struct BLINK_COMMON_EXPORT
+     return data.accept_languages;
+   }
+ 
++  static uint64_t cra_fingerprinting_key(
++      const ::blink::RendererPreferences& data) {
++    return data.cra_fingerprinting_key;
++  }
++
+   static const bool& send_subresource_notification(
+       const ::blink::RendererPreferences& data) {
+     return data.send_subresource_notification;
 diff --git a/third_party/blink/public/common/web_preferences/web_preferences.h b/third_party/blink/public/common/web_preferences/web_preferences.h
 index 30380b7..af7cffc 100644
 --- a/third_party/blink/public/common/web_preferences/web_preferences.h
@@ -99,6 +296,21 @@ index ee4484a..7ae97c8 100644
    static bool strict_mixed_content_checking(
        const blink::web_pref::WebPreferences& r) {
      return r.strict_mixed_content_checking;
+diff --git a/third_party/blink/public/mojom/renderer_preferences.mojom b/third_party/blink/public/mojom/renderer_preferences.mojom
+index 88f561e..f137fd7 100644
+--- a/third_party/blink/public/mojom/renderer_preferences.mojom
++++ b/third_party/blink/public/mojom/renderer_preferences.mojom
+@@ -125,6 +125,10 @@ struct RendererPreferences {
+   // The accept-languages of the browser, comma-separated.
+   string accept_languages;
+ 
++  // Cra: fingerprinting protection key of a shared or service worker, 0 when
++  // off.
++  uint64 cra_fingerprinting_key = 0;
++
+   // Whether renderers need to send SubresourceResponseStarted IPC to
+   // the browser. Renderers send the IPC if user has allowed any certificate or
+   // HTTP
 diff --git a/third_party/blink/public/mojom/webpreferences/web_preferences.mojom b/third_party/blink/public/mojom/webpreferences/web_preferences.mojom
 index 505832d..717f717 100644
 --- a/third_party/blink/public/mojom/webpreferences/web_preferences.mojom
@@ -127,23 +339,22 @@ index 799b6b7..6acede8 100644
    "noise_helper.cc",
 diff --git a/third_party/blink/renderer/core/canvas_interventions/cra_fingerprinting.cc b/third_party/blink/renderer/core/canvas_interventions/cra_fingerprinting.cc
 new file mode 100644
-index 0000000..b167589
+index 0000000..8e04985
 --- /dev/null
 +++ b/third_party/blink/renderer/core/canvas_interventions/cra_fingerprinting.cc
-@@ -0,0 +1,183 @@
+@@ -0,0 +1,190 @@
 +// Copyright 2026 The Cra Authors
 +// Use of this source code is governed by a BSD-style license that can be
 +// found in the LICENSE file.
 +
 +#include "third_party/blink/renderer/core/canvas_interventions/cra_fingerprinting.h"
 +
++#include <array>
 +#include <bit>
 +#include <cmath>
 +
 +#include "base/compiler_specific.h"
-+#include "third_party/blink/public/common/fingerprinting_protection/noise_token.h"
-+#include "third_party/blink/renderer/core/canvas_interventions/noise_hash.h"
-+#include "third_party/blink/renderer/core/canvas_interventions/noise_helper.h"
++#include "third_party/blink/public/common/fingerprinting_protection/cra_noise.h"
 +#include "third_party/blink/renderer/core/execution_context/execution_context.h"
 +#include "third_party/blink/renderer/core/execution_context/security_context.h"
 +#include "third_party/blink/renderer/core/frame/frame.h"
@@ -162,12 +373,7 @@ index 0000000..b167589
 +
 +namespace {
 +
-+constexpr uint64_t kFnvOffset = 0xcbf29ce484222325ull;
-+constexpr uint64_t kFnvPrime = 0x00000100000001b3ull;
-+
-+// The seed hashed with the top-level site (its registrable domain, or the host
-+// for IP addresses and localhost).
-+uint64_t KeyForSite(uint64_t seed, const SecurityOrigin* top) {
++uint64_t KeyForTop(uint64_t seed, const SecurityOrigin* top) {
 +  if (!seed || !top) {
 +    return 0;
 +  }
@@ -176,12 +382,7 @@ index 0000000..b167589
 +  if (site.empty()) {
 +    site = top->Host();
 +  }
-+  uint64_t hash = (kFnvOffset ^ seed) * kFnvPrime;
-+  for (char c : site.Utf8()) {
-+    hash ^= static_cast<uint8_t>(c);
-+    hash *= kFnvPrime;
-+  }
-+  return hash ? hash : 1;
++  return cra_noise::KeyForSite(seed, site.Utf8());
 +}
 +
 +}  // namespace
@@ -205,7 +406,7 @@ index 0000000..b167589
 +    }
 +    const SecurityContext* top = frame->Top()->GetSecurityContext();
 +    const uint64_t key =
-+        KeyForSite(seed, top ? top->GetSecurityOrigin() : nullptr);
++        KeyForTop(seed, top ? top->GetSecurityOrigin() : nullptr);
 +    if (key) {
 +      window->SetCachedCraFingerprintingKey(seed, key);
 +    }
@@ -213,6 +414,10 @@ index 0000000..b167589
 +  }
 +  if (auto* worker = DynamicTo<WorkerGlobalScope>(context)) {
 +    WorkerSettings* settings = worker->GetWorkerSettings();
++    // A shared or service worker (or a worker one of them made).
++    if (settings && settings->CraFingerprintingKey()) {
++      return settings->CraFingerprintingKey();
++    }
 +    const uint64_t seed = settings ? settings->CraFingerprintingSeed() : 0;
 +    if (!seed) {
 +      return 0;
@@ -221,7 +426,7 @@ index 0000000..b167589
 +      return cached;
 +    }
 +    const uint64_t key =
-+        KeyForSite(seed, worker->top_level_frame_security_origin());
++        KeyForTop(seed, worker->top_level_frame_security_origin());
 +    if (key) {
 +      worker->SetCachedCraFingerprintingKey(seed, key);
 +    }
@@ -254,11 +459,11 @@ index 0000000..b167589
 +  }
 +  // SAFETY: tryAllocPixels(info) allocated computeByteSize() bytes, rows of
 +  // exactly width * 4 bytes.
-+  NoisePixels(NoiseHash(NoiseToken(key)),
-+              UNSAFE_BUFFERS(base::span(
-+                  static_cast<uint8_t*>(bitmap.getPixels()),
-+                  bitmap.computeByteSize())),
-+              width, height);
++  CraNoisePixelsWithKey(key,
++                        UNSAFE_BUFFERS(base::span(
++                            static_cast<uint8_t*>(bitmap.getPixels()),
++                            bitmap.computeByteSize())),
++                        width, height);
 +  bitmap.setImmutable();
 +  return UnacceleratedStaticBitmapImage::Create(
 +      SkImages::RasterFromBitmap(bitmap), image->Orientation());
@@ -272,7 +477,21 @@ index 0000000..b167589
 +      pixels.size() != static_cast<size_t>(width) * height * 4) {
 +    return;
 +  }
-+  NoisePixels(NoiseHash(NoiseToken(key)), pixels, width, height);
++  std::array<uint8_t, 256> levels;
++  for (size_t level = 0; level < levels.size(); ++level) {
++    levels[level] = cra_noise::NoisedLevel(key, static_cast<uint8_t>(level));
++  }
++  // The three colours share the table, so grey stays grey and RGBA and BGRA
++  // read the same. Alpha is left alone: moving it would make an opaque drawing
++  // see-through.
++  for (size_t i = 0; i + 3 < pixels.size(); i += 4) {
++    if (pixels[i + 3] == 0) {
++      continue;
++    }
++    pixels[i] = levels[pixels[i]];
++    pixels[i + 1] = levels[pixels[i + 1]];
++    pixels[i + 2] = levels[pixels[i + 2]];
++  }
 +}
 +
 +void CraNoisePixels(ExecutionContext* context,
@@ -300,8 +519,8 @@ index 0000000..b167589
 +    if (sample == 0.0f || !std::isfinite(sample)) {
 +      continue;
 +    }
-+    uint64_t h = (key ^ (channel_hi ^ i)) * kFnvPrime;
-+    h = (h ^ std::bit_cast<uint32_t>(sample)) * kFnvPrime;
++    uint64_t h = (key ^ (channel_hi ^ i)) * cra_noise::kFnvPrime;
++    h = (h ^ std::bit_cast<uint32_t>(sample)) * cra_noise::kFnvPrime;
 +    const int offset = static_cast<int>(h % 2001) - 1000;
 +    samples[i] = static_cast<float>(sample * (1.0 + offset * 1e-8));
 +  }
@@ -316,7 +535,7 @@ index 0000000..b167589
 +}  // namespace blink
 diff --git a/third_party/blink/renderer/core/canvas_interventions/cra_fingerprinting.h b/third_party/blink/renderer/core/canvas_interventions/cra_fingerprinting.h
 new file mode 100644
-index 0000000..cedcf02
+index 0000000..6be9141
 --- /dev/null
 +++ b/third_party/blink/renderer/core/canvas_interventions/cra_fingerprinting.h
 @@ -0,0 +1,57 @@
@@ -344,13 +563,13 @@ index 0000000..cedcf02
 +// top-level site, so one site gets the same answers all session, while two
 +// sites, two profiles or two launches get different ones.
 +
-+// 0 when the protection is off for |context|. Windows and dedicated workers
-+// have a key; shared and service workers and worklets don't.
++// 0 when the protection is off for |context|, and for worklets. Windows and
++// workers have a key, all of a top-level site's the same one.
 +CORE_EXPORT uint64_t CraFingerprintingKey(ExecutionContext* context);
 +
 +// Canvas readback (toDataURL, toBlob, convertToBlob, getImageData, WebGL
-+// readPixels) carries Chromium's canvas noise: drawn pixels move by up to three
-+// levels per channel, the same way for the same drawing.
++// readPixels) carries faint noise: a drawn pixel's colours move by up to three
++// levels, the same way however it's read (cra_noise.h says how).
 +CORE_EXPORT scoped_refptr<StaticBitmapImage> CraNoiseImage(
 +    ExecutionContext* context,
 +    scoped_refptr<StaticBitmapImage> image);
@@ -460,6 +679,21 @@ index 9d59f3c..7b50006 100644
    void SetCaretBrowsingEnabled(bool) override;
    void SetDNSPrefetchingEnabled(bool) override;
    void SetDOMPasteAllowed(bool) override;
+diff --git a/third_party/blink/renderer/core/exported/web_shared_worker_impl.cc b/third_party/blink/renderer/core/exported/web_shared_worker_impl.cc
+index c675ed6..0e79dbf 100644
+--- a/third_party/blink/renderer/core/exported/web_shared_worker_impl.cc
++++ b/third_party/blink/renderer/core/exported/web_shared_worker_impl.cc
+@@ -278,6 +278,10 @@ void WebSharedWorkerImpl::StartWorkerContext(
+       true /* allow_running_of_insecure_content */,
+       false /* strictly_block_blockable_mixed_content */,
+       GenericFontFamilySettings());
++  // Cra: fingerprinting protection, the key the browser made for this worker.
++  worker_settings->SetCraFingerprintingKey(
++      web_worker_fetch_context->GetRendererPreferences()
++          .cra_fingerprinting_key);
+ 
+   // Some params (e.g. address space) passed to GlobalScopeCreationParams are
+   // dummy values. They will be updated after worker script fetch on the worker
 diff --git a/third_party/blink/renderer/core/exported/web_view_impl.cc b/third_party/blink/renderer/core/exported/web_view_impl.cc
 index 8f1bbc2..3a99203 100644
 --- a/third_party/blink/renderer/core/exported/web_view_impl.cc
@@ -545,19 +779,20 @@ index 5f1c6f5..506eb20 100644
      auto* resolver = MakeGarbageCollected<ScriptPromiseResolver<Blob>>(
          script_state, exception_state.GetContext());
 diff --git a/third_party/blink/renderer/core/workers/worker_settings.cc b/third_party/blink/renderer/core/workers/worker_settings.cc
-index 45680c5..ec21f26 100644
+index 45680c5..43ced3e 100644
 --- a/third_party/blink/renderer/core/workers/worker_settings.cc
 +++ b/third_party/blink/renderer/core/workers/worker_settings.cc
-@@ -32,6 +32,8 @@ std::unique_ptr<WorkerSettings> WorkerSettings::Copy(
+@@ -32,6 +32,9 @@ std::unique_ptr<WorkerSettings> WorkerSettings::Copy(
        std::make_unique<WorkerSettings>(nullptr);
    new_settings->disable_reading_from_canvas_ =
        old_settings->disable_reading_from_canvas_;
 +  new_settings->cra_fingerprinting_seed_ =
 +      old_settings->cra_fingerprinting_seed_;
++  new_settings->cra_fingerprinting_key_ = old_settings->cra_fingerprinting_key_;
    new_settings->strict_mixed_content_checking_ =
        old_settings->strict_mixed_content_checking_;
    new_settings->allow_running_of_insecure_content_ =
-@@ -45,6 +47,7 @@ std::unique_ptr<WorkerSettings> WorkerSettings::Copy(
+@@ -45,6 +48,7 @@ std::unique_ptr<WorkerSettings> WorkerSettings::Copy(
  
  void WorkerSettings::CopyFlagValuesFromSettings(Settings* settings) {
    disable_reading_from_canvas_ = settings->GetDisableReadingFromCanvas();
@@ -566,24 +801,27 @@ index 45680c5..ec21f26 100644
    allow_running_of_insecure_content_ =
        settings->GetAllowRunningOfInsecureContent();
 diff --git a/third_party/blink/renderer/core/workers/worker_settings.h b/third_party/blink/renderer/core/workers/worker_settings.h
-index 45c60dd..13ee6ce 100644
+index 45c60dd..65ca27c 100644
 --- a/third_party/blink/renderer/core/workers/worker_settings.h
 +++ b/third_party/blink/renderer/core/workers/worker_settings.h
-@@ -29,6 +29,9 @@ class CORE_EXPORT WorkerSettings {
+@@ -29,6 +29,11 @@ class CORE_EXPORT WorkerSettings {
    static std::unique_ptr<WorkerSettings> Copy(WorkerSettings*);
  
    bool DisableReadingFromCanvas() const { return disable_reading_from_canvas_; }
 +  // Cra: fingerprinting protection seed, 0 when off. Shared and service
-+  // workers have no frame to copy it from and keep 0.
++  // workers have no frame to copy it from; they start with their finished key.
 +  uint64_t CraFingerprintingSeed() const { return cra_fingerprinting_seed_; }
++  uint64_t CraFingerprintingKey() const { return cra_fingerprinting_key_; }
++  void SetCraFingerprintingKey(uint64_t key) { cra_fingerprinting_key_ = key; }
    bool GetStrictMixedContentChecking() const {
      return strict_mixed_content_checking_;
    }
-@@ -51,6 +54,7 @@ class CORE_EXPORT WorkerSettings {
+@@ -51,6 +56,8 @@ class CORE_EXPORT WorkerSettings {
    // For dedicated workers these flag values must remain unchanged throughout
    // the parent document lifecycle.
    bool disable_reading_from_canvas_ = false;
 +  uint64_t cra_fingerprinting_seed_ = 0;
++  uint64_t cra_fingerprinting_key_ = 0;
    bool strict_mixed_content_checking_ = false;
    bool allow_running_of_insecure_content_ = false;
    bool strictly_block_blockable_mixed_content_ = false;
@@ -617,6 +855,21 @@ index aa563c4..8beebec 100644
      }
    }
  
+diff --git a/third_party/blink/renderer/modules/exported/web_embedded_worker_impl.cc b/third_party/blink/renderer/modules/exported/web_embedded_worker_impl.cc
+index e43859c..7b10fd7 100644
+--- a/third_party/blink/renderer/modules/exported/web_embedded_worker_impl.cc
++++ b/third_party/blink/renderer/modules/exported/web_embedded_worker_impl.cc
+@@ -203,6 +203,10 @@ void WebEmbeddedWorkerImpl::StartWorkerThread(
+       false /* allow_running_of_insecure_content */,
+       false /* strictly_block_blockable_mixed_content */,
+       GenericFontFamilySettings());
++  // Cra: fingerprinting protection, the key the browser made for this worker.
++  worker_settings->SetCraFingerprintingKey(
++      web_worker_fetch_context->GetRendererPreferences()
++          .cra_fingerprinting_key);
+ 
+   std::unique_ptr<GlobalScopeCreationParams> global_scope_creation_params;
+   std::unique_ptr<Vector<uint8_t>> cached_meta_data;
 diff --git a/third_party/blink/renderer/modules/webaudio/offline_audio_context.cc b/third_party/blink/renderer/modules/webaudio/offline_audio_context.cc
 index 3200c45..ca607ad 100644
 --- a/third_party/blink/renderer/modules/webaudio/offline_audio_context.cc

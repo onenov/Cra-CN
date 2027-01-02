@@ -222,10 +222,10 @@ private struct TiltingMemberCard: View {
     /// What the pointer did. It is drawn through Reduce Motion as the setting is now, so a change of the setting shows
     /// with the pointer at rest (MemberCardTilt.drawn).
     @State private var tilt = MemberCardTilt.flat
-    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @ReducedMotion private var appReduceMotion
     /// The setting, or what a scenario set: `cra://debug?memberCardReduceMotion=` for this card, else
     /// `cra://debug?reduceMotion=` for the app (ReduceMotion). SwiftUI's value is read-only.
-    private var reduceMotion: Bool { MemberCardHover.shared.reduceMotion ?? ReduceMotion.forced ?? systemReduceMotion }
+    private var reduceMotion: Bool { MemberCardHover.shared.reduceMotion ?? appReduceMotion }
 
     var body: some View {
         let reach = MemberCardTilt.reach(in: MemberCardFace.size)
@@ -266,14 +266,14 @@ private struct TiltingMemberCard: View {
         let next = MemberCardTilt.hovered(at: point, in: MemberCardFace.size, reduceMotion: false)
         guard next != tilt else { return }
         let coming = tilt.lightStrength == 0
-        withAnimation(.smooth(duration: coming ? MemberCardTilt.settle : MemberCardTilt.follow)) { tilt = next }
+        withMotion(.smooth(duration: coming ? MemberCardTilt.settle : MemberCardTilt.follow)) { tilt = next }
         MemberCardHover.shared.shown = next.drawn(reduceMotion: reduceMotion)
     }
 
     private func leave() {
         let next = tilt.left
         guard next != tilt else { return }
-        withAnimation(.smooth(duration: MemberCardTilt.settle)) { tilt = next }
+        withMotion(.smooth(duration: MemberCardTilt.settle)) { tilt = next }
         MemberCardHover.shared.shown = next.drawn(reduceMotion: reduceMotion)
     }
 }
@@ -469,7 +469,7 @@ private struct ArtLight: View {
                            startRadius: 0, endRadius: MemberCardTilt.lightReach * card.width)
         }
         .opacity(hover.lightStrength)
-        .animation(hover.lightStrength == 0 ? .easeOut(duration: MemberCardTilt.lightFade) : .smooth(duration: MemberCardTilt.follow),
+        .motion(hover.lightStrength == 0 ? .easeOut(duration: MemberCardTilt.lightFade) : .smooth(duration: MemberCardTilt.follow),
                    value: hover.lightStrength)
         .allowsHitTesting(false)
     }

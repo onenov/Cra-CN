@@ -1,0 +1,47 @@
+# promise: #3109
+# A held Back or Forward swipe opens the tab's history with a thumb resting on the trackpad beside the two fingers too.
+# Chromium follows any number of contacts, so its arrow stayed and the lift went back a page, but the list never opened.
+budget rss=900 stalls50=40
+pace 0.2
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "hapticFeedbackOnSpaceSwipe": false}
+
+cra://open?url=${PAGE}?n=one
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"location.href='${PAGE}?n=two'","userGesture":true}
+wait 1.5
+cra://debug?cdp=Runtime.evaluate&params={"expression":"location.href='${PAGE}?n=three'","userGesture":true}
+wait 1.5
+
+cra://debug?holdSwipe=back&thumb=1
+expect-log held swipe back: tracking$
+wait 1
+cra://debug?historyMenu=back
+expect-log history menu back: rows=2 .* selected=1$
+# Down to the first page, and the lift goes there.
+cra://debug?holdSwipe=-0.07
+cra://debug?historyMenu=far
+expect-log history menu far: rows=2 .* selected=0$
+cra://debug?holdSwipe=lift
+wait 1
+cra://debug?back=jump
+expect-log back jump: selected=\S+n=one back=0 today=1$
+
+cra://debug?holdSwipe=forward&thumb=1
+wait 1
+cra://debug?historyMenu=forward
+expect-log history menu forward: rows=2 .* selected=0$
+cra://debug?holdSwipe=lift
+wait 1
+cra://debug?back=forward
+expect-log back forward: selected=\S+n=two back=1 today=1$
+
+# A quick swipe with the thumb down still goes one page, and no list follows.
+cra://debug?holdSwipe=back&thumb=1
+cra://debug?holdSwipe=lift
+wait 1
+cra://debug?historyMenu=short
+expect-log history menu short: closed$
+cra://debug?back=short
+expect-log back short: selected=\S+n=one back=0 today=1$
+reject-log fault:

@@ -13,6 +13,8 @@ cra://debug?downloadsList=mediaoff
 expect-log downloads list mediaoff:
 reject-log downloads list mediaoff: .*screenshot:
 cra://debug?mediaLibraryOn=1
+# They join with Spotlight's first answer, about a second later and more on a busy Mac.
+expect-log screenshots in the downloads list: 1$
 wait 1
 cra://debug?downloadsList=mediaon
 expect-log downloads list mediaon: .*screenshot:Screenshot Cra scenario.png

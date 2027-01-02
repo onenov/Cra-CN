@@ -732,7 +732,8 @@ final class CommandBarPanel: InWindowPanel {
     /// window still closes the bar and focuses its page before the click lands; anything else (⌘`, the Window menu) is read once AppKit has handed the keys over.
     /// `owns` is true for the bar's window and the windows that belong to it (its page, its Peek).
     @MainActor
-    func keysWent(owns: @escaping (NSWindow) -> Bool, finish: @escaping (CommandBarClosing.KeyHolder) -> Void) {
+    func keysWent(owns: @escaping (NSWindow) -> Bool, finish: @escaping (CommandBarClosing.KeyHolder) -> Void,
+                  event: NSEvent? = nil) {
         func holder(_ w: NSWindow?) -> CommandBarClosing.KeyHolder {
             guard let w, w !== self else { return .none }
             var x: NSWindow? = w
@@ -742,7 +743,7 @@ final class CommandBarPanel: InWindowPanel {
             }
             return .otherWindow
         }
-        let event = NSApp.currentEvent
+        let event = event ?? NSApp.currentEvent
         if let event, [.leftMouseDown, .rightMouseDown, .otherMouseDown].contains(event.type), let clicked = event.window {
             finish(holder(clicked))
             return

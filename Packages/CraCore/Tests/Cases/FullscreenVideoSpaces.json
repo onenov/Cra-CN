@@ -1,0 +1,23 @@
+{"format": 1, "source": "FullscreenVideoSpaces.swift", "functions": [
+{"id": "FullscreenVideoSpaces.contains(_:)", "takes": [["self", "FullscreenVideoSpaces"], ["tab", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"tab":"00000007-0000-4000-8000-000000000007"}, "out": false}
+]},
+{"id": "FullscreenVideoSpaces.keepsPage(whenLeaving:)", "takes": [["self", "FullscreenVideoSpaces"], ["tab", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"tab":"00000002-0000-4000-8000-000000000002"}, "out": false}
+]},
+{"id": "FullscreenVideoSpaces.page(_:fullscreen:setting:movable:closing:tabCloses:)", "takes": [["self", "FullscreenVideoSpaces"], ["tab", "UUID"], ["fullscreen", "Bool"], ["setting", "Bool"], ["movable", "Bool"], ["closing", "Bool"], ["tabCloses", "Bool"]], "gives": "FullscreenVideoSpaces.Step", "cases": [
+  {"name": "edge 1", "in": {"closing":true,"fullscreen":true,"movable":true,"self":{},"setting":true,"tab":"00000004-0000-4000-8000-000000000004","tabCloses":true}, "out": {"result":"window","self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"closing":false,"fullscreen":true,"movable":true,"self":{},"setting":true,"tab":"00000002-0000-4000-8000-000000000002","tabCloses":true}, "out": {"result":"open","self":{"changed":{"tabs":["00000002-0000-4000-8000-000000000002"]}}}},
+  {"name": "edge 3", "in": {"closing":true,"fullscreen":false,"movable":true,"self":{},"setting":false,"tab":"00000006-0000-4000-8000-000000000006","tabCloses":false}, "out": {"result":"window","self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"closing":false,"fullscreen":true,"movable":true,"self":{},"setting":true,"tab":"00000005-0000-4000-8000-000000000005","tabCloses":true}, "out": {"result":"open","self":{"changed":{"tabs":["00000005-0000-4000-8000-000000000005"]}}}},
+  {"name": "edge 5", "in": {"closing":false,"fullscreen":true,"movable":true,"self":{},"setting":true,"tab":"00000001-0000-4000-8000-000000000001","tabCloses":true}, "out": {"result":"open","self":{"changed":{"tabs":["00000001-0000-4000-8000-000000000001"]}}}},
+  {"name": "edge 6", "in": {"closing":false,"fullscreen":true,"movable":true,"self":{},"setting":true,"tab":"00000007-0000-4000-8000-000000000007","tabCloses":false}, "out": {"result":"open","self":{"changed":{"tabs":["00000007-0000-4000-8000-000000000007"]}}}}
+]},
+{"id": "FullscreenVideoSpaces.showsTab(afterClosing:)", "takes": [["spaceWasKey", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"spaceWasKey":false}, "out": false},
+  {"name": "edge 2", "in": {"spaceWasKey":true}, "out": true}
+]},
+{"id": "FullscreenVideoSpaces.spaceLeft(_:)", "takes": [["self", "FullscreenVideoSpaces"], ["tab", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"tab":"00000008-0000-4000-8000-000000000008"}, "out": {"result":false,"self":{"changed":{}}}}
+]}
+]}

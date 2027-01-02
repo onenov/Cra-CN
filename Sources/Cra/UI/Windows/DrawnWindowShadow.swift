@@ -85,12 +85,16 @@ final class DrawnWindowShadow {
     }
 
     /// The macOS it runs on, for WindowShadow.kind (#1672, #2266). `cra://debug?shadowMacOS=<n>` or `<n>.<m>` plays
-    /// another one (`27` is 27.0), 0 the real one.
+    /// another one (`27` is 27.0), 0 the one it started with: the real one, or CRA_TEST_SHADOW_MACOS in a scenario
+    /// (scripts/scenario-shadow.sh).
     static var macOSOverride: (major: Int, minor: Int)?
-    static var macOS: (major: Int, minor: Int) {
+    static var macOS: (major: Int, minor: Int) { macOSOverride ?? atStart }
+    private static let atStart: (major: Int, minor: Int) = {
+        let environment = ProcessInfo.processInfo.environment
+        if let played = environment["CRA_TEST_SHADOW_MACOS"].flatMap(WindowShadow.macOS(from:)) { return played }
         let real = ProcessInfo.processInfo.operatingSystemVersion
-        return macOSOverride ?? (real.majorVersion, real.minorVersion)
-    }
+        return (real.majorVersion, real.minorVersion)
+    }()
 
     init(owner: NSWindow) {
         self.owner = owner
@@ -307,12 +311,18 @@ final class DrawnWindowShadow {
     }
 
     /// For cra://debug?drawnShadowMenuBar: "clear=true top=… menuBar=…", whether the shadow's window stays out of the
-    /// menu bar of the window's screen.
+    /// menu bar of the window's screen. Counted from that screen's bottom: on one below or beside the first, as the test
+    /// display on GitHub's Macs is, the desktop's own coordinates are negative.
     var menuBarReadout: String {
         guard let owner, let panel, let screen = owner.screen else { return "clear=false drawn=none" }
-        let menuBar = screen.frame.maxY - Double(NSApp.mainMenu?.menuBarHeight ?? 0)
-        let bottom = min(screen.visibleFrame.maxY, menuBar)
-        return "clear=\(panel.frame.maxY <= bottom)" + String(format: " top=%.0f menuBar=%.0f window=%.0f", panel.frame.maxY, bottom, owner.frame.maxY)
+        return Self.menuBarReadout(shadow: panel.frame, window: owner.frame, screen: screen.frame, visible: screen.visibleFrame,
+                                   menuBarHeight: Double(NSApp.mainMenu?.menuBarHeight ?? 0))
+    }
+
+    static func menuBarReadout(shadow: NSRect, window: NSRect, screen: NSRect, visible: NSRect, menuBarHeight: Double) -> String {
+        let bottom = min(visible.maxY, screen.maxY - menuBarHeight)
+        return "clear=\(shadow.maxY <= bottom)" + String(format: " top=%.0f menuBar=%.0f window=%.0f", shadow.maxY - screen.minY,
+                                                         bottom - screen.minY, window.maxY - screen.minY)
     }
 
     /// Whether the shadow's window is under the browser window with no other app's window between them, as the screen

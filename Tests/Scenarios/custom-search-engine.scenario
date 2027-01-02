@@ -19,9 +19,9 @@ wait 2
 cra://debug?customSearchEngine=add&address=https%3A%2F%2Fsearch.example.test%2Ffind%3Fq%3D
 expect-log search engines: not added, noQuery
 cra://debug?customSearchEngine=add&address=https%3A%2F%2Fsearch.example.test%2Ffind%3Fq%3D%25s
-expect-log search engines: added Example as search\.example\.test, https://search\.example\.test/find\?q=\{searchTerms\}
+expect-log search engines: added Example as search\.example\.test$
 cra://debug?customSearchEngine=add&address=${ORIGIN}/page.html%3Fn%3D%25s
-expect-log search engines: added 127\.0\.0\.1 as 127\.0\.0\.1, http://127\.0\.0\.1:[0-9]+/page\.html\?n=\{searchTerms\}
+expect-log search engines: added 127\.0\.0\.1 as 127\.0\.0\.1$
 
 # The keyword made from the host takes Tab, and the search goes to its address.
 cra://debug?suggest=search.example.test

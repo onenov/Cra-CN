@@ -1,0 +1,41 @@
+# promise: #2536
+# Open folders on cards ▸ Cards in Today only (Discussion #2536) and an extension's tab group: in Today the person's changes go to
+# the engine as with cards everywhere (tab-group-edits). Pinned, the group is Arc's folder, so a new name for it is not
+# sent, as with cards off. Back in Today changes are sent again, and Separate Tabs, which removes the group, takes its tabs
+# out of the engine's too.
+budget rss=900 stalls50=20
+port 47691
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "autoArchiveEnabled": false, "tabHeight": 32, "tabTextSize": 12, "folderCards": true, "folderCardsTodayOnly": true}
+seed sidebar.json {"version":1,"spaceOrder":["A0000000-0000-0000-0000-000000000001"],"spaces":[{"id":"A0000000-0000-0000-0000-000000000001","title":"Home","emoji":"🏠","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]},"favoritesContainerID":"C0000000-0000-0000-0000-000000000011","pinnedContainerID":"C0000000-0000-0000-0000-000000000012","todayContainerID":"C0000000-0000-0000-0000-000000000013","createdAt":"2026-11-06T08:00:00Z"}],"items":[{"id":"C0000000-0000-0000-0000-000000000011","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000012","children":["F0000000-0000-0000-0000-000000000001"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000013","children":["E0000000-0000-0000-0000-000000000002","E0000000-0000-0000-0000-000000000003","E0000000-0000-0000-0000-000000000004","E0000000-0000-0000-0000-000000000005"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"F0000000-0000-0000-0000-000000000001","parentID":"C0000000-0000-0000-0000-000000000012","title":"Project","children":["E0000000-0000-0000-0000-000000000001"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"folder":{}}},{"id":"E0000000-0000-0000-0000-000000000001","parentID":"F0000000-0000-0000-0000-000000000001","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:47691/page.html?n=overview","savedTitle":"Fixture overview"}}}},{"id":"E0000000-0000-0000-0000-000000000002","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:47691/page.html?n=alpha","savedTitle":"Fixture alpha"}}}},{"id":"E0000000-0000-0000-0000-000000000003","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:47691/page.html?n=beta","savedTitle":"Fixture beta"}}}},{"id":"E0000000-0000-0000-0000-000000000004","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:47691/page.html?n=gamma","savedTitle":"Fixture gamma"}}}},{"id":"E0000000-0000-0000-0000-000000000005","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:47691/page.html?n=delta","savedTitle":"Fixture delta"}}}}]}
+wait 3
+cra://debug?windowSize=1280x800
+# Both pages load: a tab with no page neither joins nor leaves.
+cra://debug?selectTab=n=gamma
+wait 2
+expect-log GET /page\.html\?n=gamma
+cra://debug?selectTab=n=beta
+wait 2
+expect-log GET /page\.html\?n=beta
+
+cra://debug?engineGroup=g1&edits=1&title=Research&color=8&tabs=n=gamma,n=beta
+until-log cra://debug?engineGroups=made engine groups made: handler=(yes|no) Research color=orange in=today\[1\] tabs=Fixture gamma,Fixture beta$
+cra://debug?renameGroup=Research&to=Mine
+until-log cra://debug?engineGroupEdits=renamed engine group edits renamed: 1 g1 title=Mine color=- in=0 out=0 tabs=2$
+
+cra://debug?folderMenu=2&label=pin&run=Pin
+until-log cra://debug?engineGroups=pinned engine groups pinned: handler=(yes|no) Mine color=orange in=pinned\[0\] tabs=Fixture gamma,Fixture beta$
+cra://debug?renameGroup=Mine&to=Kept
+wait 1   # nothing may be sent
+cra://debug?engineGroupEdits=pinned
+expect-log engine group edits pinned: 1 g1 title=Mine color=- in=0 out=0 tabs=2$
+
+# A pinned folder's menu has no Unpin, so cards are on everywhere for this one.
+cra://debug?folderCardsTodayOnlyOn=0
+cra://debug?folderMenu=1&label=unpin&run=Unpin
+cra://debug?folderCardsTodayOnlyOn=1
+until-log cra://debug?engineGroups=today engine groups today: handler=(yes|no) Kept color=orange in=today\[[0-9]\] tabs=Fixture gamma,Fixture beta$
+cra://debug?folderMenu=2&label=separate&run=Separate Tabs
+until-log cra://debug?engineGroupEdits=separated engine group edits separated: [0-9]+ g1 title=- color=- in=0 out=2 tabs=0$
+until-log cra://debug?engineGroups=separated engine groups separated: handler=(yes|no) none$
+cra://debug?checkStore=1
+reject-log fault:

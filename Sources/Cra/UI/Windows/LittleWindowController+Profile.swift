@@ -274,7 +274,16 @@ extension LittleWindowController {
         case "newTab", "editURL":
             // ⌘T in a Peek is the browser window's New Tab bar, with its tabs; ⌘L edits the Peek (#379).
             let opening = CommandBarOpening.of(id == "newTab" ? .newTab : .editURL, in: isPeek ? .peek : .littleWindow, hasPage: hasPage)
-            if opening.owner == .browserWindow, let parent = peekParent { parent.openCommandBar(opening.mode) } else { openCommandBar() }
+            if opening.owner == .browserWindow, let parent = peekParent {
+                parent.openCommandBar(opening.mode)
+            } else if CommandBarShortcut.editURLClosesBar(openMode: commandBar.isOpen ? commandBar.mode : nil, opens: opening.mode,
+                                                          overPage: hasPage && !isCard) {
+                // The second press closes the window's own bar, as in the browser window (#3242).
+                CraLog.note("command bar: \(id == "newTab" ? "⌘T" : "⌘L") again, the bar closes")
+                commandBar.close()
+            } else {
+                openCommandBar()
+            }
         case "goBack": goBack()
         case "goForward": browser?.goForward()
         case "reload": browser?.reload()
@@ -338,7 +347,7 @@ extension LittleWindowController {
         // No sidebar or split in little windows; keep them off the main window.
         case "pinTab", "favoriteTab", "renameTab",
              "duplicateTab", OpenTabInLittleWindow.action, "resetTab", "muteTab", "unloadTab", "closeGroup", "clearToday", "nextTab", "previousTab", "recentTab", "recentTabBackward",
-             "recentTabAllSpaces", "recentTabAllSpacesBackward",
+             "recentTabAllSpaces", "recentTabAllSpacesBackward", TabReorder.up, TabReorder.down,
              "revealTab", "collapsePinned", "collapseAllFolders", "expandAllFolders", "resetSpaceTabs",
              "addSplitView", "addRightSplit", "addBottomSplit", "closeSplitPane", "separateFromSplit", "expandSplitPane", "flipSplitOrientation", "nextSplitPane", "previousSplitPane",
              "focusPaneLeft", "focusPaneRight", "focusPaneUp", "focusPaneDown":

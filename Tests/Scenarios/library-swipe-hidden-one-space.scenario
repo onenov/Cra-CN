@@ -28,8 +28,9 @@ reject-log space creation opens
 # The other way, out over the page again: Arc's "+", and New Space.
 cra://debug?floatingSidebar=hold
 wait 1
-cra://debug?swipe=-8,100
-wait 1
+# The fingers rest at its end: the ring has to be full for a moment before they lift, however busy the Mac is.
+cra://debug?swipe=-8,100&holdSwipe=600
+wait 2
 expect-log new space pull: lifted [0-9.]+ pt out, New Space opens
 expect-log space creation opens
 cra://dismiss

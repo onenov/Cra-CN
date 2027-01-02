@@ -135,6 +135,7 @@ struct SettingsSwitch: View, Equatable {
         Toggle(L10n.lookup(title), isOn: Binding(get: { isOn }, set: { set($0) }))
             .settingsSwitch().labelsHidden()
             .disabled(!enabled)
+            .clickTarget(title)
     }
 }
 
@@ -553,9 +554,10 @@ struct SettingsSwitchRow<Picture: View, Below: View>: View {
         self.below = below()
     }
 
-    init(_ title: String, detail: String, isOn: Binding<Bool>, enabled: Bool = true,
+    /// `instead`: shown in place of `detail` while something outside Cra keeps the setting from working, and says what.
+    init(_ title: String, detail: String, instead: String? = nil, isOn: Binding<Bool>, enabled: Bool = true,
          @ViewBuilder picture: () -> Picture, @ViewBuilder below: () -> Below = { EmptyView() }) {
-        self.init(title, detail: Text(L10n.lookup(detail)), isOn: isOn, enabled: enabled, picture: picture, below: below)
+        self.init(title, detail: Text(instead ?? L10n.lookup(detail)), isOn: isOn, enabled: enabled, picture: picture, below: below)
     }
 
     var body: some View {
@@ -940,7 +942,7 @@ private struct SettingsSearchTarget: ViewModifier {
             .background {
                 RoundedRectangle(cornerRadius: SettingsMetrics.cardCorner, style: .continuous)
                     .fill(Color.settingsAccent.opacity(lit ? 0.18 : 0))
-                    .animation(.easeOut(duration: lit ? 0.15 : 0.6), value: lit)
+                    .motion(.easeOut(duration: lit ? 0.15 : 0.6), value: lit)
             }
             .id(settingsSearchAnchor(title))
     }
@@ -967,7 +969,7 @@ struct SettingsScrollView<Content: View>: View {
         mount.finish()
         // After the pane has laid out its rows: a tab switch and the scroll come in one go otherwise.
         DispatchQueue.main.async {
-            withAnimation(.easeInOut(duration: 0.25)) { proxy.scrollTo(settingsSearchAnchor(highlight), anchor: .center) }
+            withMotion(.easeInOut(duration: 0.25)) { proxy.scrollTo(settingsSearchAnchor(highlight), anchor: .center) }
         }
     }
 }

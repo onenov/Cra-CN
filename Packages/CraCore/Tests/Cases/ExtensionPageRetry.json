@@ -1,0 +1,47 @@
+{"format": 1, "source": "ExtensionPageRetry.swift", "functions": [
+{"id": "ExtensionPageRetry.attempts", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "ExtensionPageRetry.blockedByClient", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": -20}
+]},
+{"id": "ExtensionPageRetry.delay(url:errorCode:attempt:isOn:)", "takes": [["url", "String"], ["errorCode", "Int"], ["attempt", "Int"], ["isOn", "(String) -> Bool"]], "gives": "Double?", "cases": [
+  {"name": "from the tests 1", "in": {"attempt":0,"errorCode":-20,"isOn":{"else":true,"table":[[["abcdefghijklmnopabcdefghijklmnop"],true]]},"url":"chrome-extension://abcdefghijklmnopabcdefghijklmnop/options.html#general"}, "out": 0.25},
+  {"name": "from the tests 2", "in": {"attempt":0,"errorCode":-20,"isOn":{"else":false,"table":[]},"url":"chrome://extensions"}, "out": null},
+  {"name": "edge 1", "in": {"attempt":19,"errorCode":5,"isOn":{"else":true,"table":[[["https://github.com/crabrowser/cra/issues/107"],true],[["HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/107"],false],[["key=value"],true]]},"url":"https://github.com/crabrowser/cra/issues/107"}, "out": null},
+  {"name": "edge 2", "in": {"attempt":106,"errorCode":1,"isOn":{"else":true,"table":[[["https://example.com/-#ff8800"],true]]},"url":"https://example.com/-#ff8800"}, "out": null},
+  {"name": "edge 3", "in": {"attempt":20,"errorCode":20,"isOn":{"else":true,"table":[[["http"],true]]},"url":"http"}, "out": null},
+  {"name": "edge 4", "in": {"attempt":1,"errorCode":60,"isOn":{"else":true,"table":[[["a\nb\tc"],false],[["https"],true],[["\nb\tc"],true]]},"url":"https"}, "out": null},
+  {"name": "edge 5", "in": {"attempt":0,"errorCode":0,"isOn":{"else":true,"table":[[["https://github.com/crabrowser/cra/issues/107"],true],[["HTTPS"],false]]},"url":"HTTPS"}, "out": null},
+  {"name": "edge 6", "in": {"attempt":-50,"errorCode":50,"isOn":{"else":true,"table":[[["cmd+shift+t"],false],[["http://127.0.0.1:8000/achrome-extension:///options.html"],true],[["a\nb\tc"],true],[["*.example.com"],true]]},"url":"cmd+shift+t"}, "out": null},
+  {"name": "edge 7", "in": {"attempt":0,"errorCode":1,"isOn":{"else":false,"table":[[["{\"a\":1}"],false]]},"url":"{\"a\":1}"}, "out": null},
+  {"name": "from the tests 3", "in": {"attempt":0,"errorCode":-105,"isOn":{"else":false,"table":[]},"url":"chrome-extension://abcdefghijklmnopabcdefghijklmnop/options.html"}, "out": null},
+  {"name": "from the tests 4", "in": {"attempt":2,"errorCode":-20,"isOn":{"else":true,"table":[[["abcdefghijklmnopabcdefghijklmnop"],true]]},"url":"chrome-extension://abcdefghijklmnopabcdefghijklmnop/options.html#general"}, "out": 1},
+  {"name": "from the tests 5", "in": {"attempt":0,"errorCode":-20,"isOn":{"else":false,"table":[[["abcdefghijklmnopabcdefghijklmnop"],false]]},"url":"chrome-extension://abcdefghijklmnopabcdefghijklmnop/options.html#general"}, "out": null}
+]},
+{"id": "ExtensionPageRetry.extensionID(of:)", "takes": [["url", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"url":"chrome://extensions"}, "out": null},
+  {"name": "from the tests 2", "in": {"url":"chrome-extension://abcdefghijklmnopabcdefghijklmnop/options.html#general"}, "out": "abcdefghijklmnopabcdefghijklmnop"}
+]},
+{"id": "HeldPageFocus.committed(stillFocused:keysElsewhere:)", "takes": [["self", "HeldPageFocus"], ["stillFocused", "Bool"], ["keysElsewhere", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"keysElsewhere":true,"self":{},"stillFocused":true}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "HeldPageFocus.focused(loading:committed:)", "takes": [["self", "HeldPageFocus"], ["loading", "Bool"], ["committed", "Bool"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"committed":false,"loading":true,"self":{}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"committed":false,"loading":false,"self":{}}, "out": {"self":{"changed":{"waits":true}}}},
+  {"name": "from the tests 1", "in": {"committed":true,"loading":false,"self":{"waits":false}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "HeldPageRetry.attempts", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "HeldPageRetry.delay(url:errorCode:navigatingURL:attempt:)", "takes": [["url", "String"], ["errorCode", "Int"], ["navigatingURL", "String?"], ["attempt", "Int"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"attempt":4,"errorCode":16,"navigatingURL":null,"url":"A"}, "out": null},
+  {"name": "edge 2", "in": {"attempt":1801,"errorCode":1800,"navigatingURL":"https://github.com/crabrowser/cra/issues/107-About:blank","url":"About:blank"}, "out": null},
+  {"name": "from the tests 1", "in": {"attempt":0,"errorCode":-20,"navigatingURL":null,"url":"chrome://settings"}, "out": null},
+  {"name": "from the tests 2", "in": {"attempt":0,"errorCode":-20,"navigatingURL":null,"url":"https://example.com/"}, "out": 0.25},
+  {"name": "from the tests 3", "in": {"attempt":0,"errorCode":-20,"navigatingURL":"about:blank","url":"http://127.0.0.1:8000/a"}, "out": 0.25}
+]},
+{"id": "HeldPageRetry.wait", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]}
+]}

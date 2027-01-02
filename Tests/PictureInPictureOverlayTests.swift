@@ -152,7 +152,7 @@ enum PictureInPictureOverlayTests {
         let controls = overlay.controls
         controls.debugShow()
         let tips = controls.subviews.flatMap(\.subviews).compactMap { $0 as? ArcTooltipAnchorView }
-        expect(tips.count == 6 && tips.allSatisfy { $0.allowsPresentation() },
+        expect(tips.count == 7 && tips.allSatisfy { $0.allowsPresentation() },
                "normal PiP hover can show tooltips")
         let tip = NSPanel(contentRect: target.frame.insetBy(dx: 20, dy: 20),
                           styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)

@@ -1,0 +1,8 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+FavoriteTileView position 150 ms curve 0.25,0.10,0.25,1.00
+NSView position.y 400 ms keyframes 25 linear
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00

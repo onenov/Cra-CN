@@ -615,6 +615,16 @@ final class FloatingSidebarController {
         pointerMoved()
         return uncovered
     }
+
+    /// The pointer rests on the sidebar that is out, for a scenario. The window counts as uncovered there, as at the edge:
+    /// a move of the Mac's own mouse brings a look, and another app's window over the test copy sent the sidebar in.
+    func debugRestOverSidebar() {
+        let host = shell.sidebarHost
+        guard let drawn = host.window else { return }
+        pointerOverWindow = { _ in true }
+        debugRestingPointer = drawn.convertPoint(toScreen: host.convert(CGPoint(x: host.bounds.midX, y: host.bounds.midY), to: nil))
+    }
+
     /// Where the pointer is, in screen points: the Mac's, or the one a scenario rests (`debugRestingPointer`).
     private var mouseLocation: CGPoint { debugRestingPointer ?? NSEvent.mouseLocation }
     /// Where the pointer is for the sidebar's decisions (a ⌃Space reveal's hold, #1094).
@@ -861,7 +871,7 @@ final class FloatingSidebarController {
     private func roundSlider(_ radius: CGFloat, radii: WindowCorners?) {
         guard let layer = slider.layer else { return }
         if radii == nil, !LayerCorners.hasMask(layer) {
-            layer.cornerRadius = radius
+            slider.layer?.cornerRadius = radius
         } else {
             LayerCorners.apply(layer, radii: radii ?? WindowCorners(uniform: Double(radius)), flipped: slider.isFlipped)
         }
@@ -918,49 +928,11 @@ final class FloatingSidebarController {
     /// The outline round each corner rounder than the layer's own (`syncEdgeArcs`).
     private var edgeArcs: [CALayer] = []
 
-    /// The outline (Arc's edge, #1219) is the layer's border, drawn at the layer's one radius, the least of its corners;
-    /// a rounder corner's mask cuts it away there, out to where that corner's curve meets the edges. In each such corner a
-    /// border of its own, rounded only there and with the same curve, shows only over that stretch, so the line runs on
-    /// round it. Its colour and width are the layer's, so the outline's setting and its dimming under a sheet hold.
+    /// The outline (Arc's edge, #1219) is the layer's border; round a rounder corner LayerCorners carries it on. Its colour
+    /// and width are the layer's, so the outline's setting and its dimming under a sheet hold.
     private func syncEdgeArcs() {
         guard let layer = slider.layer else { return }
-        let width = layer.borderWidth, least = layer.cornerRadius
-        let rounder: [(CACornerMask, CGFloat)] = shownRadii.map { r in
-            let flipped = slider.isFlipped
-            return [(flipped ? .layerMinXMinYCorner : .layerMinXMaxYCorner, r.topLeft),
-                    (flipped ? .layerMaxXMinYCorner : .layerMaxXMaxYCorner, r.topRight),
-                    (flipped ? .layerMinXMaxYCorner : .layerMinXMinYCorner, r.bottomLeft),
-                    (flipped ? .layerMaxXMaxYCorner : .layerMaxXMinYCorner, r.bottomRight)]
-                .map { ($0.0, CGFloat($0.1)) }.filter { $0.1 > least }
-        } ?? []
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        while edgeArcs.count > (width > 0 ? rounder.count : 0) { edgeArcs.removeLast().removeFromSuperlayer() }
-        if width > 0 {
-            for (i, (corner, radius)) in rounder.enumerated() {
-                if i == edgeArcs.count {
-                    let arc = CALayer()
-                    arc.zPosition = 10_000
-                    arc.mask = CALayer()
-                    arc.mask?.backgroundColor = NSColor.black.cgColor
-                    edgeArcs.append(arc)
-                }
-                let arc = edgeArcs[i]
-                if arc.superlayer !== layer { layer.addSublayer(arc) }
-                arc.frame = layer.bounds
-                arc.cornerCurve = layer.cornerCurve
-                arc.maskedCorners = corner
-                arc.cornerRadius = radius
-                arc.borderWidth = width
-                arc.borderColor = layer.borderColor
-                // A continuous corner's curve meets the edges about 1.53 radii from the corner.
-                let b = layer.bounds, side = min(radius * 1.53 + 1, b.width / 2, b.height / 2)
-                let maxX = corner.contains(.layerMaxXMinYCorner) || corner.contains(.layerMaxXMaxYCorner)
-                let maxY = corner.contains(.layerMinXMaxYCorner) || corner.contains(.layerMaxXMaxYCorner)
-                arc.mask?.frame = CGRect(x: maxX ? b.width - side : 0, y: maxY ? b.height - side : 0, width: side, height: side)
-            }
-        }
-        CATransaction.commit()
+        LayerCorners.traceBorder(layer, radii: shownRadii, flipped: slider.isFlipped, arcs: &edgeArcs)
     }
     /// cra://debug?floatingSidebar=corners: " corners=<tl>,<tr>,<bl>,<br> arcs=<n>" where they differ, else nothing.
     private var cornersByOneReadout: String {
@@ -1523,6 +1495,7 @@ final class FloatingSidebarController {
         restingBackdropRefresh?.cancel()
         let spring = CASpringAnimation(perceptualDuration: LibrarySwipe.response, bounce: 0)
         spring.initialVelocity = velocity
+        MotionLog.frames(spring.perceptualDuration)
         let finish = DispatchWorkItem { [weak self] in
             guard let self, self.isShown else { return }
             self.restingBackdropRefresh = nil

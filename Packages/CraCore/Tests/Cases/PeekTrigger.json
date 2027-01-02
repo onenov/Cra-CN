@@ -1,0 +1,53 @@
+{"format": 1, "source": "PeekTrigger.swift", "functions": [
+{"id": "PeekTrigger.keepsOpenedPage(_:keysDecide:)", "takes": [["url", "String"], ["keysDecide", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"keysDecide":false,"url":"about:blank"}, "out": false},
+  {"name": "edge 1", "in": {"keysDecide":false,"url":"File"}, "out": false},
+  {"name": "from the tests 2", "in": {"keysDecide":false,"url":"http://127.0.0.1:8765/same.html"}, "out": true},
+  {"name": "from the tests 3", "in": {"keysDecide":true,"url":"http://localhost:8765/other.html"}, "out": false},
+  {"name": "word file", "in": {"keysDecide":false,"url":"file://127.0.0.1:8765/same.html"}, "out": true},
+  {"name": "word https", "in": {"keysDecide":false,"url":"https://127.0.0.1:8765/same.html"}, "out": true}
+]},
+{"id": "PeekTrigger.leavesPeek(_:shiftClick:newTab:)", "takes": [["url", "String"], ["shiftClick", "Bool"], ["newTab", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"newTab":true,"shiftClick":false,"url":""}, "out": false},
+  {"name": "from the tests 2", "in": {"newTab":true,"shiftClick":false,"url":"file:///tmp/a.html"}, "out": true},
+  {"name": "from the tests 3", "in": {"newTab":true,"shiftClick":false,"url":"about:blank"}, "out": false},
+  {"name": "word http", "in": {"newTab":true,"shiftClick":false,"url":"http:///tmp/a.html"}, "out": true},
+  {"name": "word https", "in": {"newTab":true,"shiftClick":false,"url":"https:///tmp/a.html"}, "out": true}
+]},
+{"id": "PeekTrigger.opens(_:from:shiftClick:forceClick:newTab:fromPinned:settings:)", "takes": [["url", "String"], ["page", "String"], ["shiftClick", "Bool"], ["forceClick", "Bool"], ["newTab", "Bool"], ["fromPinned", "Bool"], ["settings", "AppSettings"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"forceClick":false,"fromPinned":false,"newTab":true,"page":"-1","settings":{"chromeEngine":false,"commandBarCurrentSpaceOnly":false,"commandBarExcludedSites":[],"commandBarRecentRows":2,"commandBarRows":0,"commandBarScopeMigrated":true,"commandBarSiteColor":false,"cornerRoundness":3,"crashReports":"never"},"shiftClick":false,"url":"httpshttps://github.com/crabrowser/cra/issues/12"}, "out": false},
+  {"name": "edge 2", "in": {"forceClick":true,"fromPinned":false,"newTab":true,"page":" peek ","settings":{"peekOnForceClick":false},"shiftClick":true,"url":"https://github.com/crabrowser/cra/issues/12"}, "out": false},
+  {"name": "edge 3", "in": {"forceClick":true,"fromPinned":true,"newTab":false,"page":"https://github.com/crabrowser/cra/issues/12","settings":{"peekOnForceClick":false},"shiftClick":true,"url":"https://example.com/"}, "out": false},
+  {"name": "edge 4", "in": {"forceClick":true,"fromPinned":true,"newTab":false,"page":"FILE:///USERS/ME/A.PDF","settings":{},"shiftClick":false,"url":"%2F%z"}, "out": false},
+  {"name": "edge 5", "in": {"forceClick":true,"fromPinned":true,"newTab":true,"page":"javascri","settings":{},"shiftClick":false,"url":"http"}, "out": false},
+  {"name": "edge 6", "in": {"forceClick":false,"fromPinned":false,"newTab":true,"page":"ttps://example.com/","settings":{},"shiftClick":false,"url":"file"}, "out": false},
+  {"name": "edge 7", "in": {"forceClick":true,"fromPinned":false,"newTab":false,"page":"https://github.com/crabrowser/cra/issues/12","settings":{"peekOnForceClick":false},"shiftClick":true,"url":"https://github.com/crabrowser/cra/issues/12"}, "out": false},
+  {"name": "edge 8", "in": {"forceClick":false,"fromPinned":false,"newTab":true,"page":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","settings":{"calendarMeetingLink":"twoMinutes","calendarTimeToNextMeeting":true,"chatGPTInCommandBar":false,"chromeEngine":true,"commandBarCurrentSpaceOnly":true,"commandBarExcludedSites":[],"commandBarRecentRows":15,"commandBarRows":30,"notifyMe":true},"shiftClick":false,"url":"https://user:pw@example.com:8443/a%20b"}, "out": false},
+  {"name": "edge 9", "in": {"forceClick":true,"fromPinned":true,"newTab":true,"page":"1","settings":{},"shiftClick":false,"url":"file"}, "out": false},
+  {"name": "edge 10", "in": {"forceClick":false,"fromPinned":false,"newTab":false,"page":" http://127.0.0.1:8765/lab.html ","settings":{},"shiftClick":false,"url":"h"}, "out": false}
+]},
+{"id": "PeekTrigger.popUpPeeks(_:from:inBackground:reopenedFromBlocked:fromPinned:settings:)", "takes": [["url", "String"], ["page", "String"], ["inBackground", "Bool"], ["reopenedFromBlocked", "Bool"], ["fromPinned", "Bool"], ["settings", "AppSettings"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"fromPinned":true,"inBackground":false,"page":"http://127.0.0.1:8765/lab.html","reopenedFromBlocked":false,"settings":{},"url":""}, "out": false},
+  {"name": "from the tests 2", "in": {"fromPinned":true,"inBackground":false,"page":"http://127.0.0.1:8765/lab.html","reopenedFromBlocked":false,"settings":{},"url":"http://127.0.0.1:8765/lab.html"}, "out": true},
+  {"name": "from the tests 3", "in": {"fromPinned":true,"inBackground":false,"page":"http://127.0.0.1:8765/lab.html","reopenedFromBlocked":false,"settings":{},"url":"about:blank"}, "out": false},
+  {"name": "from the tests 4", "in": {"fromPinned":true,"inBackground":false,"page":"http://127.0.0.1:8765/lab.html","reopenedFromBlocked":true,"settings":{},"url":"http://localhost:8765/other.html"}, "out": false},
+  {"name": "edge 1", "in": {"fromPinned":true,"inBackground":false,"page":"https://github.com/crabrowser/cra/issues/1545","reopenedFromBlocked":true,"settings":{"sendAnonymousData":true},"url":"filehttps://github.com/crabrowser/cra/issues/1545"}, "out": false},
+  {"name": "edge 2", "in": {"fromPinned":true,"inBackground":false,"page":"https://github.com/crabrowser/cra/issues/1771","reopenedFromBlocked":false,"settings":{},"url":"https"}, "out": false},
+  {"name": "edge 3", "in": {"fromPinned":false,"inBackground":false,"page":"https://github.com/crabrowser/cra/issues/1545","reopenedFromBlocked":false,"settings":{},"url":"https://github.com/crabrowser/cra/i"}, "out": false},
+  {"name": "edge 4", "in": {"fromPinned":false,"inBackground":false,"page":"FILE","reopenedFromBlocked":false,"settings":{"adaptiveDarkSites":{":":false,"https":false},"darkenWebsites":true,"groupAutoColor":true,"lightWebsites":[{"host":"webkit.webprefs.force_dark_mode_enabled"},{"host":"a/b/c.txt/A"}]},"url":"http"}, "out": false},
+  {"name": "edge 5", "in": {"fromPinned":false,"inBackground":false,"page":"192.168.0.1","reopenedFromBlocked":true,"settings":{},"url":"https://github.com/crabrowser/cra/issues/1545file"}, "out": false}
+]},
+{"id": "PeekTrigger.webKitAsks(_:mainFrame:shiftClick:)", "takes": [["url", "String"], ["mainFrame", "Bool"], ["shiftClick", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"mainFrame":true,"shiftClick":true,"url":"about:blank"}, "out": true},
+  {"name": "from the tests 2", "in": {"mainFrame":false,"shiftClick":true,"url":"about:blank"}, "out": false},
+  {"name": "edge 1", "in": {"mainFrame":false,"shiftClick":true,"url":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": true},
+  {"name": "from the tests 3", "in": {"mainFrame":false,"shiftClick":true,"url":"http://localhost:8765/other.html"}, "out": true},
+  {"name": "from the tests 4", "in": {"mainFrame":false,"shiftClick":false,"url":"http://localhost:8765/other.html"}, "out": false}
+]},
+{"id": "PeekTrigger.webKitOpensTabInFront(mainFrame:shiftClick:)", "takes": [["mainFrame", "Bool"], ["shiftClick", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"mainFrame":true,"shiftClick":true}, "out": true},
+  {"name": "from the tests 2", "in": {"mainFrame":false,"shiftClick":true}, "out": false},
+  {"name": "from the tests 3", "in": {"mainFrame":true,"shiftClick":false}, "out": false},
+  {"name": "from the tests 4", "in": {"mainFrame":false,"shiftClick":false}, "out": false}
+]}
+]}

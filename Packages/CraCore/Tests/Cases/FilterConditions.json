@@ -1,0 +1,39 @@
+{"format": 1, "source": "FilterConditions.swift", "functions": [
+{"id": "FilterConditions.active(_:)", "takes": [["lines", "[Substring]"]], "gives": "(lines: [Substring], skipped: Int)", "cases": [
+  {"name": "from the tests 1", "in": {"lines":[]}, "out": {"lines":[],"skipped":0}},
+  {"name": "from the tests 2", "in": {"lines":["0.0.0.0 tracker.example ## ad server","127.0.0.1 ads.example # ## note","::1 ipv6.example ## ipv6","0.0.0.0 exc.example # see #@#","0.0.0.0\ttab.example\t## note","plain.example ## note","*.wild.example ## note","address=/dns.example/0.0.0.0 # ## comment","0.0.0.0\ttab2.example\t##note","plain2.example\t##note","plain3.example#note##.ad","plain4.example#näme##.ad"]}, "out": {"lines":["0.0.0.0 tracker.example ## ad server","127.0.0.1 ads.example # ## note","::1 ipv6.example ## ipv6","0.0.0.0 exc.example # see #@#","0.0.0.0\ttab.example\t## note","plain.example ## note","*.wild.example ## note","address=/dns.example/0.0.0.0 # ## comment","0.0.0.0\ttab2.example\t##note","plain2.example\t##note","plain3.example#note##.ad","plain4.example#näme##.ad"],"skipped":0}},
+  {"name": "edge 1", "in": {"lines":["!#endif","!#if /(","(","|","https://github.com/crabrowser/cra/issue","!#if /"]}, "out": {"lines":[],"skipped":3}},
+  {"name": "edge 2", "in": {"lines":["aa"]}, "out": {"lines":["aa"],"skipped":0}},
+  {"name": "edge 3", "in": {"lines":["0","&"]}, "out": {"lines":["0","&"],"skipped":0}},
+  {"name": "edge 4", "in": {"lines":["!","nv_chromium","*.example.com"]}, "out": {"lines":["!","nv_chromium","*.example.com"],"skipped":0}},
+  {"name": "edge 5", "in": {"lines":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","!#if ","https://example.com/","!#if ]:has-text(/Promoted|Gesponsert/)","","!"]}, "out": {"lines":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","!#if ","https://example.com/"],"skipped":0}},
+  {"name": "edge 6", "in": {"lines":["b",".split(separator: &","!#if -a","x.com"]}, "out": {"lines":["b",".split(separator: &"],"skipped":1}},
+  {"name": "edge 7", "in": {"lines":["!#endif","!#if /(","(","https://github.com/crabrowser/cra/issue","!#if /"]}, "out": {"lines":[],"skipped":2}},
+  {"name": "edge 8", "in": {"lines":[" !#else "]}, "out": {"lines":[],"skipped":0}},
+  {"name": "edge 9", "in": {"lines":[" !#else ","!#else"]}, "out": {"lines":[],"skipped":0}},
+  {"name": "edge 10", "in": {"lines":["!#if .split(separator: ","b"]}, "out": {"lines":[],"skipped":1}},
+  {"name": "edge 11", "in": {"lines":["!#endif","(","|","https://github.com/crabrowser/cra/issue","!#if /"]}, "out": {"lines":["(","|","https://github.com/crabrowser/cra/issue"],"skipped":0}},
+  {"name": "edge 12", "in": {"lines":["!#endifhttps://github.com/crabrowser/cra/issues/845","!#endif","!#endif"]}, "out": {"lines":["!#endifhttps://github.com/crabrowser/cra/issues/845"],"skipped":0}},
+  {"name": "edge 13", "in": {"lines":["!#endif","!#endifhttps://github.com/crabrowser/cra/issues/845","!#endif","!#endif"]}, "out": {"lines":["!#endifhttps://github.com/crabrowser/cra/issues/845"],"skipped":0}},
+  {"name": "from the tests 3", "in": {"lines":["!#if ext_abp","##.banner","!#endif"]}, "out": {"lines":[],"skipped":1}},
+  {"name": "from the tests 4", "in": {"lines":["!#if ext_abp","!#include easylist_cookie_specific_uBO.txt","!#endif"]}, "out": {"lines":[],"skipped":0}},
+  {"name": "from the tests 5", "in": {"lines":["!#include other.txt","!#if ext_ublock","a.example##+js(set-constant, one, 1)","!#else","a.example##+js(set-constant, two, 1)","!#endif"]}, "out": {"lines":["!#include other.txt","a.example##+js(set-constant, two, 1)"],"skipped":1}},
+  {"name": "from the tests 6", "in": {"lines":["||tracker.example^$third-party","||cdn.example^$script","||excepted.example^","@@||media.excepted.example/allowed.png","!#if ext_ublock","||conditional.example^","##.conditional","!#endif"]}, "out": {"lines":["||tracker.example^$third-party","||cdn.example^$script","||excepted.example^","@@||media.excepted.example/allowed.png"],"skipped":2}}
+]},
+{"id": "FilterConditions.holds(_:)", "takes": [["expression", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"expression":"paused.example"}, "out": false},
+  {"name": "edge 2", "in": {"expression":"(env_mobile || env_chromium) && !adguard"}, "out": true},
+  {"name": "edge 3", "in": {"expression":"  "}, "out": false},
+  {"name": "edge 4", "in": {"expression":"!#endif"}, "out": true},
+  {"name": "edge 5", "in": {"expression":"("}, "out": false},
+  {"name": "edge 6", "in": {"expression":")"}, "out": false},
+  {"name": "edge 7", "in": {"expression":"A"}, "out": false},
+  {"name": "edge 8", "in": {"expression":"ext_ublockx.com#@?#span:has-text(Ad)"}, "out": false},
+  {"name": "edge 9", "in": {"expression":"&"}, "out": false},
+  {"name": "from the tests 1", "in": {"expression":"env_chromium"}, "out": true},
+  {"name": "word env_mv3", "in": {"expression":"env_mv3"}, "out": true}
+]},
+{"id": "FilterConditions.trueTokens", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["env_chromium","env_mv3"]}
+]}
+]}

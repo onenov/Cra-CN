@@ -1,0 +1,11 @@
+{"format": 1, "source": "WebKitFullscreenClose.swift", "functions": [
+{"id": "WebKitFullscreenClose.State.forShadow", "takes": [["self", "WebKitFullscreenClose.State"]], "gives": "DrawnShadowPlacement.PageFullScreen", "cases": [
+  {"name": "edge 1", "in": {"self":"out"}, "out": "none"},
+  {"name": "edge 2", "in": {"self":"entering"}, "out": "entering"},
+  {"name": "edge 3", "in": {"self":"inFullscreen"}, "out": "inside"},
+  {"name": "edge 4", "in": {"self":"exiting"}, "out": "none"}
+]},
+{"id": "WebKitFullscreenClose.longestWait", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 5}
+]}
+]}

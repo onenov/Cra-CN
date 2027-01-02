@@ -1,0 +1,31 @@
+# An extension in a tab container opens its own databases (IndexedDB) where its chrome.storage comes from, the profile's
+# (YamauchiT, GitHub discussion #1749; Victor, 1 Jan 2027: yes). Stylus keeps its styles there, so a container had none.
+# A row written in Default is there in Work, one written in Work lands in Default's, and a website's databases stay the
+# container's own. Needs the engine with patches/extension-shared-databases.patch.
+budget rss=900 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+extension ${FIXTURES}/Extension
+cra://open?url=chrome-extension://${EXTENSION_ID}/options.html?n=default
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"'at:'+location.search"} at:\?n=default
+cra://debug?cdp=Runtime.evaluate&params={"expression":"new Promise((ok,no)=>{const r=indexedDB.open('styles',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('s','readwrite');t.objectStore('s').put('dark','one');t.oncomplete=()=>{r.result.close();ok('default-put:ok')}}})","awaitPromise":true}
+expect-log Cra cdp Runtime.evaluate .*default-put:ok
+cra://open?url=chrome-extension://${EXTENSION_ID}/options.html?n=boxed
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"'at:'+location.search"} at:\?n=boxed
+cra://debug?rowContainer=moved&row=n=boxed&move=Work
+until-log cra://debug?rowContainer=boxed&row=n=boxed row container boxed: Work .*folder=container Work$
+# A page with databases of its own would be asked to make them here (upgrade), and has no row.
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"new\u0020Promise(ok=>{const\u0020r=indexedDB.open('styles',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>{const\u0020g=r.result.transaction('s').objectStore('s').get('one');g.onsuccess=()=>{r.result.close();ok('work-get:'+g.result)}}})","awaitPromise":true} work-get:dark
+cra://debug?cdp=Runtime.evaluate&params={"expression":"new Promise((ok,no)=>{const r=indexedDB.open('styles',1);r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('s','readwrite');t.objectStore('s').put('from-work','two');t.oncomplete=()=>{r.result.close();ok('work-put:ok')}}})","awaitPromise":true}
+expect-log Cra cdp Runtime.evaluate .*work-put:ok
+cra://open?url=chrome-extension://${EXTENSION_ID}/options.html?n=back
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"'at:'+location.search"} at:\?n=back
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"new\u0020Promise(ok=>{const\u0020r=indexedDB.open('styles',1);r.onsuccess=()=>{const\u0020g=r.result.transaction('s').objectStore('s').get('two');g.onsuccess=()=>{r.result.close();ok('default-get:'+g.result)}}})","awaitPromise":true} default-get:from-work
+# A website's databases are still each container's own.
+cra://open?url=${PAGE}?n=site
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?cdp=Runtime.evaluate&params={"expression":"new Promise(ok=>{const r=indexedDB.open('site',1);r.onsuccess=()=>{r.result.close();ok('site-made:ok')}})","awaitPromise":true}
+expect-log Cra cdp Runtime.evaluate .*site-made:ok
+cra://debug?rowContainer=moved&row=n=site&move=Work
+until-log cra://debug?rowContainer=site&row=n=site row container site: Work .*folder=container Work$
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"indexedDB.databases().then(d=>'work-site:'+d.length)","awaitPromise":true} work-site:0
+reject-log fault:

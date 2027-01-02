@@ -1,0 +1,15 @@
+{"format": 1, "source": "BookmarkTextDecoder.swift", "functions": [
+{"id": "BookmarkTextDecoder.decode(_:)", "takes": [["self", "BookmarkTextDecoder"], ["text", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{},"text":"gt"}, "out": "gt"},
+  {"name": "edge 2", "in": {"self":{},"text":"&lt;&gt;&quot;&#39;&amp;&amp;#38; &#38;amp; &#x26;lt; &amp;lt;"}, "out": "<>\"'&&#38; &amp; &lt; &lt;"},
+  {"name": "edge 3", "in": {"self":{},"text":"&#38; &amp; &lt; &lt;"}, "out": "& & < <"},
+  {"name": "edge 4", "in": {"self":{},"text":"?x=1&#38;y=2&#x26;z=3"}, "out": "?x=1&y=2&z=3"},
+  {"name": "edge 5", "in": {"self":{},"text":" J&#xFC;rg  &#X1F680; &#128640; /../../etc"}, "out": "Jürg  🚀 🚀 /../../etc"},
+  {"name": "edge 6", "in": {"self":{},"text":"a&b &&#; &#x; &#0; &#xD800; &#1114112; &#123456789123456789; &#12A; &#42"}, "out": "a&b &&#; &#x; &#0; &#xD800; &#1114112; &#123456789123456789; &#12A; &#42"},
+  {"name": "edge 7", "in": {"self":{},"text":"a&b &&#; &#x; &#0; &#xD800; &#1114112; &#123456789123456789; &#12A; &#42- J&#xFC;rg  &#X1F680; &#128640; "}, "out": "a&b &&#; &#x; &#0; &#xD800; &#1114112; &#123456789123456789; &#12A; &#42- Jürg  🚀 🚀"},
+  {"name": "edge 8", "in": {"self":{},"text":"a&b &&#; &#x; &#0;"}, "out": "a&b &&#; &#x; &#0;"},
+  {"name": "edge 9", "in": {"self":{},"text":"<>\"'&&amp;#38; &#38;amp; &#x26;lt; &amp;lt;"}, "out": "<>\"'&&#38; &amp; &lt; &lt;"},
+  {"name": "word amp", "in": {"self":{},"text":"&#38; &amp; &lt; &lt;"}, "out": "& & < <"},
+  {"name": "word lt", "in": {"self":{},"text":"&#38; &lt; &lt; &lt;"}, "out": "& < < <"}
+]}
+]}

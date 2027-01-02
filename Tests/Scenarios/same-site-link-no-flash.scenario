@@ -11,6 +11,7 @@
 # only a few are asked for. A tab's first page waits for the ad filter's rules, seconds on a busy Mac, with nothing in
 # the tab yet, and its first picture can come seconds after it has loaded: each watch starts once the page it leaves
 # from is on screen (until-log).
+requires real-mac a picture of Cra's window on GitHub's virtual Mac leaves out the page, only the canvas behind it shows
 budget rss=1100 stalls50=60 perfcpu=1
 pace 0.2
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": true, "websiteAppearance": "light"}

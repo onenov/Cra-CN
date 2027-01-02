@@ -1,0 +1,63 @@
+{"format": 1, "source": "RefreshButton.swift", "functions": [
+{"id": "RefreshButton.glyph(loadingFor:ignoresCache:developerMode:)", "takes": [["loadingFor", "Double?"], ["ignoresCache", "Bool"], ["developerMode", "Bool"]], "gives": "RefreshButton.Glyph", "cases": [
+  {"name": "edge 1", "in": {"developerMode":false,"ignoresCache":true,"loadingFor":null}, "out": "ignoreCacheReload"},
+  {"name": "edge 2", "in": {"developerMode":true,"ignoresCache":false,"loadingFor":17}, "out": "reload"},
+  {"name": "edge 3", "in": {"developerMode":false,"ignoresCache":false,"loadingFor":3}, "out": "stop"},
+  {"name": "edge 4", "in": {"developerMode":true,"ignoresCache":true,"loadingFor":-0.5}, "out": "ignoreCacheReload"},
+  {"name": "from the tests 1", "in": {"developerMode":true,"ignoresCache":true,"loadingFor":0}, "out": "ignoreCacheReload"},
+  {"name": "from the tests 2", "in": {"developerMode":false,"ignoresCache":false,"loadingFor":0}, "out": "reload"},
+  {"name": "from the tests 3", "in": {"developerMode":false,"ignoresCache":false,"loadingFor":0.5}, "out": "stop"},
+  {"name": "from the tests 4", "in": {"developerMode":false,"ignoresCache":false,"loadingFor":0.49}, "out": "reload"},
+  {"name": "from the tests 5", "in": {"developerMode":false,"ignoresCache":false,"loadingFor":null}, "out": "reload"}
+]},
+{"id": "RefreshButton.nextChange(loadingFor:ignoresCache:developerMode:)", "takes": [["loadingFor", "Double?"], ["ignoresCache", "Bool"], ["developerMode", "Bool"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"developerMode":true,"ignoresCache":true,"loadingFor":2}, "out": null},
+  {"name": "edge 2", "in": {"developerMode":false,"ignoresCache":false,"loadingFor":-0.5}, "out": 1},
+  {"name": "edge 3", "in": {"developerMode":false,"ignoresCache":false,"loadingFor":null}, "out": null},
+  {"name": "edge 4", "in": {"developerMode":false,"ignoresCache":false,"loadingFor":0.2}, "out": 0.3},
+  {"name": "edge 5", "in": {"developerMode":false,"ignoresCache":false,"loadingFor":0.3}, "out": 0.2},
+  {"name": "edge 6", "in": {"developerMode":false,"ignoresCache":false,"loadingFor":0.355}, "out": 0.14500000000000002},
+  {"name": "from the tests 1", "in": {"developerMode":false,"ignoresCache":false,"loadingFor":0}, "out": 0.5},
+  {"name": "from the tests 2", "in": {"developerMode":true,"ignoresCache":true,"loadingFor":0.5}, "out": null}
+]},
+{"id": "RefreshButton.spin(wasLoading:isLoading:ignoresCache:)", "takes": [["wasLoading", "Bool"], ["isLoading", "Bool"], ["ignoresCache", "Bool"]], "gives": "RefreshButton.Spin?", "cases": [
+  {"name": "edge 1", "in": {"ignoresCache":false,"isLoading":false,"wasLoading":false}, "out": null},
+  {"name": "edge 2", "in": {"ignoresCache":true,"isLoading":true,"wasLoading":false}, "out": "clockwise"},
+  {"name": "edge 3", "in": {"ignoresCache":true,"isLoading":false,"wasLoading":true}, "out": "anticlockwise"},
+  {"name": "edge 4", "in": {"ignoresCache":true,"isLoading":false,"wasLoading":false}, "out": null},
+  {"name": "edge 5", "in": {"ignoresCache":false,"isLoading":true,"wasLoading":false}, "out": null},
+  {"name": "edge 6", "in": {"ignoresCache":false,"isLoading":false,"wasLoading":true}, "out": null},
+  {"name": "edge 7", "in": {"ignoresCache":false,"isLoading":true,"wasLoading":true}, "out": null},
+  {"name": "edge 8", "in": {"ignoresCache":true,"isLoading":true,"wasLoading":true}, "out": null}
+]},
+{"id": "RefreshButton.spinDamping", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.7}
+]},
+{"id": "RefreshButton.spinDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.45}
+]},
+{"id": "RefreshButton.spinFrequency", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 19.3}
+]},
+{"id": "RefreshButton.spinTurns(at:)", "takes": [["t", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"t":9}, "out": 1},
+  {"name": "edge 2", "in": {"t":-0.19}, "out": 0},
+  {"name": "edge 3", "in": {"t":0.05}, "out": 0.29004368956860604},
+  {"name": "edge 4", "in": {"t":0.195}, "out": 1.0336498399320115},
+  {"name": "edge 5", "in": {"t":0.011}, "out": 0.020384294886460208},
+  {"name": "edge 6", "in": {"t":0.19}, "out": 1.028940653602987},
+  {"name": "from the tests 1", "in": {"t":0}, "out": 0}
+]},
+{"id": "RefreshButton.stopDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "RefreshButton.swapCurve", "takes": [], "gives": "[Double]", "cases": [
+  {"name": "value", "out": [0,0,0.58,1]}
+]},
+{"id": "RefreshButton.swapDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "RefreshButton.swapScale", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.7}
+]}
+]}

@@ -73,12 +73,35 @@ public enum MCPUploadCopy {
 
 /// Files an agent never hands to a page, whatever the page talked it into: keys and sign-ins, and Cra's own data.
 public enum MCPUploadPlaces {
-    private static let refused = [".ssh", ".gnupg", ".aws", "Library/Keychains"]
+    /// In the home folder: a file, or a folder with everything in it.
+    private static let refused = [
+        ".ssh", ".gnupg", ".aws", "Library/Keychains",
+        // Sign-ins command line tools keep.
+        ".config/gh", ".config/hub", ".config/glab-cli", ".config/gcloud", ".config/op", ".config/git/credentials", ".azure", ".kube", ".docker/config.json",
+        ".netrc", ".git-credentials", ".npmrc", ".yarnrc.yml", ".pypirc", ".cargo/credentials", ".cargo/credentials.toml", ".gem/credentials",
+        ".pgpass", ".my.cnf", ".vault-token", ".terraform.d/credentials.tfrc.json", ".password-store",
+        ".codex/auth.json", ".claude/.credentials.json", ".claude.json",
+        // Other browsers: their cookies and saved passwords. Every one the import window lists is here (StoreTests).
+        "Library/Cookies", "Library/Safari", "Library/Containers/com.apple.Safari",
+    ] + ["Google/Chrome", "Google/Chrome Beta", "Google/Chrome Dev", "Google/Chrome Canary", "Chromium", "BraveSoftware", "Microsoft Edge",
+         "Arc", "Dia", "Vivaldi", "com.operasoftware.Opera", "com.operasoftware.OperaGX", "Firefox", "zen", "LibreWolf", "Orion", "Crest",
+         "com.ardia.browser", "com.phibrowser.Mac", "net.imput.helium", "Yab", "Fast", "Aside"].map { "Library/Application Support/" + $0 }
 
     /// `exports`: the folders in Cra's data where the agent's own PDFs and downloads are saved, which it may pass on.
     public static func allows(_ path: String, home: String, dataFolders: [String], exports: [String]) -> Bool {
         let file = parts(path)
-        return exports.contains { file.starts(with: parts($0)) } || !(refused.map { home + "/" + $0 } + dataFolders).contains { file.starts(with: parts($0)) }
+        guard !refused.contains(where: { file.starts(with: parts(home + "/" + $0)) }) else { return false }
+        return !dataFolders.contains { file.starts(with: parts($0)) } || exports.contains {
+            let folder = URL(fileURLWithPath: $0)
+            return file.starts(with: parts(folder.deletingLastPathComponent().path) + [folder.lastPathComponent.lowercased()])
+        }
+    }
+
+    /// Where an open file really is: a folder on its path can be swapped for a link between the check and the open.
+    public static func allows(opened file: Int32, home: String, dataFolders: [String], exports: [String]) -> Bool {
+        var path = [CChar](repeating: 0, count: Int(MAXPATHLEN))
+        guard fcntl(file, F_GETPATH, &path) == 0 else { return false }
+        return allows(String(cString: path), home: home, dataFolders: dataFolders, exports: exports)
     }
 
     /// The Mac's disks take upper and lower case as the same name.

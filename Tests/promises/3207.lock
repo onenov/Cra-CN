@@ -1,0 +1,4 @@
+#3207  Packages/CraCore/Tests/CraCoreTests/CommandNeedTests.swift::aCommandActsOnlyWithWhatItNeeds  f3edbc7069b9
+#3207  Packages/CraCore/Tests/CraCoreTests/CommandNeedTests.swift::aSplitCanBeAddedToAnyTab  5f17858738f1
+#3207  Packages/CraCore/Tests/CraCoreTests/CommandNeedTests.swift::splitCommandsNeedASplit  37d01bc50550
+#3207  Tests/Scenarios/command-bar-relevant-commands.scenario  f61e44600c29

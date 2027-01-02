@@ -1,0 +1,154 @@
+{"format": 1, "source": "BoostZap.swift", "functions": [
+{"id": "Boost.unzap(_:)", "takes": [["self", "Boost"], ["selector", "String"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"selector":"window.__craZap&&window.__craZap.dim(","self":{"brightness":52.66871861460875,"contrast":46.25814253149828,"css":"","darkHue":0.6795856005132257,"enabled":false,"font":32,"host":"example.com","hue":0.3147531322542042,"id":"00000001-0000-4000-8000-000000000001","invert":false,"js":"","name":"My Boost","saturation":68.67344091340416,"strength":0.6159604317749774,"textCase":"upper","textScale":1.25,"zapped":[".banner"]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"selector":" ","self":{"brightness":32.01,"contrast":0,"css":"0Zap this","darkHue":0,"enabled":true,"font":1,"host":"","hue":0.333333,"id":"00000001-0000-4000-8000-000000000001","invert":false,"js":"[1,2]","name":"'+V+'","saturation":0.010001,"strength":0,"textCase":"upper","textScale":400,"zapped":["'+V+'","window.__craZap&&window.__craZap.dim(","null"]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"selector":"http://localhost:3000","self":{"brightness":0.01,"contrast":100,"css":"Zap this","darkHue":0.01,"enabled":true,"font":3600,"host":" {\"a\":1} ","hue":0,"id":"00000006-0000-4000-8000-000000000006","invert":false,"js":"javascript:alert(1)","name":")","saturation":2.01,"strength":1.01,"textCase":"capitalize","textScale":1.01,"zapped":[")","window.__craZap?window.__craZap.take():''"]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"selector":"ZAP THIS","self":{"brightness":50,"contrast":50,"css":"","darkHue":0,"enabled":true,"host":"example.com","hue":0,"id":"00000001-0000-4000-8000-000000000001","invert":false,"js":"","name":"My Boost","saturation":50,"strength":0,"textCase":"none","textScale":1.1,"zapped":[]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"selector":"%.","self":{"brightness":0.25,"contrast":1,"css":"a\nb\tc '+v+'","darkHue":1.5,"enabled":true,"host":"-1","hue":0,"id":"00000007-0000-4000-8000-000000000007","invert":false,"js":"KEY=VALUE.{};@<\\","name":"key=value.{};@<\\","saturation":78,"strength":0,"textCase":"lower","textScale":1,"zapped":["ZAP THIS","  "]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"selector":"'+v+'","self":{"brightness":12,"contrast":-0.666667,"css":")","darkHue":0.01,"enabled":false,"host":"'+v+'","hue":0,"id":"00000005-0000-4000-8000-000000000005","invert":true,"js":" '+v+' ","name":"Zap all related elements","saturation":0,"strength":20,"textCase":"upper","textScale":-0.99,"zapped":["  ","'+v+'"]}}, "out": {"self":{"changed":{"zapped":["  "]}}}},
+  {"name": "edge 7", "in": {"selector":"","self":{"brightness":33,"contrast":-0.01,"css":" window.__craZap&&window.__craZap.dim( ","darkHue":0,"enabled":false,"font":-1,"host":" ","hue":0,"id":"00000001-0000-4000-8000-000000000001","invert":true,"js":"color(display-p3 ","name":"#FFF","saturation":200,"strength":0,"textCase":"lower","textScale":1000,"zapped":["#FFF","window.__craZap&&window.__craZap.stop()  spaced  out ","Zap all related elements","*.example.com"]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 8", "in": {"selector":"window.__craZap&&window.__craZap.stop()","self":{"brightness":50,"contrast":50,"css":"body { color: red }","darkHue":0.125,"enabled":false,"font":null,"host":"example.com","hue":0,"id":"00000001-0000-4000-8000-000000000001","invert":false,"js":"","name":"My Boost","saturation":50,"strength":0,"textCase":"none","textScale":1,"zapped":[]}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"selector":".promo","self":{"brightness":50,"contrast":50,"css":"","darkHue":0.125,"enabled":true,"host":"example.com","hue":0,"id":"00000001-0000-4000-8000-000000000001","invert":false,"js":"","name":"My Boost","saturation":50,"strength":0,"textCase":"none","textScale":1,"zapped":[".promo"]}}, "out": {"self":{"changed":{"zapped":[]}}}}
+]},
+{"id": "Boost.zap(_:)", "takes": [["self", "Boost"], ["selector", "String"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"selector":"Https://github.com/crabrowser/cra/issues/2050","self":{"brightness":251,"contrast":250,"css":"/","darkHue":600,"enabled":true,"font":97,"host":" unzoom(tint,host)","hue":2147483647,"id":"00000005-0000-4000-8000-000000000005","invert":true,"js":"github.com/a/b","name":"unzoom(box)","saturation":67,"strength":179,"textCase":"upper","textScale":1.5,"zapped":["Zap all related elements"]}}, "out": {"self":{"changed":{"zapped":["Zap all related elements","Https://github.com/crabrowser/cra/issues/2050"]}}}},
+  {"name": "edge 2", "in": {"selector":"unzoom(tint,host)","self":{"brightness":250,"contrast":8,"css":"{};@<\\","darkHue":236,"enabled":false,"host":"unzoom(tint,host)","hue":-86,"id":"00000006-0000-4000-8000-000000000006","invert":true,"js":"no click yet","name":"unzoom(box)","saturation":29,"strength":237.01,"textCase":"capitalize","textScale":16.01,"zapped":["{pointer-events:none!important}",")"]}}, "out": {"self":{"changed":{"zapped":["{pointer-events:none!important}",")","unzoom(tint,host)"]}}}},
+  {"name": "edge 3", "in": {"selector":"Zap","self":{"brightness":50,"contrast":60,"css":"","darkHue":0.125,"enabled":true,"host":"example.com","hue":0.7,"id":"00000001-0000-4000-8000-000000000001","invert":false,"js":"","name":"My Boost","saturation":0.5,"strength":0.6,"textCase":"none","textScale":1,"zapped":[]}}, "out": {"self":{"changed":{"zapped":["Zap"]}}}},
+  {"name": "edge 4", "in": {"selector":"iframe,frame,embed,object","self":{"brightness":6.01,"contrast":59,"css":"<b class=\"x\">&amp;</b>","darkHue":499,"enabled":false,"font":123,"host":"file:///Users/me/a.pdf","hue":-86,"id":"00000006-0000-4000-8000-000000000006","invert":true,"js":"<b class=\"x\">&amp;</b>","name":"UNZOOM(TINT,HOST)","saturation":8,"strength":6,"textCase":"capitalize","textScale":246,"zapped":[]}}, "out": {"self":{"changed":{"zapped":["iframe,frame,embed,object"]}}}},
+  {"name": "edge 5", "in": {"selector":"unzoom(box)","self":{"brightness":5.881,"contrast":118,"css":"UNZOOM(TINT,HOST)","darkHue":2147483647.01,"enabled":true,"host":"{POINTER-EVENTS:NONE!IMPORTANT}","hue":93,"id":"00000008-0000-4000-8000-000000000008","invert":true,"js":"no click yet","name":"unzoom(tint,host)","saturation":235,"strength":93,"textCase":"upper","textScale":237,"zapped":["null","e.style.zoom=","","Zap all related elements"]}}, "out": {"self":{"changed":{"zapped":["null","e.style.zoom=","","Zap all related elements","unzoom(box)"]}}}},
+  {"name": "edge 6", "in": {"selector":" ","self":{"brightness":28.51,"contrast":502,"css":"cmd+shift+t","darkHue":241.01,"enabled":true,"font":-67,"host":")","hue":28.51,"id":"00000007-0000-4000-8000-000000000007","invert":false,"js":")","name":"A\nb\tc","saturation":67,"strength":501,"textCase":"lower","textScale":502,"zapped":["e.style.zoom="," ","A\nb\tc"]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"selector":")","self":{"brightness":150.99,"contrast":51,"css":"A\nB\tC","darkHue":2,"enabled":true,"font":-800,"host":"","hue":-800,"id":"00000005-0000-4000-8000-000000000005","invert":false,"js":"unzoom(tint,host)","name":"http://localhost:3000iframe,frame,embed,object","saturation":201,"strength":66,"textCase":"capitalize","textScale":66,"zapped":["unzoom(tint,host)","no click yet"]}}, "out": {"self":{"changed":{"zapped":["unzoom(tint,host)","no click yet",")"]}}}},
+  {"name": "edge 8", "in": {"selector":"","self":{"brightness":52.66871861460875,"contrast":46.25814253149828,"css":"","darkHue":0.6795856005132257,"enabled":true,"font":32,"host":"example.com","hue":0.3147531322542042,"id":"00000001-0000-4000-8000-000000000001","invert":false,"js":"","name":"My Boost","saturation":68.67344091340416,"strength":0.6159604317749774,"textCase":"upper","textScale":1.25,"zapped":[".banner"]}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"selector":"","self":{"brightness":50,"contrast":50,"css":"","darkHue":0.125,"enabled":true,"host":"example.com","hue":0,"id":"00000001-0000-4000-8000-000000000001","invert":false,"js":"","name":"My Boost","saturation":50,"strength":0,"textCase":"none","textScale":1,"zapped":["#ad",".promo"]}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "BoostZap.cancel", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Cancel"}
+]},
+{"id": "BoostZap.candidateIndex(fraction:count:)", "takes": [["fraction", "Double"], ["count", "Int"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"count":8,"fraction":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"count":0,"fraction":0.5}, "out": 0},
+  {"name": "from the tests 3", "in": {"count":8,"fraction":1.2}, "out": 7},
+  {"name": "from the tests 4", "in": {"count":8,"fraction":0.126}, "out": 1},
+  {"name": "edge 1", "in": {"count":246,"fraction":0.063}, "out": 15},
+  {"name": "edge 2", "in": {"count":59,"fraction":58}, "out": 58}
+]},
+{"id": "BoostZap.cellCornerRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 9}
+]},
+{"id": "BoostZap.cellGap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "BoostZap.cellSide", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 38}
+]},
+{"id": "BoostZap.cellX(_:)", "takes": [["index", "Int"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"index":10}, "out": 480},
+  {"name": "edge 2", "in": {"index":0}, "out": 20},
+  {"name": "edge 3", "in": {"index":79}, "out": 3654},
+  {"name": "edge 4", "in": {"index":61}, "out": 2826},
+  {"name": "edge 5", "in": {"index":30}, "out": 1400},
+  {"name": "edge 6", "in": {"index":21}, "out": 986}
+]},
+{"id": "BoostZap.dimAlpha", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.36}
+]},
+{"id": "BoostZap.dimExpression(_:)", "takes": [["on", "Bool"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"on":false}, "out": "window.__craZap&&window.__craZap.dim(false)"},
+  {"name": "edge 2", "in": {"on":true}, "out": "window.__craZap&&window.__craZap.dim(true)"}
+]},
+{"id": "BoostZap.doneSize", "takes": [], "gives": "(width: Double, height: Double)", "cases": [
+  {"name": "value", "out": {"height":38,"width":58.5}}
+]},
+{"id": "BoostZap.footerInk", "takes": [], "gives": "(r: Int, g: Int, b: Int)", "cases": [
+  {"name": "value", "out": {"b":136,"g":134,"r":134}}
+]},
+{"id": "BoostZap.glyphSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 13.5}
+]},
+{"id": "BoostZap.highlight", "takes": [], "gives": "(r: Int, g: Int, b: Int)", "cases": [
+  {"name": "value", "out": {"b":70,"g":206,"r":247}}
+]},
+{"id": "BoostZap.highlightBorderAlpha", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "BoostZap.hintX(cells:pill:)", "takes": [["cells", "Int"], ["pill", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"cells":500,"pill":true}, "out": 23015},
+  {"name": "edge 2", "in": {"cells":0,"pill":true}, "out": 23},
+  {"name": "edge 3", "in": {"cells":39,"pill":false}, "out": 1827.5},
+  {"name": "edge 4", "in": {"cells":128,"pill":true}, "out": 5903},
+  {"name": "edge 5", "in": {"cells":16,"pill":true}, "out": 751},
+  {"name": "edge 6", "in": {"cells":30,"pill":true}, "out": 1395}
+]},
+{"id": "BoostZap.inset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "BoostZap.isPlainSelector(_:)", "takes": [["s", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"s":"div > *a[href=\"https://example.com\"]"}, "out": true},
+  {"name": "edge 2", "in": {"s":")"}, "out": true},
+  {"name": "edge 3", "in": {"s":"#a"}, "out": true},
+  {"name": "edge 4", "in": {"s":" [ "}, "out": true},
+  {"name": "edge 5", "in": {"s":"#ad/*"}, "out": false},
+  {"name": "from the tests 1", "in": {"s":""}, "out": false},
+  {"name": "from the tests 2", "in": {"s":"a;b"}, "out": false},
+  {"name": "from the tests 3", "in": {"s":"@import url(x)"}, "out": false}
+]},
+{"id": "BoostZap.maxCandidates", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 15}
+]},
+{"id": "BoostZap.maxMatches", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 100}
+]},
+{"id": "BoostZap.parseTaken(_:)", "takes": [["json", "String"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"json":"👩‍👩‍👧🇩🇰"}, "out": []},
+  {"name": "from the tests 1", "in": {"json":""}, "out": []},
+  {"name": "from the tests 2", "in": {"json":"[\"#ad/*\",\".promo\"]"}, "out": [".promo"]}
+]},
+{"id": "BoostZap.popoverBottom", "takes": [], "gives": "(r: Int, g: Int, b: Int)", "cases": [
+  {"name": "value", "out": {"b":246,"g":242,"r":241}}
+]},
+{"id": "BoostZap.popoverFooter", "takes": [], "gives": "(r: Int, g: Int, b: Int)", "cases": [
+  {"name": "value", "out": {"b":237,"g":233,"r":233}}
+]},
+{"id": "BoostZap.popoverTop", "takes": [], "gives": "(r: Int, g: Int, b: Int)", "cases": [
+  {"name": "value", "out": {"b":253,"g":249,"r":248}}
+]},
+{"id": "BoostZap.restorePillGap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "BoostZap.restorePillHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 28.5}
+]},
+{"id": "BoostZap.script", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": {"characters":12951,"sha256":"9bc0b3ce1065094bc6b37ea1b0e334a732ca2ff0bca501a1d38cb64fe59e9605"}}
+]},
+{"id": "BoostZap.shelfHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 58}
+]},
+{"id": "BoostZap.sliderFillBottom", "takes": [], "gives": "(r: Int, g: Int, b: Int)", "cases": [
+  {"name": "value", "out": {"b":86,"g":164,"r":242}}
+]},
+{"id": "BoostZap.sliderFillTop", "takes": [], "gives": "(r: Int, g: Int, b: Int)", "cases": [
+  {"name": "value", "out": {"b":115,"g":179,"r":245}}
+]},
+{"id": "BoostZap.sliderTrackBottom", "takes": [], "gives": "(r: Int, g: Int, b: Int)", "cases": [
+  {"name": "value", "out": {"b":164,"g":160,"r":160}}
+]},
+{"id": "BoostZap.sliderTrackTop", "takes": [], "gives": "(r: Int, g: Int, b: Int)", "cases": [
+  {"name": "value", "out": {"b":180,"g":175,"r":175}}
+]},
+{"id": "BoostZap.stopExpression", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "window.__craZap&&window.__craZap.stop()"}
+]},
+{"id": "BoostZap.takeExpression", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "window.__craZap?window.__craZap.take():''"}
+]},
+{"id": "BoostZap.unzapHintGap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 21.5}
+]},
+{"id": "BoostZap.zapRelated", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Zap all related elements"}
+]},
+{"id": "BoostZap.zapThis", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Zap this"}
+]}
+]}

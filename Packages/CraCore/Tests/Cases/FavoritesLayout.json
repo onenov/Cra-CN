@@ -1,0 +1,123 @@
+{"format": 1, "source": "FavoritesLayout.swift", "functions": [
+{"id": "FavoritesLayout.arcPerRow", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "FavoritesLayout.clampedPerRow(_:)", "takes": [["n", "Int"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"n":2}, "out": 4},
+  {"name": "from the tests 2", "in": {"n":5}, "out": 5},
+  {"name": "from the tests 3", "in": {"n":6}, "out": 6},
+  {"name": "from the tests 4", "in": {"n":7}, "out": 7},
+  {"name": "from the tests 5", "in": {"n":8}, "out": 8}
+]},
+{"id": "FavoritesLayout.columns", "takes": [["self", "FavoritesLayout"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":224,"size":{"favoritesPerRow":85,"height":223,"narrow":false,"roundness":{"percent":11.99},"stretchLastFavoritesRow":true,"text":223},"width":3600}}, "out": 8},
+  {"name": "edge 2", "in": {"self":{"count":10,"size":{"favoritesPerRow":32,"height":161.5,"narrow":false,"roundness":{"factor":64,"percent":7},"stretchLastFavoritesRow":true,"text":284.01},"width":244}}, "out": 6},
+  {"name": "edge 3", "in": {"self":{"count":5,"size":{"favoritesPerRow":15,"height":5,"narrow":true,"roundness":{"factor":4.899,"percent":100},"stretchLastFavoritesRow":false,"text":28},"width":5}}, "out": 1},
+  {"name": "edge 4", "in": {"self":{"count":5,"size":{"favoritesPerRow":162,"height":4.99,"narrow":true,"roundness":{"percent":0.5},"stretchLastFavoritesRow":false,"text":400.01},"width":1234.5}}, "out": 8},
+  {"name": "edge 5", "in": {"self":{"count":500,"size":{"favoritesPerRow":145,"height":9.431,"narrow":true,"roundness":{"percent":12},"stretchLastFavoritesRow":true,"text":63.99},"width":500.01}}, "out": 8},
+  {"name": "edge 6", "in": {"self":{"count":10,"size":{"favoritesPerRow":32,"height":161.5,"narrow":false,"roundness":{"factor":64,"percent":7},"stretchLastFavoritesRow":true,"text":284.01},"width":284}}, "out": 7}
+]},
+{"id": "FavoritesLayout.dense", "takes": [["self", "FavoritesLayout"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":-1,"size":{"favoritesPerRow":6,"height":5,"narrow":false,"roundness":{"factor":6.99,"percent":100},"stretchLastFavoritesRow":true,"text":6},"width":6}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"count":5,"size":{"favoritesPerRow":8,"height":7.01,"narrow":false,"roundness":{"factor":0,"percent":12},"stretchLastFavoritesRow":true,"text":6},"width":0.323333}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"count":5,"size":{"favoritesPerRow":8,"height":7.01,"narrow":false,"roundness":{"factor":0,"percent":12},"stretchLastFavoritesRow":true,"text":6},"width":274}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"count":3,"size":{"favoritesPerRow":2,"height":3.5,"narrow":false,"roundness":{"percent":4},"stretchLastFavoritesRow":false,"text":484},"width":331}}, "out": false}
+]},
+{"id": "FavoritesLayout.frame(at:)", "takes": [["self", "FavoritesLayout"], ["index", "Int"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"index":108,"self":{"count":255,"size":{"favoritesPerRow":5,"height":0.864,"narrow":true,"roundness":{"percent":100},"stretchLastFavoritesRow":true,"text":9},"width":46.99}}, "out": {"height":31,"width":46.99,"x":0,"y":3996}},
+  {"name": "edge 2", "in": {"index":4,"self":{"count":128,"size":{"favoritesPerRow":3,"height":128,"narrow":false,"roundness":{"factor":36,"percent":100},"stretchLastFavoritesRow":false,"text":128},"width":-169.5}}, "out": {"height":60,"width":-169.5,"x":0,"y":272}},
+  {"name": "edge 3", "in": {"index":164,"self":{"count":15,"size":{"favoritesPerRow":4,"height":5.292,"narrow":true,"roundness":{"percent":100},"stretchLastFavoritesRow":false,"text":5},"width":15.01}}, "out": {"height":15,"width":15.01,"x":0,"y":3444}},
+  {"name": "edge 4", "in": {"index":165,"self":{"count":1,"size":{"favoritesPerRow":81,"height":1,"narrow":false,"roundness":{"percent":65},"stretchLastFavoritesRow":false,"text":81.501},"width":0}}, "out": {"height":0,"width":0,"x":0,"y":990}},
+  {"name": "edge 5", "in": {"index":1,"self":{"count":32,"size":{"favoritesPerRow":14,"height":483.99,"narrow":false,"roundness":{"percent":12},"stretchLastFavoritesRow":true,"text":19},"width":0.25}}, "out": {"height":0,"width":0.25,"x":0,"y":6}},
+  {"name": "edge 6", "in": {"index":1,"self":{"count":-14,"size":{"favoritesPerRow":3,"height":1440,"narrow":false,"roundness":{"percent":0.09},"stretchLastFavoritesRow":false,"text":1},"width":1.25}}, "out": {"height":53,"width":1.25,"x":0,"y":61}},
+  {"name": "edge 7", "in": {"index":4,"self":{"count":128,"size":{"favoritesPerRow":3,"height":128,"narrow":false,"roundness":{"factor":36,"percent":100},"stretchLastFavoritesRow":false,"text":128},"width":500}}, "out": {"height":60,"width":119,"x":0,"y":68}}
+]},
+{"id": "FavoritesLayout.gap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "FavoritesLayout.gridHeight", "takes": [["self", "FavoritesLayout"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":1439,"size":{"favoritesPerRow":20,"height":255.99,"narrow":false,"roundness":{"percent":3},"stretchLastFavoritesRow":true,"text":3},"width":3.963}}, "out": 12945},
+  {"name": "edge 2", "in": {"self":{"count":0,"size":{"favoritesPerRow":156,"height":32,"narrow":false,"roundness":{"factor":30.654,"percent":0.09},"stretchLastFavoritesRow":false,"text":0},"width":2}}, "out": 0},
+  {"name": "edge 3", "in": {"self":{"count":6,"size":{"favoritesPerRow":0,"height":400,"narrow":false,"roundness":{"factor":0.01,"percent":9999.99},"stretchLastFavoritesRow":true,"text":16},"width":212}}, "out": 128},
+  {"name": "edge 4", "in": {"self":{"count":200,"size":{"favoritesPerRow":4,"height":28,"narrow":true,"roundness":{"factor":0.99,"percent":100},"stretchLastFavoritesRow":false,"text":7},"width":11.609}}, "out": 3394},
+  {"name": "edge 5", "in": {"self":{"count":1439,"size":{"favoritesPerRow":47,"height":0.9,"narrow":true,"roundness":{"percent":38.847},"stretchLastFavoritesRow":false,"text":1},"width":3.963}}, "out": 12945},
+  {"name": "edge 6", "in": {"self":{"count":0,"size":{"favoritesPerRow":0,"height":400,"narrow":false,"roundness":{"factor":0.01,"percent":9999.99},"stretchLastFavoritesRow":true,"text":16},"width":212}}, "out": 0},
+  {"name": "edge 7", "in": {"self":{"count":6,"size":{"favoritesPerRow":0,"height":400,"narrow":false,"roundness":{"factor":0.01,"percent":9999.99},"stretchLastFavoritesRow":true,"text":16},"width":-207}}, "out": 400},
+  {"name": "edge 8", "in": {"self":{"count":-101,"size":{"favoritesPerRow":0,"height":400,"narrow":false,"roundness":{"factor":0.01,"percent":9999.99},"stretchLastFavoritesRow":true,"text":16},"width":212}}, "out": -1640}
+]},
+{"id": "FavoritesLayout.narrowGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "FavoritesLayout.narrowMinTileWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 32}
+]},
+{"id": "FavoritesLayout.perRowRange", "takes": [], "gives": "ClosedRange<Int>", "cases": [
+  {"name": "value", "out": [4,8]}
+]},
+{"id": "FavoritesLayout.rowHeight", "takes": [["self", "FavoritesLayout"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":11,"size":{"favoritesPerRow":13,"height":-0.492,"narrow":false,"roundness":{"factor":800.01,"percent":7},"stretchLastFavoritesRow":true,"text":-0.492},"width":331}}, "out": 31},
+  {"name": "edge 2", "in": {"self":{"count":24,"size":{"favoritesPerRow":89,"height":68,"narrow":false,"roundness":{"percent":254.99},"stretchLastFavoritesRow":false,"text":275},"width":0.99}}, "out": 0},
+  {"name": "edge 3", "in": {"self":{"count":11,"size":{"favoritesPerRow":1,"height":-0.492,"narrow":false,"roundness":{"factor":800.01,"percent":7},"stretchLastFavoritesRow":true,"text":-0.492},"width":331}}, "out": 31},
+  {"name": "edge 4", "in": {"self":{"count":11,"size":{"favoritesPerRow":13,"height":-0.492,"narrow":false,"roundness":{"factor":800.01,"percent":7},"stretchLastFavoritesRow":true,"text":-0.492},"width":11.812}}, "out": 11},
+  {"name": "edge 5", "in": {"self":{"count":500,"size":{"favoritesPerRow":1000,"height":500,"narrow":true,"roundness":{"percent":1000},"stretchLastFavoritesRow":false,"text":32},"width":11}}, "out": 11},
+  {"name": "edge 6", "in": {"self":{"count":24,"size":{"favoritesPerRow":89,"height":68,"narrow":false,"roundness":{"percent":254.99},"stretchLastFavoritesRow":false,"text":275},"width":24}}, "out": 24},
+  {"name": "edge 7", "in": {"self":{"count":11,"size":{"favoritesPerRow":13,"height":-0.492,"narrow":false,"roundness":{"factor":800.01,"percent":7},"stretchLastFavoritesRow":true,"text":-0.492},"width":228}}, "out": 31}
+]},
+{"id": "FavoritesLayout.rowSpacing", "takes": [["self", "FavoritesLayout"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":64,"size":{"favoritesPerRow":65,"height":174,"narrow":false,"roundness":{"percent":65},"stretchLastFavoritesRow":true,"text":6},"width":32}}, "out": 6},
+  {"name": "edge 2", "in": {"self":{"count":100,"size":{"favoritesPerRow":-16,"height":-16,"narrow":true,"roundness":{"factor":18,"percent":9999.99},"stretchLastFavoritesRow":true,"text":1},"width":15}}, "out": 6},
+  {"name": "edge 3", "in": {"self":{"count":102,"size":{"favoritesPerRow":8,"height":0.9,"narrow":true,"roundness":{"percent":10.462},"stretchLastFavoritesRow":false,"text":10000},"width":170}}, "out": 6},
+  {"name": "edge 4", "in": {"self":{"count":102,"size":{"favoritesPerRow":8,"height":0.9,"narrow":true,"roundness":{"percent":10.462},"stretchLastFavoritesRow":false,"text":10000},"width":7.01}}, "out": 6},
+  {"name": "edge 5", "in": {"self":{"count":100,"size":{"favoritesPerRow":-16,"height":-16,"narrow":true,"roundness":{"factor":18,"percent":9999.99},"stretchLastFavoritesRow":true,"text":1},"width":989}}, "out": 8}
+]},
+{"id": "FavoritesLayout.rows", "takes": [["self", "FavoritesLayout"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":103,"size":{"favoritesPerRow":104,"height":102,"narrow":true,"roundness":{"percent":7},"stretchLastFavoritesRow":true,"text":348},"width":169.5}}, "out": 26},
+  {"name": "edge 2", "in": {"self":{"count":4,"size":{"favoritesPerRow":18,"height":280,"narrow":true,"roundness":{"factor":280.01,"percent":9999.99},"stretchLastFavoritesRow":true,"text":3600},"width":1.5}}, "out": 4},
+  {"name": "edge 3", "in": {"self":{"count":0,"size":{"favoritesPerRow":347,"height":27.98,"narrow":true,"roundness":{"factor":18,"percent":11.99},"stretchLastFavoritesRow":false,"text":255.5},"width":27.99}}, "out": 0},
+  {"name": "edge 4", "in": {"self":{"count":257,"size":{"favoritesPerRow":2,"height":165,"narrow":false,"roundness":{"percent":10},"stretchLastFavoritesRow":false,"text":1},"width":136.978}}, "out": 129},
+  {"name": "edge 5", "in": {"self":{"count":206,"size":{"favoritesPerRow":1,"height":72,"narrow":false,"roundness":{"factor":31,"percent":12},"stretchLastFavoritesRow":false,"text":0.072},"width":230.01}}, "out": 52},
+  {"name": "edge 6", "in": {"self":{"count":0,"size":{"favoritesPerRow":347,"height":27.98,"narrow":true,"roundness":{"factor":18,"percent":11.99},"stretchLastFavoritesRow":false,"text":255.5},"width":205}}, "out": 0}
+]},
+{"id": "FavoritesLayout.slot(at:)", "takes": [["self", "FavoritesLayout"], ["point", "CGPoint"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"point":{"x":32,"y":0},"self":{"count":23,"size":{"favoritesPerRow":-1,"height":4.432,"narrow":true,"roundness":{"percent":1},"stretchLastFavoritesRow":true,"text":120},"width":24}}, "out": 0},
+  {"name": "edge 2", "in": {"point":{"x":61,"y":117},"self":{"count":10,"size":{"favoritesPerRow":58,"height":117,"narrow":true,"roundness":{"factor":156.99,"percent":100},"stretchLastFavoritesRow":false,"text":6},"width":331}}, "out": 9},
+  {"name": "edge 3", "in": {"point":{"x":4,"y":0.25},"self":{"count":-1,"size":{"favoritesPerRow":2,"height":0.5,"narrow":false,"roundness":{"percent":4},"stretchLastFavoritesRow":false,"text":102},"width":-0.5}}, "out": 0},
+  {"name": "edge 4", "in": {"point":{"x":10,"y":11},"self":{"count":120,"size":{"favoritesPerRow":2,"height":0.5,"narrow":false,"roundness":{"percent":4},"stretchLastFavoritesRow":false,"text":102},"width":-0.5}}, "out": 0},
+  {"name": "edge 5", "in": {"point":{"x":44,"y":90.882},"self":{"count":4,"size":{"favoritesPerRow":4,"height":8,"narrow":false,"roundness":{"percent":11.99},"stretchLastFavoritesRow":false,"text":8},"width":274}}, "out": 0},
+  {"name": "edge 6", "in": {"point":{"x":138.99,"y":138.99},"self":{"count":-1,"size":{"favoritesPerRow":2,"height":0.5,"narrow":false,"roundness":{"percent":4},"stretchLastFavoritesRow":false,"text":102},"width":-0.5}}, "out": 0}
+]},
+{"id": "FavoritesLayout.slot(ofTile:opening:)", "takes": [["index", "Int"], ["open", "Int?"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"index":0,"open":0}, "out": 1},
+  {"name": "from the tests 2", "in": {"index":0,"open":null}, "out": 0},
+  {"name": "from the tests 3", "in": {"index":1,"open":0}, "out": 2},
+  {"name": "from the tests 4", "in": {"index":2,"open":0}, "out": 3},
+  {"name": "from the tests 5", "in": {"index":3,"open":0}, "out": 4},
+  {"name": "edge 1", "in": {"index":44,"open":null}, "out": 44},
+  {"name": "from the tests 6", "in": {"index":0,"open":2}, "out": 0}
+]},
+{"id": "FavoritesLayout.spacing", "takes": [["self", "FavoritesLayout"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":128,"size":{"favoritesPerRow":129,"height":256,"narrow":false,"roundness":{"factor":36,"percent":4},"stretchLastFavoritesRow":true,"text":-1234.5},"width":50}}, "out": 6},
+  {"name": "edge 2", "in": {"self":{"count":7,"size":{"favoritesPerRow":283,"height":-99,"narrow":true,"roundness":{"percent":11.99},"stretchLastFavoritesRow":false,"text":484.01},"width":244}}, "out": 6},
+  {"name": "edge 3", "in": {"self":{"count":7,"size":{"favoritesPerRow":283,"height":-99,"narrow":true,"roundness":{"percent":11.99},"stretchLastFavoritesRow":false,"text":484.01},"width":1.25}}, "out": 6},
+  {"name": "edge 4", "in": {"self":{"count":3,"size":{"favoritesPerRow":-1,"height":3,"narrow":false,"roundness":{"percent":4},"stretchLastFavoritesRow":true,"text":2},"width":2.99}}, "out": 8}
+]},
+{"id": "FavoritesLayout.tileHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 47}
+]},
+{"id": "FavoritesLayout.tileWidth", "takes": [["self", "FavoritesLayout"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":8,"size":{"favoritesPerRow":999,"height":141,"narrow":true,"roundness":{"percent":7},"stretchLastFavoritesRow":false,"text":5},"width":213}}, "out": 37.8},
+  {"name": "edge 2", "in": {"self":{"count":12,"size":{"favoritesPerRow":200,"height":8,"narrow":false,"roundness":{"percent":0.24},"stretchLastFavoritesRow":false,"text":58.917},"width":484}}, "out": 55.25},
+  {"name": "edge 3", "in": {"self":{"count":801,"size":{"favoritesPerRow":3,"height":35.99,"narrow":true,"roundness":{"percent":12},"stretchLastFavoritesRow":false,"text":140},"width":98}}, "out": 46},
+  {"name": "edge 4", "in": {"self":{"count":12,"size":{"favoritesPerRow":200,"height":8,"narrow":false,"roundness":{"percent":0.24},"stretchLastFavoritesRow":false,"text":58.917},"width":-1.01}}, "out": -1.01},
+  {"name": "edge 5", "in": {"self":{"count":88,"size":{"favoritesPerRow":94,"height":226.99,"narrow":false,"roundness":{"factor":87,"percent":11.99},"stretchLastFavoritesRow":true,"text":88},"width":0}}, "out": 0},
+  {"name": "edge 6", "in": {"self":{"count":88,"size":{"favoritesPerRow":94,"height":226.99,"narrow":false,"roundness":{"factor":87,"percent":11.99},"stretchLastFavoritesRow":true,"text":88},"width":12}}, "out": 12}
+]},
+{"id": "FavoritesLayout.tileWidth(inRow:)", "takes": [["self", "FavoritesLayout"], ["row", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"row":22,"self":{"count":250,"size":{"favoritesPerRow":21,"height":-256,"narrow":false,"roundness":{"factor":22,"percent":0.09},"stretchLastFavoritesRow":true,"text":206},"width":1235.5}}, "out": 149.1875},
+  {"name": "edge 2", "in": {"row":1,"self":{"count":5,"size":{"favoritesPerRow":2,"height":2.49,"narrow":false,"roundness":{"factor":0,"percent":100},"stretchLastFavoritesRow":true,"text":108},"width":107}}, "out": 49.5},
+  {"name": "edge 3", "in": {"row":256,"self":{"count":313,"size":{"favoritesPerRow":400,"height":0.24,"narrow":true,"roundness":{"percent":9999.99},"stretchLastFavoritesRow":true,"text":0.25},"width":0.24}}, "out": 0.24},
+  {"name": "edge 4", "in": {"row":801,"self":{"count":3,"size":{"favoritesPerRow":800,"height":90,"narrow":false,"roundness":{"percent":4},"stretchLastFavoritesRow":false,"text":4},"width":89}}, "out": 41.5},
+  {"name": "edge 5", "in": {"row":4,"self":{"count":313,"size":{"favoritesPerRow":400,"height":0.24,"narrow":true,"roundness":{"percent":9999.99},"stretchLastFavoritesRow":true,"text":0.25},"width":9999}}, "out": 1244.625},
+  {"name": "edge 6", "in": {"row":35,"self":{"count":5,"size":{"favoritesPerRow":2,"height":2.49,"narrow":false,"roundness":{"factor":0,"percent":100},"stretchLastFavoritesRow":true,"text":108},"width":0}}, "out": 0}
+]}
+]}

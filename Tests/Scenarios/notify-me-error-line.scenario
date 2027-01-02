@@ -1,5 +1,7 @@
 # Notify Me's popover grows by its error line with its title still at the top and its button inside (found with #2514,
 # where the translation popover grew without its content and hid its end).
+# Notify Me is offered only where Apple's model is, which GitHub's Macs don't have.
+env CRA_TIDY_FAKE_MODEL=1
 arg --host-resolver-rules=MAP watch.example 127.0.0.1
 cra://open?url=${WATCHED}/page-watch.html?n=watched
 expect-log n=watched HTTP

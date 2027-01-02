@@ -3277,6 +3277,53 @@ final class PageBasicsTests: BrowserTestCase {
         keep("downloads")
     }
 
+    /// App Settings ▸ Downloads, and its rows of the file `/hidden-downloads` sends.
+    private func openDownloads() -> XCUIElementQuery {
+        app.buttons["bar-tabs"].tap()
+        app.buttons["bar-settings"].tap()
+        let downloads = app.buttons["settings-downloads"]
+        XCTAssertTrue(downloads.waitForExistence(timeout: 5))
+        downloads.tap()
+        return app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'download-row-private-file'"))
+    }
+
+    // promise: #3233
+    /// A page whose hidden frames send files saves none before one question is answered, and Don't Allow keeps them all
+    /// out. A tap on its link still gets that file, with no question.
+    func testHiddenFramesSaveNothingUnasked() {
+        launch(["-CraOpenURL", fixtureBase + "/hidden-downloads", "-CraSearch", "NO"])
+        let question = app.alerts["Allow 127.0.0.1 to download files?"]
+        XCTAssertTrue(question.waitForExistence(timeout: 20), "the page has to ask")
+        keep("download-question")
+        XCTAssertFalse(app.buttons["download-toast"].exists, "nothing is saved while the question is up")
+        question.buttons["Don’t Allow"].tap()
+        XCTAssertTrue(question.waitForNonExistence(timeout: 5))
+        waitForPage("Hidden Downloads")
+        let toast = app.buttons["download-toast"]
+        XCTAssertFalse(toast.waitForExistence(timeout: 3), "no file is saved")
+        XCTAssertFalse(app.alerts.firstMatch.exists, "one question for all three")
+        app.webViews.links["Get file"].tap()
+        XCTAssertTrue(toast.waitForExistence(timeout: 10), "a tap still gets its file")
+        XCTAssertFalse(app.alerts.firstMatch.exists, "and isn't asked about")
+        let rows = openDownloads()
+        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(rows.count, 1, "only the tapped file is listed")
+    }
+
+    // promise: #3233
+    /// Allow lets every file through that waited for the answer.
+    func testAllowingAPagesDownloadsSavesThemAll() {
+        launch(["-CraOpenURL", fixtureBase + "/hidden-downloads", "-CraSearch", "NO"])
+        let question = app.alerts["Allow 127.0.0.1 to download files?"]
+        XCTAssertTrue(question.waitForExistence(timeout: 20))
+        question.buttons["Allow"].tap()
+        XCTAssertTrue(app.buttons["download-toast"].waitForExistence(timeout: 10))
+        let rows = openDownloads()
+        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 5))
+        let all = expectation(for: NSPredicate(format: "count == 3"), evaluatedWith: rows)
+        wait(for: [all], timeout: 10)
+    }
+
     /// A page's alert shows with its message and goes away on OK; the tap that raised it went
     /// through the browser's own swipe and pinch recognizers to the page.
     func testAPagesAlertShows() {
@@ -3771,6 +3818,123 @@ final class SuggestionScrollTests: BrowserTestCase {
         list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).press(forDuration: 0.05, thenDragTo: list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 1.0)), withVelocity: .fast, thenHoldForDuration: 0.3)
         sleep(1)
         XCTAssertEqual(field.value as? String, "ovens", "back at the top, what was typed")
+    }
+
+    // promise: #3147
+    /// A suggestion held goes into the field to type on from, with suggestions of its own, and nothing opens; also one
+    /// further down, with the list scrolled. A tap still opens one.
+    func testHoldingASuggestionPutsItInTheFieldToEdit() {
+        launch(["-CraFakeSuggestions", "YES"])
+        let field = app.textFields["search-field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.typeText("ovens")
+        let rows = app.descendants(matching: .any)
+        XCTAssertTrue(rows["suggestion-9"].waitForExistence(timeout: 5), "ten rows are listed")
+        let second = rows["suggestion-2"].staticTexts.firstMatch.label
+        XCTAssertTrue(second.hasPrefix("ovens "), second)
+        rows["suggestion-2"].press(forDuration: 0.8)
+        XCTAssertEqual(field.value as? String, second, "the held suggestion is in the field")
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "with the keyboard still up")
+        field.typeText(" x")
+        XCTAssertEqual(field.value as? String, second + " x", "and typing goes on after it")
+        XCTAssertTrue(rows["suggestion-0"].staticTexts[second + " x"].waitForExistence(timeout: 5), "with its own suggestions")
+        keep("suggestion-held")
+
+        let list = app.scrollViews["suggestion-list"]
+        list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9))
+            .press(forDuration: 0.05, thenDragTo: list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)), withVelocity: .slow, thenHoldForDuration: 0.3)
+        sleep(1)
+        let lower = rows["suggestion-4"].staticTexts.firstMatch.label
+        rows["suggestion-4"].press(forDuration: 0.8)
+        XCTAssertEqual(field.value as? String, lower, "the one under the finger, not under its place in the list at rest")
+        rows["suggestion-0"].tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 5), "a tap opens it")
+    }
+
+    // promise: #3042
+    /// Dragged up, the suggestions carry their texts through the field: each step of the list moves the field's text
+    /// by as much, with the next one a row's height away, and the last one rests in its place.
+    func testTheTextsRideThroughTheFieldWithTheSuggestions() {
+        let steps = rideSteps(typing: "ovens")
+        let between = steps.filter { $0.count == 4 }
+        XCTAssertGreaterThan(between.count, 10, "the list was seen between two rows: \(steps)")
+        for step in between {
+            let row = (step[0] / 56).rounded()
+            XCTAssertEqual(step[1], row * 56 - step[0], accuracy: 0.4, "the field's text is as far off as the list, at \(step[0])")
+            XCTAssertEqual(abs(step[2] - step[1]), 56, accuracy: 0.4, "the text beside it is a row away, at \(step[0])")
+            XCTAssertEqual(step[3], 0, "and starts where the field's does")
+        }
+        XCTAssertEqual(steps.last?.count, 2, "at rest there is none beside it")
+        XCTAssertEqual(steps.last?.last, 0, "and the text is in its place")
+    }
+
+    // promise: #3042
+    /// The field shows the end of a text too long for it, so the one riding beside it does as well: it showed its
+    /// beginning, and the text jumped sideways halfway between two rows.
+    func testATextTooLongForTheFieldRidesByItsEnd() {
+        let between = rideSteps(typing: "ovens that bake bread evenly every day").filter { $0.count == 4 }
+        XCTAssertGreaterThan(between.count, 10, "the list was seen between two rows")
+        for step in between { XCTAssertLessThan(step[3], -10, "at \(step[0])") }
+    }
+
+    // promise: #3147
+    /// Dragged up, a suggestion goes on under the field's rounded edge, as Arc Search's do: the rows were cut off
+    /// 6 pt below it.
+    func testTheSuggestionsGoOnUnderTheFieldsEdge() {
+        let (field, shot) = posedRows(["-CraSuggestionsAt", "31"])
+        let strip = stride(from: field.maxY + 1.5, through: field.maxY + 4.5, by: 1).flatMap { y in
+            stride(from: 20.0, through: 120, by: 0.5).map { brightness(shot, at: CGPoint(x: $0, y: y)) }
+        }
+        XCTAssertGreaterThan((strip.max() ?? 0) - (strip.min() ?? 0), 250, "the row's glyph and text show right up to the field")
+    }
+
+    // promise: #3147
+    /// A suggestion under the finger has Arc Search's rounded fill, inside the row: it reached both edges of the sheet.
+    func testASuggestionUnderTheFingerHasARoundedFillInsideTheRow() {
+        let (field, shot) = posedRows(["-CraPressedSuggestion", "1"])
+        let width = app.windows.firstMatch.frame.width
+        // Between the row's text and its end: the second row is pressed, the third is not.
+        let pressed = field.maxY + 6 + 56 * 1.5, below = pressed + 56
+        func differs(_ x: CGFloat, _ y: CGFloat, _ from: CGFloat) -> Int {
+            abs(brightness(shot, at: CGPoint(x: x, y: y)) - brightness(shot, at: CGPoint(x: x, y: from)))
+        }
+        XCTAssertGreaterThan(differs(width - 30, pressed, below), 15, "the row under the finger is filled")
+        XCTAssertLessThan(differs(width - 4, pressed, below), 12, "but not up to the sheet's edge")
+        XCTAssertLessThan(differs(width - 12.5, pressed - 24, pressed - 30), 12, "and its corners are round")
+    }
+
+    /// The field's frame and the screen, with ten suggestions left as `arguments` pose them.
+    private func posedRows(_ arguments: [String]) -> (CGRect, UIImage) {
+        launch(["-CraFakeSuggestions", "YES"] + arguments)
+        let field = app.textFields["search-field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.typeText("ovens")
+        XCTAssertTrue(app.descendants(matching: .any)["suggestion-9"].waitForExistence(timeout: 5), "ten rows are listed")
+        sleep(1)
+        keep("suggestions posed " + arguments.joined(separator: " "))
+        // At rest the text field is as tall as the field's own shape.
+        let list = app.scrollViews["suggestion-list"].frame
+        return (CGRect(x: 16, y: list.minY - 54, width: list.width - 32, height: 48), XCUIScreen.main.screenshot().image)
+    }
+
+    private func brightness(_ image: UIImage, at point: CGPoint) -> Int {
+        let c = colour(image, at: point)
+        return c.r + c.g + c.b
+    }
+
+    /// What `-CraTraceSuggestionRide` lists for a slow drag up over two rows.
+    private func rideSteps(typing text: String) -> [[Double]] {
+        launch(["-CraFakeSuggestions", "YES", "-CraTraceSuggestionRide", "YES"])
+        let field = app.textFields["search-field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.typeText(text)
+        XCTAssertTrue(app.descendants(matching: .any)["suggestion-9"].waitForExistence(timeout: 5), "ten rows are listed")
+        let list = app.scrollViews["suggestion-list"]
+        let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9))
+        start.press(forDuration: 0.05, thenDragTo: list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)), withVelocity: .slow, thenHoldForDuration: 0.3)
+        sleep(1)
+        let trace = app.descendants(matching: .any)["suggestion-ride-trace"].value as? String ?? ""
+        return trace.split(separator: " ").map { $0.split(separator: ",").compactMap { Double($0) } }
     }
 }
 

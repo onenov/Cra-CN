@@ -1,0 +1,23 @@
+{"format": 1, "source": "AudibleHold.swift", "functions": [
+{"id": "AudibleHold.holding", "takes": [["self", "AudibleHold"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": false}
+]},
+{"id": "AudibleHold.quiet", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "AudibleHold.quietEnded()", "takes": [["self", "AudibleHold"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "AudibleHold.quietLeft(after:)", "takes": [["elapsed", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"elapsed":0}, "out": 2},
+  {"name": "edge 2", "in": {"elapsed":2}, "out": 0},
+  {"name": "edge 3", "in": {"elapsed":2.5}, "out": 0},
+  {"name": "edge 4", "in": {"elapsed":1}, "out": 1},
+  {"name": "edge 5", "in": {"elapsed":0.5}, "out": 1.5},
+  {"name": "edge 6", "in": {"elapsed":0.1}, "out": 1.9}
+]},
+{"id": "AudibleHold.setPlaying(_:)", "takes": [["self", "AudibleHold"], ["now", "Bool"]], "gives": "AudibleHold.Step", "cases": [
+  {"name": "edge 1", "in": {"now":true,"self":{}}, "out": {"result":"announce","self":{"changed":{"audible":true,"playing":true}}}},
+  {"name": "edge 2", "in": {"now":false,"self":{}}, "out": {"result":"nothing","self":{"changed":{}}}}
+]}
+]}

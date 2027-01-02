@@ -1,0 +1,49 @@
+{"format": 1, "source": "ExtensionPopupFocus.swift", "functions": [
+{"id": "ExtensionPopupFocus.closes(whileModalDialogUp:)", "takes": [["modal", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"modal":false}, "out": true},
+  {"name": "edge 2", "in": {"modal":true}, "out": false}
+]},
+{"id": "ExtensionPopupFocus.isDevTools(title:)", "takes": [["title", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"title":"https://github.com/crabrowser/cra/issues/701"}, "out": false},
+  {"name": "edge 2", "in": {"title":"DevTools - chrome-extension://aeblfdkhhhdcdjpifhhbdiojplfjncoa/popup.html"}, "out": true},
+  {"name": "from the tests 1", "in": {"title":"DevTools"}, "out": true},
+  {"name": "word DevTools - chrome-extension://<id>/<page>", "in": {"title":"DevTools - chrome-extension://<id>/<page>"}, "out": true}
+]},
+{"id": "ExtensionPopupFocus.isSystemCredentialPrompt(classBundle:)", "takes": [["classBundle", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"classBundle":"DevTools"}, "out": false},
+  {"name": "edge 2", "in": {"classBundle":"com.apple.AuthenticationServices"}, "out": true},
+  {"name": "from the tests 1", "in": {"classBundle":"com.apple.ViewBridge"}, "out": true}
+]},
+{"id": "ExtensionPopupFocus.keepsPopup(for:)", "takes": [["window", "ExtensionPopupFocus.Window"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"window":{"classBundle":"Cra","isChildOfPopup":false,"isModalDialog":true,"isPopup":true,"isSheetOnPopup":true,"isSheetOnPopupsWindow":false,"title":"  "}}, "out": true},
+  {"name": "edge 2", "in": {"window":{"classBundle":"CRA","isChildOfPopup":false,"isModalDialog":false,"isPopup":false,"isSheetOnPopup":false,"isSheetOnPopupsWindow":false,"title":"DevTools - "}}, "out": true},
+  {"name": "edge 3", "in": {"window":{"classBundle":"Cra","isChildOfPopup":false,"isModalDialog":false,"isPopup":false,"isSheetOnPopup":false,"isSheetOnPopupsWindow":false,"title":"JAVASCRIPT:ALERT(1)"}}, "out": false},
+  {"name": "from the tests 1", "in": {"window":{"classBundle":"","isChildOfPopup":false,"isModalDialog":false,"isPopup":false,"isSheetOnPopup":false,"isSheetOnPopupsWindow":true,"title":""}}, "out": true},
+  {"name": "from the tests 2", "in": {"window":{"classBundle":"","isChildOfPopup":false,"isModalDialog":false,"isPopup":false,"isSheetOnPopup":true,"isSheetOnPopupsWindow":false,"title":""}}, "out": true},
+  {"name": "from the tests 3", "in": {"window":{"classBundle":"","isChildOfPopup":false,"isModalDialog":true,"isPopup":false,"isSheetOnPopup":false,"isSheetOnPopupsWindow":false,"title":""}}, "out": true},
+  {"name": "from the tests 4", "in": {"window":{"classBundle":"","isChildOfPopup":true,"isModalDialog":false,"isPopup":false,"isSheetOnPopup":false,"isSheetOnPopupsWindow":false,"title":""}}, "out": true},
+  {"name": "from the tests 5", "in": {"window":{"classBundle":"com.apple.ViewBridge","isChildOfPopup":false,"isModalDialog":false,"isPopup":false,"isSheetOnPopup":false,"isSheetOnPopupsWindow":false,"title":""}}, "out": true},
+  {"name": "from the tests 6", "in": {"window":{"classBundle":"com.apple.AuthenticationServices","isChildOfPopup":false,"isModalDialog":false,"isPopup":false,"isSheetOnPopup":false,"isSheetOnPopupsWindow":false,"title":""}}, "out": true}
+]},
+{"id": "ExtensionPopupFocus.pressOnlyCloses(in:modalDialogUp:)", "takes": [["window", "ExtensionPopupFocus.Window"], ["modalDialogUp", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"modalDialogUp":false,"window":{"classBundle":"org.chromium.Chromium.framework","isChildOfPopup":false,"isModalDialog":true,"isPopup":true,"isSheetOnPopup":true,"isSheetOnPopupsWindow":true,"title":""}}, "out": false},
+  {"name": "edge 2", "in": {"modalDialogUp":true,"window":{"classBundle":"org.chromium.Chromium.framework","isChildOfPopup":false,"isModalDialog":false,"isPopup":false,"isSheetOnPopup":false,"isSheetOnPopupsWindow":false,"title":" DevTools - chrome-extension://x/popup.html "}}, "out": false},
+  {"name": "edge 3", "in": {"modalDialogUp":false,"window":{"classBundle":"org.chromium.Chromium.framework","isChildOfPopup":false,"isModalDialog":false,"isPopup":false,"isSheetOnPopup":false,"isSheetOnPopupsWindow":false,"title":" DevTools - chrome-extension://x/popup.html "}}, "out": true},
+  {"name": "from the tests 1", "in": {"modalDialogUp":false,"window":{"classBundle":"","isChildOfPopup":true,"isModalDialog":false,"isPopup":false,"isSheetOnPopup":false,"isSheetOnPopupsWindow":false,"title":""}}, "out": false},
+  {"name": "from the tests 2", "in": {"modalDialogUp":false,"window":{"classBundle":"","isChildOfPopup":false,"isModalDialog":false,"isPopup":false,"isSheetOnPopup":false,"isSheetOnPopupsWindow":false,"title":"DevTools - chrome-extension://x/popup.html"}}, "out": false}
+]},
+{"id": "ExtensionPopupFocus.returnsFocusToPeek(cause:hasFrontPeek:newPopupShown:otherWindowTookKeys:hostOverlayHasKeys:)", "takes": [["cause", "ExtensionPopupFocus.CloseCause"], ["hasFrontPeek", "Bool"], ["newPopupShown", "Bool"], ["otherWindowTookKeys", "Bool"], ["hostOverlayHasKeys", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"cause":"chrome","hasFrontPeek":false,"hostOverlayHasKeys":false,"newPopupShown":true,"otherWindowTookKeys":true}, "out": false},
+  {"name": "edge 2", "in": {"cause":{"outsidePress":{"inHostWindow":true}},"hasFrontPeek":false,"hostOverlayHasKeys":false,"newPopupShown":true,"otherWindowTookKeys":false}, "out": false},
+  {"name": "edge 3", "in": {"cause":"chrome","hasFrontPeek":true,"hostOverlayHasKeys":false,"newPopupShown":false,"otherWindowTookKeys":false}, "out": true},
+  {"name": "edge 4", "in": {"cause":"command","hasFrontPeek":false,"hostOverlayHasKeys":false,"newPopupShown":false,"otherWindowTookKeys":true}, "out": false},
+  {"name": "edge 5", "in": {"cause":"replaced","hasFrontPeek":false,"hostOverlayHasKeys":false,"newPopupShown":true,"otherWindowTookKeys":false}, "out": false},
+  {"name": "edge 6", "in": {"cause":"replaced","hasFrontPeek":true,"hostOverlayHasKeys":false,"newPopupShown":false,"otherWindowTookKeys":false}, "out": false},
+  {"name": "edge 7", "in": {"cause":{"focusMoved":{"inHostWindow":false}},"hasFrontPeek":true,"hostOverlayHasKeys":true,"newPopupShown":false,"otherWindowTookKeys":true}, "out": false},
+  {"name": "edge 8", "in": {"cause":{"focusMoved":{"inHostWindow":false}},"hasFrontPeek":true,"hostOverlayHasKeys":false,"newPopupShown":false,"otherWindowTookKeys":false}, "out": false},
+  {"name": "from the tests 1", "in": {"cause":"command","hasFrontPeek":true,"hostOverlayHasKeys":false,"newPopupShown":false,"otherWindowTookKeys":false}, "out": true},
+  {"name": "from the tests 2", "in": {"cause":{"focusMoved":{"inHostWindow":true}},"hasFrontPeek":true,"hostOverlayHasKeys":false,"newPopupShown":false,"otherWindowTookKeys":false}, "out": true},
+  {"name": "from the tests 3", "in": {"cause":{"outsidePress":{"inHostWindow":true}},"hasFrontPeek":true,"hostOverlayHasKeys":false,"newPopupShown":false,"otherWindowTookKeys":false}, "out": true},
+  {"name": "from the tests 4", "in": {"cause":{"outsidePress":{"inHostWindow":false}},"hasFrontPeek":true,"hostOverlayHasKeys":false,"newPopupShown":false,"otherWindowTookKeys":false}, "out": false}
+]}
+]}

@@ -1,0 +1,10 @@
+{"format": 1, "source": "PixelGrid.swift", "functions": [
+{"id": "PixelGrid.snapped(_:scale:)", "takes": [["rect", "CGRect"], ["scale", "CGFloat"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"rect":{"height":16,"width":16,"x":24,"y":10},"scale":1}, "out": {"height":16,"width":16,"x":24,"y":10}},
+  {"name": "from the tests 2", "in": {"rect":{"height":16,"width":16,"x":23.7,"y":108.6},"scale":1}, "out": {"height":16,"width":16,"x":24,"y":109}},
+  {"name": "edge 1", "in": {"rect":{"height":0,"width":0,"x":16,"y":1439.99},"scale":109}, "out": {"height":0,"width":0,"x":16,"y":1439.9908256880733}},
+  {"name": "edge 2", "in": {"rect":{"height":0.99,"width":108.6,"x":-1,"y":57.082},"scale":1439}, "out": {"height":0.99,"width":108.6,"x":-1,"y":57.082001389854064}},
+  {"name": "edge 3", "in": {"rect":{"height":10,"width":109.01,"x":0,"y":10},"scale":127.5}, "out": {"height":10,"width":109.01,"x":0,"y":10}},
+  {"name": "edge 4", "in": {"rect":{"height":31,"width":1.5,"x":56.59,"y":56.6},"scale":108.59}, "out": {"height":31,"width":1.5,"x":56.58900451238604,"y":56.59821346348651}}
+]}
+]}

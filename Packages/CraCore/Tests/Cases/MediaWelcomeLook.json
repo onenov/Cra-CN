@@ -1,0 +1,47 @@
+{"format": 1, "source": "MediaWelcomeLook.swift", "functions": [
+{"id": "MediaWelcomeLook.bodySize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12.5}
+]},
+{"id": "MediaWelcomeLook.buttonCorner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "MediaWelcomeLook.buttonEdge", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "MediaWelcomeLook.buttonTitleSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "MediaWelcomeLook.cardCorner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "MediaWelcomeLook.closeSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "MediaWelcomeLook.darkCard", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.07}
+]},
+{"id": "MediaWelcomeLook.lockSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "MediaWelcomeLook.noteInk", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "MediaWelcomeLook.noteSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "MediaWelcomeLook.rowCorner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "MediaWelcomeLook.rowFill", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.05}
+]},
+{"id": "MediaWelcomeLook.sectionTitleInk", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.38}
+]},
+{"id": "MediaWelcomeLook.sectionTitleSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "MediaWelcomeLook.titleSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]}
+]}

@@ -25,6 +25,20 @@ public enum SettingsMerge {
         return settings
     }
 
+    /// Explicitly copy the shared preferences, rather than merge changes against an ancestor.
+    /// A snapshot from an older Cra cannot reset settings whose keys it never knew.
+    public static func copySnapshot(local: AppSettings, remote: AppSettings, remoteData: Data) -> AppSettings {
+        guard var l = fields(local), let r = fields(remote),
+              let sent = try? JSONSerialization.jsonObject(with: remoteData) as? [String: Any] else { return local }
+        guard !Set(r.keys).isSubset(of: sent.keys) else { return remote }
+        for key in r.keys where sent[key] != nil {
+            for k in together.first(where: { $0.contains(key) }) ?? [key] { l[k] = r[k] }
+        }
+        guard let data = try? JSONSerialization.data(withJSONObject: l),
+              let result = try? JSONDecoder().decode(AppSettings.self, from: data) else { return local }
+        return result
+    }
+
     /// No bundle both Macs had (#1199): each field the other Mac's where it differs from the default, this Mac's
     /// otherwise, so a setting turned on here since stays on. Replaced whole, it went with the rest of the bundle.
     public static func mergeWithoutBase(local: AppSettings, remote: AppSettings, remoteData: Data? = nil) -> AppSettings {

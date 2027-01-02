@@ -1,0 +1,56 @@
+# Unload Other Tabs (not in Arc: Discussion #1308, Victor 31 Dec 2026): the command bar's command closes the page of every
+# tab that isn't on screen, however lately it was used. The tabs stay (faded, with "Fade pinned tabs that aren't loaded"
+# on) and load again when opened. A tab with text the user typed, or allowed to show notifications, is told apart: the
+# text stays, the notifying site goes. The command isn't offered with nothing to unload. The decisions are
+# TabSleepPolicy.unloadOthers and CommandNeed (CraCore); this is the wiring and Chromium's own answers.
+budget rss=1000 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "fadeUnloadedPinnedTabs": true}
+
+cra://open?url=${PAGE}?n=pin
+expect-log n=pin HTTP
+cra://action/pinTab
+wait 1
+
+# One tab, on screen: nothing to unload, so the command bar leaves the command out.
+cra://debug?suggest=unload
+expect-log Cra suggest unload → .*Unload Tab
+reject-log Cra suggest unload → .*Unload Other Tabs
+
+# A site allowed to show notifications, which tab sleeping leaves awake (#1310).
+cra://open?url=${PAGE}?n=notifies
+expect-log n=notifies HTTP
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"Notification.requestPermission().then(r=>document.title='asked:'+r),'asking'","userGesture":true}
+expect-log permission card: http://127\.0\.0\.1:[0-9]+/? wants to show notifications$
+cra://debug?permissionCard=Allow
+wait 1
+
+# Text the user typed.
+cra://open?url=${PAGE}?n=typed
+expect-log n=typed HTTP
+cra://debug?cdp=Runtime.evaluate&params={"expression":"document.querySelector('input').focus(),'focused:'+(document.activeElement.tagName)"}
+expect-log Cra cdp Runtime.evaluate .*"value":"focused:INPUT"
+cra://debug?cdp=Input.insertText&params={"text":"a draft"}
+cra://open?url=${PAGE}?n=front
+expect-log n=front HTTP
+wait 2
+
+cra://debug?suggest=unload%20other
+expect-log Cra suggest unload other → .*Unload Other Tabs
+
+cra://action/unloadOtherTabs
+expect-log unload other tabs: asks 3 pages$
+expect-log tab sleep keeps 127\.0\.0\.1 awake: typed
+expect-log tab sleep discards 127\.0\.0\.1 ×2 \(2 pages hidden 0 min.*, Unload Other Tabs\)
+wait 1
+cra://debug?fadedRows=others
+expect-log faded rows others: .*\S+n=pin 1 \|
+cra://debug?selectedTab=after
+expect-log selected tab after: \S+n=front$
+
+# Opened again, a tab loads the page it was on.
+cra://debug?selectTab=n=pin
+wait 3
+cra://debug?cdp=Runtime.evaluate&params={"expression":"'back:'+location.search"}
+expect-log "value":"back:\?n=pin"

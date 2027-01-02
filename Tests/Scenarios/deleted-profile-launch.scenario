@@ -7,3 +7,5 @@ wait 3
 cra://open?url=${PAGE}?n=after-cleanup
 expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
 wait 2
+# The list of folders to delete is empty afterwards.
+reject-file deleted-profiles.json Profile 9

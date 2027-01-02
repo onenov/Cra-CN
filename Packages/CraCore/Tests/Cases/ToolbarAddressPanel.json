@@ -1,0 +1,28 @@
+{"format": 1, "source": "ToolbarAddressPanel.swift", "functions": [
+{"id": "ToolbarAddressPanel.height(rows:barHeight:)", "takes": [["rows", "Int"], ["barHeight", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"barHeight":32,"rows":0}, "out": 32},
+  {"name": "edge 1", "in": {"barHeight":0,"rows":0}, "out": 0},
+  {"name": "edge 2", "in": {"barHeight":7.99,"rows":16}, "out": 821.49},
+  {"name": "from the tests 2", "in": {"barHeight":32,"rows":5}, "out": 295.5},
+  {"name": "from the tests 3", "in": {"barHeight":40,"rows":5}, "out": 303.5},
+  {"name": "edge 3", "in": {"barHeight":9.5,"rows":19}, "out": 973}
+]},
+{"id": "ToolbarAddressPanel.opens(editingURL:barShown:developer:enabled:)", "takes": [["editingURL", "Bool"], ["barShown", "Bool"], ["developer", "Bool"], ["enabled", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"barShown":true,"developer":false,"editingURL":true,"enabled":true}, "out": true},
+  {"name": "from the tests 2", "in": {"barShown":true,"developer":true,"editingURL":true,"enabled":false}, "out": true},
+  {"name": "from the tests 3", "in": {"barShown":false,"developer":false,"editingURL":true,"enabled":true}, "out": false},
+  {"name": "from the tests 4", "in": {"barShown":true,"developer":false,"editingURL":false,"enabled":true}, "out": false},
+  {"name": "from the tests 5", "in": {"barShown":true,"developer":false,"editingURL":true,"enabled":false}, "out": false},
+  {"name": "edge 1", "in": {"barShown":false,"developer":false,"editingURL":false,"enabled":false}, "out": false},
+  {"name": "edge 2", "in": {"barShown":false,"developer":false,"editingURL":false,"enabled":true}, "out": false},
+  {"name": "edge 3", "in": {"barShown":false,"developer":true,"editingURL":false,"enabled":false}, "out": false},
+  {"name": "edge 4", "in": {"barShown":false,"developer":true,"editingURL":false,"enabled":true}, "out": false},
+  {"name": "edge 5", "in": {"barShown":true,"developer":false,"editingURL":false,"enabled":false}, "out": false},
+  {"name": "edge 6", "in": {"barShown":true,"developer":true,"editingURL":false,"enabled":false}, "out": false},
+  {"name": "edge 7", "in": {"barShown":true,"developer":true,"editingURL":false,"enabled":true}, "out": false},
+  {"name": "edge 8", "in": {"barShown":false,"developer":false,"editingURL":true,"enabled":false}, "out": false},
+  {"name": "edge 9", "in": {"barShown":false,"developer":true,"editingURL":true,"enabled":false}, "out": false},
+  {"name": "edge 10", "in": {"barShown":false,"developer":true,"editingURL":true,"enabled":true}, "out": false},
+  {"name": "edge 11", "in": {"barShown":true,"developer":true,"editingURL":true,"enabled":true}, "out": true}
+]}
+]}

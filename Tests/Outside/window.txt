@@ -1,0 +1,118 @@
+AXWindow/AXStandardWindow title="Fixture one" [0,0 1200x760] AXRaise
+  AXScrollArea [328,10 862x740]
+    AXWebArea title="Fixture one" [328,10 862x740] AXScrollToVisible,AXShowMenu
+  AXStaticText value="127.0.0.1" [20,55 296x18]
+  AXImage label="split view horizontally left" [76,11 34x27]
+  AXImage label="Left" [221,9 34x30]
+  AXImage label="Right" [255,9 34x30]
+  AXImage label="refresh" [289,12 34x26]
+  AXScrollArea [0,231 328x480] AXScrollDownByPage,AXScrollLeftByPage,AXScrollRightByPage,AXScrollUpByPage
+    AXButton label="Pinned" [8,235 312x40] AXPress
+      AXImage [17,246 18x18]
+      AXStaticText value="Pinned" [43,245 268x19]
+    AXButton label="New Tab" [8,293 312x40] AXPress
+      AXImage label="add" [17,294 18x37]
+      AXStaticText value="New Tab" [43,303 268x19]
+    AXButton label="Alpha" [8,375 312x40] AXPress
+      AXImage [17,386 18x18]
+      AXStaticText value="Alpha" [43,385 268x19]
+    AXButton label="Beta" [8,416 312x40] AXPress
+      AXImage [17,427 18x18]
+      AXStaticText value="Beta" [43,426 268x19]
+    AXButton label="Gamma" [8,457 312x40] AXPress
+      AXImage [17,468 18x18]
+      AXStaticText value="Gamma" [43,467 268x19]
+    AXStaticText label="Reading" [8,498 312x40] AXPress
+      AXStaticText value="Reading" [17,509 291x18]
+    AXButton label="Wiki" [8,539 312x40] AXPress
+      AXImage [17,550 18x18]
+      AXStaticText value="Wiki" [43,549 268x19]
+    AXButton label="Docs" [8,580 312x40] AXPress
+      AXImage [17,591 18x18]
+      AXStaticText value="Docs" [43,590 268x19]
+    AXButton label="Archive" [8,621 312x40] AXPress,Name:Expand Target:0x0 Selector:(null)
+      AXStaticText value="Archive" [44,631 258x19]
+    AXButton label="Delta" [8,662 312x40] AXPress
+      AXImage [17,673 18x18]
+      AXStaticText value="Delta" [43,672 268x19]
+    AXButton label="Fixture one" selected [8,334 312x40] AXPress
+      AXImage [17,345 18x18]
+      AXStaticText value="Fixture one" [43,344 268x19]
+    AXScrollBar value=0 [317,230 12x482]
+      AXValueIndicator value=0 [319,234 6x384]
+      AXButton/AXIncrementArrow [318,231 0x0] AXPress
+      AXButton/AXDecrementArrow [318,231 0x0] AXPress
+      AXButton/AXIncrementPage [319,618 6x90] AXPress
+      AXButton/AXDecrementPage [319,234 6x0] AXPress
+  AXStaticText value="🏠" [15,203 22x21]
+  AXImage [12,200 28x28]
+  AXStaticText value="Home" [43,205 40x18]
+  AXImage label="favourite" [153,104 21x14]
+  AXStaticText value="Drag to add Favorites" [19,123 290x18]
+  AXStaticText value="Favorites keep your most used sites and apps close" [90,142 148x32]
+  AXButton label="Dismiss" [298,98 14x14] AXPress
+    AXImage label="Close" [297,100 16x12]
+  AXScrollArea [328,231 328x480] AXScrollDownByPage,AXScrollLeftByPage,AXScrollRightByPage,AXScrollUpByPage
+    AXButton label="New Tab" [336,235 312x40] AXPress
+      AXImage label="add" [345,236 18x37]
+      AXStaticText value="New Tab" [371,245 268x19]
+  AXStaticText value="💼" [343,203 22x21]
+  AXImage [340,200 28x28]
+  AXStaticText value="Work" [371,205 35x18]
+  AXImage label="favourite" [481,104 21x14]
+  AXStaticText value="Drag to add Favorites" [347,123 290x18]
+  AXStaticText value="Favorites keep your most used sites and apps close" [418,142 148x32]
+  AXButton label="Dismiss" [626,98 14x14] AXPress
+    AXImage label="Close" [625,100 16x12]
+  AXButton label="Home" [130,720 34x32] AXPress
+    AXStaticText value="🏠" [131,727 32x20]
+  AXButton label="Work" [164,720 34x32] AXPress
+    AXStaticText value="💼" [165,727 32x20]
+  AXButton/AXCloseButton [12,16 16x16] AXPress
+  AXButton/AXFullScreenButton help="this button also has an action to zoom the window" [58,16 16x16] AXPress,AXShowMenu,AXZoomWindow
+    AXGroup [59,17 14x14]
+  AXButton/AXMinimizeButton [35,16 16x16] AXPress
+  AXGroup title="Fixture one - Cra" [8,8 1184x1] AXRaise
+    AXGroup title="Fixture one - Cra" [8,8 1184x1]
+      AXGroup [8,8 1184x1] AXShowMenu
+        AXGroup [8,8 1184x1]
+          AXGroup [8,8 1184x1]
+            AXGroup [8,48 1184x46]
+              AXToolbar [8,48 1184x46]
+                AXButton title="Back" label="Back" off [14,54 34x34] AXPress,AXShowMenu
+                AXButton title="Forward" label="Forward" off [50,54 34x34] AXPress,AXShowMenu
+                AXButton title="Reload" label="Reload" [86,54 34x34] AXPress,AXShowMenu
+                AXGroup/AXApplicationGroup [129,54 888x34] AXShowMenu
+                  AXPopUpButton title="View site information" label="View site information" [134,59 24x24] AXPress,AXShowMenu
+                  AXTextField title="Address and search bar" label="Address and search bar" value="127.0.0.1/page.html?n=one" [166,59 831x24] AXPress,AXShowMenu
+                  AXGroup [1005,59 0x24]
+                    AXButton title="Bookmark this tab" label="Bookmark this tab" [1005,59 0x0] AXPress
+                AXGroup [1026,54 70x34]
+                  AXPopUpButton title="Cra network filters⏎Has access to this site" label="Cra network filters⏎Has access to this site" [1026,54 34x34] AXPress,AXShowMenu
+                  AXPopUpButton title="Extensions" label="Extensions" [1062,54 34x34] AXPress,AXShowMenu
+                AXGroup [1105,63 2x16]
+                AXButton title="Default" label="Default" [1116,54 34x34] AXPress,AXShowMenu
+                AXPopUpButton title="Cra" label="Cra" [1152,54 34x34] AXPress,AXShowMenu
+            AXGroup [8,94 1184x0]
+              AXGroup [8,95 1184x0]
+                AXGroup [8,95 1200x0]
+                AXScrollArea [328,10 862x740]
+                  AXWebArea title="Fixture one" [328,10 862x740] AXScrollToVisible,AXShowMenu
+              AXGroup [8,94 1184x1]
+            AXGroup [94,8 1098x41]
+              AXGroup [100,8 28x41]
+                AXPopUpButton title="Tab search" label="Tab search" [100,14 28x28] AXPress,AXShowMenu
+              AXGroup [122,8 494x41]
+                AXTabGroup [122,8 494x41]
+                  AXRadioButton/AXTabButton title="Untitled" label="Untitled" value=0 [122,8 256x41] AXPress,AXShowMenu
+                    AXButton title="Close" label="Close" [336,14 28x28] AXPress
+                  AXRadioButton/AXTabButton title="Fixture one - Memory usage" label="Fixture one - Memory usage" value=1 selected [360,8 256x41] AXPress,AXShowMenu
+                    AXButton title="Close" label="Close" [574,14 28x28] AXPress
+                AXGroup [122,8 494x41]
+              AXButton title="New tab" label="New tab" [610,8 28x41] AXPress,AXShowMenu
+              AXGroup [650,8 542x41]
+            AXGroup [8,8 0x0]
+    AXButton/AXCloseButton [20,21 16x16] AXPress
+    AXButton/AXZoomButton [66,21 16x16] AXPress,AXShowMenu
+      AXGroup [67,22 14x14]
+    AXButton/AXMinimizeButton [43,21 16x16] AXPress

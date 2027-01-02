@@ -254,6 +254,37 @@ enum NativeMessagingHostsTests {
         setLocalAgentsEnabled(true)
     }
 
+    // promise: #3142
+    private static func testBitwardenInTheHomeFolderReplacesTheOldCopysManifest() throws {
+        guard let fixedHome = ProcessInfo.processInfo.environment["CFFIXED_USER_HOME"],
+              URL(fileURLWithPath: fixedHome).standardizedFileURL.path == URL(fileURLWithPath: NSHomeDirectory()).standardizedFileURL.path else {
+            fatalError("testBitwardenInTheHomeFolderReplacesTheOldCopysManifest requires CFFIXED_USER_HOME == NSHomeDirectory()")
+        }
+        let sb = try Sandbox("bitwarden-in-home-applications")
+        ImportSource.allCases = []
+        let host = KnownNativeHosts.bitwarden
+        let helper = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
+            .appendingPathComponent("Applications/Bitwarden.app/Contents/MacOS/desktop_proxy")
+        try fm.createDirectory(at: helper.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data("#!/bin/sh\nexit 0\n".utf8).write(to: helper, options: .atomic)
+        try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: helper.path)
+        defer { try? fm.removeItem(at: helper) }
+
+        // What Cra wrote before, for the copy in /Applications, linked in the profile's folder.
+        let knownFile = sb.support.appendingPathComponent("KnownNativeHosts").appendingPathComponent(host.fileName)
+        try sb.writeFile(knownFile, String(decoding: host.manifest(path: "/Applications/Bitwarden.app/Contents/MacOS/desktop_proxy"), as: UTF8.self))
+        let linked = sb.dest.appendingPathComponent(host.fileName)
+        try fm.createDirectory(at: sb.dest, withIntermediateDirectories: true)
+        try fm.createSymbolicLink(at: linked, withDestinationURL: knownFile)
+
+        NativeMessagingHosts.link(into: sb.profile)
+
+        let json = (try? Data(contentsOf: linked)).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+        expect(json?["path"] as? String == helper.path,
+               "Bitwarden's manifest should point at the copy in ~/Applications, got \(json?["path"] as? String ?? "none")")
+        expect(NativeMessagingHosts.helperInstalled(host), "Bitwarden in ~/Applications counts as installed")
+    }
+
     private static func testValidSymlinkInEarlierBrowserStillWins() throws {
         let sb = try Sandbox("valid-symlink-first-wins")
         let chrome = try sb.makeBrowser(id: "chrome", kind: .chromium)
@@ -519,6 +550,7 @@ enum NativeMessagingHostsTests {
         do {
             try testDanglingSymlinkDoesNotShadowLaterBrowser()
             try testDanglingSymlinkDoesNotShadowKnownNativeHostFallback()
+            try testBitwardenInTheHomeFolderReplacesTheOldCopysManifest()
             try testValidSymlinkInEarlierBrowserStillWins()
             try testPlainUserFileInDestIsPreserved()
             try testPreExistingDanglingSymlinkInDestIsRemoved()

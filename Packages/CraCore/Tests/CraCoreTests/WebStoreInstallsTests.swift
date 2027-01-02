@@ -44,6 +44,23 @@ struct WebStoreInstallsTests {
         #expect(scoped.isEmpty, "loads only where the store already has it")
     }
 
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3172"))
+    func aCopyDoesNotWaitForADeletedProfile() {
+        var scopes = ExtensionProfiles(folders: [id: ["Profile 1", "Profile gone"], "nowhere": []])
+        let goneWithOneLeft = scopes.dropGoneProfiles(folder: id, existing: ["Default", "Profile 1"])
+        #expect(!goneWithOneLeft)
+        #expect(scopes.folders[id] == ["Profile 1"])
+        let nothingToDrop = scopes.dropGoneProfiles(folder: id, existing: ["Default", "Profile 1"])
+        #expect(!nothingToDrop)
+        let gone = scopes.dropGoneProfiles(folder: id, existing: ["Default"])
+        #expect(gone, "no profile is left: the folder can go")
+        // One that loads in every profile, or in none on purpose, isn't waiting for any.
+        let everywhere = scopes.dropGoneProfiles(folder: "everywhere", existing: ["Default"])
+        let nowhere = scopes.dropGoneProfiles(folder: "nowhere", existing: ["Default"])
+        #expect(!everywhere && !nowhere)
+        #expect(scopes.folders == ["nowhere": []])
+    }
+
     @Test(.bug("https://github.com/crabrowser/cra/issues/203"))
     func folderStopsLoadingWhereTheStoreHasIt() {
         var scopes = ExtensionProfiles()

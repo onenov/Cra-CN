@@ -1,0 +1,41 @@
+# promise: #652
+# Clear Downloads, in the menu of the Library's Downloads button (#652): it asks first, Cancel keeps everything, and then
+# Library ▸ Downloads and the hover list are empty. The files stay in the Downloads folder and don't come back to the
+# hover list, also when the folder is read again, while one that arrives later shows. With nothing to clear it can't be picked.
+home
+budget rss=900 stalls50=40
+cra://debug?downloadsFolderFile=report.pdf
+cra://open?url=file://${FIXTURES}/Pages/downloads.html
+expect-log loaded file:
+cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mousePressed","x":36,"y":56,"button":"left","clickCount":1}
+cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mouseReleased","x":36,"y":56,"button":"left","clickCount":1}
+expect-log Download finished from a data: address
+cra://debug?downloadsHover=1
+until-log cra://debug?downloadsList=before downloads list before: folder:report\.pdf \| tree_01\.3mf$
+cra://debug?downloadsHover=0
+cra://action/viewDownloads
+until-log cra://debug?downloadsMenu=full downloads menu full: Open Downloads Folder \| - \| Clear Downloads$
+
+cra://debug?downloadsMenu=asks&pick=1
+until-log cra://debug?dialogField=first dialog field first: Are you sure you’d like to Clear Downloads\? input=-
+cra://debug?answerDialog=Cancel
+expect-log dialog Are you sure you’d like to Clear Downloads\? answered Cancel
+# Nothing may change after Cancel, so the time passing is the test.
+wait 1
+cra://debug?libraryDownloads=cancelled
+expect-log library downloads cancelled: tree_01\.3mf: 
+reject-log downloads cleared
+
+cra://debug?downloadsMenu=again&pick=1
+until-log cra://debug?dialogField=second dialog field second: Are you sure you’d like to Clear Downloads\? input=-
+cra://debug?answerDialog=Clear Downloads
+expect-log downloads cleared: 1 finished, 0 without a file, 0 still on their way
+until-log cra://debug?libraryDownloads=cleared library downloads cleared: $
+until-log cra://debug?downloadsList=cleared downloads list cleared: $
+until-log cra://debug?downloadsMenu=empty downloads menu empty: Open Downloads Folder \| - \| Clear Downloads \(off\)$
+
+# The folder is read again when a file arrives: only the new one shows, so the cleared files are still left out.
+cra://debug?downloadsFolderFile=later.txt
+until-log cra://debug?downloadsList=later downloads list later: folder:later\.txt$
+reject-log downloads list later: .*(report|tree_01)
+reject-log fault:

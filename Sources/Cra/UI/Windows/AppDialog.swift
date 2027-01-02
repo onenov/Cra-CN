@@ -124,6 +124,13 @@ extension AppDialog {
                   actions: [DialogAction(L10n.tr("Clear Archive"), role: .destructive), .cancel], icon: .archive)
     }
 
+    /// The question before Clear Downloads, in the words of Clear Archive's (#652).
+    static func downloadsClearing() -> AppDialog {
+        AppDialog(title: L10n.tr("Are you sure you’d like to Clear Downloads?"),
+                  message: L10n.tr("This only empties the list. Your files stay on your Mac."),
+                  actions: [DialogAction(L10n.tr("Clear Downloads"), role: .destructive), .cancel])
+    }
+
     static func easelDeletion() -> AppDialog {
         AppDialog(title: L10n.tr("Are you sure you want to delete this Easel?"),
                   message: L10n.tr("Doing so will delete the Easel permanently."),
@@ -141,10 +148,10 @@ extension AppDialog {
     /// #357), word for word: Arc 1.17x's Dialogs.SheetWindow, captured at 2x on 11 Nov 2026 (560 pt
     /// card, the envelope 62 × 49.5 pt at 48.5, 44.5). Arc names the picked tabs a Folder too.
     /// Arc's warning before a share link, worded for what is shared: "Folder", or "Split View" (#600).
-    static func shareLink(kind: String = L10n.tr("Folder")) -> AppDialog {
-        AppDialog(title: L10n.tr("Send this \(kind) to anyone, on any browser."),
-                  message: L10n.tr("Anyone with this link can view your \(kind). Viewers won’t receive future updates and this permalink cannot be deleted."),
-                  actions: [DialogAction(L10n.tr("Copy Link to \(kind)")), .cancel], suppressionTitle: L10n.tr("Never show me this again."),
+    static func shareLink(kind: ShareLinkKind = .folder) -> AppDialog {
+        AppDialog(title: kind.question,
+                  message: kind.message,
+                  actions: [DialogAction(kind.copyButton), .cancel], suppressionTitle: L10n.tr("Never show me this again."),
                   icon: .envelope, width: 560, buttonSpacing: 32, buttonOutset: 21, older: true)
     }
 
@@ -204,12 +211,27 @@ extension AppDialog {
 
     func present(over parent: NSWindow, completion: @escaping (NSApplication.ModalResponse) -> Void) {
         guard DialogPanel.host(for: parent).attachedSheet == nil else {
+            CraLog.note("dialog not shown: its window has a sheet up")
             completion(.abort)
             return
         }
         self.completion = completion
         Self.presented = self
         prepareWindow(over: parent).show()
+    }
+
+    /// Runs `action` once the sheet over `parent` has gone, or now when there is none. A SwiftUI sheet told to close is
+    /// still the window's sheet for a while, past its `onDismiss` too, and `present` can't show a dialog until it isn't.
+    static func afterSheet(over parent: NSWindow, _ action: @escaping @MainActor () -> Void) {
+        let host = DialogPanel.host(for: parent)
+        guard host.attachedSheet != nil else { return action() }
+        final class Once { var observer: NSObjectProtocol? }
+        nonisolated(unsafe) let once = Once()
+        once.observer = NotificationCenter.default.addObserver(forName: NSWindow.didEndSheetNotification, object: host, queue: .main) { _ in
+            once.observer.map(NotificationCenter.default.removeObserver)
+            // On the next turn: AppKit is still taking this one down. Another sheet up by then is waited for as well.
+            DispatchQueue.main.async { afterSheet(over: parent, action) }
+        }
     }
 
     /// The dialog last presented, for `cra://debug?answerDialog=` and `updaterRelaunch=`.

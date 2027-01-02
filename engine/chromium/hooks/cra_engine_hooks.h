@@ -227,6 +227,15 @@ using ExtensionStoragePeersHook = std::vector<content::BrowserContext*> (*)(cont
                                                                            const std::string& extension_id);
 inline ExtensionStoragePeersHook g_extension_storage_peers = nullptr;
 
+// Whose IndexedDB an extension opens from `context`, always answered through `bind`: in a tab container the data of the
+// profile its chrome.storage comes from (GitHub discussion #1749), once that profile has loaded, so an extension that
+// starts first doesn't open the container's own databases and keep them. `context` itself everywhere else, null when
+// there is nothing to open (patches/extension-shared-databases.patch).
+using ExtensionDatabasesHook = void (*)(content::BrowserContext* context,
+                                        const std::string& extension_id,
+                                        base::OnceCallback<void(content::BrowserContext*)> bind);
+inline ExtensionDatabasesHook g_extension_databases = nullptr;
+
 // An extension's chrome.tabs.group made a new tab group, once it is made: Cra's app names the extension that made a
 // group. Chrome keeps no extension with a group: its TabGroupVisualData holds the title, the colour and the closed
 // state (patches/cra-extension-tab-group-maker.patch).

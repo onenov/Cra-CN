@@ -26,7 +26,7 @@ struct SettingsGateTests {
     /// With defaults, the rows whose setting is on by default show, the others wait.
     @Test func defaults() {
         let open = Set(SettingsGate.allCases.filter { $0.isOpen(state()) })
-        #expect(open == [.peekInEveryTab, .playerTint, .playerArtwork, .playerGradient, .blockLists])
+        #expect(open == [.peekInEveryTab, .playerTint, .playerArtwork, .playerGradient, .autoTidyTabs, .blockLists])
     }
 
     @Test func eachGateFollowsItsSetting() {
@@ -74,6 +74,20 @@ struct SettingsGateTests {
         let plain = SettingsEntry(tab: .system, page: .environment, section: "Memory", title: "Free memory when the Mac runs short", detail: "", marked: true)
         #expect(SettingsGate.target(for: plain, in: state()).highlight == plain.title)
         #expect(SettingsGate.target(for: plain, in: state()).place == SettingsPlace(.environment))
+    }
+
+    /// Cards in Today only (Discussion #2536) is a row of its own right under Open folders on cards, there only while that is on.
+    /// Hidden, a search for it lights the switch it hangs on.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2536"))
+    func todayOnlyShowsUnderCards() throws {
+        let folders = SettingsIndex.entries.filter { $0.place == SettingsPlace(.sidebar) && $0.section == "Folders" }
+        let cards = try #require(folders.firstIndex { $0.title == "Open folders on cards" })
+        let row = folders[cards + 1]
+        #expect(row.title == "Cards in Today only" && row.marked)
+        #expect(SettingsGate.target(for: row, in: state { $0.folderCards = false }).highlight == "Open folders on cards")
+        #expect(SettingsGate.target(for: row, in: state { $0.folderCards = true }).highlight == "Cards in Today only")
+        #expect(SettingsGate.todayOnlyCards.isOpen(state { $0.folderCards = true }))
+        #expect(!SettingsGate.todayOnlyCards.isOpen(state { $0.folderCards = false }))
     }
 
     /// The rows behind Block lists ▸ Advanced… are on a sheet: picking one in a search opens it, as nothing on the
@@ -129,12 +143,13 @@ struct SettingsGateTests {
     }
 
     /// No page is a wall: General had about 50 rows on one page (10 Dec 2026). A page that grows past this splits
-    /// in two, as Design's and Tabs & Links' did.
+    /// in two, as Design's and Tabs & Links' did. 31, not 30, since Cards in Today only (Discussion #2536): it hangs on Open folders
+    /// on cards, so it can't go on another page.
     @Test(arguments: SettingsTab.allCases.flatMap { tab in tab.pages.isEmpty ? [SettingsPlace(tab)] : tab.pages.map(SettingsPlace.init) })
     func noPageIsAWall(place: SettingsPlace) {
         // Rows and section headers alike: both are lines a reader goes past.
         let rows = SettingsIndex.entries.filter { $0.place == place && $0.marked }
-        #expect(rows.count <= 30, "\(place.name) has \(rows.count) rows: \(rows.map(\.title))")
+        #expect(rows.count <= 31, "\(place.name) has \(rows.count) rows: \(rows.map(\.title))")
     }
 
     @Test func spaceHeaderChoice() {

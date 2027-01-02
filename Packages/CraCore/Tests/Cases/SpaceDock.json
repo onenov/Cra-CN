@@ -1,0 +1,170 @@
+{"format": 1, "source": "SpaceDock.swift", "functions": [
+{"id": "SpaceDock.cellWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 34}
+]},
+{"id": "SpaceDock.dotAlpha(dark:lit:)", "takes": [["dark", "Bool"], ["lit", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true,"lit":true}, "out": 0.5},
+  {"name": "from the tests 2", "in": {"dark":true,"lit":false}, "out": 0.18},
+  {"name": "from the tests 3", "in": {"dark":false,"lit":true}, "out": 0.5},
+  {"name": "from the tests 4", "in": {"dark":false,"lit":false}, "out": 0.25}
+]},
+{"id": "SpaceDock.dotDiameter", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "SpaceDock.dragSwitchDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "SpaceDock.iconPointSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "SpaceDock.iconSize(cellWidth:)", "takes": [["w", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"w":4}, "out": 8},
+  {"name": "from the tests 2", "in": {"w":13.5}, "out": 10},
+  {"name": "from the tests 3", "in": {"w":15}, "out": 11},
+  {"name": "from the tests 4", "in": {"w":18}, "out": 13},
+  {"name": "edge 1", "in": {"w":17}, "out": 12},
+  {"name": "edge 2", "in": {"w":12}, "out": 9}
+]},
+{"id": "SpaceDock.isLit(isOpen:hovered:pressed:isWide:squeezed:)", "takes": [["isOpen", "Bool"], ["hovered", "Bool"], ["pressed", "Bool"], ["isWide", "Bool"], ["squeezed", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"hovered":false,"isOpen":true,"isWide":true,"pressed":false,"squeezed":true}, "out": true},
+  {"name": "from the tests 2", "in": {"hovered":false,"isOpen":true,"isWide":false,"pressed":false,"squeezed":true}, "out": false},
+  {"name": "from the tests 3", "in": {"hovered":true,"isOpen":false,"isWide":true,"pressed":false,"squeezed":true}, "out": true},
+  {"name": "from the tests 4", "in": {"hovered":false,"isOpen":true,"isWide":false,"pressed":false,"squeezed":false}, "out": true},
+  {"name": "edge 1", "in": {"hovered":false,"isOpen":false,"isWide":false,"pressed":false,"squeezed":false}, "out": false},
+  {"name": "edge 2", "in": {"hovered":false,"isOpen":false,"isWide":false,"pressed":false,"squeezed":true}, "out": false},
+  {"name": "edge 3", "in": {"hovered":false,"isOpen":false,"isWide":true,"pressed":false,"squeezed":false}, "out": false},
+  {"name": "edge 4", "in": {"hovered":false,"isOpen":false,"isWide":true,"pressed":false,"squeezed":true}, "out": false},
+  {"name": "edge 5", "in": {"hovered":false,"isOpen":false,"isWide":false,"pressed":true,"squeezed":false}, "out": true},
+  {"name": "edge 6", "in": {"hovered":false,"isOpen":false,"isWide":false,"pressed":true,"squeezed":true}, "out": true},
+  {"name": "edge 7", "in": {"hovered":false,"isOpen":false,"isWide":true,"pressed":true,"squeezed":false}, "out": true},
+  {"name": "edge 8", "in": {"hovered":false,"isOpen":false,"isWide":true,"pressed":true,"squeezed":true}, "out": true},
+  {"name": "edge 9", "in": {"hovered":true,"isOpen":false,"isWide":false,"pressed":false,"squeezed":false}, "out": true},
+  {"name": "edge 10", "in": {"hovered":true,"isOpen":false,"isWide":false,"pressed":false,"squeezed":true}, "out": true},
+  {"name": "edge 11", "in": {"hovered":true,"isOpen":false,"isWide":true,"pressed":false,"squeezed":false}, "out": true},
+  {"name": "edge 12", "in": {"hovered":true,"isOpen":false,"isWide":false,"pressed":true,"squeezed":false}, "out": true},
+  {"name": "edge 13", "in": {"hovered":true,"isOpen":false,"isWide":false,"pressed":true,"squeezed":true}, "out": true},
+  {"name": "edge 14", "in": {"hovered":true,"isOpen":false,"isWide":true,"pressed":true,"squeezed":false}, "out": true},
+  {"name": "edge 15", "in": {"hovered":true,"isOpen":false,"isWide":true,"pressed":true,"squeezed":true}, "out": true},
+  {"name": "edge 16", "in": {"hovered":false,"isOpen":true,"isWide":true,"pressed":false,"squeezed":false}, "out": true},
+  {"name": "edge 17", "in": {"hovered":false,"isOpen":true,"isWide":false,"pressed":true,"squeezed":false}, "out": true},
+  {"name": "edge 18", "in": {"hovered":false,"isOpen":true,"isWide":false,"pressed":true,"squeezed":true}, "out": true},
+  {"name": "edge 19", "in": {"hovered":false,"isOpen":true,"isWide":true,"pressed":true,"squeezed":false}, "out": true},
+  {"name": "edge 20", "in": {"hovered":false,"isOpen":true,"isWide":true,"pressed":true,"squeezed":true}, "out": true},
+  {"name": "edge 21", "in": {"hovered":true,"isOpen":true,"isWide":false,"pressed":false,"squeezed":false}, "out": true},
+  {"name": "edge 22", "in": {"hovered":true,"isOpen":true,"isWide":false,"pressed":false,"squeezed":true}, "out": true},
+  {"name": "edge 23", "in": {"hovered":true,"isOpen":true,"isWide":true,"pressed":false,"squeezed":false}, "out": true},
+  {"name": "edge 24", "in": {"hovered":true,"isOpen":true,"isWide":true,"pressed":false,"squeezed":true}, "out": true},
+  {"name": "edge 25", "in": {"hovered":true,"isOpen":true,"isWide":false,"pressed":true,"squeezed":false}, "out": true},
+  {"name": "edge 26", "in": {"hovered":true,"isOpen":true,"isWide":false,"pressed":true,"squeezed":true}, "out": true},
+  {"name": "edge 27", "in": {"hovered":true,"isOpen":true,"isWide":true,"pressed":true,"squeezed":false}, "out": true},
+  {"name": "edge 28", "in": {"hovered":true,"isOpen":true,"isWide":true,"pressed":true,"squeezed":true}, "out": true}
+]},
+{"id": "SpaceDock.isSqueezed(count:room:narrow:)", "takes": [["count", "Int"], ["room", "CGFloat"], ["narrow", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"count":1,"narrow":false,"room":5}, "out": false},
+  {"name": "from the tests 2", "in": {"count":6,"narrow":true,"room":82}, "out": false},
+  {"name": "edge 1", "in": {"count":6,"narrow":true,"room":1234.5}, "out": false},
+  {"name": "from the tests 3", "in": {"count":9,"narrow":true,"room":82}, "out": true},
+  {"name": "from the tests 4", "in": {"count":6,"narrow":false,"room":82}, "out": true},
+  {"name": "from the tests 5", "in": {"count":4,"narrow":false,"room":217}, "out": false}
+]},
+{"id": "SpaceDock.mark(for:isOpen:squeezed:)", "takes": [["icon", "SpaceIcon"], ["isOpen", "Bool"], ["squeezed", "Bool"]], "gives": "SpaceDockMark", "cases": [
+  {"name": "from the tests 1", "in": {"icon":"none","isOpen":true,"squeezed":true}, "out": {"dot":{"diameter":8}}},
+  {"name": "from the tests 2", "in": {"icon":{"emoji":["📮"]},"isOpen":true,"squeezed":true}, "out": {"emoji":["📮"]}},
+  {"name": "from the tests 3", "in": {"icon":{"image":["AQ=="]},"isOpen":true,"squeezed":true}, "out": {"image":["AQ=="]}},
+  {"name": "from the tests 4", "in": {"icon":{"symbol":["star.fill"]},"isOpen":false,"squeezed":false}, "out": {"symbol":["star.fill"]}},
+  {"name": "from the tests 5", "in": {"icon":"none","isOpen":false,"squeezed":true}, "out": {"dot":{"diameter":4}}},
+  {"name": "from the tests 6", "in": {"icon":{"emoji":["🧪"]},"isOpen":true,"squeezed":true}, "out": {"emoji":["🧪"]}},
+  {"name": "from the tests 7", "in": {"icon":"none","isOpen":true,"squeezed":false}, "out": {"dot":{"diameter":8}}},
+  {"name": "from the tests 8", "in": {"icon":{"emoji":["🧪"]},"isOpen":false,"squeezed":true}, "out": {"dot":{"diameter":4}}},
+  {"name": "from the tests 9", "in": {"icon":{"emoji":["🍕"]},"isOpen":false,"squeezed":false}, "out": {"emoji":["🍕"]}},
+  {"name": "from the tests 10", "in": {"icon":{"image":["AQ=="]},"isOpen":false,"squeezed":true}, "out": {"dot":{"diameter":4}}},
+  {"name": "from the tests 11", "in": {"icon":{"image":["AQ=="]},"isOpen":false,"squeezed":false}, "out": {"image":["AQ=="]}},
+  {"name": "from the tests 12", "in": {"icon":{"symbol":["star.fill"]},"isOpen":false,"squeezed":true}, "out": {"dot":{"diameter":4}}}
+]},
+{"id": "SpaceDock.minCellWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "SpaceDock.narrowMinCellWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "SpaceDock.openCellWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 22}
+]},
+{"id": "SpaceDock.overflows(_:room:)", "takes": [["widths", "[CGFloat]"], ["room", "CGFloat"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"room":0,"widths":[]}, "out": false},
+  {"name": "from the tests 2", "in": {"room":217,"widths":[34,34]}, "out": false},
+  {"name": "from the tests 3", "in": {"room":217,"widths":[22,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]}, "out": false},
+  {"name": "edge 1", "in": {"room":79,"widths":[80]}, "out": true},
+  {"name": "edge 2", "in": {"room":-1,"widths":[78.99,500,22]}, "out": true},
+  {"name": "edge 3", "in": {"room":5.893,"widths":[5.883]}, "out": false},
+  {"name": "edge 4", "in": {"room":8.01,"widths":[8,8.01,8.01]}, "out": true}
+]},
+{"id": "SpaceDock.scroll(centring:_:room:)", "takes": [["index", "Int"], ["widths", "[CGFloat]"], ["room", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"index":1,"room":217,"widths":[34,34]}, "out": 0},
+  {"name": "from the tests 2", "in": {"index":0,"room":217,"widths":[22,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]}, "out": 0},
+  {"name": "from the tests 3", "in": {"index":80,"room":217,"widths":[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]}, "out": 0},
+  {"name": "from the tests 4", "in": {"index":12,"room":217,"widths":[8,8,8,8,8,8,8,8,8,8,8,8,22,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]}, "out": 0},
+  {"name": "edge 1", "in": {"index":0,"room":-0.9,"widths":[1]}, "out": 0.5},
+  {"name": "edge 2", "in": {"index":5,"room":86,"widths":[480,78,2,65,1520,-0.9]}, "out": 2058.1},
+  {"name": "edge 3", "in": {"index":78,"room":79,"widths":[]}, "out": 0},
+  {"name": "edge 4", "in": {"index":1,"room":-49.5,"widths":[1,49.5,256]}, "out": 25.75},
+  {"name": "edge 5", "in": {"index":0,"room":0,"widths":[100,79]}, "out": 50},
+  {"name": "from the tests 5", "in": {"index":13,"room":217,"widths":[8,8,8,8,8,8,8,8,8,8,8,8,8,22,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]}, "out": 6.5},
+  {"name": "from the tests 6", "in": {"index":79,"room":217,"widths":[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,22]}, "out": 437}
+]},
+{"id": "SpaceDock.scroll(to:_:room:)", "takes": [["x", "CGFloat"], ["widths", "[CGFloat]"], ["room", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"room":217,"widths":[34,34],"x":50}, "out": 0},
+  {"name": "from the tests 2", "in": {"room":217,"widths":[8,8,8,8,8,8,8,8,8,8,8,8,8,22,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],"x":6.5}, "out": 6.5},
+  {"name": "edge 1", "in": {"room":0.01,"widths":[],"x":0.785}, "out": 0},
+  {"name": "edge 2", "in": {"room":1.99,"widths":[1.19,799,1.19,6.5],"x":0.19}, "out": 0.19},
+  {"name": "edge 3", "in": {"room":-0.099,"widths":[-0.25],"x":-0.25}, "out": 0},
+  {"name": "edge 4", "in": {"room":1,"widths":[],"x":40}, "out": 0},
+  {"name": "edge 5", "in": {"room":1,"widths":[255],"x":0}, "out": 0},
+  {"name": "edge 6", "in": {"room":13,"widths":[5,12],"x":-50}, "out": 0},
+  {"name": "from the tests 3", "in": {"room":217,"widths":[34,34],"x":-57.5}, "out": 0},
+  {"name": "from the tests 4", "in": {"room":217,"widths":[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,22,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],"x":240}, "out": 240},
+  {"name": "from the tests 5", "in": {"room":217,"widths":[8,8,8,8,8,8,8,8,8,8,8,8,22,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],"x":-1.5}, "out": 0},
+  {"name": "from the tests 6", "in": {"room":217,"widths":[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,22],"x":534.5}, "out": 437}
+]},
+{"id": "SpaceDock.squeezedDotDiameter", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "SpaceDock.swipeInk(from:count:offset:)", "takes": [["index", "Int"], ["count", "Int"], ["offset", "CGFloat"]], "gives": "(neighbor: Int, progress: CGFloat)?", "cases": [
+  {"name": "from the tests 1", "in": {"count":4,"index":0,"offset":0}, "out": null},
+  {"name": "from the tests 2", "in": {"count":4,"index":1,"offset":1.4}, "out": {"neighbor":2,"progress":1}},
+  {"name": "from the tests 3", "in": {"count":1,"index":0,"offset":0.2}, "out": null},
+  {"name": "from the tests 4", "in": {"count":4,"index":0,"offset":-0.2}, "out": null},
+  {"name": "from the tests 5", "in": {"count":4,"index":1,"offset":-0.5}, "out": {"neighbor":0,"progress":0.5}},
+  {"name": "from the tests 6", "in": {"count":4,"index":1,"offset":0.25}, "out": {"neighbor":2,"progress":0.25}}
+]},
+{"id": "SpaceDock.taken(_:isInSpace:)", "takes": [["dropped", "[String]"], ["isInSpace", "(String) -> Bool"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"dropped":["file:///Users/me/a.pdf","Hello World","file:///Users/me/a.pdf"],"isInSpace":{"else":false,"table":[[["Hello World"],false],[["file:///Users/me/a.pdf"],true]]}}, "out": ["Hello World"]},
+  {"name": "edge 2", "in": {"dropped":["A swipe scrolls an overflowing row between its ends"],"isInSpace":{"else":true,"table":[[["A swipe scrolls an overflowing row between its ends"],false]]}}, "out": ["A swipe scrolls an overflowing row between its ends"]},
+  {"name": "edge 3", "in": {"dropped":["b"],"isInSpace":{"else":true,"table":[]}}, "out": []},
+  {"name": "edge 4", "in": {"dropped":["Github.com/a/b"," 192.168.0.1 "],"isInSpace":{"else":false,"table":[[[" 192.168.0.1 "],false],[["Github.com/a/b"],false]]}}, "out": ["Github.com/a/b"," 192.168.0.1 "]},
+  {"name": "edge 5", "in": {"dropped":["https://github.com/crabrowser/cra/issues/2429","#ff8800","pinned","https://user:pw@example.com:8443/a%20ba"," a ","PINNED"],"isInSpace":{"else":true,"table":[[["https://user:pw@example.com:8443/a%20ba"],false],[["#ff8800"],false]]}}, "out": ["#ff8800","https://user:pw@example.com:8443/a%20ba"]},
+  {"name": "edge 6", "in": {"dropped":["1"],"isInSpace":{"else":false,"table":[[["1"],true]]}}, "out": []},
+  {"name": "edge 7", "in": {"dropped":[],"isInSpace":{"else":false,"table":[[["folder"],false]]}}, "out": []},
+  {"name": "edge 8", "in": {"dropped":["b"," a\nb\tc ","a,b;c"],"isInSpace":{"else":true,"table":[[["b"],true],[[" a\nb\tc "],true],[["Mailto:a@example.com"],false]]}}, "out": []}
+]},
+{"id": "SpaceDock.wide(open:hovered:)", "takes": [["open", "String?"], ["hovered", "String?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"hovered":"📮","open":null}, "out": "📮"},
+  {"name": "edge 2", "in": {"hovered":null,"open":"📮"}, "out": "📮"},
+  {"name": "edge 3", "in": {"hovered":null,"open":null}, "out": null},
+  {"name": "edge 4", "in": {"hovered":"1","open":"%2F%zz"}, "out": "1"},
+  {"name": "edge 5", "in": {"hovered":null,"open":"🧑‍💻"}, "out": "🧑‍💻"},
+  {"name": "edge 6", "in": {"hovered":null,"open":"📮-https://www.example.com/path/page.html?q=1&b=two#part"}, "out": "📮-https://www.example.com/path/page.html?q=1&b=two#part"}
+]},
+{"id": "SpaceDock.widths(count:open:room:narrow:)", "takes": [["count", "Int"], ["open", "Int?"], ["room", "CGFloat"], ["narrow", "Bool"]], "gives": "[CGFloat]", "cases": [
+  {"name": "from the tests 1", "in": {"count":6,"narrow":true,"open":2,"room":82}, "out": [13.5,13.5,13.5,13.5,13.5,13.5]},
+  {"name": "from the tests 2", "in": {"count":9,"narrow":true,"open":0,"room":82}, "out": [22,8,8,8,8,8,8,8,8]},
+  {"name": "from the tests 3", "in": {"count":0,"narrow":false,"open":null,"room":217}, "out": []},
+  {"name": "from the tests 4", "in": {"count":1,"narrow":false,"open":0,"room":10}, "out": [10]},
+  {"name": "edge 1", "in": {"count":2,"narrow":false,"open":4,"room":14}, "out": [8,8]},
+  {"name": "edge 2", "in": {"count":5,"narrow":true,"open":4,"room":30}, "out": [8,8,8,8,22]},
+  {"name": "edge 3", "in": {"count":7,"narrow":true,"open":40,"room":0.2}, "out": [8,8,8,8,8,8,8]},
+  {"name": "edge 4", "in": {"count":1,"narrow":false,"open":257,"room":-4}, "out": [0]},
+  {"name": "from the tests 5", "in": {"count":4,"narrow":false,"open":1,"room":217}, "out": [34,34,34,34]},
+  {"name": "from the tests 6", "in": {"count":12,"narrow":false,"open":0,"room":217}, "out": [22,17.5,17.5,17.5,17.5,17.5,17.5,17.5,17.5,17.5,17.5,17.5]}
+]}
+]}

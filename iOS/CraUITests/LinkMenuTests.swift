@@ -76,6 +76,27 @@ final class LinkMenuTests: BrowserTestCase {
         XCTAssertTrue(copy.waitForNonExistence(timeout: 2), "a pick puts the menu away")
     }
 
+    // promise: #3256
+    /// A link's menu opens after as long a hold as iOS's own, not as the press begins. A finger that lifts before then
+    /// opens none, and a short press follows the link.
+    func testALinksMenuWaitsForTheHold() {
+        let base = ProcessInfo.processInfo.environment["CRA_POPUP_TEST_BASE_URL"] ?? "http://127.0.0.1:18765"
+        launch(["-CraOpenURL", base + "/nested", "-CraSearch", "NO"])
+        waitForPage("Original tab")
+        let link = app.webViews.links["Another page"]
+        XCTAssertTrue(link.waitForExistence(timeout: 10))
+        let open = app.buttons["link-menu-open"]
+        link.press(forDuration: 0.5)
+        XCTAssertFalse(open.waitForExistence(timeout: 1.5), "half a second is too short for the menu")
+        link.press(forDuration: 1.5)
+        XCTAssertTrue(open.waitForExistence(timeout: 5), "a hold opens it")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap()
+        XCTAssertTrue(open.waitForNonExistence(timeout: 2))
+        link.press(forDuration: 0.2)
+        XCTAssertTrue(app.webViews.staticTexts["Original tab"].waitForNonExistence(timeout: 5), "a short press follows the link")
+        XCTAssertFalse(open.exists)
+    }
+
     // promise: #2670
     /// "Download Linked File" saves the PDF a link points to, signed in as the page is, and leaves the page on screen:
     /// a tap on the link opens the PDF as a page instead.

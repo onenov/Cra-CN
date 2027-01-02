@@ -1,0 +1,12 @@
+{"format": 1, "source": "PeekBrowserWindowActions.swift", "functions": [
+{"id": "PeekBrowserWindowActions.goesToBrowserWindow(_:isPeek:)", "takes": [["id", "String"], ["isPeek", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"id":"recentTabBackward","isPeek":true}, "out": true},
+  {"name": "edge 2", "in": {"id":"recentTab","isPeek":false}, "out": false},
+  {"name": "from the tests 1", "in": {"id":"reload","isPeek":true}, "out": false},
+  {"name": "word recentTabAllSpaces", "in": {"id":"recentTabAllSpaces","isPeek":true}, "out": true},
+  {"name": "word recentTabAllSpacesBackward", "in": {"id":"recentTabAllSpacesBackward","isPeek":true}, "out": true}
+]},
+{"id": "PeekBrowserWindowActions.recentTabSwitcher", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["recentTab","recentTabAllSpaces","recentTabAllSpacesBackward","recentTabBackward"]}
+]}
+]}

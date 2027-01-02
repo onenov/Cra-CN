@@ -1,0 +1,37 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+NSView opacity 200 ms curve 0.25,0.10,0.25,1.00
+NSView opacity 70 ms curve 0.25,0.10,0.25,1.00
+NSView position.y 200 ms curve 0.15,0.45,0.40,1.00
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+NowPlayingBarsView bounds.size.height 1100 ms keyframes 6 cubic for ever
+NowPlayingBarsView bounds.size.height 1270 ms keyframes 6 cubic for ever
+NowPlayingBarsView bounds.size.height 1440 ms keyframes 6 cubic for ever
+NowPlayingBarsView bounds.size.height 1610 ms keyframes 6 cubic for ever
+NowPlayingCardView bounds 200 ms curve 0.15,0.45,0.40,1.00
+NowPlayingCardView bounds 200 ms curve 0.25,0.10,0.25,1.00
+NowPlayingCardView opacity 200 ms curve 0.25,0.10,0.25,1.00
+NowPlayingFillView bounds 200 ms curve 0.15,0.45,0.40,1.00
+NowPlayingFillView bounds 200 ms curve 0.25,0.10,0.25,1.00
+NowPlayingIslandCardView bounds 200 ms curve 0.15,0.45,0.40,1.00
+NowPlayingIslandCardView bounds 200 ms curve 0.25,0.10,0.25,1.00
+NowPlayingIslandCardView opacity 200 ms curve 0.25,0.10,0.25,1.00
+SidebarGlyphButton backgroundColor 250 ms curve 0.25,0.10,0.25,1.00
+SidebarGlyphButton opacity 200 ms curve 0.25,0.10,0.25,1.00
+SidebarGlyphButton opacity 70 ms curve 0.25,0.10,0.25,1.00
+SidebarGlyphButton position.y 200 ms curve 0.15,0.45,0.40,1.00
+SidebarLabel transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill opacity 1.00→0.00 60 ms curve 0.42,0.00,1.00,1.00
+SidebarURLPill transform.translation.x 60 ms curve 0.00,0.00,0.58,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+TabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+_TtC3CraP33_685C5E486473BA30B0846C5735EF882517IslandFlippedView opacity 200 ms curve 0.25,0.10,0.25,1.00
+_TtC3CraP33_685C5E486473BA30B0846C5735EF882517IslandFlippedView position.y 200 ms curve 0.15,0.45,0.40,1.00

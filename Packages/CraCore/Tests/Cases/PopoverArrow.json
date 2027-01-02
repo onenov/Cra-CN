@@ -1,0 +1,13 @@
+{"format": 1, "source": "PopoverArrow.swift", "functions": [
+{"id": "PopoverArrow.clearance", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 32}
+]},
+{"id": "PopoverArrow.shift(anchor:body:)", "takes": [["anchor", "Double"], ["body", "ClosedRange<Double>"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"anchor":1001,"body":[0,20]}, "out": -991},
+  {"name": "edge 2", "in": {"anchor":100,"body":[0.939,200]}, "out": 0},
+  {"name": "edge 3", "in": {"anchor":144,"body":[18.99,22.5]}, "out": -123.255},
+  {"name": "edge 4", "in": {"anchor":1.25,"body":[0.01,406.085]}, "out": 30.759999999999998},
+  {"name": "edge 5", "in": {"anchor":257,"body":[-257,256]}, "out": -33},
+  {"name": "edge 6", "in": {"anchor":-20,"body":[-20.99,-19.99]}, "out": -0.48999999999999844}
+]}
+]}

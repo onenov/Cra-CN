@@ -1,0 +1,2 @@
+#3139  Packages/CraCore/Tests/CraCoreTests/SidebarRowPressTests.swift::effectiveClickCountRejectsOrphanedDoubleClicks  5f29309c7ae5
+#3139  Tests/SidebarRowLayersTests.swift::testOrphanedDoubleClicksDowngradeToSingleClick  f50ca51de631

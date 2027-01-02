@@ -1,0 +1,45 @@
+{"format": 1, "source": "UpdateRestartHold.swift", "functions": [
+{"id": "UpdateRestartHold.answerTimeout", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "UpdateRestartHold.askAgain", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 600}
+]},
+{"id": "UpdateRestartHold.asksPages(heldAt:now:)", "takes": [["heldAt", "Date?"], ["now", "Date"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"heldAt":null,"now":"2027-09-07T12:00:00Z"}, "out": true},
+  {"name": "edge 2", "in": {"heldAt":"2026-01-15T11:50:00Z","now":"2026-01-15T11:50:01Z"}, "out": false},
+  {"name": "edge 3", "in": {"heldAt":"2026-01-15T11:59:59Z","now":"2026-01-15T12:00:00.500Z"}, "out": false},
+  {"name": "edge 4", "in": {"heldAt":"2026-01-15T12:00:00.500Z","now":"2026-01-15T12:00:00.500Z"}, "out": false},
+  {"name": "from the tests 1", "in": {"heldAt":"2027-01-15T07:50:00Z","now":"2027-01-15T08:00:00Z"}, "out": true}
+]},
+{"id": "UpdateRestartHold.downloadsSettle", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 600}
+]},
+{"id": "UpdateRestartHold.downloadsSettling(lastEnded:now:)", "takes": [["lastEnded", "Date?"], ["now", "Date"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"lastEnded":"2026-01-15T12:10:00Z","now":"2026-01-15T12:00:00.500Z"}, "out": true},
+  {"name": "edge 2", "in": {"lastEnded":null,"now":"2026-01-16T12:00:00Z"}, "out": false},
+  {"name": "edge 3", "in": {"lastEnded":"2026-01-15T12:00:00.500Z","now":"2026-01-15T12:00:00.500Z"}, "out": true},
+  {"name": "from the tests 1", "in": {"lastEnded":"2027-01-15T07:50:00Z","now":"2027-01-15T08:00:00Z"}, "out": false},
+  {"name": "from the tests 2", "in": {"lastEnded":"2027-01-15T07:50:01Z","now":"2027-01-15T08:00:00Z"}, "out": true}
+]},
+{"id": "UpdateRestartHold.isDarkWake(capabilities:)", "takes": [["capabilities", "Int?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"capabilities":null}, "out": false},
+  {"name": "edge 2", "in": {"capabilities":500}, "out": false},
+  {"name": "edge 3", "in": {"capabilities":1}, "out": true}
+]},
+{"id": "UpdateRestartHold.profileBlocker(capabilities:screenLocked:keychainLocked:)", "takes": [["capabilities", "Int?"], ["screenLocked", "Bool"], ["keychainLocked", "Bool?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"capabilities":128,"keychainLocked":true,"screenLocked":true}, "out": "the screen and default Keychain are locked"},
+  {"name": "edge 2", "in": {"capabilities":0,"keychainLocked":null,"screenLocked":false}, "out": null},
+  {"name": "edge 3", "in": {"capabilities":null,"keychainLocked":null,"screenLocked":false}, "out": null},
+  {"name": "edge 4", "in": {"capabilities":255,"keychainLocked":false,"screenLocked":false}, "out": null},
+  {"name": "edge 5", "in": {"capabilities":1441,"keychainLocked":false,"screenLocked":false}, "out": "the Mac is only half awake (dark wake)"}
+]},
+{"id": "UpdateRestartHold.question", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "(() => {\n  if (!navigator.userActivation?.hasBeenActive) return '';\n  const e = document.createEvent('BeforeUnloadEvent');\n  e.initEvent('beforeunload', false, true);\n  window.dispatchEvent(e);\n  return e.defaultPrevented || e.returnValue ? 'stay' : '';\n})()"}
+]},
+{"id": "UpdateRestartHold.wantsToStay(_:)", "takes": [["answer", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"answer":""}, "out": false},
+  {"name": "edge 2", "in": {"answer":null}, "out": false},
+  {"name": "edge 3", "in": {"answer":"stay"}, "out": true}
+]}
+]}

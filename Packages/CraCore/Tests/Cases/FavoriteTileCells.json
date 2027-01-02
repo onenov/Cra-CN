@@ -1,0 +1,48 @@
+{"format": 1, "source": "FavoriteTileCells.swift", "functions": [
+{"id": "FavoriteTileCells.count(panes:ownIcon:)", "takes": [["panes", "Int"], ["ownIcon", "Bool"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"ownIcon":false,"panes":1}, "out": 1},
+  {"name": "edge 2", "in": {"ownIcon":true,"panes":0}, "out": 0},
+  {"name": "edge 3", "in": {"ownIcon":false,"panes":100}, "out": 100},
+  {"name": "edge 4", "in": {"ownIcon":false,"panes":2}, "out": 2},
+  {"name": "edge 5", "in": {"ownIcon":false,"panes":14}, "out": 14},
+  {"name": "edge 6", "in": {"ownIcon":false,"panes":40}, "out": 40}
+]},
+{"id": "FavoriteTileCells.cut", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "FavoriteTileCells.frames(in:count:vertical:)", "takes": [["bounds", "CGRect"], ["n", "Int"], ["vertical", "Bool"]], "gives": "[CGRect]", "cases": [
+  {"name": "edge 1", "in": {"bounds":{"height":56,"width":58.838,"x":11.838,"y":399},"n":29,"vertical":true}, "out": [{"height":0,"width":58.838,"x":0,"y":0},{"height":0,"width":58.838,"x":0,"y":2},{"height":0,"width":58.838,"x":0,"y":4},{"height":0,"width":58.838,"x":0,"y":6},{"height":0,"width":58.838,"x":0,"y":8},{"height":0,"width":58.838,"x":0,"y":10},{"height":0,"width":58.838,"x":0,"y":12},{"height":0,"width":58.838,"x":0,"y":14},{"height":0,"width":58.838,"x":0,"y":16},{"height":0,"width":58.838,"x":0,"y":18},{"height":0,"width":58.838,"x":0,"y":20},{"height":0,"width":58.838,"x":0,"y":22},{"height":0,"width":58.838,"x":0,"y":24},{"height":0,"width":58.838,"x":0,"y":26},{"height":0,"width":58.838,"x":0,"y":28},{"height":0,"width":58.838,"x":0,"y":30},{"height":0,"width":58.838,"x":0,"y":32},{"height":0,"width":58.838,"x":0,"y":34},{"height":0,"width":58.838,"x":0,"y":36},{"height":0,"width":58.838,"x":0,"y":38},{"height":0,"width":58.838,"x":0,"y":40},{"height":0,"width":58.838,"x":0,"y":42},{"height":0,"width":58.838,"x":0,"y":44},{"height":0,"width":58.838,"x":0,"y":46},{"height":0,"width":58.838,"x":0,"y":48},{"height":0,"width":58.838,"x":0,"y":50},{"height":0,"width":58.838,"x":0,"y":52},{"height":0,"width":58.838,"x":0,"y":54},{"height":0,"width":58.838,"x":0,"y":56}]},
+  {"name": "edge 2", "in": {"bounds":{"height":35,"width":0.01,"x":37,"y":1.49},"n":2,"vertical":true}, "out": [{"height":17,"width":0.01,"x":0,"y":0},{"height":16,"width":0.01,"x":0,"y":19}]},
+  {"name": "edge 3", "in": {"bounds":{"height":16,"width":55.01,"x":55,"y":54},"n":1,"vertical":false}, "out": [{"height":16,"width":55.01,"x":55,"y":54}]},
+  {"name": "edge 4", "in": {"bounds":{"height":47,"width":1,"x":0,"y":16.01},"n":3,"vertical":false}, "out": [{"height":47,"width":-1,"x":0,"y":0},{"height":47,"width":-1,"x":1,"y":0},{"height":47,"width":-1,"x":2,"y":0}]},
+  {"name": "edge 5", "in": {"bounds":{"height":1,"width":1.02,"x":0.02,"y":1.99},"n":7,"vertical":true}, "out": [{"height":-2,"width":1.02,"x":0,"y":0},{"height":-2,"width":1.02,"x":0,"y":0},{"height":-2,"width":1.02,"x":0,"y":0},{"height":-2,"width":1.02,"x":0,"y":0},{"height":-2,"width":1.02,"x":0,"y":0},{"height":-2,"width":1.02,"x":0,"y":0},{"height":1,"width":1.02,"x":0,"y":0}]},
+  {"name": "edge 6", "in": {"bounds":{"height":7.617,"width":0,"x":0,"y":1},"n":1,"vertical":true}, "out": [{"height":7.617,"width":0,"x":0,"y":1}]},
+  {"name": "edge 7", "in": {"bounds":{"height":1,"width":0,"x":1.99,"y":20.99},"n":1,"vertical":true}, "out": [{"height":1,"width":0,"x":1.99,"y":20.99}]},
+  {"name": "from the tests 1", "in": {"bounds":{"height":31,"width":148,"x":0,"y":0},"n":1,"vertical":true}, "out": [{"height":31,"width":148,"x":0,"y":0}]},
+  {"name": "from the tests 2", "in": {"bounds":{"height":31,"width":148,"x":0,"y":0},"n":2,"vertical":true}, "out": [{"height":15,"width":148,"x":0,"y":0},{"height":14,"width":148,"x":0,"y":17}]},
+  {"name": "from the tests 3", "in": {"bounds":{"height":31,"width":70,"x":0,"y":0},"n":2,"vertical":false}, "out": [{"height":31,"width":34,"x":0,"y":0},{"height":31,"width":34,"x":36,"y":0}]}
+]},
+{"id": "FavoriteTileCells.icon", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "FavoriteTileCells.iconFrames(tile:count:vertical:)", "takes": [["size", "CGSize"], ["count", "Int"], ["vertical", "Bool"]], "gives": "[CGRect]", "cases": [
+  {"name": "edge 1", "in": {"count":0,"size":{"height":0,"width":0.99},"vertical":true}, "out": [{"height":16,"width":16,"x":-8,"y":-8}]},
+  {"name": "edge 2", "in": {"count":11,"size":{"height":2,"width":32},"vertical":false}, "out": [{"height":16,"width":16,"x":-8,"y":-7},{"height":16,"width":16,"x":-5,"y":-7},{"height":16,"width":16,"x":-2,"y":-7},{"height":16,"width":16,"x":1,"y":-7},{"height":16,"width":16,"x":4,"y":-7},{"height":16,"width":16,"x":7,"y":-7},{"height":16,"width":16,"x":10,"y":-7},{"height":16,"width":16,"x":13,"y":-7},{"height":16,"width":16,"x":16,"y":-7},{"height":16,"width":16,"x":19,"y":-7},{"height":16,"width":16,"x":23,"y":-7}]},
+  {"name": "edge 3", "in": {"count":2,"size":{"height":1.562,"width":101},"vertical":true}, "out": [{"height":16,"width":16,"x":42,"y":-8},{"height":16,"width":16,"x":42,"y":-7}]},
+  {"name": "edge 4", "in": {"count":3,"size":{"height":2,"width":1},"vertical":false}, "out": [{"height":16,"width":16,"x":-9,"y":-7},{"height":16,"width":16,"x":-8,"y":-7},{"height":16,"width":16,"x":-7,"y":-7}]},
+  {"name": "edge 5", "in": {"count":3,"size":{"height":2,"width":16},"vertical":true}, "out": [{"height":16,"width":16,"x":0,"y":-9},{"height":16,"width":16,"x":0,"y":-8},{"height":16,"width":16,"x":0,"y":-6}]},
+  {"name": "edge 6", "in": {"count":30,"size":{"height":0.01,"width":0},"vertical":true}, "out": [{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-9},{"height":16,"width":16,"x":-8,"y":-8}]},
+  {"name": "edge 7", "in": {"count":0,"size":{"height":1.01,"width":1e-06},"vertical":true}, "out": [{"height":16,"width":16,"x":-8,"y":-8}]},
+  {"name": "from the tests 1", "in": {"count":1,"size":{"height":31,"width":148},"vertical":true}, "out": [{"height":16,"width":16,"x":66,"y":7}]},
+  {"name": "from the tests 2", "in": {"count":2,"size":{"height":31,"width":148},"vertical":true}, "out": [{"height":16,"width":16,"x":66,"y":-1},{"height":16,"width":16,"x":66,"y":16}]}
+]},
+{"id": "FavoriteTileCells.pressedPane(cell:panes:ownIcon:focus:)", "takes": [["cell", "Int"], ["panes", "[UUID]"], ["ownIcon", "Bool"], ["focus", "UUID?"]], "gives": "UUID?", "cases": [
+  {"name": "edge 1", "in": {"cell":3,"focus":"00000005-0000-4000-8000-000000000005","ownIcon":false,"panes":[]}, "out": null},
+  {"name": "edge 2", "in": {"cell":7,"focus":null,"ownIcon":true,"panes":["00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007","00000003-0000-4000-8000-000000000003"]}, "out": "00000007-0000-4000-8000-000000000007"},
+  {"name": "edge 3", "in": {"cell":4,"focus":"00000002-0000-4000-8000-000000000002","ownIcon":false,"panes":["00000002-0000-4000-8000-000000000002"]}, "out": null},
+  {"name": "edge 4", "in": {"cell":3,"focus":"00000008-0000-4000-8000-000000000008","ownIcon":true,"panes":["00000008-0000-4000-8000-000000000008","00000008-0000-4000-8000-000000000008"]}, "out": "00000008-0000-4000-8000-000000000008"},
+  {"name": "edge 5", "in": {"cell":501,"focus":"00000007-0000-4000-8000-000000000007","ownIcon":true,"panes":["00000002-0000-4000-8000-000000000002","00000007-0000-4000-8000-000000000007","00000001-0000-4000-8000-000000000001","00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007","00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008"]}, "out": "00000007-0000-4000-8000-000000000007"},
+  {"name": "edge 6", "in": {"cell":4,"focus":"00000007-0000-4000-8000-000000000007","ownIcon":false,"panes":["00000002-0000-4000-8000-000000000002","00000007-0000-4000-8000-000000000007","00000001-0000-4000-8000-000000000001","00000007-0000-4000-8000-000000000007","00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008"]}, "out": "00000003-0000-4000-8000-000000000003"},
+  {"name": "edge 7", "in": {"cell":501,"focus":"00000006-0000-4000-8000-000000000006","ownIcon":true,"panes":["00000002-0000-4000-8000-000000000002","00000007-0000-4000-8000-000000000007","00000001-0000-4000-8000-000000000001","00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007","00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008","00000008-0000-4000-8000-000000000008"]}, "out": "00000002-0000-4000-8000-000000000002"}
+]}
+]}

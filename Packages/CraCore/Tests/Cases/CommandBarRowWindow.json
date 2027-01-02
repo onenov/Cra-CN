@@ -1,0 +1,118 @@
+{"format": 1, "source": "CommandBarRowWindow.swift", "functions": [
+{"id": "CommandBarRowWindow.Offset.keeping(selected:count:shown:previous:pitch:rowHeight:)", "takes": [["selected", "Int"], ["count", "Int"], ["shown", "Int"], ["previous", "Double"], ["pitch", "Double"], ["rowHeight", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"count":15,"pitch":50,"previous":0,"rowHeight":46,"selected":14,"shown":5}, "out": 500},
+  {"name": "from the tests 2", "in": {"count":6,"pitch":50,"previous":400,"rowHeight":46,"selected":0,"shown":5}, "out": 0},
+  {"name": "from the tests 3", "in": {"count":15,"pitch":50,"previous":120,"rowHeight":46,"selected":4,"shown":5}, "out": 120},
+  {"name": "edge 1", "in": {"count":2,"pitch":3.937,"previous":199.5,"rowHeight":250,"selected":399,"shown":4}, "out": 0},
+  {"name": "edge 2", "in": {"count":200,"pitch":31,"previous":6.99,"rowHeight":101,"selected":128,"shown":100}, "out": 899},
+  {"name": "edge 3", "in": {"count":0,"pitch":0.01,"previous":5.01,"rowHeight":0.005,"selected":0,"shown":-1}, "out": 0},
+  {"name": "from the tests 4", "in": {"count":15,"pitch":50,"previous":120,"rowHeight":46,"selected":2,"shown":5}, "out": 100}
+]},
+{"id": "CommandBarRowWindow.Offset.maximum(count:shown:pitch:)", "takes": [["count", "Int"], ["shown", "Int"], ["pitch", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"count":5,"pitch":50,"shown":5}, "out": 0},
+  {"name": "edge 1", "in": {"count":256,"pitch":91.597,"shown":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"count":6,"pitch":50,"shown":5}, "out": 50},
+  {"name": "from the tests 3", "in": {"count":15,"pitch":50,"shown":5}, "out": 500},
+  {"name": "edge 2", "in": {"count":256,"pitch":0.01,"shown":128}, "out": 1.28},
+  {"name": "edge 3", "in": {"count":8,"pitch":256,"shown":1}, "out": 1792}
+]},
+{"id": "CommandBarRowWindow.Offset.rowsInView(_:count:shown:pitch:rowHeight:)", "takes": [["offset", "Double"], ["count", "Int"], ["shown", "Int"], ["pitch", "Double"], ["rowHeight", "Double"]], "gives": "Range<Int>", "cases": [
+  {"name": "from the tests 1", "in": {"count":3,"offset":0,"pitch":50,"rowHeight":46,"shown":3}, "out": [0,3]},
+  {"name": "edge 1", "in": {"count":31,"offset":60,"pitch":4.01,"rowHeight":31,"shown":0}, "out": [0,0]},
+  {"name": "edge 2", "in": {"count":2,"offset":-0.1,"pitch":2,"rowHeight":13.024,"shown":250}, "out": [0,2]},
+  {"name": "edge 3", "in": {"count":0,"offset":0.25,"pitch":1.1,"rowHeight":1.01,"shown":50}, "out": [0,0]},
+  {"name": "from the tests 2", "in": {"count":15,"offset":100,"pitch":50,"rowHeight":46,"shown":5}, "out": [2,7]},
+  {"name": "from the tests 3", "in": {"count":15,"offset":120,"pitch":50,"rowHeight":46,"shown":5}, "out": [2,8]}
+]},
+{"id": "CommandBarRowWindow.Offset.scrolled(_:deltaY:count:shown:pitch:)", "takes": [["offset", "Double"], ["deltaY", "Double"], ["count", "Int"], ["shown", "Int"], ["pitch", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"count":15,"deltaY":5,"offset":20,"pitch":50,"shown":5}, "out": 15},
+  {"name": "from the tests 2", "in": {"count":5,"deltaY":-60,"offset":0,"pitch":50,"shown":5}, "out": 0},
+  {"name": "edge 1", "in": {"count":4,"deltaY":1211,"offset":1210,"pitch":19.993,"shown":30}, "out": 0},
+  {"name": "edge 2", "in": {"count":25,"deltaY":25.892,"offset":25.902,"pitch":1,"shown":100}, "out": 0},
+  {"name": "edge 3", "in": {"count":184,"deltaY":22.99,"offset":185.711,"pitch":0.91,"shown":900}, "out": 0},
+  {"name": "from the tests 3", "in": {"count":15,"deltaY":-20,"offset":0,"pitch":50,"shown":5}, "out": 20},
+  {"name": "from the tests 4", "in": {"count":15,"deltaY":40,"offset":10,"pitch":50,"shown":5}, "out": 0}
+]},
+{"id": "CommandBarRowWindow.Offset.scrolled(_:rows:count:shown:pitch:)", "takes": [["offset", "Double"], ["rows", "Int"], ["count", "Int"], ["shown", "Int"], ["pitch", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"count":15,"offset":100,"pitch":50,"rows":2,"shown":5}, "out": 200},
+  {"name": "from the tests 2", "in": {"count":15,"offset":120,"pitch":50,"rows":-1,"shown":5}, "out": 100},
+  {"name": "edge 1", "in": {"count":50,"offset":0,"pitch":1200.01,"rows":0,"shown":127}, "out": 0},
+  {"name": "edge 2", "in": {"count":21,"offset":0.01,"pitch":-1.5,"rows":1,"shown":4}, "out": 0},
+  {"name": "from the tests 3", "in": {"count":15,"offset":120,"pitch":50,"rows":1,"shown":5}, "out": 150},
+  {"name": "from the tests 4", "in": {"count":15,"offset":450,"pitch":50,"rows":3,"shown":5}, "out": 500}
+]},
+{"id": "CommandBarRowWindow.Offset.wholeRows(_:count:shown:pitch:rowHeight:)", "takes": [["offset", "Double"], ["count", "Int"], ["shown", "Int"], ["pitch", "Double"], ["rowHeight", "Double"]], "gives": "ClosedRange<Int>", "cases": [
+  {"name": "from the tests 1", "in": {"count":15,"offset":0,"pitch":50,"rowHeight":46,"shown":5}, "out": [0,4]},
+  {"name": "edge 1", "in": {"count":9999,"offset":6,"pitch":5.01,"rowHeight":99,"shown":1}, "out": [2,2]},
+  {"name": "edge 2", "in": {"count":7,"offset":8,"pitch":114.708,"rowHeight":122.5,"shown":3}, "out": [1,2]},
+  {"name": "edge 3", "in": {"count":0,"offset":0,"pitch":0,"rowHeight":150,"shown":49}, "out": [0,0]},
+  {"name": "edge 4", "in": {"count":3,"offset":1439.99,"pitch":3.01,"rowHeight":12.01,"shown":20}, "out": [2,2]},
+  {"name": "from the tests 2", "in": {"count":6,"offset":50,"pitch":50,"rowHeight":46,"shown":5}, "out": [1,5]}
+]},
+{"id": "CommandBarRowWindow.Wheel.rows(deltaY:precise:pitch:)", "takes": [["self", "CommandBarRowWindow.Wheel"], ["deltaY", "Double"], ["precise", "Bool"], ["pitch", "Double"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"deltaY":0,"pitch":50,"precise":true,"self":{"pending":0}}, "out": {"result":0,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"deltaY":-20,"pitch":50,"precise":true,"self":{"pending":0}}, "out": {"result":0,"self":{"changed":{"pending":0.4}}}},
+  {"name": "from the tests 3", "in": {"deltaY":0.3,"pitch":50,"precise":false,"self":{"pending":0}}, "out": {"result":-1,"self":{"changed":{}}}},
+  {"name": "edge 1", "in": {"deltaY":0.097,"pitch":44.04,"precise":true,"self":{}}, "out": {"result":0,"self":{"changed":{"pending":-0.0022025431425976385}}}},
+  {"name": "from the tests 4", "in": {"deltaY":-1,"pitch":50,"precise":false,"self":{"pending":0}}, "out": {"result":1,"self":{"changed":{}}}},
+  {"name": "from the tests 5", "in": {"deltaY":-3,"pitch":50,"precise":false,"self":{"pending":0}}, "out": {"result":3,"self":{"changed":{}}}},
+  {"name": "from the tests 6", "in": {"deltaY":100,"pitch":50,"precise":true,"self":{"pending":0}}, "out": {"result":-2,"self":{"changed":{}}}}
+]},
+{"id": "CommandBarRowWindow.first(selected:count:shown:previous:)", "takes": [["selected", "Int"], ["count", "Int"], ["shown", "Int"], ["previous", "Int"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"count":4,"previous":2,"selected":3,"shown":5}, "out": 0},
+  {"name": "from the tests 2", "in": {"count":6,"previous":5,"selected":0,"shown":5}, "out": 0},
+  {"name": "from the tests 3", "in": {"count":10,"previous":0,"selected":5,"shown":5}, "out": 1},
+  {"name": "from the tests 4", "in": {"count":10,"previous":0,"selected":9,"shown":5}, "out": 5},
+  {"name": "from the tests 5", "in": {"count":10,"previous":1,"selected":6,"shown":5}, "out": 2},
+  {"name": "from the tests 6", "in": {"count":10,"previous":2,"selected":7,"shown":5}, "out": 3},
+  {"name": "from the tests 7", "in": {"count":6,"previous":5,"selected":5,"shown":5}, "out": 1}
+]},
+{"id": "CommandBarRowWindow.maxSuggestions", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 15}
+]},
+{"id": "CommandBarRowWindow.recentRowChoices", "takes": [], "gives": "[Int]", "cases": [
+  {"name": "value", "out": [5,10,15,20]}
+]},
+{"id": "CommandBarRowWindow.recentRows(_:)", "takes": [["settings", "AppSettings"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"settings":{"calendarMeetingLink":"twoMinutes","calendarTimeToNextMeeting":true,"chatGPTInCommandBar":false,"chromeEngine":true,"commandBarCurrentSpaceOnly":true,"commandBarExcludedSites":[],"commandBarRecentRows":0,"commandBarRows":15}}, "out": 0},
+  {"name": "from the tests 2", "in": {"settings":{"calendarMeetingLink":"twoMinutes","calendarTimeToNextMeeting":true,"chatGPTInCommandBar":false,"chromeEngine":true,"commandBarCurrentSpaceOnly":true,"commandBarExcludedSites":[],"commandBarRecentRows":-3,"commandBarRows":15}}, "out": 0},
+  {"name": "edge 1", "in": {"settings":{"darkenWebsites":true,"lightWebsites":[{"host":"HTTPS"}],"showStatusBar":false}}, "out": 5},
+  {"name": "edge 2", "in": {"settings":{"commandBarRecentRows":12}}, "out": 12},
+  {"name": "edge 3", "in": {"settings":{"commandBarRecentRows":0,"commandBarRows":31,"commandBarScopeMigrated":true,"commandBarSiteColor":true,"cornerRoundness":3,"crashReports":"send","customBlocklists":[],"customSearchEngines":[],"darkenWebsites":true,"defaultLinkDestination":{}}}, "out": 0},
+  {"name": "edge 4", "in": {"settings":{"adAwayEnabled":false,"adBlocker":"uBlockOrigin","adaptiveDarkSites":{},"allowAppleEventsJavaScript":false,"anudeepEnabled":false,"appLinks":"openInCra","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":false,"autoArchiveDays":37,"outlookMailPreviews":false}}, "out": 5},
+  {"name": "edge 5", "in": {"settings":{"adAwayEnabled":false,"adBlocker":"cra","adaptiveDarkSites":{},"allowAppleEventsJavaScript":true,"anudeepEnabled":false,"appLinks":"openInCra","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":true}}, "out": 5},
+  {"name": "edge 6", "in": {"settings":{"commandBarRecentRows":4,"commandBarRows":3,"commandBarScopeMigrated":true,"commandBarSiteColor":false,"cornerRoundness":0,"crashReports":"ask","customBlocklists":[],"customSearchEngines":[],"darkenWebsites":true,"defaultLinkDestination":{}}}, "out": 4}
+]},
+{"id": "CommandBarRowWindow.rowChoices", "takes": [], "gives": "[Int]", "cases": [
+  {"name": "value", "out": [15,20,30]}
+]},
+{"id": "CommandBarRowWindow.rows(_:)", "takes": [["settings", "AppSettings"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"settings":{"calendarMeetingLink":"twoMinutes","calendarTimeToNextMeeting":true,"chatGPTInCommandBar":false,"chromeEngine":true,"commandBarCurrentSpaceOnly":true,"commandBarExcludedSites":[],"commandBarRecentRows":15,"commandBarRows":30}}, "out": 30},
+  {"name": "edge 1", "in": {"settings":{"adaptiveDarkSites":{"@":false,"javascript:alert(1)":false},"allowAppleEventsJavaScript":true,"libraryClickBesideCloses":true,"lightWebsites":[{"host":"https","id":"00000007-0000-4000-8000-000000000007","includesSubdomains":false},{"host":"["}],"pageMargin":5000}}, "out": 15},
+  {"name": "edge 2", "in": {"settings":{"commandBarRecentRows":1,"commandBarRows":19,"commandBarScopeMigrated":true,"commandBarSiteColor":false,"cornerRoundness":1.3,"crashReports":"never","customBlocklists":[],"customSearchEngines":[],"darkenWebsites":false,"defaultLinkDestination":{}}}, "out": 19},
+  {"name": "edge 3", "in": {"settings":{"chromeEngine":false,"commandBarCurrentSpaceOnly":false,"commandBarExcludedSites":[],"commandBarRecentRows":2,"commandBarRows":0,"commandBarScopeMigrated":true,"commandBarSiteColor":false,"cornerRoundness":3,"crashReports":"never"}}, "out": 5},
+  {"name": "edge 4", "in": {"settings":{"commandBarRows":4}}, "out": 5},
+  {"name": "edge 5", "in": {"settings":{"commandBarExcludedSites":[],"commandBarRecentRows":2,"commandBarRows":255,"commandBarScopeMigrated":true,"commandBarSiteColor":false,"cornerRoundness":4,"crashReports":"send","customBlocklists":[],"customSearchEngines":[],"darkenWebsites":false}}, "out": 30},
+  {"name": "edge 6", "in": {"settings":{"customSearchEngines":[{"address":"https://duckduckgo.com/?q=%s","id":"00000003-0000-4000-8000-000000000003","keyword":"duckduckgo.com","name":"Duckduckgo"}],"hapticFeedbackOnReorder":true}}, "out": 15},
+  {"name": "edge 7", "in": {"settings":{"customBlocklists":["sub.example.co.uk","*.example.com"],"disabledCustomBlocklists":["AdGuard – AdsHello World","TITLE:"]}}, "out": 15}
+]},
+{"id": "CommandBarRowWindow.scrolled(first:by:count:shown:)", "takes": [["first", "Int"], ["rows", "Int"], ["count", "Int"], ["shown", "Int"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"count":5,"first":0,"rows":2,"shown":5}, "out": 0},
+  {"name": "from the tests 2", "in": {"count":15,"first":0,"rows":3,"shown":5}, "out": 3},
+  {"name": "from the tests 3", "in": {"count":15,"first":2,"rows":2,"shown":5}, "out": 4},
+  {"name": "from the tests 4", "in": {"count":15,"first":8,"rows":4,"shown":5}, "out": 10},
+  {"name": "from the tests 5", "in": {"count":15,"first":3,"rows":-1,"shown":5}, "out": 2},
+  {"name": "edge 1", "in": {"count":40,"first":15,"rows":16,"shown":1}, "out": 31}
+]},
+{"id": "CommandBarRowWindow.shown(count:banner:)", "takes": [["count", "Int"], ["banner", "Bool"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"banner":false,"count":3}, "out": 3},
+  {"name": "from the tests 2", "in": {"banner":true,"count":10}, "out": 4},
+  {"name": "from the tests 3", "in": {"banner":false,"count":10}, "out": 5},
+  {"name": "edge 1", "in": {"banner":false,"count":2}, "out": 2},
+  {"name": "edge 2", "in": {"banner":true,"count":1}, "out": 1},
+  {"name": "edge 3", "in": {"banner":false,"count":0}, "out": 0}
+]},
+{"id": "CommandBarRowWindow.visibleRows", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 5}
+]}
+]}

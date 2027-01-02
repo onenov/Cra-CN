@@ -548,5 +548,19 @@
 			<string>标签页休眠功能当前已让 %lld 个标签页保持休眠。</string>
 		</dict>
 	</dict>
+	<key>%lld Items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 项</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

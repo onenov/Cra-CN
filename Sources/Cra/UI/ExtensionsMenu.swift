@@ -287,16 +287,25 @@ final class ExtensionsMenu: NSObject, NSMenuDelegate, NSMenuItemValidation {
 
     // MARK: Actions
 
-    @objc private func runExtension(_ sender: NSMenuItem) {
-        guard let id = sender.representedObject as? String else { return }
-        runAction(id: id)
-    }
-
     /// The extension's toolbar action on the current tab. No button was pressed, so its popup opens at the window's top
     /// left, as Arc's does from this menu (measured in 1.178, #2434), not under the toolbar's right end, far from the menu.
-    func runAction(id: String) {
-        app.main.runExtensionAction(id, withoutButton: true)
+    /// With "Attach popups to their icon" on and the toolbar hidden, it hangs from this menu's title.
+    @objc private func runExtension(_ sender: NSMenuItem) {
+        guard let id = sender.representedObject as? String else { return }
+        app.main.runExtensionAction(id, withoutButton: true, menuTitleAnchor: titleAnchor)
     }
+
+    /// Where a popup attached to this menu's title in the menu bar hangs from (screen), nil when the title isn't on screen (#2434).
+    private var titleAnchor: NSPoint? {
+        let title = Self.scenarioTitle ?? NSApp.mainMenu?.items.first { $0.submenu?.delegate === self }?.accessibilityFrame() ?? .zero
+        guard let screen = NSScreen.screens.first(where: { $0.frame.contains(NSPoint(x: title.midX, y: title.midY)) }) else { return nil }
+        let hides = !NSApp.currentSystemPresentationOptions.isDisjoint(with: [.autoHideMenuBar, .hideMenuBar])
+        return ExtensionPopover.anchor(underMenuTitle: title, screen: screen.frame, visible: screen.visibleFrame, barHides: hides)
+    }
+
+    /// For scenarios: where the menu's title would be, while a pick runs. A test copy is never in front, and macOS gives an
+    /// app that isn't no size for its menu titles.
+    static var scenarioTitle: NSRect?
 
     @objc private func addExtension() { openTab("https://chromewebstore.google.com/category/extensions") }
 

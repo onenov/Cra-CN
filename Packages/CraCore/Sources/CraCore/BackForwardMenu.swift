@@ -38,6 +38,14 @@ public enum BackForwardMenu {
         return rows(entries: list, currentIndex: current, direction: direction)
     }
 
+    /// cra.log's line for a right-click, a held button or a held swipe: how many rows its menu got, or why the page gave no
+    /// history (`rows` nil). All three wait for that answer, and without it none of them opens (#3109).
+    public static func logLine(_ direction: Direction, rows: Int?, error: String?) -> String {
+        let side = direction == .back ? "back" : "forward"
+        guard let rows else { return "back-forward menu: \(side), no history from the page (\(error ?? "no reason given"))" }
+        return "back-forward menu: \(side), \(rows) rows"
+    }
+
     /// The entries behind (`.back`) or ahead of (`.forward`) `currentIndex`, nearest first, at most
     /// `maxRows`. A page without a title shows its address, as Chromium's menu does.
     public static func rows(entries: [Row], currentIndex: Int, direction: Direction) -> [Row] {

@@ -15,7 +15,7 @@ expect-log back start: selected=\S+n=one back=0 today=1$
 # The sidebar's ↻.
 cra://debug?clickAt=306,23&button=middle
 wait 2
-expect-log reload: duplicated \S+n=one in the background$
+expect-log reload: duplicated 127\.0\.0\.1 in the background$
 cra://debug?back=sidebar
 expect-log back sidebar: selected=\S+n=one back=0 today=2$
 cra://debug?todayOrder=sidebar

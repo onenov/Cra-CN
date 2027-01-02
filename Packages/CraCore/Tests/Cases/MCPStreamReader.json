@@ -1,0 +1,52 @@
+{"format": 1, "source": "MCPStreamReader.swift", "functions": [
+{"id": "MCPStreamReader.Failure.errorDescription", "takes": [["self", "MCPStreamReader.Failure"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":{"stalled":{"emptyChunks":16777217}}}, "out": "stream stream stalled after 16777217 empty chunks."},
+  {"name": "edge 2", "in": {"self":"invalidBase64"}, "out": "Invalid base64 data in stream chunk."},
+  {"name": "edge 3", "in": {"self":"invalidChunk"}, "out": "Invalid stream chunk."},
+  {"name": "edge 4", "in": {"self":{"exceedsLimit":{"maxBytes":0}}}, "out": "stream exceeds 0 bytes."},
+  {"name": "edge 5", "in": {"self":{"exceedsLimit":{"maxBytes":16777216}}}, "out": "stream exceeds 16 MiB."},
+  {"name": "edge 6", "in": {"self":{"stalled":{"emptyChunks":127}}}, "out": "stream stream stalled after 127 empty chunks."}
+]},
+{"id": "MCPStreamReader.Failure.message(label:)", "takes": [["self", "MCPStreamReader.Failure"], ["label", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"label":"1","self":"invalidChunk"}, "out": "Invalid 1 chunk."},
+  {"name": "edge 2", "in": {"label":" chunk.","self":{"stalled":{"emptyChunks":2}}}, "out": " chunk. stream stalled after 2 empty chunks."},
+  {"name": "edge 3", "in": {"label":"install","self":"invalidBase64"}, "out": "Invalid base64 data in install chunk."},
+  {"name": "edge 4", "in": {"label":"base64Encoded","self":{"exceedsLimit":{"maxBytes":1}}}, "out": "base64Encoded exceeds 1 bytes."},
+  {"name": "edge 5", "in": {"label":"👩‍👩‍👧🇩🇰","self":{"exceedsLimit":{"maxBytes":16777216}}}, "out": "👩‍👩‍👧🇩🇰 exceeds 16 MiB."},
+  {"name": "edge 6", "in": {"label":",","self":"invalidChunk"}, "out": "Invalid , chunk."},
+  {"name": "from the tests 1", "in": {"label":"PDF","self":"invalidChunk"}, "out": "Invalid PDF chunk."},
+  {"name": "from the tests 2", "in": {"label":"stream","self":"invalidChunk"}, "out": "Invalid stream chunk."},
+  {"name": "from the tests 3", "in": {"label":"PDF","self":{"exceedsLimit":{"maxBytes":100}}}, "out": "PDF exceeds 100 bytes."},
+  {"name": "from the tests 4", "in": {"label":"PDF","self":{"exceedsLimit":{"maxBytes":1024}}}, "out": "PDF exceeds 1024 bytes."},
+  {"name": "from the tests 5", "in": {"label":"PDF","self":{"exceedsLimit":{"maxBytes":16777216}}}, "out": "PDF exceeds 16 MiB."}
+]},
+{"id": "MCPStreamReader.append(chunk:)", "takes": [["self", "MCPStreamReader"], ["chunk", "[String: Any]"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"chunk":{"eof":"stream"},"self":{"maxBytes":4,"maxConsecutiveEmptyChunks":5}}, "out": {"throws":"Failure.invalidChunk"}},
+  {"name": "edge 2", "in": {"chunk":{"":{"abc":"ata","data":{},"eof":null,"url":{"data":false,"eof":9,"id":{},"name":""}},"👩‍👩‍👧🇩🇰":48},"self":{"maxBytes":2,"maxConsecutiveEmptyChunks":49}}, "out": {"throws":"Failure.invalidChunk"}},
+  {"name": "edge 3", "in": {"chunk":{"Invalid":2,"data":"cmd+shift+t","eof":"eof"},"self":{"maxBytes":128,"maxConsecutiveEmptyChunks":128}}, "out": {"result":false,"self":{"changed":{"data":"Y21kK3NoaWZ0K3Q="}}}},
+  {"name": "edge 4", "in": {"chunk":{" CHUNK.":[null]," chunk.":"Chrome://settings","file:///Users/me/a.pdf":"file:///Users/me/a.pdf"},"self":{"maxBytes":12,"maxConsecutiveEmptyChunks":11}}, "out": {"throws":"Failure.invalidChunk"}},
+  {"name": "edge 5", "in": {"chunk":{"DATA":{"data":"dat"},"github.com/a/b":false,"github.com/a/beof":{"data":" empty chunks.","url":"Github.com/a/b","x":[256,[]]}},"self":{"maxBytes":255,"maxConsecutiveEmptyChunks":256}}, "out": {"throws":"Failure.invalidChunk"}},
+  {"name": "edge 6", "in": {"chunk":{"":"data.base64Encoded"," exceeds ":{"eof":1}},"self":{"maxBytes":0,"maxConsecutiveEmptyChunks":0}}, "out": {"throws":"Failure.invalidChunk"}},
+  {"name": "edge 7", "in": {"chunk":{" exceeds 16 MiB.":[" chunk.",1,true],"Data":"a/b/c.txt","https://example.com/":{"eof":{},"x":false}},"self":{"maxBytes":3,"maxConsecutiveEmptyChunks":31}}, "out": {"throws":"Failure.invalidChunk"}},
+  {"name": "edge 8", "in": {"chunk":{"data":"%PDF-1.7\n"},"self":{"maxBytes":-1,"maxConsecutiveEmptyChunks":0}}, "out": {"throws":"Failure.exceedsLimit(maxBytes: 0)"}},
+  {"name": "edge 9", "in": {"chunk":{" bytes.":1234.5,"eof":null},"self":{"maxBytes":1,"maxConsecutiveEmptyChunks":0}}, "out": {"throws":"Failure.invalidChunk"}},
+  {"name": "edge 10", "in": {"chunk":{"eof":{"abc":{"abc":-256,"data":0},"eof":0,"id":1},"xy":"  exceeds 16 MiB. "},"self":{"maxBytes":1,"maxConsecutiveEmptyChunks":255}}, "out": {"throws":"Failure.invalidChunk"}},
+  {"name": "edge 11", "in": {"chunk":{"#ff8800":[true,[["","","  "],{"data":"http://localhost:3000","eof":"X"},"e"],null],"eof":"Y","y":[]},"self":{"maxBytes":0,"maxConsecutiveEmptyChunks":-1}}, "out": {"throws":"Failure.invalidChunk"}},
+  {"name": "edge 12", "in": {"chunk":{"data":false,"https://user:pw@example.com:8443/a%20b":{"data":{"data":25},"eof":true},"https://www.example.com/path/page.html?q=1&b=two#part":[{"eof":false},[]]},"self":{"maxBytes":50,"maxConsecutiveEmptyChunks":61}}, "out": {"throws":"Failure.invalidChunk"}},
+  {"name": "edge 13", "in": {"chunk":{"#ff8800":[true,[["","","  "],{"data":"http://localhost:3000","eof":"X"},"e"],null],"eof":"Y","y":{"abc":1.99,"data":["","xy"," chunk."],"eof":"xabc","x":[]}},"self":{"consecutiveEmptyChunks":2,"maxBytes":0,"maxConsecutiveEmptyChunks":-1}}, "out": {"throws":"Failure.invalidChunk"}},
+  {"name": "edge 14", "in": {"chunk":{"#ff8800":[true,[["","","  "],{"data":"http://localhost:3000","eof":"X"},"e"],null],"eof":null,"y":{"abc":1.99,"data":["","xy"," chunk."],"eof":"xabc","x":[]}},"self":{"consecutiveEmptyChunks":2,"maxBytes":0,"maxConsecutiveEmptyChunks":1}}, "out": {"throws":"Failure.invalidChunk"}},
+  {"name": "from the tests 1", "in": {"chunk":{"data":""},"self":{"consecutiveEmptyChunks":1,"data":"","maxBytes":16777216,"maxConsecutiveEmptyChunks":3}}, "out": {"result":false,"self":{"changed":{"consecutiveEmptyChunks":1}}}},
+  {"name": "from the tests 2", "in": {"chunk":{"data":"","eof":false},"self":{"consecutiveEmptyChunks":0,"data":"","maxBytes":16777216,"maxConsecutiveEmptyChunks":2}}, "out": {"result":false,"self":{"changed":{"consecutiveEmptyChunks":1}}}},
+  {"name": "from the tests 3", "in": {"chunk":{"data":"x","eof":false},"self":{"consecutiveEmptyChunks":2,"data":"","maxBytes":16777216,"maxConsecutiveEmptyChunks":3}}, "out": {"result":false,"self":{"changed":{"data":"eA=="}}}},
+  {"name": "from the tests 4", "in": {"chunk":{"data":"ok","eof":true},"self":{"consecutiveEmptyChunks":0,"data":"","maxBytes":16777216,"maxConsecutiveEmptyChunks":16}}, "out": {"result":true,"self":{"changed":{"data":"b2s="}}}},
+  {"name": "from the tests 5", "in": {"chunk":{"data":"","eof":true},"self":{"consecutiveEmptyChunks":1,"data":"YWJj","maxBytes":16777216,"maxConsecutiveEmptyChunks":2}}, "out": {"result":true,"self":{"changed":{}}}},
+  {"name": "from the tests 6", "in": {"chunk":{"base64Encoded":true,"data":"","eof":false},"self":{"consecutiveEmptyChunks":1,"data":"","maxBytes":16777216,"maxConsecutiveEmptyChunks":3}}, "out": {"result":false,"self":{"changed":{"consecutiveEmptyChunks":1}}}},
+  {"name": "from the tests 7", "in": {"chunk":{"base64Encoded":true,"data":"AAEC/w==","eof":false},"self":{"consecutiveEmptyChunks":0,"data":"JVBERi0xLjcK","maxBytes":16777216,"maxConsecutiveEmptyChunks":16}}, "out": {"result":false,"self":{"changed":{"data":"AAEC/w=="}}}}
+]},
+{"id": "MCPStreamReader.defaultMaxBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 16777216}
+]},
+{"id": "MCPStreamReader.defaultMaxConsecutiveEmptyChunks", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 16}
+]}
+]}

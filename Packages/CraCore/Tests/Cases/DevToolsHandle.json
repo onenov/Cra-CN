@@ -1,0 +1,56 @@
+{"format": 1, "source": "DevToolsHandle.swift", "functions": [
+{"id": "DevToolsHandle.dot(dark:)", "takes": [["dark", "Bool"]], "gives": "(white: Double, alpha: Double)", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": {"alpha":0.1,"white":0}},
+  {"name": "edge 2", "in": {"dark":true}, "out": {"alpha":0.1,"white":1}}
+]},
+{"id": "DevToolsHandle.dot(in:)", "takes": [["handle", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"handle":{"height":25,"width":400,"x":7,"y":64}}, "out": {"height":6,"width":6,"x":204,"y":73.5}},
+  {"name": "edge 2", "in": {"handle":{"height":59.99,"width":58.99,"x":1,"y":59.99}}, "out": {"height":6,"width":6,"x":27.495,"y":86.985}},
+  {"name": "edge 3", "in": {"handle":{"height":520.05,"width":29,"x":100,"y":1.185}}, "out": {"height":6,"width":6,"x":111.5,"y":258.21}},
+  {"name": "edge 4", "in": {"handle":{"height":2,"width":2,"x":2,"y":1}}, "out": {"height":6,"width":6,"x":0,"y":-1}},
+  {"name": "edge 5", "in": {"handle":{"height":519,"width":520,"x":519,"y":2281.338}}, "out": {"height":6,"width":6,"x":776,"y":2537.838}},
+  {"name": "edge 6", "in": {"handle":{"height":1,"width":400,"x":348,"y":401}}, "out": {"height":6,"width":6,"x":545,"y":398.5}}
+]},
+{"id": "DevToolsHandle.dotDiameter", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "DevToolsHandle.overlap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "DevToolsHandle.size(from:side:drag:)", "takes": [["start", "CGFloat"], ["side", "DevToolsHandle.Side"], ["drag", "CGVector"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"drag":{"dx":51,"dy":0.323333},"side":"left","start":49}, "out": 100},
+  {"name": "edge 2", "in": {"drag":{"dx":430,"dy":0},"side":"right","start":430}, "out": 0},
+  {"name": "edge 3", "in": {"drag":{"dx":99.99,"dy":1},"side":"top","start":255}, "out": 254},
+  {"name": "edge 4", "in": {"drag":{"dx":300,"dy":60},"side":"bottom","start":12}, "out": 72},
+  {"name": "edge 5", "in": {"drag":{"dx":1.5,"dy":0.49},"side":"bottom","start":51}, "out": 51},
+  {"name": "edge 6", "in": {"drag":{"dx":1234.51,"dy":1234.51},"side":"right","start":1234.5}, "out": 0},
+  {"name": "from the tests 1", "in": {"drag":{"dx":0,"dy":-40},"side":"top","start":300}, "out": 340},
+  {"name": "from the tests 2", "in": {"drag":{"dx":30,"dy":0},"side":"left","start":400}, "out": 430},
+  {"name": "from the tests 3", "in": {"drag":{"dx":60,"dy":0},"side":"right","start":400}, "out": 340}
+]},
+{"id": "DevToolsHandle.split(room:frontend:)", "takes": [["room", "CGRect"], ["frontend", "CGRect"]], "gives": "DevToolsHandle.Split?", "cases": [
+  {"name": "edge 1", "in": {"frontend":{"height":1000,"width":30,"x":1234.5,"y":399},"room":{"height":30,"width":15.99,"x":3,"y":1.5}}, "out": {"handle":{"height":10,"width":15.99,"x":3,"y":22.5},"page":{"height":21,"width":15.99,"x":3,"y":1.5},"side":"top"}},
+  {"name": "edge 2", "in": {"frontend":{"height":6,"width":16,"x":429,"y":401},"room":{"height":6,"width":6,"x":16,"y":0.237}}, "out": null},
+  {"name": "edge 3", "in": {"frontend":{"height":599.01,"width":1.25,"x":5,"y":594},"room":{"height":50,"width":0.09,"x":1.99,"y":599}}, "out": {"handle":{"height":10,"width":0.09,"x":1.99,"y":598},"page":{"height":41,"width":0.09,"x":1.99,"y":608},"side":"bottom"}},
+  {"name": "edge 4", "in": {"frontend":{"height":0.1,"width":3599.99,"x":24.01,"y":24.01},"room":{"height":23,"width":23,"x":0.397,"y":24}}, "out": {"handle":{"height":23,"width":10,"x":14.396999999999998,"y":24},"page":{"height":23,"width":14,"x":0.397,"y":24},"side":"right"}},
+  {"name": "edge 5", "in": {"frontend":{"height":400.01,"width":1.99,"x":1.95,"y":-0.5},"room":{"height":5,"width":0.5,"x":-0.05,"y":0.95}}, "out": null},
+  {"name": "edge 6", "in": {"frontend":{"height":5,"width":256,"x":12.974,"y":-170},"room":{"height":351,"width":247.867,"x":256,"y":-340}}, "out": {"handle":{"height":351,"width":10,"x":255,"y":-340},"page":{"height":351,"width":238.867,"x":265,"y":-340},"side":"left"}},
+  {"name": "edge 7", "in": {"frontend":{"height":16,"width":0,"x":-10,"y":3},"room":{"height":0,"width":0,"x":9,"y":-9}}, "out": null},
+  {"name": "edge 8", "in": {"frontend":{"height":429,"width":0,"x":592,"y":592},"room":{"height":300,"width":0,"x":299,"y":300}}, "out": {"handle":{"height":10,"width":0,"x":299,"y":591},"page":{"height":291,"width":0,"x":299,"y":300},"side":"top"}},
+  {"name": "edge 9", "in": {"frontend":{"height":0.5,"width":0.95,"x":3.5,"y":99},"room":{"height":12,"width":1.95,"x":0.95,"y":0.95}}, "out": null},
+  {"name": "edge 10", "in": {"frontend":{"height":350,"width":0.25,"x":300,"y":0.425},"room":{"height":300,"width":300.01,"x":0,"y":0}}, "out": {"handle":{"height":10,"width":300.01,"x":0,"y":291},"page":{"height":291,"width":300.01,"x":0,"y":0},"side":"top"}},
+  {"name": "edge 11", "in": {"frontend":{"height":0.003,"width":0.0025,"x":0.01,"y":6.61},"room":{"height":0.005,"width":0.01,"x":2.01,"y":0.11}}, "out": null},
+  {"name": "from the tests 1", "in": {"frontend":{"height":700,"width":1000,"x":0,"y":0},"room":{"height":700,"width":15,"x":0,"y":0}}, "out": null},
+  {"name": "from the tests 2", "in": {"frontend":{"height":700,"width":1000,"x":0,"y":0},"room":{"height":700,"width":600,"x":0,"y":0}}, "out": {"handle":{"height":700,"width":10,"x":591,"y":0},"page":{"height":700,"width":591,"x":0,"y":0},"side":"right"}},
+  {"name": "from the tests 3", "in": {"frontend":{"height":700,"width":1000,"x":0,"y":0},"room":{"height":700,"width":1000,"x":0,"y":0}}, "out": null},
+  {"name": "from the tests 4", "in": {"frontend":{"height":700,"width":1000,"x":0,"y":0},"room":{"height":700,"width":600,"x":400,"y":0}}, "out": {"handle":{"height":700,"width":10,"x":399,"y":0},"page":{"height":700,"width":591,"x":409,"y":0},"side":"left"}},
+  {"name": "from the tests 5", "in": {"frontend":{"height":700,"width":1000,"x":0,"y":0},"room":{"height":400,"width":1000,"x":0,"y":300}}, "out": {"handle":{"height":10,"width":1000,"x":0,"y":299},"page":{"height":391,"width":1000,"x":0,"y":309},"side":"bottom"}}
+]},
+{"id": "DevToolsHandle.stops(dark:)", "takes": [["dark", "Bool"]], "gives": "[DevToolsHandle.Stop]", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": [{"location":0,"white":0.8274509803921568},{"location":0.05,"white":0.8274509803921568},{"location":0.05,"white":0.9411764705882353},{"location":0.1,"white":0.9411764705882353},{"location":0.1,"white":0.9803921568627451},{"location":0.9,"white":0.996078431372549},{"location":0.9,"white":0.9607843137254902},{"location":0.95,"white":0.9607843137254902},{"location":0.95,"white":0.8431372549019608},{"location":1,"white":0.8431372549019608}]},
+  {"name": "edge 2", "in": {"dark":true}, "out": [{"location":0,"white":0.09803921568627451},{"location":0.1,"white":0.09803921568627451},{"location":0.1,"white":0.13333333333333333},{"location":0.9,"white":0.11764705882352941},{"location":0.9,"white":0.08627450980392157},{"location":1,"white":0.08627450980392157}]}
+]},
+{"id": "DevToolsHandle.thickness", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]}
+]}

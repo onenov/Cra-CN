@@ -1,0 +1,13 @@
+{"format": 1, "source": "SidebarOptionDrop.swift", "functions": [
+{"id": "SidebarOptionDrop.copies(allowsCopy:allowsMove:draggedIsTab:picked:place:)", "takes": [["allowsCopy", "Bool"], ["allowsMove", "Bool"], ["draggedIsTab", "Bool"], ["picked", "Int"], ["place", "SidebarOptionDrop.Place?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"allowsCopy":false,"allowsMove":false,"draggedIsTab":true,"picked":200,"place":null}, "out": false},
+  {"name": "edge 2", "in": {"allowsCopy":true,"allowsMove":false,"draggedIsTab":false,"picked":1,"place":"splitRow"}, "out": false},
+  {"name": "edge 3", "in": {"allowsCopy":true,"allowsMove":true,"draggedIsTab":false,"picked":2,"place":"split"}, "out": false},
+  {"name": "edge 4", "in": {"allowsCopy":false,"allowsMove":true,"draggedIsTab":false,"picked":0,"place":"slot"}, "out": false},
+  {"name": "edge 5", "in": {"allowsCopy":true,"allowsMove":false,"draggedIsTab":false,"picked":4,"place":"folder"}, "out": false},
+  {"name": "edge 6", "in": {"allowsCopy":true,"allowsMove":false,"draggedIsTab":true,"picked":0,"place":"splitRow"}, "out": false},
+  {"name": "from the tests 1", "in": {"allowsCopy":true,"allowsMove":false,"draggedIsTab":true,"picked":1,"place":"slot"}, "out": true},
+  {"name": "from the tests 2", "in": {"allowsCopy":true,"allowsMove":false,"draggedIsTab":true,"picked":1,"place":"split"}, "out": false},
+  {"name": "from the tests 3", "in": {"allowsCopy":true,"allowsMove":false,"draggedIsTab":true,"picked":0,"place":"folder"}, "out": true}
+]}
+]}

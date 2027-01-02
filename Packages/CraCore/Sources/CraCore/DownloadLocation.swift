@@ -74,12 +74,28 @@ public enum DownloadFileName {
     }
 
     public static func unique(_ suggested: String, in folder: URL, exists: (String) -> Bool) -> URL {
-        let name = sanitized(suggested)
-        var dest = folder.appendingPathComponent(name)
-        let base = dest.deletingPathExtension().lastPathComponent, ext = dest.pathExtension
+        let file = folder.appendingPathComponent(sanitized(suggested))
+        let name = file.lastPathComponent, ext = file.pathExtension
+
+        // Count the name as Foundation writes it on the Mac, including the number (#3162).
+        func candidate(_ number: String) -> URL {
+            let room = 255 - number.utf16.count
+            if number.isEmpty && name.utf16.count <= room { return file }
+            let tail = ext.isEmpty || ext.utf16.count + 1 >= room ? "" : "." + ext
+            let limit = room - tail.utf16.count
+            var left = limit
+            let stem = name.dropLast(tail.count).prefix { character in
+                left -= character.utf16.count
+                return left >= 0
+            }
+            let prefix = stem.isEmpty ? "download".prefix(limit) : stem
+            return folder.appendingPathComponent("\(prefix)\(number)\(tail)")
+        }
+
+        var dest = candidate("")
         var n = 1
         while exists(dest.path) {
-            dest = folder.appendingPathComponent(ext.isEmpty ? "\(base) (\(n))" : "\(base) (\(n)).\(ext)")
+            dest = candidate(" (\(n))")
             n += 1
         }
         return dest
@@ -102,4 +118,29 @@ public enum DownloadFileName {
         let dir = folders.reduce(folder) { $0.appendingPathComponent($1, isDirectory: true) }
         return unique(name, in: dir, exists: exists)
     }
+}
+
+/// The names Cra gave to downloads whose files aren't there yet. Chromium saves a running download as a .crdownload file,
+/// so its name looks free on disk, and it cancels a second download given the same one.
+public struct DownloadNamesGiven: Sendable {
+    /// How long a name stays given when no download reports it. Chromium's first report with it releases it: from then
+    /// on the download's own row holds it.
+    public static let hold: TimeInterval = 10
+
+    private var paths: Set<String> = []
+
+    public init() {}
+
+    public mutating func give(_ path: String) { paths.insert(Self.key(path)) }
+    public mutating func release(_ path: String) { paths.remove(Self.key(path)) }
+
+    /// Whether another download is being saved as `path`, or is about to be.
+    public func holds(_ path: String, live: [DownloadList.Live]) -> Bool {
+        let key = Self.key(path)
+        // Not `running`: a download Chromium holds back for an answer (#3051) keeps its place too.
+        return paths.contains(key) || live.contains { !$0.failed && !$0.cancelled && Self.key($0.path) == key }
+    }
+
+    /// Chromium compares the paths ignoring case.
+    private static func key(_ path: String) -> String { path.lowercased() }
 }

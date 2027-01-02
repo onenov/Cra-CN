@@ -1,0 +1,33 @@
+{"format": 1, "source": "LibraryWidth.swift", "functions": [
+{"id": "LibraryWidth.minimum", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 320}
+]},
+{"id": "LibraryWidth.page(window:library:tabSidebar:inset:)", "takes": [["window", "Double"], ["library", "Double"], ["tabSidebar", "Double?"], ["inset", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"inset":10,"library":320,"tabSidebar":328,"window":640}, "out": 310},
+  {"name": "edge 1", "in": {"inset":943,"library":59,"tabSidebar":null,"window":320}, "out": -1566},
+  {"name": "edge 2", "in": {"inset":0.7,"library":321,"tabSidebar":null,"window":1.7}, "out": 0.30000000000000004},
+  {"name": "edge 3", "in": {"inset":24,"library":60,"tabSidebar":2,"window":1234.49}, "out": 1208.49},
+  {"name": "edge 4", "in": {"inset":5,"library":6.649,"tabSidebar":null,"window":10}, "out": 0},
+  {"name": "edge 5", "in": {"inset":2,"library":45.88,"tabSidebar":200.01,"window":45.88}, "out": -2}
+]},
+{"id": "LibraryWidth.pageMinimum", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 509}
+]},
+{"id": "LibraryWidth.pageRoom", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 56}
+]},
+{"id": "LibraryWidth.rail", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 113}
+]},
+{"id": "LibraryWidth.sidebar(spacesCards:window:)", "takes": [["spacesCards", "Double?"], ["window", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"spacesCards":2000,"window":400}, "out": 417},
+  {"name": "from the tests 2", "in": {"spacesCards":null,"window":640}, "out": 320},
+  {"name": "edge 1", "in": {"spacesCards":-0.99,"window":10}, "out": 417},
+  {"name": "edge 2", "in": {"spacesCards":58.002,"window":47.273}, "out": 417},
+  {"name": "from the tests 3", "in": {"spacesCards":900,"window":1728}, "out": 900},
+  {"name": "from the tests 4", "in": {"spacesCards":null,"window":900}, "out": 391}
+]},
+{"id": "LibraryWidth.standard", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 417}
+]}
+]}

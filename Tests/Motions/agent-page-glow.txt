@@ -1,0 +1,38 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+CALayer bounds 380 ms curve 0.25,0.10,0.25,1.00
+CALayer opacity 380 ms curve 0.25,0.10,0.25,1.00
+CALayer position 380 ms curve 0.25,0.10,0.25,1.00
+CALayer transform 250 ms curve 0.25,0.10,0.25,1.00
+CALayer transform.scale 160 ms keyframes 3 linear
+CALayer transform.scale.y 160 ms keyframes 3 linear
+CALayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+CATextLayer contents 250 ms curve 0.25,0.10,0.25,1.00
+CATextLayer group 200 ms: opacity 1.00→0.00 200 ms linear
+CATextLayer group 200 ms: transform.translation.y 200 ms linear
+CATextLayer group 320 ms: opacity 0.00→1.00 320 ms linear
+CATextLayer group 320 ms: transform.translation.y 320 ms linear
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+NSView opacity 0.00→0.45 480 ms curve 0.00,0.00,0.58,1.00
+NSView opacity 0.45→0.00 640 ms curve 0.42,0.00,1.00,1.00
+NSView opacity 880 ms keyframes 3 linear
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+SidebarLabel transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill opacity 0.40→1.00 80 ms curve 0.00,0.00,1.00,1.00
+SidebarURLPill opacity 1.00→0.00 60 ms curve 0.42,0.00,1.00,1.00
+SidebarURLPill transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill transform.translation.x 60 ms curve 0.00,0.00,0.58,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+TabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+_TtC3CraP33_390FE5F0E1F1E9A6ADC6CD20E16B900013AgentPillView bounds 380 ms curve 0.25,0.10,0.25,1.00
+_TtC3CraP33_390FE5F0E1F1E9A6ADC6CD20E16B900013AgentPillView group 180 ms: opacity 1.00→0.00 180 ms linear
+_TtC3CraP33_390FE5F0E1F1E9A6ADC6CD20E16B900013AgentPillView group 180 ms: transform.translation.y 180 ms linear
+_TtC3CraP33_390FE5F0E1F1E9A6ADC6CD20E16B900013AgentPillView opacity 0.00→1.00 200 ms linear
+_TtC3CraP33_390FE5F0E1F1E9A6ADC6CD20E16B900013AgentPillView transform.translation.y 590 ms spring mass=1.00 stiffness=300 damping=26.0

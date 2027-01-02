@@ -85,4 +85,13 @@ struct WindowFullscreenLayoutTests {
         stayed.window(.didFailToExit, styleMaskFullscreen: true)
         #expect(stayed.fullscreen, "a window still in full screen after a failed exit keeps the full-screen layout")
     }
+
+    /// macOS takes its picture for the way out right after windowWillExitFullScreen: the toggle has left the traffic lights'
+    /// place by then. On the way in the picture still has the lights, so nothing moves early.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3111")) func theHeaderIsLaidOutBeforeTheWayOutStarts() {
+        #expect(WindowFullscreenLayout.laysOutAtOnce(.willExit))
+        for event in [WindowFullscreenLayout.Event.willEnter, .didEnter, .didFailToEnter, .didExit, .didFailToExit, .becameKey] {
+            #expect(!WindowFullscreenLayout.laysOutAtOnce(event))
+        }
+    }
 }

@@ -1,0 +1,33 @@
+{"format": 1, "source": "Perf/SiteNames.swift", "functions": [
+{"id": "SiteNames.key(_:)", "takes": [["host", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"host":""}, "out": null},
+  {"name": "from the tests 2", "in": {"host":"0"}, "out": "0"},
+  {"name": "from the tests 3", "in": {"host":"a"}, "out": "a"},
+  {"name": "from the tests 4", "in": {"host":"on"}, "out": "on"},
+  {"name": "from the tests 5", "in": {"host":"Cra"}, "out": "cra"},
+  {"name": "from the tests 6", "in": {"host":"RESOLVED"}, "out": "resolved"},
+  {"name": "from the tests 7", "in": {"host":"2026-11-02"}, "out": "2026-11-02"},
+  {"name": "from the tests 8", "in": {"host":"01.000"}, "out": "01.000"},
+  {"name": "from the tests 9", "in": {"host":"(no page)"}, "out": null},
+  {"name": "from the tests 10", "in": {"host":"192.168.1.20"}, "out": "192.168.1.20"},
+  {"name": "from the tests 11", "in": {"host":"b"}, "out": "b"},
+  {"name": "from the tests 12", "in": {"host":"x"}, "out": "x"},
+  {"name": "from the tests 13", "in": {"host":"00"}, "out": "00"},
+  {"name": "from the tests 14", "in": {"host":"10"}, "out": "10"},
+  {"name": "from the tests 15", "in": {"host":"11"}, "out": "11"},
+  {"name": "from the tests 16", "in": {"host":"105"}, "out": "105"},
+  {"name": "from the tests 17", "in": {"host":"200"}, "out": "200"},
+  {"name": "from the tests 18", "in": {"host":"ERR"}, "out": "err"}
+]},
+{"id": "SiteNames.siteHost(of:)", "takes": [["url", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"url":"not a url"}, "out": null},
+  {"name": "from the tests 2", "in": {"url":"wss://x.example.com"}, "out": "x.example.com"},
+  {"name": "from the tests 3", "in": {"url":"https://www.Example.com/a"}, "out": "www.Example.com"},
+  {"name": "edge 1", "in": {"url":"https://example.com/cra://newtab"}, "out": "example.com"},
+  {"name": "edge 2", "in": {"url":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": "www.example.com"},
+  {"name": "edge 3", "in": {"url":"http://localhost:3000"}, "out": "localhost"},
+  {"name": "word ftp", "in": {"url":"ftp://x.example.com"}, "out": "x.example.com"},
+  {"name": "word ws", "in": {"url":"ws://x.example.com"}, "out": "x.example.com"},
+  {"name": "word wss", "in": {"url":"wss://x.example.com"}, "out": "x.example.com"}
+]}
+]}

@@ -1,0 +1,52 @@
+# A hand on the keyboard, the mouse and the trackpad, through the window server and nothing of Cra's own: the shortcuts,
+# the command bar, a page and the sidebar answer it. Any app that is to stand in for Cra must pass it the same way.
+requires screen
+env CRA_TEST_BACKGROUND=0
+budget rss=900 stalls50=40
+pace 0.3
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "autoArchiveEnabled": false}
+seed sidebar.json {"version": 1, "spaceOrder": ["A0000000-0000-0000-0000-000000000001", "A0000000-0000-0000-0000-000000000002"], "spaces": [{"id": "A0000000-0000-0000-0000-000000000001", "title": "Home", "emoji": "🏠", "theme": {"colors": ["#8389FF", "#8389FF"], "intensity": 0.5, "noise": 0, "appearance": "light", "accent": "#8389FF", "solid": true, "key": ["#8389FF"]}, "favoritesContainerID": "C0000000-0000-0000-0000-000000000011", "pinnedContainerID": "C0000000-0000-0000-0000-000000000012", "todayContainerID": "C0000000-0000-0000-0000-000000000013", "createdAt": "2026-11-06T08:00:00Z"}, {"id": "A0000000-0000-0000-0000-000000000002", "title": "Work", "emoji": "💼", "theme": {"colors": ["#2E8B57", "#2E8B57"], "intensity": 0.5, "noise": 0, "appearance": "light", "accent": "#2E8B57", "solid": true, "key": ["#2E8B57"]}, "favoritesContainerID": "C0000000-0000-0000-0000-000000000021", "pinnedContainerID": "C0000000-0000-0000-0000-000000000022", "todayContainerID": "C0000000-0000-0000-0000-000000000023", "createdAt": "2026-11-06T08:00:00Z"}], "items": [{"id": "C0000000-0000-0000-0000-000000000011", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"container": {"_0": {"favorites": {"spaceID": "A0000000-0000-0000-0000-000000000001"}}}}}, {"id": "C0000000-0000-0000-0000-000000000012", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"container": {"_0": {"pinned": {"spaceID": "A0000000-0000-0000-0000-000000000001"}}}}}, {"id": "C0000000-0000-0000-0000-000000000013", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"container": {"_0": {"today": {"spaceID": "A0000000-0000-0000-0000-000000000001"}}}}}, {"id": "C0000000-0000-0000-0000-000000000021", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"container": {"_0": {"favorites": {"spaceID": "A0000000-0000-0000-0000-000000000002"}}}}}, {"id": "C0000000-0000-0000-0000-000000000022", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"container": {"_0": {"pinned": {"spaceID": "A0000000-0000-0000-0000-000000000002"}}}}}, {"id": "C0000000-0000-0000-0000-000000000023", "children": [], "isUnread": false, "createdAt": "2026-11-06T08:00:00Z", "data": {"container": {"_0": {"today": {"spaceID": "A0000000-0000-0000-0000-000000000002"}}}}}]}
+wait 2
+# Low on the screen: a dictation app's overlay over its top middle can take a press.
+cra://debug?mainFrame=60,440,1200,620
+cra://debug?activate=1
+app front
+wait 1
+
+# ⌘T, an address, Return.
+real keys cmd+t
+until-log cra://debug?commandBarRows=opened Cra command bar rows opened: open=1 mode=newTab
+real type ${ORIGIN}/real-input.html
+wait 0.5
+real keys return
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+
+# A click into the page's field, and typing there. å: a key that isn't on every keyboard.
+real press 700,100
+wait 0.3
+real type hello å
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"'typed:'+field.value+':'+keys+':'+clicks"} Cra cdp Runtime.evaluate .*"value":"typed:hello å:hello å:1"
+
+# Two fingers down the page. The page moves as far as they did.
+real scroll 700,500 0,-900
+wait 1
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"'scrolled:'+(scrollY>800)+':'+(wheels>10)"} Cra cdp Runtime.evaluate .*"value":"scrolled:true:true"
+
+# Escape closes the command bar, ⌘W the tab.
+real keys cmd+t
+until-log cra://debug?commandBarRows=again Cra command bar rows again: open=1
+real keys escape
+until-log cra://debug?commandBarRows=closed Cra command bar rows closed: open=0
+real keys cmd+w
+until-log cra://debug?todayOrder=closed today order closed: $
+
+# Two fingers across the sidebar: the next space, and back. Far enough (200 pt of the strip, past its half) that a slow swipe
+# counts too: a shorter one goes by its speed, and GitHub's Mac sends it three times as slowly.
+cra://debug?currentSpace=before
+expect-log current space before: Home
+real scroll 110,500 -400,0
+until-log cra://debug?currentSpace=swiped current space swiped: Work
+real scroll 110,500 400,0
+until-log cra://debug?currentSpace=back current space back: Home
+reject-log fault:

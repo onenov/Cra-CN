@@ -27,6 +27,10 @@ relaunch
 wait 3
 cra://debug?sidebarRowMetrics=relaunched
 expect-log sidebar rows relaunched: row=28 pitch=29 corner=7 tile=[0-9]+x31 text=12$
+# The old switch goes along in the file for an older Cra, also in one saved after a relaunch.
+cra://debug?tabTextSize=13
+expect-file settings.json "tabTextSize" ?: ?13
+expect-file settings.json "sidebarDensity" ?: ?"compact"
 cra://debug?tabHeight=90
 cra://debug?tabTextSize=3
 wait 1

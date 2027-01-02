@@ -1,0 +1,74 @@
+{"format": 1, "source": "MCPInitScript.swift", "functions": [
+{"id": "MCPInitScript.Failure.errorDescription", "takes": [["self", "MCPInitScript.Failure"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":{"message":"origin"}}, "out": "origin"},
+  {"name": "edge 2", "in": {"self":{"message":"remove"}}, "out": "remove"},
+  {"name": "edge 3", "in": {"self":{"message":" OF YOURS IS ON THIS TAB. PAGE_INIT_SCRIPT LIST SHOWS THEM."}}, "out": " OF YOURS IS ON THIS TAB. PAGE_INIT_SCRIPT LIST SHOWS THEM."},
+  {"name": "edge 4", "in": {"self":{"message":"*.example.com"}}, "out": "*.example.com"},
+  {"name": "edge 5", "in": {"self":{"message":"yours{\"a\":1}"}}, "out": "yours{\"a\":1}"},
+  {"name": "edge 6", "in": {"self":{"message":"  of yours is on this tab. page_init_script list shows them. "}}, "out": "  of yours is on this tab. page_init_script list shows them. "}
+]},
+{"id": "MCPInitScript.actions", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["add","list","remove"]}
+]},
+{"id": "MCPInitScript.disabledReason", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "page_init_script is off. The user can turn on Settings ▸ AI ▸ Agents ▸ Let agents run JavaScript in pages."}
+]},
+{"id": "MCPInitScript.interrupted", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "The tab changed while the script was being added, so it wasn't kept. Try again."}
+]},
+{"id": "MCPInitScript.maxIDLength", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "MCPInitScript.maxScriptBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 65536}
+]},
+{"id": "MCPInitScript.maxScriptsPerTab", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "MCPInitScript.notLocal", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "page_init_script works on local pages only (http or https on localhost, 127.0.0.1 or [::1])."}
+]},
+{"id": "MCPInitScript.problem(arguments:)", "takes": [["arguments", "[String: Any]"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"arguments":{"id":{"action":true,"id":["This tab has "],"name":{"id":"remove"}}}}, "out": "action must be one of add, list, remove."},
+  {"name": "edge 2", "in": {"arguments":{"A,B;C":"list","id must be one page_init_script add gave.":[[["remove","id go"],{},"a\nb\tc"]," add "],"list":"action must be one of "}}, "out": "action must be one of add, list, remove."},
+  {"name": "edge 3", "in": {"arguments":{"3.5":3,"idpage_init_script remove takes an id, not a script.":7}}, "out": "action must be one of add, list, remove."},
+  {"name": "edge 4", "in": {"arguments":{"remove":"remove"}}, "out": "action must be one of add, list, remove."},
+  {"name": "edge 5", "in": {"arguments":{" action ":true,"The tab changed while the script was being added, so it wasn't kept. Try again.":{"id":[],"script":false}}}, "out": "action must be one of add, list, remove."},
+  {"name": "edge 6", "in": {"arguments":{"{\"a\":}":{"action":[false,-8],"url":{"id":"https://www.example.com/path/page.html?q=1&b=two#part","list":993.205,"script":0.269,"x":8}}}}, "out": "action must be one of add, list, remove."},
+  {"name": "edge 7", "in": {"arguments":{"Page_init_script works on local pages only (http or https on localhost, 127.0.0.1 or [::1]).":["key=value",0.01,["id",7,0]],"list":"*.example.com","page_init_script lit takes no script or id.":"id"}}, "out": "action must be one of add, list, remove."},
+  {"name": "edge 8", "in": {"arguments":{"page_init_script list takes no script or id.":5}}, "out": "action must be one of add, list, remove."},
+  {"name": "edge 9", "in": {"arguments":{"mailto:a@example.com":{"id":[3],"script":[20,3]}}}, "out": "action must be one of add, list, remove."},
+  {"name": "edge 10", "in": {"arguments":{".":{"script":["add"]},"add":"id goes with remove; add gives the script its id."}}, "out": "action must be one of add, list, remove."},
+  {"name": "edge 11", "in": {"arguments":{"page_init_script is off. The user can turn on Settings ▸ AI ▸ Agents ▸ Let agents run JavaScript in pages.":null,"yous":", "}}, "out": "action must be one of add, list, remove."},
+  {"name": "edge 12", "in": {"arguments":{", /id":[false],"LIST":[],"id goes with remove; add gives the script its id.":{"action":true,"script":{"action":false,"name":false}}}}, "out": "action must be one of add, list, remove."},
+  {"name": "edge 13", "in": {"arguments":{"listscript must not be empty.":{"id":[{"add":"github.com/a/b"},["script"],{"id":"scriptid must be one page_init_script add gave."}],"list":"true","script":"page_init_script add needs "}}}, "out": "action must be one of add, list, remove."}
+]},
+{"id": "MCPInitScript.source(_:for:)", "takes": [["script", "String"], ["origin", "LoopbackOrigin"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"origin":{"urlString":"http://[::1]"},"script":"id"}, "out": "if (globalThis.location.origin === \"http://[::1]\") (function () {\nid\n}).call(globalThis);"},
+  {"name": "edge 2", "in": {"origin":{"port":0,"urlString":"https://[::1]:8443"},"script":"http://[::1]:3000/x"}, "out": "if (globalThis.location.origin === \"https://[::1]:8443\") (function () {\nhttp://[::1]:3000/x\n}).call(globalThis);"},
+  {"name": "edge 3", "in": {"origin":{"urlString":"HTTP://LOCALHOST:80"},"script":"add"}, "out": "if (globalThis.location.origin === \"http://localhost\") (function () {\nadd\n}).call(globalThis);"},
+  {"name": "edge 4", "in": {"origin":{"scheme":"secret()","urlString":"http://127.0.0.1:3000"},"script":"#ff8800"}, "out": "if (globalThis.location.origin === \"http://127.0.0.1:3000\") (function () {\n#ff8800\n}).call(globalThis);"},
+  {"name": "edge 5", "in": {"origin":{"port":63,"scheme":"status","urlString":"http://127.0.0.1"},"script":"scriptshttps://github.com/crabrowser/cra/issues/3221"}, "out": "if (globalThis.location.origin === \"http://127.0.0.1\") (function () {\nscriptshttps://github.com/crabrowser/cra/issues/3221\n}).call(globalThis);"},
+  {"name": "edge 6", "in": {"origin":{"port":1,"urlString":"https://[::1]:8443"},"script":"Https://github.com/crabrowser/cra/issues/3221"}, "out": "if (globalThis.location.origin === \"https://[::1]:8443\") (function () {\nHttps://github.com/crabrowser/cra/issues/3221\n}).call(globalThis);"}
+]},
+{"id": "MCPInitScriptStore.clear(ownerID:)", "takes": [["self", "MCPInitScriptStore"], ["ownerID", "UUID"]], "gives": "[MCPInitScriptStore.Script]", "cases": [
+  {"name": "edge 1", "in": {"ownerID":"00000007-0000-4000-8000-000000000007","self":{}}, "out": {"result":[],"self":{"changed":{}}}}
+]},
+{"id": "MCPInitScriptStore.clearAll()", "takes": [["self", "MCPInitScriptStore"]], "gives": "[MCPInitScriptStore.Script]", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"result":[],"self":{"changed":{}}}}
+]},
+{"id": "MCPInitScriptStore.leaves(for:unreachableURL:)", "takes": [["self", "MCPInitScriptStore"], ["url", "String"], ["unreachableURL", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"unreachableURL":null,"url":"Page_init_script add needs script."}, "out": false},
+  {"name": "edge 2", "in": {"self":{},"unreachableURL":"Hello World","url":"http://127.0.0.1:8080/-https://example.com/"}, "out": false}
+]},
+{"id": "MCPInitScriptStore.listPayload(for:)", "takes": [["self", "MCPInitScriptStore"], ["ownerID", "UUID?"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"ownerID":"00000008-0000-4000-8000-000000000008","self":{}}, "out": {"scripts":[]}},
+  {"name": "edge 2", "in": {"ownerID":null,"self":{}}, "out": {"scripts":[]}}
+]},
+{"id": "MCPInitScriptStore.owners", "takes": [["self", "MCPInitScriptStore"]], "gives": "Set<UUID>", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": []}
+]},
+{"id": "MCPInitScriptStore.registered(_:as:)", "takes": [["self", "MCPInitScriptStore"], ["id", "String"], ["identifier", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"id":"https://example.com/","identifier":"file:///Users/me/a.pdf","self":{}}, "out": {"result":false,"self":{"changed":{}}}}
+]}
+]}

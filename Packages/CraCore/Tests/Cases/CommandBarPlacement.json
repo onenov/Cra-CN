@@ -1,0 +1,24 @@
+{"format": 1, "source": "CommandBarPlacement.swift", "functions": [
+{"id": "CommandBarPlacement.paneInset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 80}
+]},
+{"id": "CommandBarPlacement.top(windowMinY:windowHeight:)", "takes": [["windowMinY", "Double"], ["windowHeight", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"windowHeight":450,"windowMinY":0}, "out": 393.5},
+  {"name": "edge 1", "in": {"windowHeight":900,"windowMinY":899.99}, "out": 1518.49},
+  {"name": "edge 2", "in": {"windowHeight":668.5,"windowMinY":668.5}, "out": 1171.25},
+  {"name": "from the tests 2", "in": {"windowHeight":600,"windowMinY":0}, "out": 468.5},
+  {"name": "from the tests 3", "in": {"windowHeight":700,"windowMinY":0}, "out": 518.5},
+  {"name": "from the tests 4", "in": {"windowHeight":1000,"windowMinY":0}, "out": 668.5}
+]},
+{"id": "CommandBarPlacement.topAboveMiddle", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 168.5}
+]},
+{"id": "CommandBarPlacement.topLeft(pane:window:width:height:)", "takes": [["pane", "CGRect"], ["window", "CGRect"], ["width", "Double"], ["height", "Double"]], "gives": "CGPoint", "cases": [
+  {"name": "from the tests 1", "in": {"height":328.5,"pane":{"height":430,"width":340,"x":350,"y":10},"width":620,"window":{"height":450,"width":700,"x":0,"y":0}}, "out": {"x":40,"y":393.5}},
+  {"name": "from the tests 2", "in": {"height":328.5,"pane":{"height":335,"width":950,"x":240,"y":10},"width":766,"window":{"height":700,"width":1200,"x":0,"y":0}}, "out": {"x":332,"y":408.5}},
+  {"name": "edge 1", "in": {"height":0.333333,"pane":{"height":1441,"width":7,"x":699.99,"y":0.333333},"width":1.000001,"window":{"height":394.5,"width":0.099,"x":0.333333,"y":0.099}}, "out": {"x":-0.11716749999999998,"y":314.599}},
+  {"name": "edge 2", "in": {"height":12,"pane":{"height":1.5,"width":1234.51,"x":4,"y":165.246},"width":101,"window":{"height":350,"width":1711.52,"x":169.5,"y":1234.52}}, "out": {"x":570.755,"y":1326.52}},
+  {"name": "edge 3", "in": {"height":621,"pane":{"height":202,"width":201,"x":1233.5,"y":621},"width":-2,"window":{"height":79,"width":78.188,"x":950,"y":620}}, "out": {"x":990.094,"y":828}},
+  {"name": "edge 4", "in": {"height":179.99,"pane":{"height":167.5,"width":39.99,"x":39.99,"y":39.99},"width":350.01,"window":{"height":1116.682,"width":39.99,"x":38.99,"y":767}}, "out": {"x":-116.02,"y":1026.99}}
+]}
+]}

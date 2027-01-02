@@ -280,7 +280,7 @@ struct AskOnPageView: View {
     @Bindable var overlay: OverlayState
     weak var controller: AskOnPageController?
     @Environment(\.colorScheme) private var scheme
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ReducedMotion private var reduceMotion
     @State private var closeHovered = false
 
     var body: some View {
@@ -294,7 +294,7 @@ struct AskOnPageView: View {
             }
             // A new question springs in; the streaming answer doesn't animate. A spring on every
             // snapshot never settled and laid the whole text out on every frame (#417).
-            .animation(spring, value: state.service.current?.id ?? state.service.messages.last?.id)
+            .motion(spring, value: state.service.current?.id ?? state.service.messages.last?.id)
             inputRow
         }
         .frame(width: state.width, alignment: .top)
@@ -307,7 +307,7 @@ struct AskOnPageView: View {
         .overlay(alignment: .topTrailing) {
             if state.inConversation { closeButton.padding([.top, .trailing], 9) }
         }
-        .animation(reduceMotion ? nil : .easeInOut, value: state.inConversation)
+        .motion(reduceMotion ? nil : .easeInOut, value: state.inConversation)
         .transaction { if reduceMotion { $0.disablesAnimations = true } }
         .onChange(of: state.service.phase) { controller?.restoreFailedQuestion() }
         .onExitCommand { controller?.onClose() }
@@ -393,7 +393,7 @@ private struct AskOnPageConversation: View {
     weak var controller: AskOnPageController?
     @State private var contentHeight: CGFloat = 0
     @State private var revealedQuestionID: UUID?
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ReducedMotion private var reduceMotion
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -423,7 +423,7 @@ private struct AskOnPageConversation: View {
                       message.id == (state.service.current?.id ?? state.service.messages.last?.id) else { return }
                 revealedQuestionID = message.id
                 if reduceMotion { proxy.scrollTo(message.id, anchor: .top) }
-                else { withAnimation(.default) { proxy.scrollTo(message.id, anchor: .top) } }
+                else { withMotion(.default) { proxy.scrollTo(message.id, anchor: .top) } }
             }
             .id(message.id)
     }
@@ -444,7 +444,7 @@ private struct AskOnPageMessageView: View {
     weak var controller: AskOnPageController?
     @Environment(\.colorScheme) private var scheme
     @State private var pulse = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ReducedMotion private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -481,7 +481,7 @@ private struct AskOnPageMessageView: View {
             } else if state.service.isLoading {
                 Text(L10n.tr("Loading Content")).font(.body).redacted(reason: .placeholder)
                     .opacity(reduceMotion ? 1 : (pulse ? 0.4 : 1))
-                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: pulse)
+                    .motion(reduceMotion ? nil : .easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: pulse)
                     .onAppear { pulse = !reduceMotion }
                     .onChange(of: reduceMotion) { pulse = !reduceMotion }
             }
@@ -517,7 +517,7 @@ private struct AskOnPageQuote: View {
     let status: AskOnPageService.QuoteStatus?
     let find: () -> Void
     @State private var hovered = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ReducedMotion private var reduceMotion
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
@@ -548,7 +548,7 @@ private struct AskOnPageQuote: View {
                         .padding(.top, 4)
                         .onHover { h in
                             if reduceMotion { hovered = h }
-                            else { withAnimation(.timingCurve(0.25, 0.1, 0.25, 1, duration: 0.2)) { hovered = h } }
+                            else { withMotion(.timingCurve(0.25, 0.1, 0.25, 1, duration: 0.2)) { hovered = h } }
                         }
                         .accessibilityIdentifier("askOnPageFindQuote")
                     }

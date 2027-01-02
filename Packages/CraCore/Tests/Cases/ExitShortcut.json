@@ -1,0 +1,59 @@
+{"format": 1, "source": "ExitShortcut.swift", "functions": [
+{"id": "ExitShortcut.defaultChord", "takes": [], "gives": "KeyChord", "cases": [
+  {"name": "value", "out": {"key":"\u001b","modifiers":0}}
+]},
+{"id": "ExitShortcut.editTitle", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Edit the shortcut"}
+]},
+{"id": "ExitShortcut.entryText(keys:)", "takes": [["keys", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"keys":"e"}, "out": "To exit full screen, press e."},
+  {"name": "edge 2", "in": {"keys":"."}, "out": "To exit full screen, press .."},
+  {"name": "edge 3", "in": {"keys":"Exit modal"}, "out": "To exit full screen, press Exit modal."},
+  {"name": "edge 4", "in": {"keys":"To exit full screen, press "}, "out": "To exit full screen, press To exit full screen, press ."},
+  {"name": "edge 5", "in": {"keys":"a\nb\tc"}, "out": "To exit full screen, press a\nb\tc."},
+  {"name": "edge 6", "in": {"keys":"⎋/⎋"}, "out": "To exit full screen, press ⎋/⎋."}
+]},
+{"id": "ExitShortcut.id", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "exit"}
+]},
+{"id": "ExitShortcut.isLookedUpByKey(_:)", "takes": [["id", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"id":"javascript:alert(1)"}, "out": true},
+  {"name": "edge 2", "in": {"id":"exit"}, "out": false}
+]},
+{"id": "ExitShortcut.keys(_:)", "takes": [["chords", "[KeyChord]"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"chords":[{"key":"","modifiers":0}]}, "out": "F12"},
+  {"name": "edge 2", "in": {"chords":[{"key":"q","modifiers":1048576},{"key":"e","modifiers":1048576}]}, "out": "⌘Q"},
+  {"name": "edge 3", "in": {"chords":[{"key":"https://user:pw@example.com:8443/a%20b","modifiers":6},{"key":"2","modifiers":393216},{"key":"To exit full screen, press ","modifiers":0}]}, "out": "HTTPS://USER:PW@EXAMPLE.COM:8443/A%20B"},
+  {"name": "edge 4", "in": {"chords":[{"key":"\b","modifiers":1179648}]}, "out": "⇧⌘⌫"},
+  {"name": "edge 5", "in": {"chords":[]}, "out": null},
+  {"name": "edge 6", "in": {"chords":[{"key":"\u001b","modifiers":262144}]}, "out": "⌃⎋"},
+  {"name": "edge 7", "in": {"chords":[{"key":"a\nb\tc","modifiers":1179648}]}, "out": "⇧⌘A\nB\tC"},
+  {"name": "edge 8", "in": {"chords":[{"key":"n","modifiers":1835008},{"key":"\t","modifiers":0}]}, "out": "⌃⌥⌘N"},
+  {"name": "from the tests 1", "in": {"chords":[{"key":"\u001b","modifiers":0}]}, "out": "⎋"},
+  {"name": "from the tests 2", "in": {"chords":[{"key":"e","modifiers":262144}]}, "out": "⌃E"}
+]},
+{"id": "ExitShortcut.matches(_:chords:typable:)", "takes": [["press", "KeyChord.Press"], ["chords", "[KeyChord]"], ["typable", "(String) -> Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"chords":[{"key":"t","modifiers":1048576}],"press":{"characters":"\u001b","keyCode":0,"modifiers":17},"typable":{"else":true,"table":[[["\u001b"],false]]}}, "out": false},
+  {"name": "edge 2", "in": {"chords":[{"key":"n","modifiers":53},{"key":"","modifiers":0}],"press":{"characters":"@","keyCode":19,"modifiers":393216},"typable":{"else":true,"table":[[["⌃E"],true]]}}, "out": false},
+  {"name": "edge 3", "in": {"chords":[{"key":"\u001b⎋","modifiers":1179648},{"key":"ab","modifiers":262144},{"key":"\u001b","modifiers":131072}],"press":{"characters":"å","keyCode":33,"modifiers":1048576},"typable":{"else":false,"table":[[["\u001b⎋"],false]]}}, "out": false},
+  {"name": "edge 4", "in": {"chords":[{"key":"what is tis?","modifiers":7},{"key":"Exit the current context. Such as closing a Peek window or exiting fullscreen.","modifiers":1179648},{"key":"-","modifiers":6},{"key":".e","modifiers":1048576}],"press":{"characters":"=","keyCode":7,"modifiers":1179648},"typable":{"else":false,"table":[[["⎋ no longer exits⎋"],false],[["Edit the shortcut"],true],[["exit"],false],[["what is tis?"],true]]}}, "out": false},
+  {"name": "edge 5", "in": {"chords":[],"press":{"characters":"[1,2]","keyCode":200,"modifiers":0},"typable":{"else":true,"table":[[["[1,2]"],false],[["⎋"],false]]}}, "out": false},
+  {"name": "edge 6", "in": {"chords":[],"press":{"characters":"א","keyCode":17,"modifiers":1048576},"typable":{"else":true,"table":[[["⌃E"],false]]}}, "out": false},
+  {"name": "edge 7", "in": {"chords":[{"key":"c","modifiers":1179648},{"key":"-1","modifiers":1},{"key":"⌃E","modifiers":0},{"key":"ab","modifiers":262144},{"key":"\u001b","modifiers":1048576},{"key":"w","modifiers":0}],"press":{"characters":",","keyCode":13,"modifiers":10000},"typable":{"else":false,"table":[[["\u001b"],true],[["-1"],false]]}}, "out": true},
+  {"name": "edge 8", "in": {"chords":[{"key":"","modifiers":1048576},{"key":"\t","modifiers":7},{"key":"⌃","modifiers":99}],"press":{"characters":"ד","keyCode":1,"modifiers":16},"typable":{"else":true,"table":[]}}, "out": false},
+  {"name": "from the tests 1", "in": {"chords":[],"press":{"characters":"\u001b","keyCode":53,"modifiers":0},"typable":{"else":false,"table":[]}}, "out": false},
+  {"name": "from the tests 2", "in": {"chords":[{"key":"\u001b","modifiers":0}],"press":{"characters":"\u001b","keyCode":53,"modifiers":0},"typable":{"else":false,"table":[]}}, "out": true},
+  {"name": "from the tests 3", "in": {"chords":[{"key":"e","modifiers":262144}],"press":{"characters":"\u001b","keyCode":53,"modifiers":0},"typable":{"else":false,"table":[]}}, "out": false},
+  {"name": "from the tests 4", "in": {"chords":[{"key":"e","modifiers":262144}],"press":{"characters":"e","keyCode":14,"modifiers":262144},"typable":{"else":false,"table":[]}}, "out": true},
+  {"name": "from the tests 5", "in": {"chords":[{"key":"\u001b","modifiers":0}],"press":{"characters":"\u001b","keyCode":53,"modifiers":131072},"typable":{"else":false,"table":[]}}, "out": false}
+]},
+{"id": "ExitShortcut.name", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Exit"}
+]},
+{"id": "ExitShortcut.summary", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Exit the current context. Such as closing a Peek window or exiting fullscreen."}
+]},
+{"id": "ExitShortcut.triggers", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["exit","exit modal","exit full screen"]}
+]}
+]}

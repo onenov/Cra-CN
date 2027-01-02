@@ -1,0 +1,52 @@
+# promise: #2150
+# DevTools undocked, docked and undocked again take the keyboard the second time too, so ⌘W closes them and not the tab
+# they inspect. Only the first undocking gave their window the keys: after that it came back on screen without them. On a
+# slow Mac the first undocking could end that way as well, when DevTools said "docked" once more right after it (the
+# nightly checks of devtools-undocked-cmd-w, 2 Jan 2027). Back after a tab switch, their window leaves the keys where they are.
+requires screen
+env CRA_TEST_BACKGROUND=0
+budget rss=900 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+cra://debug?windowSize=1200x800
+cra://open?url=${PAGE}?n=first
+expect-log GET /page\.html\?n=first
+wait 2
+cra://open?url=${PAGE}?n=inspected
+expect-log GET /page\.html\?n=inspected
+wait 2
+cra://debug?activate=1
+wait 1
+cra://action/devTools
+wait 6
+cra://debug?devtoolsjs=import('./ui/legacy/legacy.js').then(function(m){m.DockController.DockController.instance().setDockSide('undocked')})
+until-log cra://debug?devToolsShown=undocked tab devtools undocked: windows=0 open=1 drawn=1 docked=0 undocked=1
+cra://debug?devtoolsjs=import('./ui/legacy/legacy.js').then(function(m){m.DockController.DockController.instance().setDockSide('right')})
+until-log cra://debug?devToolsShown=docked tab devtools docked: windows=0 open=1 drawn=1 docked=1 side=
+cra://debug?activate=1
+wait 1
+cra://debug?keyWindow=docked
+expect-log key window docked: main active=1
+cra://debug?devtoolsjs=import('./ui/legacy/legacy.js').then(function(m){m.DockController.DockController.instance().setDockSide('undocked')})
+until-log cra://debug?devToolsShown=again tab devtools again: windows=0 open=1 drawn=1 docked=0 undocked=1
+cra://debug?keyWindow=again
+expect-log key window again: CraDevToolsHostWindow active=1
+
+# Another tab and back: the DevTools window is on screen again, and the browser window keeps the keys.
+cra://debug?activate=1
+wait 1
+cra://debug?selectTab=n=first
+wait 1
+cra://debug?selectTab=n=inspected
+until-log cra://debug?devToolsShown=back tab devtools back: windows=0 open=1 drawn=1 docked=0 undocked=1
+cra://debug?keyWindow=back
+expect-log key window back: main active=1
+
+# Docked and undocked once more, then ⌘W typed there: DevTools close, the tab stays.
+cra://debug?devtoolsjs=import('./ui/legacy/legacy.js').then(function(m){m.DockController.DockController.instance().setDockSide('right')})
+until-log cra://debug?devToolsShown=docked2 tab devtools docked2: windows=0 open=1 drawn=1 docked=1 side=
+cra://debug?devtoolsjs=import('./ui/legacy/legacy.js').then(function(m){m.DockController.DockController.instance().setDockSide('undocked')})
+until-log cra://debug?devToolsShown=third tab devtools third: windows=0 open=1 drawn=1 docked=0 undocked=1
+cra://debug?key=w,13,1048576&page=1&devtools=1&queue=1&source=keyboard
+expect-log close tab: undocked devtools
+reject-log close tab: tab

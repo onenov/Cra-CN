@@ -132,5 +132,17 @@ class CopyLayer(unittest.TestCase):
             self.assertEqual((src / "cra/bridge.mm").stat().st_mtime, built - 120)
 
 
+
+class Series(unittest.TestCase):
+    """A patch that isn't in `series` is left out of the engine without a word (extension-shared-databases.patch, for
+    engine -47, 1 Jan 2027)."""
+
+    def test_every_patch_is_in_the_series_once_and_every_line_has_its_patch(self):
+        folder = SCRIPT.parent / "patches"
+        lines = [l.split("#")[0].strip() for l in (folder / "series").read_text().splitlines()]
+        listed = sorted(l for l in lines if l)
+        self.assertEqual(listed, sorted(str(p.relative_to(folder)) for p in folder.rglob("*.patch")))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

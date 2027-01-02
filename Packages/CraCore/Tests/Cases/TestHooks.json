@@ -1,0 +1,12 @@
+{"format": 1, "source": "TestHooks.swift", "functions": [
+{"id": "OutsideControl.mayUseKeychainKey", "takes": [["self", "OutsideControl"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"folderIsOwn":false,"opensWithKeychainKey":true,"profileIsEveryday":false,"wantsHooks":false,"wantsSwitches":false}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"folderIsOwn":true,"opensWithKeychainKey":true,"profileIsEveryday":false,"wantsHooks":false,"wantsSwitches":true}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"folderIsOwn":false,"opensWithKeychainKey":true,"profileIsEveryday":true,"wantsHooks":true,"wantsSwitches":false}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"folderIsOwn":true,"opensWithKeychainKey":true,"profileIsEveryday":false,"wantsHooks":true,"wantsSwitches":false}}, "out": true},
+  {"name": "edge 5", "in": {"self":{"folderIsOwn":false,"opensWithKeychainKey":false,"profileIsEveryday":false,"wantsHooks":true,"wantsSwitches":true}}, "out": false}
+]},
+{"id": "TestHooks.agentArguments", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["mcpAllowsHistory","mcpAllowsRepl","mcpAllowsScripts","mcpApprovesAgents"]}
+]}
+]}

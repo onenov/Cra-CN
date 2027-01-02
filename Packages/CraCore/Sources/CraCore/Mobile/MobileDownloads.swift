@@ -166,6 +166,11 @@ public struct MobileCertificateExceptions: Equatable {
     public mutating func note(certificate: Data?, host: String) { seen[host.lowercased()] = certificate }
     public func lastSeen(_ host: String) -> Data? { seen[host.lowercased()] }
 
+    /// The certificate Continue Anyway goes on past: the one the failed connection itself came with, `failed`. Another
+    /// connection to the host, in another tab or on another port, may have shown a different one since, and trusting that
+    /// one would trust a certificate no warning was about. The last one seen only when the failure doesn't carry its own.
+    public func warnedAbout(_ host: String, failed: Data?) -> Data? { failed ?? lastSeen(host) }
+
     public mutating func allow(_ host: String, certificate: Data? = nil) {
         allowed.updateValue(certificate, forKey: host.lowercased())
     }

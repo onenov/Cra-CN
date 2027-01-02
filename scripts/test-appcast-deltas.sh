@@ -76,7 +76,7 @@ echo "ok: delta generated, signed, listed in appcast.xml, and applied cleanly (w
 mkdir -p "$DIR/bin" "$DIR/archive"
 ditto "$OLD_APP" "$DIR/archive/Cra.app"
 ditto -c -k --keepParent "$DIR/archive/Cra.app" "$DIR/archive/Cra.zip"
-CRA_UPDATE_URL=https://io.orevx.com/update/Browser/Cra/0.1.9/Cra.zip \
+CRA_UPDATE_URL=https://io.orevx.com/App/Cra/0.1.9/Cra.zip \
   scripts/appcast.sh "$DIR/archive/Cra.zip" "$DIR/archive/Cra.app" >/dev/null
 cat > "$DIR/bin/curl" <<'STUB'
 #!/bin/bash

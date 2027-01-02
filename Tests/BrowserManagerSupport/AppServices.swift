@@ -76,6 +76,9 @@ enum TestRoot { case today }
     static func proceduralExpression(_ selectors: [String]) -> String? { "cra-procedural:" + selectors.joined(separator: ",") }
 }
 
+/// The fonts page's listener (#3311): web-fonts-container.scenario runs the real one.
+@MainActor enum WebFontsSetting { static func watch(_ browser: CraBrowser, store: SidebarStore) {} }
+
 /// CraCore's LinkTabPlacement as the manager names it: its slot is the stub store's, and its order for a page's new
 /// tab (LinkTabPlacement+Popups.swift) is the real one.
 enum LinkTabPlacement { typealias Slot = SidebarStore.LinkSlot }
@@ -86,6 +89,13 @@ enum LinkTabPlacement { typealias Slot = SidebarStore.LinkSlot }
         var autoPictureInPictureOnMinimize = true
         /// Hosts whose Site Control Center switch turned automatic Picture in Picture off.
         var autoPictureInPictureOff: Set<String> = []
+        static func siteKey(for url: String) -> String? { URL(string: url)?.host }
+        mutating func pauseAutoPictureInPictureToday(url: String) {
+            if let site = Self.siteKey(for: url) { autoPictureInPictureOff.insert(site) }
+        }
+        mutating func setAutoPictureInPicture(_ on: Bool, site: String) {
+            if on { autoPictureInPictureOff.remove(site) } else { autoPictureInPictureOff.insert(site) }
+        }
         func allowsAutoPictureInPicture(url: String) -> Bool {
             autoPictureInPicture && !autoPictureInPictureOff.contains(URL(string: url)?.host ?? "")
         }
@@ -396,6 +406,7 @@ struct PictureInPictureActions {
     var seek: (Double) -> Void
     var close: () -> Void
     var minimize: () -> Void = {}
+    var disableAutoPiP: ((_ todayOnly: Bool) -> Void)?
     var captions: (String, @escaping (String?) -> Void) -> Void = { _, _ in }
 }
 final class PictureInPictureChrome {

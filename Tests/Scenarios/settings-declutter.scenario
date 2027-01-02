@@ -15,43 +15,34 @@ wait 1
 # how Cra opens.
 cra://debug?settingsPane=general
 wait 1
-cra://debug?settingsRows=general&find=Address bar|New tab opens|Default browser|Search engine|Web engine|Open Cra at login|Restore windows from the last session|Start on a new tab|Edit the address in place
-expect-log settings rows general: Address bar=shown, New tab opens=shown, Default browser=shown, Search engine=shown, Web engine=shown, Open Cra at login=shown, Restore windows from the last session=shown, Start on a new tab=shown, Edit the address in place=hidden$
+until-log cra://debug?settingsRows=general&find=Address%20bar|New%20tab%20opens|Default%20browser|Search%20engine|Web%20engine|Open%20Cra%20at%20login|Restore%20windows%20from%20the%20last%20session|Start%20on%20a%20new%20tab|Edit%20the%20address%20in%20place settings rows general: Address bar=shown, New tab opens=shown, Default browser=shown, Search engine=shown, Web engine=shown, Open Cra at login=shown, Restore windows from the last session=shown, Start on a new tab=shown, Edit the address in place=hidden$
 # Both picture pairs are Settings' colour pictures, the address bar's too (Victor, 14 Dec 2026: it had onboarding's grey ones).
-cra://debug?settingsPictures=general&find=Address bar ▸ Sidebar|Address bar ▸ Toolbar|New tab opens ▸ Command Bar|New tab opens ▸ Home Page
-expect-log settings pictures general: Address bar ▸ Sidebar=picture, Address bar ▸ Toolbar=picture, New tab opens ▸ Command Bar=picture, New tab opens ▸ Home Page=picture$
+until-log cra://debug?settingsPictures=general&find=Address%20bar%20▸%20Sidebar|Address%20bar%20▸%20Toolbar|New%20tab%20opens%20▸%20Command%20Bar|New%20tab%20opens%20▸%20Home%20Page settings pictures general: Address bar ▸ Sidebar=picture, Address bar ▸ Toolbar=picture, New tab opens ▸ Command Bar=picture, New tab opens ▸ Home Page=picture$
 
 # Design ▸ Address bar: the toolbar's rows wait for the toolbar.
 cra://debug?settingsPane=design/addressBar
 wait 1
-cra://debug?settingsRows=address&find=Edit the address in place|Show the Reader button|Show suggestions under the toolbar’s address|Show full URL
-expect-log settings rows address: Edit the address in place=shown, Show the Reader button=shown, Show suggestions under the toolbar’s address=hidden, Show full URL=hidden$
+until-log cra://debug?settingsRows=address&find=Edit%20the%20address%20in%20place|Show%20the%20Reader%20button|Show%20suggestions%20under%20the%20toolbar’s%20address|Show%20full%20URL settings rows address: Edit the address in place=shown, Show the Reader button=shown, Show suggestions under the toolbar’s address=hidden, Show full URL=hidden$
 
 # Design ▸ Sidebar: the combined rows, and Site icons on folders waiting for cards.
 cra://debug?settingsPane=design/sidebar
 wait 1
-cra://debug?settingsRows=sidebar&find=Space header|Tab size|Favorites per row|Open folders on cards|Site icons on folders|Sidebar player|Player with artwork
-expect-log settings rows sidebar: Space header=shown, Tab size=shown, Favorites per row=shown, Open folders on cards=shown, Site icons on folders=hidden, Sidebar player=shown, Player with artwork=shown$
+until-log cra://debug?settingsRows=sidebar&find=Space%20header|Tab%20size|Favorites%20per%20row|Open%20folders%20on%20cards|Site%20icons%20on%20folders|Sidebar%20player|Player%20with%20artwork settings rows sidebar: Space header=shown, Tab size=shown, Favorites per row=shown, Open folders on cards=shown, Site icons on folders=hidden, Sidebar player=shown, Player with artwork=shown$
 # Every row on the page has its picture, also the one that sat as text among them (Victor, 11 Dec 2026).
-cra://debug?settingsPictures=sidebar&find=Translucent sidebar|Show the hidden sidebar without waiting
-expect-log settings pictures sidebar: Translucent sidebar=picture, Show the hidden sidebar without waiting=picture$
+until-log cra://debug?settingsPictures=sidebar&find=Translucent%20sidebar|Show%20the%20hidden%20sidebar%20without%20waiting settings pictures sidebar: Translucent sidebar=picture, Show the hidden sidebar without waiting=picture$
 
 # Liquid Glass sidebar controls brings the buttons' own switch in under it (#2900).
-cra://debug?settingsRows=glassOff&find=Liquid Glass sidebar controls|Liquid Glass sidebar buttons
-expect-log settings rows glassOff: Liquid Glass sidebar controls=shown, Liquid Glass sidebar buttons=hidden$
+until-log cra://debug?settingsRows=glassOff&find=Liquid%20Glass%20sidebar%20controls|Liquid%20Glass%20sidebar%20buttons settings rows glassOff: Liquid Glass sidebar controls=shown, Liquid Glass sidebar buttons=hidden$
 cra://debug?liquidGlassSidebarControls=on
 wait 1
-cra://debug?settingsRows=glassOn&find=Liquid Glass sidebar buttons
-expect-log settings rows glassOn: Liquid Glass sidebar buttons=shown$
-cra://debug?settingsPictures=glassOn&find=Liquid Glass sidebar buttons
-expect-log settings pictures glassOn: Liquid Glass sidebar buttons=picture$
+until-log cra://debug?settingsRows=glassOn&find=Liquid%20Glass%20sidebar%20buttons settings rows glassOn: Liquid Glass sidebar buttons=shown$
+until-log cra://debug?settingsPictures=glassOn&find=Liquid%20Glass%20sidebar%20buttons settings pictures glassOn: Liquid Glass sidebar buttons=picture$
 cra://debug?liquidGlassSidebarControls=off
 
 # Folders on cards brings Site icons on folders in under it.
 cra://debug?folderCardsOn=1
 wait 1
-cra://debug?settingsRows=cards&find=Site icons on folders
-expect-log settings rows cards: Site icons on folders=shown$
+until-log cra://debug?settingsRows=cards&find=Site%20icons%20on%20folders settings rows cards: Site icons on folders=shown$
 
 # Off again, a search for it lights the switch it hangs on.
 cra://debug?folderCardsOn=0
@@ -69,38 +60,31 @@ cra://action/toggleToolbar
 wait 1
 cra://debug?settingsPane=design/addressBar
 wait 1
-cra://debug?settingsRows=toolbar&find=Show full URL
-expect-log settings rows toolbar: Show full URL=shown$
-cra://debug?settingsPictures=address&find=Edit the address in place|Show suggestions under the toolbar’s address|Show the Reader button|Show full URL
-expect-log settings pictures address: Edit the address in place=picture, Show suggestions under the toolbar’s address=picture, Show the Reader button=picture, Show full URL=picture$
+until-log cra://debug?settingsRows=toolbar&find=Show%20full%20URL settings rows toolbar: Show full URL=shown$
+until-log cra://debug?settingsPictures=address&find=Edit%20the%20address%20in%20place|Show%20suggestions%20under%20the%20toolbar’s%20address|Show%20the%20Reader%20button|Show%20full%20URL settings pictures address: Edit the address in place=picture, Show suggestions under the toolbar’s address=picture, Show the Reader button=picture, Show full URL=picture$
 cra://debug?settingsPane=design/pages
 wait 1
-cra://debug?settingsRows=pages&find=Page edges|Hide the toolbar until you need it|Dark websites|Sites kept light
-expect-log settings rows pages: Page edges=shown, Hide the toolbar until you need it=shown, Dark websites=shown, Sites kept light=hidden$
+until-log cra://debug?settingsRows=pages&find=Page%20edges|Hide%20the%20toolbar%20until%20you%20need%20it|Dark%20websites|Sites%20kept%20light settings rows pages: Page edges=shown, Hide the toolbar until you need it=shown, Dark websites=shown, Sites kept light=hidden$
 # Dark websites on brings Sites kept light in under it, with its picture.
 cra://debug?darkWebsites=on
 expect-log dark websites setting: on
 wait 1
-cra://debug?settingsPictures=pages&find=Dark websites|Sites kept light
-expect-log settings pictures pages: Dark websites=picture, Sites kept light=picture$
+until-log cra://debug?settingsPictures=pages&find=Dark%20websites|Sites%20kept%20light settings pictures pages: Dark websites=picture, Sites kept light=picture$
 cra://debug?darkWebsites=off
 expect-log dark websites setting: off
 
 # Design ▸ Command bar: each of its rows pictured.
 cra://debug?settingsPane=design/commandBar
 wait 1
-cra://debug?settingsPictures=commandbar&find=Fill the command bar with the site’s color|Recent tabs|Results|Only this space’s tabs
-expect-log settings pictures commandbar: Fill the command bar with the site’s color=picture, Recent tabs=picture, Results=picture, Only this space’s tabs=picture$
+until-log cra://debug?settingsPictures=commandbar&find=Fill%20the%20command%20bar%20with%20the%20site’s%20color|Recent%20tabs|Results|Only%20this%20space’s%20tabs settings pictures commandbar: Fill the command bar with the site’s color=picture, Recent tabs=picture, Results=picture, Only this space’s tabs=picture$
 
 # Tabs & Links: Behavior holds what tabs do and where links go; New tabs where new tabs go.
 cra://debug?settingsPane=tabs/behavior
 wait 1
-cra://debug?settingsRows=behavior&find=Share Favorites across Spaces|Show a toast when tabs are archived|Fade tabs that aren’t loaded|Reset pinned tabs when Cra opens|Click beside the Library closes it|Websites that open links|Full-screen videos in their own Space
-expect-log settings rows behavior: Share Favorites across Spaces=shown, Show a toast when tabs are archived=shown, Fade tabs that aren’t loaded=shown, Reset pinned tabs when Cra opens=shown, Click beside the Library closes it=shown, Websites that open links=shown, Full-screen videos in their own Space=shown$
+until-log cra://debug?settingsRows=behavior&find=Share%20Favorites%20across%20Spaces|Show%20a%20toast%20when%20tabs%20are%20archived|Fade%20tabs%20that%20aren’t%20loaded|Reset%20pinned%20tabs%20when%20Cra%20opens|Click%20beside%20the%20Library%20closes%20it|Websites%20that%20open%20links|Full-screen%20videos%20in%20their%20own%20Space settings rows behavior: Share Favorites across Spaces=shown, Show a toast when tabs are archived=shown, Fade tabs that aren’t loaded=shown, Reset pinned tabs when Cra opens=shown, Click beside the Library closes it=shown, Websites that open links=shown, Full-screen videos in their own Space=shown$
 cra://debug?settingsPane=tabs/newTabs
 wait 1
-cra://debug?settingsRows=newtabs&find=New tabs at the top|New Tab button above tabs|Open background tabs below the current tab
-expect-log settings rows newtabs: New tabs at the top=shown, New Tab button above tabs=shown, Open background tabs below the current tab=shown$
+until-log cra://debug?settingsRows=newtabs&find=New%20tabs%20at%20the%20top|New%20Tab%20button%20above%20tabs|Open%20background%20tabs%20below%20the%20current%20tab settings rows newtabs: New tabs at the top=shown, New Tab button above tabs=shown, Open background tabs below the current tab=shown$
 
 # Removing anonymous reporting leaves clearing data and crash reports available.
 cra://debug?settingsPane=privacy
@@ -111,9 +95,7 @@ expect-log settings rows data: Clear browsing data=shown, Send anonymous data to
 # System: About holds updates and the rest of Cra opening and quitting; Environment the page engines past General's, and memory.
 cra://debug?settingsPane=system/about
 wait 1
-cra://debug?settingsRows=about&find=Automatically update Cra|Update channel|Dock|Default browser|Restore windows from the last session|Warn before quitting|Keep Cra in the menu bar
-expect-log settings rows about: Automatically update Cra=shown, Update channel=hidden, Dock=shown, Default browser=hidden, Restore windows from the last session=hidden, Warn before quitting=shown, Keep Cra in the menu bar=shown$
+until-log cra://debug?settingsRows=about&find=Automatically%20update%20Cra|Update%20channel|Dock|Default%20browser|Restore%20windows%20from%20the%20last%20session|Warn%20before%20quitting|Keep%20Cra%20in%20the%20menu%20bar settings rows about: Automatically update Cra=shown, Update channel=hidden, Dock=shown, Default browser=hidden, Restore windows from the last session=hidden, Warn before quitting=shown, Keep Cra in the menu bar=shown$
 cra://debug?settingsPane=system/environment
 wait 1
-cra://debug?settingsRows=environment&find=Engine|Chrome extensions and DevTools|Sites with their own engine|Free memory from unused tabs|Power saving mode
-expect-log settings rows environment: Engine=hidden, Chrome extensions and DevTools=shown, Sites with their own engine=shown, Free memory from unused tabs=shown, Power saving mode=shown$
+until-log cra://debug?settingsRows=environment&find=Engine|Chrome%20extensions%20and%20DevTools|Sites%20with%20their%20own%20engine|Free%20memory%20from%20unused%20tabs|Power%20saving%20mode settings rows environment: Engine=hidden, Chrome extensions and DevTools=shown, Sites with their own engine=shown, Free memory from unused tabs=shown, Power saving mode=shown$

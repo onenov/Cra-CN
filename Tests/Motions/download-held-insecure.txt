@@ -1,0 +1,45 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+DownloadHoldAnswersView opacity 0.00→1.00 300 ms spring mass=1.00 stiffness=2025 damping=90.0
+DownloadProgressBadgeView strokeEnd 200 ms curve 0.25,0.10,0.25,1.00
+DownloadsTrayRowView opacity 1.00→0.00 110 ms curve 0.42,0.00,0.58,1.00
+DownloadsTrayRowView opacity 1.00→1.00 300 ms spring mass=1.00 stiffness=2025 damping=90.0
+DownloadsTrayRowView sublayerTransform.translation.x 110 ms curve 0.42,0.00,0.58,1.00
+DownloadsTrayRowView sublayerTransform.translation.x 300 ms spring mass=1.00 stiffness=2025 damping=90.0
+DownloadsTrayRowView sublayerTransform.translation.y 110 ms curve 0.42,0.00,0.58,1.00
+DownloadsTrayRowView sublayerTransform.translation.y 300 ms spring mass=1.00 stiffness=2025 damping=90.0
+FlippedView group 810 ms: opacity 810 ms keyframes 67 linear
+FlippedView group 810 ms: position 810 ms keyframes 67 linear
+FlippedView group 810 ms: transform 810 ms keyframes 67 linear
+LibraryButtonView group 150 ms: opacity 1.00→0.00 150 ms linear
+LibraryButtonView group 150 ms: position 150 ms linear
+LibraryButtonView group 150 ms: transform.rotation.z 150 ms linear
+LibraryButtonView group 150 ms: transform.scale 150 ms linear
+LibraryGlyphView transform 250 ms keyframes 3 linear
+LibraryGlyphView transform.translation.y 400 ms keyframes 5 linear
+MainWindowController.browserManager SwiftUI 150 ms curve 0.00,0.00,0.58,1.00
+NSView contents 250 ms curve 0.25,0.10,0.25,1.00
+NSView opacity 0.00→1.00 150 ms linear
+NSView opacity 200 ms curve 0.25,0.10,0.25,1.00
+NSView position.y 400 ms keyframes 25 linear
+NSView transform 300 ms spring mass=1.00 stiffness=2025 damping=90.0
+NSView transform.translation.y 400 ms keyframes 5 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+NowPlayingTrayView opacity 0.00→1.00 130 ms curve 0.42,0.00,0.58,1.00
+NowPlayingTrayView opacity 1.00→0.00 180 ms curve 0.42,0.00,0.58,1.00
+SidebarLabel opacity 0.00→1.00 300 ms spring mass=1.00 stiffness=2025 damping=90.0
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView colors 130 ms curve 0.42,0.00,0.58,1.00
+SpacePagerView colors 180 ms curve 0.42,0.00,0.58,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+TabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+UpdateBannerView opacity 0.00→1.00 130 ms curve 0.42,0.00,0.58,1.00
+UpdateBannerView opacity 1.00→0.00 180 ms curve 0.42,0.00,0.58,1.00
+_TtC3CraP33_7E409F622DE082C019E965B83A313D8F18DownloadHoldButton backgroundColor 150 ms curve 0.62,0.00,0.82,1.00
+_TtC3CraP33_DCE8FB9FDAF4055BC4C9DCBC1C20CB9925DownloadsTrayCancelButton opacity 0.00→1.00 300 ms spring mass=1.00 stiffness=2025 damping=90.0

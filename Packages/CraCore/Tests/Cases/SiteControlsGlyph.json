@@ -1,0 +1,32 @@
+{"format": 1, "source": "SiteControlsGlyph.swift", "functions": [
+{"id": "SiteControlsGlyph.box", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 18}
+]},
+{"id": "SiteControlsGlyph.frameExponent", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "SiteControlsGlyph.frameHalf", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 7.3}
+]},
+{"id": "SiteControlsGlyph.frameStroke", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.3}
+]},
+{"id": "SiteControlsGlyph.knobOffset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.25}
+]},
+{"id": "SiteControlsGlyph.knobRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.22}
+]},
+{"id": "SiteControlsGlyph.knobStroke", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "SiteControlsGlyph.trackHalf", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 3.5}
+]},
+{"id": "SiteControlsGlyph.trackOffset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2.1}
+]},
+{"id": "SiteControlsGlyph.trackStroke", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.25}
+]}
+]}

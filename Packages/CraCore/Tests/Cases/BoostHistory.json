@@ -1,0 +1,5 @@
+{"format": 1, "source": "BoostHistory.swift", "functions": [
+{"id": "BoostHistory.isEmpty", "takes": [["self", "BoostHistory"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": true}
+]}
+]}

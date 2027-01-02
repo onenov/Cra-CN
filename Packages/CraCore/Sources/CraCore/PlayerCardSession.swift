@@ -37,6 +37,10 @@ public struct PlayerCardSession: Equatable, Sendable {
     /// The session the tab last reported is controllable and plays, whether or not it makes a sound right now.
     public private(set) var playing = false
 
+    /// The card made from what was reported so far plays. Apart from `playing`, as the card stays through a session that
+    /// turns uncontrollable while it plays on. A page that moves to a tab takes this along (#3323).
+    public private(set) var cardPlays = false
+
     /// A tab goes to a new address: a quiet page takes its card along, as one that was left. A page whose session plays on
     /// keeps it (#2878): a music site changes its own address for the next song in the quiet between two, and as its session
     /// never stopped, nothing would bring the card back. A page really left ends its session, which removes the card.
@@ -45,6 +49,16 @@ public struct PlayerCardSession: Equatable, Sendable {
     public init() {}
 
     public mutating func update(_ state: State, controllable now: Bool) -> Change {
+        let change = follow(state, controllable: now)
+        switch change {
+        case .none: break
+        case .show(let plays): cardPlays = plays
+        case .removeLater: cardPlays = false
+        }
+        return change
+    }
+
+    private mutating func follow(_ state: State, controllable now: Bool) -> Change {
         let was = controllable
         controllable = now
         playing = now && (state == .active || state == .ducking)

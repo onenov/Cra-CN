@@ -29,6 +29,10 @@ final class SidebarView: NSView {
     private let tabs = FlippedView()
     private let topBar: SidebarTopBarView
     var titleAreaHeight: CGFloat { topBar.titleAreaHeight }
+    /// The header for the window's new state now, not at the next turn of the run loop (WindowFullscreenLayout.laysOutAtOnce).
+    func layOutHeaderAtOnce() { topBar.layOutAtOnce() }
+    /// Where the header's sidebar toggle starts, nil while it has none (cra.log as the window leaves full screen, #3111).
+    var sidebarToggleX: CGFloat? { topBar.sidebarToggleX }
 
     /// The URL field's sliders button (screen rect), nil while the toolbar has it.
     var siteControlsButtonFrameOnScreen: NSRect? { topBar.siteControlsButtonFrameOnScreen }
@@ -1159,6 +1163,17 @@ final class SidebarTopBarView: NSView {
         observation.track({ apply() }) { [weak self] in self?.sync() }
     }
 
+    func layOutAtOnce() {
+        sync()
+        needsLayout = true
+        layoutSubtreeIfNeeded()
+        displayIfNeeded()
+        // On its way to the window server before AppKit goes on.
+        CATransaction.flush()
+    }
+
+    var sidebarToggleX: CGFloat? { sidebarToggleButton.flatMap { $0.superview === self && !$0.isHidden ? $0.frame.minX : nil } }
+
     private func button(_ key: String, symbol: String, help: String, size: CGFloat, height: CGFloat, iconSize: CGFloat,
                         weight: NSFont.Weight = .regular, active: Bool?, enabled: Bool = true, animated: Bool = false,
                         history: BackForwardMenu.Direction? = nil, action: @escaping () -> Void) -> SidebarGlyphButton {
@@ -1929,7 +1944,7 @@ final class SidebarURLPill: NSView, NSTextFieldDelegate {
         let wasGlass = !glass.isHidden
         let slide = window == nil || isHiddenOrHasHiddenAncestor || field != nil ? nil
             : SidebarAddressField.slide(from: shownReads, to: reads,
-                                        reduceMotion: NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
+                                        reduceMotion: ReduceMotion.isOn)
         shownReads = reads
         label.stringValue = reads.text
         label.font = .systemFont(ofSize: 13, weight: reads.textIsMedium ? .medium : .regular)
@@ -2733,7 +2748,8 @@ final class SpaceDockView: NSView {
         let canBoost = ["http", "https"].contains(url?.scheme?.lowercased() ?? "") && url?.host != nil
         let canSplit = selected.map { store.paneTabIDs(for: $0).count < store.splitPaneLimit } ?? false
         // On Open folders on cards New Group, an empty group at the top of Today, with no folder glyph, as no group shows one.
-        let cards = store.settings.folderCards
+        // With Cards in Today only it is Arc's New Folder, in Pinned.
+        let cards = store.settings.cards(inToday: false)
         let entries: [(String, String, SidebarCreationSymbol, Bool)] = [
             ("newSpace", L10n.tr("New Space"), .space, true),
             ("newFolder", L10n.lookup(TabGroupEdits.commandName("newFolder", name: L10n.key("New Folder"), cards: cards)), cards ? .group : .folder, true),
@@ -3414,7 +3430,7 @@ final class SpaceCellView: NSView, ArcTooltipTarget {
         emojiHolder.isHidden = { if case .dot = mark { return true } else { return false } }()
         dot.isHidden = !emojiHolder.isHidden
         symbol.contentTintColor = colors.textPrimary
-        // A picture of one colour takes the symbol's ink (SpaceIconTint).
+        // A picture drawn as a template takes the symbol's ink (SpaceIconTint).
         picture.contentTintColor = colors.textPrimary
         let fade: SidebarHoverFade? = animated && !squeezed && window != nil && swipeInk == nil && !ReduceMotion.isOn ? .space : nil
         refreshInk(fade: fade)
@@ -3537,7 +3553,7 @@ final class SpaceCellView: NSView, ArcTooltipTarget {
     private func showPicture(_ data: Data?) {
         let target: CGFloat = normalizeSize ? SpaceIconSize.dockTarget(cellWidth: bounds.width > 0 ? bounds.width : SpaceDock.cellWidth) : 16
         let shown = data.map { data in
-            let style = SpaceIconTint.style(isOneColor: SpaceIconImage.isOneColour(data), open: selected)
+            let style = SpaceIconTint.style(SpaceIconImage.colors(of: data), open: selected)
             return style == .twoShades
                 ? ShownPicture(data: data, style: style, inkRGBA: SpaceIconImage.inkRGBA(colors.textPrimary),
                                dark: colors.isDark, normalized: normalizeSize, points: target)

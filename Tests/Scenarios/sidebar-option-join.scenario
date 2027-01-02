@@ -1,0 +1,32 @@
+# Option adds the hovered tab to the right of the current page
+budget rss=950 stalls50=40
+cra://open?url=${PAGE}?n=first
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://open?url=${PAGE}?n=second
+expect-log GET /page.html\?n=second
+cra://debug?selectTab=n=first
+until-log cra://debug?split=solo split solo: panes=none selected=\S*n=first
+cra://debug?hover=TabRowView&rest=1
+cra://debug?flags=524288
+cra://debug?rowCloses=option
+expect-log row closes option: .*n=first xmark .*n=second join "Open in Split View"$
+cra://debug?flags=0
+cra://debug?rowCloses=released
+expect-log row closes released: .*n=second xmark "Archive this tab"$
+cra://debug?flags=524288
+cra://debug?glyphs=TabRowView&press=1
+cra://debug?flags=0
+until-log cra://debug?split=pair split pair: panes=\S*n=first \| \S*n=second selected=\S*n=second
+
+# The sidebar's second row holds the pair, with the new tab above it
+cra://open?url=${PAGE}?n=solo
+expect-log GET /page.html\?n=solo
+until-log cra://debug?hitAt=215,350 hit at 215,350: SplitRowView
+cra://debug?clickAt=215,350&mods=524288
+until-log cra://debug?split=three split three: panes=\S*n=solo \| \S*n=first \| \S*n=second selected=\S*n=second
+
+# A plain click focuses the first pane. Option-click it to leave the other two together.
+cra://debug?clickAt=40,307
+until-log cra://debug?split=focused split focused: panes=.*n=second selected=\S*n=solo
+cra://debug?clickAt=40,307&mods=524288
+until-log cra://debug?todayOrder=separated today order separated: \[\S*n=first \+ \S*n=second\] \| \S*n=solo$

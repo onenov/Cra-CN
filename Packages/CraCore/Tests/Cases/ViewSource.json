@@ -1,0 +1,10 @@
+{"format": 1, "source": "ViewSource.swift", "functions": [
+{"id": "ViewSource.address(for:)", "takes": [["url", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"url":"https"}, "out": null},
+  {"name": "edge 2", "in": {"url":"HTTPS://USER:PW@EXAMPLE.COM:8443/A%20B"}, "out": "view-source:HTTPS://USER:PW@EXAMPLE.COM:8443/A%20B"},
+  {"name": "edge 3", "in": {"url":"file:///Users/me/notes.html"}, "out": "view-source:file:///Users/me/notes.html"},
+  {"name": "edge 4", "in": {"url":"HTTPS://Example.com/"}, "out": "view-source:HTTPS://Example.com/"},
+  {"name": "edge 5", "in": {"url":"file:///Users/me/notes.html.example.com"}, "out": "view-source:file:///Users/me/notes.html.example.com"},
+  {"name": "edge 6", "in": {"url":"http://localhost:3000"}, "out": "view-source:http://localhost:3000"}
+]}
+]}

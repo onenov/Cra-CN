@@ -1,0 +1,35 @@
+{"format": 1, "source": "DialogPlacement.swift", "functions": [
+{"id": "DialogPlacement.centre(_:over:within:)", "takes": [["size", "CGSize"], ["parent", "CGRect"], ["visible", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"parent":{"height":0,"width":801,"x":0,"y":-0.849},"size":{"height":256,"width":3},"visible":{"height":200.01,"width":269.99,"x":1600,"y":0}}, "out": {"height":200.01,"width":3,"x":1600,"y":0}},
+  {"name": "edge 2", "in": {"parent":{"height":4828,"width":799.99,"x":800,"y":1776},"size":{"height":3199,"width":3200},"visible":{"height":28.898,"width":12,"x":92,"y":-1}}, "out": {"height":28.898,"width":12,"x":92,"y":-1}},
+  {"name": "edge 3", "in": {"parent":{"height":2.01,"width":691.99,"x":0.9,"y":1599},"size":{"height":0.5,"width":0.5},"visible":{"height":59,"width":3199.99,"x":0.89,"y":732.156}}, "out": {"height":0.5,"width":0.5,"x":346.645,"y":790.656}},
+  {"name": "edge 4", "in": {"parent":{"height":1,"width":199.99,"x":5760,"y":3601},"size":{"height":255,"width":5760},"visible":{"height":0,"width":20,"x":0,"y":1.99}}, "out": {"height":0,"width":20,"x":0,"y":1.99}},
+  {"name": "edge 5", "in": {"parent":{"height":2,"width":127.5,"x":1000,"y":1439},"size":{"height":1774,"width":1775},"visible":{"height":300,"width":1000,"x":692,"y":254}}, "out": {"height":300,"width":1000,"x":692,"y":254}},
+  {"name": "edge 6", "in": {"parent":{"height":3200,"width":1627,"x":12,"y":0},"size":{"height":1627,"width":0.1},"visible":{"height":799,"width":501,"x":3200.01,"y":32}}, "out": {"height":799,"width":0.1,"x":3200.01,"y":32}},
+  {"name": "from the tests 1", "in": {"parent":{"height":0,"width":0,"x":145,"y":871},"size":{"height":342,"width":270},"visible":{"height":1775,"width":3200,"x":0,"y":0}}, "out": {"height":342,"width":270,"x":10,"y":700}},
+  {"name": "from the tests 2", "in": {"parent":{"height":0,"width":0,"x":145,"y":871},"size":{"height":342,"width":692},"visible":{"height":1775,"width":3200,"x":0,"y":0}}, "out": {"height":342,"width":692,"x":0,"y":700}}
+]},
+{"id": "KeptMiddle.moved(to:)", "takes": [["self", "KeptMiddle"], ["frame", "CGRect"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"frame":{"height":1195,"width":500.01,"x":2,"y":50},"self":{}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"frame":{"height":0.666667,"width":9,"x":0.9,"y":741},"self":{}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"frame":{"height":1.5,"width":2.5,"x":2.5,"y":1.5},"self":{}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"frame":{"height":1000.01,"width":1267.069,"x":699,"y":349.5},"self":{}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"frame":{"height":0,"width":0,"x":0,"y":0},"self":{"middle":null}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "KeptMiddle.opened(at:)", "takes": [["self", "KeptMiddle"], ["frame", "CGRect"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"frame":{"height":1.25,"width":2.5,"x":0.01,"y":146},"self":{}}, "out": {"self":{"changed":{"middle":{"x":1.26,"y":146.625}}}}},
+  {"name": "edge 2", "in": {"frame":{"height":50,"width":12.01,"x":2,"y":10.01},"self":{}}, "out": {"self":{"changed":{"middle":{"x":8.004999999999999,"y":35.01}}}}},
+  {"name": "edge 3", "in": {"frame":{"height":49.99,"width":700,"x":1059,"y":-101},"self":{}}, "out": {"self":{"changed":{"middle":{"x":1409,"y":-76.005}}}}},
+  {"name": "edge 4", "in": {"frame":{"height":700,"width":0,"x":0,"y":-2},"self":{"middle":null}}, "out": {"self":{"changed":{"middle":{"x":0,"y":348}}}}},
+  {"name": "edge 5", "in": {"frame":{"height":500,"width":19,"x":881,"y":32.439},"self":{}}, "out": {"self":{"changed":{"middle":{"x":890.5,"y":282.439}}}}},
+  {"name": "edge 6", "in": {"frame":{"height":199.99,"width":145,"x":1060,"y":5},"self":{}}, "out": {"self":{"changed":{"middle":{"x":1132.5,"y":104.995}}}}},
+  {"name": "from the tests 1", "in": {"frame":{"height":342,"width":270,"x":10,"y":700},"self":{"middle":null}}, "out": {"self":{"changed":{"middle":{"x":145,"y":871}}}}}
+]},
+{"id": "KeptMiddle.resized(to:within:)", "takes": [["self", "KeptMiddle"], ["size", "CGSize"], ["visible", "CGRect"]], "gives": "CGPoint?", "cases": [
+  {"name": "edge 1", "in": {"self":{},"size":{"height":1195,"width":1001},"visible":{"height":3,"width":1195,"x":1195,"y":1000.01}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{},"size":{"height":740,"width":0.5},"visible":{"height":5,"width":257,"x":256,"y":1.5}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"self":{},"size":{"height":2,"width":0.153},"visible":{"height":0.01,"width":0.425,"x":2.01,"y":911}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"self":{},"size":{"height":1.5,"width":500},"visible":{"height":1.49,"width":1.49,"x":870.99,"y":-0.5}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"self":{"middle":null},"size":{"height":342,"width":692},"visible":{"height":1775,"width":3200,"x":0,"y":0}}, "out": {"result":null,"self":{"changed":{}}}}
+]}
+]}

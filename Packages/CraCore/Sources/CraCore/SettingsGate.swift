@@ -6,6 +6,7 @@ import Foundation
 /// should see are off: Max's switches without Apple
 /// Intelligence. A Settings search that finds a hidden row lights the one it hangs on instead.
 public enum SettingsGate: CaseIterable, Sendable {
+    case todayOnlyCards
     case siteIconsOnFolders
     case sidebarGlassButtons
     case roundedCorners
@@ -14,6 +15,7 @@ public enum SettingsGate: CaseIterable, Sendable {
     case peekInEveryTab
     case playerTint, playerArtwork, playerGradient
     case agentScripts, agentRepl, agentHistory, agentApproves, agentLinger, agentGlow, agentShowsWork, agentPill, agentCard, agentMark
+    case autoTidyTabs
     case blockLists, yourLists
 
     /// What a gate reads: the settings, and the one switch that lives outside them (Settings ▸ AI ▸ Agents).
@@ -30,6 +32,7 @@ public enum SettingsGate: CaseIterable, Sendable {
     /// The row's title, as its pane writes it (SettingsIndex has it).
     public var title: String {
         switch self {
+        case .todayOnlyCards: "Cards in Today only"
         case .siteIconsOnFolders: "Site icons on folders"
         case .sidebarGlassButtons: "Liquid Glass sidebar buttons"
         case .roundedCorners: "Rounded corners"
@@ -51,6 +54,7 @@ public enum SettingsGate: CaseIterable, Sendable {
         case .agentPill: "Show the pill only on pages the agent works in"
         case .agentCard: "Agent card in the sidebar"
         case .agentMark: "Mark in the sidebar"
+        case .autoTidyTabs: "Tidy new tabs automatically"
         case .blockLists: "Block lists"
         case .yourLists: "Your lists"
         }
@@ -60,7 +64,7 @@ public enum SettingsGate: CaseIterable, Sendable {
     /// of its own (the address bar's tiles, the agents' switch).
     public var parent: String {
         switch self {
-        case .siteIconsOnFolders: "Open folders on cards"
+        case .todayOnlyCards, .siteIconsOnFolders: "Open folders on cards"
         case .sidebarGlassButtons: "Liquid Glass sidebar controls"
         case .roundedCorners: "Page edges"
         case .toolbarFullURL, .toolbarSuggestions, .toolbarAutoHide: "Address bar"
@@ -69,6 +73,7 @@ public enum SettingsGate: CaseIterable, Sendable {
         case .playerTint, .playerArtwork, .playerGradient: "Sidebar player"
         case .agentScripts, .agentRepl, .agentHistory, .agentApproves, .agentLinger, .agentGlow, .agentShowsWork, .agentPill, .agentCard, .agentMark:
             "What agents may do"
+        case .autoTidyTabs: "Tidy Tabs"
         case .blockLists: "Ad blocker"
         case .yourLists: "Manage lists"
         }
@@ -88,7 +93,7 @@ public enum SettingsGate: CaseIterable, Sendable {
     public func isOpen(_ state: State) -> Bool {
         let s = state.settings
         switch self {
-        case .siteIconsOnFolders: return s.folderCards
+        case .todayOnlyCards, .siteIconsOnFolders: return s.folderCards
         case .sidebarGlassButtons: return s.liquidGlassSidebarControls
         case .roundedCorners: return s.edgeToEdgeContent
         case .toolbarFullURL, .toolbarSuggestions, .toolbarAutoHide: return s.addressBarPlacement == .toolbar
@@ -97,6 +102,7 @@ public enum SettingsGate: CaseIterable, Sendable {
         case .playerTint, .playerArtwork, .playerGradient: return s.sidebarPlayer
         case .agentScripts, .agentRepl, .agentHistory, .agentApproves, .agentLinger, .agentGlow, .agentShowsWork, .agentPill, .agentCard, .agentMark:
             return state.localAgents
+        case .autoTidyTabs: return s.tidyTabs
         case .blockLists: return s.adBlocker == .cra
         case .yourLists: return !s.customFilterAddresses.isEmpty
         }

@@ -25,6 +25,11 @@ extension MainWindowController {
         guard let rt = browsers.runtime(for: id) else { return }
         let reader = ReaderOverlayView(tabID: id, article: article, settings: store.settings.reader)
         reader.onClose = { [weak self] in self?.closeReader(id) }
+        reader.onHistory = { [weak self] step in
+            guard let browser = self?.browsers.runtime(for: id)?.browser else { return }
+            if step < 0 { browser.goBack() } else { browser.goForward() }
+            CraLog.note("mouse button \(step < 0 ? "back" : "forward"): history, from Reader")
+        }
         reader.onLink = { [weak self] url, newTab in self?.followReaderLink(url, newTab: newTab, from: id) }
         reader.onSettings = { [weak self] settings in self?.changeReaderSettings(settings) }
         rt.reader = reader

@@ -1,0 +1,11 @@
+{"format": 1, "source": "ExtensionTabWindow.swift", "functions": [
+{"id": "ExtensionTabWindow.place(offTheRecord:openerWindow:incognitoWindows:)", "takes": [["offTheRecord", "Bool"], ["openerWindow", "(id: UUID, incognito: Bool)?"], ["incognitoWindows", "[UUID]"]], "gives": "ExtensionTabWindow", "cases": [
+  {"name": "from the tests 1", "in": {"incognitoWindows":[],"offTheRecord":true,"openerWindow":null}, "out": "newIncognito"},
+  {"name": "from the tests 2", "in": {"incognitoWindows":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002"],"offTheRecord":true,"openerWindow":{"id":"00000002-0000-4000-8000-000000000002","incognito":true}}, "out": {"incognito":["00000002-0000-4000-8000-000000000002"]}},
+  {"name": "from the tests 3", "in": {"incognitoWindows":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002"],"offTheRecord":false,"openerWindow":{"id":"00000002-0000-4000-8000-000000000002","incognito":true}}, "out": "normal"},
+  {"name": "from the tests 4", "in": {"incognitoWindows":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002"],"offTheRecord":true,"openerWindow":{"id":"00000003-0000-4000-8000-000000000003","incognito":false}}, "out": {"incognito":["00000001-0000-4000-8000-000000000001"]}},
+  {"name": "edge 1", "in": {"incognitoWindows":["00000006-0000-4000-8000-000000000006"],"offTheRecord":true,"openerWindow":{"id":"00000003-0000-4000-8000-000000000003","incognito":false}}, "out": {"incognito":["00000006-0000-4000-8000-000000000006"]}},
+  {"name": "edge 2", "in": {"incognitoWindows":["00000005-0000-4000-8000-000000000005"],"offTheRecord":true,"openerWindow":null}, "out": {"incognito":["00000005-0000-4000-8000-000000000005"]}},
+  {"name": "edge 3", "in": {"incognitoWindows":["00000006-0000-4000-8000-000000000006","00000005-0000-4000-8000-000000000005","00000006-0000-4000-8000-000000000006"],"offTheRecord":true,"openerWindow":{"id":"00000005-0000-4000-8000-000000000005","incognito":false}}, "out": {"incognito":["00000006-0000-4000-8000-000000000006"]}}
+]}
+]}

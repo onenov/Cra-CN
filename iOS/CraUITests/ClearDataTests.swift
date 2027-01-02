@@ -47,4 +47,57 @@ final class ClearDataTests: BrowserTestCase {
         let fill = colour(at: CGPoint(x: clear.minX + 16, y: clear.midY))
         XCTAssertTrue(isGreen(fill), "the Clear button is green under its white label: \(fill)")
     }
+
+    // promise: #3232
+    /// Clear Browsing Data takes a thrown away tab's Browse for Me answer with it, off the disk: the saved page has the
+    /// question in it, and it stayed for good. An answer an earlier version left goes as Cra starts.
+    func testClearingTheHistoryTakesBrowseForMesSavedAnswers() throws {
+        let data = FileManager.default.temporaryDirectory.appendingPathComponent("Cra-\(UUID().uuidString)", isDirectory: true)
+        let answers = data.appendingPathComponent("Browse", isDirectory: true)
+        try FileManager.default.createDirectory(at: answers, withIntermediateDirectories: true)
+        addTeardownBlock { try? FileManager.default.removeItem(at: data) }
+        let left = answers.appendingPathComponent("\(UUID().uuidString).html")
+        try Data("left by an earlier version".utf8).write(to: left)
+        func saved() -> [String] {
+            ((try? FileManager.default.contentsOfDirectory(at: answers, includingPropertiesForKeys: nil)) ?? [])
+                .compactMap { try? String(contentsOf: $0, encoding: .utf8) }
+        }
+        func waitForSaved(_ message: String, _ holds: @escaping ([String]) -> Bool) {
+            let done = expectation(for: NSPredicate { _, _ in holds(saved()) }, evaluatedWith: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [done], timeout: 10), .completed, "\(message): \(saved().map { $0.prefix(60) })")
+        }
+
+        app.launchArguments = ["-CraDataDir", data.path, "-CraFakeModel", "YES", "-CraOpenURL", Self.page("First"), "-CraSearch", "NO"]
+        app.launch()
+        waitForPage("First")
+        waitForSaved("an answer no tab is left for goes at launch") { $0.isEmpty }
+        app.buttons["bar-search"].tap()
+        let field = app.textFields["search-field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.typeText("pizza ovens")
+        let chip = app.buttons["browse-for-me"].firstMatch
+        XCTAssertTrue(chip.waitForExistence(timeout: 5))
+        chip.tap()
+        XCTAssertTrue(app.webViews.staticTexts["About pizza ovens"].waitForExistence(timeout: 15))
+        waitForSaved("the answer is saved for its tab") { $0.count == 1 && $0[0].contains("pizza ovens") }
+
+        app.buttons["bar-tabs"].tap()
+        let card = app.buttons["tab-card-1"]
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        XCTAssertEqual(card.label, "About pizza ovens")
+        card.swipeUp(velocity: .fast)
+        XCTAssertTrue(card.waitForNonExistence(timeout: 5), "the answer's tab is thrown away")
+        XCTAssertEqual(saved().count, 1, "in the Archive, the tab keeps its answer")
+
+        app.buttons["bar-settings"].tap()
+        XCTAssertTrue(app.buttons["setting-global-site-settings"].waitForExistence(timeout: 5))
+        let row = app.buttons["setting-clear-data"]
+        scrollUntilHittable(row)
+        row.tap()
+        let history = app.switches["clear-history"]
+        XCTAssertTrue(history.waitForExistence(timeout: 5))
+        XCTAssertEqual(history.value as? String, "1")
+        app.buttons["clear-confirm"].tap()
+        waitForSaved("clearing the history takes the answer") { $0.isEmpty }
+    }
 }

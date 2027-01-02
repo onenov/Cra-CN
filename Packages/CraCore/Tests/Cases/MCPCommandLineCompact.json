@@ -1,0 +1,36 @@
+{"format": 1, "source": "MCPCommandLineCompact.swift", "functions": [
+{"id": "MCPCommandLineCompact.defaultReadCharLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 8000}
+]},
+{"id": "MCPCommandLineCompact.defaultSnapshotByteLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 9000}
+]},
+{"id": "MCPCommandLineCompact.format(tool:text:argumentsJSON:)", "takes": [["tool", "String"], ["text", "String"], ["argumentsJSON", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"argumentsJSON":"d1","text":"d1","tool":"[server truncated]"}, "out": "d1"},
+  {"name": "edge 2", "in": {"argumentsJSON":"}","text":"[","tool":"tabs_search"}, "out": "["},
+  {"name": "edge 3", "in": {"argumentsJSON":"notes","text":":","tool":"page_read"}, "out": ":"},
+  {"name": "edge 4", "in": {"argumentsJSON":"maxElements","text":"\n","tool":"page_snapshot"}, "out": "\n"},
+  {"name": "edge 5", "in": {"argumentsJSON":"true","text":"2.0","tool":"\nLinks::400}"}, "out": "2.0"},
+  {"name": "edge 6", "in": {"argumentsJSON":"ref","text":":true,","tool":":true,"}, "out": ":true,"},
+  {"name": "from the tests 1", "in": {"argumentsJSON":"{}","text":"[]","tool":"tabs_list"}, "out": "No tabs."},
+  {"name": "from the tests 2", "in": {"argumentsJSON":"{}","text":"{\"tabId\":\"T1\"}","tool":"tab_open"}, "out": "{\"tabId\":\"T1\"}"},
+  {"name": "from the tests 3", "in": {"argumentsJSON":"{}","text":"{\"added\":\"hello\",\"contentTrust\":\"untrusted\"}","tool":"page_read"}, "out": "hello"},
+  {"name": "from the tests 4", "in": {"argumentsJSON":"{}","text":"{\"tabs\":[],\"count\":5,\"returned\":0,\"truncated\":true}","tool":"tabs_search"}, "out": "No tabs.\n[showing 0 of 5 tabs; pass limit=... or --json]"},
+  {"name": "from the tests 5", "in": {"argumentsJSON":"{}","text":"{\"title\":\"Page\",\"url\":\"https://example.com\",\"text\":\"Hello world\"}","tool":"page_read"}, "out": "# Page\nhttps://example.com\n\nHello world"},
+  {"name": "from the tests 6", "in": {"argumentsJSON":"{}","text":"{\"tabs\":[{\"title\":\"Broken\"}],\"count\":5,\"returned\":0,\"truncated\":true}","tool":"tabs_search"}, "out": "No tabs.\n[showing 0 of 5 tabs; pass limit=... or --json]"},
+  {"name": "from the tests 7", "in": {"argumentsJSON":"{}","text":"{\"tabs\":[{\"id\":\"T1\",\"title\":\"Docs\"}],\"count\":true,\"returned\":true,\"truncated\":true}","tool":"tabs_search"}, "out": "[Default]\nT1 Docs\n[showing 1 of 1 tabs; pass limit=... or --json]"},
+  {"name": "from the tests 8", "in": {"argumentsJSON":"{}","text":"[{\"id\":\"T1\",\"title\":\"Home\",\"url\":\"https://example.com\",\"space\":\"Main\",\"active\":true}]","tool":"tabs_list"}, "out": "[Main]\nT1 [active] Home | https://example.com"},
+  {"name": "word \"", "in": {"argumentsJSON":"{}","text":"{\"\"\":\"T1\"}","tool":"tab_open"}, "out": "{\"\"\":\"T1\"}"},
+  {"name": "word \r", "in": {"argumentsJSON":"{}","text":"{\"tabs\":[],\"\r\":5,\"returned\":0,\"truncated\":true}","tool":"tabs_search"}, "out": "{\"tabs\":[],\"\r\":5,\"returned\":0,\"truncated\":true}"},
+  {"name": "word \r\n", "in": {"argumentsJSON":"{}","text":"{\"tabs\":[],\"\r\n\":5,\"returned\":0,\"truncated\":true}","tool":"tabs_search"}, "out": "{\"tabs\":[],\"\r\n\":5,\"returned\":0,\"truncated\":true}"},
+  {"name": "word url", "in": {"argumentsJSON":"{}","text":"{\"title\":\"Page\",\"url\":\"https://example.com\",\"url\":\"Hello world\"}","tool":"page_read"}, "out": "{\"title\":\"Page\",\"url\":\"https://example.com\",\"url\":\"Hello world\"}"}
+]},
+{"id": "MCPCommandLineCompact.isEnabled(environment:)", "takes": [["environment", "[String: String]"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"environment":{}}, "out": false},
+  {"name": "edge 2", "in": {"environment":{"CRA_COMPACT":"previous","added":"a/b/c.txt","yesurl":"true"}}, "out": false},
+  {"name": "edge 3", "in": {"environment":{"yes":"true"}}, "out": false},
+  {"name": "edge 4", "in": {"environment":{",B;C":"true","A,B;C":"- true"}}, "out": false},
+  {"name": "edge 5", "in": {"environment":{"CRA_COMPACT":"true"}}, "out": true},
+  {"name": "from the tests 1", "in": {"environment":{"CRA_COMPACT":"1"}}, "out": true}
+]}
+]}

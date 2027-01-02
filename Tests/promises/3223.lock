@@ -1,0 +1,5 @@
+#3223  Packages/CraCore/Tests/CraCoreTests/MCPLocatorTests.swift::aPressIsNeverRepeated  b4b5083a384d
+#3223  Packages/CraCore/Tests/CraCoreTests/MCPLocatorTests.swift::oneMatchGivesItsRefAndTwoGiveNone  034f2098eed6
+#3223  Packages/CraCore/Tests/CraCoreTests/MCPLocatorTests.swift::partOfTheNameInAnyCaseUnlessExact  5ac3bbaafa59
+#3223  Packages/CraCore/Tests/CraCoreTests/MCPLocatorTests.swift::theToolsTakeALocatorAsTheirOneTarget  7b589136c260
+#3223  Tests/MCPInputTests.swift::checkASwappedTargetIsLookedForAgain  251a035ba09b

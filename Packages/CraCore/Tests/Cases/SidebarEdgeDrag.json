@@ -1,0 +1,29 @@
+{"format": 1, "source": "SidebarEdgeDrag.swift", "functions": [
+{"id": "SidebarEdgeDrag.delay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "SidebarEdgeDrag.direction(at:sidebar:)", "takes": [["point", "CGPoint"], ["sidebar", "CGRect"]], "gives": "SidebarEdgeDrag.Direction?", "cases": [
+  {"name": "from the tests 1", "in": {"point":{"x":259,"y":300},"sidebar":{"height":0,"width":0,"x":0,"y":0}}, "out": null},
+  {"name": "from the tests 2", "in": {"point":{"x":2,"y":300},"sidebar":{"height":620,"width":260,"x":0,"y":80}}, "out": "previous"},
+  {"name": "from the tests 3", "in": {"point":{"x":259,"y":300},"sidebar":{"height":620,"width":260,"x":0,"y":80}}, "out": "next"},
+  {"name": "edge 1", "in": {"point":{"x":0.9,"y":130},"sidebar":{"height":3599,"width":0.9,"x":-0.9,"y":0.9}}, "out": "next"},
+  {"name": "edge 2", "in": {"point":{"x":0,"y":-1},"sidebar":{"height":96.979,"width":736,"x":3.507,"y":140}}, "out": null},
+  {"name": "edge 3", "in": {"point":{"x":129,"y":10001},"sidebar":{"height":735,"width":63.99,"x":129,"y":370}}, "out": null},
+  {"name": "edge 4", "in": {"point":{"x":129.99,"y":128.99},"sidebar":{"height":0.01,"width":0.99,"x":0,"y":148.013}}, "out": null},
+  {"name": "from the tests 4", "in": {"point":{"x":130,"y":300},"sidebar":{"height":620,"width":260,"x":0,"y":80}}, "out": null}
+]},
+{"id": "SidebarEdgeDrag.inner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "SidebarEdgeDrag.outer", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "SidebarEdgeDrag.target(from:count:_:)", "takes": [["index", "Int"], ["count", "Int"], ["direction", "SidebarEdgeDrag.Direction"]], "gives": "Int?", "cases": [
+  {"name": "from the tests 1", "in": {"count":1,"direction":"next","index":0}, "out": null},
+  {"name": "from the tests 2", "in": {"count":3,"direction":"next","index":0}, "out": 1},
+  {"name": "from the tests 3", "in": {"count":3,"direction":"previous","index":0}, "out": null},
+  {"name": "edge 1", "in": {"count":2,"direction":"previous","index":1}, "out": 0},
+  {"name": "edge 2", "in": {"count":20,"direction":"previous","index":3}, "out": 2},
+  {"name": "edge 3", "in": {"count":100,"direction":"next","index":30}, "out": 31}
+]}
+]}

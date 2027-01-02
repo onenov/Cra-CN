@@ -1,0 +1,12 @@
+{"format": 1, "source": "StageManagerPlacement.swift", "functions": [
+{"id": "StageManagerPlacement.frameToKeep(asked:got:wasOnScreen:comesBack:fullScreen:stageManagerOn:)", "takes": [["asked", "CGRect"], ["got", "CGRect"], ["wasOnScreen", "Bool"], ["comesBack", "Bool"], ["fullScreen", "Bool"], ["stageManagerOn", "Bool"]], "gives": "CGRect?", "cases": [
+  {"name": "edge 1", "in": {"asked":{"height":100.91,"width":1,"x":-0.01,"y":0},"comesBack":true,"fullScreen":false,"got":{"height":7.01,"width":222.744,"x":1,"y":0},"stageManagerOn":true,"wasOnScreen":true}, "out": null},
+  {"name": "edge 2", "in": {"asked":{"height":918,"width":0.5,"x":1.333333,"y":701},"comesBack":true,"fullScreen":false,"got":{"height":700,"width":1.5,"x":218,"y":20},"stageManagerOn":true,"wasOnScreen":false}, "out": {"height":918,"width":0.5,"x":1.333333,"y":701}},
+  {"name": "edge 3", "in": {"asked":{"height":218,"width":99,"x":1700,"y":218},"comesBack":true,"fullScreen":true,"got":{"height":219,"width":1510,"x":1,"y":504},"stageManagerOn":true,"wasOnScreen":false}, "out": null},
+  {"name": "edge 4", "in": {"asked":{"height":1000,"width":2,"x":0.98,"y":0.98},"comesBack":true,"fullScreen":true,"got":{"height":60,"width":41,"x":1008,"y":-1},"stageManagerOn":false,"wasOnScreen":false}, "out": null},
+  {"name": "edge 5", "in": {"asked":{"height":1511,"width":699,"x":12,"y":1510},"comesBack":true,"fullScreen":true,"got":{"height":755,"width":0,"x":700.01,"y":218},"stageManagerOn":false,"wasOnScreen":false}, "out": null},
+  {"name": "edge 6", "in": {"asked":{"height":0.9,"width":218,"x":0,"y":1441},"comesBack":true,"fullScreen":false,"got":{"height":1168.331,"width":1278.844,"x":1007,"y":32},"stageManagerOn":true,"wasOnScreen":false}, "out": {"height":0.9,"width":218,"x":0,"y":1441}},
+  {"name": "edge 7", "in": {"asked":{"height":5,"width":1039.99,"x":0.89,"y":999.99},"comesBack":false,"fullScreen":false,"got":{"height":0.89,"width":39,"x":1e-06,"y":-0.11},"stageManagerOn":true,"wasOnScreen":true}, "out": null},
+  {"name": "edge 8", "in": {"asked":{"height":98.99,"width":1,"x":-1234.5,"y":-1234.5},"comesBack":false,"fullScreen":false,"got":{"height":32.01,"width":0.1,"x":0.1,"y":1.01},"stageManagerOn":true,"wasOnScreen":true}, "out": null}
+]}
+]}

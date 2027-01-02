@@ -1,0 +1,23 @@
+{"format": 1, "source": "CrxPackage.swift", "functions": [
+{"id": "CrxPackage.check(header:)", "takes": [["header", "[UInt8]"]], "gives": "CrxPackage.Check", "cases": [
+  {"name": "edge 1", "in": {"header":[12]}, "out": "notAPackage"},
+  {"name": "edge 2", "in": {"header":[1,6]}, "out": "notAPackage"},
+  {"name": "edge 3", "in": {"header":[99,114,115]}, "out": "notAPackage"},
+  {"name": "from the tests 1", "in": {"header":[67,114,50,52,2,0,0,0,69,2,0,0]}, "out": {"olderFormat":{"version":2}}},
+  {"name": "from the tests 2", "in": {"header":[67,114,50,52,3,0,0,0,69,2,0,0]}, "out": "crx3"}
+]},
+{"id": "CrxPackage.developerModeBack", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "if (window.craModeWasOff) chrome.developerPrivate.updateProfileConfiguration({inDeveloperMode: false}); delete window.craModeWasOff"}
+]},
+{"id": "CrxPackage.developerModeOn", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "chrome.developerPrivate.getProfileConfiguration().then(p => { window.craModeWasOff ??= !p.inDeveloperMode; if (!p.inDeveloperMode) chrome.developerPrivate.updateProfileConfiguration({inDeveloperMode: true}); })"}
+]},
+{"id": "CrxPackage.message(_:)", "takes": [["check", "CrxPackage.Check"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"check":{"olderFormat":{"version":3600}}}, "out": "This .crx is in an older format (version 3600) that Chrome no longer installs. Get a current build of the extension."},
+  {"name": "edge 2", "in": {"check":"crx3"}, "out": null},
+  {"name": "edge 3", "in": {"check":"notAPackage"}, "out": "That file isn't a Chrome extension package (.crx)."},
+  {"name": "edge 4", "in": {"check":{"olderFormat":{"version":2}}}, "out": "This .crx is in an older format (version 2) that Chrome no longer installs. Get a current build of the extension."},
+  {"name": "edge 5", "in": {"check":{"olderFormat":{"version":800}}}, "out": "This .crx is in an older format (version 800) that Chrome no longer installs. Get a current build of the extension."},
+  {"name": "edge 6", "in": {"check":{"olderFormat":{"version":57}}}, "out": "This .crx is in an older format (version 57) that Chrome no longer installs. Get a current build of the extension."}
+]}
+]}

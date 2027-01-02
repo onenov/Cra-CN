@@ -1,0 +1,108 @@
+{"format": 1, "source": "DialogActions.swift", "functions": [
+{"id": "DialogAction.cancel", "takes": [], "gives": "DialogAction", "cases": [
+  {"name": "value", "out": {"role":"cancel","title":"Cancel"}}
+]},
+{"id": "DialogActions.cancelIndex", "takes": [["self", "DialogActions"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"self":{"buttons":[{"role":"primary","title":"Save"},{"role":"cancel","title":"No"},{"role":"secondary","title":"Never on this site"}],"needsClick":true}}, "out": 1},
+  {"name": "edge 2", "in": {"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"primary","title":""},{"role":"cancel","title":"No"},{"role":"primary","title":"Save"}],"needsClick":true}}, "out": 2},
+  {"name": "edge 3", "in": {"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"secondary","title":"Cancel"}],"needsClick":false}}, "out": null},
+  {"name": "edge 4", "in": {"self":{"buttons":[{"role":"cancel","title":"↩"}],"needsClick":true}}, "out": 0},
+  {"name": "edge 5", "in": {"self":{"buttons":[{"role":"primary","title":"↩"}],"needsClick":true}}, "out": 0},
+  {"name": "edge 6", "in": {"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"primary","title":"Save"}],"needsClick":false}}, "out": null},
+  {"name": "edge 7", "in": {"self":{"buttons":[{"role":"primary","title":""},{"role":"cancel","title":""},{"role":"cancel","title":"Quit"},{"role":"secondary","title":"A dialog needs at least one buttonYes"}],"needsClick":false}}, "out": 1},
+  {"name": "edge 8", "in": {"self":{"buttons":[{"role":"primary","title":"#FFF"},{"role":"secondary","title":"ESC"},{"role":"destructive","title":"Cancel"}],"needsClick":false}}, "out": null}
+]},
+{"id": "DialogActions.defaultIndex", "takes": [["self", "DialogActions"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"self":{"buttons":[{"role":"secondary","title":"0"},{"role":"primary","title":"Rename"}],"needsClick":false}}, "out": 1},
+  {"name": "edge 2", "in": {"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": 0},
+  {"name": "edge 3", "in": {"self":{"buttons":[{"role":"primary","title":"Save"},{"role":"primary","title":"1"}],"needsClick":false}}, "out": 0},
+  {"name": "edge 4", "in": {"self":{"buttons":[{"role":"destructive","title":"Never on this site"}],"needsClick":true}}, "out": 0},
+  {"name": "edge 5", "in": {"self":{"buttons":[{"role":"primary","title":"Dlete Folder"},{"role":"secondary","title":"Never on this site"},{"role":"secondary","title":"No"}],"needsClick":true}}, "out": 0},
+  {"name": "edge 6", "in": {"self":{"buttons":[{"role":"secondary","title":"Never on this site"},{"role":"destructive","title":"Cancel"},{"role":"destructive","title":"\n\t"}],"needsClick":true}}, "out": 1},
+  {"name": "edge 7", "in": {"self":{"buttons":[{"role":"cancel","title":"No"},{"role":"secondary","title":"Never on this site"},{"role":"cancel","title":"Never on this site"}],"needsClick":false}}, "out": null},
+  {"name": "edge 8", "in": {"self":{"buttons":[{"role":"cancel","title":"Force Quit"},{"role":"cancel","title":"Force Quit"},{"role":"secondary","title":"QUIT, AND DON’T ASK AGAIN"},{"role":"cancel","title":"Try Again"},{"role":"primary","title":"Rename"},{"role":"primary","title":"https://github.com/crabrowser/cra/issues/2427"}],"needsClick":false}}, "out": 4}
+]},
+{"id": "DialogActions.displayOrder", "takes": [["self", "DialogActions"]], "gives": "[Int]", "cases": [
+  {"name": "edge 1", "in": {"self":{"buttons":[{"role":"cancel","title":"Don’t Allow"},{"role":"primary","title":"Save"},{"role":"cancel","title":"No"},{"role":"secondary","title":"Never on this site"}],"needsClick":false}}, "out": [3,2,0,1]},
+  {"name": "edge 2", "in": {"self":{"buttons":[{"role":"cancel","title":"OK"},{"role":"secondary","title":"Never on this site"},{"role":"primary","title":"https://github.com/crabrowser/cra/issues/2427"}],"needsClick":false}}, "out": [1,0,2]},
+  {"name": "edge 3", "in": {"self":{"buttons":[{"role":"cancel","title":"No"},{"role":"secondary","title":"Othe"},{"role":"cancel","title":"No"}],"needsClick":true}}, "out": [2,1,0]},
+  {"name": "edge 4", "in": {"self":{"buttons":[{"role":"cancel","title":"Other"}],"needsClick":true}}, "out": [0]},
+  {"name": "edge 5", "in": {"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": [1,0]},
+  {"name": "edge 6", "in": {"self":{"buttons":[{"role":"cancel","title":"No"},{"role":"cancel","title":" ESC "},{"role":"primary","title":" ESC "},{"role":"cancel","title":"Don’t Allow"},{"role":"secondary","title":"null"},{"role":"primary","title":"Save"},{"role":"primary","title":"Force QuitESC"},{"role":"primary","title":"Rename"}],"needsClick":true}}, "out": [7,6,5,4,3,1,0,2]},
+  {"name": "edge 7", "in": {"self":{"buttons":[{"role":"cancel","title":"æøå É 日本語"},{"role":"primary","title":"Save"},{"role":"destructive","title":"Other"},{"role":"primary","title":"Cancel"}],"needsClick":false}}, "out": [3,2,0,1]},
+  {"name": "edge 8", "in": {"self":{"buttons":[{"role":"destructive","title":"Quit, and don’t ask againDelete Folder"},{"role":"secondary","title":"SC"},{"role":"secondary","title":""}],"needsClick":true}}, "out": [2,1,0]},
+  {"name": "edge 9", "in": {"self":{"buttons":[{"role":"destructive","title":"Save"},{"role":"secondary","title":"Nohttps://github.com/crabrowser/cra/issues/2427"},{"role":"secondary","title":"Never on this site"},{"role":"destructive","title":"Save"},{"role":"secondary","title":"Nohttps://github.com/crabrowser/cra/issues/2427"},{"role":"secondary","title":"Cancel"}],"needsClick":false}}, "out": [5,4,3,2,1,0]}
+]},
+{"id": "DialogActions.isEnabled(at:input:requiresInput:held:)", "takes": [["self", "DialogActions"], ["index", "Int"], ["input", "String?"], ["requiresInput", "Bool"], ["held", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"held":false,"index":0,"input":" ","requiresInput":true,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": false},
+  {"name": "edge 1", "in": {"held":false,"index":1,"input":" Work  ESC","requiresInput":true,"self":{"buttons":[{"role":"cancel","title":"TEST"},{"role":"primary","title":"Work"}],"needsClick":false}}, "out": true},
+  {"name": "edge 2", "in": {"held":true,"index":36,"input":null,"requiresInput":true,"self":{"buttons":[{"role":"cancel","title":" TEST "},{"role":"secondary","title":""}],"needsClick":true}}, "out": true},
+  {"name": "edge 3", "in": {"held":true,"index":38,"input":"↩ ","requiresInput":false,"self":{"buttons":[{"role":"cancel","title":"↩"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": true},
+  {"name": "edge 4", "in": {"held":false,"index":255,"input":"chrome://settings","requiresInput":false,"self":{"buttons":[{"role":"primary","title":"Rename.Allow"},{"role":"destructive","title":"1"},{"role":"destructive","title":""},{"role":"primary","title":"Rename"},{"role":"primary","title":"RENAME"},{"role":"primary","title":"Save"}],"needsClick":true}}, "out": true},
+  {"name": "edge 5", "in": {"held":false,"index":38,"input":" Block.ESC ","requiresInput":true,"self":{"buttons":[{"role":"cancel","title":"Block.ESC"},{"role":"secondary","title":"Block.ESC"},{"role":"cancel","title":"Cancel"},{"role":"secondary","title":"Add extension"}],"needsClick":false}}, "out": true},
+  {"name": "edge 6", "in": {"held":false,"index":26,"input":"Rename","requiresInput":true,"self":{"buttons":[{"role":"primary","title":"TEST/"},{"role":"cancel","title":" Allow "},{"role":"secondary","title":"Never on this site"},{"role":"cancel","title":"No"},{"role":"cancel","title":"Add Extension"},{"role":"primary","title":"ADD EXTENSION"}],"needsClick":false}}, "out": true},
+  {"name": "edge 7", "in": {"held":true,"index":38,"input":" Block.ESC ","requiresInput":true,"self":{"buttons":[{"role":"primary","title":"Save"}],"needsClick":false}}, "out": true},
+  {"name": "from the tests 2", "in": {"held":false,"index":1,"input":"","requiresInput":true,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": true},
+  {"name": "from the tests 3", "in": {"held":false,"index":0,"input":"","requiresInput":false,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": true},
+  {"name": "from the tests 4", "in": {"held":false,"index":0,"input":null,"requiresInput":true,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": false},
+  {"name": "from the tests 5", "in": {"held":false,"index":1,"input":null,"requiresInput":true,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": true},
+  {"name": "from the tests 6", "in": {"held":false,"index":0,"input":null,"requiresInput":false,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": true},
+  {"name": "from the tests 7", "in": {"held":true,"index":0,"input":"Work","requiresInput":true,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": false},
+  {"name": "from the tests 8", "in": {"held":false,"index":0,"input":"Work","requiresInput":true,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": true},
+  {"name": "from the tests 9", "in": {"held":true,"index":0,"input":null,"requiresInput":false,"self":{"buttons":[{"role":"primary","title":"Add Extension"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": false}
+]},
+{"id": "DialogActions.key(at:)", "takes": [["self", "DialogActions"], ["index", "Int"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"index":0,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": "↩"},
+  {"name": "from the tests 2", "in": {"index":0,"self":{"buttons":[{"role":"primary","title":"Save"},{"role":"cancel","title":"No"},{"role":"secondary","title":"Never on this site"}],"needsClick":false}}, "out": "↩"},
+  {"name": "from the tests 3", "in": {"index":1,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": "ESC"},
+  {"name": "edge 1", "in": {"index":53,"self":{"buttons":[{"role":"cancel","title":"Cancel"},{"role":"primary","title":"Rename"}],"needsClick":false}}, "out": ""},
+  {"name": "edge 2", "in": {"index":1,"self":{"buttons":[{"role":"secondary","title":"Never on this site"},{"role":"primary","title":"Save"},{"role":"cancel","title":"No"},{"role":"secondary","title":"Never on this site"}],"needsClick":false}}, "out": "↩"},
+  {"name": "edge 3", "in": {"index":0,"self":{"buttons":[{"role":"secondary","title":"Cancel"}],"needsClick":false}}, "out": "ESC"},
+  {"name": "edge 4", "in": {"index":401,"self":{"buttons":[{"role":"cancel","title":"Cancel"},{"role":"destructive","title":"Other"},{"role":"primary","title":"Save"},{"role":"cancel","title":""}],"needsClick":false}}, "out": ""},
+  {"name": "edge 5", "in": {"index":0,"self":{"buttons":[{"role":"cancel","title":"CMD+SHIFT+T"},{"role":"secondary","title":"Never on this site"},{"role":"primary","title":"{\"a\":1}"},{"role":"primary","title":""}],"needsClick":true}}, "out": "ESC"},
+  {"name": "edge 6", "in": {"index":2,"self":{"buttons":[{"role":"secondary","title":"Rename"},{"role":"cancel","title":"Rename"},{"role":"secondary","title":"Rename “TEST”.OK"}],"needsClick":true}}, "out": ""},
+  {"name": "from the tests 4", "in": {"index":0,"self":{"buttons":[{"role":"primary","title":"Allow"},{"role":"cancel","title":"Don’t Allow"}],"needsClick":true}}, "out": ""},
+  {"name": "from the tests 5", "in": {"index":0,"self":{"buttons":[{"role":"destructive","title":"Delete Folder"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": "↩"},
+  {"name": "from the tests 6", "in": {"index":1,"self":{"buttons":[{"role":"destructive","title":"Delete Folder"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": "ESC"},
+  {"name": "from the tests 7", "in": {"index":1,"self":{"buttons":[{"role":"primary","title":"Save"},{"role":"cancel","title":"No"},{"role":"secondary","title":"Never on this site"}],"needsClick":false}}, "out": "ESC"},
+  {"name": "from the tests 8", "in": {"index":1,"self":{"buttons":[{"role":"primary","title":"Try Again"},{"role":"destructive","title":"Force Quit"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": ""},
+  {"name": "from the tests 9", "in": {"index":2,"self":{"buttons":[{"role":"primary","title":"Quit"},{"role":"cancel","title":"Cancel"},{"role":"secondary","title":"Quit, and don’t ask again"}],"needsClick":false}}, "out": ""}
+]},
+{"id": "DialogActions.keyOutcome(keyCode:modifiers:hasMarkedText:)", "takes": [["self", "DialogActions"], ["keyCode", "UInt16"], ["modifiers", "UInt"], ["hasMarkedText", "Bool"]], "gives": "DialogActions.KeyOutcome?", "cases": [
+  {"name": "edge 1", "in": {"hasMarkedText":false,"keyCode":1,"modifiers":17,"self":{"buttons":[{"role":"destructive","title":"Ot"},{"role":"cancel","title":"No"},{"role":"primary","title":"Rename"},{"role":"secondary","title":"Ot"}],"needsClick":false}}, "out": null},
+  {"name": "edge 2", "in": {"hasMarkedText":false,"keyCode":11,"modifiers":36,"self":{"buttons":[{"role":"cancel","title":"Cancel"},{"role":"primary","title":""},{"role":"cancel","title":"Cancel"},{"role":"cancel","title":"Rename 007"},{"role":"cancel","title":"Cancel"},{"role":"secondary","title":"Never on this site"}],"needsClick":false}}, "out": null},
+  {"name": "edge 3", "in": {"hasMarkedText":false,"keyCode":2,"modifiers":2,"self":{"buttons":[{"role":"primary","title":"Save"},{"role":"primary","title":"Cancel"},{"role":"cancel","title":"HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/2427"},{"role":"cancel","title":"Never on this site"},{"role":"secondary","title":"Rename"},{"role":"cancel","title":"ESC"}],"needsClick":false}}, "out": null},
+  {"name": "edge 4", "in": {"hasMarkedText":false,"keyCode":1,"modifiers":0,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": null},
+  {"name": "edge 5", "in": {"hasMarkedText":true,"keyCode":15,"modifiers":15,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": null},
+  {"name": "edge 6", "in": {"hasMarkedText":true,"keyCode":117,"modifiers":75,"self":{"buttons":[{"role":"cancel","title":"A dialog needs at least one button"},{"role":"cancel","title":"A dialog needs at least one button"}],"needsClick":false}}, "out": null},
+  {"name": "edge 7", "in": {"hasMarkedText":false,"keyCode":36,"modifiers":38,"self":{"buttons":[{"role":"primary","title":"Save"},{"role":"cancel","title":"No"},{"role":"secondary","title":"Never on this site"}],"needsClick":false}}, "out": {"press":[0]}},
+  {"name": "edge 8", "in": {"hasMarkedText":false,"keyCode":76,"modifiers":1440,"self":{"buttons":[{"role":"cancel","title":"Cancel"},{"role":"primary","title":""},{"role":"cancel","title":"Cancel"},{"role":"cancel","title":"Rename 007"},{"role":"cancel","title":"Cancel"},{"role":"secondary","title":"Never on this site"}],"needsClick":false}}, "out": {"press":[1]}},
+  {"name": "edge 9", "in": {"hasMarkedText":false,"keyCode":53,"modifiers":52,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": {"press":[1]}},
+  {"name": "edge 10", "in": {"hasMarkedText":false,"keyCode":53,"modifiers":3,"self":{"buttons":[{"role":"destructive","title":"Ot"},{"role":"secondary","title":"Ot"},{"role":"primary","title":"Rename"},{"role":"cancel","title":"No"}],"needsClick":true}}, "out": {"press":[3]}},
+  {"name": "from the tests 1", "in": {"hasMarkedText":false,"keyCode":53,"modifiers":0,"self":{"buttons":[{"role":"primary","title":"Yes"},{"role":"secondary","title":"No"}],"needsClick":false}}, "out": "swallow"},
+  {"name": "from the tests 2", "in": {"hasMarkedText":false,"keyCode":36,"modifiers":0,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": {"press":[0]}},
+  {"name": "from the tests 3", "in": {"hasMarkedText":false,"keyCode":36,"modifiers":0,"self":{"buttons":[{"role":"secondary","title":"Other"},{"role":"cancel","title":"Close"}],"needsClick":false}}, "out": "swallow"},
+  {"name": "from the tests 4", "in": {"hasMarkedText":false,"keyCode":36,"modifiers":0,"self":{"buttons":[{"role":"primary","title":"Allow"},{"role":"cancel","title":"Don’t Allow"}],"needsClick":true}}, "out": "swallow"},
+  {"name": "from the tests 5", "in": {"hasMarkedText":false,"keyCode":36,"modifiers":131072,"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": null}
+]},
+{"id": "DialogActions.leadingOrder", "takes": [["self", "DialogActions"]], "gives": "[Int]", "cases": [
+  {"name": "edge 1", "in": {"self":{"buttons":[{"role":"destructive","title":"Save"},{"role":"secondary","title":"Never on this site"}],"needsClick":false}}, "out": [1]},
+  {"name": "edge 2", "in": {"self":{"buttons":[{"role":"primary","title":"Save"},{"role":"primary","title":"Rename"},{"role":"cancel","title":"No"},{"role":"secondary","title":"Never on this site"}],"needsClick":false}}, "out": [3]},
+  {"name": "edge 3", "in": {"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}],"needsClick":false}}, "out": []},
+  {"name": "edge 4", "in": {"self":{"buttons":[{"role":"cancel","title":"https://github.com/crabrowser/cra/issues/2427"}],"needsClick":true}}, "out": []},
+  {"name": "edge 5", "in": {"self":{"buttons":[{"role":"primary","title":"OK"},{"role":"cancel","title":"Cancel"},{"role":"cancel","title":"No"},{"role":"destructive","title":"No"},{"role":"cancel","title":"No"},{"role":"secondary","title":"Save"}],"needsClick":false}}, "out": [5]},
+  {"name": "edge 6", "in": {"self":{"buttons":[{"role":"primary","title":"Save"},{"role":"primary","title":"Quit, and don’t ask againhttps://user:pw@example.com:8443/a%20b"},{"role":"destructive","title":"Rename"},{"role":"destructive","title":"Rename"},{"role":"primary","title":"Save"},{"role":"cancel","title":"No"},{"role":"secondary","title":"↩"},{"role":"secondary","title":"↩"}],"needsClick":false}}, "out": [7,6]},
+  {"name": "edge 7", "in": {"self":{"buttons":[{"role":"secondary","title":"<b class=\"x\">&amp;</b>"},{"role":"cancel","title":"Cancel"},{"role":"secondary","title":"↩"},{"role":"cancel","title":"↩"}],"needsClick":true}}, "out": [2,0]},
+  {"name": "edge 8", "in": {"self":{"buttons":[{"role":"secondary","title":"Never on this site"},{"role":"cancel","title":"No"},{"role":"secondary","title":"Never on this site"},{"role":"secondary","title":"Cancel"},{"role":"primary","title":"ESC"},{"role":"cancel","title":"No"}],"needsClick":false}}, "out": [3,2,0]}
+]},
+{"id": "DialogActions.trailingOrder", "takes": [["self", "DialogActions"]], "gives": "[Int]", "cases": [
+  {"name": "edge 1", "in": {"self":{"buttons":[{"role":"cancel","title":"No"},{"role":"cancel","title":"No"},{"role":"destructive","title":"   "}],"needsClick":false}}, "out": [1,0,2]},
+  {"name": "edge 2", "in": {"self":{"buttons":[{"role":"primary","title":"Save"},{"role":"cancel","title":"No"},{"role":"secondary","title":"Never on this site"}],"needsClick":false}}, "out": [1,0]},
+  {"name": "edge 3", "in": {"self":{"buttons":[{"role":"primary","title":"Save"}],"needsClick":true}}, "out": [0]},
+  {"name": "edge 4", "in": {"self":{"buttons":[{"role":"primary","title":"Save"},{"role":"destructive","title":"{\"a"}],"needsClick":false}}, "out": [1,0]},
+  {"name": "edge 5", "in": {"self":{"buttons":[{"role":"secondary","title":"ESC"},{"role":"destructive","title":"Quit, and don’t ask again"},{"role":"primary","title":"↩"},{"role":"secondary","title":"#ff8800"},{"role":"primary","title":"Save"},{"role":"primary","title":"Save"},{"role":"primary","title":"Rename"},{"role":"secondary","title":""}],"needsClick":true}}, "out": [6,5,4,2,1]},
+  {"name": "edge 6", "in": {"self":{"buttons":[{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"},{"role":"cancel","title":"Other"},{"role":"primary","title":"Cancel"}],"needsClick":false}}, "out": [3,2,1,0]},
+  {"name": "edge 7", "in": {"self":{"buttons":[{"role":"secondary","title":"Save"},{"role":"cancel","title":"No"},{"role":"secondary","title":"Never on this site"}],"needsClick":false}}, "out": [1]},
+  {"name": "edge 8", "in": {"self":{"buttons":[{"role":"destructive","title":"Cancel"},{"role":"secondary","title":"Never on this site"},{"role":"primary","title":"Never on this site"}],"needsClick":false}}, "out": [2,0]}
+]}
+]}

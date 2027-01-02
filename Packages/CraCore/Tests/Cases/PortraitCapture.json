@@ -1,0 +1,179 @@
+{"format": 1, "source": "PortraitCapture.swift", "functions": [
+{"id": "PortraitCapture.Choices.backgroundKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "portraitCaptureBackground"}
+]},
+{"id": "PortraitCapture.Choices.colorPositionKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "portraitCaptureColorPercentage"}
+]},
+{"id": "PortraitCapture.Choices.hidesWatermarkKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "portraitCaptureHidesWatermark"}
+]},
+{"id": "PortraitCapture.Choices.stored", "takes": [["self", "PortraitCapture.Choices"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"self":{"background":"website","colorPosition":0.25,"hidesWatermark":false}}, "out": {"portraitCaptureBackground":0,"portraitCaptureColorPercentage":0.25,"portraitCaptureHidesWatermark":false}},
+  {"name": "edge 2", "in": {"self":{"background":"color","colorPosition":2,"hidesWatermark":true}}, "out": {"portraitCaptureBackground":1,"portraitCaptureColorPercentage":1,"portraitCaptureHidesWatermark":true}},
+  {"name": "edge 3", "in": {"self":{"background":"color","colorPosition":-0.5,"hidesWatermark":true}}, "out": {"portraitCaptureBackground":1,"portraitCaptureColorPercentage":0,"portraitCaptureHidesWatermark":true}},
+  {"name": "edge 4", "in": {"self":{"background":"wallpaper","colorPosition":-0.666667,"hidesWatermark":true}}, "out": {"portraitCaptureBackground":2,"portraitCaptureColorPercentage":0,"portraitCaptureHidesWatermark":true}},
+  {"name": "edge 5", "in": {"self":{"background":"color","colorPosition":251,"hidesWatermark":false}}, "out": {"portraitCaptureBackground":1,"portraitCaptureColorPercentage":1,"portraitCaptureHidesWatermark":false}},
+  {"name": "edge 6", "in": {"self":{"background":"website","colorPosition":215,"hidesWatermark":false}}, "out": {"portraitCaptureBackground":0,"portraitCaptureColorPercentage":1,"portraitCaptureHidesWatermark":false}}
+]},
+{"id": "PortraitCapture.Popover.button", "takes": [], "gives": "CGRect", "cases": [
+  {"name": "value", "out": {"height":32,"width":240,"x":10,"y":10}}
+]},
+{"id": "PortraitCapture.Popover.choiceMidY", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 198}
+]},
+{"id": "PortraitCapture.Popover.dot", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 17}
+]},
+{"id": "PortraitCapture.Popover.knob", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "PortraitCapture.Popover.knobCenterX(for:)", "takes": [["position", "Double"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"position":0.5}, "out": 130},
+  {"name": "edge 1", "in": {"position":1}, "out": 213},
+  {"name": "edge 2", "in": {"position":0.001}, "out": 47.166},
+  {"name": "edge 3", "in": {"position":0}, "out": 47},
+  {"name": "edge 4", "in": {"position":0.1}, "out": 63.6},
+  {"name": "edge 5", "in": {"position":0.501}, "out": 130.166}
+]},
+{"id": "PortraitCapture.Popover.pageRect(for:)", "takes": [["page", "CGSize"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"page":{"height":900,"width":400}}, "out": {"height":96,"width":42,"x":109,"y":66}},
+  {"name": "edge 1", "in": {"page":{"height":95,"width":0.5}}, "out": {"height":96,"width":1,"x":129.5,"y":66}},
+  {"name": "edge 2", "in": {"page":{"height":2920,"width":30}}, "out": {"height":95,"width":0,"x":130,"y":66.5}},
+  {"name": "edge 3", "in": {"page":{"height":73.5,"width":0.001}}, "out": {"height":95,"width":1,"x":129.5,"y":66.5}},
+  {"name": "from the tests 2", "in": {"page":{"height":917,"width":1387}}, "out": {"height":92,"width":140,"x":60,"y":68}},
+  {"name": "from the tests 3", "in": {"page":{"height":1323,"width":2520}}, "out": {"height":73,"width":140,"x":60,"y":77.5}}
+]},
+{"id": "PortraitCapture.Popover.preview", "takes": [], "gives": "CGRect", "cases": [
+  {"name": "value", "out": {"height":128,"width":240,"x":10,"y":50}}
+]},
+{"id": "PortraitCapture.Popover.previewFrame", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "PortraitCapture.Popover.previewPage", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":96,"width":140}}
+]},
+{"id": "PortraitCapture.Popover.previewRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "PortraitCapture.Popover.ring", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "PortraitCapture.Popover.size", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":220,"width":260}}
+]},
+{"id": "PortraitCapture.Popover.slider", "takes": [], "gives": "CGRect", "cases": [
+  {"name": "value", "out": {"height":12,"width":176,"x":42,"y":192}}
+]},
+{"id": "PortraitCapture.Popover.sliderPosition(atX:)", "takes": [["x", "CGFloat"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"x":0}, "out": 0},
+  {"name": "edge 1", "in": {"x":215.5}, "out": 1},
+  {"name": "from the tests 2", "in": {"x":130}, "out": 0.5},
+  {"name": "edge 2", "in": {"x":95.99}, "out": 0.2951204819277108},
+  {"name": "edge 3", "in": {"x":49}, "out": 0.012048192771084338},
+  {"name": "edge 4", "in": {"x":64}, "out": 0.10240963855421686},
+  {"name": "from the tests 3", "in": {"x":500}, "out": 1}
+]},
+{"id": "PortraitCapture.Popover.wallpaperDot", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "PortraitCapture.Popover.wallpaperDotX", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 238}
+]},
+{"id": "PortraitCapture.Popover.watermarkSwitch", "takes": [], "gives": "CGRect", "cases": [
+  {"name": "value", "out": {"height":32,"width":32,"x":14,"y":142}}
+]},
+{"id": "PortraitCapture.Popover.websiteDotX", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 22.5}
+]},
+{"id": "PortraitCapture.RGB.bytes", "takes": [["self", "PortraitCapture.RGB"]], "gives": "[Int]", "cases": [
+  {"name": "edge 1", "in": {"self":{"b":1,"g":0,"r":0.10191489361702122}}, "out": [26,0,255]},
+  {"name": "edge 2", "in": {"self":{"b":127.5,"g":127.5,"r":1}}, "out": [255,32513,32513]},
+  {"name": "edge 3", "in": {"self":{"b":0.5019607843137255,"g":0.5019607843137255,"r":0.5019607843137255}}, "out": [128,128,128]},
+  {"name": "edge 4", "in": {"self":{"b":0.9215686274509803,"g":0.43529411764705883,"r":0.12156862745098039}}, "out": [31,111,235]},
+  {"name": "edge 5", "in": {"self":{"b":254,"g":100,"r":255}}, "out": [65025,25500,64770]},
+  {"name": "edge 6", "in": {"self":{"b":0.9215686274509803,"g":0.5,"r":0.12156862745098039}}, "out": [31,128,235]}
+]},
+{"id": "PortraitCapture.canvasWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5088}
+]},
+{"id": "PortraitCapture.frameAlpha", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "PortraitCapture.frameRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 18}
+]},
+{"id": "PortraitCapture.frameWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 17}
+]},
+{"id": "PortraitCapture.gradient(for:)", "takes": [["color", "PortraitCapture.RGB"]], "gives": "(leading: PortraitCapture.RGB, trailing: PortraitCapture.RGB)", "cases": [
+  {"name": "from the tests 1", "in": {"color":{"b":0.5019607843137255,"g":0.5019607843137255,"r":0.5019607843137255}}, "out": {"leading":{"b":0.5019607843137255,"g":0.5019607843137255,"r":0.5019607843137255},"trailing":{"b":0.5019607843137255,"g":0.5019607843137255,"r":0.5019607843137255}}},
+  {"name": "from the tests 2", "in": {"color":{"b":0.9215686274509803,"g":0.43529411764705883,"r":0.12156862745098039}}, "out": {"leading":{"b":1,"g":0.8956636420525661,"r":0.10191489361702122},"trailing":{"b":1,"g":0.4166849186483105,"r":0.10191489361702122}}},
+  {"name": "edge 1", "in": {"color":{"b":1,"g":0.4166849186483105,"r":13}}, "out": {"leading":{"b":0.5389711932612298,"g":0.0020526860498700783,"r":1},"trailing":{"b":0.0067326258211605206,"g":0.0020526860498700783,"r":1}}},
+  {"name": "edge 2", "in": {"color":{"b":0.09019607843137255,"g":0.4627450980392157,"r":10}}, "out": {"leading":{"b":0.4540726817042602,"g":0,"r":1},"trailing":{"b":0,"g":0.0792606516290727,"r":1}}},
+  {"name": "edge 3", "in": {"color":{"b":22.5,"g":28.5,"r":3}}, "out": {"leading":{"b":0.32775257997936,"g":1,"r":0.07526315789473681},"trailing":{"b":0.8209455624355003,"g":1,"r":0.07526315789473681}}},
+  {"name": "edge 4", "in": {"color":{"b":1,"g":0,"r":0.10191489361702122}}, "out": {"leading":{"b":1,"g":0.38975177304964603,"r":0},"trailing":{"b":1,"g":0,"r":0.14358156028368718}}},
+  {"name": "edge 5", "in": {"color":{"b":20,"g":256,"r":114.99}}, "out": {"leading":{"b":0.04812499999999997,"g":1,"r":0.899259895833333},"trailing":{"b":0.04812499999999997,"g":1,"r":0.3915932291666666}}},
+  {"name": "edge 6", "in": {"color":{"b":359.99,"g":29,"r":223}}, "out": {"leading":{"b":1,"g":0.050557793272035356,"r":0.14023617953593437},"trailing":{"b":1,"g":0.050557793272035356,"r":0.6466053564575154}}},
+  {"name": "edge 7", "in": {"color":{"b":0.8470588235294118,"g":30.248,"r":1}}, "out": {"leading":{"b":0,"g":1,"r":0.49686858097113085},"trailing":{"b":0.03646475236220237,"g":1,"r":0}}},
+  {"name": "edge 8", "in": {"color":{"b":0.8470588235294118,"g":30.248,"r":32}}, "out": {"leading":{"b":0,"g":0.4520946626384693,"r":1},"trailing":{"b":0,"g":0.9854279959718026,"r":1}}}
+]},
+{"id": "PortraitCapture.gradientAngle", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "PortraitCapture.layout(page:watermarkAspect:)", "takes": [["page", "CGSize"], ["watermarkAspect", "CGFloat?"]], "gives": "PortraitCapture.Layout", "cases": [
+  {"name": "from the tests 1", "in": {"page":{"height":900,"width":400},"watermarkAspect":null}, "out": {"canvas":{"height":10488,"width":5088},"frame":{"height":9754,"width":4354,"x":367,"y":367},"page":{"height":9720,"width":4320,"x":384,"y":384},"watermark":null}},
+  {"name": "from the tests 2", "in": {"page":{"height":1323,"width":2520},"watermarkAspect":7.9375}, "out": {"canvas":{"height":3036,"width":5088},"frame":{"height":2302,"width":4354,"x":367,"y":367},"page":{"height":2268,"width":4320,"x":384,"y":384},"watermark":{"height":60,"width":476,"x":2306,"y":2814}}},
+  {"name": "edge 1", "in": {"page":{"height":5090,"width":2},"watermarkAspect":400}, "out": {"canvas":{"height":10995168,"width":5088},"frame":{"height":10994434,"width":4354,"x":367,"y":367},"page":{"height":10994400,"width":4320,"x":384,"y":384},"watermark":{"height":60,"width":24000,"x":-9456,"y":10994946}}},
+  {"name": "edge 2", "in": {"page":{"height":2520.01,"width":1},"watermarkAspect":0}, "out": {"canvas":{"height":10887211,"width":5088},"frame":{"height":10886477,"width":4354,"x":367,"y":367},"page":{"height":10886443,"width":4320,"x":384,"y":384},"watermark":{"height":60,"width":0,"x":2544,"y":10886989}}},
+  {"name": "edge 3", "in": {"page":{"height":0.51,"width":3.404},"watermarkAspect":4}, "out": {"canvas":{"height":2037,"width":5088},"frame":{"height":1303,"width":4354,"x":367,"y":367},"page":{"height":1269,"width":4320,"x":384,"y":384},"watermark":{"height":60,"width":240,"x":2424,"y":1815}}},
+  {"name": "edge 4", "in": {"page":{"height":1e-06,"width":1e-06},"watermarkAspect":0.9}, "out": {"canvas":{"height":5088,"width":5088},"frame":{"height":4354,"width":4354,"x":367,"y":367},"page":{"height":4320,"width":4320,"x":384,"y":384},"watermark":{"height":60,"width":54,"x":2517,"y":4866}}}
+]},
+{"id": "PortraitCapture.margin", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 384}
+]},
+{"id": "PortraitCapture.opensOnHover(secondsSinceMove:)", "takes": [["secondsSinceMove", "Double"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"secondsSinceMove":0}, "out": true},
+  {"name": "from the tests 2", "in": {"secondsSinceMove":0.2}, "out": true},
+  {"name": "from the tests 3", "in": {"secondsSinceMove":30}, "out": false},
+  {"name": "from the tests 4", "in": {"secondsSinceMove":0.5}, "out": false}
+]},
+{"id": "PortraitCapture.pageRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "PortraitCapture.pageWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4320}
+]},
+{"id": "PortraitCapture.parseColor(_:)", "takes": [["css", "String?"]], "gives": "PortraitCapture.RGB?", "cases": [
+  {"name": "from the tests 1", "in": {"css":"#fff"}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "from the tests 2", "in": {"css":"rgb(31, 111, 235)"}, "out": {"b":0.9215686274509803,"g":0.43529411764705883,"r":0.12156862745098039}},
+  {"name": "from the tests 3", "in": {"css":"#1F6FEB"}, "out": {"b":0.9215686274509803,"g":0.43529411764705883,"r":0.12156862745098039}},
+  {"name": "from the tests 4", "in": {"css":"transparent"}, "out": null},
+  {"name": "edge 1", "in": {"css":null}, "out": null},
+  {"name": "edge 2", "in": {"css":"#"}, "out": null},
+  {"name": "edge 3", "in": {"css":"#ff8800"}, "out": {"b":0,"g":0.5333333333333333,"r":1}}
+]},
+{"id": "PortraitCapture.rimAlpha", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.88}
+]},
+{"id": "PortraitCapture.rimWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "PortraitCapture.sliderColor(at:)", "takes": [["position", "Double"]], "gives": "PortraitCapture.RGB", "cases": [
+  {"name": "from the tests 1", "in": {"position":0}, "out": {"b":0.8470588235294118,"g":0.8509803921568627,"r":1}},
+  {"name": "from the tests 2", "in": {"position":0.5}, "out": {"b":0.09019607843137255,"g":0.4627450980392157,"r":1}},
+  {"name": "from the tests 3", "in": {"position":1}, "out": {"b":0.7098039215686275,"g":0.4549019607843137,"r":0.3843137254901961}},
+  {"name": "from the tests 4", "in": {"position":0.025}, "out": {"b":0.8352941176470587,"g":0.8019607843137255,"r":1}},
+  {"name": "edge 1", "in": {"position":0.001}, "out": {"b":0.8465882352941176,"g":0.8490196078431372,"r":1}},
+  {"name": "edge 2", "in": {"position":0.329}, "out": {"b":0.5061176470588236,"g":0.3355294117647059,"r":0.9901176470588235}}
+]},
+{"id": "PortraitCapture.sliderStops", "takes": [], "gives": "[PortraitCapture.RGB]", "cases": [
+  {"name": "value", "out": [{"b":0.8470588235294118,"g":0.8509803921568627,"r":1},{"b":0.8235294117647058,"g":0.7529411764705882,"r":1},{"b":0.796078431372549,"g":0.6274509803921569,"r":1},{"b":0.7647058823529411,"g":0.4980392156862745,"r":0.996078431372549},{"b":0.7490196078431373,"g":0.4392156862745098,"r":0.9333333333333333},{"b":0.7058823529411765,"g":0.396078431372549,"r":0.8705882352941177},{"b":0.6039215686274509,"g":0.3764705882352941,"r":0.9764705882352941},{"b":0.43529411764705883,"g":0.3058823529411765,"r":1},{"b":0.30980392156862746,"g":0.2980392156862745,"r":1},{"b":0.21568627450980393,"g":0.3686274509803922,"r":1},{"b":0.09019607843137255,"g":0.4627450980392157,"r":1},{"b":0.011764705882352941,"g":0.6235294117647059,"r":1},{"b":0.00392156862745098,"g":0.7764705882352941,"r":1},{"b":0.11372549019607843,"g":0.8941176470588236,"r":0.9450980392156862},{"b":0.3137254901960784,"g":0.9803921568627451,"r":0.6431372549019608},{"b":0.4627450980392157,"g":0.996078431372549,"r":0.1411764705882353},{"b":0.7098039215686275,"g":0.9647058823529412,"r":0},{"b":0.9137254901960784,"g":0.8509803921568627,"r":0.050980392156862744},{"b":0.9450980392156862,"g":0.7098039215686275,"r":0.25098039215686274},{"b":0.8156862745098039,"g":0.5568627450980392,"r":0.3568627450980392},{"b":0.7098039215686275,"g":0.4549019607843137,"r":0.3843137254901961}]}
+]},
+{"id": "PortraitCapture.watermarkAlpha", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "PortraitCapture.watermarkHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 60}
+]}
+]}

@@ -1,0 +1,68 @@
+{"format": 1, "source": "MCPLocator.swift", "functions": [
+{"id": "MCPLocator.defaultTimeoutMs", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 5000}
+]},
+{"id": "MCPLocator.looksAgain(acted:reason:gone:)", "takes": [["acted", "Bool"], ["reason", "MCPInputOutcome.TargetFailure.Reason?"], ["gone", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"acted":false,"gone":false,"reason":null}, "out": false},
+  {"name": "edge 2", "in": {"acted":false,"gone":false,"reason":"disabled"}, "out": true},
+  {"name": "edge 3", "in": {"acted":false,"gone":false,"reason":"notEditable"}, "out": false},
+  {"name": "edge 4", "in": {"acted":true,"gone":false,"reason":null}, "out": false},
+  {"name": "edge 5", "in": {"acted":false,"gone":false,"reason":"moved"}, "out": true},
+  {"name": "edge 6", "in": {"acted":false,"gone":false,"reason":"covered"}, "out": true},
+  {"name": "edge 7", "in": {"acted":false,"gone":false,"reason":"detached"}, "out": true},
+  {"name": "edge 8", "in": {"acted":false,"gone":false,"reason":"readOnly"}, "out": true},
+  {"name": "edge 9", "in": {"acted":false,"gone":false,"reason":"noHitArea"}, "out": true},
+  {"name": "edge 10", "in": {"acted":false,"gone":false,"reason":"notVisible"}, "out": true},
+  {"name": "edge 11", "in": {"acted":false,"gone":false,"reason":"focusChanged"}, "out": false},
+  {"name": "edge 12", "in": {"acted":false,"gone":true,"reason":null}, "out": true},
+  {"name": "edge 13", "in": {"acted":false,"gone":true,"reason":"disabled"}, "out": true},
+  {"name": "edge 14", "in": {"acted":false,"gone":true,"reason":"detached"}, "out": true},
+  {"name": "edge 15", "in": {"acted":false,"gone":true,"reason":"covered"}, "out": true},
+  {"name": "edge 16", "in": {"acted":false,"gone":true,"reason":"moved"}, "out": true},
+  {"name": "edge 17", "in": {"acted":false,"gone":true,"reason":"notVisible"}, "out": true},
+  {"name": "edge 18", "in": {"acted":false,"gone":true,"reason":"notEditable"}, "out": false},
+  {"name": "edge 19", "in": {"acted":false,"gone":true,"reason":"readOnly"}, "out": true},
+  {"name": "edge 20", "in": {"acted":false,"gone":true,"reason":"focusChanged"}, "out": false},
+  {"name": "edge 21", "in": {"acted":false,"gone":true,"reason":"noHitArea"}, "out": true},
+  {"name": "edge 22", "in": {"acted":true,"gone":true,"reason":null}, "out": false},
+  {"name": "edge 23", "in": {"acted":true,"gone":false,"reason":"disabled"}, "out": false},
+  {"name": "edge 24", "in": {"acted":true,"gone":true,"reason":"disabled"}, "out": false},
+  {"name": "edge 25", "in": {"acted":true,"gone":false,"reason":"detached"}, "out": false},
+  {"name": "edge 26", "in": {"acted":true,"gone":true,"reason":"detached"}, "out": false},
+  {"name": "edge 27", "in": {"acted":true,"gone":false,"reason":"covered"}, "out": false},
+  {"name": "edge 28", "in": {"acted":true,"gone":true,"reason":"covered"}, "out": false},
+  {"name": "edge 29", "in": {"acted":true,"gone":false,"reason":"moved"}, "out": false},
+  {"name": "edge 30", "in": {"acted":true,"gone":true,"reason":"moved"}, "out": false},
+  {"name": "edge 31", "in": {"acted":true,"gone":false,"reason":"notVisible"}, "out": false},
+  {"name": "edge 32", "in": {"acted":true,"gone":true,"reason":"notVisible"}, "out": false}
+]},
+{"id": "MCPLocator.nameLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 500}
+]},
+{"id": "MCPLocator.pauseMs", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 100}
+]},
+{"id": "MCPLocator.problem(_:)", "takes": [["value", "Any"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"value":"name"}, "out": "locator must be an object like {\"role\": \"button\", \"name\": \"Save\"}, with exact optional."},
+  {"name": "edge 2", "in": {"value":{"page_fill":[0,true,true]}}, "out": "locator must be an object like {\"role\": \"button\", \"name\": \"Save\"}, with exact optional."},
+  {"name": "edge 3", "in": {"value":["role",{"locator":[{"page_fill":"locator role must be 1–100 characters.","x":"text page_type"},0," elements match "],"text":" "},[true,"x",-1]]}, "out": "locator must be an object like {\"role\": \"button\", \"name\": \"Save\"}, with exact optional."},
+  {"name": "edge 4", "in": {"value":[99]}, "out": "locator must be an object like {\"role\": \"button\", \"name\": \"Save\"}, with exact optional."},
+  {"name": "edge 5", "in": {"value":["name name","page_click"]}, "out": "locator must be an object like {\"role\": \"button\", \"name\": \"Save\"}, with exact optional."},
+  {"name": "edge 6", "in": {"value":{"page_click":" CHARACTERS.","timeoutMs":null}}, "out": "locator must be an object like {\"role\": \"button\", \"name\": \"Save\"}, with exact optional."},
+  {"name": "edge 7", "in": {"value":3599.99}, "out": "locator must be an object like {\"role\": \"button\", \"name\": \"Save\"}, with exact optional."},
+  {"name": "edge 8", "in": {"value":[[" ",{},true],0]}, "out": "locator must be an object like {\"role\": \"button\", \"name\": \"Save\"}, with exact optional."},
+  {"name": "edge 9", "in": {"value":{"page_fill":[true,true,true]}}, "out": "locator must be an object like {\"role\": \"button\", \"name\": \"Save\"}, with exact optional."},
+  {"name": "edge 10", "in": {"value":{"name":[null,"page_drag-role",["e-1Save"]],"text":["exact"]}}, "out": "locator must be an object like {\"role\": \"button\", \"name\": \"Save\"}, with exact optional."}
+]},
+{"id": "MCPLocator.timeoutMs(_:)", "takes": [["requested", "Int?"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"requested":null}, "out": 5000},
+  {"name": "edge 2", "in": {"requested":99}, "out": 99},
+  {"name": "edge 3", "in": {"requested":500}, "out": 500},
+  {"name": "edge 4", "in": {"requested":501}, "out": 501},
+  {"name": "edge 5", "in": {"requested":2500}, "out": 2500},
+  {"name": "edge 6", "in": {"requested":5}, "out": 5}
+]},
+{"id": "MCPLocator.tools", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["page_click","page_fill","page_hover","page_select","page_type"]}
+]}
+]}

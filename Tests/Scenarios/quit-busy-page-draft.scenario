@@ -1,0 +1,36 @@
+# promise: #2902
+# Text typed just before quitting is saved even when the page's own script keeps its main thread busy, so
+# Chromium's page-state update comes later than a second after the edit (split-drafts-relaunch in the nightly
+# of 1 Jan 2027). Quit waits for the page's answer, not only for the time.
+budget rss=1100 stalls50=40
+pace 0.5
+cra://open?url=${PAGE}?n=cover
+expect-log GET /page.html\?n=cover
+cra://open?url=${PAGE}?n=left
+expect-log GET /page.html\?n=left
+cra://action/addSplitView
+cra://navigate?url=${PAGE}?n=middle
+expect-log GET /page.html\?n=middle
+cra://action/addSplitView
+cra://navigate?url=${PAGE}?n=right
+expect-log GET /page.html\?n=right
+wait 2
+
+cra://debug?splitPanes=edit&eval=document.querySelector('input').focus()
+cra://debug?cdp=Input.insertText&pane=0&params={"text":"first draft"}
+cra://debug?cdp=Input.insertText&pane=1&params={"text":"second draft"}
+# The right page blocks for 300 ms at a time from here on.
+cra://debug?cdp=Runtime.evaluate&pane=2&params={"expression":"setInterval(()=>{const t=performance.now();while(performance.now()-t<300);},305);1"}
+pace 0.1
+cra://debug?cdp=Input.insertText&pane=2&params={"text":"third draft"}
+cra://debug?splitPanes=typed&eval=document.querySelector('input').value
+expect-log split pane typed 0: .*n=left → .*"value":"first draft"
+expect-log split pane typed 1: .*n=middle → .*"value":"second draft"
+expect-log split pane typed 2: .*n=right → .*"value":"third draft"
+
+relaunch
+cra://debug?splitPanes=restored&eval=document.querySelector('input').value
+expect-log split pane restored 0: .*n=left → .*"value":"first draft"
+expect-log split pane restored 1: .*n=middle → .*"value":"second draft"
+expect-log split pane restored 2: .*n=right → .*"value":"third draft"
+

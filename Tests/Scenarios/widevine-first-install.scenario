@@ -1,0 +1,12 @@
+# promise: #3122
+# A new install asks for Widevine as soon as Cra runs (engine, cra-widevine-first-install.patch). Chromium's component
+# updater waits a minute, then installs one part every 15 minutes, and until Widevine's turn came SoundCloud skipped every
+# protected song. The updater asks the fixture server here (a path ending in /checkin logs what was sent), which has
+# nothing to give. oimompecagnajdejgnnjijobebaeigek is Widevine's id there.
+arg --component-updater=url-source=${ORIGIN}/components/checkin
+budget rss=900 stalls50=40
+
+cra://open?url=${PAGE}?n=main
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+# The updater's first round of its own comes after a minute, later than this waits.
+expect-log POST /components/checkin\?\S+ \d+ bytes .*oimompecagnajdejgnnjijobebaeigek

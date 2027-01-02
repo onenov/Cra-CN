@@ -1,0 +1,18 @@
+# promise: #3122
+# Back and Forward inside one page on Safari's engine (SoundCloud, Spotify: sites that change their address without
+# loading a page) take the tab's address along. WebKit names the step's address before the page has it and never again
+# after, and 1.0.8 waited for the page: the tab kept the address it came from.
+budget rss=1100 stalls50=40
+pace 0.5
+
+cra://debug?windowSize=1280x800
+cra://open?url=${WEBKIT}/page.html?n=home
+expect-log loaded localhost \(HTTP 200\)
+cra://debug?cdp=Runtime.evaluate&params={"expression":"history.pushState({},'','/page.html?n=song');'at '.concat(location.search)","userGesture":true}
+expect-log Cra cdp Runtime.evaluate .*"value":"at \?n=song"
+cra://debug?cdp=Runtime.evaluate&params={"expression":"history.pushState({},'','/page.html?n=profile');'at '.concat(location.search)","userGesture":true}
+until-log cra://debug?back=there back there: selected=\S+n=profile back=1 today=1$
+cra://debug?clickAt=760,400&sideButton=back
+until-log cra://debug?back=went back went: selected=\S+n=song back=1 today=1$
+cra://debug?clickAt=760,400&sideButton=forward
+until-log cra://debug?back=again back again: selected=\S+n=profile back=1 today=1$

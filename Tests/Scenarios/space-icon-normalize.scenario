@@ -5,7 +5,7 @@ pace 0.5
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "normalizeSpaceIconSize": true}
 cra://debug?windowSize=1280x800
 cra://debug?spaceIconImage=${FIXTURES}/../../brand/cra-segments-mono.svg
-expect-log space icon image: one colour=true$
+expect-log space icon image: colours=neutral tinted=true$
 cra://debug?spaceDockPictures=mono-open
 expect-log space dock pictures mono-open: image picture tinted$
 cra://action/newSpace
@@ -23,7 +23,7 @@ expect-log space creation made "Work"
 cra://action/space1
 wait 1
 cra://debug?spaceIconImage=${FIXTURES}/../../brand/cra-segments.svg
-expect-log space icon image: one colour=false$
+expect-log space icon image: colours=several tinted=false$
 cra://debug?spaceDockPictures=color-open
 expect-log space dock pictures color-open: image picture, 🔥, briefcase.fill$
 cra://action/space2

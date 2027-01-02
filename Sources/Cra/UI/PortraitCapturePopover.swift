@@ -151,9 +151,10 @@ final class PortraitCapturePopover: NSObject, NSPopoverDelegate {
             + " watermark=\(c.hidesWatermark ? 0 : 1) site=\(v.source.siteColor.map { $0.bytes.map(String.init).joined(separator: "/") } ?? "none")"
             + " wallpaper=\(v.source.wallpaper == nil ? 0 : 1) image=\(Int(layout.canvas.width))x\(Int(layout.canvas.height))"
             + " edge=\(shownEdge == .minY ? "under" : shownEdge == .minX ? "beside" : "other")"
+            + " mark=\(String(format: "%.2f", v.markAlpha))"
     }
 
-    /// What a click on the popover's controls does, for scenarios: website, wallpaper, watermark, color:<0…1>, capture.
+    /// What a click on the popover's controls does, for scenarios: website, wallpaper, watermark, hoverMark or leaveMark (the pointer on it or off), color:<0…1>, capture.
     func debugPick(_ what: String) -> Bool {
         guard let v = content, isShown else { return false }
         return v.pick(what)
@@ -446,12 +447,15 @@ final class PortraitCaptureView: NSView {
     }
 
     /// Scenarios' clicks (PortraitCapturePopover.debugPick).
+    var markAlpha: CGFloat { watermark.alphaValue }
+
     func pick(_ what: String) -> Bool {
         switch what {
         case "website": choices.background = .website
         case "wallpaper": guard source.wallpaper != nil else { return false }; choices.background = .wallpaper
         case "watermark": choices.hidesWatermark.toggle()
         case "capture": onCapture()
+        case "hoverMark", "leaveMark": watermark.hovered = what == "hoverMark"
         default:
             guard what.hasPrefix("color:"), let v = Double(what.dropFirst(6)) else { return false }
             pickColor(at: L.knobCenterX(for: v))

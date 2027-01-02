@@ -1,0 +1,36 @@
+{"format": 1, "source": "UpdateChannel.swift", "functions": [
+{"id": "AppcastRelease.diskImageURL", "takes": [["self", "AppcastRelease"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":{"archiveURL":".dmg","build":"","version":"#ff8800"}}, "out": null},
+  {"name": "edge 2", "in": {"self":{"archiveURL":" .zip","build":"enclosurehttps://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg","version":"https://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg"}}, "out": " .dmg"},
+  {"name": "edge 3", "in": {"self":{"archiveURL":".zip","build":"fi","version":"0.1.46"}}, "out": ".dmg"},
+  {"name": "edge 4", "in": {"self":{"archiveURL":"202611171200-.zip","build":"enclosurehttps://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg","version":"https://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg"}}, "out": "202611171200-.dmg"},
+  {"name": "edge 5", "in": {"self":{"archiveURL":".dmg.zip","build":".zip","version":".zip"}}, "out": ".dmg.dmg"},
+  {"name": "edge 6", "in": {"self":{"archiveURL":"||ads.example.com^.zip","build":"👩‍👩‍👧🇩🇰","version":"https://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg<html>Not Found"}}, "out": "||ads.example.com^.dmg"}
+]},
+{"id": "AppcastRelease.firstEngineBuild", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "202611161309"}
+]},
+{"id": "AppcastRelease.isOlder(than:)", "takes": [["self", "AppcastRelease"], ["build", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"build":"https://example.com/Cra.zip","self":{"archiveURL":"chrome:/settings","build":"example.com202611131845","version":"https://example.com/Cra.zip"}}, "out": true},
+  {"name": "edge 2", "in": {"build":"0","self":{"archiveURL":"HTTP://LOCALHOST:3000","build":"HTTP://LOCALHOST:3000","version":"HTTP://LOCALHOST:3000"}}, "out": false}
+]},
+{"id": "AppcastRelease.parse(_:)", "takes": [["data", "Data"]], "gives": "[AppcastRelease]", "cases": [
+  {"name": "edge 1", "in": {"data":"aHR0cHM6Ly9naXRodWIuY29tL1ZpY3RvcktpbGRhaGwvY3I="}, "out": []},
+  {"name": "edge 2", "in": {"data":"PGh0bWw+Tm90IEZvdW5k"}, "out": []},
+  {"name": "edge 3", "in": {"data":"PGIgY2xhc3M9IngiPiZhbXA7PC9iPg=="}, "out": []},
+  {"name": "edge 4", "in": {"data":"PGh0bWw+Tm90IEZvdW5kLvCfkanigI3wn5Gp4oCN8J+Rp/Cfh6nwn4ew"}, "out": []},
+  {"name": "from the tests 1", "in": {"data":"PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJzcyB2ZXJzaW9uPSIyLjAiIHhtbG5zOnNwYXJrbGU9Imh0dHA6Ly93d3cuYW5keW1hdHVzY2hhay5vcmcveG1sLW5hbWVzcGFjZXMvc3BhcmtsZSI+CiAgPGNoYW5uZWw+CiAgICA8dGl0bGU+Q3JhPC90aXRsZT4KICAgIDxpdGVtPgogICAgICA8dGl0bGU+Q3JhIDAuMS40NjwvdGl0bGU+CiAgICAgIDxzcGFya2xlOnZlcnNpb24+MjAyNjExMTcxMjAwPC9zcGFya2xlOnZlcnNpb24+CiAgICAgIDxzcGFya2xlOnNob3J0VmVyc2lvblN0cmluZz4wLjEuNDY8L3NwYXJrbGU6c2hvcnRWZXJzaW9uU3RyaW5nPgogICAgICA8c3BhcmtsZTptaW5pbXVtVXBkYXRlVmVyc2lvbj4yMDI2MTExNjEzMDk8L3NwYXJrbGU6bWluaW11bVVwZGF0ZVZlcnNpb24+CiAgICAgIDxkZXNjcmlwdGlvbj48IVtDREFUQVs8aDM+Tm90ZXM8L2gzPl1dPjwvZGVzY3JpcHRpb24+CiAgICAgIDxlbmNsb3N1cmUgdXJsPSJodHRwczovL2dpdGh1Yi5jb20vVmljdG9yS2lsZGFobC9jcmEvcmVsZWFzZXMvZG93bmxvYWQvdjAuMS40Ni9DcmEuemlwIiB0eXBlPSJhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0iIHNwYXJrbGU6ZWRTaWduYXR1cmU9IngiIGxlbmd0aD0iMSIvPgogICAgPC9pdGVtPgogICAgPGl0ZW0+CiAgICAgIDx0aXRsZT5DcmEgMC4xLjQzPC90aXRsZT4KICAgICAgPHNwYXJrbGU6dmVyc2lvbj4yMDI2MTExMzE4NDU8L3NwYXJrbGU6dmVyc2lvbj4KICAgICAgPHNwYXJrbGU6c2hvcnRWZXJzaW9uU3RyaW5nPjAuMS40Mzwvc3BhcmtsZTpzaG9ydFZlcnNpb25TdHJpbmc+CiAgICAgIDxlbmNsb3N1cmUgdXJsPSJodHRwczovL2dpdGh1Yi5jb20vVmljdG9yS2lsZGFobC9jcmEvcmVsZWFzZXMvZG93bmxvYWQvdjAuMS40My9DcmEtSW50ZWwuemlwIiB0eXBlPSJhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0iIHNwYXJrbGU6ZWRTaWduYXR1cmU9InkiIGxlbmd0aD0iMiIvPgogICAgPC9pdGVtPgogIDwvY2hhbm5lbD4KPC9yc3M+"}, "out": [{"archiveURL":"https://github.com/VictorKildahl/cra/releases/download/v0.1.46/Cra.zip","build":"202611171200","minimumSystem":null,"minimumUpdateBuild":"202611161309","version":"0.1.46"},{"archiveURL":"https://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.zip","build":"202611131845","minimumSystem":null,"minimumUpdateBuild":null,"version":"0.1.43"}]}
+]},
+{"id": "UpdateChannel.feedURL(from:)", "takes": [["self", "UpdateChannel"], ["feed", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"feed":"http://127.0.0.1:8889/appcast-stable.xmlhttps://github.com/VictorKildahl/cra/releases/latest/download/appcast-stable-intel.xml","self":"new"}, "out": "http://127.0.0.1:8889/appcast-stable.xmlhttps://github.com/VictorKildahl/cra/releases/latest/download/appcast-stable-intel.xml"},
+  {"name": "edge 2", "in": {"feed":"enclosure","self":"stable"}, "out": "enclosure"},
+  {"name": "edge 3", "in": {"feed":"","self":"stable"}, "out": ""},
+  {"name": "edge 4", "in": {"feed":"sparkle:shortVersionString","self":"new"}, "out": "sparkle:shortVersionString"},
+  {"name": "edge 5", "in": {"feed":"https://github.com/VictorKildahl/cra/releases/latest/download/appcast-intel.xml","self":"stable"}, "out": "https://github.com/VictorKildahl/cra/releases/latest/download/appcast-stable-intel.xml"},
+  {"name": "edge 6", "in": {"feed":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","self":"new"}, "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+]},
+{"id": "UpdateChannel.title", "takes": [["self", "UpdateChannel"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"new"}, "out": "New"},
+  {"name": "edge 2", "in": {"self":"stable"}, "out": "Stable"}
+]}
+]}

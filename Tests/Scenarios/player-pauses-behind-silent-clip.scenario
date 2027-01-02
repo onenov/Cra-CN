@@ -9,7 +9,7 @@ seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true,
 pace 0.5
 
 cra://open?url=${WEBKIT}/sounds.html%3Fn%3Dlooping
-wait 3
+until-log cra://debug?cdp=Runtime.evaluate&params={"returnByValue":true,"expression":"'page'+(typeof(outsideLooping)=='function'?'ready':'loading')"} "value":"pageready"
 cra://debug?cdp=Runtime.evaluate&params={"userGesture":true,"awaitPromise":true,"returnByValue":true,"expression":"outsideLooping(300)"}
 expect-log "value":"looping outside:playing clip:playing"
 cra://open?url=${PAGE}?n=other

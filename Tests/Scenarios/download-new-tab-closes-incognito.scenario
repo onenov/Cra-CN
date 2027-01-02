@@ -1,0 +1,31 @@
+# promise: #3135
+# In an Incognito window too: a new tab opened on an address that only downloads a file closes by itself, its download
+# carries on, and ⇧⌘T, which brings back tabs closed in that window, doesn't bring this one back to download again.
+budget rss=1200 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+cra://action/newIncognitoWindow
+wait 3
+cra://commandbar?query=${PAGE}%3Fn%3Done
+wait 1
+cra://debug?commandBarReturn=one
+expect-log GET /page\.html\?n=one
+wait 1
+cra://action/newTab
+wait 1
+cra://commandbar?query=${TRICKLE}/private.bin
+wait 1
+cra://debug?commandBarReturn=file
+expect-log command bar return file: pressed
+expect-log Download [0-9]+: its new tab never showed a page and closes
+until-log cra://debug?todayOrder=closed today order closed: \S+n=one$
+cra://debug?selectedTab=closed
+expect-log selected tab closed: \S+n=one in an incognito window$
+cra://debug?downloadState=on
+expect-log download state on: running=true .* rows=\["0\.1/10\.0 MB
+cra://action/reopenClosedTab
+wait 1.5
+cra://debug?back=reopen
+expect-log back reopen: selected=.*n=one .*today=1$
+cra://debug?download=cancel
+expect-log download control: cancel
+until-log cra://debug?downloadState=cancelled download state cancelled: running=false

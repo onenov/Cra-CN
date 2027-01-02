@@ -1,0 +1,37 @@
+{"format": 1, "source": "ToolbarExtensionFit.swift", "functions": [
+{"id": "ToolbarExtensionFit.hiddenCount(widths:needed:room:)", "takes": [["widths", "[CGFloat]"], ["needed", "CGFloat"], ["room", "(CGFloat) -> CGFloat"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"needed":0.516,"room":{"else":127,"table":[[[1],501],[[0.25],0.99],[[0.01],200],[[199],-210],[[13],200],[[0],-0.01],[[-210.01],300]]},"widths":[0.99,0.99,0,600,0.516,1]}, "out": 1},
+  {"name": "edge 2", "in": {"needed":500.99,"room":{"else":200,"table":[[[1000],749.471]]},"widths":[499.99]}, "out": 1},
+  {"name": "edge 3", "in": {"needed":1.073,"room":{"else":-200,"table":[[[1],-0.492],[[25],0],[[600],1],[[500],0]]},"widths":[2,11,2]}, "out": 3},
+  {"name": "edge 4", "in": {"needed":0.5,"room":{"else":200,"table":[]},"widths":[0,400,0.5]}, "out": 0},
+  {"name": "edge 5", "in": {"needed":800,"room":{"else":256,"table":[[[32],1.5]]},"widths":[61,60]}, "out": 2},
+  {"name": "edge 6", "in": {"needed":212,"room":{"else":0,"table":[[[-0.01],200],[[0.010001],1440]]},"widths":[0,0.01]}, "out": 2},
+  {"name": "edge 7", "in": {"needed":-1,"room":{"else":65,"table":[]},"widths":[]}, "out": 0},
+  {"name": "edge 8", "in": {"needed":1,"room":{"else":54.153,"table":[[[501],36],[[-0.49],500],[[1.9],-0.5],[[199.99],0.148],[[0.5],1210],[[1],210],[[209],36],[[0.1],30.591]]},"widths":[49.99,200]}, "out": 0},
+  {"name": "edge 9", "in": {"needed":10,"room":{"else":0,"table":[[[-0.01],200],[[0.010001],1440]]},"widths":[0,0,0.01]}, "out": 3},
+  {"name": "edge 10", "in": {"needed":201,"room":{"else":35,"table":[[[8],5],[[0],202],[[15.902],-0.213]]},"widths":[201,201]}, "out": 0},
+  {"name": "from the tests 1", "in": {"needed":150,"room":{"else":200,"table":[[[0],200]]},"widths":[34,34]}, "out": 0},
+  {"name": "from the tests 2", "in": {"needed":150,"room":{"else":40,"table":[[[0],40],[[34],74]]},"widths":[34,34]}, "out": 2}
+]},
+{"id": "ToolbarRoom.minimumAddress", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 100}
+]},
+{"id": "ToolbarRoom.plan(pins:reload:settings:needed:room:minimum:)", "takes": [["pins", "[CGFloat]"], ["reload", "CGFloat?"], ["settings", "CGFloat?"], ["needed", "CGFloat"], ["room", "CGFloat"], ["minimum", "CGFloat"]], "gives": "ToolbarRoom.Plan", "cases": [
+  {"name": "edge 1", "in": {"minimum":114,"needed":-0.01,"pins":[],"reload":113,"room":0,"settings":-200}, "out": {"hiddenPins":0,"hidesReload":false,"hidesSettings":false}},
+  {"name": "edge 2", "in": {"minimum":0.866,"needed":200,"pins":[6,6,6],"reload":1.01,"room":6,"settings":null}, "out": {"hiddenPins":3,"hidesReload":true,"hidesSettings":false}},
+  {"name": "edge 3", "in": {"minimum":30,"needed":30,"pins":[60,69,23.99,0,60.01,82],"reload":null,"room":2,"settings":null}, "out": {"hiddenPins":1,"hidesReload":false,"hidesSettings":false}},
+  {"name": "edge 4", "in": {"minimum":40,"needed":0.008,"pins":[0.5],"reload":0,"room":31,"settings":null}, "out": {"hiddenPins":0,"hidesReload":false,"hidesSettings":false}},
+  {"name": "edge 5", "in": {"minimum":99.99,"needed":29,"pins":[1e-06,57,37,30],"reload":27.821,"room":28,"settings":null}, "out": {"hiddenPins":2,"hidesReload":false,"hidesSettings":false}},
+  {"name": "edge 6", "in": {"minimum":0.017,"needed":0,"pins":[],"reload":null,"room":0,"settings":0.017}, "out": {"hiddenPins":0,"hidesReload":false,"hidesSettings":false}},
+  {"name": "edge 7", "in": {"minimum":255,"needed":34,"pins":[0,255],"reload":2.5,"room":69.99,"settings":-1}, "out": {"hiddenPins":0,"hidesReload":false,"hidesSettings":false}},
+  {"name": "edge 8", "in": {"minimum":40,"needed":10.01,"pins":[0.5],"reload":8.798,"room":1.99,"settings":null}, "out": {"hiddenPins":1,"hidesReload":true,"hidesSettings":false}},
+  {"name": "edge 9", "in": {"minimum":400,"needed":113,"pins":[1,0,2,81],"reload":null,"room":-0.01,"settings":69.99}, "out": {"hiddenPins":4,"hidesReload":false,"hidesSettings":true}},
+  {"name": "edge 10", "in": {"minimum":3,"needed":10000,"pins":[34,0,33,1,34,1.99],"reload":0.5,"room":201,"settings":-0.01}, "out": {"hiddenPins":6,"hidesReload":true,"hidesSettings":false}},
+  {"name": "from the tests 1", "in": {"minimum":100,"needed":150,"pins":[],"reload":37,"room":0,"settings":34}, "out": {"hiddenPins":0,"hidesReload":true,"hidesSettings":true}},
+  {"name": "from the tests 2", "in": {"minimum":100,"needed":60,"pins":[],"reload":37,"room":30,"settings":34}, "out": {"hiddenPins":0,"hidesReload":true,"hidesSettings":false}},
+  {"name": "from the tests 3", "in": {"minimum":100,"needed":150,"pins":[],"reload":null,"room":0,"settings":null}, "out": {"hiddenPins":0,"hidesReload":false,"hidesSettings":false}},
+  {"name": "from the tests 4", "in": {"minimum":100,"needed":150,"pins":[34,34],"reload":37,"room":40,"settings":34}, "out": {"hiddenPins":2,"hidesReload":true,"hidesSettings":false}},
+  {"name": "from the tests 5", "in": {"minimum":100,"needed":150,"pins":[34,34],"reload":37,"room":120,"settings":34}, "out": {"hiddenPins":1,"hidesReload":false,"hidesSettings":false}},
+  {"name": "from the tests 6", "in": {"minimum":100,"needed":150,"pins":[34,34],"reload":37,"room":200,"settings":34}, "out": {"hiddenPins":0,"hidesReload":false,"hidesSettings":false}}
+]}
+]}

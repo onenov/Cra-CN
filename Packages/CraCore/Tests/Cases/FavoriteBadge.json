@@ -1,0 +1,101 @@
+{"format": 1, "source": "FavoriteBadge.swift", "functions": [
+{"id": "FavoriteBadge.app(for:alsoHosts:)", "takes": [["url", "String"], ["alsoHosts", "[String: FavoriteBadge.App]"]], "gives": "FavoriteBadge.App?", "cases": [
+  {"name": "from the tests 1", "in": {"alsoHosts":{},"url":"not a url"}, "out": null},
+  {"name": "from the tests 2", "in": {"alsoHosts":{"127.0.0.1":"gmail"},"url":"http://127.0.0.1:8123/page.html"}, "out": "gmail"},
+  {"name": "from the tests 3", "in": {"alsoHosts":{},"url":"https://x.com/home"}, "out": "x"},
+  {"name": "from the tests 4", "in": {"alsoHosts":{},"url":"https://web.whatsapp.com/"}, "out": "whatsApp"},
+  {"name": "from the tests 5", "in": {"alsoHosts":{},"url":"https://www.facebook.com/"}, "out": null},
+  {"name": "from the tests 6", "in": {"alsoHosts":{},"url":"https://www.messenger.com/"}, "out": "messenger"},
+  {"name": "from the tests 7", "in": {"alsoHosts":{},"url":"https://MAIL.google.com/mail/u/1/"}, "out": "gmail"},
+  {"name": "from the tests 8", "in": {"alsoHosts":{},"url":"https://notx.com/"}, "out": null},
+  {"name": "from the tests 9", "in": {"alsoHosts":{},"url":"https://www.facebook.com/messages"}, "out": "messenger"},
+  {"name": "edge 1", "in": {"alsoHosts":{" /messages/ ":"x","#444444":"x"},"url":"/messages/"}, "out": null},
+  {"name": "edge 2", "in": {"alsoHosts":{"#444444":"whatsApp","/messages":"whatsApp","web.facebook.com-GmailMessenger":"x"},"url":"GmailMessenger"}, "out": null},
+  {"name": "edge 3", "in": {"alsoHosts":{"A":"messenger","https://www.facebook.com/":"messenger"},"url":"Messenger"}, "out": null},
+  {"name": "from the tests 10", "in": {"alsoHosts":{},"url":"https://www.facebook.com/messages/t/123"}, "out": "messenger"},
+  {"name": "word mail.google.com", "in": {"alsoHosts":{},"url":"https://mail.google.com/home"}, "out": "gmail"},
+  {"name": "word mobile.twitter.com", "in": {"alsoHosts":{},"url":"https://mobile.twitter.com/home"}, "out": "x"},
+  {"name": "word mobile.x.com", "in": {"alsoHosts":{},"url":"https://mobile.x.com/home"}, "out": "x"},
+  {"name": "word twitter.com", "in": {"alsoHosts":{},"url":"https://twitter.com/home"}, "out": "x"}
+]},
+{"id": "FavoriteBadge.badge(pages:offHosts:alsoHosts:)", "takes": [["pages", "[(url: String, title: String)]"], ["offHosts", "Set<String>"], ["alsoHosts", "[String: FavoriteBadge.App]"]], "gives": "FavoriteBadge.App?", "cases": [
+  {"name": "from the tests 1", "in": {"alsoHosts":{},"offHosts":[],"pages":[{"title":"Home / X","url":"https://x.com/home"}]}, "out": null},
+  {"name": "from the tests 2", "in": {"alsoHosts":{},"offHosts":[],"pages":[{"title":"Home / X","url":"https://x.com/home"},{"title":"Inbox (3) - me@example.com - Gmail","url":"https://mail.google.com/mail/u/0/#inbox"}]}, "out": "gmail"},
+  {"name": "from the tests 3", "in": {"alsoHosts":{"127.0.0.1":"gmail"},"offHosts":[],"pages":[{"title":"Inbox (2) - me@example.com - Gmail","url":"http://127.0.0.1:8123/page.html"}]}, "out": "gmail"},
+  {"name": "from the tests 4", "in": {"alsoHosts":{},"offHosts":[],"pages":[{"title":"(4) Facebook","url":"https://www.facebook.com/"}]}, "out": null},
+  {"name": "from the tests 5", "in": {"alsoHosts":{},"offHosts":["mail.google.com"],"pages":[{"title":"Inbox (3) - me@example.com - Gmail","url":"https://mail.google.com/mail/u/0/#inbox"}]}, "out": null},
+  {"name": "from the tests 6", "in": {"alsoHosts":{},"offHosts":[],"pages":[{"title":"Inbox (2) - me@example.com - Gmail","url":"http://127.0.0.1:8123/page.html"}]}, "out": null},
+  {"name": "from the tests 7", "in": {"alsoHosts":{},"offHosts":[],"pages":[{"title":"(1) Home / X","url":"https://x.com/home"},{"title":"Inbox (3) - me@example.com - Gmail","url":"https://mail.google.com/mail/u/0/#inbox"}]}, "out": "x"},
+  {"name": "edge 1", "in": {"alsoHosts":{" twitter.com ":"whatsApp","#EA4335":"x","127.0.0.1(4) Facebook":"x"},"offHosts":["about:","#FFFFFF"],"pages":[{"title":"#EA4335","url":" web.whatsapp.com "}]}, "out": null},
+  {"name": "edge 2", "in": {"alsoHosts":{},"offHosts":["http://127.0.0.1:8123/page.html"],"pages":[{"title":"A/B/C.TXT","url":"a/b/c.txt"},{"title":"http://","url":"#EA4335https://x.com/home"},{"title":" - ","url":"0"}]}, "out": null},
+  {"name": "edge 3", "in": {"alsoHosts":{"^":"gmail","mail.google.com":"gmail"},"offHosts":[" - favoriteBadgeOffHosts","mail.google.com","#EA4335"," cmd+shift+t ","http://127.0.0.1:8123/page.html"," key=value "],"pages":[{"title":"#EA4335","url":"#FFFFFF"},{"title":" x.com ","url":"x.com"},{"title":" x.com ","url":"#EA43"},{"title":"#EA4335","url":"badge_opacityInbox (2) - me@example.com - Gmail"},{"title":"mail.google.com","url":"mobile.twitter.co"},{"title":"#FFFFFF","url":"MAIL.GOOGLE.COM"}]}, "out": null},
+  {"name": "from the tests 8", "in": {"alsoHosts":{},"offHosts":[],"pages":[]}, "out": null},
+  {"name": "from the tests 9", "in": {"alsoHosts":{},"offHosts":[],"pages":[{"title":"Inbox (3) - me@example.com - Gmail","url":"https://mail.google.com/mail/u/0/#inbox"}]}, "out": "gmail"},
+  {"name": "from the tests 10", "in": {"alsoHosts":{"127.0.0.1":"gmail"},"offHosts":["127.0.0.1"],"pages":[{"title":"Inbox (2) - me@example.com - Gmail","url":"http://127.0.0.1:8123/page.html"}]}, "out": null},
+  {"name": "from the tests 11", "in": {"alsoHosts":{},"offHosts":["x.com"],"pages":[{"title":"(1) Home / X","url":"https://x.com/home"},{"title":"Inbox (3) - me@example.com - Gmail","url":"https://mail.google.com/mail/u/0/#inbox"}]}, "out": "gmail"},
+  {"name": "word (20+) …", "in": {"alsoHosts":{},"offHosts":[],"pages":[{"title":"(20+) …","url":"https://x.com/home"}]}, "out": "x"},
+  {"name": "word messenger.com", "in": {"alsoHosts":{},"offHosts":[],"pages":[{"title":"(4) Facebook","url":"https://www.messenger.com/"}]}, "out": "messenger"},
+  {"name": "word mobile.twitter.com", "in": {"alsoHosts":{},"offHosts":[],"pages":[{"title":"(4) Facebook","url":"https://mobile.twitter.com/"}]}, "out": "x"},
+  {"name": "word mobile.x.com", "in": {"alsoHosts":{},"offHosts":[],"pages":[{"title":"(4) Facebook","url":"https://mobile.x.com/"}]}, "out": "x"},
+  {"name": "word www.messenger.com", "in": {"alsoHosts":{},"offHosts":[],"pages":[{"title":"(4) Facebook","url":"https://www.messenger.com/"}]}, "out": "messenger"}
+]},
+{"id": "FavoriteBadge.centreInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10.5}
+]},
+{"id": "FavoriteBadge.color(_:dark:)", "takes": [["app", "FavoriteBadge.App"], ["dark", "Bool"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"app":"x","dark":true}, "out": "#FFFFFF"},
+  {"name": "from the tests 2", "in": {"app":"gmail","dark":true}, "out": "#EA4335"},
+  {"name": "from the tests 3", "in": {"app":"whatsApp","dark":true}, "out": "#EA4335"},
+  {"name": "from the tests 4", "in": {"app":"messenger","dark":false}, "out": "#EA4335"},
+  {"name": "from the tests 5", "in": {"app":"x","dark":false}, "out": "#444444"},
+  {"name": "from the tests 6", "in": {"app":"gmail","dark":false}, "out": "#EA4335"},
+  {"name": "edge 1", "in": {"app":"whatsApp","dark":false}, "out": "#EA4335"},
+  {"name": "edge 2", "in": {"app":"messenger","dark":true}, "out": "#EA4335"}
+]},
+{"id": "FavoriteBadge.fadeDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.3}
+]},
+{"id": "FavoriteBadge.fadeKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "badge_opacity"}
+]},
+{"id": "FavoriteBadge.frame(tile:)", "takes": [["size", "CGSize"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"size":{"height":32,"width":47}}, "out": {"height":5,"width":5,"x":34,"y":19}},
+  {"name": "edge 1", "in": {"size":{"height":32,"width":230.449}}, "out": {"height":5,"width":5,"x":217.449,"y":19}},
+  {"name": "edge 2", "in": {"size":{"height":13,"width":2}}, "out": {"height":5,"width":5,"x":-11,"y":0}},
+  {"name": "edge 3", "in": {"size":{"height":0.3,"width":0.3}}, "out": {"height":5,"width":5,"x":-12.7,"y":-12.7}},
+  {"name": "from the tests 2", "in": {"size":{"height":47,"width":72}}, "out": {"height":5,"width":5,"x":59,"y":34}},
+  {"name": "edge 4", "in": {"size":{"height":59,"width":120}}, "out": {"height":5,"width":5,"x":107,"y":46}}
+]},
+{"id": "FavoriteBadge.host(of:)", "takes": [["url", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"url":"not a url"}, "out": null},
+  {"name": "from the tests 2", "in": {"url":"https://notx.com/"}, "out": "notx.com"},
+  {"name": "from the tests 3", "in": {"url":"https://x.com/home"}, "out": "x.com"},
+  {"name": "from the tests 4", "in": {"url":"https://mobile.x.com/home"}, "out": "mobile.x.com"},
+  {"name": "from the tests 5", "in": {"url":"https://web.whatsapp.com/"}, "out": "web.whatsapp.com"},
+  {"name": "from the tests 6", "in": {"url":"https://www.facebook.com/"}, "out": "www.facebook.com"},
+  {"name": "from the tests 7", "in": {"url":"https://www.messenger.com/"}, "out": "www.messenger.com"},
+  {"name": "from the tests 8", "in": {"url":"https://messenger.com/t/123"}, "out": "messenger.com"},
+  {"name": "from the tests 9", "in": {"url":"https://calendar.google.com/"}, "out": "calendar.google.com"},
+  {"name": "from the tests 10", "in": {"url":"http://127.0.0.1:8123/page.html"}, "out": "127.0.0.1"},
+  {"name": "from the tests 11", "in": {"url":"https://github.com/notifications"}, "out": "github.com"},
+  {"name": "from the tests 12", "in": {"url":"https://MAIL.google.com/mail/u/1/"}, "out": "mail.google.com"},
+  {"name": "from the tests 13", "in": {"url":"https://twitter.com/notifications"}, "out": "twitter.com"},
+  {"name": "word (20+) …", "in": {"url":"https://(20+) …/home"}, "out": null}
+]},
+{"id": "FavoriteBadge.side", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "FavoriteBadge.unreadCount(title:app:)", "takes": [["title", "String"], ["app", "FavoriteBadge.App"]], "gives": "Int?", "cases": [
+  {"name": "from the tests 1", "in": {"app":"x","title":"Home / X"}, "out": null},
+  {"name": "from the tests 2", "in": {"app":"x","title":"(1) Home / X"}, "out": 1},
+  {"name": "from the tests 3", "in": {"app":"gmail","title":"Gmail"}, "out": null},
+  {"name": "from the tests 4", "in": {"app":"whatsApp","title":"WhatsApp"}, "out": null},
+  {"name": "from the tests 5", "in": {"app":"messenger","title":"Messenger"}, "out": null},
+  {"name": "from the tests 6", "in": {"app":"x","title":"(20+) Notifications / X"}, "out": 20},
+  {"name": "from the tests 7", "in": {"app":"gmail","title":"Inbox (0) - me@example.com - Gmail"}, "out": null},
+  {"name": "from the tests 8", "in": {"app":"gmail","title":"Inbox (1,234) - me@example.com - Gmail"}, "out": 1234},
+  {"name": "from the tests 9", "in": {"app":"whatsApp","title":"(5) WhatsApp"}, "out": 5},
+  {"name": "from the tests 10", "in": {"app":"messenger","title":"(1) Anna | Messenger"}, "out": 1},
+  {"name": "word (20+) …", "in": {"app":"x","title":"(20+) …"}, "out": 20}
+]}
+]}

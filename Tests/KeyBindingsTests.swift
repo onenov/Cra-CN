@@ -58,6 +58,7 @@ enum KeyBindingsTests {
         sharedNewGroupWithTabShortcut(registry)
         ownKeysBeforeDefaults(registry)
         notifyMeCommand(registry)
+        everyListedActionHasItsSymbol(registry)
         exitKeys(registry)
         pinnedTabKeys(registry, file: file)
         pinnedTabEditing(registry)
@@ -224,6 +225,17 @@ enum KeyBindingsTests {
         expect(action?.section == MenuSection.none && action?.shortcuts.isEmpty == true, "without a menu item or a shortcut")
         expect(["notify", "watch", "monitor"].allSatisfy { action?.triggers.contains($0) == true }, "found by notify, watch and monitor")
         expect(action?.symbol == "bell.badge" && action?.inCommandBar == true, "with a bell in the command bar")
+    }
+
+    // promise: #3208
+    /// No action the command bar lists, in Actions or outside it, falls back to a plain ⌘, and macOS can draw each one's.
+    @MainActor
+    static func everyListedActionHasItsSymbol(_ registry: KeyBindingRegistry) {
+        let listed = registry.actions.filter { $0.inCommandBar || ActionSearchScope.lists(actionID: $0.id, inCommandBar: $0.inCommandBar) }
+        let plain = listed.filter { $0.symbol == ActionSymbols.fallback }.map(\.id)
+        expect(plain.isEmpty && listed.count > 60, "every listed action has a symbol of its own (without: \(plain))")
+        let unknown = listed.filter { NSImage(systemSymbolName: $0.symbol, accessibilityDescription: nil) == nil }.map { "\($0.id): \($0.symbol)" }
+        expect(unknown.isEmpty, "macOS has every symbol (missing: \(unknown))")
     }
 
     // promise: #905

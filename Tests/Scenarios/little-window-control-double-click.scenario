@@ -1,0 +1,31 @@
+# A double click on a Little Window's address, as one makes to take the whole address, never zooms the window, nor does one on
+# Back or "Open in". macOS 27 zooms for a double click on a plain view or a label in the hidden title bar's band, and the strip
+# lies in it: the address zoomed the window, with Cra in front and behind another app (read on GitHub's macOS 27.0.1, 1 Jan
+# 2027; macOS 26 doesn't). Each control marks itself out, which littleZoomTargets= reads on any macOS. The empty strip still
+# zooms (little-window-title-double-click).
+arg -AppleActionOnDoubleClick
+arg Maximize
+budget rss=700 stalls50=20
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true}
+cra://open?url=${PAGE}?n=main
+expect-log loaded 127\.0\.0\.1
+cra://debug?littleBackground=${PAGE}?n=one
+expect-log GET /page\.html\?n=one
+cra://debug?littleFrame=40,40,720,500
+until-log cra://debug?littlePlace=start little place start: .*size=720x500
+# The first page: the address and "Open in". Then a second one, with Back too.
+cra://debug?littleZoomTargets=first
+expect-log little zoom targets first: none$
+cra://debug?littleCard=go:${PAGE}?n=two
+expect-log GET /page\.html\?n=two
+until-log cra://debug?littleNav=second little nav second: back=1 pillX=113 pressMoves=0 hitBack=bar url=.*n=two$
+cra://debug?littleZoomTargets=second
+expect-log little zoom targets second: none$
+cra://debug?windowDoubleClick=back&target=little&at=93,23
+expect-log window double click back: hit=\S+ zoomed=0 grew=0
+until-log cra://debug?littleNav=wentBack little nav wentBack: back=0 pillX=83 .*url=.*n=one$
+cra://debug?windowDoubleClick=address&target=little&at=260,23
+expect-log window double click address: hit=\S+ zoomed=0 grew=0
+cra://debug?littlePlace=end
+expect-log little place end: .*size=720x500
+reject-log fault:

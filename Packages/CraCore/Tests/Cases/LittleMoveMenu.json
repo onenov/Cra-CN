@@ -1,0 +1,89 @@
+{"format": 1, "source": "LittleMoveMenu.swift", "functions": [
+{"id": "LittleMoveMenu.border", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "LittleMoveMenu.cornerRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "LittleMoveMenu.frame(rows:in:)", "takes": [["rows", "Int"], ["window", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"rows":0,"window":{"height":900,"width":1400,"x":100,"y":200}}, "out": {"height":110,"width":244,"x":1252,"y":986}},
+  {"name": "edge 1", "in": {"rows":138,"window":{"height":1,"width":120.266,"x":0,"y":9.99}}, "out": {"height":396,"width":244,"x":-127.734,"y":-389.01}},
+  {"name": "edge 2", "in": {"rows":398,"window":{"height":1,"width":0.1,"x":64.01,"y":90.662}}, "out": {"height":396,"width":244,"x":-183.89,"y":-308.33799999999997}},
+  {"name": "edge 3", "in": {"rows":138,"window":{"height":1,"width":3,"x":245,"y":1}}, "out": {"height":396,"width":244,"x":0,"y":-398}},
+  {"name": "edge 4", "in": {"rows":139,"window":{"height":396,"width":5,"x":222.936,"y":138}}, "out": {"height":396,"width":244,"x":-20.063999999999993,"y":134}},
+  {"name": "from the tests 2", "in": {"rows":2,"window":{"height":900,"width":1400,"x":100,"y":200}}, "out": {"height":138,"width":244,"x":1252,"y":958}}
+]},
+{"id": "LittleMoveMenu.headerHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 46}
+]},
+{"id": "LittleMoveMenu.iconColor(onTile:)", "takes": [["tile", "String"]], "gives": "RGB", "cases": [
+  {"name": "from the tests 1", "in": {"tile":"#000000"}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "from the tests 2", "in": {"tile":"#34C759"}, "out": {"b":0.13272478712600563,"g":0.2967666588547766,"r":0.07754706663541902}},
+  {"name": "from the tests 3", "in": {"tile":"#888888"}, "out": {"b":0.12833333333333297,"g":0.12833333333333297,"r":0.12833333333333297}},
+  {"name": "from the tests 4", "in": {"tile":"#FFE0D3"}, "out": {"b":0,"g":0.21788324420677346,"r":0.7374509803921558}},
+  {"name": "edge 1", "in": {"tile":"👩‍👩‍👧🇩🇰"}, "out": {"b":0.08999999999999964,"g":0.08999999999999964,"r":0.08999999999999964}},
+  {"name": "from the tests 5", "in": {"tile":"#D9F2E8"}, "out": {"b":0.3458823529411758,"g":0.46941176470588136,"r":0.16058823529411742}},
+  {"name": "from the tests 6", "in": {"tile":"#226149"}, "out": {"b":1,"g":1,"r":1}}
+]},
+{"id": "LittleMoveMenu.listHeight(rows:)", "takes": [["rows", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"rows":0}, "out": 64},
+  {"name": "from the tests 2", "in": {"rows":2}, "out": 92},
+  {"name": "from the tests 3", "in": {"rows":5}, "out": 230},
+  {"name": "from the tests 4", "in": {"rows":7}, "out": 322},
+  {"name": "from the tests 5", "in": {"rows":8}, "out": 350},
+  {"name": "edge 1", "in": {"rows":4}, "out": 184}
+]},
+{"id": "LittleMoveMenu.maxListHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 350}
+]},
+{"id": "LittleMoveMenu.noResultsHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 64}
+]},
+{"id": "LittleMoveMenu.order(_:target:)", "takes": [["spaces", "[String]"], ["target", "String"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"spaces":["WORK"],"target":" Alpha "}, "out": ["WORK"]},
+  {"name": "edge 2", "in": {"spaces":["<b class=\"x\">&amp;</b>Work","Wor","http://localhost:3000"],"target":"Hello WorldVictor"}, "out": ["<b class=\"x\">&amp;</b>Work","Wor","http://localhost:3000"]},
+  {"name": "edge 3", "in": {"spaces":["{\"a\":1}","Victor.Work"],"target":" Victor "}, "out": ["{\"a\":1}","Victor.Work"]},
+  {"name": "edge 4", "in": {"spaces":[],"target":"sub.example.co.uk"}, "out": []},
+  {"name": "edge 5", "in": {"spaces":["Bravo","Victor","Hello World","3.5Gone"],"target":"a,b;c"}, "out": ["Bravo","Victor","Hello World","3.5Gone"]},
+  {"name": "edge 6", "in": {"spaces":["Work/Hello World","Work","Victor","Victor"],"target":"Victor"}, "out": ["Victor","Victor","Work/Hello World","Work"]}
+]},
+{"id": "LittleMoveMenu.rightInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "LittleMoveMenu.rowHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 46}
+]},
+{"id": "LittleMoveMenu.scrollOffset(showing:from:rows:)", "takes": [["row", "Int"], ["offset", "CGFloat"], ["rows", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"offset":0,"row":4,"rows":5}, "out": 0},
+  {"name": "from the tests 2", "in": {"offset":0,"row":9,"rows":10}, "out": 110},
+  {"name": "from the tests 3", "in": {"offset":110,"row":0,"rows":10}, "out": 0},
+  {"name": "edge 1", "in": {"offset":45,"row":3,"rows":0}, "out": 0},
+  {"name": "edge 2", "in": {"offset":32.01,"row":16,"rows":19}, "out": 432},
+  {"name": "edge 3", "in": {"offset":25.639,"row":30,"rows":3600}, "out": 1076}
+]},
+{"id": "LittleMoveMenu.showsChevron(spaces:)", "takes": [["spaces", "Int"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"spaces":1}, "out": false},
+  {"name": "from the tests 2", "in": {"spaces":2}, "out": true}
+]},
+{"id": "LittleMoveMenu.textX", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 46}
+]},
+{"id": "LittleMoveMenu.tileRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "LittleMoveMenu.tileSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 26}
+]},
+{"id": "LittleMoveMenu.tileX", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "LittleMoveMenu.titleSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "LittleMoveMenu.topInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "LittleMoveMenu.width", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 244}
+]}
+]}

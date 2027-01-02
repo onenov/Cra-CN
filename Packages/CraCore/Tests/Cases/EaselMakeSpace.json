@@ -1,0 +1,60 @@
+{"format": 1, "source": "EaselMakeSpace.swift", "functions": [
+{"id": "Easel.SpaceHandle.corner", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "Easel.SpaceHandle.frame(edge:y:scale:)", "takes": [["edge", "Double"], ["y", "Double"], ["scale", "Double"]], "gives": "Easel.Rect", "cases": [
+  {"name": "edge 1", "in": {"edge":0.5,"scale":0.5,"y":0.5}, "out": {"height":26,"width":26,"x":23.5,"y":-12.5}},
+  {"name": "edge 2", "in": {"edge":-50,"scale":0.643,"y":250}, "out": {"height":20.21772939346812,"width":20.21772939346812,"x":-32.11508553654743,"y":239.89113530326594}},
+  {"name": "edge 3", "in": {"edge":800,"scale":-0.01,"y":294.5}, "out": {"height":-1300,"width":-1300,"x":-350,"y":944.5}},
+  {"name": "edge 4", "in": {"edge":50,"scale":1,"y":1}, "out": {"height":13,"width":13,"x":61.5,"y":-5.5}},
+  {"name": "edge 5", "in": {"edge":0.5,"scale":0,"y":0.5}, "out": {"height":"Infinity","width":"Infinity","x":"Infinity","y":"-Infinity"}},
+  {"name": "edge 6", "in": {"edge":26,"scale":800,"y":47.98}, "out": {"height":0.01625,"width":0.01625,"x":26.014375,"y":47.971875}},
+  {"name": "from the tests 1", "in": {"edge":0,"scale":0.5,"y":300}, "out": {"height":26,"width":26,"x":23,"y":287}}
+]},
+{"id": "Easel.SpaceHandle.inset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 11.5}
+]},
+{"id": "Easel.SpaceHandle.lineAlpha", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "Easel.SpaceHandle.lineWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "Easel.SpaceHandle.reach", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 28}
+]},
+{"id": "Easel.SpaceHandle.reaches(x:edge:scale:)", "takes": [["x", "Double"], ["edge", "Double"], ["scale", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"edge":100.01,"scale":801,"x":1e-06}, "out": false},
+  {"name": "edge 2", "in": {"edge":128,"scale":128,"x":12.99}, "out": false},
+  {"name": "edge 3", "in": {"edge":2,"scale":14,"x":2}, "out": true},
+  {"name": "edge 4", "in": {"edge":-0.5,"scale":-0.49,"x":2.068}, "out": false},
+  {"name": "from the tests 1", "in": {"edge":100,"scale":1,"x":90}, "out": false},
+  {"name": "from the tests 2", "in": {"edge":100,"scale":1,"x":200}, "out": false}
+]},
+{"id": "Easel.SpaceHandle.ring", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2.5}
+]},
+{"id": "Easel.SpaceHandle.size", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "Easel.makingSpace(at:by:)", "takes": [["self", "Easel"], ["y", "Double"], ["dy", "Double"]], "gives": "Easel", "cases": [
+  {"name": "edge 1", "in": {"dy":0,"self":{"id":"00000002-0000-4000-8000-000000000002","items":[{"frame":{"height":27,"width":240,"x":100,"y":400},"id":"00000003-0000-4000-8000-000000000003","kind":{"text":{"_0":"Note","size":18}},"z":0},{"frame":{"height":100,"width":100,"x":300,"y":100},"id":"00000004-0000-4000-8000-000000000004","kind":{"ellipse":{}},"z":1},{"frame":{"height":0,"width":100,"x":500,"y":150},"id":"00000005-0000-4000-8000-000000000005","kind":{"arrow":{"from":{"x":500,"y":150},"to":{"x":600,"y":150}}},"z":2},{"frame":{"height":100,"width":100,"x":100,"y":100},"id":"00000001-0000-4000-8000-000000000001","kind":{"rectangle":{}},"z":3}],"title":"Untitled Easel"},"y":0}, "out": {"id":"00000002-0000-4000-8000-000000000002","items":[{"frame":{"height":27,"width":240,"x":100,"y":400},"id":"00000003-0000-4000-8000-000000000003","kind":{"text":{"_0":"Note","size":18}},"z":0},{"frame":{"height":100,"width":100,"x":300,"y":100},"id":"00000004-0000-4000-8000-000000000004","kind":{"ellipse":{}},"z":1},{"frame":{"height":0,"width":100,"x":500,"y":150},"id":"00000005-0000-4000-8000-000000000005","kind":{"arrow":{"from":{"x":500,"y":150},"to":{"x":600,"y":150}}},"z":2},{"frame":{"height":100,"width":100,"x":100,"y":100},"id":"00000001-0000-4000-8000-000000000001","kind":{"rectangle":{}},"z":3}],"title":"Untitled Easel"}},
+  {"name": "edge 2", "in": {"dy":1e-06,"self":{"id":"00000006-0000-4000-8000-000000000006","items":[{"frame":{"height":100,"width":100,"x":100,"y":300},"id":"00000001-0000-4000-8000-000000000001","kind":{"rectangle":{}},"z":0},{"altText":"-1","color":"*.example.com","frame":{"height":100,"width":100,"x":110,"y":140},"id":"00000006-0000-4000-8000-000000000006","kind":{"rectangle":{}},"outlined":true,"shade":"purple"}],"palette":"theme","thumbnail":"00000006-0000-4000-8000-000000000006","title":"<b class=\"x\">&amp;</b>","titleSize":0,"titleStyle":"standard"},"y":4}, "out": {"id":"00000006-0000-4000-8000-000000000006","items":[{"frame":{"height":100,"width":100,"x":100,"y":300.000001},"id":"00000001-0000-4000-8000-000000000001","kind":{"rectangle":{}},"z":0},{"altText":"-1","color":"*.example.com","frame":{"height":100,"width":100,"x":110,"y":140.000001},"id":"00000006-0000-4000-8000-000000000006","kind":{"rectangle":{}},"outlined":true,"shade":"purple","z":1}],"palette":"theme","thumbnail":"00000006-0000-4000-8000-000000000006","title":"<b class=\"x\">&amp;</b>","titleSize":0,"titleStyle":"standard"}},
+  {"name": "edge 3", "in": {"dy":0,"self":{"id":"00000007-0000-4000-8000-000000000007","items":[{"frame":{"height":100,"width":100,"x":300,"y":100},"id":"00000001-0000-4000-8000-000000000001","kind":{"ellipse":{}},"z":1}],"palette":"vibrant","title":"github.com/a/b","titleStyle":"mono"},"y":4}, "out": {"id":"00000007-0000-4000-8000-000000000007","items":[{"frame":{"height":100,"width":100,"x":300,"y":100},"id":"00000001-0000-4000-8000-000000000001","kind":{"ellipse":{}},"z":0}],"palette":"vibrant","title":"github.com/a/b","titleStyle":"mono"}},
+  {"name": "edge 4", "in": {"dy":-0.01,"self":{"id":"00000004-0000-4000-8000-000000000004","items":[],"thumbnail":"00000003-0000-4000-8000-000000000003","title":"#FFF","titleSize":0,"titleStyle":"standard"},"y":256}, "out": {"id":"00000004-0000-4000-8000-000000000004","items":[],"thumbnail":"00000003-0000-4000-8000-000000000003","title":"#FFF","titleSize":0,"titleStyle":"standard"}},
+  {"name": "edge 5", "in": {"dy":1,"self":{"id":"00000008-0000-4000-8000-000000000008","items":[],"title":"https://example.com/","titleStyle":"mono"},"y":5316.212}, "out": {"id":"00000008-0000-4000-8000-000000000008","items":[],"title":"https://example.com/","titleStyle":"mono"}},
+  {"name": "edge 6", "in": {"dy":-0.01,"self":{"id":"00000007-0000-4000-8000-000000000007","items":[],"palette":"chill","title":"#fff","titleStyle":"standard"},"y":2}, "out": {"id":"00000007-0000-4000-8000-000000000007","items":[],"palette":"chill","title":"#fff","titleStyle":"standard"}}
+]},
+{"id": "Easel.movedBySpace(at:)", "takes": [["self", "Easel"], ["y", "Double"]], "gives": "[UUID]", "cases": [
+  {"name": "edge 1", "in": {"self":{"id":"00000008-0000-4000-8000-000000000008","items":[{"frame":{"height":100,"width":100,"x":100,"y":300},"id":"00000001-0000-4000-8000-000000000001","kind":{"rectangle":{}}},{"altText":"http://localhost:3000","color":" sub.example.co.uk ","frame":{"height":-1,"width":-0.1,"x":0,"y":0.26},"id":"00000008-0000-4000-8000-000000000008","kind":{"ellipse":{}},"outlined":false,"shade":"lightGreen","style":"wide"},{"frame":{"height":100,"width":100,"x":300,"y":100},"id":"00000004-0000-4000-8000-000000000004","kind":{"ellipse":{}},"z":1}],"thumbnail":"00000004-0000-4000-8000-000000000004","title":"æøå É 日本語","titleStyle":"serif"},"y":1}, "out": ["00000001-0000-4000-8000-000000000001","00000004-0000-4000-8000-000000000004"]},
+  {"name": "edge 2", "in": {"self":{"id":"00000001-0000-4000-8000-000000000001","items":[{"altText":"3.5","color":"what is this?","fixedWidth":false,"frame":{"height":150,"width":150,"x":11.49,"y":50},"id":"00000001-0000-4000-8000-000000000001","kind":{"rectangle":{}},"outlined":true,"shade":"darkGreen","style":"standard"},{"frame":{"height":100,"width":100,"x":100,"y":100},"id":"00000001-0000-4000-8000-000000000001","kind":{"rectangle":{}},"outlined":null}],"thumbnail":"00000006-0000-4000-8000-000000000006","title":"a/b/c.txt","titleStyle":"mono"},"y":1}, "out": ["00000001-0000-4000-8000-000000000001","00000001-0000-4000-8000-000000000001"]},
+  {"name": "edge 3", "in": {"self":{"id":"00000006-0000-4000-8000-000000000006","items":[],"thumbnail":"00000006-0000-4000-8000-000000000006","title":"a/b/c.txt","titleSize":1},"y":11.667}, "out": []},
+  {"name": "edge 4", "in": {"self":{"id":"00000003-0000-4000-8000-000000000003","items":[{"frame":{"height":27,"width":240,"x":100,"y":400},"id":"00000002-0000-4000-8000-000000000002","kind":{"text":{"_0":"Note","size":18}},"z":0},{"frame":{"height":100,"width":100,"x":300,"y":100},"id":"00000001-0000-4000-8000-000000000001","kind":{"ellipse":{}},"z":1},{"frame":{"height":0,"width":100,"x":500,"y":150},"id":"00000004-0000-4000-8000-000000000004","kind":{"arrow":{"from":{"x":500,"y":150},"to":{"x":600,"y":150}}},"z":2},{"frame":{"height":100,"width":100,"x":100,"y":100},"id":"00000005-0000-4000-8000-000000000005","kind":{"rectangle":{}},"z":3}],"title":"Untitled Easel","titleStyle":null},"y":15}, "out": ["00000002-0000-4000-8000-000000000002","00000001-0000-4000-8000-000000000001","00000004-0000-4000-8000-000000000004","00000005-0000-4000-8000-000000000005"]},
+  {"name": "edge 5", "in": {"self":{"id":"00000005-0000-4000-8000-000000000005","items":[{"frame":{"height":0,"width":100,"x":500,"y":150},"id":"00000008-0000-4000-8000-000000000008","kind":{"arrow":{"from":{"x":500,"y":150},"to":{"x":600,"y":150}}},"z":2}],"thumbnail":"00000002-0000-4000-8000-000000000002","title":"192.168.0.1[1,2]","titleSize":0,"titleStyle":"mono"},"y":0}, "out": ["00000008-0000-4000-8000-000000000008"]},
+  {"name": "edge 6", "in": {"self":{"id":"00000006-0000-4000-8000-000000000006","items":[],"thumbnail":null,"title":"a/b/c.txt","titleSize":1},"y":11.667}, "out": []},
+  {"name": "edge 7", "in": {"self":{"id":"00000001-0000-4000-8000-000000000001","items":[{"altText":"a\nb\tc","fixedWidth":false,"frame":{"height":0,"width":1.01,"x":0,"y":2.01},"id":"00000008-0000-4000-8000-000000000008","kind":{"arrow":{"from":{"x":500,"y":150},"to":{"x":600,"y":150}}},"outlined":true,"shade":"lightGreen","style":"standard"}],"palette":"chill","thumbnail":"00000004-0000-4000-8000-000000000004","title":"what is this?","titleSize":2.5,"titleStyle":"standard"},"y":2}, "out": ["00000008-0000-4000-8000-000000000008"]},
+  {"name": "edge 8", "in": {"self":{"id":"00000008-0000-4000-8000-000000000008","items":[],"palette":"vibrant","thumbnail":"00000006-0000-4000-8000-000000000006","title":"{\"a\":1}/about:blank","titleStyle":"serif"},"y":0}, "out": []},
+  {"name": "from the tests 1", "in": {"self":{"id":"00000001-0000-4000-8000-000000000001","items":[{"frame":{"height":200,"width":200,"x":400,"y":100},"id":"00000002-0000-4000-8000-000000000002","kind":{"rectangle":{}},"z":0},{"frame":{"height":200,"width":200,"x":300,"y":350},"id":"00000003-0000-4000-8000-000000000003","kind":{"ellipse":{}},"z":1},{"frame":{"height":60,"width":200,"x":100,"y":700},"id":"00000004-0000-4000-8000-000000000004","kind":{"arrow":{"from":{"x":100,"y":700},"to":{"x":300,"y":760}}},"z":2}],"title":"Untitled Easel"},"y":320}, "out": ["00000003-0000-4000-8000-000000000003","00000004-0000-4000-8000-000000000004"]},
+  {"name": "from the tests 2", "in": {"self":{"id":"00000001-0000-4000-8000-000000000001","items":[{"frame":{"height":200,"width":200,"x":400,"y":100},"id":"00000002-0000-4000-8000-000000000002","kind":{"rectangle":{}},"z":0},{"frame":{"height":200,"width":200,"x":300,"y":350},"id":"00000003-0000-4000-8000-000000000003","kind":{"ellipse":{}},"z":1},{"frame":{"height":60,"width":200,"x":100,"y":700},"id":"00000004-0000-4000-8000-000000000004","kind":{"arrow":{"from":{"x":100,"y":700},"to":{"x":300,"y":760}}},"z":2}],"title":"Untitled Easel"},"y":800}, "out": []}
+]}
+]}

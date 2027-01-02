@@ -614,32 +614,12 @@ extension MainWindowController {
         if let find = findPanel, find.frame != findPanelFrame(page: focusOnScreen) { find.setFrame(findPanelFrame(page: focusOnScreen), display: true) }
     }
 
-    /// Pages follow their cards without Chromium laying them out on every frame (an animated
-    /// window frame resized the page at each step, a synchronous layout each time, and the
-    /// page trailed its card). Each page takes its final frame at once; one that grows is
-    /// revealed from its old edges by a mask animated in step with the card. One that shrinks
-    /// needs nothing: its card, painted in the page's colour, slides under the gap.
+    /// DevTools windows, the link preview and the find bar go along with the cards; the pages are views in the cards.
     func animatePageWindows(to frames: [UUID: NSRect], duration: TimeInterval, timing: CAMediaTimingFunction) {
         guard let window, !frames.isEmpty else { return }
         lastPaneFrames = frames
         let focusRect = (browsers.visibleTabID.flatMap { frames[$0] }) ?? frames.values.first!
         let focusPage = browsers.visibleTabID.map { pageRect(forBody: focusRect, tab: $0) } ?? focusRect
-        for id in browsers.visibleTabIDs {
-            guard let w = browsers.runtime(for: id)?.hostWindow, let body = frames[id] else { continue }
-            let page = pageRect(forBody: body, tab: id)
-            let target = window.convertToScreen(page)
-            let from = w.frame
-            CATransaction.begin()
-            if from != target {
-                w.setFrame(target, display: true)
-                fillContentView(w)
-            }
-            updatePageCorners(w, page: page, body: body)
-            if w.isVisible, !EmbeddedPages.isHost(w), let cv = w.contentView {
-                revealPage(cv, from: from, to: target, duration: duration, timing: timing)
-            }
-            CATransaction.commit()
-        }
         NSAnimationContext.runAnimationGroup { ctx in
             ctx.duration = duration
             ctx.timingFunction = timing
@@ -651,43 +631,6 @@ extension MainWindowController {
                                               display: true)
             findPanel?.slide(to: findPanelFrame(page: window.convertToScreen(focusPage)))
         }
-    }
-
-    /// Masks a page that just grew from `from` to `to` (screen rects) down to the part it
-    /// covered before, then opens the mask to the full page over the card's animation.
-    private func revealPage(_ view: NSView, from: NSRect, to: NSRect, duration: TimeInterval, timing: CAMediaTimingFunction) {
-        // A page cut corner by corner (#1819) keeps its mask; it shows at its full size at once.
-        guard duration > 0, let layer = view.layer, !LayerCorners.hasMask(layer) else { return }
-        let shown = from.intersection(to)
-        guard !shown.isEmpty, shown.width < to.width - 0.5 || shown.height < to.height - 0.5 else { return }
-        let start = NSRect(x: shown.minX - to.minX, y: view.isFlipped ? to.maxY - shown.maxY : shown.minY - to.minY,
-                           width: shown.width, height: shown.height)
-        let end = view.bounds
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        let mask = CALayer()
-        mask.backgroundColor = NSColor.black.cgColor
-        // The moving edge is the card's edge, rounded like it.
-        mask.cornerRadius = layer.cornerRadius
-        mask.cornerCurve = .continuous
-        mask.maskedCorners = layer.maskedCorners
-        mask.frame = end
-        layer.mask = mask
-        CATransaction.setCompletionBlock { [weak layer, weak mask] in
-            if let layer, let mask, layer.mask === mask { layer.mask = nil }
-        }
-        let bounds = CABasicAnimation(keyPath: "bounds")
-        bounds.fromValue = NSValue(rect: NSRect(origin: .zero, size: start.size))
-        bounds.toValue = NSValue(rect: NSRect(origin: .zero, size: end.size))
-        let position = CABasicAnimation(keyPath: "position")
-        position.fromValue = NSValue(point: NSPoint(x: start.midX, y: start.midY))
-        position.toValue = NSValue(point: NSPoint(x: end.midX, y: end.midY))
-        let group = CAAnimationGroup()
-        group.animations = [bounds, position]
-        group.duration = duration
-        group.timingFunction = timing
-        mask.add(group, forKey: "reveal")
-        CATransaction.commit()
     }
 
     /// Where a page goes inside its pane body: the whole body, or, with Chrome's docked
@@ -883,13 +826,14 @@ extension MainWindowController {
 
     /// `cra://debug?rowTitle=<label>&row=<text in its tab's address>`: "row title <label>: 'title' away=1", what that tab's
     /// row shows and whether it wears the slash of a pinned tab away from its page (#1560); "no row at <text>".
-    func rowTitleReadout(_ label: String, row part: String) -> String {
+    func rowTitleReadout(_ label: String, row part: String, icon: Bool? = nil) -> String {
         window?.contentView?.layoutSubtreeIfNeeded()
         let rows = (window?.contentView.map { Self.views(TabRowView.self, in: $0) } ?? []).filter { !$0.isHiddenOrHasHiddenAncestor }
-        guard let m = rows.compactMap(\.model).first(where: { store.item($0.id)?.tab?.url.contains(part) == true }) else {
+        guard let row = rows.first(where: { $0.model.map { store.item($0.id)?.tab?.url.contains(part) == true } ?? false }), let m = row.model else {
             return "row title \(label): no row at \(part)"
         }
-        return "row title \(label): '\(m.title)' away=\(m.navigatedAway ? 1 : 0)"
+        let line = icon.map { " under='\(row.debugPointAtIcon($0))'" } ?? ""
+        return "row title \(label): '\(m.title)' away=\(m.navigatedAway ? 1 : 0)\(line)"
     }
 
     /// `cra://debug?responsiveTitleRow=<label>&row=<text in its tab's address>|hovered`: "responsive title row <label>:
@@ -952,9 +896,12 @@ extension MainWindowController {
 
     /// `cra://debug?rowCloses=<label>`: each shown tab row by its tab's address, with the button the pointer brings up at
     /// its end (TabRowView.closeReadout), sorted by address.
-    func rowClosesReadout(_ label: String) -> String {
+    func rowClosesReadout(_ label: String, press: String? = nil) -> String {
         window?.contentView?.layoutSubtreeIfNeeded()
         let rows = (window?.contentView.map { Self.views(TabRowView.self, in: $0) } ?? []).filter { !$0.isHiddenOrHasHiddenAncestor }
+        if let press {
+            rows.first { $0.model.map { store.item($0.id)?.tab?.url.contains(press) == true } ?? false }?.debugPressClose()
+        }
         let shown = rows.compactMap { row -> String? in
             guard let id = row.model?.id, let url = store.item(id)?.tab?.url else { return nil }
             return "\(url) \(row.closeReadout)"
@@ -1141,13 +1088,8 @@ extension MainWindowController {
     /// "Undock into separate window" on the engine: the frontend leaves the card for its own window.
     private func undockEmbeddedDevTools(_ w: NSWindow, tab: UUID) {
         guard let window else { return }
-        EmbeddedDevTools.restore(w)
-        if !w.styleMask.contains(.titled) {
-            DevToolsWindowChrome.undock(w, over: window, pageURL: browsers.runtime(for: tab)?.browser.currentURL)
-            w.makeKeyAndOrderFront(nil)
-        } else if !w.isVisible {
-            w.orderFront(nil)
-        }
+        let wasDocked = EmbeddedDevTools.restore(w)
+        EmbeddedDevTools.showUndocked(w, wasDocked: wasDocked, over: window, pageURL: browsers.runtime(for: tab)?.browser.currentURL)
     }
 
     /// The docked frontend moved its placeholder (also streamed while its splitter is dragged).
@@ -1358,12 +1300,25 @@ extension MainWindowController {
         }
     }
 
+    /// The page's link under a press, where a force click there peeks (ForceClickPeek.link). `pressed`: the press is on
+    /// its way to the page, and WebKit's own force click, its link preview, stays out of the Peek's way.
+    func forceClickLink(at press: NSEvent, pressed: Bool = false) -> String? {
+        guard let id = linkPreviewTabID ?? browsers.visibleTabID, let page = browsers.runtime(for: id)?.browser,
+              let hit = window?.contentView?.superview?.hitTest(press.locationInWindow), hit.isDescendant(of: page.containerView) else { return nil }
+        // Read at each press, so a change in System Settings counts at once.
+        let link = ForceClickPeek.link(overlay.status, modifiers: press.modifierFlags.rawValue, surface: statusBubble?.surface() ?? .tab,
+                                       enabled: ForceClickPeek.isOn(setting: store.settings.peekOnForceClick, system: ForceClickPeek.system))
+        if pressed { (page as? WebKitBrowser)?.webView?.allowsLinkPreview = link == nil }
+        return link
+    }
+
     /// Arc's Peek (PeekTrigger): the link opens over the window and the tab stays put.
     func browserManagerOpensPeek(url: String, fromTab tabID: UUID, pageURL: String, shiftClick: Bool, newTab: Bool) -> Bool {
         // Incognito windows peek too, on their off-the-record profile (Arc, #907).
-        guard PeekTrigger.opens(url, from: pageURL, shiftClick: shiftClick, newTab: newTab,
-                                               fromPinned: store.isPinned(tabID), settings: store.settings) else { return false }
         let page = browsers.runtimes[tabID]?.browser
+        guard PeekTrigger.opens(url, from: pageURL, shiftClick: shiftClick,
+                                forceClick: page.map { PageLastClick.wasForceClick(in: $0.containerView) } ?? false, newTab: newTab,
+                                fromPinned: store.isPinned(tabID), settings: store.settings) else { return false }
         let session = PeekPage.startsWithTheTabsSession(newTab: newTab, shiftClick: shiftClick, webKit: page is WebKitBrowser) ? page : nil
         app.openPeek(url: url, over: self, fromTab: tabID, session: session)
         return true
@@ -1396,6 +1351,15 @@ extension MainWindowController {
             closeTab(tabID)
             store.removeFromArchive(tabID)  // it moved, it wasn't closed
             app.openLittleWindow(url: url, activate: activate, space: space, fromOtherApp: true)
+        }
+    }
+
+    func browserManagerUnlocks(_ space: UUID, then: @escaping @MainActor () -> Void) {
+        DispatchQueue.main.async { [weak self] in
+            self?.app.unlockSpace(space) {
+                guard let self, !self.isTornDown else { return }
+                then()
+            }
         }
     }
 
@@ -1701,23 +1665,6 @@ extension MainWindowController {
         PeekTransition.fadeBackdrop(content, to: look.alpha, spring: spring)
         // The blur skips the cards' opaque fills (#1402); faded, they show what is under them, so it covers them again.
         shell.refreshBackdropCutout()
-        // Not a window drawing for releaseHiddenFrames: a child below this one, it stays transparent.
-        let pages = browsers.runtimes.filter { !releasingFrames.contains($0.key) }.values.compactMap(\.hostWindow).filter { $0.parent === window }
-        if let window {
-            // Each page window shrinks around the same point on screen as the page's card, by the card's scale.
-            let screenCenter = window.convertPoint(toScreen: content.convert(center, to: nil))
-            for page in pages where !EmbeddedPages.isHost(page) {
-                guard let view = page.contentView else { continue }
-                let pageCenter = view.convert(page.convertPoint(fromScreen: screenCenter), from: nil)
-                PeekTransition.scaleBackdrop(view, around: pageCenter, to: scale, spring: spring)
-            }
-        }
-        // A window's own alpha takes no spring: it eases over the spring's response, about where it reaches 95 %.
-        NSAnimationContext.runAnimationGroup { ctx in
-            ctx.duration = spring?.response ?? 0
-            ctx.timingFunction = PeekTransition.easeOutCubic
-            for w in pages { (spring == nil ? w : w.animator()).alphaValue = look.alpha }
-        }
     }
 
     /// Add To Split from a Peek: the peeked page, a new tab, joins `source` as a pane (Arc's

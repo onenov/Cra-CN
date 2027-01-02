@@ -1,0 +1,98 @@
+{"format": 1, "source": "BackToReferrer.swift", "functions": [
+{"id": "BackToReferrer.canNavigateBack(canGoBack:tab:referrer:inSplit:pinned:)", "takes": [["canGoBack", "Bool"], ["tab", "UUID"], ["referrer", "UUID?"], ["inSplit", "Bool"], ["pinned", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"canGoBack":false,"inSplit":false,"pinned":false,"referrer":null,"tab":"00000001-0000-4000-8000-000000000001"}, "out": false},
+  {"name": "from the tests 2", "in": {"canGoBack":false,"inSplit":false,"pinned":false,"referrer":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"}, "out": true},
+  {"name": "edge 1", "in": {"canGoBack":true,"inSplit":true,"pinned":false,"referrer":"00000006-0000-4000-8000-000000000006","tab":"00000004-0000-4000-8000-000000000004"}, "out": true}
+]},
+{"id": "BackToReferrer.step(canGoBack:tab:referrer:inSplit:pinned:)", "takes": [["canGoBack", "Bool"], ["tab", "UUID"], ["referrer", "UUID?"], ["inSplit", "Bool"], ["pinned", "Bool"]], "gives": "BackToReferrer.Step", "cases": [
+  {"name": "from the tests 1", "in": {"canGoBack":true,"inSplit":true,"pinned":true,"referrer":null,"tab":"00000001-0000-4000-8000-000000000001"}, "out": "history"},
+  {"name": "from the tests 2", "in": {"canGoBack":false,"inSplit":false,"pinned":true,"referrer":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"}, "out": "none"},
+  {"name": "from the tests 3", "in": {"canGoBack":false,"inSplit":false,"pinned":false,"referrer":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"}, "out": {"close":{"returnTo":"00000001-0000-4000-8000-000000000001"}}},
+  {"name": "edge 1", "in": {"canGoBack":false,"inSplit":false,"pinned":false,"referrer":"00000006-0000-4000-8000-000000000006","tab":"00000008-0000-4000-8000-000000000008"}, "out": {"close":{"returnTo":"00000006-0000-4000-8000-000000000006"}}},
+  {"name": "edge 2", "in": {"canGoBack":false,"inSplit":false,"pinned":false,"referrer":"00000005-0000-4000-8000-000000000005","tab":"00000008-0000-4000-8000-000000000008"}, "out": {"close":{"returnTo":"00000005-0000-4000-8000-000000000005"}}},
+  {"name": "edge 3", "in": {"canGoBack":false,"inSplit":false,"pinned":false,"referrer":"00000004-0000-4000-8000-000000000004","tab":"00000002-0000-4000-8000-000000000002"}, "out": {"close":{"returnTo":"00000004-0000-4000-8000-000000000004"}}},
+  {"name": "from the tests 4", "in": {"canGoBack":false,"inSplit":false,"pinned":false,"referrer":null,"tab":"00000001-0000-4000-8000-000000000001"}, "out": "none"},
+  {"name": "from the tests 5", "in": {"canGoBack":true,"inSplit":false,"pinned":false,"referrer":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"}, "out": "history"}
+]},
+{"id": "BackToReferrer.swipeBack(pageCanGoBack:tab:referrer:inSplit:pinned:)", "takes": [["pageCanGoBack", "Bool"], ["tab", "UUID"], ["referrer", "UUID?"], ["inSplit", "Bool"], ["pinned", "Bool"]], "gives": "BackToReferrer.Step", "cases": [
+  {"name": "edge 1", "in": {"inSplit":true,"pageCanGoBack":false,"pinned":false,"referrer":null,"tab":"00000002-0000-4000-8000-000000000002"}, "out": "none"},
+  {"name": "edge 2", "in": {"inSplit":true,"pageCanGoBack":true,"pinned":true,"referrer":"00000008-0000-4000-8000-000000000008","tab":"00000005-0000-4000-8000-000000000005"}, "out": "history"},
+  {"name": "edge 3", "in": {"inSplit":false,"pageCanGoBack":false,"pinned":false,"referrer":"00000007-0000-4000-8000-000000000007","tab":"00000008-0000-4000-8000-000000000008"}, "out": {"close":{"returnTo":"00000007-0000-4000-8000-000000000007"}}},
+  {"name": "edge 4", "in": {"inSplit":false,"pageCanGoBack":false,"pinned":false,"referrer":"00000004-0000-4000-8000-000000000004","tab":"00000003-0000-4000-8000-000000000003"}, "out": {"close":{"returnTo":"00000004-0000-4000-8000-000000000004"}}},
+  {"name": "edge 5", "in": {"inSplit":false,"pageCanGoBack":false,"pinned":false,"referrer":"00000006-0000-4000-8000-000000000006","tab":"00000003-0000-4000-8000-000000000003"}, "out": {"close":{"returnTo":"00000006-0000-4000-8000-000000000006"}}},
+  {"name": "edge 6", "in": {"inSplit":false,"pageCanGoBack":false,"pinned":false,"referrer":"00000002-0000-4000-8000-000000000002","tab":"00000004-0000-4000-8000-000000000004"}, "out": {"close":{"returnTo":"00000002-0000-4000-8000-000000000002"}}},
+  {"name": "from the tests 1", "in": {"inSplit":false,"pageCanGoBack":false,"pinned":true,"referrer":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"}, "out": "none"}
+]},
+{"id": "LittleBarSwipe.begin()", "takes": [["self", "LittleBarSwipe"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"travelX":0}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "LittleBarSwipe.distance", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 60}
+]},
+{"id": "LittleBarSwipe.end(cancelled:)", "takes": [["self", "LittleBarSwipe"], ["cancelled", "Bool"]], "gives": "LittleBarSwipe.Direction?", "cases": [
+  {"name": "from the tests 1", "in": {"cancelled":false,"self":{"travelX":0}}, "out": {"result":null,"self":{"changed":{}}}}
+]},
+{"id": "LittleBarSwipe.move(dx:dy:inverted:)", "takes": [["self", "LittleBarSwipe"], ["dx", "CGFloat"], ["dy", "CGFloat"], ["inverted", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"dx":1,"dy":8,"inverted":true,"self":{"travelX":0}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 1", "in": {"dx":0.875,"dy":77,"inverted":true,"self":{"travelX":0.875}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"dx":1.5,"dy":6.397,"inverted":false,"self":{"travelX":11}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "LittleNavButtons.backLeft", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 78}
+]},
+{"id": "LittleNavButtons.isOnBack(_:showsBack:)", "takes": [["x", "CGFloat"], ["showsBack", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"showsBack":true,"x":6}, "out": false},
+  {"name": "edge 2", "in": {"showsBack":true,"x":78}, "out": true},
+  {"name": "edge 3", "in": {"showsBack":false,"x":59.99}, "out": false},
+  {"name": "from the tests 1", "in": {"showsBack":false,"x":93}, "out": false},
+  {"name": "from the tests 2", "in": {"showsBack":true,"x":108}, "out": false}
+]},
+{"id": "LittleNavButtons.pillLeft(showsBack:)", "takes": [["showsBack", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"showsBack":false}, "out": 83},
+  {"name": "edge 2", "in": {"showsBack":true}, "out": 113}
+]},
+{"id": "LittleNavButtons.pillLeftAlone", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 83}
+]},
+{"id": "LittleNavButtons.showsBack(canGoBack:)", "takes": [["canGoBack", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"canGoBack":false}, "out": false},
+  {"name": "edge 2", "in": {"canGoBack":true}, "out": true}
+]},
+{"id": "LittleNavButtons.size", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "LittleWindowBack.step(pageCanGoBack:hasPage:peek:peekClosesOnBack:by:)", "takes": [["pageCanGoBack", "Bool"], ["hasPage", "Bool"], ["peek", "Bool"], ["peekClosesOnBack", "Bool"], ["input", "LittleWindowBack.Input"]], "gives": "LittleWindowBack.Step", "cases": [
+  {"name": "edge 1", "in": {"hasPage":false,"input":"swipe","pageCanGoBack":false,"peek":false,"peekClosesOnBack":false}, "out": "none"},
+  {"name": "edge 2", "in": {"hasPage":true,"input":"swipe","pageCanGoBack":false,"peek":false,"peekClosesOnBack":false}, "out": "close"},
+  {"name": "edge 3", "in": {"hasPage":false,"input":"swipe","pageCanGoBack":true,"peek":false,"peekClosesOnBack":false}, "out": "history"},
+  {"name": "edge 4", "in": {"hasPage":true,"input":"swipe","pageCanGoBack":false,"peek":true,"peekClosesOnBack":true}, "out": "close"},
+  {"name": "edge 5", "in": {"hasPage":false,"input":"command","pageCanGoBack":false,"peek":false,"peekClosesOnBack":false}, "out": "none"},
+  {"name": "edge 6", "in": {"hasPage":false,"input":"swipe","pageCanGoBack":false,"peek":false,"peekClosesOnBack":true}, "out": "none"},
+  {"name": "edge 7", "in": {"hasPage":false,"input":"command","pageCanGoBack":false,"peek":false,"peekClosesOnBack":true}, "out": "none"},
+  {"name": "edge 8", "in": {"hasPage":false,"input":"swipe","pageCanGoBack":false,"peek":true,"peekClosesOnBack":false}, "out": "none"},
+  {"name": "edge 9", "in": {"hasPage":false,"input":"command","pageCanGoBack":false,"peek":true,"peekClosesOnBack":false}, "out": "none"},
+  {"name": "edge 10", "in": {"hasPage":false,"input":"swipe","pageCanGoBack":false,"peek":true,"peekClosesOnBack":true}, "out": "none"},
+  {"name": "edge 11", "in": {"hasPage":false,"input":"command","pageCanGoBack":false,"peek":true,"peekClosesOnBack":true}, "out": "none"},
+  {"name": "edge 12", "in": {"hasPage":true,"input":"command","pageCanGoBack":false,"peek":false,"peekClosesOnBack":false}, "out": "none"},
+  {"name": "edge 13", "in": {"hasPage":true,"input":"swipe","pageCanGoBack":false,"peek":false,"peekClosesOnBack":true}, "out": "close"},
+  {"name": "edge 14", "in": {"hasPage":true,"input":"command","pageCanGoBack":false,"peek":false,"peekClosesOnBack":true}, "out": "none"},
+  {"name": "edge 15", "in": {"hasPage":true,"input":"swipe","pageCanGoBack":false,"peek":true,"peekClosesOnBack":false}, "out": "none"},
+  {"name": "edge 16", "in": {"hasPage":true,"input":"command","pageCanGoBack":false,"peek":true,"peekClosesOnBack":false}, "out": "none"},
+  {"name": "edge 17", "in": {"hasPage":true,"input":"command","pageCanGoBack":false,"peek":true,"peekClosesOnBack":true}, "out": "close"},
+  {"name": "edge 18", "in": {"hasPage":false,"input":"command","pageCanGoBack":true,"peek":false,"peekClosesOnBack":false}, "out": "history"},
+  {"name": "edge 19", "in": {"hasPage":false,"input":"swipe","pageCanGoBack":true,"peek":false,"peekClosesOnBack":true}, "out": "history"},
+  {"name": "edge 20", "in": {"hasPage":false,"input":"command","pageCanGoBack":true,"peek":false,"peekClosesOnBack":true}, "out": "history"},
+  {"name": "edge 21", "in": {"hasPage":false,"input":"swipe","pageCanGoBack":true,"peek":true,"peekClosesOnBack":false}, "out": "history"},
+  {"name": "edge 22", "in": {"hasPage":false,"input":"command","pageCanGoBack":true,"peek":true,"peekClosesOnBack":false}, "out": "history"},
+  {"name": "edge 23", "in": {"hasPage":false,"input":"swipe","pageCanGoBack":true,"peek":true,"peekClosesOnBack":true}, "out": "history"},
+  {"name": "edge 24", "in": {"hasPage":false,"input":"command","pageCanGoBack":true,"peek":true,"peekClosesOnBack":true}, "out": "history"},
+  {"name": "edge 25", "in": {"hasPage":true,"input":"swipe","pageCanGoBack":true,"peek":false,"peekClosesOnBack":false}, "out": "history"},
+  {"name": "edge 26", "in": {"hasPage":true,"input":"command","pageCanGoBack":true,"peek":false,"peekClosesOnBack":false}, "out": "history"},
+  {"name": "edge 27", "in": {"hasPage":true,"input":"swipe","pageCanGoBack":true,"peek":false,"peekClosesOnBack":true}, "out": "history"},
+  {"name": "edge 28", "in": {"hasPage":true,"input":"command","pageCanGoBack":true,"peek":false,"peekClosesOnBack":true}, "out": "history"},
+  {"name": "edge 29", "in": {"hasPage":true,"input":"swipe","pageCanGoBack":true,"peek":true,"peekClosesOnBack":false}, "out": "history"},
+  {"name": "edge 30", "in": {"hasPage":true,"input":"command","pageCanGoBack":true,"peek":true,"peekClosesOnBack":false}, "out": "history"},
+  {"name": "edge 31", "in": {"hasPage":true,"input":"swipe","pageCanGoBack":true,"peek":true,"peekClosesOnBack":true}, "out": "history"},
+  {"name": "edge 32", "in": {"hasPage":true,"input":"command","pageCanGoBack":true,"peek":true,"peekClosesOnBack":true}, "out": "history"}
+]}
+]}

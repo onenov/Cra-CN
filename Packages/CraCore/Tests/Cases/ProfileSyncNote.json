@@ -1,0 +1,10 @@
+{"format": 1, "source": "ProfileSyncNote.swift", "functions": [
+{"id": "ProfileSyncNote.plain(syncOn:)", "takes": [["syncOn", "Bool"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"syncOn":false}, "out": "Profiles are *not synced* between computers."},
+  {"name": "edge 2", "in": {"syncOn":true}, "out": "Profiles *sync* to your other Macs, not their logins or history."}
+]},
+{"id": "ProfileSyncNote.text(syncOn:)", "takes": [["syncOn", "Bool"]], "gives": "(sentence: String, bold: String)", "cases": [
+  {"name": "edge 1", "in": {"syncOn":false}, "out": {"bold":"not synced","sentence":"Profiles are \u00020\u0003 between computers."}},
+  {"name": "edge 2", "in": {"syncOn":true}, "out": {"bold":"sync","sentence":"Profiles \u00020\u0003 to your other Macs, not their logins or history."}}
+]}
+]}

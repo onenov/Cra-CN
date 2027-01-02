@@ -67,8 +67,7 @@ final class SidebarControlGlass {
             }
             let style: NSGlassEffectView.Style = regular ? .regular : .clear
             if glass.style != style { glass.style = style }
-            let radius = cornerRadius ?? host.layer?.cornerRadius ?? 0
-            if glass.cornerRadius != radius { glass.cornerRadius = radius }
+            setCorner(cornerRadius ?? host.layer?.cornerRadius ?? 0)
             if glass.alphaValue != opacity { glass.alphaValue = opacity }
             let appearance: NSAppearance.Name = dark ? .darkAqua : .aqua
             if glass.appearance?.name != appearance { glass.appearance = NSAppearance(named: appearance) }
@@ -83,6 +82,14 @@ final class SidebarControlGlass {
         if #available(macOS 26, *), let glass = background as? GlassBackground { return glass.style == .regular ? "regular" : "clear" }
         #endif
         return "none"
+    }
+
+    /// The glass's corner as drawn, nil without glass (cra://debug?favoriteLayers).
+    var cornerRadius: CGFloat? {
+        #if compiler(>=6.2)
+        if #available(macOS 26, *) { return (background as? GlassBackground)?.cornerRadius }
+        #endif
+        return nil
     }
 
     private weak var primary: (any SidebarGlassButton)?
@@ -155,7 +162,14 @@ final class SidebarControlGlass {
         return "\(Int(frame.width))x\(Int(frame.height))@\(styleReadout)\(filled)"
     }
 
-    func fit(to frame: CGRect) {
+    private func setCorner(_ radius: CGFloat) {
+        #if compiler(>=6.2)
+        if #available(macOS 26, *), let glass = background as? GlassBackground, glass.cornerRadius != radius { glass.cornerRadius = radius }
+        #endif
+    }
+
+    func fit(to frame: CGRect, cornerRadius: CGFloat? = nil) {
+        if let cornerRadius { setCorner(cornerRadius) }
         guard let background, background.frame != frame || (fill.map { $0.frame != frame } ?? false) else { return }
         CATransaction.begin()
         CATransaction.setDisableActions(true)

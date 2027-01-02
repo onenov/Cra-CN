@@ -30,14 +30,16 @@ public enum CleanURL {
     /// The address without tracking parameters (the families, click ids and site keys above). Anything that isn't
     /// an http(s) URL with such a parameter comes back unchanged, byte for byte.
     public static func withoutTrackers(_ url: String) -> String {
-        guard url.hasPrefix("http://") || url.hasPrefix("https://") else { return url }
+        let start = url.prefix(8).lowercased()
+        guard start.hasPrefix("http://") || start == "https://" else { return url }
         let hash = url.firstIndex(of: "#") ?? url.endIndex
         guard let q = url[..<hash].firstIndex(of: "?") else { return url }
         let pairs = url[url.index(after: q)..<hash].split(separator: "&", omittingEmptySubsequences: false)
         let siteKeys = siteKeys(String(url[..<q]))
         let kept = pairs.filter { pair in
             let key = pair.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false).first.map(String.init) ?? ""
-            let lower = key.lowercased()
+            // Match the name once decoded, but copy the original pairs we keep (#3195).
+            let lower = (key.removingPercentEncoding ?? key).lowercased()
             return !(trackerPrefixes.contains { lower.hasPrefix($0) } || trackerKeys.contains(lower) || siteKeys.contains(lower))
         }
         guard kept.count != pairs.count else { return url }
@@ -62,14 +64,26 @@ public enum CleanURL {
         let address = withoutTrackers(url)
         // Markdown's angle-bracket form keeps an unpaired parenthesis from ending the link early or leaving it open.
         // Paired ones (Wikipedia's Foo_(bar)) are read as they are, also by apps that don't know the brackets.
-        return "[\(title)](\(parenthesesPair(in: address) ? address : "<\(address)>"))"
+        let link = "[\(label(title))](\(pairs("(", ")", in: address) ? address : "<\(address)>"))"
+        // Markdown decodes character references in both halves. Protect their leading & once (#3288).
+        return link.replacingOccurrences(of: #"&(?=(?:[A-Za-z][A-Za-z0-9]*|#[0-9]+|#[xX][0-9a-fA-F]+);)"#,
+                                         with: "&amp;", options: .regularExpression)
     }
 
-    private static func parenthesesPair(in address: String) -> Bool {
+    /// A title can close the label early, hold a link of its own or escape the closing bracket (#3196). Paired brackets
+    /// ("[Bug]: …") read as they are, so those titles stay as written, as paired parentheses do.
+    private static func label(_ title: String) -> String {
+        if pairs("[", "]", in: title), !title.contains("\\"), !title.contains("](") { return title }
+        return title.replacingOccurrences(of: "\\", with: "\\\\")
+            .replacingOccurrences(of: "[", with: "\\[")
+            .replacingOccurrences(of: "]", with: "\\]")
+    }
+
+    private static func pairs(_ opening: Unicode.Scalar, _ closing: Unicode.Scalar, in text: String) -> Bool {
         var open = 0
-        for character in address.utf8 {
-            if character == UInt8(ascii: "(") { open += 1 }
-            if character == UInt8(ascii: ")") { open -= 1 }
+        for character in text.unicodeScalars {
+            if character == opening { open += 1 }
+            if character == closing { open -= 1 }
             if open < 0 { return false }
         }
         return open == 0

@@ -11,9 +11,15 @@ public enum TabCustomIcon {
     public static let symbolPrefix = "custom-symbol-"
     public static let imagePrefix = "custom-"
 
-    /// Whether a custom icon turns light on a dark space, as a site's dark glyph does: only a picked
-    /// symbol, which is drawn in black. An emoji and a picture keep their own colours.
+    /// Whether a custom icon turns light on a dark space, as a site's dark glyph does, whatever its pixels are: only a
+    /// picked symbol, which is drawn in black.
     public static func followsTheme(key: String) -> Bool { key.hasPrefix(symbolPrefix) }
+
+    /// The same with the pixels at hand: a picture the user chose turns too when it is of one colour (SpaceIconTint), as a
+    /// split's and a space's does. An emoji, and a picture of several colours, keep their own.
+    public static func followsTheme(key: String, isOneColor: @autoclosure () -> Bool) -> Bool {
+        followsTheme(key: key) || (isPicture(key: key) && isOneColor())
+    }
 
     /// Whether `key` is a picture's the user chose, neither an emoji's nor a symbol's.
     public static func isPicture(key: String) -> Bool {

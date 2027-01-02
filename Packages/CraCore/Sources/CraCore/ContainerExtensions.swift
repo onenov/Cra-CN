@@ -52,6 +52,17 @@ public struct ContainerExtensions: Codable, Equatable, Sendable {
         return (has, off)
     }
 
+    /// Chromium can keep an import's command-line entry after the last profile moved to the Web Store (#3172).
+    public static func isRetiredCopy(_ entry: [String: Any]?, id: String, directory: URL, copies: Set<String>) -> Bool {
+        guard entry?["location"] as? Int == ExtensionCopyRemovals.commandLineLocation, !copies.contains(id) else { return false }
+        guard let path = entry?["path"] as? String, path.hasPrefix("/") else { return false }
+        // Chromium notes the real path, also when Cra's data folder is a link to another disk (#906). The copy itself is
+        // gone, so only the folder it was in can be resolved.
+        let copy = URL(fileURLWithPath: path, isDirectory: true)
+        return copy.lastPathComponent == id
+            && ExtensionCopyRemovals.normalized(copy.deletingLastPathComponent().path) == ExtensionCopyRemovals.normalized(directory.path)
+    }
+
     /// What a loaded container folder needs. `wanted`: the extensions it gets from the profiles, `wantedOff` the ones
     /// off there (`wanted(profileHas:profileOff:)`); `containerHas`: every extension the folder holds, `containerOff`
     /// those turned off there; `refused`: ones the store already said no to in this folder (#491).

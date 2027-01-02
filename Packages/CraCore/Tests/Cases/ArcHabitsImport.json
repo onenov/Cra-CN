@@ -1,0 +1,41 @@
+{"format": 1, "source": "ArcHabitsImport.swift", "functions": [
+{"id": "ArcHabitsImport.ArcKey.name", "takes": [["self", "ArcHabitsImport.ArcKey"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"same":["👩‍👩‍👧🇩🇰"]}}, "out": "👩‍👩‍👧🇩🇰"},
+  {"name": "edge 2", "in": {"self":{"opposite":["instantLinks"]}}, "out": "instantLinks"},
+  {"name": "edge 3", "in": {"self":{"same":["peekOnShiftClick"]}}, "out": "peekOnShiftClick"},
+  {"name": "edge 4", "in": {"self":{"same":["fiveSecondPreviews"]}}, "out": "fiveSecondPreviews"},
+  {"name": "edge 5", "in": {"self":{"opposite":["tidyTabTitleshttps://example.com/"]}}, "out": "tidyTabTitleshttps://example.com/"},
+  {"name": "edge 6", "in": {"self":{"same":["tidyTabs"]}}, "out": "tidyTabs"}
+]},
+{"id": "ArcHabitsImport.apply(_:to:)", "takes": [["values", "[ArcHabitsImport.Value]"], ["settings", "inout AppSettings"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"settings":{},"values":[]}, "out": {"result":0,"settings":{"changed":{}}}},
+  {"name": "edge 2", "in": {"settings":{"websiteAppearance":"automatic"},"values":[{"isOn":true,"name":"the fixture has every switch the other way from Cra's"},{"isOn":false,"name":"Warnbeforequitting"},{"isOn":true,"name":"instantLinks"}]}, "out": {"result":1,"settings":{"changed":{"instantLinks":true}}}},
+  {"name": "edge 3", "in": {"settings":{},"values":[{"isOn":true,"name":"showToolbar"},{"isOn":true,"name":"showToolbar"},{"isOn":true,"name":"tidyTabTitles"},{"isOn":true,"name":"sh"}]}, "out": {"result":1,"settings":{"changed":{"tidyTabTitles":true}}}},
+  {"name": "edge 4", "in": {"settings":{"littleWindowOnOptionCommandClickDefaultMigrated":false,"littleWindowShortcutEverywhere":false,"liveCalendar":false,"loadPinnedTabsOnLaunch":true},"values":[{"isOn":true,"name":"littleWindowShortcutEverywhere"},{"isOn":true,"name":"littleWindowShortcutEverywhere"}]}, "out": {"result":1,"settings":{"changed":{"littleWindowShortcutEverywhere":true}}}},
+  {"name": "word askOnPage", "in": {"settings":{},"values":[{"isOn":true,"name":"askOnPage"},{"isOn":true,"name":"showToolbar"},{"isOn":true,"name":"tidyTabTitles"},{"isOn":true,"name":"sh"}]}, "out": {"result":2,"settings":{"changed":{"askOnPage":true,"tidyTabTitles":true}}}},
+  {"name": "word fiveSecondPreviews", "in": {"settings":{},"values":[{"isOn":true,"name":"fiveSecondPreviews"},{"isOn":true,"name":"showToolbar"},{"isOn":true,"name":"tidyTabTitles"},{"isOn":true,"name":"sh"}]}, "out": {"result":2,"settings":{"changed":{"fiveSecondPreviews":true,"tidyTabTitles":true}}}},
+  {"name": "word tidyDownloads", "in": {"settings":{},"values":[{"isOn":true,"name":"tidyDownloads"},{"isOn":true,"name":"showToolbar"},{"isOn":true,"name":"tidyTabTitles"},{"isOn":true,"name":"sh"}]}, "out": {"result":2,"settings":{"changed":{"tidyDownloads":true,"tidyTabTitles":true}}}}
+]},
+{"id": "ArcHabitsImport.arcKeys", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["modalEnabled","shiftClickModalEntryPointEnabled","disableShiftClickToOpenLinksInModal","globalLittleBrowserHotkeyEnabled","optionCommandClickLittleArcEntryPointEnabled","tidyTabsEnabled","renamePinnedTabsEnabled","renameDownloadsEnabled","hoverCardsEnabled","askOnPageEnabled","instantLinksEnabled","shouldWarnBeforeQuitting"]}
+]},
+{"id": "ArcHabitsImport.values(in:)", "takes": [["prefs", "[String: Any]"]], "gives": "[ArcHabitsImport.Value]", "cases": [
+  {"name": "edge 1", "in": {"prefs":{" and no other switchtidyTabsEnabled":4,"null":true}}, "out": []},
+  {"name": "edge 2", "in": {"prefs":{"":" fiveSecondPreviews ","optionCommandClickLittleArcEntryPointEnabled":false}}, "out": [{"isOn":false,"name":"littleWindowOnOptionCommandClick"}]},
+  {"name": "edge 3", "in": {"prefs":{"*.example.com":["007"]}}, "out": []},
+  {"name": "edge 4", "in": {"prefs":{"<key>autoArchiveTimeThreshold</key><string>day</string>":true,"instantLinksEnabled":"instantLinksEnabled","optionCommandClickLittleArcEntryPointEnabled":"YES/"}}, "out": []},
+  {"name": "edge 5", "in": {"prefs":{"https://github.com/crabrowser/cra/issues/1726":{"YES":"instantLinksEnabled","disableShiftClickToOpenLinksInModal":0,"modalEnabled":"instantLinksEnabled","tidyTabsEnabled":"https://github.com/crabrowser/cra/issues/1726"},"modalEnabled":{"modalEnabled":{}},"tidyDownloads":{}}}, "out": []},
+  {"name": "edge 6", "in": {"prefs":{"FIVESECONDPREVIEWS":" alone sets ","https://github.com/crabrowser/cra/issues/1726":{"id":"Tidytabsenabled","modalEnabled":{"disableShiftClickToOpenLinksInModal":{},"id":{"modalEnabled":"ABOUT:BLANK","name":"fiveSecondPreviews","tidyTabsEnabled":" only","type":""},"modalEnabled":["fiveSecondPreviews","fiveSecondPreviews's default","Tidytabsenabled"]},"tidyTabsEnabled":"👩‍👩‍👧🇩🇰"}}}, "out": []},
+  {"name": "edge 7", "in": {"prefs":{"-1":true,"007":{"modalEnabled":" -1 ","peekOnShiftClick":58.723}}}, "out": []},
+  {"name": "edge 8", "in": {"prefs":{"shiftClickModalEntryPointEnabled":{"tidyTabsEnabled":[{"shiftClickModalEntryPointEnabled":""},["a/b/c.txtmodalEnabled"],"æøå É 日本語"]}}}, "out": []},
+  {"name": "from the tests 1", "in": {"prefs":{}}, "out": []},
+  {"name": "from the tests 2", "in": {"prefs":{"modalEnabled":false}}, "out": [{"isOn":false,"name":"peekLinksToOtherSites"}]},
+  {"name": "from the tests 3", "in": {"prefs":{"autoArchiveTimeThreshold":"day"}}, "out": []},
+  {"name": "from the tests 4", "in": {"prefs":{"modalEnabled":1,"tidyTabsEnabled":"YES"}}, "out": []},
+  {"name": "from the tests 5", "in": {"prefs":{"disableShiftClickToOpenLinksInModal":true,"shiftClickModalEntryPointEnabled":1}}, "out": [{"isOn":false,"name":"peekOnShiftClick"}]},
+  {"name": "from the tests 6", "in": {"prefs":{"askOnPageEnabled":{},"hoverCardsEnabled":"true","instantLinksEnabled":[true],"modalEnabled":1,"renamePinnedTabsEnabled":1,"tidyTabsEnabled":0}}, "out": []},
+  {"name": "from the tests 7", "in": {"prefs":{"askOnPageEnabled":true,"disableShiftClickToOpenLinksInModal":false,"globalLittleBrowserHotkeyEnabled":false,"hoverCardsEnabled":true,"instantLinksEnabled":true,"modalEnabled":false,"optionCommandClickLittleArcEntryPointEnabled":false,"renameDownloadsEnabled":true,"renamePinnedTabsEnabled":true,"shouldWarnBeforeQuitting":false,"tidyTabsEnabled":false}}, "out": [{"isOn":false,"name":"peekLinksToOtherSites"},{"isOn":true,"name":"peekOnShiftClick"},{"isOn":false,"name":"littleWindowShortcutEverywhere"},{"isOn":false,"name":"littleWindowOnOptionCommandClick"},{"isOn":false,"name":"tidyTabs"},{"isOn":true,"name":"tidyTabTitles"},{"isOn":true,"name":"tidyDownloads"},{"isOn":true,"name":"fiveSecondPreviews"},{"isOn":true,"name":"askOnPage"},{"isOn":true,"name":"instantLinks"},{"isOn":false,"name":"warnBeforeQuitting"}]},
+  {"name": "from the tests 8", "in": {"prefs":{"askOnPageEnabled":true,"disableShiftClickToOpenLinksInModal":false,"globalLittleBrowserHotkeyEnabled":false,"hoverCardsEnabled":true,"instantLinksEnabled":true,"modalEnabled":false,"optionCommandClickLittleArcEntryPointEnabled":false,"renameDownloadsEnabled":true,"renamePinnedTabsEnabled":true,"shiftClickModalEntryPointEnabled":false,"shouldWarnBeforeQuitting":false,"tidyTabsEnabled":false}}, "out": [{"isOn":false,"name":"peekLinksToOtherSites"},{"isOn":false,"name":"peekOnShiftClick"},{"isOn":false,"name":"littleWindowShortcutEverywhere"},{"isOn":false,"name":"littleWindowOnOptionCommandClick"},{"isOn":false,"name":"tidyTabs"},{"isOn":true,"name":"tidyTabTitles"},{"isOn":true,"name":"tidyDownloads"},{"isOn":true,"name":"fiveSecondPreviews"},{"isOn":true,"name":"askOnPage"},{"isOn":true,"name":"instantLinks"},{"isOn":false,"name":"warnBeforeQuitting"}]},
+  {"name": "word littleWindowOnOptionCommandClick", "in": {"prefs":{"":" littleWindowOnOptionCommandClick ","optionCommandClickLittleArcEntryPointEnabled":false}}, "out": [{"isOn":false,"name":"littleWindowOnOptionCommandClick"}]}
+]}
+]}

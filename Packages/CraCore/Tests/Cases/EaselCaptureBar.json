@@ -1,0 +1,72 @@
+{"format": 1, "source": "EaselCaptureBar.swift", "functions": [
+{"id": "Easel.captureBarButton(at:_:card:)", "takes": [["p", "Easel.Point"], ["c", "Easel.Capture"], ["r", "Easel.Rect"]], "gives": "Easel.CaptureBarButton?", "cases": [
+  {"name": "edge 1", "in": {"c":{"image":"true.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","url":"ello World"},"p":{"x":-0.9,"y":150},"r":{"height":24,"width":220,"x":80,"y":100}}, "out": null},
+  {"name": "edge 2", "in": {"c":{"captured":"2026-01-15T11:59:59.900Z","image":"0","live":false,"scroll":{"x":400,"y":150},"title":"A","url":"A"},"p":{"x":285,"y":199},"r":{"height":150,"width":200,"x":100,"y":0.1}}, "out": null},
+  {"name": "edge 3", "in": {"c":{"area":{"height":40,"width":80,"x":100,"y":0.05},"captured":"2026-01-15T12:00:00.100Z","image":"github.com/a/b","url":"github.com/a/b","viewport":{"height":200,"width":0.05}},"p":{"x":200,"y":400},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": null},
+  {"name": "edge 4", "in": {"c":{"captured":"2026-01-15T12:00:00Z","image":"-1","live":false,"scroll":{"x":0,"y":197},"title":"javascript:alert(1) *.example.com","url":"{\"a\":1}"},"p":{"x":300,"y":0.1},"r":{"height":100,"width":100,"x":-0.9,"y":100}}, "out": null},
+  {"name": "edge 5", "in": {"c":{"area":{"height":-0.9,"width":2.1,"x":0.092,"y":1.1},"captured":"2026-01-15T12:00:00Z","image":"null","live":true,"scroll":{"x":-1.5,"y":-0.9},"title":"mailto:a@example.com","url":"http://localhost:3000","viewport":{"height":1.1,"width":0.1}},"p":{"x":0.1,"y":400},"r":{"height":0.1,"width":0.069,"x":0.1,"y":0.49}}, "out": null},
+  {"name": "edge 6", "in": {"c":{"area":{"height":100,"width":300,"x":100,"y":0.1},"captured":"2026-01-15T12:00:00.500Z","image":"https://www.example.com/path/page.html?q=1&b=two#part","live":true,"scroll":{"x":104,"y":95},"title":"../../etc","url":"a\nb\tc||ads.example.com^","viewport":{"height":1.1,"width":2}},"p":{"x":1.1,"y":200},"r":{"height":0.11,"width":0.1,"x":0.05,"y":1.1}}, "out": null},
+  {"name": "edge 7", "in": {"c":{"image":"chrome://settings","title":"example.comhttp://localhost:3000","url":"mailto:a@example.com  "},"p":{"x":80,"y":150},"r":{"height":0,"width":100,"x":510,"y":190}}, "out": null},
+  {"name": "edge 8", "in": {"c":{"area":null,"captured":"2026-01-15T12:00:00.100Z","image":"A","live":false,"url":"A","viewport":{"height":0.1,"width":801}},"p":{"x":115,"y":801},"r":{"height":-0.5,"width":4,"x":0.632,"y":16}}, "out": null},
+  {"name": "edge 9", "in": {"c":{"area":{"height":0.1,"width":19.99,"x":19.99,"y":26.275},"image":"1","live":true,"title":"example.com","url":"#FFF","viewport":{"height":0.1,"width":2.724}},"p":{"x":8,"y":8},"r":{"height":100,"width":220,"x":80,"y":100}}, "out": null},
+  {"name": "from the tests 1", "in": {"c":{"area":{"height":200,"width":300,"x":0,"y":0},"image":"a.png","url":"https://example.com","viewport":{"height":800,"width":1280}},"p":{"x":349,"y":376},"r":{"height":200,"width":80,"x":100,"y":200}}, "out": null},
+  {"name": "from the tests 2", "in": {"c":{"area":{"height":200,"width":300,"x":0,"y":0},"image":"a.png","url":"https://example.com","viewport":{"height":800,"width":1280}},"p":{"x":200,"y":300},"r":{"height":200,"width":300,"x":100,"y":200}}, "out": null},
+  {"name": "from the tests 3", "in": {"c":{"area":{"height":200,"width":300,"x":0,"y":0},"image":"a.png","url":"https://example.com","viewport":{"height":800,"width":1280}},"p":{"x":349,"y":376},"r":{"height":200,"width":300,"x":100,"y":200}}, "out": "showLive"},
+  {"name": "from the tests 4", "in": {"c":{"area":{"height":200,"width":300,"x":0,"y":0},"image":"a.png","url":"https://example.com","viewport":{"height":800,"width":1280}},"p":{"x":363,"y":376},"r":{"height":200,"width":300,"x":100,"y":200}}, "out": null},
+  {"name": "from the tests 5", "in": {"c":{"area":{"height":200,"width":300,"x":0,"y":0},"image":"a.png","url":"https://example.com","viewport":{"height":800,"width":1280}},"p":{"x":376,"y":376},"r":{"height":200,"width":300,"x":100,"y":200}}, "out": "open"}
+]},
+{"id": "Easel.captureBarButtonRects(_:card:)", "takes": [["c", "Easel.Capture"], ["r", "Easel.Rect"]], "gives": "[(Easel.CaptureBarButton, Easel.Rect)]", "cases": [
+  {"name": "edge 1", "in": {"c":{"area":{"height":0,"width":100,"x":500,"y":150},"captured":"2026-01-15T12:00:00Z","image":"<b class=\"x\">&amp;</b>","scroll":{"x":0,"y":197},"title":"<b class=\"x\">&amp;</b>","url":"https://example.com/"},"r":{"height":79,"width":0.9,"x":5,"y":0}}, "out": [["open",{"height":23,"width":23,"x":-29.1,"y":43.5}]]},
+  {"name": "edge 2", "in": {"c":{"area":{"height":150,"width":200,"x":100,"y":100},"captured":"1970-01-01T00:00:00Z","image":"Hello","live":false,"scroll":{"x":0,"y":0},"url":"{\"a\":1}","viewport":{"height":0,"width":0}},"r":{"height":150,"width":150,"x":100,"y":50}}, "out": [["showLive",{"height":23,"width":23,"x":188,"y":164.5}],["open",{"height":23,"width":23,"x":215,"y":164.5}]]},
+  {"name": "edge 3", "in": {"c":{"area":{"height":1234.5,"width":2,"x":49,"y":0.25},"captured":"2026-01-15T12:00:59Z","image":"#ff8800a","live":true,"scroll":{"x":0,"y":1234.51},"title":"192.168.0.1","url":"","viewport":{"height":10000,"width":1}},"r":{"height":16,"width":1.5,"x":100,"y":184}}, "out": [["showScreenshot",{"height":23,"width":23,"x":39.5,"y":164.5}],["open",{"height":23,"width":23,"x":66.5,"y":164.5}]]},
+  {"name": "edge 4", "in": {"c":{"image":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","live":false,"scroll":{"x":0,"y":150},"url":"[1,2]cmd+shift+t"},"r":{"height":100,"width":500,"x":0.99,"y":100}}, "out": [["open",{"height":23,"width":23,"x":465.99,"y":164.5}]]},
+  {"name": "edge 5", "in": {"c":{"captured":"2026-01-15T11:58:00Z","image":"https://example.com/","url":"-1"},"r":{"height":30,"width":300,"x":22,"y":0}}, "out": [["open",{"height":23,"width":23,"x":287,"y":-5.5}]]},
+  {"name": "edge 6", "in": {"c":{"captured":"2026-01-15T12:00:00Z","image":"cmd+shift+t/  spaced  out ","scroll":{"x":12.01,"y":200},"title":"a\nb\tc","url":"A"},"r":{"height":0,"width":44.682,"x":3,"y":10}}, "out": [["open",{"height":23,"width":23,"x":12.682000000000002,"y":-25.5}]]},
+  {"name": "edge 7", "in": {"c":{"area":{"height":-0.9,"width":2,"x":0.99,"y":1},"captured":"2026-01-15T12:01:00Z","image":"a\nb\tc","live":true,"title":"a\nb\tc||ads.example.com^","url":"a\nb\tc||ads.example.com^"},"r":{"height":100,"width":500,"x":100,"y":297}}, "out": [["open",{"height":23,"width":23,"x":565,"y":361.5}]]},
+  {"name": "edge 8", "in": {"c":{"area":{"height":7,"width":-135.575,"x":2,"y":3},"captured":"2026-01-17T12:00:00Z","image":"a\nb\tc","live":true,"scroll":{"x":0,"y":80},"title":"A\nb\tc","url":"<b class=\"x\">&amp;</b>../../etc","viewport":{"height":7,"width":135.575}},"r":{"height":30,"width":300,"x":0,"y":0}}, "out": [["showScreenshot",{"height":23,"width":23,"x":238,"y":-5.5}],["open",{"height":23,"width":23,"x":265,"y":-5.5}]]},
+  {"name": "edge 9", "in": {"c":{"image":"#FFF","url":""},"r":{"height":3.085,"width":18,"x":3.085,"y":2}}, "out": [["open",{"height":23,"width":23,"x":-13.915,"y":-30.415}]]},
+  {"name": "edge 10", "in": {"c":{"image":"#FFF","url":""},"r":{"height":3.085,"width":199.99,"x":3.085,"y":2}}, "out": [["open",{"height":23,"width":23,"x":168.07500000000002,"y":-30.415}]]},
+  {"name": "edge 11", "in": {"c":{"area":{"height":150,"width":200,"x":100,"y":100},"captured":"1970-01-01T00:00:00Z","image":"Hello","live":false,"scroll":{"x":0,"y":0},"url":"{\"a\":1}","viewport":null},"r":{"height":150,"width":150,"x":100,"y":50}}, "out": [["open",{"height":23,"width":23,"x":215,"y":164.5}]]},
+  {"name": "from the tests 1", "in": {"c":{"area":{"height":200,"width":300,"x":0,"y":0},"image":"a.png","url":"https://example.com","viewport":{"height":800,"width":1280}},"r":{"height":200,"width":300,"x":100,"y":200}}, "out": [["showLive",{"height":23,"width":23,"x":338,"y":364.5}],["open",{"height":23,"width":23,"x":365,"y":364.5}]]}
+]},
+{"id": "Easel.captureBarButtons(_:)", "takes": [["c", "Easel.Capture"]], "gives": "[Easel.CaptureBarButton]", "cases": [
+  {"name": "edge 1", "in": {"c":{"captured":"2026-01-15T12:00:00Z","image":"||ads.example.com^","live":true,"scroll":{"x":0,"y":80},"title":"File:///users/me/a.pdf","url":"cmd+shift+t"}}, "out": ["open"]},
+  {"name": "edge 2", "in": {"c":{"captured":"2025-01-15T12:00:00Z","image":"||as.example.com^","live":true,"scroll":{"x":5,"y":200},"title":"true","url":"||ads.example.com^","viewport":{"height":0,"width":29.924}}}, "out": ["open"]},
+  {"name": "edge 3", "in": {"c":{"area":{"height":5.99,"width":40.787,"x":5.99,"y":63},"image":"../../etcexample.com","live":false,"scroll":{"x":200,"y":0},"title":"Example.com","url":"example.com","viewport":{"height":6,"width":6}}}, "out": ["showLive","open"]},
+  {"name": "edge 4", "in": {"c":{"image":"a/b/c.txt","title":"%2F%zz.https://www.example.com/path/page.html?q=1&b=two#part","url":"%2F%zz.https://www.example.com/path/page.html?q=1&b=two#part"}}, "out": ["open"]},
+  {"name": "edge 5", "in": {"c":{"image":"<b class=\"x\">&amp;</b>","live":true,"scroll":{"x":24.946,"y":160},"title":"a","url":"A"}}, "out": ["open"]},
+  {"name": "edge 6", "in": {"c":{"captured":"2026-01-14T12:00:00Z","image":"0sub.example.co.uk","scroll":{"x":80,"y":150},"url":" ||ads.example.com^ "}}, "out": ["open"]},
+  {"name": "edge 7", "in": {"c":{"captured":"2026-01-15T12:00:00Z","image":"æøå É 日本語file:///Users/me/a.pdf","live":true,"scroll":{"x":0,"y":5},"title":"github.com/a/b.a\nb\tc","url":"github.com/a/b.a\nb\tc","viewport":{"height":36,"width":5}}}, "out": ["open"]},
+  {"name": "edge 8", "in": {"c":{"area":{"height":150,"width":150,"x":100,"y":50},"captured":"2026-01-22T12:00:00Z","image":"192.168.0.1æøå É 日本語","live":true,"scroll":{"x":10,"y":40},"title":"A","url":"javascript:alert(1)","viewport":{"height":0,"width":1.99}}}, "out": ["showScreenshot","open"]},
+  {"name": "edge 9", "in": {"c":{"area":{"height":150,"width":150,"x":100,"y":50},"captured":"2026-01-15T12:00:00Z","image":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","live":false,"url":"a\nb\tc","viewport":{"height":0.1,"width":0.281}}}, "out": ["showLive","open"]},
+  {"name": "from the tests 1", "in": {"c":{"area":{"height":200,"width":300,"x":0,"y":0},"image":"a.png","url":"https://example.com","viewport":{"height":800,"width":1280}}}, "out": ["showLive","open"]},
+  {"name": "from the tests 2", "in": {"c":{"area":{"height":200,"width":300,"x":0,"y":0},"image":"a.png","live":true,"url":"https://example.com","viewport":{"height":800,"width":1280}}}, "out": ["showScreenshot","open"]}
+]},
+{"id": "Easel.captureBarHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 36}
+]},
+{"id": "Easel.captureBarInset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "Easel.captureBarRect(card:)", "takes": [["r", "Easel.Rect"]], "gives": "Easel.Rect", "cases": [
+  {"name": "edge 1", "in": {"r":{"height":160,"width":60,"x":3599,"y":220}}, "out": {"height":36,"width":48,"x":3605,"y":338}},
+  {"name": "edge 2", "in": {"r":{"height":2,"width":2.01,"x":25,"y":2.01}}, "out": {"height":36,"width":-9.99,"x":31,"y":-37.99}},
+  {"name": "edge 3", "in": {"r":{"height":33,"width":32.01,"x":3,"y":2}}, "out": {"height":36,"width":20.009999999999998,"x":9,"y":-7}},
+  {"name": "edge 4", "in": {"r":{"height":1.462,"width":80.01,"x":80.01,"y":1.452}}, "out": {"height":36,"width":68.01,"x":86.01,"y":-39.086}},
+  {"name": "edge 5", "in": {"r":{"height":0.9,"width":0.5,"x":1,"y":0.396}}, "out": {"height":36,"width":-11.5,"x":7,"y":-40.704}},
+  {"name": "edge 6", "in": {"r":{"height":100,"width":100,"x":300,"y":49}}, "out": {"height":36,"width":88,"x":306,"y":107}}
+]},
+{"id": "Easel.captureButtonGap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "Easel.captureButtonSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 23}
+]},
+{"id": "Easel.showsCaptureBar(card:)", "takes": [["r", "Easel.Rect"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"r":{"height":120,"width":200,"x":100,"y":80}}, "out": true},
+  {"name": "edge 2", "in": {"r":{"height":81,"width":81,"x":1439.99,"y":-1.5}}, "out": true},
+  {"name": "edge 3", "in": {"r":{"height":-0.51,"width":79.99,"x":37,"y":0.5}}, "out": false},
+  {"name": "edge 4", "in": {"r":{"height":29,"width":283,"x":100,"y":185.5}}, "out": false},
+  {"name": "from the tests 1", "in": {"r":{"height":200,"width":80,"x":100,"y":200}}, "out": false}
+]}
+]}

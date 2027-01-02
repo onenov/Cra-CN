@@ -15,7 +15,8 @@ public struct QuickActionInvocation: Equatable, Sendable {
 
     #if os(macOS)
     /// The existing plugin host bounds execution and gives the snippet no page, file or network access.
-    public func resolve(executable: URL, timeout: TimeInterval = 0.25) -> String? {
+    /// `timeout` is the script's own. The host's start has `starting`: its first one after an update takes longer than a script may.
+    public func resolve(executable: URL, timeout: TimeInterval = 0.25, starting: TimeInterval = 10) -> String? {
         var input: [String: Any] = ["args": args]
         if let currentURL { input["currentURL"] = currentURL }
         guard let data = try? JSONSerialization.data(withJSONObject: input) else { return nil }
@@ -31,7 +32,7 @@ public struct QuickActionInvocation: Equatable, Sendable {
             """
         // No session origins are granted. A failed invocation leaves the original command-bar query untouched.
         guard let result = try? LiveFolderPluginProcess.invokeQuickAction(
-            executable: executable, script: wrapped, input: data, timeout: timeout),
+            executable: executable, script: wrapped, input: data, timeout: timeout, starting: starting),
               let value = try? JSONDecoder().decode(String.self, from: result), value.utf8.count <= 8192 else { return nil }
         return QuickActions.validURL(value)
     }

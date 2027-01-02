@@ -55,16 +55,19 @@ extension MainWindowController {
         }
     }
 
+    /// What cra.log calls the page at `url` in tab `id`: its host, or "(incognito)". Never the address (CraLog.host).
+    func logSite(_ url: String, of id: UUID) -> String { store.isIncognito(item: id) ? "(incognito)" : CraLog.host(url) }
+
     /// A ⌘-click or a middle click on Reload (the sidebar's ↻ or a toolbar's) duplicates tab `id` right after it, in the
     /// background, or in front with ⇧ too, as Chrome does (#1149); false when it was a plain click, which reloads. Logs
-    /// "reload: duplicated <address> in the background|in front".
+    /// "reload: duplicated <site> in the background|in front".
     func duplicateIfReloadClickAsks(_ id: UUID?) -> Bool {
         guard let id, let e = NSApp.currentEvent else { return false }
         let action = ReloadClick.action(commandHeld: e.modifierFlags.contains(.command), shiftHeld: e.modifierFlags.contains(.shift),
                                         byMouse: e.type == .leftMouseUp || e.type == .leftMouseDown,
                                         middleButton: e.isMiddleClick)
         guard case .duplicate(let select) = action, let copy = store.duplicateTab(id, window: windowID, select: select) else { return false }
-        CraLog.note("reload: duplicated \(copy.tab?.url ?? "-") \(select ? "in front" : "in the background")")
+        CraLog.note("reload: duplicated \(logSite(copy.tab?.url ?? "", of: copy.id)) \(select ? "in front" : "in the background")")
         return true
     }
 
@@ -77,7 +80,7 @@ extension MainWindowController {
 
     /// ⌘-click on Back or Forward (#797): the nearest page that way in tab `tab`'s history (the tab in
     /// front by default) opens in a new tab that comes to the front, where new tabs go, opened from
-    /// `tab`; `tab` stays on its page, as in Arc. Logs "history new tab: <direction> <address>".
+    /// `tab`; `tab` stays on its page, as in Arc. Logs "history new tab: <direction> <site>".
     func openHistoryInNewTab(_ direction: BackForwardMenu.Direction, from tab: UUID? = nil) {
         guard let id = tab ?? browsers.visibleTabID, let b = browsers.runtime(for: id)?.browser else { return }
         b.sendDevToolsMethod("Page.getNavigationHistory", params: "{}") { [weak self] result, _ in
@@ -92,7 +95,7 @@ extension MainWindowController {
     /// `id`, which stays on its page: ⌘-click on Back or Forward (#797) or on a row of their menu.
     private func openHistoryPage(_ page: BackForwardMenu.Row, _ direction: BackForwardMenu.Direction, from id: UUID) {
         store.createTab(url: page.url, title: page.title, in: store.spaceID(ofItem: id), select: true, window: windowID, referrer: id)
-        CraLog.note("history new tab: \(direction == .back ? "back" : "forward") \(page.url)")
+        CraLog.note("history new tab: \(direction == .back ? "back" : "forward") \(logSite(page.url, of: id))")
     }
 
     /// Right-click or hold Back or Forward (#416): the pages that way in tab `tab`'s history (a
@@ -105,12 +108,13 @@ extension MainWindowController {
         guard let id = tab ?? browsers.visibleTabID, let b = peek ?? browsers.runtime(for: id)?.browser else { return }
         let forPeek = peek != nil
         ArcTooltipController.shared.dismiss()
-        b.sendDevToolsMethod("Page.getNavigationHistory", params: "{}") { [weak self, weak anchor] result, _ in
+        b.sendDevToolsMethod("Page.getNavigationHistory", params: "{}") { [weak self, weak anchor] result, error in
             MainActor.assumeIsolated {
+                if result == nil { CraLog.note(BackForwardMenu.logLine(direction, rows: nil, error: error)) }
                 guard let self, let anchor, let parent = anchor.window, let result else { return }
                 let rows = swipe == nil ? BackForwardMenu.rows(history: result, direction: direction)
                                          : HeldHistorySwipe.rows(history: result, direction: direction)
-                CraLog.note("back-forward menu: \(direction == .back ? "back" : "forward"), \(rows.count) rows")
+                CraLog.note(BackForwardMenu.logLine(direction, rows: rows.count, error: nil))
                 guard !rows.isEmpty else { return }
                 let favicons = self.app.favicons
                 let items = rows.map { row in
@@ -735,7 +739,7 @@ extension MainWindowController {
                               resettablePinned: !pinnedTabsAway.isEmpty,
                               window: isBlank ? .blank : isIncognito ? .incognito : .normal,
                               littleWindowInFront: littleWindowInFront, makingSpace: sidebarUI.spaceCreation != nil,
-                              cards: store.settings.folderCards)
+                              cards: store.settings.cards(inToday: false))
     }
 
     /// Arc's Edit ▸ Copy URL as Quote, Save Page As and the page captures, on the open tab (PageCommands).
@@ -753,8 +757,7 @@ extension MainWindowController {
         PageCommands.capturePortrait(self)
     }
 
-    /// The toast's Save: Arc's "Save Capture Image" panel, in Downloads.
-    /// The capture menu's Save…: the save panel as a sheet on `sourceWindow` (the capture's, which stays up), `done` once
+    /// The capture menu's Save… and the toast's Save: Arc's "Save Capture Image" panel as a sheet on `sourceWindow` (the capture's, which stays up), `done` once
     /// it has gone (#2154).
     func saveCapture(_ png: Data, over sourceWindow: NSWindow? = nil, done: @escaping () -> Void = {}) {
         guard let window = sourceWindow ?? window else { return done() }

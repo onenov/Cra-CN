@@ -1,0 +1,52 @@
+{"format": 1, "source": "SiteControlCenterMotion.swift", "functions": [
+{"id": "SiteControlCenterMotion.badgeOpacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.28}
+]},
+{"id": "SiteControlCenterMotion.circleHoverScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.025}
+]},
+{"id": "SiteControlCenterMotion.circleScale(hovered:)", "takes": [["hovered", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"hovered":true}, "out": 1.025},
+  {"name": "from the tests 2", "in": {"hovered":false}, "out": 1}
+]},
+{"id": "SiteControlCenterMotion.duration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "SiteControlCenterMotion.footerEases(wasPressed:pressed:)", "takes": [["wasPressed", "Bool"], ["pressed", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"pressed":false,"wasPressed":true}, "out": true},
+  {"name": "from the tests 2", "in": {"pressed":true,"wasPressed":false}, "out": true},
+  {"name": "from the tests 3", "in": {"pressed":false,"wasPressed":false}, "out": false},
+  {"name": "edge 1", "in": {"pressed":true,"wasPressed":true}, "out": false}
+]},
+{"id": "SiteControlCenterMotion.footerHoverScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.02}
+]},
+{"id": "SiteControlCenterMotion.footerPressedOpacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.09}
+]},
+{"id": "SiteControlCenterMotion.footerPressedScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.975}
+]},
+{"id": "SiteControlCenterMotion.footerScale(hovered:pressed:)", "takes": [["hovered", "Bool"], ["pressed", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"hovered":true,"pressed":true}, "out": 0.975},
+  {"name": "from the tests 2", "in": {"hovered":true,"pressed":false}, "out": 1.02},
+  {"name": "from the tests 3", "in": {"hovered":false,"pressed":false}, "out": 1},
+  {"name": "edge 1", "in": {"hovered":false,"pressed":true}, "out": 0.975}
+]},
+{"id": "SiteControlTip.badge(_:size:)", "takes": [["badge", "CGRect"], ["size", "CGSize"]], "gives": "CGPoint", "cases": [
+  {"name": "from the tests 1", "in": {"badge":{"height":14,"width":14,"x":137,"y":197},"size":{"height":27,"width":38}}, "out": {"x":145.5,"y":175}},
+  {"name": "edge 1", "in": {"badge":{"height":0.01,"width":256,"x":0.09,"y":0.09},"size":{"height":0.001,"width":0}}, "out": {"x":129.59,"y":-1.906}},
+  {"name": "edge 2", "in": {"badge":{"height":32,"width":1,"x":5.49,"y":0},"size":{"height":14,"width":63.99}}, "out": {"x":7.49,"y":0}},
+  {"name": "edge 3", "in": {"badge":{"height":4.99,"width":32,"x":32,"y":135},"size":{"height":102,"width":2}}, "out": {"x":49.5,"y":33.495000000000005}},
+  {"name": "edge 4", "in": {"badge":{"height":5.5,"width":64,"x":0.065,"y":0.01},"size":{"height":19.414,"width":0.09}}, "out": {"x":33.565,"y":-18.654000000000003}},
+  {"name": "edge 5", "in": {"badge":{"height":10,"width":31.99,"x":-32,"y":-31},"size":{"height":31.99,"width":86}}, "out": {"x":-14.505000000000003,"y":-59.989999999999995}}
+]},
+{"id": "SiteControlTip.tile(_:size:)", "takes": [["tile", "CGRect"], ["size", "CGSize"]], "gives": "CGPoint", "cases": [
+  {"name": "from the tests 1", "in": {"size":{"height":27,"width":40},"tile":{"height":32,"width":48,"x":100,"y":200}}, "out": {"x":142.5,"y":226.5}},
+  {"name": "edge 1", "in": {"size":{"height":65,"width":9},"tile":{"height":101,"width":4.5,"x":1,"y":31}}, "out": {"x":0,"y":126.5}},
+  {"name": "edge 2", "in": {"size":{"height":98.5,"width":58.99},"tile":{"height":59.99,"width":0,"x":-1,"y":-1}}, "out": {"x":-6.5,"y":53.49}},
+  {"name": "edge 3", "in": {"size":{"height":65,"width":9},"tile":{"height":64,"width":52.581,"x":152,"y":53.581}}, "out": {"x":199.08100000000002,"y":112.081}},
+  {"name": "edge 4", "in": {"size":{"height":200,"width":39.99},"tile":{"height":39.99,"width":1.01,"x":100.01,"y":0.01}}, "out": {"x":95.52000000000001,"y":34.5}},
+  {"name": "edge 5", "in": {"size":{"height":0.016,"width":6.112},"tile":{"height":10040,"width":13.927,"x":1,"y":13.917}}, "out": {"x":9.427,"y":10048.417}}
+]}
+]}

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Writes one Sparkle feed per architecture. Installed copies of Cra check every
-# 8 hours (SUFeedURL: /update/Browser/Cra/current/appcast.xml). Intel copies read
+# 8 hours (SUFeedURL: /App/Cra/current/appcast.xml). Intel copies read
 # appcast-intel.xml (scripts/build.sh), written when the app is the Intel one. The update archive is
 # signed with SPARKLE_PRIVATE_KEY or the local CRA_SPARKLE_KEY_FILE.
 #   scripts/appcast.sh [Cra.zip] [Cra.app] [release-notes.html]
@@ -21,7 +21,7 @@ plist() { /usr/libexec/PlistBuddy -c "Print :$1" "$APP/Contents/Info.plist"; }
 VERSION="$(plist CFBundleShortVersionString)"
 BUILD="$(plist CFBundleVersion)"
 MIN_OS="$(plist LSMinimumSystemVersion)"
-URL="${CRA_UPDATE_URL:-https://io.orevx.com/update/Browser/Cra/$VERSION/$(basename "$ZIP")}"
+URL="${CRA_UPDATE_URL:-https://io.orevx.com/App/Cra/$VERSION/$(basename "$ZIP")}"
 
 SIGN=vendor/sparkle/bin/sign_update
 sign_file() {
@@ -78,7 +78,7 @@ cat > "$OUT" <<XML
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
     <title>Cra</title>
-    <link>https://io.orevx.com/update/Browser/Cra/manifest.json</link>
+    <link>https://io.orevx.com/App/Cra/manifest.json</link>
     <item>
       <title>Cra $VERSION</title>
       <pubDate>$(LC_ALL=C date -u "+%a, %d %b %Y %H:%M:%S +0000")</pubDate>

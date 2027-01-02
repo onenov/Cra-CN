@@ -1,0 +1,10 @@
+{"format": 1, "source": "SplitRowSeparator.swift", "functions": [
+{"id": "SplitRowSeparator.frame(rowHeight:iconSize:)", "takes": [["rowHeight", "Double"], ["iconSize", "Double"]], "gives": "(y: Double, height: Double)", "cases": [
+  {"name": "edge 1", "in": {"iconSize":17,"rowHeight":17}, "out": {"height":17,"y":0}},
+  {"name": "edge 2", "in": {"iconSize":1,"rowHeight":0.01}, "out": {"height":0.01,"y":0}},
+  {"name": "edge 3", "in": {"iconSize":34.01,"rowHeight":0}, "out": {"height":0,"y":0}},
+  {"name": "edge 4", "in": {"iconSize":999.99,"rowHeight":1.01}, "out": {"height":1.01,"y":0}},
+  {"name": "edge 5", "in": {"iconSize":10000,"rowHeight":4.99}, "out": {"height":4.99,"y":0}},
+  {"name": "edge 6", "in": {"iconSize":1439,"rowHeight":1440}, "out": {"height":1439,"y":0.5}}
+]}
+]}

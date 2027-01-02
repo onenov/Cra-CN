@@ -15,18 +15,16 @@ enum CraLog {
     private static let limit = 8 << 20
 
     static var file: URL { AppPaths.file("cra.log") }
-    static var previousFile: URL { AppPaths.file("cra.previous.log") }
-    static var chromiumPreviousFile: URL { AppPaths.file("chromium.previous.log") }
+    /// Earlier sessions' logs, newest first, whether or not there is one under each name (LogRotation).
+    static var previousFiles: [URL] { LogRotation.previousNames(of: "cra").map(AppPaths.file) }
+    static var chromiumPreviousFiles: [URL] { LogRotation.previousNames(of: "chromium").map(AppPaths.file) }
 
     /// Before Chromium starts. Only the Cra that owns the data folder rotates: a second launch
     /// that hands its URLs to the running one and quits would move that one's logs away.
     static func startSession(owner: Bool) {
-        let fm = FileManager.default
         if owner {
-            for (current, previous) in [(file, previousFile), (AppPaths.log, chromiumPreviousFile)] where fm.fileExists(atPath: current.path) {
-                try? fm.removeItem(at: previous)
-                try? fm.moveItem(at: current, to: previous)
-            }
+            LogRotation.rotate(file, into: previousFiles)
+            LogRotation.rotate(AppPaths.log, into: chromiumPreviousFiles)
         }
         // Above 10: Chromium's DevTools pipe needs descriptors 3 and 4 free (CraCDPPipeSetUp),
         // and this file is opened before Chromium starts.

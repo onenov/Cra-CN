@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Cra 的複數文字（繁體中文 zh-Hant，Discussion #240）。繁體中文無複數詞形變化，只需填寫 other。 -->
 <plist version="1.0">
 <dict>
 	<key>%lld Spaces</key>
@@ -547,6 +546,20 @@
 			<string>lld</string>
 			<key>other</key>
 			<string>已設定 %lld 條分流規則。</string>
+		</dict>
+	</dict>
+	<key>%lld Items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 個項目</string>
 		</dict>
 	</dict>
 </dict>

@@ -1,0 +1,39 @@
+{"format": 1, "source": "LittlePageHealth.swift", "functions": [
+{"id": "LittlePageHealth.Tries.limit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "LittlePageHealth.Tries.reset()", "takes": [["self", "LittlePageHealth.Tries"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"used":2}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "LittlePageHealth.Tries.take()", "takes": [["self", "LittlePageHealth.Tries"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"used":0}}, "out": {"result":true,"self":{"changed":{"used":1}}}}
+]},
+{"id": "LittlePageHealth.judge(_:)", "takes": [["look", "LittlePageHealth.Look"]], "gives": "LittlePageHealth.Verdict", "cases": [
+  {"name": "from the tests 1", "in": {"look":{"frameRate":null,"loading":true,"pageMeantHidden":false,"viewHidden":true,"viewSize":{"height":860,"width":1400},"viewport":{"height":860,"width":1400},"visibility":null,"windowShown":true}}, "out": {"stuck":[["its view is hidden"]]}},
+  {"name": "from the tests 2", "in": {"look":{"frameRate":0,"loading":false,"pageMeantHidden":true,"viewHidden":true,"viewSize":{"height":860,"width":1400},"viewport":{"height":860,"width":1400},"visibility":"hidden","windowShown":true}}, "out": "notJudged"},
+  {"name": "from the tests 3", "in": {"look":{"frameRate":0,"loading":false,"pageMeantHidden":false,"viewHidden":true,"viewSize":{"height":860,"width":1400},"viewport":{"height":860,"width":1400},"visibility":"hidden","windowShown":true}}, "out": {"stuck":[["its view is hidden","it says hidden","no frames"]]}},
+  {"name": "from the tests 4", "in": {"look":{"frameRate":null,"loading":false,"pageMeantHidden":false,"viewHidden":true,"viewSize":{"height":860,"width":1400},"viewport":{"height":860,"width":1400},"visibility":null,"windowShown":true}}, "out": {"stuck":[["its view is hidden","it didn't answer"]]}},
+  {"name": "from the tests 5", "in": {"look":{"frameRate":120,"loading":false,"pageMeantHidden":false,"viewHidden":false,"viewSize":{"height":860,"width":1400},"viewport":{"height":860,"width":1385},"visibility":"visible","windowShown":true}}, "out": "drawing"},
+  {"name": "from the tests 6", "in": {"look":{"frameRate":null,"loading":true,"pageMeantHidden":false,"viewHidden":false,"viewSize":{"height":860,"width":1400},"viewport":{"height":860,"width":1400},"visibility":null,"windowShown":true}}, "out": "notJudged"},
+  {"name": "from the tests 7", "in": {"look":{"frameRate":120,"loading":false,"pageMeantHidden":false,"viewHidden":false,"viewSize":{"height":860,"width":1400},"viewport":{"height":30,"width":48},"visibility":"visible","windowShown":true}}, "out": {"stuck":[["laid out at 48x30 in a 1400x860 view"]]}},
+  {"name": "edge 1", "in": {"look":{"frameRate":6,"loading":false,"pageMeantHidden":false,"viewHidden":false,"viewSize":{"height":861,"width":5.99},"viewport":null,"visibility":null,"windowShown":true}}, "out": {"stuck":[["it didn't answer"]]}},
+  {"name": "edge 2", "in": {"look":{"frameRate":null,"loading":false,"pageMeantHidden":true,"viewHidden":false,"viewSize":{"height":1385,"width":908},"viewport":null,"visibility":null,"windowShown":false}}, "out": "notJudged"},
+  {"name": "edge 3", "in": {"look":{"frameRate":0,"loading":false,"pageMeantHidden":false,"viewHidden":true,"viewSize":{"height":0.005,"width":24},"viewport":{"height":1,"width":49},"visibility":null,"windowShown":false}}, "out": "notJudged"},
+  {"name": "edge 4", "in": {"look":{"frameRate":null,"loading":false,"pageMeantHidden":true,"viewHidden":false,"viewSize":{"height":0.01,"width":12.613},"viewport":{"height":1399.99,"width":1.123},"visibility":null,"windowShown":false}}, "out": "notJudged"},
+  {"name": "edge 5", "in": {"look":{"frameRate":0,"loading":true,"pageMeantHidden":false,"viewHidden":false,"viewSize":{"height":64,"width":1233.5},"viewport":{"height":859,"width":1.99},"visibility":"it says hidden","windowShown":false}}, "out": "notJudged"},
+  {"name": "from the tests 8", "in": {"look":{"frameRate":null,"loading":false,"pageMeantHidden":false,"viewHidden":false,"viewSize":{"height":860,"width":1400},"viewport":{"height":860,"width":1400},"visibility":null,"windowShown":true}}, "out": {"stuck":[["it didn't answer"]]}},
+  {"name": "from the tests 9", "in": {"look":{"frameRate":0,"loading":false,"pageMeantHidden":false,"viewHidden":false,"viewSize":{"height":860,"width":1400},"viewport":{"height":860,"width":1400},"visibility":"hidden","windowShown":true}}, "out": {"stuck":[["it says hidden","no frames"]]}},
+  {"name": "from the tests 10", "in": {"look":{"frameRate":0,"loading":false,"pageMeantHidden":false,"viewHidden":false,"viewSize":{"height":860,"width":1400},"viewport":{"height":860,"width":1400},"visibility":"visible","windowShown":true}}, "out": {"stuck":[["no frames"]]}}
+]},
+{"id": "LittlePageHealth.sizeTolerance", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "LittlePageHealth.viewport(_:backingScale:)", "takes": [["text", "String"], ["backingScale", "CGFloat"]], "gives": "CGSize?", "cases": [
+  {"name": "from the tests 1", "in": {"backingScale":2,"text":"?"}, "out": null},
+  {"name": "from the tests 2", "in": {"backingScale":1,"text":"1400x860@1"}, "out": {"height":860,"width":1400}},
+  {"name": "edge 1", "in": {"backingScale":0.007,"text":""}, "out": null},
+  {"name": "edge 2", "in": {"backingScale":24,"text":"laid out at 48x30 in a 1400x860 view"}, "out": null},
+  {"name": "edge 3", "in": {"backingScale":1,"text":"1120x688@2.5.https://www.example.com/path/page.html?q=1&b=two#part"}, "out": {"height":688,"width":1120}},
+  {"name": "edge 4", "in": {"backingScale":0.333333,"text":"1400x860@1"}, "out": {"height":2580,"width":4200}}
+]}
+]}

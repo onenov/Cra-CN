@@ -1,0 +1,27 @@
+# What is typed right after opening Settings search reaches its field, also when Cra was busy and the click and the letters
+# waited together. The field takes the keyboard one turn after the click, and the letters before that were lost: on GitHub's
+# Macs, where the setting found first held Cra for 2.5 s, settings-search-focus failed two nights in a row (SettingsSearch.holds).
+requires screen
+env CRA_TEST_BACKGROUND=0
+env CRA_TEST_INPUT_WINDOW=front
+cra://debug?activate=1
+cra://debug?settingsPane=design
+wait 2
+cra://debug?stall=1500
+cra://debug?clickAt=843,14
+cra://debug?key=e,14,0
+cra://debug?key=d,2,0
+cra://debug?key=g,5,0
+cra://debug?key=e,14,0
+cra://debug?key=%0D,36,0
+expect-log settings search: showed design/pages, lit Page edges
+# The same with the shortcut.
+wait 2
+cra://debug?stall=1500
+cra://debug?key=f,3,1048576
+cra://debug?key=p,35,0
+cra://debug?key=e,14,0
+cra://debug?key=e,14,0
+cra://debug?key=k,40,0
+cra://debug?key=%0D,36,0
+expect-log settings search: showed tabs/views, lit Peek at links to other sites in every tab

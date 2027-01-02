@@ -39,16 +39,28 @@ expect-log background tab toast 2: New Tab Created$
 cra://debug?selectedTab=end
 expect-log selected tab end: \S+n=source$
 
-# A click on the toast opens the tab it announced last; the toast stays up and goes on its time (Arc 1.173.1).
+# A click opens the tab the toast announced last and dismisses the affordance immediately (do not cover the opened page).
 cra://debug?clickToast=1
 expect-log background tab toast clicked: \S+n=three$
 cra://debug?selectedTab=clicked
 expect-log selected tab clicked: \S+n=three$
 cra://debug?toastShown=afterclick
-expect-log toast shown afterclick: yes$
-wait 6
-cra://debug?toastShown=later
-expect-log toast shown later: no$
+expect-log toast shown afterclick: no$
 cra://debug?clickToast=1
 expect-log toast click: no toast to click
+
+# A later background tab still gets a fresh, tappable toast after the earlier one was consumed.
+cra://debug?cdp=Runtime.evaluate&params={"expression":"(a=>(a.href='${PAGE}?n=four',a.textContent='link',a.style.cssText='position:fixed;inset:0;z-index:11;background:pink',document.body.append(a),'placed four'))(document.createElement('a'))"}
+expect-log Cra cdp Runtime.evaluate .*"value":"placed four"
+cra://debug?clickAt=600,400&button=middle
+expect-log n=four HTTP
+expect-log background tab toast 3: New Tab Created$
+cra://debug?toastShown=fresh
+expect-log toast shown fresh: yes$
+cra://debug?clickToast=1
+expect-log background tab toast clicked: \S+n=four$
+cra://debug?selectedTab=freshclick
+expect-log selected tab freshclick: \S+n=four$
+cra://debug?toastShown=freshclick
+expect-log toast shown freshclick: no$
 reject-log fault:

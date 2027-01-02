@@ -885,3 +885,23 @@ on 17 Dec 2026 (#1793); the history below names them as they were.
     --version and macOS starts the Alerts helper bare, so a helper is known by its name now too. One that has lost its own
     Info.plist exits before it looks for the framework inside its own app. Scenario `helper-framework-gone`, steps `plist`
     and `bare` (signal 5 on -43).
+- **engine-159.0.8154.113-46**, published 1 Jan 2027: a new install gets Widevine at once (#3122, by NightFlareHub), and
+  Copy Link Address shows Cra's own toast (#3156, by vdxz). -45 had only the first and was never published.
+  - Chrome carries Widevine in its app; Cra downloads it with the component updater, which starts a minute after launch and
+    installs one part every 15 minutes. Until its turn came a site's request for Widevine was refused before any licence, so
+    SoundCloud skipped every protected song and nothing told Cra to move the site to Safari's engine.
+    `cra-widevine-first-install.patch` asks for it as it registers with none installed. Scenario `widevine-first-install`.
+  - Copying a link from the page's menu: the bridge adds `LinkCopiedToast`, `LinkToHighlightCopiedToast` and
+    `VideoFrameCopiedToast` to `--disable-features` and tells the page's delegate (`browserCopiedLink:`), which shows
+    "Copied Link" in Cra's toast. A copied video frame is silent, as a copied image is. Scenario `copy-link-toast`.
+- **engine-159.0.8154.113-47**, published 2 Jan 2027:
+  - The Back button lights up when a page's own history becomes reachable (#3109, by killswitch09). Scenario
+    `back-button-late-history`.
+  - What a page reads back under Fingerprinting protection no longer contradicts itself, and Dark websites leaves text and
+    drawings hidden that a page paints in its dark box's own colour (#3227, by c0nfsd): `fingerprinting-protection.patch`,
+    `cra-dark-hidden-text.patch`. Scenarios `fingerprinting-consistency` and `dark-websites-hidden-text`.
+  - An extension in a tab container opens its databases in the profile's (Discussion #1749):
+    `extension-shared-databases.patch`. Scenario `tab-container-extension-databases`.
+  - A private window closed while its page waits for an extension's request rules no longer ends Cra:
+    `cra-web-request-context-gone.patch`. Scenario `web-request-profile-closed`.
+  - A download whose pages are all closed still tells the app how it goes. Scenario `download-after-little-window`.

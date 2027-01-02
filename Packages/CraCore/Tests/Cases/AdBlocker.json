@@ -1,0 +1,12 @@
+{"format": 1, "source": "AdBlocker.swift", "functions": [
+{"id": "AdBlocker read and written", "takes": [["json", "AdBlocker"]], "gives": "AdBlocker", "cases": [
+  {"name": "edge 1", "in": {"json":"cra"}, "out": "cra"},
+  {"name": "edge 2", "in": {"json":"uBlockOrigin"}, "out": "uBlockOrigin"}
+]},
+{"id": "AdBlocker.blocker(on:)", "takes": [["self", "AdBlocker"], ["engine", "PageEngine"]], "gives": "AdBlocker", "cases": [
+  {"name": "edge 1", "in": {"engine":"chromium","self":"cra"}, "out": "cra"},
+  {"name": "edge 2", "in": {"engine":"webKit","self":"cra"}, "out": "cra"},
+  {"name": "edge 3", "in": {"engine":"chromium","self":"uBlockOrigin"}, "out": "uBlockOrigin"},
+  {"name": "edge 4", "in": {"engine":"webKit","self":"uBlockOrigin"}, "out": "cra"}
+]}
+]}

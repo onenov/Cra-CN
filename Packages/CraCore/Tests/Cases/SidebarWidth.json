@@ -1,0 +1,24 @@
+{"format": 1, "source": "SidebarWidth.swift", "functions": [
+{"id": "SidebarWidth.clamped(_:)", "takes": [["width", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"width":0}, "out": 164},
+  {"name": "edge 1", "in": {"width":6.668}, "out": 164},
+  {"name": "from the tests 2", "in": {"width":170}, "out": 170},
+  {"name": "from the tests 3", "in": {"width":200}, "out": 200},
+  {"name": "from the tests 4", "in": {"width":201}, "out": 201},
+  {"name": "from the tests 5", "in": {"width":214}, "out": 214}
+]},
+{"id": "SidebarWidth.edge(_:swiping:)", "takes": [["width", "Double"], ["swiping", "Bool"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"swiping":false,"width":282}, "out": 282},
+  {"name": "from the tests 2", "in": {"swiping":false,"width":281.4}, "out": 281},
+  {"name": "from the tests 3", "in": {"swiping":true,"width":322.2265625}, "out": 322.2265625},
+  {"name": "edge 1", "in": {"swiping":false,"width":-0.25}, "out": 0},
+  {"name": "edge 2", "in": {"swiping":true,"width":20}, "out": 20},
+  {"name": "edge 3", "in": {"swiping":true,"width":281.609375}, "out": 281.609375}
+]},
+{"id": "SidebarWidth.maximum", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 500}
+]},
+{"id": "SidebarWidth.minimum", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 164}
+]}
+]}

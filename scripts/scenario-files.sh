@@ -76,9 +76,21 @@ stage_manager_reason() {
   echo "changes a macOS setting for the whole Mac; CRA_SCENARIO_STAGE=1 runs it"
 }
 
-# Whether `scenario.sh all` may run it beside others (CRA_LANES): not one that takes the screen, serves a fixed port or
+# A scenario that "requires keyboard <why>" opens a panel macOS gives the keyboard to while another app is in front: what
+# a person types there meanwhile lands in the test copy (1 Jan 2027: a Return in VS Code pressed Save in
+# capture-menu-stays, which put its picture in their Documents folder). Says why unless the run may have the keyboard: one
+# that takes the screen (CRA_SCENARIO_SCREEN=1, as in the Nightly), a release's web features (CRA_SCENARIO_KEYBOARD=1) or
+# any on GitHub's Macs (GITHUB_ACTIONS), where nobody types: a pull request's "Changed scenarios" sets neither of those, and
+# a skip there reads as passed.
+keyboard_reason() {
+  [ "${CRA_SCENARIO_SCREEN:-}" = "1" ] || [ "${CRA_SCENARIO_KEYBOARD:-}" = "1" ] || [ "${GITHUB_ACTIONS:-}" = "true" ] && return 1
+  grep -q '^requires keyboard ' "$1" || return 1
+  sed -n 's/^requires keyboard  *//p' "$1" | head -1
+}
+
+# Whether `scenario.sh all` may run it beside others (CRA_LANES): not one that takes the screen or the keyboard, serves a fixed port or
 # compares snapshots, nor one that "requires alone <why>": what it measures (frames, helpers reaped, a core's worth of
 # CPU, focus) goes wrong while two other Cras share GitHub's virtual Mac, though it passes there by itself.
 runs_in_lane() {
-  ! grep -qE '^(requires screen|requires alone |port |snapshot)' "$1"
+  ! grep -qE '^(requires screen|requires keyboard |requires alone |port |snapshot)' "$1"
 }

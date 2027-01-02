@@ -1,0 +1,16 @@
+{"format": 1, "source": "PageInfoBar.swift", "functions": [
+{"id": "PageInfoBar.height", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "PageInfoBar.inset(for:)", "takes": [["bars", "[PageInfoBar]"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"bars":[{"cancel":" cancel","closeable":false,"id":4377001,"link":"CANCEL","message":"cancel","ok":null},{"cancel":"closeable","closeable":false,"id":4377000,"link":"closeable","message":"“Playwright” started debugging this browser","ok":"👩‍👩‍👧🇩🇰cancel"},{"cancel":null,"closeable":true,"id":10,"link":"  ","message":"CLOSEABLE","ok":"closeable"}]}, "out": 120},
+  {"name": "edge 2", "in": {"bars":[{"cancel":"messageid","closeable":true,"id":-1,"link":"a/b/c.txt","message":"  spaced  out ","ok":null},{"cancel":null,"closeable":true,"id":0,"link":"Cancel","message":"closeable","ok":"id"}]}, "out": 80},
+  {"name": "edge 3", "in": {"bars":[{"cancel":null,"closeable":false,"id":1440,"link":"-1","message":"closeable","ok":null}]}, "out": 40},
+  {"name": "edge 4", "in": {"bars":[]}, "out": 0},
+  {"name": "edge 5", "in": {"bars":[{"cancel":null,"closeable":false,"id":0,"link":null,"message":"","ok":null}]}, "out": 40},
+  {"name": "edge 6", "in": {"bars":[{"cancel":null,"closeable":true,"id":256,"link":"Cancel","message":"id","ok":"Cancel"},{"cancel":"{\"a\":1}","closeable":true,"id":128,"link":"message","message":"“Playwright” started debugging this browser","ok":"chrome://settings"},{"cancel":null,"closeable":false,"id":5,"link":null,"message":"message","ok":"Cancel"}]}, "out": 120},
+  {"name": "edge 7", "in": {"bars":[{"cancel":"https://www.example.com/path/page.html?q=1&b=two#part","closeable":false,"id":60,"link":null,"message":"../../etc","ok":"[1,2]"},{"cancel":"“Playwright” started debugging this browser","closeable":true,"id":40,"link":null,"message":"ok","ok":null},{"cancel":null,"closeable":false,"id":40,"link":null,"message":"sub.example.co.uk","ok":null},{"cancel":"id","closeable":true,"id":-40,"link":"“Playwright” started debugging this browser","message":"#FFF","ok":null},{"cancel":"closeable","closeable":true,"id":100,"link":"Allow","message":"link","ok":"id"},{"cancel":null,"closeable":false,"id":-1,"link":"cancel","message":"","ok":""}]}, "out": 240},
+  {"name": "edge 8", "in": {"bars":[{"cancel":" closeable ","closeable":false,"id":801,"link":"https://user:pw@example.com:8443/a%20b","message":"https://user:pw@example.com:8443/a%20b","ok":null}]}, "out": 40},
+  {"name": "from the tests 1", "in": {"bars":[{"cancel":"Cancel","closeable":true,"id":4377000,"link":null,"message":"“Playwright” started debugging this browser","ok":null}]}, "out": 40}
+]}
+]}

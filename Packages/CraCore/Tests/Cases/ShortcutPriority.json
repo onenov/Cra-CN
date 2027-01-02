@@ -1,0 +1,158 @@
+{"format": 1, "source": "ShortcutPriority.swift", "functions": [
+{"id": "KeyBindingOverrides read and written", "takes": [["json", "KeyBindingOverrides"]], "gives": "KeyBindingOverrides", "cases": [
+  {"name": "edge 1", "in": {"json":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}],"find":[{"key":"f","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}],"newTab":[{"key":"t","modifiers":1048576}],"nextTab":[{"key":"\t","modifiers":262144,"priority":"overrideWebView"},{"key":"","modifiers":1572864,"priority":"overrideWebView"}],"reload":[{"key":"r","modifiers":1048576}]}}, "out": {"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}],"find":[{"key":"f","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}],"newTab":[{"key":"t","modifiers":1048576}],"nextTab":[{"key":"\t","modifiers":262144,"priority":"overrideWebView"},{"key":"","modifiers":1572864,"priority":"overrideWebView"}],"reload":[{"key":"r","modifiers":1048576}]}}
+]},
+{"id": "KeyBindingOverrides.priority(for:)", "takes": [["self", "KeyBindingOverrides"], ["action", "String"]], "gives": "ShortcutPriority", "cases": [
+  {"name": "from the tests 1", "in": {"action":"newTab","self":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}],"find":[{"key":"f","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}],"newTab":[{"key":"t","modifiers":1048576}],"nextTab":[{"key":"\t","modifiers":262144,"priority":"overrideWebView"},{"key":"","modifiers":1572864,"priority":"overrideWebView"}],"reload":[{"key":"r","modifiers":1048576}]}}, "out": "overrideWebView"},
+  {"name": "from the tests 2", "in": {"action":"reload","self":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}],"find":[{"key":"f","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}],"newTab":[{"key":"t","modifiers":1048576}],"nextTab":[{"key":"\t","modifiers":262144,"priority":"overrideWebView"},{"key":"","modifiers":1572864,"priority":"overrideWebView"}],"reload":[{"key":"r","modifiers":1048576}]}}, "out": "low"},
+  {"name": "edge 1", "in": {"action":"viewSource","self":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}],"find":[{"key":"f","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}],"newTab":[{"key":"t","modifiers":1048576}],"nextTab":[{"key":"\t","modifiers":262144,"priority":"overrideWebView"},{"key":"","modifiers":1572864,"priority":"overrideWebView"}],"reload":[{"key":"r","modifiers":1048576}]}}, "out": "promptAfterConsumedByWebView"},
+  {"name": "from the tests 3", "in": {"action":"copyURL","self":{}}, "out": "overrideWebView"},
+  {"name": "from the tests 4", "in": {"action":"closeTab","self":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}]}}, "out": "low"},
+  {"name": "word addBottomSplit", "in": {"action":"addBottomSplit","self":{}}, "out": "overrideWebView"},
+  {"name": "word addRightSplit", "in": {"action":"addRightSplit","self":{}}, "out": "overrideWebView"},
+  {"name": "word addSplitView", "in": {"action":"addSplitView","self":{}}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word closeSplitPane", "in": {"action":"closeSplitPane","self":{}}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word closeWindow", "in": {"action":"closeWindow","self":{}}, "out": "overrideWebView"},
+  {"name": "word copyURLMarkdown", "in": {"action":"copyURLMarkdown","self":{}}, "out": "overrideWebView"},
+  {"name": "word copyURLQuote", "in": {"action":"copyURLQuote","self":{}}, "out": "overrideWebView"},
+  {"name": "word devTools", "in": {"action":"devTools","self":{}}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word editURL", "in": {"action":"editURL","self":{}}, "out": "overrideWebView"},
+  {"name": "word focusPaneDown", "in": {"action":"focusPaneDown","self":{}}, "out": "overrideWebView"},
+  {"name": "word focusPaneLeft", "in": {"action":"focusPaneLeft","self":{}}, "out": "overrideWebView"},
+  {"name": "word focusPaneRight", "in": {"action":"focusPaneRight","self":{}}, "out": "overrideWebView"},
+  {"name": "word focusPaneUp", "in": {"action":"focusPaneUp","self":{}}, "out": "overrideWebView"},
+  {"name": "word inspectElement", "in": {"action":"inspectElement","self":{}}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word joinNextMeeting", "in": {"action":"joinNextMeeting","self":{}}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word newIncognitoWindow", "in": {"action":"newIncognitoWindow","self":{}}, "out": "overrideWebView"},
+  {"name": "word newLittleWindow", "in": {"action":"newLittleWindow","self":{}}, "out": "overrideWebView"},
+  {"name": "word newWindow", "in": {"action":"newWindow","self":{}}, "out": "overrideWebView"},
+  {"name": "word pasteAndGo", "in": {"action":"pasteAndGo","self":{}}, "out": "overrideWebView"},
+  {"name": "word pinTab", "in": {"action":"pinTab","self":{}}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word previousTab", "in": {"action":"previousTab","self":{}}, "out": "overrideWebView"},
+  {"name": "word print", "in": {"action":"print","self":{}}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word promoteLittleWindow", "in": {"action":"promoteLittleWindow","self":{}}, "out": "overrideWebView"},
+  {"name": "word recentTab", "in": {"action":"recentTab","self":{}}, "out": "overrideWebView"},
+  {"name": "word recentTabBackward", "in": {"action":"recentTabBackward","self":{}}, "out": "overrideWebView"},
+  {"name": "word reopenClosedTab", "in": {"action":"reopenClosedTab","self":{}}, "out": "overrideWebView"},
+  {"name": "word revealTab", "in": {"action":"revealTab","self":{}}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word toggleDeveloperMode", "in": {"action":"toggleDeveloperMode","self":{}}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word toggleSidebar", "in": {"action":"toggleSidebar","self":{}}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word toggleToolbar", "in": {"action":"toggleToolbar","self":{}}, "out": "promptAfterConsumedByWebView"}
+]},
+{"id": "KeyBindingOverrides.setPriority(_:for:current:defaults:)", "takes": [["self", "KeyBindingOverrides"], ["priority", "ShortcutPriority"], ["action", "String"], ["current", "[KeyChord]"], ["defaults", "[KeyChord]"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"action":"closeTa","current":[{"key":"\u001b","modifiers":131072},{"key":"\b","modifiers":0},{"key":"share","modifiers":262144}],"defaults":[{"key":"s","modifiers":1048576}],"priority":"promptAfterConsumedByWebView","self":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}],"find":[{"key":"f","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}],"newTab":[{"key":"t","modifiers":1048576}],"nextTab":[{"key":"\t","modifiers":262144,"priority":"overrideWebView"},{"key":"","modifiers":1572864,"priority":"overrideWebView"}],"reload":[{"key":"r","modifiers":1048576}]}}, "out": {"self":{"changed":{"closeTa":[{"key":"\u001b","modifiers":131072,"priority":"promptAfterConsumedByWebView"},{"key":"\b","modifiers":0,"priority":"promptAfterConsumedByWebView"},{"key":"share","modifiers":262144,"priority":"promptAfterConsumedByWebView"}]}}}},
+  {"name": "edge 2", "in": {"action":"%2F%zz","current":[],"defaults":[],"priority":"low","self":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}],"find":[{"key":"f","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}],"newTab":[{"key":"t","modifiers":1048576}],"nextTab":[{"key":"\t","modifiers":262144,"priority":"overrideWebView"},{"key":"","modifiers":1572864,"priority":"overrideWebView"}],"reload":[{"key":"r","modifiers":1048576}]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"action":"share","current":[{"key":"","modifiers":0},{"key":"w","modifiers":786432},{"key":"file:///Users/me/a.pdfshare","modifiers":1048576}],"defaults":[{"key":"find","modifiers":3},{"key":"w","modifiers":1048576},{"key":"2","modifiers":262144}],"priority":"low","self":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}],"find":[{"key":"f","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}],"newTab":[{"key":"t","modifiers":1048576}],"nextTab":[{"key":"\t","modifiers":262144,"priority":"overrideWebView"},{"key":"","modifiers":1572864,"priority":"overrideWebView"}],"reload":[{"key":"r","modifiers":1048576}]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"action":"find","current":[{"key":"g","modifiers":1}],"defaults":[{"key":"\t","modifiers":262144}],"priority":"low","self":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}],"find":[{"key":"f","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}],"newTab":[{"key":"t","modifiers":1048576}],"nextTab":[{"key":"\t","modifiers":262144,"priority":"overrideWebView"},{"key":"","modifiers":1572864,"priority":"overrideWebView"}],"reload":[{"key":"r","modifiers":1048576}]}}, "out": {"self":{"changed":{"find":[{"key":"f","modifiers":1048576}]}}}},
+  {"name": "edge 5", "in": {"action":"%2F%zz","current":[{"key":"https://user:pw@example.com:8443/a%20b","modifiers":2}],"defaults":[],"priority":"low","self":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}],"find":[{"key":"f","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}],"newTab":[{"key":"t","modifiers":1048576}],"nextTab":[{"key":"\t","modifiers":262144,"priority":"overrideWebView"},{"key":"","modifiers":1572864,"priority":"overrideWebView"}],"reload":[{"key":"r","modifiers":1048576}]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"action":"share","current":[{"key":"  spaced  out ","modifiers":393216},{"key":"0","modifiers":0}],"defaults":[{"key":"KEY=VALUE","modifiers":0}],"priority":"low","self":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}],"find":[{"key":"f","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}],"newTab":[{"key":"t","modifiers":1048576}],"nextTab":[{"key":"\t","modifiers":262144,"priority":"overrideWebView"},{"key":"","modifiers":1572864,"priority":"overrideWebView"}],"reload":[{"key":"r","modifiers":1048576}]}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"action":"","current":[{"key":"\t","modifiers":0},{"key":"#FFF","modifiers":720},{"key":"\b","modifiers":1179648}],"defaults":[],"priority":"promptAfterConsumedByWebView","self":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}],"find":[{"key":"f","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}],"newTab":[{"key":"t","modifiers":1048576}],"nextTab":[{"key":"\t","modifiers":262144,"priority":"overrideWebView"},{"key":"","modifiers":1572864,"priority":"overrideWebView"}],"reload":[{"key":"r","modifiers":1048576}]}}, "out": {"self":{"changed":{"":[{"key":"\t","modifiers":0,"priority":"promptAfterConsumedByWebView"},{"key":"#FFF","modifiers":720,"priority":"promptAfterConsumedByWebView"},{"key":"\b","modifiers":1179648,"priority":"promptAfterConsumedByWebView"}]}}}},
+  {"name": "from the tests 1", "in": {"action":"share","current":[],"defaults":[],"priority":"overrideWebView","self":{"find":[{"key":"k","modifiers":1048576}]}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"action":"closeTab","current":[{"key":"w","modifiers":1048576}],"defaults":[{"key":"w","modifiers":1048576}],"priority":"low","self":{}}, "out": {"self":{"changed":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}]}}}},
+  {"name": "from the tests 3", "in": {"action":"find","current":[{"key":"k","modifiers":1048576}],"defaults":[{"key":"f","modifiers":1048576}],"priority":"promptAfterConsumedByWebView","self":{}}, "out": {"self":{"changed":{"find":[{"key":"k","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}]}}}},
+  {"name": "from the tests 4", "in": {"action":"closeTab","current":[{"key":"w","modifiers":1048576}],"defaults":[{"key":"w","modifiers":1048576}],"priority":"overrideWebView","self":{"closeTab":[{"key":"w","modifiers":1048576,"priority":"low"}]}}, "out": {"self":{"changed":{"closeTab":null}}}},
+  {"name": "from the tests 5", "in": {"action":"find","current":[{"key":"k","modifiers":1048576}],"defaults":[{"key":"f","modifiers":1048576}],"priority":"low","self":{"find":[{"key":"k","modifiers":1048576,"priority":"promptAfterConsumedByWebView"}]}}, "out": {"self":{"changed":{"find":[{"key":"k","modifiers":1048576}]}}}}
+]},
+{"id": "ShortcutPriority read and written", "takes": [["json", "ShortcutPriority"]], "gives": "ShortcutPriority", "cases": [
+  {"name": "edge 1", "in": {"json":"overrideWebView"}, "out": "overrideWebView"},
+  {"name": "edge 2", "in": {"json":"low"}, "out": "low"},
+  {"name": "edge 3", "in": {"json":"promptAfterConsumedByWebView"}, "out": "promptAfterConsumedByWebView"}
+]},
+{"id": "ShortcutPriority.arcDefaults", "takes": [], "gives": "[String: ShortcutPriority]", "cases": [
+  {"name": "value", "out": {"addSplitView":"promptAfterConsumedByWebView","clearToday":"low","closeSplitPane":"promptAfterConsumedByWebView","copyURLQuote":"overrideWebView","devTools":"promptAfterConsumedByWebView","inspectElement":"promptAfterConsumedByWebView","item1":"low","item2":"low","item3":"low","item4":"low","item5":"low","item6":"low","item7":"low","item8":"low","item9":"low","joinNextMeeting":"promptAfterConsumedByWebView","jsConsole":"low","newBlankWindow":"low","nextSpace":"low","openLibrary":"low","pinTab":"promptAfterConsumedByWebView","previousSpace":"low","print":"promptAfterConsumedByWebView","revealTab":"promptAfterConsumedByWebView","settings":"low","space1":"low","space2":"low","space3":"low","space4":"low","space5":"low","space6":"low","space7":"low","space8":"low","space9":"low","toggleDeveloperMode":"promptAfterConsumedByWebView","toggleSidebar":"promptAfterConsumedByWebView","toggleToolbar":"promptAfterConsumedByWebView","viewArchive":"low","viewSource":"promptAfterConsumedByWebView"}}
+]},
+{"id": "ShortcutPriority.defaultPriority(for:)", "takes": [["action", "String"]], "gives": "ShortcutPriority", "cases": [
+  {"name": "from the tests 1", "in": {"action":"newTab"}, "out": "overrideWebView"},
+  {"name": "from the tests 2", "in": {"action":"pinnedTab:00000001-0000-4000-8000-000000000001"}, "out": "overrideWebView"},
+  {"name": "from the tests 3", "in": {"action":"reload"}, "out": "low"},
+  {"name": "edge 1", "in": {"action":"devTools"}, "out": "promptAfterConsumedByWebView"},
+  {"name": "from the tests 4", "in": {"action":"item1"}, "out": "low"},
+  {"name": "from the tests 5", "in": {"action":"copyURL"}, "out": "overrideWebView"},
+  {"name": "from the tests 6", "in": {"action":"copyURLQuote"}, "out": "overrideWebView"},
+  {"name": "word addBottomSplit", "in": {"action":"addBottomSplit"}, "out": "overrideWebView"},
+  {"name": "word addRightSplit", "in": {"action":"addRightSplit"}, "out": "overrideWebView"},
+  {"name": "word addSplitView", "in": {"action":"addSplitView"}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word closeSplitPane", "in": {"action":"closeSplitPane"}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word closeTab", "in": {"action":"closeTab"}, "out": "overrideWebView"},
+  {"name": "word closeWindow", "in": {"action":"closeWindow"}, "out": "overrideWebView"},
+  {"name": "word copyURLMarkdown", "in": {"action":"copyURLMarkdown"}, "out": "overrideWebView"},
+  {"name": "word editURL", "in": {"action":"editURL"}, "out": "overrideWebView"},
+  {"name": "word focusPaneDown", "in": {"action":"focusPaneDown"}, "out": "overrideWebView"},
+  {"name": "word focusPaneLeft", "in": {"action":"focusPaneLeft"}, "out": "overrideWebView"},
+  {"name": "word focusPaneRight", "in": {"action":"focusPaneRight"}, "out": "overrideWebView"},
+  {"name": "word focusPaneUp", "in": {"action":"focusPaneUp"}, "out": "overrideWebView"},
+  {"name": "word inspectElement", "in": {"action":"inspectElement"}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word joinNextMeeting", "in": {"action":"joinNextMeeting"}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word newIncognitoWindow", "in": {"action":"newIncognitoWindow"}, "out": "overrideWebView"},
+  {"name": "word newLittleWindow", "in": {"action":"newLittleWindow"}, "out": "overrideWebView"},
+  {"name": "word newWindow", "in": {"action":"newWindow"}, "out": "overrideWebView"},
+  {"name": "word nextTab", "in": {"action":"nextTab"}, "out": "overrideWebView"},
+  {"name": "word pasteAndGo", "in": {"action":"pasteAndGo"}, "out": "overrideWebView"},
+  {"name": "word pinTab", "in": {"action":"pinTab"}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word previousTab", "in": {"action":"previousTab"}, "out": "overrideWebView"},
+  {"name": "word print", "in": {"action":"print"}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word promoteLittleWindow", "in": {"action":"promoteLittleWindow"}, "out": "overrideWebView"},
+  {"name": "word recentTab", "in": {"action":"recentTab"}, "out": "overrideWebView"},
+  {"name": "word recentTabBackward", "in": {"action":"recentTabBackward"}, "out": "overrideWebView"},
+  {"name": "word reopenClosedTab", "in": {"action":"reopenClosedTab"}, "out": "overrideWebView"},
+  {"name": "word revealTab", "in": {"action":"revealTab"}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word toggleDeveloperMode", "in": {"action":"toggleDeveloperMode"}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word toggleSidebar", "in": {"action":"toggleSidebar"}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word toggleToolbar", "in": {"action":"toggleToolbar"}, "out": "promptAfterConsumedByWebView"},
+  {"name": "word viewSource", "in": {"action":"viewSource"}, "out": "promptAfterConsumedByWebView"}
+]},
+{"id": "ShortcutPriority.pageFieldFirst", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["addBottomSplit","addRightSplit","pasteAndGo"]}
+]},
+{"id": "ShortcutPriority.preferCraByDefault", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["addBottomSplit","addRightSplit","addSplitView","clearToday","closeSplitPane","closeTab","closeWindow","copyURL","copyURLMarkdown","devTools","editURL","focusPaneDown","focusPaneLeft","focusPaneRight","focusPaneUp","inspectElement","item1","item2","item3","item4","item5","item6","item7","item8","item9","jsConsole","moveTabDown","moveTabToSpace1","moveTabToSpace2","moveTabToSpace3","moveTabToSpace4","moveTabToSpace5","moveTabToSpace6","moveTabToSpace7","moveTabToSpace8","moveTabToSpace9","moveTabUp","newBlankWindow","newIncognitoWindow","newLittleWindow","newTab","newWindow","nextSpace","nextTab","openLibrary","pasteAndGo","previousSpace","previousTab","promoteLittleWindow","recentTab","recentTabBackward","reopenClosedTab","settings","space1","space2","space3","space4","space5","space6","space7","space8","space9","toggleSidebar","toggleToolbar","viewArchive"]}
+]},
+{"id": "ShortcutPriority.subtitle", "takes": [["self", "ShortcutPriority"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"overrideWebView"}, "out": "When shortcuts conflict, Cra wins."},
+  {"name": "edge 2", "in": {"self":"low"}, "out": "When shortcuts conflict, the website wins."},
+  {"name": "edge 3", "in": {"self":"promptAfterConsumedByWebView"}, "out": "Press this shortcut once to use the website’s shortcut. Press it twice to use Cra’s shortcut."}
+]},
+{"id": "ShortcutPriority.takesBeforeDevTools(_:)", "takes": [["self", "ShortcutPriority"], ["action", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"action":"devTools","self":"promptAfterConsumedByWebView"}, "out": true},
+  {"name": "edge 2", "in": {"action":"lowfind","self":"low"}, "out": false},
+  {"name": "from the tests 1", "in": {"action":"find","self":"promptAfterConsumedByWebView"}, "out": false}
+]},
+{"id": "ShortcutPriority.takesBeforePage(_:pageFieldHasKeys:)", "takes": [["self", "ShortcutPriority"], ["action", "String"], ["pageFieldHasKeys", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"action":"pasteAndGo","pageFieldHasKeys":true,"self":"low"}, "out": false},
+  {"name": "from the tests 2", "in": {"action":"pasteAndGo","pageFieldHasKeys":true,"self":"overrideWebView"}, "out": false},
+  {"name": "from the tests 3", "in": {"action":"pasteAndGo","pageFieldHasKeys":true,"self":"promptAfterConsumedByWebView"}, "out": false},
+  {"name": "from the tests 4", "in": {"action":"pasteAndGo","pageFieldHasKeys":false,"self":"overrideWebView"}, "out": true},
+  {"name": "from the tests 5", "in": {"action":"newTab","pageFieldHasKeys":true,"self":"overrideWebView"}, "out": true}
+]},
+{"id": "ShortcutPriority.takesBeforePage(repeatOffered:)", "takes": [["self", "ShortcutPriority"], ["repeatOffered", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"repeatOffered":false,"self":"low"}, "out": false},
+  {"name": "from the tests 2", "in": {"repeatOffered":false,"self":"overrideWebView"}, "out": true},
+  {"name": "from the tests 3", "in": {"repeatOffered":false,"self":"promptAfterConsumedByWebView"}, "out": false},
+  {"name": "edge 1", "in": {"repeatOffered":true,"self":"overrideWebView"}, "out": true},
+  {"name": "edge 2", "in": {"repeatOffered":true,"self":"promptAfterConsumedByWebView"}, "out": true},
+  {"name": "edge 3", "in": {"repeatOffered":true,"self":"low"}, "out": false}
+]},
+{"id": "ShortcutPriority.title", "takes": [["self", "ShortcutPriority"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"overrideWebView"}, "out": "Prefer Cra"},
+  {"name": "edge 2", "in": {"self":"low"}, "out": "Prefer Websites"},
+  {"name": "edge 3", "in": {"self":"promptAfterConsumedByWebView"}, "out": "Use Both"}
+]},
+{"id": "UseBothPresses.againText(_:)", "takes": [["action", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"action":"Prefer Websites"}, "out": "again to Prefer Websites"},
+  {"name": "edge 2", "in": {"action":"をもう一度押して%@"}, "out": "again to をもう一度押して%@"},
+  {"name": "edge 3", "in": {"action":"again to %@again to %@"}, "out": "again to again to %@again to %@"},
+  {"name": "edge 4", "in": {"action":"ja"}, "out": "again to ja"},
+  {"name": "edge 5", "in": {"action":"nextSpace"}, "out": "again to nextSpace"},
+  {"name": "edge 6", "in": {"action":"again to Hide Sidebar"}, "out": "again to again to Hide Sidebar"},
+  {"name": "from the tests 1", "in": {"action":"Find…"}, "out": "again to Find"},
+  {"name": "from the tests 2", "in": {"action":"Settings…"}, "out": "again to Settings"},
+  {"name": "from the tests 3", "in": {"action":"Hide Sidebar"}, "out": "again to Hide Sidebar"},
+  {"name": "word …", "in": {"action":"…"}, "out": "again to "}
+]},
+{"id": "UseBothPresses.answerTime", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "UseBothPresses.offerAfter", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]}
+]}

@@ -18,10 +18,21 @@ enum AppPaths {
     static func file(_ name: String) -> URL { supportDir.appendingPathComponent(name) }
 }
 
+/// What was saved under each file name, instead of the disk.
+@MainActor
+enum SavedFiles {
+    static var byName: [String: Any] = [:]
+}
+
+@MainActor
 final class JSONStore<T: Codable> {
-    init(_ name: String, prettyPrinted: Bool = false) {}
+    private let name: String
+    init(_ name: String, prettyPrinted: Bool = false) { self.name = name }
     func load(or fallback: () -> T) -> T { fallback() }
-    @discardableResult func saveNow(_ value: T) -> Bool { true }
+    @discardableResult func saveNow(_ value: T) -> Bool {
+        SavedFiles.byName[name] = value
+        return true
+    }
 }
 
 @MainActor

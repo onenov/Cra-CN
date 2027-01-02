@@ -315,6 +315,9 @@ final class SpaceHeaderView: NSView, NSTextFieldDelegate {
     override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
+    /// For cra://debug?spaceHeaderPicture.
+    var pictureLabel: String { symbol.image.map { $0.isTemplate ? "tinted" : "own colours" } ?? "none" }
+
     private func sync() {
         var hide = false
         let wasCollapsed = collapsed
@@ -328,7 +331,7 @@ final class SpaceHeaderView: NSView, NSTextFieldDelegate {
                 14
             }
             if emoji.font?.pointSize != emojiSize { emoji.font = .systemFont(ofSize: emojiSize) }
-            symbol.image = SpaceIconImage.glyph(for: space, points: normalize ? SpaceIconSize.headerTarget : 13,
+            symbol.image = SpaceIconImage.glyph(for: space, points: normalize ? SpaceIconSize.headerTarget : 13, open: true,
                                                 normalized: normalize)
             title.stringValue = space.title
             blank = space.standaloneWindowID != nil
@@ -775,7 +778,7 @@ enum SpaceMenu {
         case .searchEngine:
             let tab = store.focusedSpaceID(window: ui.windowID) == id ? store.selectedTabID(window: ui.windowID) : nil
             addEngines(to: m, tab: tab, space: space, store: store, actions: actions)
-        case .newFolder where store.settings.folderCards:
+        case .newFolder where store.settings.cards(inToday: false):
             // On Open folders on cards Dia's New Group: an empty Group N at the top of the space's Today.
             MenuItems.add(m, action: "newFolder", title: L10n.lookup(TabGroupEdits.commandName("newFolder", name: L10n.key("New Folder"), cards: true)),
                           enabled: store.newGroupPlace(inSpace: id) != nil) {
@@ -798,7 +801,8 @@ enum SpaceMenu {
         case .removeLock:
             MenuItems.add(m, action: SpaceLockCommand.remove, title: lockTitle(SpaceLockCommand.remove)) { actions.removeSpaceLock(id) }
         case .export:
-            let cards = store.settings.folderCards
+            // The folder it makes is pinned (exportSpace).
+            let cards = store.settings.cards(inToday: false)
             let title = SpaceMenuTitle.named(space.title, in: TabGroupEdits.exportRow(cards: cards, space: L10nSlots.at(0)))
             let export = MenuItems.submenu(m, title)
             for s in store.orderedSpaces {
@@ -956,6 +960,10 @@ final class FavoritesGridView: NSView {
     static func debugOpenSlot(space: UUID, slot: Int?) {
         guard let grid = all.allObjects.first(where: { $0.spaceID == space && $0.window?.isVisible == true }) else { return }
         grid.drop = slot.map { Drop(id: UUID(), slot: $0) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            let slots = grid.order.compactMap { grid.tiles[$0] }.map { String(Int($0.frame.minX)) }
+            CraLog.note("favorite slot \(slot.map(String.init) ?? "none"): tiles at \(slots.joined(separator: ","))")
+        }
     }
 
     /// `cra://debug?favoritesDropTarget=<label>` (#1095): what a tab dragged to the middle of the focused space's
@@ -1157,6 +1165,12 @@ final class FavoritesGridView: NSView {
         return g.order.filter { (g.tiles[$0]?.frame.height ?? 0) > 0 && g.tiles[$0]?.isHidden == false }
     }
 
+    /// `cra://debug?tileCountdowns=<label>`: what each tile of the window's favorites counts down to ("-": nothing).
+    static func debugCountdowns(ui: SidebarUIState) -> String {
+        guard let grid = all.allObjects.first(where: { $0.ui === ui && $0.window?.isVisible == true }) else { return "no favorites" }
+        return grid.tiles.values.map { $0.debugCountdown }.sorted().joined(separator: ",")
+    }
+
     /// Scenarios (cra://debug?keyRing=, #1387): the favorites that draw ⌃Space's ring, by title.
     static func debugKeyRing(ui: SidebarUIState, space: UUID) -> [String] {
         guard let g = all.allObjects.first(where: { $0.ui === ui && $0.spaceID == space && $0.window != nil }) else { return [] }
@@ -1216,6 +1230,8 @@ final class FavoritesGridView: NSView {
     private var order: [UUID] = []
     private let strip = FavoritesDropStrip()
     private let card = FavoritesEmptyCard()
+    /// The meeting to join, under the tiles while there is one (Arc's LiveCalendarItemView, #3093).
+    private var meetingRow: MeetingRowView?
     private var extensionButtons: [String: ToolbarGlyphButton] = [:]
     private var extensionPins: [Pin] = []
     private var extensionAppearance: PinAppearance?
@@ -1361,7 +1377,7 @@ final class FavoritesGridView: NSView {
     /// fades when every pane does, as a renamed split's row (UnloadedTabFade).
     private func splitIcon(_ split: SplitData, id: UUID, fade: Double, logoOutline: Bool) -> FavoriteTileModel.Cell? {
         guard let icon = SpaceMenuIcon.image(for: split.icon, size: FavoriteTileMetrics.favicon * 13 / 16) else { return nil }
-        // A symbol, or a picture of one colour, has no colour of its own; it is drawn in the tile's ink.
+        // A symbol, or a black, white or grey picture, has no colour of its own; it is drawn in the tile's ink.
         let key: String? = switch split.icon {
         case .emoji(let emoji): "split-emoji-\(emoji)"
         case .image(let data) where !icon.isTemplate: "split-picture-" + SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
@@ -1506,6 +1522,62 @@ final class FavoritesGridView: NSView {
         showExtensions(extensionPins)
         needsLayout = true
         if countChanged { onHeightChange(false) }
+        syncMeeting()
+    }
+
+    /// Live Calendar ▸ Show Next Meeting Link: from the chosen lead (Arc's default, two minutes before) until the call
+    /// ends or is dismissed, the first Calendar favorite with a meeting shows it as a row under the tiles.
+    func syncMeeting() {
+        let found = palette == nil ? nil : order.lazy.compactMap { id in self.tiles[id]?.meetingToJoin.map { (id, $0) } }.first
+        guard let (tile, event) = found, let palette else {
+            guard let row = meetingRow else { return }
+            row.removeFromSuperview()
+            meetingRow = nil
+            return onHeightChange(true)
+        }
+        let row = meetingRow ?? {
+            let row = MeetingRowView()
+            row.alphaValue = 0
+            addSubview(row, positioned: .below, relativeTo: strip)
+            meetingRow = row
+            // Placed before it fades in, so it doesn't slide in from the corner.
+            layoutSubtreeIfNeeded()
+            onHeightChange(true)
+            NSAnimationContext.runAnimationGroup { $0.duration = Design.Motion.fade; row.animator().alphaValue = 1 }
+            // Never the meeting's title or link: the user's own calendar, which went out with Export Diagnostics (#2303).
+            CraLog.note("meeting link shown")
+            return row
+        }()
+        row.show(event, palette: palette)
+        row.onJoin = { [weak self] in
+            LiveCalendarClient.shared.dismiss(event)
+            event.meetingURL.map { self?.actions.openURL($0) }
+        }
+        row.onDismiss = { LiveCalendarClient.shared.dismiss(event) }
+        row.onOpen = { [weak self] in event.link.map { self?.tiles[tile]?.openInFavorite($0) } }
+    }
+
+    /// The row and the gap over it. The list's rows are as far apart.
+    private var meetingHeight: CGFloat { meetingRow == nil ? 0 : CraMetrics.rowHeight + CraMetrics.rowSpacing }
+
+    /// Scenarios (cra://debug?meetingRow=<label>, #758, #1983): the row in the window's shown space, "shown=<0|1>", then
+    /// where it is: under the tiles, over the space's name, inside its window.
+    static func debugMeetingRow(space: UUID) -> String {
+        guard let grid = all.allObjects.first(where: { $0.spaceID == space && $0.window?.isVisible == true && !$0.isHiddenOrHasHiddenAncestor }),
+              let row = grid.meetingRow, let window = grid.window else { return "shown=0" }
+        window.layoutIfNeeded()
+        let tiles = grid.order.compactMap { grid.tiles[$0]?.frame.maxY }.max() ?? 0
+        let header = grid.superview?.subviews.lazy.compactMap { $0 as? SpaceHeaderView }.first
+        let name = header.map { grid.convert($0.bounds, from: $0).minY } ?? .infinity
+        let inside = window.contentView?.bounds.contains(row.convert(row.bounds, to: window.contentView)) == true
+        return "shown=1 under=\(row.frame.minY >= tiles && row.frame.maxY <= name ? 1 : 0) inside=\(inside ? 1 : 0) \(row.debugLook)"
+    }
+
+    /// Scenarios: a click on the shown row's Join button ("join") or its × ("dismiss").
+    static func debugPressMeeting(space: UUID, _ button: String) {
+        guard let grid = all.allObjects.first(where: { $0.spaceID == space && $0.window?.isVisible == true && !$0.isHiddenOrHasHiddenAncestor }),
+              let row = grid.meetingRow else { return }
+        button == "join" ? row.onJoin() : row.onDismiss()
     }
 
     /// Keep an overlay only while its favorite plays; `placeTiles` positions it over the playing pane.
@@ -1661,7 +1733,7 @@ final class FavoritesGridView: NSView {
     func height(forWidth w: CGFloat) -> CGFloat {
         let top = extensionGrid(forWidth: w).favoritesOffset
         if !card.isHidden { return top + FavoritesEmptyCard.height }
-        return top + grid(forWidth: w).gridHeight + (order.isEmpty ? 0 : 4) + strip.height
+        return top + grid(forWidth: w).gridHeight + meetingHeight + (order.isEmpty ? 0 : 4) + strip.height
     }
 
     /// Where the header and list are placed from: the tiles' bottom (the empty-state card's
@@ -1673,7 +1745,7 @@ final class FavoritesGridView: NSView {
         if !card.isHidden { return top + FavoritesEmptyCard.height }
         if strip.targeted { return height(forWidth: w) }
         if order.isEmpty { return ext.count == 0 ? nil : ext.height }
-        return top + grid(forWidth: w).gridHeight
+        return top + grid(forWidth: w).gridHeight + meetingHeight
     }
 
     /// The resting strip only takes drops (AppKit finds drop targets apart from hitTest). With
@@ -1697,7 +1769,9 @@ final class FavoritesGridView: NSView {
         let grid = grid(forWidth: w)
         notesHost.frame = bounds
         placeTiles(grid, top: top, animated: false)
-        strip.frame = NSRect(x: 0, y: top + grid.gridHeight + (order.isEmpty ? 0 : 4), width: w, height: strip.height)
+        // Where the space's name would start with no meeting (SpaceColumnView.place), a row's step over it.
+        meetingRow?.frame = NSRect(x: 0, y: top + grid.gridHeight + 8, width: w, height: CraMetrics.rowHeight)
+        strip.frame = NSRect(x: 0, y: top + grid.gridHeight + meetingHeight + (order.isEmpty ? 0 : 4), width: w, height: strip.height)
         card.frame = NSRect(x: 0, y: top, width: w, height: FavoritesEmptyCard.height)
     }
 
@@ -2497,8 +2571,9 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
         if model?.agent == true, model?.agentMark == .tint, !rim.isHidden { return " mark=rim" }
         return ""
     }
-    /// Live Calendar's Show Time to Next Meeting ("12m", "Now") at the tile's top right.
+    /// Live Calendar's Show Time to Next Meeting ("in 12m", "5m ago") in a pill under the icon (TileCountdown).
     private let countdown = CATextLayer()
+    private let countdownPill = CALayer()
     nonisolated(unsafe) private var calendarObserver: NSObjectProtocol?
     private var focusRing: FocusRingLayer?
     private var model: FavoriteTileModel?
@@ -2673,12 +2748,11 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
         badgeDot.cornerRadius = FavoriteBadge.side / 2
         badgeDot.opacity = 0
         layer?.addSublayer(badgeDot)
-        countdown.fontSize = 9
-        countdown.font = NSFont.systemFont(ofSize: 9, weight: .semibold)
-        countdown.alignmentMode = .right
+        countdown.alignmentMode = .center
         countdown.contentsScale = 2
-        countdown.isHidden = true
-        layer?.addSublayer(countdown)
+        countdownPill.isHidden = true
+        countdownPill.addSublayer(countdown)
+        layer?.addSublayer(countdownPill)
         calendarObserver = NotificationCenter.default.addObserver(forName: LiveCalendarClient.changed, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.calendarChanged() }
         }
@@ -2698,6 +2772,8 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
     /// `cra://debug?fadedFavorites`: an icon on the tile is drawn faded (UnloadedTabFade, #1715).
     var drawsFaded: Bool { favicons.contains { $0.shownOpacity < 1 } }
 
+    /// Arc's words are 10 pt on its 47 pt tile, and grow with the icon (Text size).
+    private static var countdownFont: NSFont { .systemFont(ofSize: (FavoriteTileMetrics.favicon * 10 / 16).rounded(), weight: .medium) }
     /// The time to the next meeting the tile was last painted with.
     private var shownCountdown: String?
     /// The swipe's colours the tile was last painted with (show).
@@ -2909,9 +2985,9 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
         unreadDot.backgroundColor = (m.tileColor == nil ? colors.textPrimary : (dark ? NSColor.white : NSColor.black)).withAlphaComponent(0.6).cgColor
         let ink = (m.tileColor == nil ? colors.textPrimary : (dark ? NSColor.white : NSColor.black)).withAlphaComponent(0.7)
         shownCountdown = countdownText
-        countdown.string = shownCountdown.map { NSAttributedString(string: $0, attributes: [.font: NSFont.systemFont(ofSize: 9, weight: .semibold), .foregroundColor: ink]) }
-        countdown.isHidden = countdownText == nil
-        if countdownText != nil { unreadDot.isHidden = true }
+        countdown.string = shownCountdown.map { NSAttributedString(string: $0, attributes: [.font: Self.countdownFont, .foregroundColor: ink]) }
+        countdownPill.backgroundColor = ink.withAlphaComponent(CalendarPreview.TileCountdown.fill).cgColor
+        if shownCountdown != nil { unreadDot.isHidden = true }
         // An agent at work in it: the face its row would wear, in the tile's ink. A row's face makes way for its × on
         // hover; a tile has no ×, so its face stays.
         if m.agent, agentFace == nil {
@@ -3054,7 +3130,8 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
     }
 
     /// cra://debug?favoriteLayers=: the tile's size, then every view and layer in it wider than 20 pt whose frame isn't the
-    /// tile's own bounds, as "<class> x,y wxh" (a glass or a wash left at an old size shows here).
+    /// tile's own bounds, as "<class> x,y wxh" (a glass or a wash left at an old size shows here), and the glass's corner
+    /// where it isn't the tile's, as "glass corner <r> tile <r>".
     var debugOddFrames: String {
         var odd: [String] = []
         func note(_ name: String, _ f: CGRect) {
@@ -3063,6 +3140,9 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
         }
         for v in subviews where !v.isHidden { note(String(describing: type(of: v)), v.frame) }
         for l in layer?.sublayers ?? [] where !l.isHidden && l.delegate == nil { note(String(describing: type(of: l)), l.frame) }
+        if let r = glassBackground.cornerRadius, let tile = layer?.cornerRadius, r != tile {
+            odd.append(String(format: "glass corner %.0f tile %.0f", r, tile))
+        }
         return String(format: "%.0fx%.0f", bounds.width, bounds.height) + (odd.isEmpty ? " ok" : " " + odd.joined(separator: " | "))
     }
 
@@ -3122,7 +3202,8 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
         rimMask.frame = bounds
         // The glass takes the tile's size here, at once: carried along by autoresizing while the tiles slid aside for a
         // drag, it could be left drawn at a size the tile had on the way.
-        glassBackground.fit(to: bounds)
+        // Its corner too: a glass put in before the tile had a size took a corner of 0 and stayed square.
+        glassBackground.fit(to: bounds, cornerRadius: corner)
         placeClearSelection()
         // At full glass leave one point around the outline for the native bezel.
         let inset = rimMask.lineWidth / 2 + (innerRim == nil ? 0 : glassStyle?.opacity ?? 0)
@@ -3137,8 +3218,17 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
         // On whole device pixels at the cell's middle, as Arc's: floored in the tile's own points, an icon in a tile at a
         // fractional point blurred and sat up to a pixel left (#1763, giladgd's 1x captures).
         let scale = window?.backingScaleFactor ?? 2
+        // A split's tile keeps its icons in their cells' middles, and no countdown.
+        let words = cells.count == 1 ? shownCountdown.map { ($0 as NSString).size(withAttributes: [.font: Self.countdownFont]) } : nil
+        let timed = words.flatMap { CalendarPreview.TileCountdown(tile: bounds.size, icon: side, text: CGSize(width: ceil($0.width), height: ceil($0.height))) }
+        countdownPill.isHidden = timed == nil
+        if let timed, let words {
+            countdownPill.frame = timed.pill
+            countdownPill.cornerRadius = timed.pill.height / 2
+            countdown.frame = CGRect(x: 0, y: (timed.pill.height - ceil(words.height)) / 2, width: timed.pill.width, height: ceil(words.height))
+        }
         for (f, r) in zip(favicons, cells) {
-            let centred = NSRect(x: r.midX - side / 2, y: r.midY - side / 2, width: side, height: side)
+            let centred = NSRect(x: r.midX - side / 2, y: (timed?.iconMidY ?? r.midY) - side / 2, width: side, height: side)
             f.frame = convert(PixelGrid.snapped(convert(centred, to: nil), scale: scale), from: nil)
         }
         if cells.count > 1, layer?.mask != nil {
@@ -3164,7 +3254,6 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
         // Clear of every pane's icon on a split favorite (MCPAgentPresence.tileFaceFrame).
         agentFace?.frame = MCPAgentPresence.tileFaceFrame(tile: bounds.size, icons: favicons.map(\.frame))
         agentGlow?.place(around: bounds, radius: FavoriteTileMetrics.corner(on: bounds.size))
-        countdown.frame = CGRect(x: 4, y: 3, width: bounds.width - 9, height: 12)
         focusRing?.frame = bounds
         CATransaction.commit()
     }
@@ -3298,6 +3387,8 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
         return LiveCalendarClient.shared.state(for: url, profilePath: store.profilePath(item: itemID))?.events ?? []
     }
 
+    var debugCountdown: String { countdown.isHidden ? "-" : shownCountdown ?? "-" }
+
     private var countdownText: String? {
         guard let store = grid?.store, store.settings.calendarTimeToNextMeeting, liveCalendarURL != nil else { return nil }
         return CalendarPreview.timeToNext(in: calendarEvents, now: Date())
@@ -3310,24 +3401,23 @@ final class FavoriteTileView: NSView, ArcTooltipTarget, NSDraggingSource {
     }
 
     /// A mail, event or new draft from the card: the favorite opens on it.
-    private func openInFavorite(_ url: String) {
+    func openInFavorite(_ url: String) {
         guard let grid else { return }
         if !grid.store.openDraggedOutFavorite(itemID, window: grid.ui.windowID) { grid.store.selectTab(itemID, window: grid.ui.windowID) }
         (window?.windowController as? MainWindowController)?.loadInSelectedTab(url)
     }
 
-    /// The Join card follows this tile between the docked sidebar and the floating one, each its own window (#1983).
-    override func viewDidMoveToWindow() {
-        super.viewDidMoveToWindow()
-        guard window != nil else { return }
-        MeetingReminder.shared.tileMoved(self) { DispatchQueue.main.async { [weak self] in self?.calendarChanged() } }
-    }
-
     private func calendarChanged() {
         guard liveCalendarURL != nil else { return }
         refresh()
-        MeetingReminder.shared.update(tile: self, favorite: liveCalendarURL, events: calendarEvents,
-                                      timing: grid?.store.settings.calendarMeetingLink ?? .twoMinutes) { [weak grid] in grid?.actions.openURL($0) }
+        grid?.syncMeeting()
+    }
+
+    /// The call this favorite's calendar offers to join now.
+    var meetingToJoin: CalendarPreview.Event? {
+        guard liveCalendarURL != nil, let store = grid?.store else { return nil }
+        return CalendarPreview.meetingToJoin(in: calendarEvents, now: Date(), timing: store.settings.calendarMeetingLink,
+                                             dismissed: LiveCalendarClient.shared.dismissed)
     }
 
     private func push(in down: Bool) {

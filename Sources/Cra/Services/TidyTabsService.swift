@@ -184,14 +184,7 @@ extension TidyTabsService {
         if let old = runs[key], old.store !== store { finish(key, token: old.token) }
         guard store.settings.tidyTabs, eligibleModel, store.canTidy(sid),
               runs[key] == nil, !store.tidyingSpaces.contains(sid), let space = store.space(sid) else { return nil }
-        let loose = store.tidyCandidates(sid).prefix(TidyTabs.maximumTabs)
-        let tabs = loose.map { item in
-            TidyTabs.Tab(id: item.id, title: item.displayTitle, host: item.tab.flatMap { URL(string: $0.url)?.host() } ?? "")
-        }
-        let groups = store.tabGroups(in: sid).map { TidyTabs.ExistingGroup(id: $0.id, name: $0.title ?? "") }
-        guard let request = TidyTabs.request(tabs: tabs, existingGroups: groups, maximumBytes: TidyTabsModel.promptByteLimit,
-                                             listingExistingGroups: TidyTabsModel.listsExistingGroups,
-                                             language: LinkGroupNames.language()) else { return nil }
+        guard let request = Self.request(store.tidyCandidates(sid), in: sid, store: store) else { return nil }
         let run = Run(store: store, today: space.todayContainerID, started: store.clock.now)
         runs[key] = run
         store.setTidying(sid, true)
@@ -218,9 +211,19 @@ extension TidyTabsService {
         return task
     }
 
+    /// What the model is asked about `items`, a space's loose tabs in the order they matter. AutomaticTidyService asks with it too.
+    static func request(_ items: [SidebarItem], in sid: UUID, store: SidebarStore) -> TidyTabs.Request? {
+        let tabs = items.prefix(TidyTabs.maximumTabs).map { item in
+            TidyTabs.Tab(id: item.id, title: TidyTabs.title(of: item), host: item.tab.flatMap { URL(string: $0.url)?.host() } ?? "")
+        }
+        let groups = store.tabGroups(in: sid).map { TidyTabs.ExistingGroup(id: $0.id, name: $0.title ?? "") }
+        return TidyTabs.request(tabs: tabs, existingGroups: groups, maximumBytes: TidyTabsModel.promptByteLimit,
+                                listingExistingGroups: TidyTabsModel.listsExistingGroups, language: LinkGroupNames.language())
+    }
+
     /// The plan of an answer, each new group named from its own tabs (TidyTabs+Names, #2167). The adapter may have
     /// reduced the request, so only the one it answered counts.
-    private static func named(_ answer: TidyTabsModel.Answer, by name: Name) async throws -> TidyTabs.Plan {
+    static func named(_ answer: TidyTabsModel.Answer, by name: Name) async throws -> TidyTabs.Plan {
         let plan = answer.request.plan(answer.proposals)
         var names: [String?] = []
         for group in plan.newGroups {
@@ -271,13 +274,13 @@ extension TidyTabsService {
         run.task?.cancel()
     }
 
-    private static func ask(_ request: TidyTabs.Request) async throws -> TidyTabsModel.Answer {
+    static func ask(_ request: TidyTabs.Request) async throws -> TidyTabsModel.Answer {
         if fakeModel { return try await fakeAnswer(request) }
         return try await TidyTabsModel.group(request)
     }
 
     /// The test model's groups keep the site they are named after.
-    private static func askName(_ tabs: [LinkGroupNames.Tab]) async -> String? {
+    static func askName(_ tabs: [LinkGroupNames.Tab]) async -> String? {
         fakeModel ? nil : await TidyGroupNamesService.ask(tabs: tabs, language: LinkGroupNames.language())
     }
 

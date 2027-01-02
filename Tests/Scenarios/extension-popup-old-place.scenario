@@ -1,0 +1,21 @@
+# promise: #2434
+# With "Attach popups to their icon" on and the toolbar hidden, a place dragged to before 1.0.8 (one place for every popup)
+# doesn't move the popup of the menu bar's Extensions menu, in a window as large as the reporter's: it opens at the window's
+# top left. The file has no corner place, as after the update (baptistechretien's settings).
+requires alone popups need their pages loaded in time (the 30 s watch), as extension-popup-toggle
+budget rss=900 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "searchSuggestions": false, "extensionPopupsAttachedToIcon": true}
+seed extension-popup-offset.txt {704, -370}
+cra://debug?installExtension=${FIXTURES}/CommandsExtension
+relaunch
+cra://debug?windowSize=1700x1040
+cra://open?url=${PAGE}?n=oldplace
+wait 3
+cra://debug?extensionsMenuPick=${COMMANDS_EXTENSION_ID}
+expect-log extensions menu pick [a-p]{8}: picked
+wait 2
+cra://debug?extensionPopup=menu
+expect-log extension popup menu: shown
+expect-log extension popup menu corner: edge=topLeft x=40 y=10
+reject-log fault:

@@ -1,0 +1,34 @@
+{"format": 1, "source": "RecordingDot.swift", "functions": [
+{"id": "RecordingDot.border", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "RecordingDot.diameter", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 7}
+]},
+{"id": "RecordingDot.discDiameter", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "RecordingDot.gap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 7}
+]},
+{"id": "RecordingDot.leading(iconX:recording:)", "takes": [["iconX", "Double"], ["recording", "Bool"]], "gives": "(dotX: Double?, iconX: Double)", "cases": [
+  {"name": "from the tests 1", "in": {"iconX":10,"recording":true}, "out": {"dotX":10,"iconX":24}},
+  {"name": "from the tests 2", "in": {"iconX":26,"recording":false}, "out": {"dotX":null,"iconX":26}},
+  {"name": "edge 1", "in": {"iconX":0,"recording":false}, "out": {"dotX":null,"iconX":0}},
+  {"name": "edge 2", "in": {"iconX":-0.9,"recording":true}, "out": {"dotX":-0.9,"iconX":13.1}},
+  {"name": "from the tests 3", "in": {"iconX":26,"recording":true}, "out": {"dotX":26,"iconX":40}},
+  {"name": "edge 3", "in": {"iconX":257,"recording":true}, "out": {"dotX":257,"iconX":271}}
+]},
+{"id": "RecordingDot.pulseHalfPeriod", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.75}
+]},
+{"id": "RecordingDot.pulseOpacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.4}
+]},
+{"id": "RecordingDot.redDiameter", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "RecordingDot.shift", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 14}
+]}
+]}

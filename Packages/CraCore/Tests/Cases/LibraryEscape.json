@@ -1,0 +1,10 @@
+{"format": 1, "source": "LibraryEscape.swift", "functions": [
+{"id": "LibraryEscape.leaves(keyCode:modifiers:isRepeat:libraryShown:editingText:)", "takes": [["keyCode", "UInt16"], ["modifiers", "UInt"], ["isRepeat", "Bool"], ["libraryShown", "Bool"], ["editingText", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"editingText":true,"isRepeat":true,"keyCode":6,"libraryShown":false,"modifiers":49}, "out": false},
+  {"name": "edge 2", "in": {"editingText":false,"isRepeat":true,"keyCode":32,"libraryShown":true,"modifiers":10}, "out": false},
+  {"name": "edge 3", "in": {"editingText":false,"isRepeat":false,"keyCode":0,"libraryShown":true,"modifiers":60}, "out": false},
+  {"name": "edge 4", "in": {"editingText":false,"isRepeat":false,"keyCode":53,"libraryShown":true,"modifiers":60}, "out": true},
+  {"name": "from the tests 1", "in": {"editingText":true,"isRepeat":false,"keyCode":53,"libraryShown":true,"modifiers":0}, "out": false},
+  {"name": "from the tests 2", "in": {"editingText":false,"isRepeat":false,"keyCode":53,"libraryShown":true,"modifiers":131072}, "out": false}
+]}
+]}

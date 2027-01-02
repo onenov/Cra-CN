@@ -30,17 +30,19 @@ shortcuts, animations and hover states, at 1x and 2x.
 
 - **Check Arc itself, not the PR's description of it.** Read what we already measured in
   [arc-reverse-engineering.md](arc-reverse-engineering.md) and [arc-parity.md](arc-parity.md).
-  When those don't cover it, look at Arc:
-  - On screen: Arc and Cra captured on the same display at the same scale, 1x as well as 2x
+  Arc shut down on 22 December 2026 and opens only a goodbye window, so there is no live Arc to
+  measure. When the docs don't cover it:
+  - From pictures: old screenshots and recordings of Arc, with Cra captured at the same scale, 1x as well as 2x
     (glyphs that match at 2x can land between pixels on a 1x external display). Animations come from recordings, frame
     by frame, not from watching them.
-  - Inside Arc, when the state is hard to reach on screen: Arc's Swift classes keep their field
+  - Inside Arc's app file, which can still be read: Arc's Swift classes keep their field
     names (`otool -oV` on the arm64 slice lists each class's ivars), and the disassembly shows
     which layer goes into which. That is how #234 was settled: Arc's `FolderIconView` inserts its
     `_customIconLayer` into the front panel's layer, under the front shading.
-- **The PR shows both apps.** For anything visible, the description has Arc next to Cra (a
-  screenshot, or a clip for motion). A screenshot of Cra alone doesn't show parity. When the
-  author can't run Arc, the reviewer makes the comparison.
+- **The PR shows what it was compared with.** For anything visible, the description has Cra (a
+  screenshot, or a clip for motion) and the Arc picture or the measurement in the docs it
+  matches. A screenshot of Cra alone doesn't show parity. When the author has neither, the
+  reviewer makes the comparison.
 - **New facts go in the docs.** What the review learned about Arc goes into
   arc-reverse-engineering.md, with the date and how it was measured.
 - **Deviations are decided, not slipped in.** Arc isn't the only source of truth: a change that
@@ -146,7 +148,7 @@ spent on six space swipes went from about 1900 ms to 440 ms. Keep it that way.
   isn't enough.
 - **Build it and look at it** (`scripts/build.sh`, a test copy with its own `CRA_DATA_DIR`).
   Check the change itself, the states around it (open and closed, hover, selected, light and
-  dark, 1x and 2x), and Arc next to it. Tests passing is not validation.
+  dark, 1x and 2x), against what the docs say Arc did. Tests passing is not validation.
 - **Scenarios** for anything touching tabs, windows, the sidebar store or start-up:
   `scripts/scenario.sh <name>` on a release build.
 

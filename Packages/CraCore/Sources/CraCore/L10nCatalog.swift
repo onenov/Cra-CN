@@ -108,6 +108,14 @@ public struct L10nCatalog: @unchecked Sendable {
         return isPseudo ? L10nPseudo.transform(text) : text
     }
 
+    /// The same where the language has no counted form but a translation of the text from before, `otherwise`. In English
+    /// that text is the key with the count in it, so it says nothing the key doesn't.
+    func plural(_ key: String, one: String? = nil, _ count: Int, otherwise: String) -> String {
+        let translated = !isPseudo && language != "en" && !pluralKeys.contains(key)
+            && otherwise != key.replacingOccurrences(of: "%lld", with: "\(count)")
+        return translated ? otherwise : plural(key, one: one, count)
+    }
+
     private func pluralFormat(_ key: String, one: String?) -> (text: String, language: String) {
         if !isPseudo, let bundle = pluralBundle, pluralKeys.contains(key) {
             return (bundle.localizedString(forKey: key, value: key, table: nil), language)

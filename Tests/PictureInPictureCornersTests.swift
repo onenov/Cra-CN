@@ -12,6 +12,7 @@ enum PictureInPictureCornersTests {
         _ = NSApplication.shared
         NSApp.setActivationPolicy(.prohibited)
         hoverLayerKeepsTheCorners()
+        siteOptions()
         print("Picture in Picture corners: \(checks) checks passed")
     }
 
@@ -31,6 +32,29 @@ enum PictureInPictureCornersTests {
             expect(px.edges.allSatisfy { $0 > 50 }, "\(name) hover layer dims up to the edges: \(px.edges)")
             w.orderOut(nil)
         }
+    }
+
+    // promise: #3043
+    @MainActor
+    private static func siteOptions() {
+        var choices: [Bool] = []
+        PictureInPictureChrome.shared.actions = PictureInPictureActions(
+            backToTab: {}, togglePlayback: {}, close: {}, disableAutoPiP: { choices.append($0) })
+        defer { PictureInPictureChrome.shared.actions = nil }
+        for width: CGFloat in [224, 480] {
+            let (w, controls) = window(NSSize(width: width, height: width * 9 / 16))
+            controls.address = "video.example.com"
+            controls.layoutSubtreeIfNeeded()
+            let bar = PictureInPictureLayout.topBar(width: width, buttonSize: 26, addressWidth: 150, showsOptions: true)
+            let options = bar.options!
+            expect(options.minX > bar.back.maxX && options.maxX < bar.minimize.minX, "room for options")
+            expect(bar.address.map { $0.maxX < options.minX } ?? true, "address clears options")
+            expect(controls.hitTest(NSPoint(x: options.midX, y: controls.bounds.height - options.midY)) != nil, "options takes a click")
+            controls.debugPress("today")
+            controls.debugPress("indefinitely")
+            w.orderOut(nil)
+        }
+        expect(choices == [true, false, true, false], "each menu item disables automatic PiP for its duration")
     }
 
     // MARK: Helpers
@@ -115,6 +139,7 @@ struct PictureInPictureActions {
     var seek: (Double) -> Void = { _ in }
     var close: () -> Void
     var minimize: () -> Void = {}
+    var disableAutoPiP: ((_ todayOnly: Bool) -> Void)?
 }
 
 @MainActor

@@ -1,0 +1,10 @@
+#3172  Packages/CraCore/Tests/CraCoreTests/ContainerExtensionsTests.swift::aCopyStaysOutOfAContainerWithTheStoresInstall  1518697e13d7
+#3172  Packages/CraCore/Tests/CraCoreTests/ContainerExtensionsTests.swift::aRetiredImportIsKnownByItsRealPathInALinkedDataFolder  3dbab94857f0
+#3172  Packages/CraCore/Tests/CraCoreTests/ContainerExtensionsTests.swift::onlyTheRetiredImportStopsCountingInAContainer  92e6d131199c
+#3172  Packages/CraCore/Tests/CraCoreTests/ExtensionStartUpPagesTests.swift::aContainerOnlyRemembersAddressesAskedForAtStartupInRegularProfiles  f390e56a58dc
+#3172  Packages/CraCore/Tests/CraCoreTests/ExtensionStartUpPagesTests.swift::aWelcomePageThatMovedOnOrClosedDoesNotReturnInAnotherContainer  4547fd070870
+#3172  Packages/CraCore/Tests/CraCoreTests/WebStoreInstallsTests.swift::aCopyDoesNotWaitForADeletedProfile  29074ac956d1
+#3172  Tests/ExtensionStoreMigrationTests.swift::aContainerGetsAnExtensionSomeProfilesStillLoadAsACopy  e02b2a75f6b9
+#3172  Tests/ExtensionStoreMigrationTests.swift::aContainerReplacesAnImportedCopyAfterItGoes  48eb2df3d1da
+#3172  Tests/Scenarios/extension-copy-of-deleted-profile.scenario  16ec7bcd3b1d
+#3172  Tests/Scenarios/extension-welcome-containers.scenario  cc02d2fa3594

@@ -1,0 +1,33 @@
+# promise: #2536
+# Open folders on cards ▸ Cards in Today only (Discussion #2536) with Max ▸ Add color to new tab groups: a pinned folder that comes to
+# hold two sites gets no color, as it is on no card. Moved to Today it is on one, and gets its color from its pages, as a
+# new group does (tab-group-auto-color): the blue page's, as the white one on plain.example gives none.
+budget rss=1200 stalls50=40
+port 47692
+env CRA_TIDY_FAKE_MODEL=1
+arg --host-resolver-rules=MAP plain.example 127.0.0.1
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "autoArchiveEnabled": false, "folderCards": true, "folderCardsTodayOnly": true, "groupAutoColor": true}
+seed windows.json {"expandedFolders":["F0000000-0000-0000-0000-000000000001"]}
+seed sidebar.json {"version":1,"spaceOrder":["A0000000-0000-0000-0000-000000000001"],"spaces":[{"id":"A0000000-0000-0000-0000-000000000001","title":"Home","emoji":"🏠","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]},"favoritesContainerID":"C0000000-0000-0000-0000-000000000011","pinnedContainerID":"C0000000-0000-0000-0000-000000000012","todayContainerID":"C0000000-0000-0000-0000-000000000013","createdAt":"2026-11-06T08:00:00Z"}],"items":[{"id":"C0000000-0000-0000-0000-000000000011","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000012","children":["F0000000-0000-0000-0000-000000000001"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000013","children":["E0000000-0000-0000-0000-000000000007"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"F0000000-0000-0000-0000-000000000001","parentID":"C0000000-0000-0000-0000-000000000012","title":"Trip","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"folder":{}}},{"id":"E0000000-0000-0000-0000-000000000007","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=loose","savedTitle":"Loose"}}}}]}
+wait 3
+cra://debug?windowSize=1280x800
+cra://open?url=${PAGE}?bg=1e6fd9%26n=blue
+expect-log GET /page\.html\?bg=1e6fd9&n=blue
+wait 2
+cra://debug?tabMenu=1&label=blue&run=Trip
+until-log cra://debug?itemParent=n=blue item parent n=blue: Home / Trip$
+cra://open?url=http://plain.example:47692/page.html?n=plain
+expect-log GET /page\.html\?n=plain
+wait 2
+cra://debug?tabMenu=2&label=plain&run=Trip
+until-log cra://debug?itemParent=n=plain item parent n=plain: Home / Trip$
+wait 4   # past the 2 s a new group waits for its color: nothing may be colored
+cra://debug?groupAutoColor=pinned
+expect-log group auto color pinned: none$
+
+cra://debug?reorder=today&drag=F0000000-0000-0000-0000-000000000001&path=E0000000-0000-0000-0000-000000000007:0.9&hold=0&apply=1
+until-log cra://debug?groupColors=today group colors today: Trip card=blue name=blue chevron=blue
+cra://debug?groupAutoColor=today
+expect-log group auto color today: Trip candidates=blue pick=one color=blue$
+cra://debug?checkStore=1
+reject-log fault:

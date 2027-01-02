@@ -1,0 +1,4 @@
+#3208  Packages/CraCore/Tests/CraCoreTests/ActionSymbolsTests.swift::aPluginsNewFolderCommandLooksLikeNewFolder  ffaac5b78537
+#3208  Packages/CraCore/Tests/CraCoreTests/ActionSymbolsTests.swift::arcsCommandsHaveArcsSymbols  14afc98a840d
+#3208  Tests/CommandBarIndexTests.swift::actionRowsShowTheirSymbols  29e5b38c6558
+#3208  Tests/KeyBindingsTests.swift::everyListedActionHasItsSymbol  166d81fd6804

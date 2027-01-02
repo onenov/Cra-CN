@@ -33,12 +33,22 @@ public enum PerfSummary {
         if r.tabs.longTasks > 0 { lines.append("Page long tasks: \(r.tabs.longTasks), \(PerfInsights.duration(r.tabs.longTaskMs)) in all") }
         if r.tabs.longFrames > 0 { lines.append("Page long frames: \(r.tabs.longFrames), longest \(PerfInsights.duration(r.tabs.longestFrameMs))") }
         if r.tabs.videoFrames > 0 { lines.append("Video: \(r.tabs.droppedVideoFrames) of \(r.tabs.videoFrames) frames dropped") }
-        if r.idle.samples > 0 { lines.append("Idle: \(String(format: "%.1f", r.idle.cpuPct)) % CPU over \(r.idle.samples * 5 / 60) min") }
+        if r.idle.samples > 0 { lines.append(idleLine(r.idle)) }
         lines.append("Recording: \(String(format: "%.3f", r.selfCost.cpuPct)) % of a core")
         for (counter, keys) in r.counters.sorted(by: { $0.key < $1.key }) where !keys.isEmpty {
             lines.append("\(counter): " + keys.sorted { $0.key < $1.key }.map { "\($0.key) ×\($0.value)" }.joined(separator: ", "))
         }
         for i in r.insights { lines.append("• \(i.title)") }
         return lines.joined(separator: "\n") + "\n"
+    }
+
+    /// "Idle: 48.9 % CPU over 9 min, sound playing for 8 min of it; 2.1 % without": nobody at the Mac, which a playing
+    /// video doesn't make a quiet Cra (#3157).
+    static func idleLine(_ idle: PerfReport.Idle) -> String {
+        func percent(_ value: Double) -> String { String(format: "%.1f", value) + " %" }
+        let line = "Idle: \(percent(idle.cpuPct)) CPU over \(idle.samples * 5 / 60) min"
+        guard let sound = idle.soundSamples, sound > 0 else { return line }
+        guard let quiet = idle.quietCpuPct else { return line + ", sound playing all the time" }
+        return line + ", sound playing for \(sound * 5 / 60) min of it; \(percent(quiet)) without"
     }
 }

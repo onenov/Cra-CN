@@ -38,6 +38,8 @@ public struct PerfState: Sendable {
     public var appOnScreen: Bool?
     /// No keyboard or mouse input on the Mac for a minute, as of the last main-thread sample.
     public var userIdle = false
+    /// A page played sound, as of the same sample.
+    public var soundPlaying = false
     private var historyBase = (stalls: 0, long: 0, longTasks: 0, crashes: 0)
 
     public init() {}
@@ -99,6 +101,10 @@ public struct PerfState: Sendable {
         guard userIdle else { return }
         idle.cpuPct = (idle.cpuPct * Double(idle.samples) + cpuPct) / Double(idle.samples + 1)
         idle.samples += 1
+        guard soundPlaying else { return }
+        let sound = idle.soundSamples ?? 0
+        idle.soundCpuPct = ((idle.soundCpuPct ?? 0) * Double(sound) + cpuPct) / Double(sound + 1)
+        idle.soundSamples = sound + 1
     }
 
     /// A start-up phase, the first time it is reached (milliseconds since the process started).

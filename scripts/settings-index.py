@@ -71,6 +71,7 @@ KEYWORDS = {
     "Tab card on hover": "Dia",
     "Colorful favorite outline": "Dia",
     "Open folders on cards": "Dia",
+    "Cards in Today only": "Dia",
     "Site icons on folders": "Dia",
     "More folder icons": "Dia",
     "Group links you ⌘-click": "Dia",

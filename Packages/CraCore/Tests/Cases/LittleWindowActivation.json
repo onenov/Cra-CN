@@ -1,0 +1,24 @@
+{"format": 1, "source": "LittleWindowActivation.swift", "functions": [
+{"id": "LittleWindowActivation.space(types:)", "takes": [["types", "[Int32]"]], "gives": "LittleWindowActivation.Space", "cases": [
+  {"name": "from the tests 1", "in": {"types":[]}, "out": "unknown"},
+  {"name": "from the tests 2", "in": {"types":[0]}, "out": "desktop"},
+  {"name": "from the tests 3", "in": {"types":[0,0]}, "out": "unknown"},
+  {"name": "from the tests 4", "in": {"types":[4]}, "out": "fullScreen"},
+  {"name": "from the tests 5", "in": {"types":[2]}, "out": "unknown"},
+  {"name": "edge 1", "in": {"types":[0,4,1,201,4,4]}, "out": "unknown"}
+]},
+{"id": "LittleWindowActivation.staysNonActivating(on:browserWindowInStrip:missionControl:)", "takes": [["space", "LittleWindowActivation.Space"], ["browserWindowInStrip", "Bool"], ["missionControl", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"browserWindowInStrip":true,"missionControl":true,"space":"desktop"}, "out": false},
+  {"name": "from the tests 2", "in": {"browserWindowInStrip":false,"missionControl":false,"space":"unknown"}, "out": true},
+  {"name": "from the tests 3", "in": {"browserWindowInStrip":false,"missionControl":false,"space":"fullScreen"}, "out": true},
+  {"name": "from the tests 4", "in": {"browserWindowInStrip":true,"missionControl":false,"space":"desktop"}, "out": true},
+  {"name": "from the tests 5", "in": {"browserWindowInStrip":false,"missionControl":false,"space":"desktop"}, "out": false},
+  {"name": "edge 1", "in": {"browserWindowInStrip":false,"missionControl":true,"space":"desktop"}, "out": false},
+  {"name": "edge 2", "in": {"browserWindowInStrip":false,"missionControl":true,"space":"fullScreen"}, "out": true},
+  {"name": "edge 3", "in": {"browserWindowInStrip":true,"missionControl":false,"space":"fullScreen"}, "out": true},
+  {"name": "edge 4", "in": {"browserWindowInStrip":true,"missionControl":true,"space":"fullScreen"}, "out": true},
+  {"name": "edge 5", "in": {"browserWindowInStrip":false,"missionControl":true,"space":"unknown"}, "out": true},
+  {"name": "edge 6", "in": {"browserWindowInStrip":true,"missionControl":false,"space":"unknown"}, "out": true},
+  {"name": "edge 7", "in": {"browserWindowInStrip":true,"missionControl":true,"space":"unknown"}, "out": true}
+]}
+]}

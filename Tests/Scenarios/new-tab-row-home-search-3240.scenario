@@ -1,0 +1,22 @@
+# promise: #3240
+# With New tab opens ▸ Home Page and the page's own search open, a click on "+ New Tab" keeps that search, and so does a
+# press let go outside the row: the command bar's panel never comes up over the page (GitHub #3240). No screen needed.
+budget rss=700 stalls50=10
+seed settings.json {"homePage": {"defaultBrowserSnoozedUntil": "2099-01-01T00:00:00Z"}, "hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "searchSuggestions": false, "newTabOpens": "homePage"}
+cra://debug?windowSize=1280x800
+wait 2
+cra://open?url=${PAGE}?n=home-search
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://action/newTab
+wait 2
+cra://debug?homePage=before
+expect-log home page before: shown=1 on=newtab .* bar=1 onBox=1
+cra://debug?pressNewTabRow=home-click
+expect-log press new tab row home-click: released bar=1
+cra://debug?commandPanelShown=clicked
+expect-log command panel shown clicked: visible=0 .*open=1 pageSearch=1
+cra://debug?pressNewTabRow=home-outside&releaseOutside=1
+expect-log press new tab row home-outside: released bar=1
+cra://debug?commandPanelShown=outside
+expect-log command panel shown outside: visible=0 .*open=1 pageSearch=1
+reject-log fault:

@@ -469,6 +469,9 @@ final class SidebarActions {
     var showBlockedPopups: (UUID, NSRect?) -> Void = { _, _ in }
     /// A press on the sidebar's empty space, under its rows: it closes the Site Control Center, as Arc's does (#1514).
     var pressEmptySpace: () -> Void = {}
+    /// "+ New Tab" was pressed with ⌘L's or ⌘T's bar open, then released outside the row: the press kept the bar open,
+    /// so the release gives its panel the keys back (Arc, GitHub #3240).
+    var newTabPressCancelled: () -> Void = {}
     /// Split view: a pane's pinned extension or Extensions button. The pane takes the focus
     /// first, so the action and the Site Control Center describe its page (GitHub #178).
     var paneRunExtension: (UUID, String) -> Void = { _, _ in }

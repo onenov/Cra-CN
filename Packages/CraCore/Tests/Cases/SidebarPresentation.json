@@ -1,0 +1,6 @@
+{"format": 1, "source": "SidebarPresentation.swift", "functions": [
+{"id": "SidebarToggle.shows", "takes": [["self", "SidebarToggle"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"slideOver":{"out":false}}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"choose":{"visible":true}}}, "out": true}
+]}
+]}

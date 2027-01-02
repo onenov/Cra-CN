@@ -14,6 +14,23 @@ struct HomeSpaceSitesTests {
         return c
     }
 
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3283"))
+    func addingARemovedSitePutsItAfterTheRemainingTiles() {
+        let mail = Self.mail, docs = Self.docs
+        let extra = FrequentSites.Site(host: "news.example", url: "https://news.example/", title: "News")
+        let order = [mail.host, extra.host, docs.host]
+        let remaining = HomeSites.remove(mail, pinned: [docs, mail, extra], hidden: []).pinned
+        let readded = FrequentSites.Site(host: mail.host, url: "https://mail.example/inbox", title: "Inbox")
+
+        var own = HomeSpaceSites(pinned: remaining, order: order)
+        own.add(readded)
+        #expect(HomeSites.row(added: own.pinned, order: own.order) == [extra, docs, readded])
+
+        var shared = Self.shared(remaining, order: order)
+        shared.add(readded)
+        #expect(HomeSites.row(added: shared.pinnedSites, order: shared.siteOrder) == [extra, docs, readded])
+    }
+
     /// Without its own row a space shows the shared one; with it, its own, whatever the shared row holds.
     @Test(.bug("https://github.com/crabrowser/cra/issues/1920")) func aSpaceShowsItsOwnRowOrTheShared() {
         let shared = Self.shared([Self.mail], order: ["mail.example"])

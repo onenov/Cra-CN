@@ -1,0 +1,22 @@
+{"format": 1, "source": "ChromeToolbarBubble.swift", "functions": [
+{"id": "ChromeToolbarBubble.frame(size:page:screen:)", "takes": [["size", "CGSize"], ["page", "CGRect"], ["screen", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"page":{"height":1.5,"width":1.801,"x":8,"y":9},"screen":{"height":11,"width":9,"x":800,"y":801},"size":{"height":199,"width":399}}, "out": {"height":199,"width":399,"x":800,"y":613}},
+  {"name": "edge 2", "in": {"page":{"height":4.99,"width":0.5,"x":10001,"y":300},"screen":{"height":1300,"width":21,"x":410.537,"y":-0.51},"size":{"height":10001,"width":20.01}}, "out": {"height":10001,"width":20.01,"x":411.527,"y":-8701.51}},
+  {"name": "edge 3", "in": {"page":{"height":16.01,"width":0.016,"x":-0.99,"y":201},"screen":{"height":1300.01,"width":752.633,"x":7.99,"y":300},"size":{"height":7.558,"width":1.5}}, "out": {"height":7.558,"width":1.5,"x":7.99,"y":300}},
+  {"name": "edge 4", "in": {"page":{"height":400,"width":254,"x":3.37,"y":0},"screen":{"height":0,"width":949,"x":9,"y":0},"size":{"height":0,"width":0}}, "out": {"height":0,"width":0,"x":130.37,"y":0}},
+  {"name": "edge 5", "in": {"page":{"height":1496.01,"width":0,"x":1204.9,"y":0},"screen":{"height":8,"width":1496,"x":0,"y":1496},"size":{"height":0,"width":1496}}, "out": {"height":0,"width":1496,"x":0,"y":1496.01}},
+  {"name": "edge 6", "in": {"page":{"height":1203,"width":1.333333,"x":300,"y":12.01},"screen":{"height":99,"width":196,"x":50.5,"y":399.99},"size":{"height":0,"width":2.01}}, "out": {"height":0,"width":2.01,"x":244.49,"y":498.99}},
+  {"name": "edge 7", "in": {"page":{"height":16.01,"width":0.016,"x":-0.99,"y":201},"screen":{"height":0.929,"width":1203.99,"x":100.01,"y":7.99},"size":{"height":7.558,"width":1.5}}, "out": {"height":7.558,"width":1.5,"x":100.01,"y":1.3610000000000007}},
+  {"name": "from the tests 1", "in": {"page":{"height":910,"width":1496,"x":8,"y":8},"screen":{"height":949,"width":1512,"x":0,"y":0},"size":{"height":196,"width":447}}, "out": {"height":196,"width":447,"x":532.5,"y":722}},
+  {"name": "from the tests 2", "in": {"page":{"height":910,"width":1496,"x":-1300,"y":8},"screen":{"height":949,"width":1512,"x":0,"y":0},"size":{"height":196,"width":447}}, "out": {"height":196,"width":447,"x":0,"y":722}}
+]},
+{"id": "ChromeToolbarBubble.isOne(className:styleMask:title:parentIsPageHost:alpha:)", "takes": [["className", "String"], ["styleMask", "UInt"], ["title", "String"], ["parentIsPageHost", "Bool"], ["alpha", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"alpha":59,"className":"Hello World","parentIsPageHost":false,"styleMask":949,"title":"permission.site wants to connect"}, "out": false},
+  {"name": "edge 2", "in": {"alpha":5,"className":"NativeWidgetMacNSWindow","parentIsPageHost":true,"styleMask":950,"title":"https:/github.com/crabrowser/cra/issues/1513"}, "out": true},
+  {"name": "edge 3", "in": {"alpha":949.01,"className":"true","parentIsPageHost":true,"styleMask":1511,"title":"tr"}, "out": false},
+  {"name": "from the tests 1", "in": {"alpha":1,"className":"NativeWidgetMacNSWindow","parentIsPageHost":true,"styleMask":0,"title":""}, "out": false},
+  {"name": "from the tests 2", "in": {"alpha":0,"className":"NativeWidgetMacNSWindow","parentIsPageHost":true,"styleMask":0,"title":"Bitwarden"}, "out": false},
+  {"name": "from the tests 3", "in": {"alpha":1,"className":"NativeWidgetMacNSWindow","parentIsPageHost":false,"styleMask":0,"title":"Cast example.com"}, "out": false},
+  {"name": "from the tests 4", "in": {"alpha":1,"className":"NativeWidgetMacNSWindow","parentIsPageHost":true,"styleMask":32769,"title":"Add “Google Translate”?"}, "out": false}
+]}
+]}

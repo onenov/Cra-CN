@@ -1,0 +1,47 @@
+# The first start from outside: how its steps, choices and ticks move, filmed by another process
+# (scripts/outside/outside.swift). Nothing is asked of macOS: the default browser step's Continue is never pressed.
+requires real-mac films the window, which GitHub's virtual Mac draws at another rate
+requires screen
+env CRA_TEST_BACKGROUND=0
+env CRA_ARC_DIR=${FIXTURES}/Arc
+fresh
+budget rss=600 stalls50=40
+pace 0.3
+wait 4
+cra://debug?systemAppearance=light
+# The pointer off the window: what it rests on lights up.
+app front
+click screen-top move
+wait 1
+film first-step-next 1.2 cra://debug?importStep=privacy
+until-log cra://debug?importPreview=pick import preview pick: step=source
+wait 1
+film first-browser-picked 1 press Dia
+wait 0.5
+film first-browser-back 1 press Arc
+until-log cra://debug?importPreview=show import preview show: step=(source|spaces)
+wait 1
+axtree first-spaces
+film first-space-off 1 press 💼, Work, 2 tabs
+wait 0.5
+film first-space-on 1 press 💼, Work, 2 tabs
+cra://debug?importStep=extensions
+wait 1
+axtree first-extensions
+film first-extension-off 1 press Fixture Everywhere, 1.0
+wait 0.5
+film first-extension-on 1.2 press Fixture Everywhere, 1.0
+cra://debug?importStep=progress
+wait 1
+film first-progress-working 1 cra://debug?importStep=working
+wait 0.5
+film first-progress-done 1.2 cra://debug?importStep=done
+cra://debug?importStep=pinnedTabs
+wait 1
+look first-pins
+cra://debug?importStep=personalization
+wait 1
+look first-personalization
+film first-outro 2 cra://debug?importStep=outro
+look first-outro
+reject-log fault:

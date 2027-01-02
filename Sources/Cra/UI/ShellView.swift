@@ -740,7 +740,7 @@ final class ShellView: NSView {
     var webContainer: NSView { (hasTab ? focusedCard?.webArea : nil) ?? parkingView }
 
     /// Show these panes (tab ids in pane order). Empty = the no-tab state.
-    /// Adding or removing panes animates like Arc (collapsed ↔ expanded).
+    /// A pane added or gone is laid out at once, as in Arc; the same panes in other places slide there.
     func setPanes(_ ids: [UUID], factors: [UUID: CGFloat], orientation: SplitOrientation, grid: SplitGridFactors? = nil,
                   stacks: SplitStacks? = nil, focused: UUID?, empty: Set<UUID>, animated: Bool, moving: Bool = false) {
         let placesBefore = moving ? dropBaseFrames : [:]
@@ -824,61 +824,11 @@ final class ShellView: NSView {
         if rearranged, animated, slidesPanes { return startPaneSlide(from: oldFrames) }
         if rearranged { finishPaneSlide() }
 
-        let target = paneLayout(in: contentContainer.bounds)
-        // Observed on Arc 1.170 (per-window frames at 27 fps): a new pane
-        // appears fully laid out within one frame; only the command bar fades in.
-        guard animated, SplitPaneLayout.Constants.transitionDuration > 0, !oldFrames.isEmpty, window != nil else {
-            for c in removed { c.removeFromSuperview() }
-            needsLayout = true
-            layoutSubtreeIfNeeded()
-            return
-        }
-
-        // New panes grow from a collapsed sliver at their slot; closing panes shrink to one.
-        let horizontal = orientation == .horizontal
-        for c in paneCards where oldFrames[c.tabID] == nil {
-            guard let f = target.frames[c.tabID] else { continue }
-            c.frame = horizontal ? NSRect(x: f.minX, y: f.minY, width: 0, height: f.height) : NSRect(x: f.minX, y: f.maxY, width: f.width, height: 0)
-            c.alphaValue = 0
-            let th = barInset(c, panes: shownIDs.count, fullscreen: contentFullscreen)
-            let hh = c.headerBannerHeight(forCardSize: f.size, topBarInset: th)
-            c.frozenWebBounds = NSRect(x: 0, y: 0, width: f.width, height: max(0, f.height - th - hh - c.bottomBarHeight))
-            c.layoutSubtreeIfNeeded()
-        }
-        for c in paneCards where oldFrames[c.tabID] != nil {
-            guard let f = target.frames[c.tabID] else { continue }
-            let th = barInset(c, panes: shownIDs.count, fullscreen: contentFullscreen)
-            let hh = c.headerBannerHeight(forCardSize: f.size, topBarInset: th)
-            c.frozenWebBounds = NSRect(x: 0, y: 0, width: f.width, height: max(0, f.height - th - hh - c.bottomBarHeight))
-        }
-        animatingPanes = true
-        let webTargets = paneWebFrames(target)
-        onAnimatePaneFrames?(webTargets, SplitPaneLayout.Constants.transitionDuration, SplitPaneLayout.Constants.transitionTiming)
-        NSAnimationContext.runAnimationGroup { ctx in
-            ctx.duration = SplitPaneLayout.Constants.transitionDuration
-            ctx.timingFunction = SplitPaneLayout.Constants.transitionTiming
-            ctx.allowsImplicitAnimation = true
-            for c in paneCards {
-                if let f = target.frames[c.tabID] { c.animator().frame = f }
-                c.animator().alphaValue = 1
-            }
-            for c in removed {
-                let f = c.frame
-                c.animator().frame = horizontal ? NSRect(x: f.minX, y: f.minY, width: 0, height: f.height) : NSRect(x: f.minX, y: f.maxY, width: f.width, height: 0)
-                c.animator().alphaValue = 0
-            }
-            for (i, h) in handles.enumerated() where i < target.gaps.count {
-                h.orientation = target.dividers[i].axis
-                h.animator().frame = target.gaps[i]
-            }
-        } completionHandler: { [weak self] in
-            guard let self else { return }
-            for c in removed { c.removeFromSuperview() }
-            self.animatingPanes = false
-            for c in self.paneCards { c.frozenWebBounds = nil }
-            self.needsLayout = true
-            self.layoutSubtreeIfNeeded()
-        }
+        // Arc 1.170 lays a new pane out within a single frame, and so the ones a closed pane leaves (window recording at
+        // 27 fps, 24 Oct 2026); only the command bar fades in.
+        for c in removed { c.removeFromSuperview() }
+        needsLayout = true
+        layoutSubtreeIfNeeded()
     }
 
     // MARK: Rearranging
@@ -943,6 +893,7 @@ final class ShellView: NSView {
         paneSlideSteps = 0
         orderSlidingPanes()
         onAnimatePaneFrames?(paneWebFrames(paneLayout(in: contentContainer.bounds)), slide.duration, SplitPaneLayout.Constants.dropSlotTiming)
+        MotionLog.frames(slide.duration)
         layoutContentChildren()
         refreshBackdropCutout()
         if paneSlideLink == nil {
@@ -1588,6 +1539,11 @@ final class ShellView: NSView {
             toolbarTracker.reset()
             if let card = floatingCard { reveal(card, false, animated: false) }
             syncToolbarPolling()
+        // As the pointer leaves it: it slides away.
+        case "slideIn":
+            toolbarTracker.reset()
+            if let card = floatingCard { reveal(card, false, animated: true) }
+            syncToolbarPolling()
         case "sample": sampleToolbarPointer()
         // The keyboard focus on the bar's first button that takes it, as Tab puts it there with Full
         // Keyboard Access, and away from the bar again (to the window).
@@ -2132,6 +2088,7 @@ final class ShellView: NSView {
                                     toContent: target.content, motion: SidebarMotion.Slide(started: CACurrentMediaTime(), duration: duration),
                                     visible: visible, floating: floating, fullscreen: fullscreen)
         guard duration > 0, window != nil else { return finishSidebarSlide() }
+        MotionLog.frames(duration)
         if sidebarSlideLink == nil {
             let link = displayLink(target: self, selector: #selector(stepSidebarSlide))
             link.add(to: .main, forMode: .common)

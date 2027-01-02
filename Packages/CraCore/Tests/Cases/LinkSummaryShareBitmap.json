@@ -1,0 +1,8 @@
+{"format": 1, "source": "LinkSummaryShareBitmap.swift", "functions": [
+{"id": "LinkSummaryShareBitmap.maximumPixels", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 4000000}
+]},
+{"id": "LinkSummaryShareBitmap.scale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 3}
+]}
+]}

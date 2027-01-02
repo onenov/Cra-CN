@@ -1,0 +1,42 @@
+{"format": 1, "source": "AutoPictureInPictureMoment.swift", "functions": [
+{"id": "AutoPictureInPictureMoment.allowsVideo(minimized:onMinimize:capturing:)", "takes": [["minimized", "Bool"], ["onMinimize", "Bool"], ["capturing", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"capturing":false,"minimized":true,"onMinimize":true}, "out": true},
+  {"name": "from the tests 2", "in": {"capturing":true,"minimized":true,"onMinimize":false}, "out": true},
+  {"name": "from the tests 3", "in": {"capturing":false,"minimized":true,"onMinimize":false}, "out": false},
+  {"name": "from the tests 4", "in": {"capturing":false,"minimized":false,"onMinimize":false}, "out": true},
+  {"name": "edge 1", "in": {"capturing":true,"minimized":false,"onMinimize":false}, "out": true},
+  {"name": "edge 2", "in": {"capturing":false,"minimized":false,"onMinimize":true}, "out": true},
+  {"name": "edge 3", "in": {"capturing":true,"minimized":false,"onMinimize":true}, "out": true},
+  {"name": "edge 4", "in": {"capturing":true,"minimized":true,"onMinimize":true}, "out": true}
+]},
+{"id": "AutoPictureInPictureMoment.callWaitsForWindow(isCall:videoComesHome:)", "takes": [["isCall", "Bool"], ["videoComesHome", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"isCall":true,"videoComesHome":true}, "out": true},
+  {"name": "from the tests 2", "in": {"isCall":false,"videoComesHome":true}, "out": false},
+  {"name": "from the tests 3", "in": {"isCall":true,"videoComesHome":false}, "out": false},
+  {"name": "edge 1", "in": {"isCall":false,"videoComesHome":false}, "out": false}
+]},
+{"id": "AutoPictureInPictureMoment.lostWindow(inPictureInPictureSince:now:windowUp:)", "takes": [["since", "Date?"], ["now", "Date"], ["windowUp", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"now":"2001-01-01T00:16:42Z","since":null,"windowUp":false}, "out": false},
+  {"name": "from the tests 2", "in": {"now":"2001-01-01T00:16:42Z","since":"2001-01-01T00:16:40Z","windowUp":true}, "out": false},
+  {"name": "from the tests 3", "in": {"now":"2001-01-01T00:16:40.500Z","since":"2001-01-01T00:16:40Z","windowUp":false}, "out": false},
+  {"name": "edge 1", "in": {"now":"2026-01-13T12:00:00.500Z","since":"2026-01-15T12:00:00.500Z","windowUp":true}, "out": false},
+  {"name": "from the tests 4", "in": {"now":"2001-01-01T00:16:42Z","since":"2001-01-01T00:16:40Z","windowUp":false}, "out": true}
+]},
+{"id": "AutoPictureInPictureMoment.opensOnLeaving(from:to:alsoOnSpaceSwitch:)", "takes": [["from", "UUID?"], ["to", "UUID?"], ["alsoOnSpaceSwitch", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"alsoOnSpaceSwitch":false,"from":null,"to":"00000001-0000-4000-8000-000000000001"}, "out": true},
+  {"name": "from the tests 2", "in": {"alsoOnSpaceSwitch":true,"from":"00000001-0000-4000-8000-000000000001","to":"00000002-0000-4000-8000-000000000002"}, "out": true},
+  {"name": "edge 1", "in": {"alsoOnSpaceSwitch":true,"from":null,"to":null}, "out": true},
+  {"name": "from the tests 3", "in": {"alsoOnSpaceSwitch":false,"from":"00000001-0000-4000-8000-000000000001","to":"00000002-0000-4000-8000-000000000002"}, "out": false},
+  {"name": "from the tests 4", "in": {"alsoOnSpaceSwitch":false,"from":"00000001-0000-4000-8000-000000000001","to":"00000001-0000-4000-8000-000000000001"}, "out": true}
+]},
+{"id": "AutoPictureInPictureMoment.staysMinimized(minimizedAt:address:)", "takes": [["minimizedAt", "String?"], ["address", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"address":"https://www.youtube.com/watch?v=one","minimizedAt":null}, "out": false},
+  {"name": "edge 2", "in": {"address":"#comments-æøå É 日本語","minimizedAt":"#comments-æøå É 日本語"}, "out": true},
+  {"name": "edge 3", "in": {"address":"","minimizedAt":"#"}, "out": true},
+  {"name": "edge 4", "in": {"address":"#comments","minimizedAt":"-1"}, "out": false},
+  {"name": "edge 5", "in": {"address":"","minimizedAt":"https://github.com/crabrowser/cra/issues/3108"}, "out": false}
+]},
+{"id": "AutoPictureInPictureMoment.windowGrace", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]}
+]}

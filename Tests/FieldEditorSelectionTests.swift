@@ -15,6 +15,7 @@ enum FieldEditorSelectionTests {
         longAddressShowsItsStart()
         startShownWhenFieldWasScrolledToTheEnd()
         shortAddressUnchanged()
+        optionKeysStopAtPeriods()
         print("Field editor selection: \(checks) checks passed")
     }
 
@@ -63,6 +64,58 @@ enum FieldEditorSelectionTests {
         check(editor.selectedRange == NSRange(location: 0, length: 15), "short address selected")
         check(clipX(editor) == before, "short address not moved")
         check(firstCharacterVisible(editor), "short address in view")
+    }
+
+    /// ⌥← and ⌥→ in an address stop at each part of the host, with ⇧ too, and ⌥⌫ and ⌥⌦ delete one part. The keys reach
+    /// the editor as these commands. AppKit took the whole host as one word.
+    // promise: #3159
+    @MainActor
+    private static func optionKeysStopAtPeriods() {
+        let editor = AddressFieldEditor(frame: NSRect(x: 0, y: 0, width: 400, height: 30))
+        editor.isFieldEditor = true
+        editor.allowsUndo = true
+        let address = "chat.labnotes.org/some/path"
+        func at(_ location: Int, _ length: Int = 0) { editor.string = address; editor.setSelectedRange(NSRange(location: location, length: length)) }
+        func stops(_ command: Selector, _ count: Int) -> [Int] {
+            (0..<count).map { _ in editor.doCommand(by: command); return editor.selectedRange().location }
+        }
+        at(0)
+        check(stops(#selector(NSResponder.moveWordRight(_:)), 5) == [4, 13, 17, 22, 27], "⌥→ stops at each part")
+        check(stops(#selector(NSResponder.moveWordLeft(_:)), 5) == [23, 18, 14, 5, 0], "⌥← stops at each part")
+        // All of it selected, as a click on the address leaves it.
+        at(0, 27)
+        check(stops(#selector(NSResponder.moveWordLeft(_:)), 1) == [0], "⌥← on the whole address goes to its start")
+        at(0, 27)
+        check(stops(#selector(NSResponder.moveWordRight(_:)), 1) == [27], "⌥→ on the whole address goes to its end")
+        // ⇧⌥←, then ⇧⌥→ gives it back: the end it started from is held.
+        at(17)
+        editor.doCommand(by: #selector(NSResponder.moveWordLeftAndModifySelection(_:)))
+        check(editor.selectedRange() == NSRange(location: 14, length: 3), "⇧⌥← selects one part")
+        editor.doCommand(by: #selector(NSResponder.moveWordLeftAndModifySelection(_:)))
+        check(editor.selectedRange() == NSRange(location: 5, length: 12), "⇧⌥← selects the next part too")
+        editor.doCommand(by: #selector(NSResponder.moveWordRightAndModifySelection(_:)))
+        check(editor.selectedRange() == NSRange(location: 13, length: 4), "⇧⌥→ gives a part back (\(editor.selectedRange()))")
+        at(0)
+        editor.doCommand(by: #selector(NSResponder.moveWordRightAndModifySelection(_:)))
+        check(editor.selectedRange() == NSRange(location: 0, length: 4), "⇧⌥→ selects one part")
+        // From the end of the field to its start, then ⇧⌥→: the far end is held, so the start gives up one part.
+        at(27)
+        editor.doCommand(by: #selector(NSResponder.moveToBeginningOfLineAndModifySelection(_:)))
+        editor.doCommand(by: #selector(NSResponder.moveWordRightAndModifySelection(_:)))
+        check(editor.selectedRange() == NSRange(location: 4, length: 23), "⇧⌥→ shortens a long selection by one part (\(editor.selectedRange()))")
+        at(17)
+        editor.doCommand(by: #selector(NSResponder.deleteWordBackward(_:)))
+        check(editor.string == "chat.labnotes./some/path" && editor.selectedRange() == NSRange(location: 14, length: 0), "⌥⌫ deletes one part")
+        at(0)
+        editor.doCommand(by: #selector(NSResponder.deleteWordForward(_:)))
+        check(editor.string == ".labnotes.org/some/path", "⌥⌦ deletes one part")
+        // A selection goes as it is, and a path has AppKit's own stops.
+        at(0, 17)
+        editor.doCommand(by: #selector(NSResponder.deleteWordBackward(_:)))
+        check(editor.string == "/some/path", "⌥⌫ on a selection deletes it")
+        at(27)
+        editor.doCommand(by: #selector(NSResponder.deleteWordBackward(_:)))
+        check(editor.string == "chat.labnotes.org/some/", "⌥⌫ in the path")
     }
 
     // MARK: - Helpers

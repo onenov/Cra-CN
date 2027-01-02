@@ -185,9 +185,9 @@ diff --git a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/ch
 index a24cede..3a008ec 100644
 --- a/chrome/browser/chrome_content_browser_client.cc
 +++ b/chrome/browser/chrome_content_browser_client.cc
-@@ -4941,6 +4941,12 @@ void ChromeContentBrowserClient::OverrideWebPreferences(
-     web_prefs->cra_fingerprinting_seed = seed ? seed : 1;
-   }
+@@ -4953,6 +4953,12 @@ void ChromeContentBrowserClient::OverrideWebPreferences(
+   // Cra: fingerprinting protection. Blink mixes in the top-level site.
+   web_prefs->cra_fingerprinting_seed = CraFingerprintingSeed(profile);
  
 +  // Cra: the Boost colours of this tab's page, every colour but images (#602;
 +  // cra_engine_hooks.h). Asked again when Cra changes them.

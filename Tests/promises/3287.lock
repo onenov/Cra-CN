@@ -1,0 +1,2 @@
+#3287  Packages/CraCore/Tests/CraCoreTests/PasteAndGoTests.swift::aSentenceWithNonbreakingSpacesIsStillSearchedFor  cfaf6ccab0e8
+#3287  Packages/CraCore/Tests/CraCoreTests/PasteAndGoTests.swift::pastingAPathKeepsTheSpaceBeforeAM  a80c0dcaaf4e

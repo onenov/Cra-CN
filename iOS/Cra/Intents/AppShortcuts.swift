@@ -24,7 +24,7 @@ enum LaunchAction: Equatable {
     /// A widget's link: `cra://search`, `cra://voice`, `cra://spaces`. Nothing else in the `cra`
     /// scheme does anything, so a page or another app can't steer the browser through it.
     init?(link: URL) {
-        guard link.scheme == "cra" else { return nil }
+        guard MobileLaunchLink.isCraLink(link) else { return nil }
         switch link.host {
         case "search": self = .search(nil)
         case "voice": self = .voiceSearch

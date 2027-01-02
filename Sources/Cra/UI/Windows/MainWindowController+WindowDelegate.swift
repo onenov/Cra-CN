@@ -468,6 +468,10 @@ extension MainWindowController {
         let fullscreen = fullscreenLayout.fullscreen
         if sidebarUI.windowFullscreen != fullscreen { sidebarUI.windowFullscreen = fullscreen }
         if shell.windowFullscreen != fullscreen { shell.windowFullscreen = fullscreen }
+        if WindowFullscreenLayout.laysOutAtOnce(event), let sidebar = shell.sidebarHost as? SidebarView {
+            sidebar.layOutHeaderAtOnce()
+            CraLog.note("full screen: leaving, sidebar toggle at \(sidebar.sidebarToggleX.map { String(Int($0)) } ?? "-")")
+        }
     }
 
     func windowDidChangeOcclusionState(_ notification: Notification) {
@@ -488,6 +492,18 @@ extension MainWindowController {
         guard overlayRaiseWaits, let window, window.isOnActiveSpace else { return }
         CraLog.note("window back on the Space in front: its panels go back on top")
         raiseOverlayPanels()
+    }
+
+    /// While the panels wait, macOS' word that the Space changed: going back to a full-screen window, it says the window is
+    /// key and in sight before the window is on the Space in front, and nothing after, so the panels stayed under the page.
+    func watchSpaceForOverlayRaise() {
+        let center = NSWorkspace.shared.notificationCenter
+        overlayRaiseSpaceObserver.map(center.removeObserver)
+        overlayRaiseSpaceObserver = nil
+        guard overlayRaiseWaits, !isTornDown else { return }
+        overlayRaiseSpaceObserver = center.addObserver(forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.raiseOverlayPanelsIfBack() }
+        }
     }
 
     /// AeroSpace put a window it had parked off the displays back in its tile (WindowCoverage.Leaving): the video comes
@@ -898,6 +914,17 @@ extension MainWindowController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: work)
     }
 
+    /// The window was just ordered in. Stage Manager placed it then: one that comes back keeps the frame it had (#3106).
+    func keepFrame(_ asked: NSRect, wasOnScreen: Bool) {
+        defer { comesBack = true }
+        guard let window, let kept = StageManagerPlacement.frameToKeep(
+            asked: asked, got: window.frame, wasOnScreen: wasOnScreen, comesBack: comesBack,
+            fullScreen: window.styleMask.contains(.fullScreen) || fullScreenTransitioning || restoringFullScreen,
+            stageManagerOn: StageManager.isOn) else { return }
+        CraLog.note("stage manager: the window came back at \(Int(window.frame.width))x\(Int(window.frame.height)), keeps its \(Int(kept.width))x\(Int(kept.height))")
+        window.setFrame(kept, display: true)
+    }
+
     /// Quit can arrive before the move/resize debounce fires.
     func saveFrameNow() {
         frameSaveWork?.cancel()
@@ -1192,6 +1219,7 @@ extension MainWindowController {
     /// the sidebar) and it lets go of everything that would keep it alive.
     func tearDown() {
         isTornDown = true
+        overlayRaiseWaits = false
         shell.autoHideToolbar = false
         // The glow's looks and resize observer end with the window.
         agentGlow?.hide(why: "the window closes", tookOver: true)

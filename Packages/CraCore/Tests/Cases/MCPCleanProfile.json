@@ -1,0 +1,29 @@
+{"format": 1, "source": "MCPCleanProfile.swift", "functions": [
+{"id": "MCPCleanProfile.baseFolder", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Agent Clean 00000000-0000-0000-0000-000000000000"}
+]},
+{"id": "MCPCleanProfile.folderName(connection:)", "takes": [["owner", "UUID"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"owner":"00000001-0000-4000-8000-000000000001"}, "out": "Agent Clean 00000001-0000-4000-8000-000000000001"},
+  {"name": "edge 1", "in": {"owner":"00000004-0000-4000-8000-000000000004"}, "out": "Agent Clean 00000004-0000-4000-8000-000000000004"},
+  {"name": "edge 2", "in": {"owner":"00000008-0000-4000-8000-000000000008"}, "out": "Agent Clean 00000008-0000-4000-8000-000000000008"},
+  {"name": "edge 3", "in": {"owner":"00000005-0000-4000-8000-000000000005"}, "out": "Agent Clean 00000005-0000-4000-8000-000000000005"},
+  {"name": "edge 4", "in": {"owner":"00000002-0000-4000-8000-000000000002"}, "out": "Agent Clean 00000002-0000-4000-8000-000000000002"},
+  {"name": "edge 5", "in": {"owner":"00000003-0000-4000-8000-000000000003"}, "out": "Agent Clean 00000003-0000-4000-8000-000000000003"}
+]},
+{"id": "MCPCleanProfile.isFolder(_:)", "takes": [["name", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"name":"Default"}, "out": false},
+  {"name": "from the tests 2", "in": {"name":"Agent Clean "}, "out": false},
+  {"name": "from the tests 3", "in": {"name":"Agent Clean 00000000-0000-0000-0000-000000000000"}, "out": true}
+]},
+{"id": "MCPCleanProfile.leftovers(in:)", "takes": [["names", "[String]"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"names":["Default","Profile 3"]}, "out": []},
+  {"name": "from the tests 2", "in": {"names":["Default","Profile 1","Agent Clean 00000001-0000-4000-8000-000000000001","Local State","Agent Clean 00000002-0000-4000-8000-000000000002","SingletonLock","Agent Clean notes"]}, "out": ["Agent Clean 00000001-0000-4000-8000-000000000001","Agent Clean 00000002-0000-4000-8000-000000000002"]},
+  {"name": "from the tests 3", "in": {"names":["Default","Agent Clean 00000000-0000-0000-0000-000000000000"]}, "out": ["Agent Clean 00000000-0000-0000-0000-000000000000"]},
+  {"name": "edge 1", "in": {"names":["Default"]}, "out": []},
+  {"name": "edge 2", "in": {"names":["Default","Profile 1","Agent Clean 00000001-0000-4000-8000-000000000001","Local State","Profile 1","Agent Clean 00000002-0000-4000-8000-000000000002","SingletonLock","Agent Clean notes"]}, "out": ["Agent Clean 00000001-0000-4000-8000-000000000001","Agent Clean 00000002-0000-4000-8000-000000000002"]},
+  {"name": "edge 3", "in": {"names":["%2F%zz","%2F%zz","DefaultDefault","Agent Clean ","Default","Agent Clean notesProfile 3"]}, "out": []}
+]},
+{"id": "MCPCleanProfile.prefix", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Agent Clean "}
+]}
+]}

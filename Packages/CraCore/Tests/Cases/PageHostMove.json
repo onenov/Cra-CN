@@ -1,0 +1,12 @@
+{"format": 1, "source": "PageHostMove.swift", "functions": [
+{"id": "PageHostMove.ordersOutBeforeJoining(isPageHost:hasParent:onScreen:)", "takes": [["isPageHost", "Bool"], ["hasParent", "Bool"], ["onScreen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"hasParent":false,"isPageHost":false,"onScreen":false}, "out": false},
+  {"name": "edge 2", "in": {"hasParent":false,"isPageHost":true,"onScreen":false}, "out": false},
+  {"name": "edge 3", "in": {"hasParent":false,"isPageHost":false,"onScreen":true}, "out": false},
+  {"name": "edge 4", "in": {"hasParent":true,"isPageHost":false,"onScreen":false}, "out": false},
+  {"name": "edge 5", "in": {"hasParent":true,"isPageHost":false,"onScreen":true}, "out": false},
+  {"name": "edge 6", "in": {"hasParent":false,"isPageHost":true,"onScreen":true}, "out": true},
+  {"name": "edge 7", "in": {"hasParent":true,"isPageHost":true,"onScreen":false}, "out": false},
+  {"name": "edge 8", "in": {"hasParent":true,"isPageHost":true,"onScreen":true}, "out": false}
+]}
+]}

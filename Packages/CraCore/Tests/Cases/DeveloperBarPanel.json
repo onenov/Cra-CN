@@ -1,0 +1,38 @@
+{"format": 1, "source": "DeveloperBarPanel.swift", "functions": [
+{"id": "DeveloperBarPanel.bottomPadding", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 11.5}
+]},
+{"id": "DeveloperBarPanel.bottomRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "DeveloperBarPanel.height(rows:)", "takes": [["rows", "Int"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"rows":0}, "out": 40},
+  {"name": "from the tests 2", "in": {"rows":1}, "out": 103.5},
+  {"name": "from the tests 3", "in": {"rows":5}, "out": 303.5},
+  {"name": "edge 1", "in": {"rows":10}, "out": 553.5},
+  {"name": "edge 2", "in": {"rows":30}, "out": 1553.5},
+  {"name": "edge 3", "in": {"rows":4}, "out": 253.5}
+]},
+{"id": "DeveloperBarPanel.inputHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "DeveloperBarPanel.opens(editingURL:barIsDeveloper:barShown:)", "takes": [["editingURL", "Bool"], ["barIsDeveloper", "Bool"], ["barShown", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"barIsDeveloper":true,"barShown":true,"editingURL":true}, "out": true},
+  {"name": "from the tests 2", "in": {"barIsDeveloper":false,"barShown":true,"editingURL":true}, "out": false},
+  {"name": "from the tests 3", "in": {"barIsDeveloper":true,"barShown":false,"editingURL":true}, "out": false},
+  {"name": "from the tests 4", "in": {"barIsDeveloper":true,"barShown":true,"editingURL":false}, "out": false},
+  {"name": "edge 1", "in": {"barIsDeveloper":false,"barShown":false,"editingURL":false}, "out": false},
+  {"name": "edge 2", "in": {"barIsDeveloper":false,"barShown":true,"editingURL":false}, "out": false},
+  {"name": "edge 3", "in": {"barIsDeveloper":true,"barShown":false,"editingURL":false}, "out": false},
+  {"name": "edge 4", "in": {"barIsDeveloper":false,"barShown":false,"editingURL":true}, "out": false}
+]},
+{"id": "DeveloperBarPanel.rowGap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "DeveloperBarPanel.rowHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 46}
+]},
+{"id": "DeveloperBarPanel.rowsTop", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 6}
+]}
+]}

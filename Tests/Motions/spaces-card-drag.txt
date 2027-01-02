@@ -1,0 +1,23 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+CALayer cornerRadius 300 ms curve 0.25,0.10,0.25,1.00
+CALayer opacity 300 ms curve 0.25,0.10,0.25,1.00
+CoreDragComponentLayer borderColor 300 ms curve 0.25,0.10,0.25,1.00
+CoreDragDraggingLayer borderColor 300 ms curve 0.25,0.10,0.25,1.00
+CoreDragDraggingLayer position 300 ms curve 0.25,0.10,0.25,1.00
+FlippedView opacity 50 ms curve 0.25,0.10,0.25,1.00
+MainWindowController+Library.showLibrary SwiftUI 50 ms curve 0.00,0.00,0.58,1.00
+NSView position.x 400 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+PagedGradientView colors 400 ms spring mass=1.00 stiffness=939 damping=61.3
+ShellView.animateSidebar frames 260 ms
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+_CDBadgeLayer contents 300 ms curve 0.25,0.10,0.25,1.00
+_TtC3CraP33_9F737491805418FCEAEFDF2B21BFD71515SpaceMoveHandle backgroundColor 100 ms curve 0.00,0.00,0.58,1.00
+_TtC3CraP33_9F737491805418FCEAEFDF2B21BFD71516SpaceManagerCard position 150 ms curve 0.25,0.10,0.25,1.00
+_TtC3CraP33_9F737491805418FCEAEFDF2B21BFD71521SpaceManagerAddButton backgroundColor 250 ms curve 0.25,0.10,0.25,1.00

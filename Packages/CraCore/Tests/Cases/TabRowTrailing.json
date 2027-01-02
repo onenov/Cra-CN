@@ -1,0 +1,42 @@
+{"format": 1, "source": "TabRowTrailing.swift", "functions": [
+{"id": "TabRowTrailing.controlGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "TabRowTrailing.endInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "TabRowTrailing.layout(rowWidth:textX:controls:)", "takes": [["rowWidth", "CGFloat"], ["textX", "CGFloat"], ["controls", "[TabRowTrailing.Control]"]], "gives": "TabRowTrailing.Layout", "cases": [
+  {"name": "from the tests 1", "in": {"controls":[],"rowWidth":228.5,"textX":46}, "out": {"controlX":[],"textWidth":172.5}},
+  {"name": "from the tests 2", "in": {"controls":[{"gapAfter":6,"slot":24,"width":6},{"gapAfter":11,"slot":24,"width":16}],"rowWidth":120,"textX":46}, "out": {"controlX":[73,94],"textWidth":12}},
+  {"name": "from the tests 3", "in": {"controls":[{"gapAfter":11,"slot":24,"width":24}],"rowWidth":60,"textX":46}, "out": {"controlX":[30],"textWidth":0}},
+  {"name": "from the tests 4", "in": {"controls":[{"gapAfter":11,"slot":8,"width":8},{"gapAfter":11,"slot":24,"width":16},{"gapAfter":11,"slot":24,"width":6}],"rowWidth":228.5,"textX":46}, "out": {"controlX":[157.5,176.5,207.5],"textWidth":96.5}},
+  {"name": "edge 1", "in": {"controls":[{"gapAfter":10,"slot":228.49,"width":11},{"gapAfter":3599,"slot":null,"width":10},{"gapAfter":-3599,"slot":1,"width":3},{"gapAfter":11,"slot":24,"width":8}],"rowWidth":6.01,"textX":200}, "out": {"controlX":[-157.7349999999998,-27.98999999999978,3581.01,-15.99],"textWidth":0}},
+  {"name": "edge 2", "in": {"controls":[{"gapAfter":10.99,"slot":null,"width":11},{"gapAfter":98,"slot":null,"width":2.872},{"gapAfter":11,"slot":24,"width":24}],"rowWidth":45,"textX":1.872}, "out": {"controlX":[-107.86200000000001,-85.87200000000001,15],"textWidth":0}},
+  {"name": "edge 3", "in": {"controls":[{"gapAfter":6,"slot":null,"width":7},{"gapAfter":10.99,"slot":null,"width":11},{"gapAfter":98,"slot":null,"width":2.872},{"gapAfter":11,"slot":24,"width":24}],"rowWidth":45,"textX":12}, "out": {"controlX":[-120.86200000000001,-107.86200000000001,-85.87200000000001,15],"textWidth":0}},
+  {"name": "edge 4", "in": {"controls":[],"rowWidth":3,"textX":39}, "out": {"controlX":[],"textWidth":0}},
+  {"name": "edge 5", "in": {"controls":[{"gapAfter":6,"slot":24,"width":360},{"gapAfter":11,"slot":24,"width":24}],"rowWidth":30,"textX":10}, "out": {"controlX":[-198,0],"textWidth":0}},
+  {"name": "from the tests 5", "in": {"controls":[{"gapAfter":11,"slot":24,"width":16}],"rowWidth":120,"textX":46}, "out": {"controlX":[94],"textWidth":33}},
+  {"name": "from the tests 6", "in": {"controls":[{"gapAfter":6,"slot":24,"width":6}],"rowWidth":228.5,"textX":46}, "out": {"controlX":[207.5],"textWidth":146.5}}
+]},
+{"id": "TabRowTrailing.nameGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 15}
+]},
+{"id": "TabRowTrailing.peekGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "TabRowTrailing.restingControls(agentFace:peekBadge:unreadDot:slot:)", "takes": [["agentFace", "CGFloat?"], ["peekBadge", "CGFloat?"], ["unreadDot", "CGFloat?"], ["slot", "CGFloat"]], "gives": "[TabRowTrailing.Control]", "cases": [
+  {"name": "from the tests 1", "in": {"agentFace":20,"peekBadge":16,"slot":24,"unreadDot":6}, "out": [{"gapAfter":11,"slot":24,"width":20},{"gapAfter":6,"slot":24,"width":6},{"gapAfter":11,"slot":24,"width":16}]},
+  {"name": "from the tests 2", "in": {"agentFace":null,"peekBadge":null,"slot":24,"unreadDot":6}, "out": [{"gapAfter":6,"slot":24,"width":6}]},
+  {"name": "from the tests 3", "in": {"agentFace":null,"peekBadge":16,"slot":24,"unreadDot":6}, "out": [{"gapAfter":6,"slot":24,"width":6},{"gapAfter":11,"slot":24,"width":16}]},
+  {"name": "from the tests 4", "in": {"agentFace":null,"peekBadge":null,"slot":24,"unreadDot":null}, "out": []},
+  {"name": "edge 1", "in": {"agentFace":60,"peekBadge":0,"slot":6,"unreadDot":1}, "out": [{"gapAfter":11,"slot":6,"width":60},{"gapAfter":6,"slot":6,"width":1},{"gapAfter":11,"slot":6,"width":0}]},
+  {"name": "edge 2", "in": {"agentFace":0,"peekBadge":6,"slot":0,"unreadDot":null}, "out": [{"gapAfter":11,"slot":0,"width":0},{"gapAfter":11,"slot":0,"width":6}]},
+  {"name": "edge 3", "in": {"agentFace":24,"peekBadge":8,"slot":0.5,"unreadDot":25}, "out": [{"gapAfter":11,"slot":0.5,"width":24},{"gapAfter":6,"slot":0.5,"width":25},{"gapAfter":11,"slot":0.5,"width":8}]},
+  {"name": "edge 4", "in": {"agentFace":10.5,"peekBadge":14,"slot":0,"unreadDot":null}, "out": [{"gapAfter":11,"slot":0,"width":10.5},{"gapAfter":11,"slot":0,"width":14}]},
+  {"name": "edge 5", "in": {"agentFace":0.224,"peekBadge":6,"slot":5.99,"unreadDot":0.155}, "out": [{"gapAfter":11,"slot":5.99,"width":0.224},{"gapAfter":6,"slot":5.99,"width":0.155},{"gapAfter":11,"slot":5.99,"width":6}]},
+  {"name": "from the tests 5", "in": {"agentFace":null,"peekBadge":16,"slot":24,"unreadDot":null}, "out": [{"gapAfter":11,"slot":24,"width":16}]}
+]},
+{"id": "TabRowTrailing.restingTail", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]}
+]}

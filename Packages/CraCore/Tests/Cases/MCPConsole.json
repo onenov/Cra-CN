@@ -1,0 +1,56 @@
+{"format": 1, "source": "MCPConsole.swift", "functions": [
+{"id": "MCPConsoleLog.bufferLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 300}
+]},
+{"id": "MCPConsoleLog.detailPlan(id:)", "takes": [["self", "MCPConsoleLog"], ["id", "Int"]], "gives": "MCPConsoleLog.DetailLookup", "cases": [
+  {"name": "edge 1", "in": {"id":500,"self":{}}, "out": {"missing":["No console entry with id 500. No console entries have been recorded yet."]}},
+  {"name": "edge 2", "in": {"id":101,"self":{}}, "out": {"missing":["No console entry with id 101. No console entries have been recorded yet."]}},
+  {"name": "edge 3", "in": {"id":21,"self":{}}, "out": {"missing":["No console entry with id 21. No console entries have been recorded yet."]}},
+  {"name": "edge 4", "in": {"id":112,"self":{}}, "out": {"missing":["No console entry with id 112. No console entries have been recorded yet."]}},
+  {"name": "edge 5", "in": {"id":1,"self":{}}, "out": {"missing":["No console entry with id 1. No console entries have been recorded yet."]}},
+  {"name": "edge 6", "in": {"id":8,"self":{}}, "out": {"missing":["No console entry with id 8. No console entries have been recorded yet."]}}
+]},
+{"id": "MCPConsoleLog.detailTextByteLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 20000}
+]},
+{"id": "MCPConsoleLog.first(in:level:match:)", "takes": [["self", "MCPConsoleLog"], ["window", "MCPEventWait.Window"], ["level", "String"], ["match", "String?"]], "gives": "(id: Int, entry: [String: Any])?", "cases": [
+  {"name": "edge 1", "in": {"level":"INTERNALPROPERTIES","match":"007","self":{},"window":{"since":"2026-01-15T12:00:10Z"}}, "out": null},
+  {"name": "edge 2", "in": {"level":"saved","match":null,"self":{},"window":{"since":"2026-01-15T12:00:00Z"}}, "out": null},
+  {"name": "edge 3", "in": {"level":"args","match":"TRUE","self":{},"window":{"since":"2026-01-15T12:00:00.500Z"}}, "out": null},
+  {"name": "edge 4", "in": {"level":"error","match":"ll","self":{},"window":{"since":"2026-01-28T11:00:00Z"}}, "out": null},
+  {"name": "edge 5", "in": {"level":"warning","match":"saved two","self":{},"window":{"since":"2026-01-15T12:00:00Z"}}, "out": null}
+]},
+{"id": "MCPConsoleLog.functionNameByteLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 200}
+]},
+{"id": "MCPConsoleLog.listLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 100}
+]},
+{"id": "MCPConsoleLog.listTextByteLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 600}
+]},
+{"id": "MCPConsoleLog.liveEntryWindow", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "MCPConsoleLog.liveObjectLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 64}
+]},
+{"id": "MCPConsoleLog.maxExpandBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 16384}
+]},
+{"id": "MCPConsoleLog.maxExpandCalls", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "MCPConsoleLog.maxExpandDepth", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "MCPConsoleLog.maxExpandPropertiesPerObject", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 50}
+]},
+{"id": "MCPConsoleLog.maxStackFrames", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 25}
+]},
+{"id": "MCPConsoleLog.urlByteLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 500}
+]}
+]}

@@ -1,0 +1,4 @@
+#3163  Packages/CraCore/Tests/CraCoreTests/DownloadTabTests.swift::aLinkCanStartBeforeItsTabIsAdopted  cf9af332d9fb
+#3163  Tests/BrowserManagerLifecycleTests.swift::adoptedDownloadLinkCase  00dfa065897e
+#3163  Tests/Scenarios/download-noopener-keeps-page.scenario  a78310e860f8
+#3163  Tests/Scenarios/download-noopener-new-tab.scenario  556d96ad7ce9

@@ -1,0 +1,37 @@
+# promise: #1983
+# promise: #758
+# Live Calendar's next meeting is a row under the favorites with a Join button, as in Arc (Discussion #3093), and the
+# time to it a pill under the Calendar favorite's icon. The row belongs to the favorites: it is there in a second space
+# that shares them, and it goes into the floating sidebar and back with them, where the card Cra had before stayed on
+# the window it was put up on (#1983). Join and the row's x both take it away, and the space's name moves back up.
+# Nothing opens a window, so Cra never comes over the app in use as the card once made it (#758).
+budget rss=900 stalls50=40
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+seed sidebar.json {"version":1,"spaceOrder":["A0000000-0000-0000-0000-000000000001","A0000000-0000-0000-0000-000000000002"],"spaces":[{"id":"A0000000-0000-0000-0000-000000000001","title":"Home","emoji":"🏠","favoritesContainerID":"C0000000-0000-0000-0000-000000000011","pinnedContainerID":"C0000000-0000-0000-0000-000000000012","todayContainerID":"C0000000-0000-0000-0000-000000000013","createdAt":"2026-11-06T08:00:00Z","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]}},{"id":"A0000000-0000-0000-0000-000000000002","title":"Work","emoji":"🏠","favoritesContainerID":"C0000000-0000-0000-0000-000000000011","pinnedContainerID":"C0000000-0000-0000-0000-000000000022","todayContainerID":"C0000000-0000-0000-0000-000000000023","createdAt":"2026-11-06T08:00:00Z","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]}}],"items":[{"id":"C0000000-0000-0000-0000-000000000011","children":["E0000000-0000-0000-0000-000000000001","E0000000-0000-0000-0000-000000000021","E0000000-0000-0000-0000-000000000011"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000012","children":["E0000000-0000-0000-0000-000000000030","E0000000-0000-0000-0000-000000000031"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"E0000000-0000-0000-0000-000000000001","parentID":"C0000000-0000-0000-0000-000000000011","children":[],"isUnread":false,"createdAt":"2026-11-06T09:00:00Z","data":{"tab":{"_0":{"url":"https://mail.google.com/mail/u/0/#inbox","savedTitle":"Gmail"}}}},{"id":"E0000000-0000-0000-0000-000000000011","parentID":"C0000000-0000-0000-0000-000000000011","children":[],"isUnread":false,"createdAt":"2026-11-06T09:00:00Z","data":{"tab":{"_0":{"url":"https://calendar.google.com/calendar/u/0/r","savedTitle":"Google Calendar"}}}},{"id":"C0000000-0000-0000-0000-000000000022","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000002"}}}}},{"id":"C0000000-0000-0000-0000-000000000023","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000002"}}}}},{"id":"E0000000-0000-0000-0000-000000000021","parentID":"C0000000-0000-0000-0000-000000000011","children":[],"isUnread":false,"createdAt":"2026-11-06T09:00:00Z","data":{"tab":{"_0":{"url":"https://github.com/","savedTitle":"GitHub"}}}},{"id":"E0000000-0000-0000-0000-000000000030","parentID":"C0000000-0000-0000-0000-000000000012","children":[],"isUnread":false,"createdAt":"2026-11-06T09:00:00Z","data":{"tab":{"_0":{"url":"https://en.wikipedia.org/wiki/Copenhagen","savedTitle":"Copenhagen"}}}},{"id":"E0000000-0000-0000-0000-000000000031","parentID":"C0000000-0000-0000-0000-000000000012","children":[],"isUnread":false,"createdAt":"2026-11-06T09:00:00Z","data":{"tab":{"_0":{"url":"https://news.ycombinator.com/","savedTitle":"Hacker News"}}}}]}
+pace 0.5
+
+expect-log live calendar fetch complete
+cra://action/space2
+until-log cra://debug?meetingRow=before meeting row before: shown=0
+cra://debug?calendarMeeting=now
+until-log cra://debug?meetingRow=docked meeting row docked: shown=1 under=1 inside=1 join=44x22 end=0 cut=0
+cra://action/space1
+until-log cra://debug?meetingRow=other meeting row other: shown=1 under=1 inside=1
+cra://action/toggleSidebar
+cra://debug?floatingSidebar=hold
+until-log cra://debug?meetingRow=floating meeting row floating: shown=1 under=1 inside=1
+cra://debug?floatingSidebar=release
+cra://action/toggleSidebar
+until-log cra://debug?meetingRow=redocked meeting row redocked: shown=1 under=1 inside=1
+cra://debug?calendarTick=1
+cra://debug?meetingRow=tick
+expect-log meeting row tick: shown=1 under=1 inside=1
+cra://debug?meetingPress=dismiss
+until-log cra://debug?meetingRow=dismissed meeting row dismissed: shown=0
+cra://debug?calendarMeeting=now&meetingLink=${PAGE}?n=call
+until-log cra://debug?meetingRow=again meeting row again: shown=1
+cra://debug?meetingPress=join
+until-log cra://debug?meetingRow=joined meeting row joined: shown=0
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+reject-log Weekly sync
+reject-log fault:

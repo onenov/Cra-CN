@@ -83,9 +83,46 @@ final class LogoTests: BrowserTestCase {
         XCTAssertLessThan(angles.map(abs).max() ?? 9, 1, "it was flung: \(angles)")
     }
 
+    // promise: #3041
+    /// Pulled by its centre the logo comes along, larger, and springs back a little past its place. It only turned.
+    func testPulledByItsCentreItFollowsTheFingerAndSpringsBack() {
+        openEmptyHome(tracing: "-CraTraceLogoPull")
+        let place = logo.frame
+        let centre = logo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        centre.press(forDuration: 0.3, thenDragTo: centre.withOffset(CGVector(dx: 60, dy: 180)), withVelocity: 400, thenHoldForDuration: 0.5)
+        let drawn = drawnPlaces()
+        XCTAssertEqual(drawn.map(\.scale).max() ?? 0, 1.2, accuracy: 0.01, "larger while it is held")
+        let held = drawn.lastIndex { $0.scale > 1.19 } ?? 0
+        XCTAssertEqual(drawn[held].x, 60, accuracy: 2, "under the finger")
+        XCTAssertEqual(drawn[held].y, 180, accuracy: 2, "under the finger")
+        let past = drawn[held...].map(\.y).min() ?? 0
+        XCTAssertLessThan(past, -10, "it goes past its place: \(drawn[held...])")
+        XCTAssertGreaterThan(past, -40, "but only a little: \(drawn[held...])")
+        XCTAssertEqual(drawn.last?.x ?? 9, 0, "back in its place")
+        XCTAssertEqual(drawn.last?.y ?? 9, 0, "back in its place")
+        XCTAssertEqual(drawn.last?.scale ?? 9, 1, "and its size")
+        XCTAssertEqual(logo.frame, place)
+    }
+
+    // promise: #3041
+    /// Picked up while it spins, the logo goes on turning until it is upright, as Arc Search's does.
+    func testPulledWhileItSpinsItGoesOnTurningUntilItIsUpright() throws {
+        openEmptyHome(tracing: "-CraTraceLogoPull")
+        let x = logo.frame.minX + logo.frame.width * 0.9, centre = CGPoint(x: logo.frame.midX, y: logo.frame.midY)
+        func rim(_ y: CGFloat) -> CGPoint { CGPoint(x: x, y: logo.frame.minY + logo.frame.height * y) }
+        let up = CGPoint(x: centre.x, y: centre.y - 150)
+        let flick = [(rim(0.2), 0.0), (rim(0.4), 0.03), (rim(0.6), 0.06), (rim(0.9), 0.1)]
+        try TouchEvent.send([flick, [(centre, 0.4), (up, 0.7), (up, 1.2)]])
+        let drawn = drawnPlaces(), held = drawn.filter { $0.y < -145 && $0.scale > 1.19 }
+        XCTAssertGreaterThan(held.count, 10, "it was pulled up and held: \(drawn)")
+        XCTAssertGreaterThan(Set(held.map(\.angle)).count, 10, "and kept turning: \(held)")
+        XCTAssertEqual(drawn.last?.angle ?? 9, 0, accuracy: 0.02, "until it was upright")
+        XCTAssertEqual(drawn.last?.y ?? 9, 0, "back in its place")
+    }
+
     /// Puts the search sheet away with no tabs open: what is left is the empty home, with the logo.
-    private func openEmptyHome() {
-        launch(["-CraTraceLogo", "YES"])
+    private func openEmptyHome(tracing option: String = "-CraTraceLogo") {
+        launch([option, "YES"])
         let field = app.textFields["search-field"]
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         let start = field.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
@@ -102,13 +139,25 @@ final class LogoTests: BrowserTestCase {
 
     /// The angles the logo was drawn at, once it has stopped.
     private func drawnAngles() -> [Double] {
+        drawnFrames().compactMap { Double($0) }
+    }
+
+    /// How far from its place the logo was drawn, in points, how large and at which angle, once it has stopped.
+    private func drawnPlaces() -> [(x: Double, y: Double, scale: Double, angle: Double)] {
+        drawnFrames().map { frame in
+            let numbers = frame.split(separator: ",").compactMap { Double($0) }
+            return (numbers[0], numbers[1], numbers[2], numbers[3])
+        }
+    }
+
+    private func drawnFrames() -> [Substring] {
         var last = ""
         let stopped = XCTNSPredicateExpectation(predicate: NSPredicate { [logo] _, _ in
             defer { last = logo.value as? String ?? "" }
             return logo.value as? String == last && last.contains(" ")
         }, object: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [stopped], timeout: 20), .completed, "the logo stops")
-        return last.split(separator: " ").compactMap { Double($0) }
+        return last.split(separator: " ")
     }
 
     private func assertTurnsOneWayUntilUpright(_ angles: [Double], direction: Double, line: UInt = #line) {

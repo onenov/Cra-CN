@@ -19,6 +19,15 @@ struct AutoPictureInPictureMomentTests {
         #expect(AutoPictureInPictureMoment.allowsVideo(minimized: true, onMinimize: false, capturing: true))
     }
 
+    /// A minimized window stays away for the page it was minimized on, and comes again for the next video.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3108")) func aMinimizedWindowStaysAwayForItsPage() {
+        let video = "https://www.youtube.com/watch?v=one"
+        #expect(!AutoPictureInPictureMoment.staysMinimized(minimizedAt: nil, address: video))
+        #expect(AutoPictureInPictureMoment.staysMinimized(minimizedAt: video, address: video))
+        #expect(AutoPictureInPictureMoment.staysMinimized(minimizedAt: video, address: video + "#comments"))
+        #expect(!AutoPictureInPictureMoment.staysMinimized(minimizedAt: video, address: "https://www.youtube.com/watch?v=two"))
+    }
+
     @MainActor
     @Test(.bug("https://github.com/crabrowser/cra/issues/1044"))
     func anAgentAttachedToACallRespectsItsVisibilityWhileAway() {

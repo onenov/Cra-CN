@@ -1,0 +1,53 @@
+{"format": 1, "source": "PageCaptureFreeze.swift", "functions": [
+{"id": "PageCaptureFreeze.capturesBeyondViewport(paramsJSON:)", "takes": [["paramsJSON", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"paramsJSON":":FALSE,"}, "out": false},
+  {"name": "from the tests 1", "in": {"paramsJSON":"{\"captureBeyondViewport\":1}"}, "out": false},
+  {"name": "from the tests 2", "in": {"paramsJSON":"{\"format\":\"png\",\"captureBeyondViewport\":true}"}, "out": true},
+  {"name": "from the tests 3", "in": {"paramsJSON":"{\"format\":\"jpeg\",\"captureBeyondViewport\":false}"}, "out": false}
+]},
+{"id": "PageCaptureFreeze.decodeImageData(fromJSON:)", "takes": [["json", "String?"]], "gives": "Data?", "cases": [
+  {"name": "edge 1", "in": {"json":null}, "out": null},
+  {"name": "edge 2", "in": {"json":"sub.example.co.uk"}, "out": null},
+  {"name": "from the tests 1", "in": {"json":"{}"}, "out": null},
+  {"name": "from the tests 2", "in": {"json":"{\"data\":\"iVBORw==\"}"}, "out": "iVBORw=="},
+  {"name": "from the tests 3", "in": {"json":"{\"data\":\"%%%invalid%%%\"}"}, "out": null}
+]},
+{"id": "PageCaptureFreeze.layerScale(pixelWidth:viewWidth:backingScale:)", "takes": [["pixelWidth", "Int"], ["viewWidth", "Double"], ["backingScale", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"backingScale":-1e-06,"pixelWidth":2724,"viewWidth":1e-06}, "out": 2724000000},
+  {"name": "edge 2", "in": {"backingScale":36,"pixelWidth":0,"viewWidth":0}, "out": 36},
+  {"name": "edge 3", "in": {"backingScale":0.9,"pixelWidth":80,"viewWidth":5000}, "out": 0.016},
+  {"name": "edge 4", "in": {"backingScale":72,"pixelWidth":200,"viewWidth":71}, "out": 2.816901408450704},
+  {"name": "edge 5", "in": {"backingScale":1.9,"pixelWidth":35,"viewWidth":0.9}, "out": 38.888888888888886},
+  {"name": "edge 6", "in": {"backingScale":3,"pixelWidth":2,"viewWidth":1}, "out": 2},
+  {"name": "from the tests 1", "in": {"backingScale":0,"pixelWidth":0,"viewWidth":0}, "out": 1}
+]},
+{"id": "PageCaptureFreeze.maxFreezeDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 35}
+]},
+{"id": "PageCaptureFreeze.preCaptureParams", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "{\"format\":\"png\",\"captureBeyondViewport\":false,\"optimizeForSpeed\":true}"}
+]},
+{"id": "PageCaptureFreeze.preCaptureTimeout", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "PageCaptureFreeze.restoreBarrierParams", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "{\"format\":\"jpeg\",\"quality\":10,\"captureBeyondViewport\":false,\"optimizeForSpeed\":true}"}
+]},
+{"id": "PageCaptureFreeze.restoreBarrierTimeout", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "PageCaptureFreeze.shouldFreeze(_:)", "takes": [["visibility", "PageCaptureFreeze.HostVisibility"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"visibility":{"capturesBeyondViewport":false,"hasViewWindow":true,"isAgent":false,"isClosed":true,"isCreated":true,"isHiddenInHierarchy":true,"isParkedPeek":false,"isWebKit":false,"isWindowMiniaturized":true,"isWindowVisible":true,"viewHeight":-1,"viewWidth":199,"windowAlpha":199}}, "out": false},
+  {"name": "edge 2", "in": {"visibility":{"capturesBeyondViewport":true,"hasViewWindow":true,"isAgent":false,"isClosed":false,"isCreated":true,"isHiddenInHierarchy":true,"isParkedPeek":false,"isWebKit":false,"isWindowMiniaturized":false,"isWindowVisible":true,"viewHeight":-1,"viewWidth":100.01,"windowAlpha":6}}, "out": false},
+  {"name": "edge 3", "in": {"visibility":{"capturesBeyondViewport":false,"hasViewWindow":false,"isAgent":true,"isClosed":true,"isCreated":true,"isHiddenInHierarchy":true,"isParkedPeek":false,"isWebKit":false,"isWindowMiniaturized":true,"isWindowVisible":true,"viewHeight":0.1,"viewWidth":799.99,"windowAlpha":200}}, "out": false},
+  {"name": "edge 4", "in": {"visibility":{"capturesBeyondViewport":true,"hasViewWindow":false,"isAgent":true,"isClosed":true,"isCreated":false,"isHiddenInHierarchy":false,"isParkedPeek":false,"isWebKit":false,"isWindowMiniaturized":false,"isWindowVisible":false,"viewHeight":0.01,"viewWidth":0.02,"windowAlpha":0.01}}, "out": false},
+  {"name": "from the tests 1", "in": {"visibility":{"capturesBeyondViewport":true,"hasViewWindow":true,"isAgent":false,"isClosed":false,"isCreated":true,"isHiddenInHierarchy":false,"isParkedPeek":false,"isWebKit":false,"isWindowMiniaturized":false,"isWindowVisible":true,"viewHeight":980,"viewWidth":0,"windowAlpha":1}}, "out": false},
+  {"name": "from the tests 2", "in": {"visibility":{"capturesBeyondViewport":true,"hasViewWindow":true,"isAgent":false,"isClosed":false,"isCreated":true,"isHiddenInHierarchy":false,"isParkedPeek":false,"isWebKit":false,"isWindowMiniaturized":false,"isWindowVisible":true,"viewHeight":0,"viewWidth":1362,"windowAlpha":1}}, "out": false},
+  {"name": "from the tests 3", "in": {"visibility":{"capturesBeyondViewport":true,"hasViewWindow":true,"isAgent":false,"isClosed":false,"isCreated":true,"isHiddenInHierarchy":false,"isParkedPeek":false,"isWebKit":false,"isWindowMiniaturized":true,"isWindowVisible":true,"viewHeight":980,"viewWidth":1362,"windowAlpha":1}}, "out": false},
+  {"name": "from the tests 4", "in": {"visibility":{"capturesBeyondViewport":true,"hasViewWindow":true,"isAgent":false,"isClosed":false,"isCreated":true,"isHiddenInHierarchy":false,"isParkedPeek":false,"isWebKit":true,"isWindowMiniaturized":false,"isWindowVisible":true,"viewHeight":980,"viewWidth":1362,"windowAlpha":1}}, "out": false},
+  {"name": "from the tests 5", "in": {"visibility":{"capturesBeyondViewport":true,"hasViewWindow":true,"isAgent":false,"isClosed":false,"isCreated":true,"isHiddenInHierarchy":false,"isParkedPeek":true,"isWebKit":false,"isWindowMiniaturized":false,"isWindowVisible":true,"viewHeight":980,"viewWidth":1362,"windowAlpha":1}}, "out": false},
+  {"name": "from the tests 6", "in": {"visibility":{"capturesBeyondViewport":true,"hasViewWindow":true,"isAgent":false,"isClosed":false,"isCreated":true,"isHiddenInHierarchy":true,"isParkedPeek":false,"isWebKit":false,"isWindowMiniaturized":false,"isWindowVisible":true,"viewHeight":980,"viewWidth":1362,"windowAlpha":1}}, "out": false},
+  {"name": "from the tests 7", "in": {"visibility":{"capturesBeyondViewport":true,"hasViewWindow":true,"isAgent":false,"isClosed":true,"isCreated":true,"isHiddenInHierarchy":false,"isParkedPeek":false,"isWebKit":false,"isWindowMiniaturized":false,"isWindowVisible":true,"viewHeight":980,"viewWidth":1362,"windowAlpha":1}}, "out": false},
+  {"name": "from the tests 8", "in": {"visibility":{"capturesBeyondViewport":true,"hasViewWindow":true,"isAgent":true,"isClosed":false,"isCreated":true,"isHiddenInHierarchy":false,"isParkedPeek":false,"isWebKit":false,"isWindowMiniaturized":false,"isWindowVisible":true,"viewHeight":980,"viewWidth":1362,"windowAlpha":1}}, "out": false}
+]}
+]}

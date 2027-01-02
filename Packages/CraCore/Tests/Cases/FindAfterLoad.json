@@ -1,0 +1,37 @@
+{"format": 1, "source": "FindAfterLoad.swift", "functions": [
+{"id": "FindAfterLoad.closesBar(leaving:for:)", "takes": [["old", "String?"], ["new", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"new":"https://user:pw@example.com:8443/a%20b","old":"https://user:pw@example.com:8443/a%20b"}, "out": false},
+  {"name": "edge 2", "in": {"new":"\r","old":null}, "out": false},
+  {"name": "edge 3", "in": {"new":"sub.example.co.uk","old":"\r"}, "out": true},
+  {"name": "from the tests 1", "in": {"new":"https://example.test/a?q=1","old":""}, "out": false}
+]},
+{"id": "FindAfterLoad.loadEnded(_:)", "takes": [["self", "FindAfterLoad"], ["tab", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"tab":"00000003-0000-4000-8000-000000000003"}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "FindAfterLoad.loadEndsSearch(navigationNow:searchedOn:)", "takes": [["navigationNow", "Int"], ["searchedOn", "Int?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"navigationNow":0,"searchedOn":3}, "out": true},
+  {"name": "edge 2", "in": {"navigationNow":1,"searchedOn":null}, "out": true},
+  {"name": "edge 3", "in": {"navigationNow":3,"searchedOn":3}, "out": false}
+]},
+{"id": "FindAfterLoad.loadStopped(_:)", "takes": [["self", "FindAfterLoad"], ["tab", "UUID"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{},"tab":"00000004-0000-4000-8000-000000000004"}, "out": {"self":{"changed":{"stoppedIn":"00000004-0000-4000-8000-000000000004"}}}},
+  {"name": "edge 2", "in": {"self":{},"tab":"00000006-0000-4000-8000-000000000006"}, "out": {"self":{"changed":{"stoppedIn":"00000006-0000-4000-8000-000000000006"}}}},
+  {"name": "edge 3", "in": {"self":{},"tab":"00000002-0000-4000-8000-000000000002"}, "out": {"self":{"changed":{"stoppedIn":"00000002-0000-4000-8000-000000000002"}}}},
+  {"name": "edge 4", "in": {"self":{},"tab":"00000001-0000-4000-8000-000000000001"}, "out": {"self":{"changed":{"stoppedIn":"00000001-0000-4000-8000-000000000001"}}}},
+  {"name": "edge 5", "in": {"self":{},"tab":"00000003-0000-4000-8000-000000000003"}, "out": {"self":{"changed":{"stoppedIn":"00000003-0000-4000-8000-000000000003"}}}},
+  {"name": "edge 6", "in": {"self":{},"tab":"00000005-0000-4000-8000-000000000005"}, "out": {"self":{"changed":{"stoppedIn":"00000005-0000-4000-8000-000000000005"}}}}
+]},
+{"id": "FindAfterLoad.searched()", "takes": [["self", "FindAfterLoad"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "FindAfterLoad.searchesAgain(loaded:barShown:barTab:shownTab:query:findsWhileTyping:)", "takes": [["tab", "UUID"], ["barShown", "Bool"], ["barTab", "UUID?"], ["shownTab", "UUID?"], ["query", "String"], ["findsWhileTyping", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"barShown":true,"barTab":null,"findsWhileTyping":true,"query":"  ","shownTab":"00000004-0000-4000-8000-000000000004","tab":"00000006-0000-4000-8000-000000000006"}, "out": false},
+  {"name": "edge 2", "in": {"barShown":false,"barTab":null,"findsWhileTyping":false,"query":"","shownTab":null,"tab":"00000002-0000-4000-8000-000000000002"}, "out": false},
+  {"name": "edge 3", "in": {"barShown":false,"barTab":"00000004-0000-4000-8000-000000000004","findsWhileTyping":false,"query":"","shownTab":"00000008-0000-4000-8000-000000000008","tab":"00000001-0000-4000-8000-000000000001"}, "out": false},
+  {"name": "edge 4", "in": {"barShown":true,"barTab":"00000004-0000-4000-8000-000000000004","findsWhileTyping":true,"query":"cobalt","shownTab":"00000004-0000-4000-8000-000000000004","tab":"00000004-0000-4000-8000-000000000004"}, "out": true},
+  {"name": "from the tests 1", "in": {"barShown":true,"barTab":"00000001-0000-4000-8000-000000000001","findsWhileTyping":true,"query":"","shownTab":"00000001-0000-4000-8000-000000000001","tab":"00000001-0000-4000-8000-000000000001"}, "out": false},
+  {"name": "from the tests 2", "in": {"barShown":true,"barTab":"00000001-0000-4000-8000-000000000001","findsWhileTyping":true,"query":"cobalt","shownTab":"00000002-0000-4000-8000-000000000002","tab":"00000001-0000-4000-8000-000000000001"}, "out": false},
+  {"name": "from the tests 3", "in": {"barShown":true,"barTab":"00000001-0000-4000-8000-000000000001","findsWhileTyping":true,"query":"cobalt","shownTab":"00000002-0000-4000-8000-000000000002","tab":"00000002-0000-4000-8000-000000000002"}, "out": false},
+  {"name": "from the tests 4", "in": {"barShown":true,"barTab":"00000001-0000-4000-8000-000000000001","findsWhileTyping":false,"query":"cobalt","shownTab":"00000001-0000-4000-8000-000000000001","tab":"00000001-0000-4000-8000-000000000001"}, "out": false}
+]}
+]}

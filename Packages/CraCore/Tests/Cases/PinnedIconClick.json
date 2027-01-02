@@ -1,0 +1,20 @@
+{"format": 1, "source": "PinnedIconClick.swift", "functions": [
+{"id": "PinnedIconClick.action(clickCount:onIcon:navigatedAway:command:previousWentBack:)", "takes": [["clickCount", "Int"], ["onIcon", "Bool"], ["navigatedAway", "Bool"], ["command", "Bool"], ["previousWentBack", "Bool"]], "gives": "PinnedIconClick", "cases": [
+  {"name": "edge 1", "in": {"clickCount":29,"command":true,"navigatedAway":false,"onIcon":false,"previousWentBack":true}, "out": "nothing"},
+  {"name": "edge 2", "in": {"clickCount":0,"command":true,"navigatedAway":true,"onIcon":true,"previousWentBack":true}, "out": "separateFromPinnedTab"},
+  {"name": "edge 3", "in": {"clickCount":0,"command":true,"navigatedAway":false,"onIcon":false,"previousWentBack":true}, "out": "row"},
+  {"name": "edge 4", "in": {"clickCount":1,"command":false,"navigatedAway":true,"onIcon":true,"previousWentBack":false}, "out": "backToPinnedPage"},
+  {"name": "from the tests 1", "in": {"clickCount":1,"command":false,"navigatedAway":false,"onIcon":true,"previousWentBack":true}, "out": "row"},
+  {"name": "from the tests 2", "in": {"clickCount":2,"command":false,"navigatedAway":false,"onIcon":true,"previousWentBack":false}, "out": "row"},
+  {"name": "from the tests 3", "in": {"clickCount":2,"command":false,"navigatedAway":true,"onIcon":false,"previousWentBack":false}, "out": "row"}
+]},
+{"id": "PinnedIconClick.hoverSubtitleSlide", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "PinnedIconClick.wentBack", "takes": [["self", "PinnedIconClick"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"backToPinnedPage"}, "out": true},
+  {"name": "edge 2", "in": {"self":"separateFromPinnedTab"}, "out": true},
+  {"name": "edge 3", "in": {"self":"row"}, "out": false},
+  {"name": "edge 4", "in": {"self":"nothing"}, "out": false}
+]}
+]}

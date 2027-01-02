@@ -1,0 +1,120 @@
+{"format": 1, "source": "SelectionTranslation.swift", "functions": [
+{"id": "SelectionTranslation.anchor(selection:in:popoverSize:)", "takes": [["selection", "CGRect"], ["visibleBounds", "CGRect"], ["popoverSize", "CGSize"]], "gives": "SelectionTranslation.PopoverAnchor?", "cases": [
+  {"name": "edge 1", "in": {"popoverSize":{"height":0.666667,"width":0.99},"selection":{"height":80,"width":401,"x":400,"y":40},"visibleBounds":{"height":80.01,"width":80,"x":31,"y":401}}, "out": {"rect":{"height":1,"width":1,"x":70.5,"y":440.505},"side":"below"}},
+  {"name": "edge 2", "in": {"popoverSize":{"height":139,"width":12},"selection":{"height":80,"width":600,"x":79,"y":256},"visibleBounds":{"height":599.99,"width":1000.01,"x":-140,"y":257}}, "out": {"rect":{"height":1,"width":1,"x":378.5,"y":335.5},"side":"above"}},
+  {"name": "edge 3", "in": {"popoverSize":{"height":31.395,"width":1000},"selection":{"height":0,"width":0,"x":500,"y":50},"visibleBounds":{"height":0.49,"width":0,"x":-0.51,"y":60}}, "out": null},
+  {"name": "edge 4", "in": {"popoverSize":{"height":127,"width":15.188},"selection":{"height":15.188,"width":5.01,"x":51,"y":7.5},"visibleBounds":{"height":128,"width":731,"x":-0.01,"y":-1.5}}, "out": {"rect":{"height":1,"width":1,"x":55.51,"y":14.594000000000001},"side":"right"}},
+  {"name": "edge 5", "in": {"popoverSize":{"height":250,"width":10.01},"selection":{"height":1.677,"width":13.266,"x":153.964,"y":0.677},"visibleBounds":{"height":0.9,"width":1,"x":6.633,"y":1200.01}}, "out": {"rect":{"height":1,"width":1,"x":6.633,"y":1199.96},"side":"below"}},
+  {"name": "edge 6", "in": {"popoverSize":{"height":98,"width":29},"selection":{"height":719.99,"width":720,"x":140,"y":1},"visibleBounds":{"height":100,"width":32,"x":300,"y":1200}}, "out": {"rect":{"height":1,"width":1,"x":315.5,"y":1249.5},"side":"below"}},
+  {"name": "edge 7", "in": {"popoverSize":{"height":179.097,"width":10},"selection":{"height":179.097,"width":1.8,"x":32,"y":170},"visibleBounds":{"height":60,"width":0.8,"x":0.1,"y":1}}, "out": {"rect":{"height":1,"width":1,"x":0,"y":30.5},"side":"below"}},
+  {"name": "edge 8", "in": {"popoverSize":{"height":19,"width":127},"selection":{"height":3,"width":75,"x":850,"y":1001},"visibleBounds":{"height":1200,"width":1200.01,"x":-0.01,"y":128}}, "out": {"rect":{"height":1,"width":1,"x":887,"y":1000.5},"side":"below"}},
+  {"name": "edge 9", "in": {"popoverSize":{"height":850,"width":800},"selection":{"height":3.451,"width":499,"x":499,"y":498.99},"visibleBounds":{"height":999.01,"width":999,"x":19.99,"y":19.99}}, "out": {"rect":{"height":1,"width":1,"x":748,"y":501.94100000000003},"side":"above"}},
+  {"name": "edge 10", "in": {"popoverSize":{"height":1.99,"width":14},"selection":{"height":299,"width":299,"x":0.166667,"y":121},"visibleBounds":{"height":510,"width":344.454,"x":-299,"y":94.454}}, "out": {"rect":{"height":1,"width":1,"x":-0.333333,"y":270},"side":"left"}},
+  {"name": "edge 11", "in": {"popoverSize":{"height":250,"width":10.01},"selection":{"height":1.677,"width":13.266,"x":153.964,"y":0.677},"visibleBounds":{"height":0.99,"width":0.954,"x":2.5,"y":0.99}}, "out": {"rect":{"height":1,"width":1,"x":2.477,"y":0.9849999999999999},"side":"below"}},
+  {"name": "from the tests 1", "in": {"popoverSize":{"height":140,"width":300},"selection":{"height":20,"width":50,"x":10,"y":10},"visibleBounds":{"height":0,"width":0,"x":0,"y":0}}, "out": null},
+  {"name": "from the tests 2", "in": {"popoverSize":{"height":140,"width":300},"selection":{"height":0,"width":0,"x":0,"y":0},"visibleBounds":{"height":800,"width":1000,"x":0,"y":0}}, "out": {"rect":{"height":1,"width":1,"x":499.5,"y":399.5},"side":"below"}},
+  {"name": "from the tests 3", "in": {"popoverSize":{"height":140,"width":300},"selection":{"height":20,"width":80,"x":20,"y":50},"visibleBounds":{"height":120,"width":250,"x":0,"y":0}}, "out": {"rect":{"height":1,"width":1,"x":99.5,"y":59.5},"side":"right"}},
+  {"name": "from the tests 4", "in": {"popoverSize":{"height":140,"width":300},"selection":{"height":20,"width":150,"x":50,"y":720},"visibleBounds":{"height":800,"width":1200,"x":0,"y":0}}, "out": {"rect":{"height":1,"width":1,"x":199.5,"y":729.5},"side":"right"}},
+  {"name": "from the tests 5", "in": {"popoverSize":{"height":140,"width":300},"selection":{"height":20,"width":800,"x":200,"y":40},"visibleBounds":{"height":800,"width":1200,"x":0,"y":0}}, "out": {"rect":{"height":1,"width":1,"x":599.5,"y":59.5},"side":"above"}},
+  {"name": "from the tests 6", "in": {"popoverSize":{"height":140,"width":300},"selection":{"height":40,"width":850,"x":50,"y":100},"visibleBounds":{"height":800,"width":1000,"x":0,"y":0}}, "out": {"rect":{"height":1,"width":1,"x":499.5,"y":399.5},"side":"below"}},
+  {"name": "from the tests 7", "in": {"popoverSize":{"height":140,"width":300},"selection":{"height":20,"width":800,"x":200,"y":720},"visibleBounds":{"height":800,"width":1200,"x":0,"y":0}}, "out": {"rect":{"height":1,"width":1,"x":599.5,"y":719.5},"side":"below"}},
+  {"name": "from the tests 8", "in": {"popoverSize":{"height":140,"width":300},"selection":{"height":20,"width":150,"x":1000,"y":720},"visibleBounds":{"height":800,"width":1200,"x":0,"y":0}}, "out": {"rect":{"height":1,"width":1,"x":999.5,"y":729.5},"side":"left"}}
+]},
+{"id": "SelectionTranslation.appKitRect(fromPageRect:viewHeight:)", "takes": [["rect", "CGRect"], ["viewHeight", "CGFloat"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"rect":{"height":1,"width":800,"x":1.25,"y":20},"viewHeight":-800}, "out": {"height":0,"width":0,"x":0,"y":0}},
+  {"name": "edge 2", "in": {"rect":{"height":0.21,"width":0.2,"x":1254.5,"y":39},"viewHeight":200}, "out": {"height":0.21,"width":0.2,"x":1254.5,"y":160.79}},
+  {"name": "edge 3", "in": {"rect":{"height":1,"width":0.9,"x":0,"y":0},"viewHeight":101}, "out": {"height":1,"width":0.9,"x":0,"y":100}},
+  {"name": "edge 4", "in": {"rect":{"height":1200,"width":2.309,"x":39,"y":801},"viewHeight":10.01}, "out": {"height":1200,"width":2.309,"x":39,"y":-1990.99}},
+  {"name": "edge 5", "in": {"rect":{"height":0.51,"width":39,"x":-0.49,"y":-0.49},"viewHeight":-1.49}, "out": {"height":0,"width":0,"x":0,"y":0}},
+  {"name": "edge 6", "in": {"rect":{"height":680,"width":339.5,"x":679,"y":12},"viewHeight":12}, "out": {"height":680,"width":339.5,"x":679,"y":-680}},
+  {"name": "from the tests 1", "in": {"rect":{"height":0,"width":0,"x":0,"y":0},"viewHeight":800}, "out": {"height":0,"width":0,"x":0,"y":0}},
+  {"name": "from the tests 2", "in": {"rect":{"height":20,"width":120,"x":40,"y":100},"viewHeight":800}, "out": {"height":20,"width":120,"x":40,"y":680}}
+]},
+{"id": "SelectionTranslation.canOffer(text:hasLink:isPassword:canTranslate:macOS:)", "takes": [["text", "String"], ["hasLink", "Bool"], ["isPassword", "Bool"], ["canTranslate", "Bool"], ["macOS", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"canTranslate":true,"hasLink":false,"isPassword":true,"macOS":-101,"text":"Bonjour"}, "out": false},
+  {"name": "edge 2", "in": {"canTranslate":true,"hasLink":false,"isPassword":false,"macOS":27,"text":"   \n\t "}, "out": false},
+  {"name": "edge 3", "in": {"canTranslate":true,"hasLink":false,"isPassword":false,"macOS":15,"text":"Bonjour"}, "out": true},
+  {"name": "from the tests 1", "in": {"canTranslate":true,"hasLink":false,"isPassword":true,"macOS":15,"text":"secret"}, "out": false},
+  {"name": "from the tests 2", "in": {"canTranslate":true,"hasLink":true,"isPassword":false,"macOS":15,"text":"Bonjour"}, "out": false},
+  {"name": "from the tests 3", "in": {"canTranslate":false,"hasLink":false,"isPassword":false,"macOS":15,"text":"Bonjour"}, "out": false}
+]},
+{"id": "SelectionTranslation.canTranslate(_:)", "takes": [["availability", "OnDeviceTranslation.Availability?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"availability":null}, "out": true},
+  {"name": "edge 2", "in": {"availability":"installed"}, "out": true},
+  {"name": "edge 3", "in": {"availability":"supported"}, "out": true},
+  {"name": "edge 4", "in": {"availability":"unsupported"}, "out": false}
+]},
+{"id": "SelectionTranslation.defaultPopoverSize", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":140,"width":300}}
+]},
+{"id": "SelectionTranslation.firstMacOS", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 15}
+]},
+{"id": "SelectionTranslation.isSupported(macOS:)", "takes": [["macOS", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"macOS":63}, "out": true},
+  {"name": "edge 2", "in": {"macOS":13}, "out": false}
+]},
+{"id": "SelectionTranslation.maxEdgeAnchorCoverage", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "SelectionTranslation.maxMenuPreviewLength", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 32}
+]},
+{"id": "SelectionTranslation.menuTitle(for:maxPreviewLength:)", "takes": [["text", "String"], ["maxPreviewLength", "Int"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"maxPreviewLength":4,"text":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": "Translate “htt…”"},
+  {"name": "edge 2", "in": {"maxPreviewLength":10,"text":"進歩international standardsTranslate “If you're an Arc user…”"}, "out": "Translate “進歩…”"},
+  {"name": "edge 3", "in": {"maxPreviewLength":1,"text":"a,b;c"}, "out": "Translate “…”"},
+  {"name": "edge 4", "in": {"maxPreviewLength":-10,"text":""}, "out": null},
+  {"name": "edge 5", "in": {"maxPreviewLength":200,"text":"Translate “"}, "out": "Translate “Translate “”"},
+  {"name": "edge 6", "in": {"maxPreviewLength":2,"text":"Translate “Supercali…”"}, "out": "Translate “T…”"},
+  {"name": "edge 7", "in": {"maxPreviewLength":2,"text":"en"}, "out": "Translate “en”"},
+  {"name": "edge 8", "in": {"maxPreviewLength":255,"text":"…"}, "out": "Translate “…”"},
+  {"name": "edge 9", "in": {"maxPreviewLength":9999,"text":"æøå É 日本語"}, "out": "Translate “æøå É 日本語”"},
+  {"name": "from the tests 1", "in": {"maxPreviewLength":32,"text":"Bonjour"}, "out": "Translate “Bonjour”"},
+  {"name": "from the tests 2", "in": {"maxPreviewLength":4,"text":"Hi👨‍👩‍👧‍👦🎉🚀✨"}, "out": "Translate “Hi👨‍👩‍👧‍👦…”"},
+  {"name": "from the tests 3", "in": {"maxPreviewLength":8,"text":"请把这个很长的句子翻译成英文"}, "out": "Translate “请把这个很长的…”"},
+  {"name": "from the tests 4", "in": {"maxPreviewLength":32,"text":"  hello \n\t world  "}, "out": "Translate “hello world”"},
+  {"name": "from the tests 5", "in": {"maxPreviewLength":14,"text":"AI の進歩によって私たちの生活は大きく変わりました"}, "out": "Translate “AI の進歩によって私たち…”"},
+  {"name": "from the tests 6", "in": {"maxPreviewLength":14,"text":"進歩によって international standards"}, "out": "Translate “進歩によって…”"},
+  {"name": "from the tests 7", "in": {"maxPreviewLength":10,"text":"Supercalifragilisticexpialidocious"}, "out": "Translate “Supercali…”"},
+  {"name": "from the tests 8", "in": {"maxPreviewLength":24,"text":"If you're an Arc user like I used to be, the browser app won't poof"}, "out": "Translate “If you're an Arc user…”"},
+  {"name": "word Translate “…”", "in": {"maxPreviewLength":-10,"text":"Translate “…”"}, "out": "Translate “…”"}
+]},
+{"id": "SelectionTranslation.menuTitleIfOffered(text:hasLink:isPassword:canTranslate:macOS:)", "takes": [["text", "String"], ["hasLink", "Bool"], ["isPassword", "Bool"], ["canTranslate", "Bool"], ["macOS", "Int"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"canTranslate":true,"hasLink":false,"isPassword":false,"macOS":200,"text":" Translate “Bonjour” "}, "out": "Translate “Translate “Bonjour””"},
+  {"name": "edge 2", "in": {"canTranslate":true,"hasLink":true,"isPassword":true,"macOS":7,"text":"secret"}, "out": null},
+  {"name": "edge 3", "in": {"canTranslate":true,"hasLink":false,"isPassword":false,"macOS":16,"text":"https://github.com/VictorKildahl/cra/issues/2131"}, "out": "Translate “https://github.com/VictorKildah…”"},
+  {"name": "edge 4", "in": {"canTranslate":true,"hasLink":false,"isPassword":false,"macOS":32,"text":"Couldn’t tell the text’s language.https://github.com/VictorKildahl/cra/issues/2131"}, "out": "Translate “Couldn’t tell the text’s…”"},
+  {"name": "edge 5", "in": {"canTranslate":true,"hasLink":false,"isPassword":false,"macOS":17,"text":"s"}, "out": "Translate “s”"},
+  {"name": "edge 6", "in": {"canTranslate":true,"hasLink":false,"isPassword":false,"macOS":200,"text":"   "}, "out": null},
+  {"name": "edge 7", "in": {"canTranslate":true,"hasLink":false,"isPassword":false,"macOS":16,"text":"Bonjour"}, "out": "Translate “Bonjour”"},
+  {"name": "edge 8", "in": {"canTranslate":true,"hasLink":false,"isPassword":false,"macOS":16,"text":"Couldn’t translate selection."}, "out": "Translate “Couldn’t translate selection.”"},
+  {"name": "from the tests 1", "in": {"canTranslate":true,"hasLink":false,"isPassword":true,"macOS":15,"text":"secret"}, "out": null}
+]},
+{"id": "SelectionTranslation.pointAnchorSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "SelectionTranslation.targetLanguage(preferredLanguages:)", "takes": [["preferredLanguages", "[String]"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"preferredLanguages":["en-US","es-MX","Cou","ZH-CN"]}, "out": "en-US"},
+  {"name": "edge 2", "in": {"preferredLanguages":["es-MX"]}, "out": "es-MX"},
+  {"name": "edge 3", "in": {"preferredLanguages":["#ff8800","javascript:alert(1)"]}, "out": "#ff8800"},
+  {"name": "edge 4", "in": {"preferredLanguages":[" ","…"]}, "out": "…"},
+  {"name": "edge 5", "in": {"preferredLanguages":[""," ","  "]}, "out": "en"},
+  {"name": "edge 6", "in": {"preferredLanguages":[" ","  "]}, "out": "en"},
+  {"name": "edge 7", "in": {"preferredLanguages":["zh-CN","zh-CNzh-CN"]}, "out": "zh-Hans"},
+  {"name": "from the tests 1", "in": {"preferredLanguages":[]}, "out": "en"},
+  {"name": "from the tests 2", "in": {"preferredLanguages":["","  ","zh-CN"]}, "out": "zh-Hans"}
+]},
+{"id": "SelectionTranslation.trimmedText(_:)", "takes": [["text", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"text":"…"}, "out": "…"},
+  {"name": "edge 2", "in": {"text":" "}, "out": null},
+  {"name": "edge 3", "in": {"text":"…-1"}, "out": "…-1"},
+  {"name": "edge 4", "in": {"text":"e"}, "out": "e"},
+  {"name": "edge 5", "in": {"text":"”"}, "out": "”"},
+  {"name": "edge 6", "in": {"text":"Couldn’t tell the text’s language.#FFF"}, "out": "Couldn’t tell the text’s language.#FFF"},
+  {"name": "from the tests 1", "in": {"text":"Bonjour"}, "out": "Bonjour"},
+  {"name": "from the tests 2", "in": {"text":"Hi👨‍👩‍👧‍👦🎉🚀✨"}, "out": "Hi👨‍👩‍👧‍👦🎉🚀✨"},
+  {"name": "from the tests 3", "in": {"text":"请把这个很长的句子翻译成英文"}, "out": "请把这个很长的句子翻译成英文"},
+  {"name": "from the tests 4", "in": {"text":"  hello \n\t world  "}, "out": "hello \n\t world"}
+]}
+]}

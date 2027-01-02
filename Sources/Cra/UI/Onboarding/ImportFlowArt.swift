@@ -29,7 +29,7 @@ struct ImportArtPanel: View {
                         .id(model.previewSpace)
                         .transition(.opacity)
                 } pane: { EmptyView() }
-                .animation(.easeInOut(duration: 0.25), value: model.previewSpace)
+                .motion(.easeInOut(duration: 0.25), value: model.previewSpace)
             case .extensions:
                 WindowMock(theme: theme, colors: colors, origin: CGPoint(x: 96, y: 80), sidebarWidth: 120) {
                     PlaceholderSidebar(theme: theme)
@@ -58,8 +58,8 @@ struct ImportArtPanel: View {
                             .transition(.opacity.combined(with: .move(edge: .top)))
                     }
                 }
-                .animation(.easeInOut(duration: 0.3), value: theme)
-                .animation(.spring(response: 0.35, dampingFraction: 0.85), value: model.classicLayout)
+                .motion(.easeInOut(duration: 0.3), value: theme)
+                .motion(.spring(response: 0.35, dampingFraction: 0.85), value: model.classicLayout)
             case .unlock, .safariExport, .passwordsFile, .credentialsResult:
                 // A bookmarks file brings bookmarks only, no passwords (#928).
                 KeyArt(colors: colors, accent: accent(model.previewTheme),
@@ -76,7 +76,7 @@ struct ImportArtPanel: View {
         .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black.opacity(0.6), location: 0.14),
                                      .init(color: .black, location: 0.3)], startPoint: .leading, endPoint: .trailing))
         .clipped()
-        .animation(.easeInOut(duration: 0.45), value: theme)
+        .motion(.easeInOut(duration: 0.45), value: theme)
     }
 
     /// Dia's badge glyphs are a pale blue (#A7D3E8); a space's accent replaces it.
@@ -268,7 +268,7 @@ private struct Badge: View {
         }
         .opacity(lit ? 1 : 0.4)
         .scaleEffect(state == .working ? 1.08 : 1)
-        .animation(.spring(response: 0.35, dampingFraction: 0.7), value: state)
+        .motion(.spring(response: 0.35, dampingFraction: 0.7), value: state)
     }
 }
 
@@ -425,7 +425,7 @@ private struct PreviewRow: View {
                 .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(hovered ? palette.hoverFill : .clear))
                 .contentShape(Rectangle())
                 .onHover { hovered = $0 }
-                .onTapGesture { withAnimation(.easeOut(duration: 0.18)) { model.togglePreviewFolder(row.id) } }
+                .onTapGesture { withMotion(.easeOut(duration: 0.18)) { model.togglePreviewFolder(row.id) } }
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isButton)
                 .accessibilityAction { model.togglePreviewFolder(row.id) }
@@ -522,7 +522,7 @@ private struct ExtensionsPreview: View {
             .padding(.horizontal, 12)
             .frame(height: 34)
             .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(fill))
-            .animation(.easeOut(duration: 0.2), value: model.selectedExtensions)
+            .motion(.easeOut(duration: 0.2), value: model.selectedExtensions)
             LazyVGrid(columns: Array(repeating: GridItem(.fixed(58), spacing: 12), count: 3), alignment: .leading, spacing: 12) {
                 ForEach(picked.prefix(9)) { e in
                     RoundedRectangle(cornerRadius: 14, style: .continuous).fill(fill)
@@ -531,7 +531,7 @@ private struct ExtensionsPreview: View {
                         .transition(.scale(scale: 0.8).combined(with: .opacity))
                 }
             }
-            .animation(.spring(response: 0.3, dampingFraction: 0.8), value: model.selectedExtensions)
+            .motion(.spring(response: 0.3, dampingFraction: 0.8), value: model.selectedExtensions)
         }
         .padding(.top, 14)
         .padding(.leading, 16)

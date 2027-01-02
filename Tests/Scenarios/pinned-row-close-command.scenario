@@ -1,0 +1,51 @@
+# Cra's own, not in Arc: with ⌘ held, the minus on a hovered pinned tab's row, here one in a folder, is an ✕ that archives
+# the tab (SidebarClose.tab, SidebarCloseTests.commandArchivesPinnedTab). It changes under a pointer already on the row and
+# goes back to the minus when ⌘ is let go; a click without ⌘ keeps the tab pinned in its folder. The pointer stays on the
+# row (tabHoverCardRow) while ⌘ goes down and up through the app's event queue (modifierFlags, 1048576 is ⌘).
+budget rss=900 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "autoArchiveEnabled": false}
+
+cra://open?url=${PAGE}?n=kept
+expect-log n=kept HTTP
+wait 2
+cra://debug?tabMenu=1&label=folder&run=New Folder
+wait 1
+cra://debug?itemParent=n=kept
+expect-log Cra: item parent n=kept: .* / New Folder$
+
+cra://debug?tabHoverCardRow=n=kept
+cra://debug?rowCloses=resting
+expect-log row closes resting: \S+n=kept minus "Close and Keep Pinned \(⌘W\)"$
+cra://debug?modifierFlags=1048576
+cra://debug?rowCloses=held
+expect-log row closes held: \S+n=kept xmark "Archive this tab"$
+cra://debug?modifierFlags=0
+cra://debug?rowCloses=released
+expect-log row closes released: \S+n=kept minus "Close and Keep Pinned \(⌘W\)"$
+
+# Without ⌘: closed, so no longer the open tab with its minus, and still in its folder.
+cra://debug?rowCloses=pressed&press=n=kept
+wait 1
+cra://debug?rowCloses=plain
+expect-log row closes plain:
+reject-log row closes plain: .*minus
+cra://debug?itemParent=kept
+expect-log Cra: item parent kept: .* / New Folder$
+
+# Opened again and clicked with ⌘: gone from the sidebar.
+cra://action/reopenClosedTab
+wait 2
+cra://debug?tabHoverCardRow=n=kept
+cra://debug?modifierFlags=1048576
+cra://debug?rowClosePress=n=kept&keys=1048576
+wait 1
+cra://debug?modifierFlags=0
+cra://debug?itemParent=n=kept
+expect-log Cra: item parent n=kept: none$
+
+# ⇧⌘T brings it back, pinned in its folder as it was.
+cra://action/reopenClosedTab
+wait 2
+cra://debug?itemParent=n=kep
+expect-log Cra: item parent n=kep: .* / New Folder$

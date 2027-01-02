@@ -1,0 +1,13 @@
+{"format": 1, "source": "ArchiveLimit.swift", "functions": [
+{"id": "ArchiveLimit.kept", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 10000}
+]},
+{"id": "ArchiveLimit.overflow(_:)", "takes": [["count", "Int"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"count":0}, "out": 0},
+  {"name": "edge 1", "in": {"count":10003}, "out": 3},
+  {"name": "edge 2", "in": {"count":10001}, "out": 1},
+  {"name": "edge 3", "in": {"count":10002}, "out": 2},
+  {"name": "edge 4", "in": {"count":15000}, "out": 5000},
+  {"name": "edge 5", "in": {"count":10004}, "out": 4}
+]}
+]}

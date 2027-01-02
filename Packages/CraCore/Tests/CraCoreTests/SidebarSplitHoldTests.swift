@@ -61,4 +61,15 @@ struct SidebarDragImageTests {
         // NSDraggingItem.ImageComponentKey.icon is the one AppKit shrinks.
         #expect(SidebarDragImage.componentKey != "icon")
     }
+
+    /// Drag a tab onto another to split them: on as in Arc, also for a settings.json from before the switch, and kept.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3099"))
+    func theSwitchIsOnUntilTurnedOff() throws {
+        #expect(AppSettings().sidebarDragMakesSplits)
+        #expect(try JSONDecoder().decode(AppSettings.self, from: Data("{}".utf8)).sidebarDragMakesSplits)
+        var settings = AppSettings()
+        settings.sidebarDragMakesSplits = false
+        #expect(try !JSONDecoder().decode(AppSettings.self, from: JSONEncoder().encode(settings)).sidebarDragMakesSplits)
+        #expect(UsageStats.reportedSettings.contains("sidebarDragMakesSplits"))
+    }
 }

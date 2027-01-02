@@ -1,0 +1,25 @@
+{"format": 1, "source": "DataFolderPath.swift", "functions": [
+{"id": "DataFolderPath.chromiumUserDataDir(arguments:)", "takes": [["arguments", "[String]"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":["Cra"]}, "out": null},
+  {"name": "from the tests 2", "in": {"arguments":["Cra","--user-data-dir="]}, "out": null},
+  {"name": "from the tests 3", "in": {"arguments":["Cra","--","--user-data-dir=/tmp/ignored"]}, "out": null},
+  {"name": "from the tests 4", "in": {"arguments":["Cra","--user-data-dir=/Chromium"]}, "out": "/Chromium"},
+  {"name": "edge 1", "in": {"arguments":["../../etc","--user-data-dir","#ff8800","--"," --user-data-dir= ","-- --"]}, "out": null},
+  {"name": "edge 2", "in": {"arguments":["https://www.example.com/path/page.html?q=1&b=two#part","s"," --user-data-dir= "," --user-data-dir= ","ÆØÅ É 日本語","key=value--"]}, "out": null},
+  {"name": "from the tests 5", "in": {"arguments":["Cra","--user-data-dir=/tmp/pw-profile"]}, "out": "/tmp/pw-profile"},
+  {"name": "from the tests 6", "in": {"arguments":["Cra","--user-data-dir=/tmp/copy/Chromium"]}, "out": "/tmp/copy/Chromium"},
+  {"name": "from the tests 7", "in": {"arguments":["Cra","--user-data-dir=/tmp/headed-profile"]}, "out": "/tmp/headed-profile"},
+  {"name": "from the tests 8", "in": {"arguments":["Cra","--user-data-dir=/var/tmp/cra-default-support"]}, "out": "/var/tmp/cra-default-support"},
+  {"name": "from the tests 9", "in": {"arguments":["Cra","--user-data-dir=/tmp/first","--user-data-dir=/tmp/second"]}, "out": "/tmp/second"}
+]},
+{"id": "DataFolderPath.resolved(_:)", "takes": [["folder", "URL"]], "gives": "URL", "cases": [
+  {"name": "edge 1", "in": {"folder":"https://github.com/crabrowser/cra/issues/906/SSD/Cra"}, "out": "https://github.com/crabrowser/cra/issues/906/SSD/Cra"},
+  {"name": "edge 2", "in": {"folder":"https://user:pw@example.com:8443/a%20b"}, "out": "https://user:pw@example.com:8443/a%20b"},
+  {"name": "edge 3", "in": {"folder":"sub.example.co.uk"}, "out": "sub.example.co.uk"},
+  {"name": "edge 4", "in": {"folder":"https://github.com/crabrowser/cra/issues/906"}, "out": "https://github.com/crabrowser/cra/issues/906"},
+  {"name": "edge 5", "in": {"folder":"about:blank"}, "out": "about:blank"},
+  {"name": "edge 6", "in": {"folder":"https://github.com/crabrowser/cra/issues/906/Cra"}, "out": "https://github.com/crabrowser/cra/issues/906/Cra"},
+  {"name": "from the tests 1", "in": {"folder":"file:///tmp/"}, "out": "file:///private/tmp/"},
+  {"name": "from the tests 2", "in": {"folder":"file:///Users/"}, "out": "file:///Users/"}
+]}
+]}

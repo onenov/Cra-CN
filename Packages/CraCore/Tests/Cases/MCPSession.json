@@ -1,0 +1,17 @@
+{"format": 1, "source": "MCPSession.swift", "functions": [
+{"id": "MCPSession.defaultServerVersion", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "unknown"}
+]},
+{"id": "MCPSession.normalizedServerVersion(_:)", "takes": [["raw", "String?"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"raw":"unknown"}, "out": "unknown"},
+  {"name": "edge 1", "in": {"raw":null}, "out": "unknown"},
+  {"name": "edge 2", "in": {"raw":"page_batch.compact"}, "out": "page_batch.compact"},
+  {"name": "edge 3", "in": {"raw":"name"}, "out": "name"},
+  {"name": "edge 4", "in": {"raw":"0.1.55"}, "out": "0.1.55"},
+  {"name": "edge 5", "in": {"raw":"what is this?"}, "out": "what is this?"},
+  {"name": "from the tests 2", "in": {"raw":""}, "out": "unknown"},
+  {"name": "from the tests 3", "in": {"raw":"0.9.42"}, "out": "0.9.42"},
+  {"name": "from the tests 4", "in": {"raw":"  1.2.3 \n"}, "out": "1.2.3"},
+  {"name": "from the tests 5", "in": {"raw":"  2.3.4-beta.1 \n"}, "out": "2.3.4-beta.1"}
+]}
+]}

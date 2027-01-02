@@ -1,0 +1,18 @@
+{"format": 1, "source": "L10nCatalog.swift", "functions": [
+{"id": "L10nCatalog.english", "takes": [], "gives": "L10nCatalog", "cases": [
+  {"name": "value", "out": {"language":"en","rejected":[],"strings":{}}}
+]},
+{"id": "L10nCatalog.load(language:from:)", "takes": [["language", "String"], ["folder", "URL"]], "gives": "L10nCatalog", "cases": [
+  {"name": "from the tests 1", "in": {"folder":"file:///private/tmp/claude-503/s/079054147145/scratchpad/resources/l10n","language":"fr"}, "out": {"language":"fr","rejected":[],"strings":{}}},
+  {"name": "from the tests 2", "in": {"folder":"file:///private/tmp/claude-503/s/079054147145/scratchpad/resources/l10n","language":"ru"}, "out": {"language":"ru","rejected":[],"strings":{}}},
+  {"name": "from the tests 3", "in": {"folder":"file:///private/tmp/claude-503/s/079054147145/scratchpad/resources/l10n","language":"tr"}, "out": {"language":"tr","rejected":[],"strings":{}}},
+  {"name": "edge 1", "in": {"folder":"file:///Users/me/a.pdf","language":"fair"}, "out": {"language":"fair","rejected":[],"strings":{}}},
+  {"name": "edge 2", "in": {"folder":"file:///private/tmp/claude-503/s/079054147145/scratchpad/resources/l10n","language":"Load failed (-105)"}, "out": {"language":"Load failed (-105)","rejected":[],"strings":{}}},
+  {"name": "edge 3", "in": {"folder":"file:///private/tmp/claude-503/s/079054147145/scratchpad/resources/l10n","language":"EN"}, "out": {"language":"EN","rejected":[],"strings":{}}},
+  {"name": "from the tests 4", "in": {"folder":"file:///tmp/cra-l10n-00000001-0000-4000-8000-000000000001","language":"en"}, "out": {"language":"en","rejected":[],"strings":{}}},
+  {"name": "from the tests 5", "in": {"folder":"file:///tmp/cra-l10n-00000001-0000-4000-8000-000000000001","language":"pseudo"}, "out": {"language":"pseudo","rejected":[],"strings":{}}}
+]},
+{"id": "L10nCatalog.pseudoLanguage", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "pseudo"}
+]}
+]}

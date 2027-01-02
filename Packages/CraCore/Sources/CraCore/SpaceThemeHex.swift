@@ -10,7 +10,9 @@ public enum SpaceThemeHex {
     /// The colours `text` names: one to three codes, `#` optional, three or six digits, apart by spaces or commas.
     /// nil when there is none, more than three, or anything that isn't a code.
     public static func parse(_ text: String) -> [String]? {
-        let parts = text.split(whereSeparator: { $0 == "," || $0.isWhitespace }).map(String.init)
+        // Full-width digits pass isHexDigit but the pad reads ASCII hex (#3284).
+        let codes = text.folding(options: .widthInsensitive, locale: nil)
+        let parts = codes.split(whereSeparator: { $0 == "," || $0.isWhitespace }).map(String.init)
         guard (1...3).contains(parts.count) else { return nil }
         var colours: [String] = []
         for part in parts {

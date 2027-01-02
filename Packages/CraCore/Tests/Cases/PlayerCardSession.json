@@ -1,0 +1,17 @@
+{"format": 1, "source": "PlayerCardSession.swift", "functions": [
+{"id": "PlayerCardSession.endedDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2.5}
+]},
+{"id": "PlayerCardSession.keepsCard(atNewAddressWhileAudible:)", "takes": [["self", "PlayerCardSession"], ["audible", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"audible":false,"self":{"controllable":true,"playing":true}}, "out": false},
+  {"name": "from the tests 2", "in": {"audible":true,"self":{"controllable":false,"playing":false}}, "out": true}
+]},
+{"id": "PlayerCardSession.update(_:controllable:)", "takes": [["self", "PlayerCardSession"], ["state", "PlayerCardSession.State"], ["now", "Bool"]], "gives": "PlayerCardSession.Change", "cases": [
+  {"name": "from the tests 1", "in": {"now":true,"self":{"controllable":true,"playing":false},"state":"active"}, "out": {"result":{"show":{"playing":true}},"self":{"changed":{"cardPlays":true,"controllable":true,"playing":true}}}},
+  {"name": "from the tests 2", "in": {"now":true,"self":{"controllable":true,"playing":true},"state":"suspended"}, "out": {"result":{"show":{"playing":false}},"self":{"changed":{"controllable":true}}}},
+  {"name": "from the tests 3", "in": {"now":true,"self":{"controllable":true,"playing":true},"state":"ducking"}, "out": {"result":{"show":{"playing":true}},"self":{"changed":{"cardPlays":true,"controllable":true,"playing":true}}}},
+  {"name": "from the tests 4", "in": {"now":false,"self":{"controllable":true,"playing":false},"state":"active"}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "from the tests 5", "in": {"now":false,"self":{"controllable":true,"playing":true},"state":"inactive"}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 1", "in": {"now":true,"self":{"controllable":false,"playing":false},"state":"inactive"}, "out": {"result":"removeLater","self":{"changed":{"controllable":true}}}}
+]}
+]}

@@ -71,6 +71,17 @@ struct PowerSavingTests {
         #expect(UsageStats.reportedSettings.contains("powerSavingLowBatteryOnly"))
     }
 
+    /// Settings says which of the two keeps the glass off (#3105): Liquid Glass sidebar buttons looked broken.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3105"))
+    func settingsSaysWhyTheGlassIsOff() {
+        #expect(FlatLook.reason(reduceTransparency: false, powerSaving: false) == nil)
+        #expect(FlatLook.reason(reduceTransparency: false, powerSaving: true) == .powerSaving)
+        #expect(FlatLook.reason(reduceTransparency: true, powerSaving: false) == .reduceTransparency)
+        #expect(FlatLook.reason(reduceTransparency: true, powerSaving: true) == .powerSaving)
+        #expect(FlatLook.Reason.powerSaving.note.contains("Power saving mode"))
+        #expect(FlatLook.Reason.reduceTransparency.note.contains("Reduce transparency"))
+    }
+
     /// Cra is drawn flat while Power saving mode saves, as with macOS's Reduce transparency: the blur behind a see-through
     /// window is made again with every frame a page draws (#2955). The flat fill makes the window opaque.
     @Test(.bug("https://github.com/crabrowser/cra/issues/2955"))

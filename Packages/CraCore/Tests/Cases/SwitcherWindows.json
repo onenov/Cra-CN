@@ -1,0 +1,9 @@
+{"format": 1, "source": "SwitcherWindows.swift", "functions": [
+{"id": "SwitcherWindows.lists(_:)", "takes": [["window", "SwitcherWindows.Window"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"window":{"hasCloseButton":true,"hasMinimizeButton":true,"role":"AXGroup","subrole":null}}, "out": false},
+  {"name": "from the tests 2", "in": {"window":{"hasCloseButton":true,"hasMinimizeButton":true,"role":"AXWindow","subrole":"AXDialog"}}, "out": true},
+  {"name": "from the tests 3", "in": {"window":{"hasCloseButton":false,"hasMinimizeButton":false,"role":"AXWindow","subrole":"AXSystemDialog"}}, "out": false},
+  {"name": "edge 1", "in": {"window":{"hasCloseButton":false,"hasMinimizeButton":false,"role":null,"subrole":null}}, "out": false},
+  {"name": "from the tests 4", "in": {"window":{"hasCloseButton":false,"hasMinimizeButton":false,"role":"AXWindow","subrole":"AXStandardWindow"}}, "out": true}
+]}
+]}

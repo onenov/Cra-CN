@@ -1,0 +1,8 @@
+#652   Packages/CraCore/Tests/CraCoreTests/ClearDownloadsTests.swift::clearingStaysOnThisMac  7d864007375a
+#652   Packages/CraCore/Tests/CraCoreTests/ClearDownloadsTests.swift::eachKindOfWindowClearsItsOwn  c2468dd630f9
+#652   Packages/CraCore/Tests/CraCoreTests/ClearDownloadsTests.swift::keptInSettings  c5d5be72b5d5
+#652   Packages/CraCore/Tests/CraCoreTests/ClearDownloadsTests.swift::theFolderStartsOver  1978aa094aec
+#652   Packages/CraCore/Tests/CraCoreTests/ClearDownloadsTests.swift::whatStillRunsStays  1e24a574fbc4
+#652   Tests/DialogTests.swift::checkDownloadsClearing  103e39e3f993
+#652   Tests/Scenarios/clear-downloads.scenario  b7434be27f5a
+#652   Tests/TidyDownloadsServiceTests.swift::clearDownloads  3cdb89fdc115

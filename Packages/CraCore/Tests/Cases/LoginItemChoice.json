@@ -1,0 +1,13 @@
+{"format": 1, "source": "LoginItemChoice.swift", "functions": [
+{"id": "LoginItemChoice.change(current:)", "takes": [["self", "LoginItemChoice"], ["current", "Bool"]], "gives": "Bool?", "cases": [
+  {"name": "edge 1", "in": {"current":true,"self":{}}, "out": null}
+]},
+{"id": "LoginItemChoice.isOn(current:)", "takes": [["self", "LoginItemChoice"], ["current", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"current":true,"self":{}}, "out": true},
+  {"name": "edge 2", "in": {"current":false,"self":{}}, "out": false}
+]},
+{"id": "LoginItemChoice.toggle(current:)", "takes": [["self", "LoginItemChoice"], ["current", "Bool"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"current":true,"self":{}}, "out": {"self":{"changed":{"picked":false}}}},
+  {"name": "edge 2", "in": {"current":false,"self":{}}, "out": {"self":{"changed":{"picked":true}}}}
+]}
+]}

@@ -1,0 +1,93 @@
+{"format": 1, "source": "LittleWindowReturn.swift", "functions": [
+{"id": "FrontmostAppHistory.activated(_:isCra:at:)", "takes": [["self", "FrontmostAppHistory"], ["pid", "Int32"], ["isCra", "Bool"], ["now", "Date"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"isCra":true,"now":"2026-05-09T06:13:30Z","pid":900,"self":{"beforeCra":null,"craFrontSince":null,"lastOther":-2}}, "out": {"self":{"changed":{"craFrontSince":"2026-05-09T06:13:30Z"}}}},
+  {"name": "from the tests 2", "in": {"isCra":false,"now":"2026-05-09T06:13:20Z","pid":-2,"self":{"beforeCra":null,"craFrontSince":null,"lastOther":null}}, "out": {"self":{"changed":{"lastOther":-2}}}},
+  {"name": "edge 1", "in": {"isCra":true,"now":"2026-01-15T12:00:59Z","pid":7,"self":{"frontmost":63}}, "out": {"self":{"changed":{"beforeCra":63,"craFrontSince":"2026-01-15T12:00:59Z"}}}},
+  {"name": "edge 2", "in": {"isCra":false,"now":"2026-01-15T12:00:10.300Z","pid":1,"self":{"frontmost":800}}, "out": {"self":{"changed":{"lastOther":1}}}},
+  {"name": "edge 3", "in": {"isCra":true,"now":"2025-01-15T12:00:00Z","pid":1,"self":{"beforeCra":null,"craFrontSince":null,"lastOther":-2}}, "out": {"self":{"changed":{"craFrontSince":"2025-01-15T12:00:00Z"}}}},
+  {"name": "edge 4", "in": {"isCra":false,"now":"1906-08-16T20:26:40Z","pid":-1000,"self":{"beforeCra":null,"craFrontSince":null,"lastOther":-2}}, "out": {"self":{"changed":{"lastOther":-1000}}}}
+]},
+{"id": "FrontmostAppHistory.linkGrace", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "FrontmostAppHistory.returnApp(at:)", "takes": [["self", "FrontmostAppHistory"], ["now", "Date"]], "gives": "Int32?", "cases": [
+  {"name": "from the tests 1", "in": {"now":"2026-05-09T06:13:30.300Z","self":{"beforeCra":-2,"craFrontSince":"2026-05-09T06:13:30Z","lastOther":-2}}, "out": null},
+  {"name": "edge 1", "in": {"now":"2026-01-18T02:00:00Z","self":{"frontmost":501}}, "out": 501},
+  {"name": "edge 2", "in": {"now":"2026-01-15T13:01:00Z","self":{"frontmost":25}}, "out": 25},
+  {"name": "edge 3", "in": {"now":"2026-01-15T12:00:10.300Z","self":{"frontmost":2}}, "out": 2},
+  {"name": "edge 4", "in": {"now":"2026-01-15T12:00:00.500Z","self":{"frontmost":31}}, "out": 31},
+  {"name": "edge 5", "in": {"now":"2026-01-15T12:59:59Z","self":{"frontmost":51}}, "out": 51},
+  {"name": "from the tests 2", "in": {"now":"2026-05-09T06:13:25Z","self":{"beforeCra":null,"craFrontSince":null,"lastOther":501}}, "out": null}
+]},
+{"id": "KeyboardHold.limit", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "KeyboardHold.releases(craResigned:at:)", "takes": [["self", "KeyboardHold"], ["craResigned", "Bool"], ["now", "Date"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"craResigned":true,"now":"2026-01-15T11:59:59.860Z","self":{"at":"2026-01-15T11:59:59.930Z"}}, "out": true},
+  {"name": "edge 2", "in": {"craResigned":false,"now":"2026-01-16T12:00:00Z","self":{"at":"2025-01-15T12:00:00Z"}}, "out": true},
+  {"name": "edge 3", "in": {"craResigned":false,"now":"2026-01-15T12:59:59Z","self":{"at":"2026-01-15T11:59:59.930Z"}}, "out": true},
+  {"name": "edge 4", "in": {"craResigned":false,"now":"2025-12-16T12:00:00Z","self":{"at":"2026-01-15T12:00:00Z"}}, "out": false}
+]},
+{"id": "LittleWindowReturn.canTakeKeyboard(isPeek:visible:miniaturized:onActiveSpace:)", "takes": [["isPeek", "Bool"], ["visible", "Bool"], ["miniaturized", "Bool"], ["onActiveSpace", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"isPeek":false,"miniaturized":false,"onActiveSpace":false,"visible":false}, "out": false},
+  {"name": "edge 2", "in": {"isPeek":false,"miniaturized":false,"onActiveSpace":false,"visible":true}, "out": false},
+  {"name": "edge 3", "in": {"isPeek":false,"miniaturized":false,"onActiveSpace":true,"visible":false}, "out": false},
+  {"name": "edge 4", "in": {"isPeek":false,"miniaturized":true,"onActiveSpace":false,"visible":false}, "out": false},
+  {"name": "edge 5", "in": {"isPeek":false,"miniaturized":true,"onActiveSpace":true,"visible":false}, "out": false},
+  {"name": "edge 6", "in": {"isPeek":false,"miniaturized":false,"onActiveSpace":true,"visible":true}, "out": true},
+  {"name": "edge 7", "in": {"isPeek":false,"miniaturized":true,"onActiveSpace":false,"visible":true}, "out": false},
+  {"name": "edge 8", "in": {"isPeek":false,"miniaturized":true,"onActiveSpace":true,"visible":true}, "out": false},
+  {"name": "edge 9", "in": {"isPeek":true,"miniaturized":false,"onActiveSpace":false,"visible":false}, "out": false},
+  {"name": "edge 10", "in": {"isPeek":true,"miniaturized":false,"onActiveSpace":true,"visible":false}, "out": false},
+  {"name": "edge 11", "in": {"isPeek":true,"miniaturized":true,"onActiveSpace":false,"visible":false}, "out": false},
+  {"name": "edge 12", "in": {"isPeek":true,"miniaturized":true,"onActiveSpace":true,"visible":false}, "out": false},
+  {"name": "edge 13", "in": {"isPeek":true,"miniaturized":false,"onActiveSpace":false,"visible":true}, "out": false},
+  {"name": "edge 14", "in": {"isPeek":true,"miniaturized":false,"onActiveSpace":true,"visible":true}, "out": false},
+  {"name": "edge 15", "in": {"isPeek":true,"miniaturized":true,"onActiveSpace":false,"visible":true}, "out": false},
+  {"name": "edge 16", "in": {"isPeek":true,"miniaturized":true,"onActiveSpace":true,"visible":true}, "out": false}
+]},
+{"id": "LittleWindowReturn.craCameForward(from:)", "takes": [["self", "LittleWindowReturn"], ["previous", "Int32?"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"previous":0,"self":{"app":51}}, "out": {"self":{"changed":{"app":0}}}},
+  {"name": "edge 2", "in": {"previous":null,"self":{"app":3}}, "out": {"self":{"changed":{"app":null}}}},
+  {"name": "edge 3", "in": {"previous":1440,"self":{"app":null}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"previous":null,"self":{"app":null}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"previous":2,"self":{"app":-2,"hadKeyboard":false}}, "out": {"self":{"changed":{"app":2}}}},
+  {"name": "edge 6", "in": {"previous":10,"self":{"app":-2,"hadKeyboard":true}}, "out": {"self":{"changed":{"app":10}}}},
+  {"name": "from the tests 1", "in": {"previous":501,"self":{"app":501,"hadKeyboard":true}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "LittleWindowReturn.littleWindowBecameKey()", "takes": [["self", "LittleWindowReturn"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"app":-2,"hadKeyboard":false}}, "out": {"self":{"changed":{"hadKeyboard":true}}}},
+  {"name": "edge 1", "in": {"self":{"app":null}}, "out": {"self":{"changed":{"hadKeyboard":true}}}}
+]},
+{"id": "LittleWindowReturn.nextTakesKeyboard(closingKeyWindow:craActive:movedToTab:littleWindowsLeft:)", "takes": [["closingKeyWindow", "Bool"], ["craActive", "Bool"], ["movedToTab", "Bool"], ["littleWindowsLeft", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"closingKeyWindow":false,"craActive":false,"littleWindowsLeft":false,"movedToTab":false}, "out": false},
+  {"name": "edge 2", "in": {"closingKeyWindow":true,"craActive":true,"littleWindowsLeft":false,"movedToTab":false}, "out": false},
+  {"name": "edge 3", "in": {"closingKeyWindow":false,"craActive":false,"littleWindowsLeft":true,"movedToTab":false}, "out": false},
+  {"name": "edge 4", "in": {"closingKeyWindow":false,"craActive":false,"littleWindowsLeft":false,"movedToTab":true}, "out": false},
+  {"name": "edge 5", "in": {"closingKeyWindow":false,"craActive":false,"littleWindowsLeft":true,"movedToTab":true}, "out": false},
+  {"name": "edge 6", "in": {"closingKeyWindow":false,"craActive":true,"littleWindowsLeft":false,"movedToTab":false}, "out": false},
+  {"name": "edge 7", "in": {"closingKeyWindow":false,"craActive":true,"littleWindowsLeft":true,"movedToTab":false}, "out": false},
+  {"name": "edge 8", "in": {"closingKeyWindow":false,"craActive":true,"littleWindowsLeft":false,"movedToTab":true}, "out": false},
+  {"name": "edge 9", "in": {"closingKeyWindow":false,"craActive":true,"littleWindowsLeft":true,"movedToTab":true}, "out": false},
+  {"name": "edge 10", "in": {"closingKeyWindow":true,"craActive":false,"littleWindowsLeft":false,"movedToTab":false}, "out": false},
+  {"name": "edge 11", "in": {"closingKeyWindow":true,"craActive":false,"littleWindowsLeft":true,"movedToTab":false}, "out": false},
+  {"name": "edge 12", "in": {"closingKeyWindow":true,"craActive":false,"littleWindowsLeft":false,"movedToTab":true}, "out": false},
+  {"name": "edge 13", "in": {"closingKeyWindow":true,"craActive":false,"littleWindowsLeft":true,"movedToTab":true}, "out": false},
+  {"name": "edge 14", "in": {"closingKeyWindow":true,"craActive":true,"littleWindowsLeft":true,"movedToTab":false}, "out": true},
+  {"name": "edge 15", "in": {"closingKeyWindow":true,"craActive":true,"littleWindowsLeft":false,"movedToTab":true}, "out": false},
+  {"name": "edge 16", "in": {"closingKeyWindow":true,"craActive":true,"littleWindowsLeft":true,"movedToTab":true}, "out": false}
+]},
+{"id": "LittleWindowReturn.otherWindowBecameKey(whileComingForward:)", "takes": [["self", "LittleWindowReturn"], ["whileComingForward", "Bool"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"app":-2,"hadKeyboard":false},"whileComingForward":false}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{"app":null},"whileComingForward":false}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "LittleWindowReturn.target(closingKeyWindow:craActive:movedToTab:littleWindowsLeft:)", "takes": [["self", "LittleWindowReturn"], ["closingKeyWindow", "Bool"], ["craActive", "Bool"], ["movedToTab", "Bool"], ["littleWindowsLeft", "Bool"]], "gives": "Int32?", "cases": [
+  {"name": "from the tests 1", "in": {"closingKeyWindow":true,"craActive":true,"littleWindowsLeft":false,"movedToTab":false,"self":{"app":-2,"hadKeyboard":true}}, "out": -2},
+  {"name": "edge 1", "in": {"closingKeyWindow":true,"craActive":false,"littleWindowsLeft":false,"movedToTab":false,"self":{"app":-2,"hadKeyboard":false}}, "out": null},
+  {"name": "edge 2", "in": {"closingKeyWindow":false,"craActive":false,"littleWindowsLeft":false,"movedToTab":true,"self":{"app":null,"hadKeyboard":false}}, "out": null},
+  {"name": "edge 3", "in": {"closingKeyWindow":true,"craActive":true,"littleWindowsLeft":false,"movedToTab":false,"self":{"app":101,"hadKeyboard":true}}, "out": 101},
+  {"name": "edge 4", "in": {"closingKeyWindow":true,"craActive":true,"littleWindowsLeft":false,"movedToTab":false,"self":{"app":2,"hadKeyboard":true}}, "out": 2},
+  {"name": "edge 5", "in": {"closingKeyWindow":true,"craActive":true,"littleWindowsLeft":false,"movedToTab":false,"self":{"app":30,"hadKeyboard":false}}, "out": 30},
+  {"name": "from the tests 2", "in": {"closingKeyWindow":true,"craActive":true,"littleWindowsLeft":false,"movedToTab":false,"self":{"app":null,"hadKeyboard":true}}, "out": null}
+]}
+]}

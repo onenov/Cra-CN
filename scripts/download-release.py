@@ -58,8 +58,8 @@ def fetch(url, destination, expected=None):
             if "sha256:" + sha256(archive) != digest:
                 raise ValueError("The API download failed SHA-256 verification.")
         # GitHub's own digest changes with the file; the one the caller names doesn't.
-        if expected and sha256(archive) != expected:
-            raise ValueError("The download isn't the file this checkout names (SHA-256 differs).")
+        if expected and (got := sha256(archive)) != expected.lower():
+            raise ValueError(f"{url} has SHA-256 {got}, expected {expected.lower()}.")
         archive.replace(destination)
 
 

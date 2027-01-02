@@ -1,0 +1,23 @@
+{"format": 1, "source": "EaselLinkMetadata.swift", "functions": [
+{"id": "EaselLinkMetadata.maxBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 524288}
+]},
+{"id": "EaselLinkMetadata.parse(html:url:)", "takes": [["html", "String"], ["url", "String"]], "gives": "EaselLinkMetadata", "cases": [
+  {"name": "edge 1", "in": {"html":"1","url":"what is this?"}, "out": {"icon":null,"image":null,"summary":null,"title":null}},
+  {"name": "edge 2", "in": {"html":"<title\\b[^>]*>[\\s\\S]*?</title><title>\n  Hello\n  world </title><meta content=\"x\" property=\"og:description\">","url":"007description"}, "out": {"icon":null,"image":null,"summary":"x","title":"]*>[\\s\\S]*?"}},
+  {"name": "edge 3", "in": {"html":"<title\\b[^>]*>[\\s\\S]*?</title>","url":"https://e.org"}, "out": {"icon":"https://e.org/favicon.ico","image":null,"summary":null,"title":"]*>[\\s\\S]*?"}},
+  {"name": "edge 4", "in": {"html":"&lt;","url":"https://cdn.x/t.png"}, "out": {"icon":"https://cdn.x/favicon.ico","image":null,"summary":null,"title":null}},
+  {"name": "edge 5", "in": {"html":"https://e.org/a<title>\n  Hello\n  world </title><meta content=\"x\" property=\"og:description\">","url":"<[^>]+>"}, "out": {"icon":null,"image":null,"summary":"x","title":"Hello world"}},
+  {"name": "edge 6", "in": {"html":"https://e.org/a<title>\n  Hello\n  world </title><meta content=\"x\" property=\"og:description\">","url":"https://e.org/i.png"}, "out": {"icon":"https://e.org/favicon.ico","image":null,"summary":"x","title":"Hello world"}},
+  {"name": "edge 7", "in": {"html":"<meta\\b[^>]*>","url":"<meta\\b[^>]*>"}, "out": {"icon":null,"image":null,"summary":null,"title":null}},
+  {"name": "edge 8", "in": {"html":"mailto:a@example.com<link\\b[^>]*>","url":"https://cdn.x/t.png"}, "out": {"icon":"https://cdn.x/favicon.ico","image":null,"summary":null,"title":null}},
+  {"name": "from the tests 1", "in": {"html":"<link href=\"/i.png\" rel=\"icon\">","url":"https://e.org/a"}, "out": {"icon":"https://e.org/i.png","image":null,"summary":null,"title":null}},
+  {"name": "from the tests 2", "in": {"html":"<meta property=\"og:image\" content=\"javascript:alert(1)\">","url":"https://e.org"}, "out": {"icon":"https://e.org/favicon.ico","image":null,"summary":null,"title":null}},
+  {"name": "from the tests 3", "in": {"html":"<html><head><title> Fallback &amp; title </title>\n<meta property=\"og:title\" content=\"The &quot;Real&quot; Title\">\n<meta name='description' content='Plain description'>\n<meta property=\"og:image\" content=\"/img/card.png\">\n</head><body><meta property=\"og:title\" content=\"Ignored\"></body></html>","url":"https://example.com/post/1"}, "out": {"icon":"https://example.com/favicon.ico","image":"https://example.com/img/card.png","summary":"Plain description","title":"The \"Real\" Title"}},
+  {"name": "word /favicon.ico", "in": {"html":"<link /favicon.ico=\"/i.png\" rel=\"icon\">","url":"https://e.org/a"}, "out": {"icon":"https://e.org/favicon.ico","image":null,"summary":null,"title":null}},
+  {"name": "word apple-touch-icon", "in": {"html":"<link href=\"/i.png\" rel=\"apple-touch-icon\">","url":"https://e.org/a"}, "out": {"icon":"https://e.org/i.png","image":null,"summary":null,"title":null}},
+  {"name": "word shortcut icon", "in": {"html":"<link href=\"/i.png\" rel=\"shortcut icon\">","url":"https://e.org/a"}, "out": {"icon":"https://e.org/i.png","image":null,"summary":null,"title":null}},
+  {"name": "word rel", "in": {"html":"<link href=\"/i.png\" rel=\"icon\">","url":"https://e.org/a"}, "out": {"icon":"https://e.org/i.png","image":null,"summary":null,"title":null}},
+  {"name": "word  ", "in": {"html":"https://e.org/a<title>\n  Hello\n  world </title><meta  =\"x\" property=\"og:description\">","url":"<[^>]+>"}, "out": {"icon":null,"image":null,"summary":null,"title":"Hello world"}}
+]}
+]}

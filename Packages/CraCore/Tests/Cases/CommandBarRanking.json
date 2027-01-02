@@ -1,0 +1,91 @@
+{"format": 1, "source": "CommandBarRanking.swift", "functions": [
+{"id": "CommandBarRanking.firstRow(_:space:completion:command:)", "takes": [["typed", "String"], ["space", "(index: Int, name: String)?"], ["completion", "Int?"], ["command", "Bool"]], "gives": "CommandBarRanking.FirstRow", "cases": [
+  {"name": "edge 1", "in": {"command":true,"completion":99,"space":null,"typed":"FINANCE"}, "out": {"completion":[99]}},
+  {"name": "edge 2", "in": {"command":true,"completion":null,"space":{"index":5,"name":"cmd+shift+t"},"typed":" Library "}, "out": "command"},
+  {"name": "edge 3", "in": {"command":true,"completion":5,"space":{"index":21,"name":"{\"a\":1}"},"typed":"javascript:alert(1)"}, "out": {"space":[21]}},
+  {"name": "edge 4", "in": {"command":true,"completion":null,"space":{"index":69,"name":""},"typed":" "}, "out": "command"},
+  {"name": "edge 5", "in": {"command":true,"completion":null,"space":{"index":1,"name":""},"typed":"rndm "}, "out": "command"},
+  {"name": "edge 6", "in": {"command":false,"completion":null,"space":null,"typed":"weather"}, "out": "typed"},
+  {"name": "edge 7", "in": {"command":true,"completion":null,"space":{"index":-1,"name":"true"},"typed":" Library "}, "out": "command"},
+  {"name": "edge 8", "in": {"command":true,"completion":null,"space":{"index":4,"name":" https://github.com/crabrowser/cra/issues/911"},"typed":" "}, "out": "command"},
+  {"name": "from the tests 1", "in": {"command":false,"completion":0,"space":null,"typed":"r"}, "out": {"completion":[0]}},
+  {"name": "from the tests 2", "in": {"command":true,"completion":null,"space":null,"typed":"dark"}, "out": "command"},
+  {"name": "from the tests 3", "in": {"command":false,"completion":0,"space":{"index":4,"name":"RNDM"},"typed":"rndm"}, "out": {"space":[4]}},
+  {"name": "from the tests 4", "in": {"command":true,"completion":null,"space":{"index":2,"name":"RNDM"},"typed":"rndm "}, "out": {"space":[2]}},
+  {"name": "from the tests 5", "in": {"command":false,"completion":null,"space":{"index":1,"name":"FINANCE"},"typed":"finan"}, "out": {"space":[1]}},
+  {"name": "from the tests 6", "in": {"command":true,"completion":null,"space":{"index":1,"name":"Library"},"typed":"library"}, "out": "command"}
+]},
+{"id": "CommandBarRanking.liftsCommandFrom", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "CommandBarRanking.namedCommand(_:in:named:startsName:)", "takes": [["q", "String"], ["rows", "[String]"], ["named", "(String) -> Bool"], ["startsName", "(String) -> Bool"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"named":{"else":true,"table":[[["dardar"],false],[["da"],false],[["FINANCE github.com/a/b"],true],[["dar"],true]]},"q":"dardar","rows":["dardar","FINANCE github.com/a/b","da","dardar"],"startsName":{"else":true,"table":[[["da"],false],[["dardar"],false]]}}, "out": 1},
+  {"name": "edge 2", "in": {"named":{"else":false,"table":[[["dar"],true],[[""],false]]},"q":"se","rows":[],"startsName":{"else":true,"table":[[["dar"],false],[["da. "],true],[["%2f%zz"],true],[["<b class=\"x\">&amp;</b>"],true]]}}, "out": null},
+  {"name": "edge 3", "in": {"named":{"else":true,"table":[]},"q":"dark","rows":["dark","cmd+shift+t"],"startsName":{"else":false,"table":[[["dark"],true]]}}, "out": 0},
+  {"name": "edge 4", "in": {"named":{"else":true,"table":[]},"q":"FINANCE","rows":["",""],"startsName":{"else":false,"table":[]}}, "out": 0},
+  {"name": "edge 5", "in": {"named":{"else":false,"table":[[["Finance"],true],[["  "],false]]},"q":"  ","rows":["Finance"],"startsName":{"else":true,"table":[]}}, "out": 0},
+  {"name": "edge 6", "in": {"named":{"else":true,"table":[]},"q":"ht","rows":["","se"],"startsName":{"else":false,"table":[[["se"],false]]}}, "out": 0},
+  {"name": "edge 7", "in": {"named":{"else":false,"table":[[[" "],true],[["[1,2]"],true]]},"q":"FINANCE","rows":[" "," "," ","[1,2]"],"startsName":{"else":false,"table":[]}}, "out": 0},
+  {"name": "edge 8", "in": {"named":{"else":false,"table":[[["DAR"],false]]},"q":"https://www.example.com/path/page.html?q=1&b=two#part","rows":["192.168.0.1","   ","dar","DAR","","https://github.com/crabrowser/cra/issues/911",""],"startsName":{"else":false,"table":[[["dark"],true],[["sedar"],false],[["https://www.example.com/path/page.html?q=1&b=two#part"],true]]}}, "out": null},
+  {"name": "edge 9", "in": {"named":{"else":false,"table":[]},"q":"dar","rows":["DAR","007","se/","da","dardark","da/se"],"startsName":{"else":false,"table":[[["DAR"],true],[["da"],false],[["se/"],false],[["dar"],true]]}}, "out": 0}
+]},
+{"id": "CommandBarRanking.namedCommandSlot(_:)", "takes": [["first", "CommandBarRanking.FirstRow"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"first":{"completion":[1]}}, "out": 2},
+  {"name": "edge 2", "in": {"first":"typed"}, "out": null},
+  {"name": "edge 3", "in": {"first":"command"}, "out": 0},
+  {"name": "edge 4", "in": {"first":{"space":[0]}}, "out": null}
+]},
+{"id": "CommandBarRanking.namesSpace(_:name:)", "takes": [["q", "String"], ["name", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"name":"about:blank","q":"what is this?"}, "out": false},
+  {"name": "edge 2", "in": {"name":"","q":"sub.example.co.uk"}, "out": false},
+  {"name": "edge 3", "in": {"name":"[1,2]","q":"lo s"}, "out": false},
+  {"name": "edge 4", "in": {"name":"javascript:alert1)","q":"0"}, "out": false},
+  {"name": "edge 5", "in": {"name":"07","q":"JAVASCRIPT:ALERT(1)"}, "out": false},
+  {"name": "edge 6", "in": {"name":"æøå É 日本語","q":"  "}, "out": true},
+  {"name": "edge 7", "in": {"name":"Long space neme","q":" "}, "out": true},
+  {"name": "edge 8", "in": {"name":"spac ne#ff8800","q":"#FFF"}, "out": false},
+  {"name": "edge 9", "in": {"name":"Spac ne","q":"http://loalhost:3000"}, "out": false},
+  {"name": "edge 10", "in": {"name":"<b class=\"x\">&amp;</b>space","q":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": false},
+  {"name": "from the tests 1", "in": {"name":"abc","q":"ab"}, "out": true},
+  {"name": "from the tests 2", "in": {"name":"finance","q":"lo s"}, "out": false},
+  {"name": "from the tests 3", "in": {"name":"finance","q":"space"}, "out": false},
+  {"name": "from the tests 4", "in": {"name":"Work-Stuff","q":"work st"}, "out": true},
+  {"name": "from the tests 5", "in": {"name":"side projects","q":"proj"}, "out": false},
+  {"name": "from the tests 6", "in": {"name":"Work","q":"lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum "}, "out": false}
+]},
+{"id": "CommandBarRanking.pruneExpiredSwitches(in:now:)", "takes": [["ranking", "inout RankingData"], ["now", "Date"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"now":"2025-01-15T12:00:00Z","ranking":{"commandUsage":{},"queriesToSelected":{"ex":"https://example.com/","gift":""},"recentlySwitchedToTabs":[]}}, "out": {"ranking":{"changed":{}}}},
+  {"name": "edge 2", "in": {"now":"2026-01-15T12:00:00Z","ranking":{"commandUsage":{},"queriesToSelected":{"ex":"https://example.com/"},"recentlySwitchedToTabs":[]}}, "out": {"ranking":{"changed":{}}}},
+  {"name": "edge 3", "in": {"now":"2025-12-16T12:00:00Z","ranking":{"commandUsage":{"newTab":2},"queriesToSelected":{"ex":"https://example.com/","gift":"https://example.com/gift"},"recentlySwitchedToTabs":[]}}, "out": {"ranking":{"changed":{}}}},
+  {"name": "edge 4", "in": {"now":"2026-01-15T12:00:00Z","ranking":{"commandUsage":{"":63,"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx":1},"queriesToSelected":{"ex":"https://example.com/","gift":"https://example.com/gift"},"recentlySwitchedToTabs":[]}}, "out": {"ranking":{"changed":{}}}},
+  {"name": "edge 5", "in": {"now":"2026-01-16T12:00:00Z","ranking":{"commandUsage":{"":24,"null*.example.com":1},"queriesToSelected":{"":"👩‍👩‍👧🇩🇰a\nb\tc"},"recentlySwitchedToTabs":[]}}, "out": {"ranking":{"changed":{}}}},
+  {"name": "edge 6", "in": {"now":"2026-01-15T12:59:59Z","ranking":{"commandUsage":{},"queriesToSelected":{},"recentlySwitchedToTabs":[]}}, "out": {"ranking":{"changed":{}}}},
+  {"name": "edge 7", "in": {"now":"2026-01-15T12:00:00.500Z","ranking":{"commandUsage":{},"queriesToSelected":{"<b class=\"x\">&amp;</b>-":"","👩‍👩‍👧🇩🇰æøå É 日本語":"  "},"recentlySwitchedToTabs":[]}}, "out": {"ranking":{"changed":{}}}},
+  {"name": "edge 8", "in": {"now":"2026-01-15T11:59:59Z","ranking":{"commandUsage":{"newTab":2},"queriesToSelected":{"ex":"https://example.com/","gift":"https://example.com/gift","ring":"https://example.com/ring"},"recentlySwitchedToTabs":[]}}, "out": {"ranking":{"changed":{}}}},
+  {"name": "edge 9", "in": {"now":"2026-01-15T12:00:12Z","ranking":{"commandUsage":{"":13," ":1},"queriesToSelected":{"ex":"https://example.com/","gift":"https://example.com/gift","ring":"https://example.com/ring"},"recentlySwitchedToTabs":[]}}, "out": {"ranking":{"changed":{}}}},
+  {"name": "edge 10", "in": {"now":"2026-01-15T12:00:59Z","ranking":{"commandUsage":{"":3600,"https://example.com/":1,"what is this?https://user:pw@example.com:8443/a%20b":3600},"queriesToSelected":{"gift":"https://example.com/gift"},"recentlySwitchedToTabs":[]}}, "out": {"ranking":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"now":"2027-01-15T08:00:00Z","ranking":{"commandUsage":{},"queriesToSelected":{},"recentlySwitchedToTabs":["00000001-0000-4000-8000-000000000001",["2027-01-08T08:00:01Z","2027-01-08T08:00:00Z","2027-01-08T07:59:59Z"],"00000002-0000-4000-8000-000000000002",["2027-01-08T08:00:00Z"],"00000003-0000-4000-8000-000000000003",[]]}}, "out": {"ranking":{"changed":{"recentlySwitchedToTabs":["00000001-0000-4000-8000-000000000001",["2027-01-08T08:00:01Z"]]}}}},
+  {"name": "from the tests 2", "in": {"now":"2027-01-15T08:00:00Z","ranking":{"commandUsage":{"settings":3},"queriesToSelected":{"ex":"https://example.test"},"recentlySwitchedToTabs":["00000001-0000-4000-8000-000000000001",["2027-01-08T07:59:59Z"],"00000002-0000-4000-8000-000000000002",["2027-01-08T07:59:59Z","2027-01-15T08:00:00Z","2027-01-15T07:59:59Z","2027-01-15T07:59:58Z","2027-01-15T07:59:57Z","2027-01-15T07:59:56Z","2027-01-15T07:59:55Z","2027-01-15T07:59:54Z","2027-01-15T07:59:53Z","2027-01-15T07:59:52Z","2027-01-15T07:59:51Z","2027-01-15T07:59:50Z","2027-01-15T07:59:49Z"]]}}, "out": {"ranking":{"changed":{"recentlySwitchedToTabs":["00000002-0000-4000-8000-000000000002",["2027-01-15T08:00:00Z","2027-01-15T07:59:59Z","2027-01-15T07:59:58Z","2027-01-15T07:59:57Z","2027-01-15T07:59:56Z","2027-01-15T07:59:55Z","2027-01-15T07:59:54Z","2027-01-15T07:59:53Z","2027-01-15T07:59:52Z","2027-01-15T07:59:51Z","2027-01-15T07:59:50Z","2027-01-15T07:59:49Z"]]}}}}
+]},
+{"id": "CommandBarRanking.recencyBoost(age:)", "takes": [["age", "Double?"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"age":null}, "out": 0},
+  {"name": "edge 2", "in": {"age":276.498}, "out": 30},
+  {"name": "edge 3", "in": {"age":8}, "out": 30},
+  {"name": "edge 4", "in": {"age":1800}, "out": 22},
+  {"name": "edge 5", "in": {"age":3600}, "out": 14},
+  {"name": "edge 6", "in": {"age":86400}, "out": 7},
+  {"name": "from the tests 1", "in": {"age":691200}, "out": 0}
+]},
+{"id": "CommandBarRanking.recentSwitches(_:now:)", "takes": [["switches", "[Date]?"], ["now", "Date"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"now":"2026-01-14T12:00:00Z","switches":["2026-01-15T11:00:00Z","2026-01-16T12:00:00Z","2026-01-15T12:59:59Z"]}, "out": 3},
+  {"name": "edge 2", "in": {"now":"2026-01-14T12:00:00Z","switches":null}, "out": 0},
+  {"name": "edge 3", "in": {"now":"2025-11-16T12:01:00Z","switches":["2025-11-16T12:00:00Z"]}, "out": 1},
+  {"name": "edge 4", "in": {"now":"1969-12-31T23:58:59Z","switches":["2026-01-15T12:00:01Z","1970-01-01T00:00:00Z"]}, "out": 2},
+  {"name": "edge 5", "in": {"now":"2026-01-15T12:00:01.500Z","switches":["2026-01-15T12:00:01Z","2026-01-15T12:00:00Z"]}, "out": 2},
+  {"name": "edge 6", "in": {"now":"2026-01-15T12:00:00Z","switches":["2026-01-15T12:00:00.500Z","2026-01-15T12:00:01.500Z"]}, "out": 2},
+  {"name": "edge 7", "in": {"now":"2026-01-15T12:00:00Z","switches":["2026-01-15T12:00:00.500Z","2026-01-15T12:00:00.500Z","2026-01-15T12:00:01.500Z"]}, "out": 3}
+]},
+{"id": "CommandBarRanking.switchWindow", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 604800}
+]}
+]}

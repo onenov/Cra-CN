@@ -1,0 +1,73 @@
+{"format": 1, "source": "LittleCard.swift", "functions": [
+{"id": "LittleCard.LightTones.siteText(on:)", "takes": [["fill", "(r: Double, g: Double, b: Double)"]], "gives": "RGB", "cases": [
+  {"name": "from the tests 1", "in": {"fill":{"b":0,"g":0,"r":0}}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "from the tests 2", "in": {"fill":{"b":0,"g":0,"r":1}}, "out": {"b":0,"g":0,"r":0}},
+  {"name": "from the tests 3", "in": {"fill":{"b":0,"g":0.6,"r":1}}, "out": {"b":0,"g":0,"r":0}},
+  {"name": "from the tests 4", "in": {"fill":{"b":0.8980392156862745,"g":0.49411764705882355,"r":0}}, "out": {"b":0,"g":0,"r":0}},
+  {"name": "from the tests 5", "in": {"fill":{"b":0.7607843137254902,"g":0.4,"r":0.043137254901960784}}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "from the tests 6", "in": {"fill":{"b":0.0196078431372549,"g":0.7372549019607844,"r":0.984313725490196}}, "out": {"b":0,"g":0,"r":0}}
+]},
+{"id": "LittleCard.barBottomRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 9}
+]},
+{"id": "LittleCard.barCloseTrailing", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 21}
+]},
+{"id": "LittleCard.barFrame(height:in:inset:)", "takes": [["height", "CGFloat"], ["card", "CGRect"], ["inset", "CGFloat"]], "gives": "(frame: CGRect, fills: Bool)", "cases": [
+  {"name": "from the tests 1", "in": {"card":{"height":329,"width":490,"x":1218,"y":735},"height":128,"inset":1}, "out": {"fills":false,"frame":{"height":128,"width":488,"x":1219,"y":935}}},
+  {"name": "edge 1", "in": {"card":{"height":0.03,"width":64,"x":0,"y":0.125},"height":488,"inset":5}, "out": {"fills":true,"frame":{"height":0,"width":54,"x":5,"y":-4.845}}},
+  {"name": "edge 2", "in": {"card":{"height":0,"width":0.999999,"x":-1,"y":-0.01},"height":-0.01,"inset":-0.01}, "out": {"fills":false,"frame":{"height":-0.01,"width":1.0199989999999999,"x":-1.01,"y":0.01}}},
+  {"name": "edge 3", "in": {"card":{"height":0,"width":1,"x":0.01,"y":1},"height":0,"inset":1}, "out": {"fills":true,"frame":{"height":0,"width":0,"x":1.01,"y":0}}},
+  {"name": "edge 4", "in": {"card":{"height":0,"width":0.333333,"x":0,"y":1000},"height":0,"inset":100}, "out": {"fills":true,"frame":{"height":0,"width":0,"x":100,"y":900}}},
+  {"name": "edge 5", "in": {"card":{"height":0.819,"width":328.01,"x":20,"y":328.01},"height":0.01,"inset":12.01}, "out": {"fills":true,"frame":{"height":0,"width":303.99,"x":32.01,"y":316.819}}}
+]},
+{"id": "LittleCard.barHasClose(card:littleWindow:peek:)", "takes": [["card", "Bool"], ["littleWindow", "Bool"], ["peek", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"card":false,"littleWindow":true,"peek":true}, "out": false},
+  {"name": "from the tests 2", "in": {"card":true,"littleWindow":true,"peek":false}, "out": true},
+  {"name": "from the tests 3", "in": {"card":false,"littleWindow":true,"peek":false}, "out": true},
+  {"name": "from the tests 4", "in": {"card":false,"littleWindow":false,"peek":false}, "out": false},
+  {"name": "edge 1", "in": {"card":false,"littleWindow":false,"peek":true}, "out": false},
+  {"name": "edge 2", "in": {"card":true,"littleWindow":false,"peek":false}, "out": true},
+  {"name": "edge 3", "in": {"card":true,"littleWindow":false,"peek":true}, "out": true},
+  {"name": "edge 4", "in": {"card":true,"littleWindow":true,"peek":true}, "out": true}
+]},
+{"id": "LittleCard.closeRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "LittleCard.closeSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "LittleCard.closeTrailing", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 22.5}
+]},
+{"id": "LittleCard.dividerInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "LittleCard.expanded(from:to:in:)", "takes": [["card", "CGRect"], ["size", "CGSize"], ["visible", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"card":{"height":329,"width":490,"x":0,"y":426},"size":{"height":700,"width":1000},"visible":{"height":775,"width":1280,"x":0,"y":0}}, "out": {"height":700,"width":1000,"x":0,"y":55}},
+  {"name": "edge 1", "in": {"card":{"height":649.922,"width":832,"x":1184,"y":1184},"size":{"height":3.5,"width":1184},"visible":{"height":20,"width":2,"x":-22.5,"y":0.9}}, "out": {"height":0,"width":0,"x":-20.5,"y":20.9}},
+  {"name": "edge 2", "in": {"card":{"height":1051.967,"width":1051.967,"x":1241,"y":51.967},"size":{"height":1052.967,"width":1.99},"visible":{"height":0.99,"width":129,"x":1051.967,"y":1241.01}}, "out": {"height":0,"width":1.99,"x":1178.977,"y":1241.01}},
+  {"name": "edge 3", "in": {"card":{"height":2,"width":1150.646,"x":1400,"y":1401},"size":{"height":0.349,"width":832},"visible":{"height":3,"width":775,"x":700,"y":1280}}, "out": {"height":0,"width":735,"x":740,"y":1283}},
+  {"name": "edge 4", "in": {"card":{"height":1000,"width":522,"x":1000,"y":999},"size":{"height":1279,"width":999},"visible":{"height":2185,"width":0.010001,"x":2,"y":832}}, "out": {"height":1279,"width":0,"x":2.010001,"y":832}},
+  {"name": "edge 5", "in": {"card":{"height":15.99,"width":59.283,"x":5.99,"y":10000},"size":{"height":6.99,"width":1440.01},"visible":{"height":1439.01,"width":1.333333,"x":2.995,"y":5.98}}, "out": {"height":6.99,"width":0,"x":4.328333000000001,"y":1438}},
+  {"name": "from the tests 2", "in": {"card":{"height":329,"width":490,"x":770,"y":426},"size":{"height":900,"width":1400},"visible":{"height":775,"width":1280,"x":0,"y":0}}, "out": {"height":735,"width":1240,"x":20,"y":20}}
+]},
+{"id": "LittleCard.fadeDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.19}
+]},
+{"id": "LittleCard.frame(in:)", "takes": [["visible", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"visible":{"height":775,"width":1280,"x":0,"y":0}}, "out": {"height":329,"width":490,"x":770,"y":426}},
+  {"name": "edge 1", "in": {"visible":{"height":128,"width":1055,"x":0.056,"y":1e-06}}, "out": {"height":128,"width":490,"x":545.056,"y":1e-06}},
+  {"name": "edge 2", "in": {"visible":{"height":799,"width":1.000001,"x":-0.1,"y":0.61}}, "out": {"height":329,"width":1.000001,"x":-0.1,"y":450.61}},
+  {"name": "edge 3", "in": {"visible":{"height":0,"width":0,"x":0,"y":0}}, "out": {"height":0,"width":0,"x":0,"y":0}},
+  {"name": "edge 4", "in": {"visible":{"height":0,"width":0,"x":6,"y":490}}, "out": {"height":0,"width":0,"x":6,"y":490}},
+  {"name": "edge 5", "in": {"visible":{"height":20,"width":0,"x":1197,"y":1035}}, "out": {"height":20,"width":0,"x":1197,"y":1035}},
+  {"name": "edge 6", "in": {"visible":{"height":833,"width":0.1,"x":33,"y":833}}, "out": {"height":329,"width":0.1,"x":33,"y":1317}}
+]},
+{"id": "LittleCard.margin", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 20}
+]},
+{"id": "LittleCard.size", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":329,"width":490}}
+]}
+]}

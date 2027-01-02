@@ -1,0 +1,13 @@
+{"format": 1, "source": "LittleProfileChange.swift", "functions": [
+{"id": "LittleProfileChange.address(opened:shown:wentOn:)", "takes": [["opened", "String?"], ["shown", "String"], ["wentOn", "Bool"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"opened":null,"shown":"about:blank-https://github.com/crabrowser/cra/issues/763","wentOn":false}, "out": "about:blank-https://github.com/crabrowser/cra/issues/763"},
+  {"name": "edge 2", "in": {"opened":"about:blank","shown":"about:blank","wentOn":true}, "out": "about:blank"},
+  {"name": "edge 3", "in": {"opened":"about:blank","shown":"0","wentOn":false}, "out": "0"},
+  {"name": "edge 4", "in": {"opened":"http://localhost:3000","shown":"about:blank","wentOn":false}, "out": "http://localhost:3000"},
+  {"name": "edge 5", "in": {"opened":null,"shown":"about:blankabout:blank","wentOn":false}, "out": "about:blankabout:blank"},
+  {"name": "edge 6", "in": {"opened":"about:blank","shown":".javascript:alert(1)","wentOn":true}, "out": ".javascript:alert(1)"},
+  {"name": "from the tests 1", "in": {"opened":null,"shown":"about:blank","wentOn":false}, "out": "about:blank"},
+  {"name": "from the tests 2", "in": {"opened":"https://tracker.example.com/issues/42","shown":"","wentOn":false}, "out": "https://tracker.example.com/issues/42"},
+  {"name": "from the tests 3", "in": {"opened":"","shown":"https://accounts.google.com/v3/signin/identifier?challenge=abc","wentOn":false}, "out": "https://accounts.google.com/v3/signin/identifier?challenge=abc"}
+]}
+]}

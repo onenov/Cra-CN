@@ -24,6 +24,22 @@ struct TabGroupEditsTests {
         }
     }
 
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3251"))
+    func theCopiedToastIsAWholeSentence() {
+        #expect(TabGroupEdits.copiedToast(cards: true) == "Copied Group URL")
+        #expect(TabGroupEdits.copiedToast(cards: false) == "Copied Folder URL")
+        let old = ["Copied %@ URL": "Adresse copiée (%@)", "Folder": "Dossier", "Group": "Groupe"]
+        L10n.using(L10nCatalog(language: "fr", strings: old)) {
+            #expect(TabGroupEdits.copiedToast(cards: true) == "Adresse copiée (Groupe)")
+            #expect(TabGroupEdits.copiedToast(cards: false) == "Adresse copiée (Dossier)")
+        }
+        let whole = old.merging(["Copied Group URL": "Adresse du groupe copiée", "Copied Folder URL": "Adresse du dossier copiée"]) { $1 }
+        L10n.using(L10nCatalog(language: "fr", strings: whole)) {
+            #expect(TabGroupEdits.copiedToast(cards: true) == "Adresse du groupe copiée")
+            #expect(TabGroupEdits.copiedToast(cards: false) == "Adresse du dossier copiée")
+        }
+    }
+
     let space = UUID()
 
     func lookup(_ all: [SidebarItem]) -> (UUID) -> SidebarItem? {
@@ -54,6 +70,7 @@ struct TabGroupEditsTests {
         #expect(TabGroupEdits.shareRow(cards: false) == "Share Folder…")
         #expect(TabGroupEdits.containerName(cards: true) == "Group")
         #expect(TabGroupEdits.containerName(cards: false) == "Folder")
+        #expect(TabGroupEdits.shareKind(cards: true) == .group && TabGroupEdits.shareKind(cards: false) == .folder)
     }
 
     /// New Group with Tab: on cards Settings ▸ Shortcuts and the command bar list it, and its key runs it; with cards off
@@ -650,11 +667,11 @@ struct TabGroupEditsTests {
     /// folder keeps a menu of its own under the swatches.
     @Test func theGroupMenuIsDiasOnCards() {
         let folder: [[TabGroupEdits.MenuRow]] = [[.color, .rename, .changeIcon], [.pin], [.newTabInGroup, .newGroup],
-                                                 [.separateTabs, .duplicate], [.copyAllLinks, .shareGroup, .moveTo], [.remove]]
+                                                 [.separateTabs, .duplicate, .intoSpace], [.copyAllLinks, .shareGroup, .moveTo], [.remove]]
         #expect(TabGroupEdits.menu(.folder) == folder)
         #expect(TabGroupEdits.menu(.linkGroup) == folder)
         #expect(TabGroupEdits.menu(.tidyTabs)
-                == [[.color, .pin], [.newTabInGroup], [.separateTabs, .duplicate], [.copyAllLinks, .shareGroup], [.remove]])
+                == [[.color, .pin], [.newTabInGroup], [.separateTabs, .duplicate, .intoSpace], [.copyAllLinks, .shareGroup], [.remove]])
         #expect(TabGroupEdits.menu(.liveFolder) == [[.color]])
     }
 

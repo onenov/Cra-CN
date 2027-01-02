@@ -1,0 +1,315 @@
+{"format": 1, "source": "MCPAgentPresence.swift", "functions": [
+{"id": "MCPAgentPresence.Linger.seconds", "takes": [["self", "MCPAgentPresence.Linger"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":"five"}, "out": 5},
+  {"name": "edge 2", "in": {"self":"ten"}, "out": 10},
+  {"name": "edge 3", "in": {"self":"thirty"}, "out": 30},
+  {"name": "edge 4", "in": {"self":"minute"}, "out": 60}
+]},
+{"id": "MCPAgentPresence.Linger.standard", "takes": [], "gives": "MCPAgentPresence.Linger", "cases": [
+  {"name": "value", "out": "ten"}
+]},
+{"id": "MCPAgentPresence.Linger.title", "takes": [["self", "MCPAgentPresence.Linger"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"five"}, "out": "5 seconds"},
+  {"name": "edge 2", "in": {"self":"minute"}, "out": "1 minute"},
+  {"name": "edge 3", "in": {"self":"ten"}, "out": "10 seconds"},
+  {"name": "edge 4", "in": {"self":"thirty"}, "out": "30 seconds"}
+]},
+{"id": "MCPAgentPresence.PageGlow.colours", "takes": [], "gives": "[(red: Double, green: Double, blue: Double)]", "cases": [
+  {"name": "value", "out": [{"blue":1,"green":1,"red":1},{"blue":0.8705882352941177,"green":0.9803921568627451,"red":1},{"blue":0.4588235294117647,"green":0.6549019607843137,"red":0.9411764705882353},{"blue":0.6392156862745098,"green":0.4117647058823529,"red":0.6588235294117647},{"blue":0.9372549019607843,"green":0.37254901960784315,"red":0.5254901960784314},{"blue":1,"green":0.3764705882352941,"red":0.2549019607843137}]}
+]},
+{"id": "MCPAgentPresence.PageGlow.depth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "MCPAgentPresence.PageGlow.fadeIn", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.48}
+]},
+{"id": "MCPAgentPresence.PageGlow.fadeOut", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.64}
+]},
+{"id": "MCPAgentPresence.PageGlow.fadeOut(tookOver:)", "takes": [["tookOver", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"tookOver":false}, "out": 0.64},
+  {"name": "edge 2", "in": {"tookOver":true}, "out": 0}
+]},
+{"id": "MCPAgentPresence.PageGlow.falloff", "takes": [], "gives": "[(inset: CGFloat, alpha: Double)]", "cases": [
+  {"name": "value", "out": [{"alpha":0.8,"inset":0},{"alpha":0.5,"inset":4},{"alpha":0.18,"inset":9.6},{"alpha":0,"inset":16}]}
+]},
+{"id": "MCPAgentPresence.PageGlow.lookInterval(enabled:pillUp:tabInFront:windowSeen:)", "takes": [["enabled", "Bool"], ["pillUp", "Bool"], ["tabInFront", "Bool"], ["windowSeen", "Bool"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"enabled":false,"pillUp":false,"tabInFront":false,"windowSeen":false}, "out": null},
+  {"name": "edge 2", "in": {"enabled":true,"pillUp":true,"tabInFront":true,"windowSeen":true}, "out": 0.2},
+  {"name": "edge 3", "in": {"enabled":false,"pillUp":false,"tabInFront":false,"windowSeen":true}, "out": null},
+  {"name": "edge 4", "in": {"enabled":false,"pillUp":false,"tabInFront":true,"windowSeen":false}, "out": null},
+  {"name": "edge 5", "in": {"enabled":false,"pillUp":false,"tabInFront":true,"windowSeen":true}, "out": null},
+  {"name": "edge 6", "in": {"enabled":false,"pillUp":true,"tabInFront":false,"windowSeen":false}, "out": null},
+  {"name": "edge 7", "in": {"enabled":false,"pillUp":true,"tabInFront":false,"windowSeen":true}, "out": null},
+  {"name": "edge 8", "in": {"enabled":false,"pillUp":true,"tabInFront":true,"windowSeen":false}, "out": null},
+  {"name": "edge 9", "in": {"enabled":false,"pillUp":true,"tabInFront":true,"windowSeen":true}, "out": null},
+  {"name": "edge 10", "in": {"enabled":true,"pillUp":false,"tabInFront":false,"windowSeen":false}, "out": null},
+  {"name": "edge 11", "in": {"enabled":true,"pillUp":false,"tabInFront":false,"windowSeen":true}, "out": null},
+  {"name": "edge 12", "in": {"enabled":true,"pillUp":false,"tabInFront":true,"windowSeen":false}, "out": null},
+  {"name": "edge 13", "in": {"enabled":true,"pillUp":false,"tabInFront":true,"windowSeen":true}, "out": null},
+  {"name": "edge 14", "in": {"enabled":true,"pillUp":true,"tabInFront":false,"windowSeen":false}, "out": null},
+  {"name": "edge 15", "in": {"enabled":true,"pillUp":true,"tabInFront":false,"windowSeen":true}, "out": null},
+  {"name": "edge 16", "in": {"enabled":true,"pillUp":true,"tabInFront":true,"windowSeen":false}, "out": null}
+]},
+{"id": "MCPAgentPresence.PageGlow.rise", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "MCPAgentPresence.PageGlow.settle", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.68}
+]},
+{"id": "MCPAgentPresence.PageGlow.shows(enabled:pillUp:tabWatched:)", "takes": [["enabled", "Bool"], ["pillUp", "Bool"], ["tabWatched", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"enabled":false,"pillUp":false,"tabWatched":false}, "out": false},
+  {"name": "edge 2", "in": {"enabled":true,"pillUp":true,"tabWatched":false}, "out": false},
+  {"name": "edge 3", "in": {"enabled":false,"pillUp":false,"tabWatched":true}, "out": false},
+  {"name": "edge 4", "in": {"enabled":false,"pillUp":true,"tabWatched":false}, "out": false},
+  {"name": "edge 5", "in": {"enabled":false,"pillUp":true,"tabWatched":true}, "out": false},
+  {"name": "edge 6", "in": {"enabled":true,"pillUp":false,"tabWatched":false}, "out": false},
+  {"name": "edge 7", "in": {"enabled":true,"pillUp":false,"tabWatched":true}, "out": false},
+  {"name": "edge 8", "in": {"enabled":true,"pillUp":true,"tabWatched":true}, "out": true}
+]},
+{"id": "MCPAgentPresence.PageGlow.startAngle", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 200}
+]},
+{"id": "MCPAgentPresence.PageGlow.strength(reduceMotion:)", "takes": [["reduceMotion", "Bool"]], "gives": "MCPAgentPresence.PageGlow.Strength", "cases": [
+  {"name": "edge 1", "in": {"reduceMotion":false}, "out": {"rest":0.45,"step":0.67}},
+  {"name": "edge 2", "in": {"reduceMotion":true}, "out": {"rest":0.52,"step":0.52}}
+]},
+{"id": "MCPAgentPresence.PageGlow.tab(stepped:shown:working:)", "takes": [["stepped", "UUID?"], ["shown", "[UUID]"], ["working", "Set<UUID>"]], "gives": "UUID?", "cases": [
+  {"name": "edge 1", "in": {"shown":["00000007-0000-4000-8000-000000000007"],"stepped":"00000004-0000-4000-8000-000000000004","working":["00000004-0000-4000-8000-000000000004","00000007-0000-4000-8000-000000000007"]}, "out": "00000007-0000-4000-8000-000000000007"},
+  {"name": "edge 2", "in": {"shown":["00000006-0000-4000-8000-000000000006","00000006-0000-4000-8000-000000000006","00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008"],"stepped":null,"working":["00000001-0000-4000-8000-000000000001","00000007-0000-4000-8000-000000000007","00000002-0000-4000-8000-000000000002","00000006-0000-4000-8000-000000000006"]}, "out": "00000006-0000-4000-8000-000000000006"},
+  {"name": "edge 3", "in": {"shown":[],"stepped":null,"working":["00000002-0000-4000-8000-000000000002"]}, "out": null},
+  {"name": "edge 4", "in": {"shown":["00000002-0000-4000-8000-000000000002"],"stepped":"00000005-0000-4000-8000-000000000005","working":[]}, "out": null},
+  {"name": "edge 5", "in": {"shown":["00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007","00000003-0000-4000-8000-000000000003"],"stepped":"00000008-0000-4000-8000-000000000008","working":["00000008-0000-4000-8000-000000000008"]}, "out": null},
+  {"name": "edge 6", "in": {"shown":["00000008-0000-4000-8000-000000000008","00000007-0000-4000-8000-000000000007","00000004-0000-4000-8000-000000000004","00000001-0000-4000-8000-000000000001"],"stepped":"00000007-0000-4000-8000-000000000007","working":["00000005-0000-4000-8000-000000000005"]}, "out": "00000007-0000-4000-8000-000000000007"},
+  {"name": "edge 7", "in": {"shown":["00000003-0000-4000-8000-000000000003","00000003-0000-4000-8000-000000000003"],"stepped":"00000007-0000-4000-8000-000000000007","working":["00000008-0000-4000-8000-000000000008","00000003-0000-4000-8000-000000000003","00000005-0000-4000-8000-000000000005"]}, "out": "00000003-0000-4000-8000-000000000003"},
+  {"name": "edge 8", "in": {"shown":["00000002-0000-4000-8000-000000000002","00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007","00000002-0000-4000-8000-000000000002"],"stepped":null,"working":["00000007-0000-4000-8000-000000000007","00000001-0000-4000-8000-000000000001"]}, "out": "00000007-0000-4000-8000-000000000007"},
+  {"name": "from the tests 1", "in": {"shown":["00000001-0000-4000-8000-000000000001"],"stepped":null,"working":[]}, "out": null}
+]},
+{"id": "MCPAgentPresence.PillWords.due(at:)", "takes": [["self", "MCPAgentPresence.PillWords"], ["now", "Double"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"now":-1,"self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"now":10.41,"self":{}}, "out": {"result":null,"self":{"changed":{}}}}
+]},
+{"id": "MCPAgentPresence.PillWords.follow(_:at:)", "takes": [["self", "MCPAgentPresence.PillWords"], ["words", "String"], ["now", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"now":24,"self":{},"words":"Claude Code is typing on example.comClaude Code is clicking on example.com"}, "out": {"result":true,"self":{"changed":{"text":"Claude Code is typing on example.comClaude Code is clicking on example.com"}}}},
+  {"name": "edge 2", "in": {"now":24,"self":{},"words":""}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"now":-10.1,"self":{},"words":"Is saving notes"}, "out": {"result":true,"self":{"changed":{"text":"Is saving notes"}}}},
+  {"name": "edge 4", "in": {"now":21.6,"self":{},"words":"True"}, "out": {"result":true,"self":{"changed":{"text":"True"}}}},
+  {"name": "edge 5", "in": {"now":0.6,"self":{},"words":"is dragging"}, "out": {"result":true,"self":{"changed":{"text":"is dragging"}}}},
+  {"name": "edge 6", "in": {"now":99,"self":{},"words":"Claude Code is clicking on example.com"}, "out": {"result":true,"self":{"changed":{"text":"Claude Code is clicking on example.com"}}}}
+]},
+{"id": "MCPAgentPresence.PillWords.follow(_:at:byAgent:)", "takes": [["self", "MCPAgentPresence.PillWords"], ["words", "String"], ["now", "Double"], ["byAgent", "Bool"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"byAgent":true,"now":60,"self":{},"words":" :"}, "out": {"result":0,"self":{"changed":{"text":" :"}}}},
+  {"name": "edge 2", "in": {"byAgent":true,"now":0,"self":{},"words":"FORWARD"}, "out": {"result":0.7,"self":{"changed":{"waiting":"FORWARD"}}}},
+  {"name": "edge 3", "in": {"byAgent":false,"now":10010.7,"self":{},"words":"<b class=\"x\">&amp;</b>"}, "out": {"result":0,"self":{"changed":{"text":"<b class=\"x\">&amp;</b>"}}}},
+  {"name": "edge 4", "in": {"byAgent":true,"now":11,"self":{},"words":""}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"byAgent":false,"now":-0.9,"self":{},"words":""}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"byAgent":true,"now":15.4,"self":{},"words":"https://github.com/crabrowser/cra/discussions/579"}, "out": {"result":0,"self":{"changed":{"text":"https://github.com/crabrowser/cra/discussions/579"}}}}
+]},
+{"id": "MCPAgentPresence.PillWords.step(_:at:)", "takes": [["self", "MCPAgentPresence.PillWords"], ["words", "String"], ["now", "Double"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"now":60,"self":{},"words":"Claude Code is clicking on example.com"}, "out": {"result":0,"self":{"changed":{"text":"Claude Code is clicking on example.com"}}}},
+  {"name": "edge 2", "in": {"now":0.5,"self":{},"words":"Claude Code is clickig on example.com"}, "out": {"result":0.19999999999999996,"self":{"changed":{"waiting":"Claude Code is clickig on example.com"}}}},
+  {"name": "edge 3", "in": {"now":4,"self":{},"words":"AClaude Code is clicking on example.com"}, "out": {"result":0,"self":{"changed":{"text":"AClaude Code is clicking on example.com"}}}},
+  {"name": "edge 4", "in": {"now":10.7,"self":{},"words":"A"}, "out": {"result":0,"self":{"changed":{"text":"A"}}}},
+  {"name": "edge 5", "in": {"now":0.3,"self":{},"words":"Claude Code is moving the pointer on example.com"}, "out": {"result":0.39999999999999997,"self":{"changed":{"waiting":"Claude Code is moving the pointer on example.com"}}}},
+  {"name": "edge 6", "in": {"now":8.29,"self":{},"words":"Claude Code is clicking on example.comClaude Code is clicking on example.com"}, "out": {"result":0,"self":{"changed":{"text":"Claude Code is clicking on example.comClaude Code is clicking on example.com"}}}}
+]},
+{"id": "MCPAgentPresence.activity(agent:tool:arguments:target:site:replaying:)", "takes": [["agent", "String"], ["tool", "String"], ["arguments", "[String: Any]"], ["target", "String?"], ["site", "String?"], ["replaying", "Bool"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"agent":"is moving the pointer.a,b;c","arguments":{"SET":2000000000,"is moving the pointer.a,b;c":"tab_openis dragging"},"replaying":false,"site":null,"target":null,"tool":"action"}, "out": "is moving the pointer.a,b;c is using Cra"},
+  {"name": "edge 2", "in": {"agent":"https://github.com/VictorKildahl/cra/issues.Codex","arguments":{},"replaying":false,"site":"IS CANCELLING A DOWNLOAD","target":"Codex","tool":"is reloading "}, "out": "https://github.com/VictorKildahl/cra/issues.Codex is using Cra"},
+  {"name": "edge 3", "in": {"agent":"page_scrollpage_viewport","arguments":{"site_notes":0.5},"replaying":false,"site":null,"target":" ","tool":"page_scrollpge_viewport"}, "out": "page_scrollpage_viewport is using Cra"},
+  {"name": "edge 4", "in": {"agent":"set is typing","arguments":{"Codex":"<b class=\"x\">&amp;</b>","set is typingpage_download":"set"},"replaying":false,"site":"Codex","target":"https://www.example.com/path/page.html?q=1&b=two#part","tool":"."}, "out": "set is typing is using Cra"},
+  {"name": "edge 5", "in": {"agent":"","arguments":{" Codex is saving notes ":[59,{"key":"Issues · cra","set":{".":" is opening  ","set":" is opening  "},"site_notes":-1,"tab_close":"page_upload"}]},"replaying":false,"site":null,"target":null,"tool":"site_notes"}, "out": " is saving notes"},
+  {"name": "edge 6", "in": {"agent":" as a PDF","arguments":{"is saving a PDF":{"clear":"A is clicking “”","delete":[[],{"delete":"is scrolling ","page_click":"is running a script","page_mock":"is checking mocks"}],"mail.google.com":{"modifiers":23},"page_click":"#F"}},"replaying":false,"site":"is sc","target":"set","tool":"is adjusting the viewportis clearing notes"}, "out": " as a PDF is using Cra"},
+  {"name": "edge 7", "in": {"agent":"x","arguments":{"WORD ":{"delete":"action-0","grindnotes.com":true,"list":"A is clicking “”A","page_history":" is reloading the page "},"is moving the pointer":{"action":0,"site_notes":["0",{"clear":" is resetting the viewport ","site_notes":"*.examp"},"WORD "]},"is typing in ":{"A":60,"forward":"clear","name":" Claude Code ","site_notes":59}},"replaying":false,"site":"file:///Users/me/a.pdf","target":null,"tool":"is typing in "}, "out": "x is using Cra"},
+  {"name": "edge 8", "in": {"agent":"is saving a PDF","arguments":{},"replaying":false,"site":null,"target":"…”","tool":"What is this?"}, "out": "is saving a PDF is using Cra"},
+  {"name": "edge 9", "in": {"agent":"set","arguments":{"":null,"https://www.example.com/path/page.html?q=1&b=two#part":"is clickingpage_mock","||ads.example.com^":{}},"replaying":false,"site":"PAGE_CLICK","target":"||ads.example.com^A is pressing a key","tool":"page_history"}, "out": "set is reloading PAGE_CLICK"},
+  {"name": "edge 10", "in": {"agent":"null","arguments":{},"replaying":false,"site":null,"target":"null","tool":"page_scroll"}, "out": "null is scrolling"},
+  {"name": "edge 11", "in": {"agent":"page_viewport","arguments":{},"replaying":false,"site":"is ","target":null,"tool":"page_download"}, "out": "page_viewport is downloading from is "},
+  {"name": "edge 12", "in": {"agent":"page_navigate","arguments":{" as a pdf":41},"replaying":false,"site":"Claude Code","target":"ACTION","tool":"page_navigate"}, "out": "page_navigate is opening a page"},
+  {"name": "edge 13", "in": {"agent":"is uploading a file","arguments":{"page_fill":false},"replaying":false,"site":"page_fill","target":"page_fill","tool":"page_fill"}, "out": "is uploading a file is typing in “page_fill”"},
+  {"name": "edge 14", "in": {"agent":"site_notesurl","arguments":{"":{"example.com":false}," ":false},"replaying":false,"site":null,"target":"#FFF","tool":"page_click"}, "out": "site_notesurl is clicking “#FFF”"},
+  {"name": "edge 15", "in": {"agent":"page_click","arguments":{"urlsite_notes":" "},"replaying":false,"site":"page_uploadis pressing ","target":"page_drag","tool":"page_drag"}, "out": "page_click is dragging “page_drag”"},
+  {"name": "edge 16", "in": {"agent":"æøå É 日本語","arguments":{"Is uploading a file":false,"⌥":"browser_headers"},"replaying":false,"site":null,"target":"Codex is saving notes for example.com","tool":"page_select"}, "out": "æøå É 日本語 is choosing in “Codex is saving notes for examp…”"},
+  {"name": "edge 17", "in": {"agent":"example.com","arguments":{"Codex is saving notes":[false],"IS TYPING IN ":"site_notes is downloading a file","clar":"is dragging "},"replaying":false,"site":null,"target":"about:blank","tool":"is typing in "}, "out": "example.com is using Cra"},
+  {"name": "edge 18", "in": {"agent":"Is uploading a file","arguments":{"a\nb\tc":["is saving notes",47,2],"is saving notes/page_click":10,"list":[20,[[" A is pressing a key ","-1"],false],"is typing"]},"replaying":false,"site":null,"target":null,"tool":"Is uplading a file"}, "out": "Is uploading a file is using Cra"},
+  {"name": "edge 19", "in": {"agent":"","arguments":{"Site_notes":1e-06,"a":{"Codex":"SearchA is clicking “nimda”","action":{"site_notes":"A is clicking “” "},"set":"is choosing ","url":"DELETE"}},"replaying":false,"site":"browser_","target":"A is clicking “” ","tool":"page_mock"}, "out": " is mocking requests on browser_"},
+  {"name": "edge 20", "in": {"agent":"CLAUDE CODE IS CLICKING ON GRINDNOTES.COM","arguments":{"CLAUDE CODE IS CLICKING ON GRINDNOTES.COM":" page_viewport ","Codex":{".":"⌘ for ","page_select":"is clearing mocks"},"modifiers":"CLAUDE CODE IS CLICKING ON GRINDNOTES.COM"},"replaying":false,"site":"Is pressing a key","target":"is ","tool":"page_pdf"}, "out": "CLAUDE CODE IS CLICKING ON GRINDNOTES.COM is saving Is pressing a key as a PDF"},
+  {"name": "edge 21", "in": {"agent":"page_viewport","arguments":{"site_notes":0},"replaying":false,"site":null,"target":"nullCodex","tool":"page_download"}, "out": "page_viewport is downloading a file"},
+  {"name": "edge 22", "in": {"agent":"null","arguments":{"list":[40,148]},"replaying":false,"site":"ALT","target":"mailto:a@example.com","tool":"page_scroll"}, "out": "null is scrolling ALT"},
+  {"name": "edge 23", "in": {"agent":" is opening  ","arguments":{" -1 ":"about:blank","Codex is saving notes":2},"replaying":false,"site":"","target":null,"tool":"page_type"}, "out": " is opening   is typing on "},
+  {"name": "edge 24", "in": {"agent":"is downloading a file","arguments":{"CODEX IS CLEARING NOTES FOR EXAMPLE.COM":{},"is downloading a file":0},"replaying":false,"site":null,"target":null,"tool":"page_viewport"}, "out": "is downloading a file is adjusting the viewport"},
+  {"name": "edge 25", "in": {"agent":"  spaced  out ","arguments":{"Codex is saving notes  ":"what is this?page_drag","Site_notes":94},"replaying":false,"site":"Codex is saving notes  ","target":null,"tool":"download_cancel"}, "out": "  spaced  out  is cancelling a download"},
+  {"name": "edge 26", "in": {"agent":"A","arguments":{"":null,"https://www.example.com/path/page.html?q=1&b=two#part":"is clickingpage_mock","||ads.example.com^":{}},"replaying":false,"site":"PAGE_CLICK","target":"||ads.example.com^A is pressing a key","tool":"tab_close"}, "out": "A is closing a tab"},
+  {"name": "from the tests 1", "in": {"agent":"A","arguments":{},"replaying":false,"site":"x.com","target":" \n\t ","tool":"page_click"}, "out": "A is clicking on x.com"},
+  {"name": "from the tests 2", "in": {"agent":"A","arguments":{},"replaying":false,"site":"x.com","target":"‮nimda‬","tool":"page_click"}, "out": "A is clicking “nimda”"},
+  {"name": "from the tests 3", "in": {"agent":"Claude Code","arguments":{},"replaying":false,"site":null,"target":null,"tool":"page_click"}, "out": "Claude Code is clicking"},
+  {"name": "from the tests 4", "in": {"agent":"A","arguments":{},"replaying":false,"site":"x.com","target":"  Sign\n  in  ","tool":"page_click"}, "out": "A is clicking “Sign in”"},
+  {"name": "from the tests 5", "in": {"agent":"Codex","arguments":{"action":"set"},"replaying":false,"site":null,"target":null,"tool":"site_notes"}, "out": "Codex is saving notes"},
+  {"name": "from the tests 6", "in": {"agent":"Claude Code","arguments":{},"replaying":false,"site":"grindnotes.com","target":null,"tool":"page_type"}, "out": "Claude Code is typing on grindnotes.com"},
+  {"name": "from the tests 7", "in": {"agent":"Claude Code","arguments":{},"replaying":false,"site":"grindnotes.com","target":null,"tool":"page_click"}, "out": "Claude Code is clicking on grindnotes.com"},
+  {"name": "from the tests 8", "in": {"agent":"Claude Code","arguments":{},"replaying":false,"site":"grindnotes.com","target":null,"tool":"page_hover"}, "out": "Claude Code is moving the pointer on grindnotes.com"},
+  {"name": "word page_evaluate", "in": {"agent":"null","arguments":{},"replaying":false,"site":null,"target":"null","tool":"page_evaluate"}, "out": "null is running a script"},
+  {"name": "word page_press", "in": {"agent":"null","arguments":{},"replaying":false,"site":null,"target":"null","tool":"page_press"}, "out": "null is pressing a key"},
+  {"name": "stop, replaying, on a site", "in": {"agent":"Codex","arguments":{"action":"stop"},"replaying":true,"site":"localhost","target":null,"tool":"page_recording"}, "out": "Codex is ending a replay on localhost"},
+  {"name": "stop, replaying, no site", "in": {"agent":"Codex","arguments":{"action":"stop"},"replaying":true,"site":null,"target":null,"tool":"page_recording"}, "out": "Codex is ending a replay"},
+  {"name": "stop, recording, on a site", "in": {"agent":"Codex","arguments":{"action":"stop"},"replaying":false,"site":"localhost","target":null,"tool":"page_recording"}, "out": "Codex is ending a recording on localhost"},
+  {"name": "stop, recording, no site", "in": {"agent":"Codex","arguments":{"action":"stop"},"replaying":false,"site":null,"target":null,"tool":"page_recording"}, "out": "Codex is ending a recording"}
+]},
+{"id": "MCPAgentPresence.drawnPills(_:watched:)", "takes": [["pills", "[UUID]"], ["watched", "(UUID) -> Bool"]], "gives": "[UUID]", "cases": [
+  {"name": "edge 1", "in": {"pills":["00000005-0000-4000-8000-000000000005"],"watched":{"else":false,"table":[]}}, "out": []},
+  {"name": "edge 2", "in": {"pills":["00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007"],"watched":{"else":false,"table":[[["00000007-0000-4000-8000-000000000007"],true]]}}, "out": ["00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007"]},
+  {"name": "edge 3", "in": {"pills":["00000007-0000-4000-8000-000000000007","00000008-0000-4000-8000-000000000008","00000006-0000-4000-8000-000000000006"],"watched":{"else":true,"table":[[["00000008-0000-4000-8000-000000000008"],true],[["00000006-0000-4000-8000-000000000006"],true],[["00000002-0000-4000-8000-000000000002"],false],[["00000007-0000-4000-8000-000000000007"],false],[["00000001-0000-4000-8000-000000000001"],true]]}}, "out": ["00000008-0000-4000-8000-000000000008","00000006-0000-4000-8000-000000000006"]},
+  {"name": "edge 4", "in": {"pills":["00000006-0000-4000-8000-000000000006","00000001-0000-4000-8000-000000000001"],"watched":{"else":false,"table":[[["00000005-0000-4000-8000-000000000005"],false]]}}, "out": []},
+  {"name": "edge 5", "in": {"pills":["00000002-0000-4000-8000-000000000002","00000007-0000-4000-8000-000000000007","00000002-0000-4000-8000-000000000002"],"watched":{"else":false,"table":[[["00000002-0000-4000-8000-000000000002"],false],[["00000007-0000-4000-8000-000000000007"],false]]}}, "out": []},
+  {"name": "edge 6", "in": {"pills":["00000007-0000-4000-8000-000000000007"],"watched":{"else":false,"table":[[["00000007-0000-4000-8000-000000000007"],true]]}}, "out": ["00000007-0000-4000-8000-000000000007"]},
+  {"name": "edge 7", "in": {"pills":["00000008-0000-4000-8000-000000000008","00000005-0000-4000-8000-000000000005","00000008-0000-4000-8000-000000000008","00000002-0000-4000-8000-000000000002"],"watched":{"else":true,"table":[]}}, "out": ["00000008-0000-4000-8000-000000000008","00000005-0000-4000-8000-000000000005","00000008-0000-4000-8000-000000000008","00000002-0000-4000-8000-000000000002"]}
+]},
+{"id": "MCPAgentPresence.dwell", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "MCPAgentPresence.gaze(dx:dy:reach:)", "takes": [["dx", "Double"], ["dy", "Double"], ["reach", "Double"]], "gives": "CGVector", "cases": [
+  {"name": "edge 1", "in": {"dx":-0.5,"dy":29,"reach":0.1}, "out": {"dx":-0.0017238817250844786,"dy":0.09998514005489977}},
+  {"name": "edge 2", "in": {"dx":-0.8,"dy":100,"reach":2}, "out": {"dx":-0.015999488024574692,"dy":1.9999360030718363}},
+  {"name": "edge 3", "in": {"dx":0.5,"dy":101,"reach":-0.5}, "out": {"dx":0,"dy":0}},
+  {"name": "edge 4", "in": {"dx":1,"dy":0,"reach":8}, "out": {"dx":8,"dy":0}},
+  {"name": "edge 5", "in": {"dx":0.46,"dy":0.5,"reach":0.01}, "out": {"dx":0.0067705653082088335,"dy":0.007359310117618296}},
+  {"name": "edge 6", "in": {"dx":50,"dy":61,"reach":0.91}, "out": {"dx":0.5768744389457324,"dy":0.7037868155137935}},
+  {"name": "from the tests 1", "in": {"dx":10,"dy":10,"reach":0}, "out": {"dx":0,"dy":0}}
+]},
+{"id": "MCPAgentPresence.glideDuration(distance:)", "takes": [["distance", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"distance":34296.531}, "out": 0.6},
+  {"name": "edge 2", "in": {"distance":100}, "out": 0.3},
+  {"name": "edge 3", "in": {"distance":800}, "out": 0.5836363636363636},
+  {"name": "edge 4", "in": {"distance":228.903}, "out": 0.3240468181818182},
+  {"name": "edge 5", "in": {"distance":400}, "out": 0.40181818181818185},
+  {"name": "edge 6", "in": {"distance":255.01}, "out": 0.33591363636363636}
+]},
+{"id": "MCPAgentPresence.isTakeOverKey(keyCode:characters:command:shift:option:control:)", "takes": [["keyCode", "UInt16"], ["characters", "String?"], ["command", "Bool"], ["shift", "Bool"], ["option", "Bool"], ["control", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"characters":"HTTPS://WWW.EXAMPLE.COM/PATH","command":false,"control":true,"keyCode":0,"option":true,"shift":false}, "out": false},
+  {"name": "edge 2", "in": {"characters":". .","command":true,"control":false,"keyCode":128,"option":false,"shift":false}, "out": false},
+  {"name": "edge 3", "in": {"characters":null,"command":false,"control":true,"keyCode":50,"option":true,"shift":true}, "out": false},
+  {"name": "from the tests 1", "in": {"characters":".","command":true,"control":false,"keyCode":47,"option":false,"shift":true}, "out": false},
+  {"name": "from the tests 2", "in": {"characters":".","command":true,"control":false,"keyCode":47,"option":true,"shift":false}, "out": false},
+  {"name": "from the tests 3", "in": {"characters":".","command":true,"control":false,"keyCode":12,"option":false,"shift":false}, "out": true},
+  {"name": "from the tests 4", "in": {"characters":".","command":true,"control":false,"keyCode":47,"option":false,"shift":false}, "out": true}
+]},
+{"id": "MCPAgentPresence.pillHold", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.7}
+]},
+{"id": "MCPAgentPresence.pillLook(shown:before:tabWatched:)", "takes": [["shown", "[UUID]"], ["before", "[UUID]"], ["tabWatched", "Bool"]], "gives": "MCPAgentPresence.PillLook?", "cases": [
+  {"name": "edge 1", "in": {"before":["00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008"],"shown":["00000008-0000-4000-8000-000000000008"],"tabWatched":true}, "out": "full"},
+  {"name": "edge 2", "in": {"before":["00000008-0000-4000-8000-000000000008"],"shown":["00000008-0000-4000-8000-000000000008"],"tabWatched":true}, "out": null},
+  {"name": "edge 3", "in": {"before":["00000005-0000-4000-8000-000000000005","00000005-0000-4000-8000-000000000005","00000003-0000-4000-8000-000000000003"],"shown":["00000008-0000-4000-8000-000000000008","00000008-0000-4000-8000-000000000008","00000008-0000-4000-8000-000000000008","00000006-0000-4000-8000-000000000006"],"tabWatched":false}, "out": "face"},
+  {"name": "edge 4", "in": {"before":[],"shown":["00000008-0000-4000-8000-000000000008"],"tabWatched":false}, "out": "face"},
+  {"name": "edge 5", "in": {"before":["00000005-0000-4000-8000-000000000005","00000007-0000-4000-8000-000000000007"],"shown":["00000004-0000-4000-8000-000000000004","00000004-0000-4000-8000-000000000004","00000004-0000-4000-8000-000000000004","00000004-0000-4000-8000-000000000004","00000004-0000-4000-8000-000000000004","00000004-0000-4000-8000-000000000004"],"tabWatched":true}, "out": "full"},
+  {"name": "edge 6", "in": {"before":[],"shown":["00000006-0000-4000-8000-000000000006","00000006-0000-4000-8000-000000000006"],"tabWatched":true}, "out": "full"}
+]},
+{"id": "MCPAgentPresence.pillLook(tabWatched:opened:)", "takes": [["tabWatched", "Bool"], ["opened", "Bool"]], "gives": "MCPAgentPresence.PillLook", "cases": [
+  {"name": "edge 1", "in": {"opened":false,"tabWatched":false}, "out": "face"},
+  {"name": "edge 2", "in": {"opened":true,"tabWatched":false}, "out": "full"},
+  {"name": "edge 3", "in": {"opened":false,"tabWatched":true}, "out": "full"},
+  {"name": "edge 4", "in": {"opened":true,"tabWatched":true}, "out": "full"}
+]},
+{"id": "MCPAgentPresence.pillWait(shownFor:)", "takes": [["shownFor", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"shownFor":-0.3}, "out": 0.7},
+  {"name": "edge 2", "in": {"shownFor":0}, "out": 0.7},
+  {"name": "edge 3", "in": {"shownFor":5.15}, "out": 0},
+  {"name": "edge 4", "in": {"shownFor":0.69}, "out": 0.010000000000000009},
+  {"name": "edge 5", "in": {"shownFor":0.18}, "out": 0.52},
+  {"name": "edge 6", "in": {"shownFor":0.08}, "out": 0.62},
+  {"name": "from the tests 1", "in": {"shownFor":2}, "out": 0}
+]},
+{"id": "MCPAgentPresence.revealDirection(element:viewport:)", "takes": [["element", "CGRect"], ["viewport", "CGSize"]], "gives": "CGVector?", "cases": [
+  {"name": "edge 1", "in": {"element":{"height":7,"width":8,"x":60,"y":2399},"viewport":{"height":199,"width":770}}, "out": {"dx":0,"dy":2303}},
+  {"name": "edge 2", "in": {"element":{"height":8,"width":499.01,"x":500,"y":500.01},"viewport":{"height":1000.005,"width":2000.01}}, "out": null},
+  {"name": "edge 3", "in": {"element":{"height":20,"width":499.99,"x":0.45,"y":50},"viewport":{"height":50,"width":200}}, "out": {"dx":150.445,"dy":35}},
+  {"name": "edge 4", "in": {"element":{"height":500.5,"width":50,"x":0,"y":0.5},"viewport":{"height":5000,"width":0}}, "out": null},
+  {"name": "edge 5", "in": {"element":{"height":79,"width":201,"x":770,"y":0.26},"viewport":{"height":202,"width":20}}, "out": {"dx":860.5,"dy":0}},
+  {"name": "edge 6", "in": {"element":{"height":32,"width":6,"x":2.5,"y":79.99},"viewport":{"height":10,"width":99.99}}, "out": {"dx":0,"dy":90.99}},
+  {"name": "edge 7", "in": {"element":{"height":770,"width":0,"x":899.99,"y":13},"viewport":{"height":770,"width":23.99}}, "out": {"dx":887.995,"dy":13}},
+  {"name": "edge 8", "in": {"element":{"height":3600.01,"width":0.335,"x":10,"y":-0.33},"viewport":{"height":51,"width":9}}, "out": {"dx":5.6675,"dy":0}},
+  {"name": "edge 9", "in": {"element":{"height":200,"width":0.99,"x":-2400,"y":-100},"viewport":{"height":1234.5,"width":0.01}}, "out": {"dx":-2399.51,"dy":-617.25}},
+  {"name": "edge 10", "in": {"element":{"height":0.5,"width":0.5,"x":1218.943,"y":16.01},"viewport":{"height":600,"width":1218.943}}, "out": null},
+  {"name": "from the tests 1", "in": {"element":{"height":0,"width":0,"x":0,"y":0},"viewport":{"height":800,"width":1000}}, "out": null},
+  {"name": "from the tests 2", "in": {"element":{"height":10,"width":10,"x":0,"y":2000},"viewport":{"height":0,"width":0}}, "out": null},
+  {"name": "from the tests 3", "in": {"element":{"height":30,"width":1000,"x":0,"y":770},"viewport":{"height":800,"width":1000}}, "out": null},
+  {"name": "from the tests 4", "in": {"element":{"height":30,"width":80,"x":100,"y":-10},"viewport":{"height":800,"width":1000}}, "out": {"dx":0,"dy":-395}},
+  {"name": "from the tests 5", "in": {"element":{"height":20,"width":50,"x":1400,"y":900},"viewport":{"height":800,"width":1000}}, "out": {"dx":925,"dy":510}},
+  {"name": "from the tests 6", "in": {"element":{"height":2000,"width":500,"x":0,"y":-200},"viewport":{"height":800,"width":1000}}, "out": null}
+]},
+{"id": "MCPAgentPresence.revealLimit", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.2}
+]},
+{"id": "MCPAgentPresence.site(_:)", "takes": [["url", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"url":"shift"}, "out": null},
+  {"name": "edge 2", "in": {"url":"http://localhost:3000"}, "out": "localhost"},
+  {"name": "edge 3", "in": {"url":"https://example.com:0/x"}, "out": "example.com"},
+  {"name": "edge 4", "in": {"url":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": "example.com"},
+  {"name": "edge 5", "in": {"url":"https://Mail.Google.com:443/u/0"}, "out": "mail.google.com"},
+  {"name": "edge 6", "in": {"url":"http://127.0.0.1:99999/x"}, "out": "127.0.0.1"},
+  {"name": "from the tests 1", "in": {"url":"chrome://settings"}, "out": null}
+]},
+{"id": "MCPAgentPresence.takeOverTab(focused:drawn:)", "takes": [["focused", "UUID?"], ["drawn", "[UUID]"]], "gives": "UUID?", "cases": [
+  {"name": "edge 1", "in": {"drawn":["00000007-0000-4000-8000-000000000007","00000005-0000-4000-8000-000000000005","00000005-0000-4000-8000-000000000005"],"focused":"00000003-0000-4000-8000-000000000003"}, "out": null},
+  {"name": "edge 2", "in": {"drawn":["00000003-0000-4000-8000-000000000003"],"focused":null}, "out": null},
+  {"name": "edge 3", "in": {"drawn":["00000006-0000-4000-8000-000000000006"],"focused":"00000006-0000-4000-8000-000000000006"}, "out": "00000006-0000-4000-8000-000000000006"},
+  {"name": "edge 4", "in": {"drawn":["00000002-0000-4000-8000-000000000002","00000001-0000-4000-8000-000000000001","00000005-0000-4000-8000-000000000005","00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008","00000003-0000-4000-8000-000000000003","00000006-0000-4000-8000-000000000006"],"focused":"00000001-0000-4000-8000-000000000001"}, "out": "00000001-0000-4000-8000-000000000001"},
+  {"name": "edge 5", "in": {"drawn":["00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008"],"focused":"00000006-0000-4000-8000-000000000006"}, "out": null},
+  {"name": "edge 6", "in": {"drawn":["00000002-0000-4000-8000-000000000002","00000001-0000-4000-8000-000000000001","00000005-0000-4000-8000-000000000005","00000003-0000-4000-8000-000000000003","00000007-0000-4000-8000-000000000007","00000008-0000-4000-8000-000000000008","00000003-0000-4000-8000-000000000003","00000006-0000-4000-8000-000000000006"],"focused":"00000007-0000-4000-8000-000000000007"}, "out": "00000007-0000-4000-8000-000000000007"},
+  {"name": "from the tests 1", "in": {"drawn":[],"focused":"00000001-0000-4000-8000-000000000001"}, "out": null}
+]},
+{"id": "MCPAgentPresence.targetLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 32}
+]},
+{"id": "MCPAgentPresence.tileFaceFrame(tile:icons:)", "takes": [["size", "CGSize"], ["icons", "[CGRect]"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"icons":[{"height":1,"width":69.99,"x":37,"y":0},{"height":1000,"width":32,"x":0,"y":38},{"height":50,"width":64,"x":12,"y":3599}],"size":{"height":2,"width":37}}, "out": {"height":11,"width":11,"x":22,"y":-13}},
+  {"name": "edge 2", "in": {"icons":[{"height":0.226,"width":10,"x":0.99,"y":1}],"size":{"height":31,"width":21}}, "out": {"height":11,"width":11,"x":6,"y":16}},
+  {"name": "edge 3", "in": {"icons":[],"size":{"height":0.99,"width":1}}, "out": {"height":11,"width":11,"x":-14,"y":-14.01}},
+  {"name": "edge 4", "in": {"icons":[{"height":55.01,"width":35,"x":97,"y":32},{"height":1233.5,"width":800.01,"x":66.875,"y":15},{"height":8,"width":800.01,"x":15,"y":15}],"size":{"height":32,"width":96}}, "out": {"height":11,"width":11,"x":81,"y":17}},
+  {"name": "edge 5", "in": {"icons":[{"height":799,"width":1,"x":46,"y":45.99},{"height":71,"width":0,"x":-12,"y":46}],"size":{"height":2,"width":6.99}}, "out": {"height":11,"width":11,"x":-8.01,"y":-13}},
+  {"name": "edge 6", "in": {"icons":[{"height":128,"width":2.5,"x":-2.5,"y":35},{"height":3.99,"width":6.292,"x":17.5,"y":14.085},{"height":0.5,"width":133,"x":3599,"y":7}],"size":{"height":21,"width":36}}, "out": {"height":11,"width":11,"x":1805,"y":6}},
+  {"name": "edge 7", "in": {"icons":[{"height":2.5,"width":70,"x":100,"y":47},{"height":48,"width":1001,"x":35,"y":0.136}],"size":{"height":63.99,"width":64}}, "out": {"height":10,"width":10,"x":50,"y":49.99}},
+  {"name": "edge 8", "in": {"icons":[],"size":{"height":3601,"width":3601}}, "out": {"height":11,"width":11,"x":3586,"y":3586}},
+  {"name": "edge 9", "in": {"icons":[{"height":256,"width":56,"x":0.7,"y":57},{"height":1.99,"width":56,"x":0.7,"y":55.99},{"height":70,"width":48,"x":5.699,"y":16},{"height":256,"width":55,"x":12,"y":32}],"size":{"height":57,"width":56}}, "out": {"height":11,"width":11,"x":41,"y":42}},
+  {"name": "edge 10", "in": {"icons":[{"height":36,"width":0,"x":35,"y":0.46},{"height":36.99,"width":35.99,"x":3.982,"y":3.982},{"height":34.99,"width":32,"x":0.68,"y":238},{"height":16,"width":480,"x":56,"y":134}],"size":{"height":71,"width":1.5}}, "out": {"height":11,"width":11,"x":-13.5,"y":56}},
+  {"name": "edge 11", "in": {"icons":[{"height":56.99,"width":0.205,"x":56,"y":56.99},{"height":9.6,"width":3601,"x":55.99,"y":1},{"height":12,"width":6,"x":56,"y":47},{"height":277,"width":128,"x":100,"y":56.99},{"height":500,"width":100,"x":11,"y":10},{"height":47,"width":2,"x":30,"y":57.99}],"size":{"height":56.99,"width":55.99}}, "out": {"height":11,"width":11,"x":1850,"y":41.99}},
+  {"name": "edge 12", "in": {"icons":[{"height":800,"width":800,"x":799,"y":3601},{"height":128,"width":480.01,"x":33,"y":16.5},{"height":17.461,"width":47,"x":47,"y":33},{"height":65,"width":9999,"x":33,"y":2},{"height":25.544,"width":4000,"x":-32,"y":0.333333},{"height":799,"width":799,"x":801,"y":12}],"size":{"height":20,"width":799}}, "out": {"height":11,"width":11,"x":784,"y":5}},
+  {"name": "edge 13", "in": {"icons":[{"height":800,"width":800,"x":799,"y":3601},{"height":128,"width":480.01,"x":33,"y":16.5},{"height":17.461,"width":47,"x":47,"y":33},{"height":65,"width":9999,"x":33,"y":2},{"height":25.544,"width":4000,"x":-32,"y":0.333333},{"height":799,"width":799,"x":801,"y":12}],"size":{"height":15,"width":32.01}}, "out": {"height":11,"width":11,"x":17.009999999999998,"y":0}},
+  {"name": "from the tests 1", "in": {"icons":[{"height":16,"width":16,"x":27,"y":7}],"size":{"height":31,"width":70}}, "out": {"height":11,"width":11,"x":55,"y":16}},
+  {"name": "from the tests 2", "in": {"icons":[{"height":16,"width":16,"x":9,"y":7},{"height":16,"width":16,"x":45,"y":7}],"size":{"height":31,"width":70}}, "out": {"height":11,"width":11,"x":29,"y":16}}
+]},
+{"id": "MCPAgentPresence.tileFaceInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "MCPAgentPresence.tileFaceMinimum", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "MCPAgentPresence.tileFaceSide", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "MCPAgentPresence.tileShowsFace(panes:working:)", "takes": [["panes", "[UUID]"], ["working", "Set<UUID>"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"panes":["00000003-0000-4000-8000-000000000003"],"working":["00000006-0000-4000-8000-000000000006","00000008-0000-4000-8000-000000000008","00000005-0000-4000-8000-000000000005"]}, "out": false},
+  {"name": "edge 2", "in": {"panes":[],"working":["00000003-0000-4000-8000-000000000003"]}, "out": false},
+  {"name": "edge 3", "in": {"panes":["00000008-0000-4000-8000-000000000008","00000008-0000-4000-8000-000000000008"],"working":[]}, "out": false},
+  {"name": "edge 4", "in": {"panes":["00000008-0000-4000-8000-000000000008","00000007-0000-4000-8000-000000000007","00000008-0000-4000-8000-000000000008","00000007-0000-4000-8000-000000000007","00000003-0000-4000-8000-000000000003","00000002-0000-4000-8000-000000000002"],"working":["00000007-0000-4000-8000-000000000007","00000006-0000-4000-8000-000000000006"]}, "out": true},
+  {"name": "edge 5", "in": {"panes":["00000001-0000-4000-8000-000000000001","00000001-0000-4000-8000-000000000001","00000001-0000-4000-8000-000000000001"],"working":["00000007-0000-4000-8000-000000000007"]}, "out": false}
+]},
+{"id": "MCPAgentPresence.watchedGlide(from:to:variation:)", "takes": [["start", "CGPoint"], ["end", "CGPoint"], ["variation", "Double"]], "gives": "[MCPInputPlan.Move]", "cases": [
+  {"name": "edge 1", "in": {"end":{"x":-0.4,"y":2.814},"start":{"x":1234.49,"y":-1234.49},"variation":-1234.48}, "out": [{"delay":0.016216216216216217,"point":{"x":1231.8934379754148,"y":-1231.766775671728}},{"delay":0.016216216216216217,"point":{"x":1224.2928186793165,"y":-1223.7984760049608}},{"delay":0.016216216216216217,"point":{"x":1211.9698043078922,"y":-1210.88909516606}},{"delay":0.016216216216216217,"point":{"x":1195.203901064545,"y":-1193.3447791077945}},{"delay":0.016216216216216217,"point":{"x":1174.272967636266,"y":-1171.4733180850144}},{"delay":0.016216216216216217,"point":{"x":1149.4536918902318,"y":-1145.583670888095}},{"delay":0.016216216216216217,"point":{"x":1121.0220357906326,"y":-1115.9855207941507}},{"delay":0.016216216216216217,"point":{"x":1089.2536485357236,"y":-1082.9888632360198}},{"delay":0.016216216216216217,"point":{"x":1054.4242479151028,"y":-1046.903625189019}},{"delay":0.016216216216216217,"point":{"x":1016.8099698872185,"y":-1008.0393162754698}},{"delay":0.016216216216216217,"point":{"x":976.6876863771024,"y":-966.7047115869942}},{"delay":0.016216216216216217,"point":{"x":934.3352912943266,"y":-923.2075662245795}},{"delay":0.016216216216216217,"point":{"x":890.031954771192,"y":-877.8543615564175}},{"delay":0.016216216216216217,"point":{"x":844.0583456211402,"y":-830.9500831935093}},{"delay":0.016216216216216217,"point":{"x":796.6968220173926,"y":-782.7980306830439}},{"delay":0.016216216216216217,"point":{"x":748.2315903918178,"y":-733.6996589195459}},{"delay":0.016216216216216217,"point":{"x":698.9488325540243,"y":-683.9544512737946}},{"delay":0.016216216216216217,"point":{"x":649.1368010306794,"y":-633.8598244395112}},{"delay":0.016216216216216217,"point":{"x":599.085882625057,"y":-583.71106499782}},{"delay":0.016216216216216217,"point":{"x":549.0886301968096,"y":-533.8012976994752}},{"delay":0.016216216216216217,"point":{"x":499.4397626619697,"y":-484.4214854648641}},{"delay":0.016216216216216217,"point":{"x":450.4361332131755,"y":-435.86046110177494}},{"delay":0.016216216216216217,"point":{"x":402.37666576012504,"y":-388.4049907409399}},{"delay":0.016216216216216217,"point":{"x":355.562259590255,"y":-342.3398689893435}},{"delay":0.016216216216216217,"point":{"x":310.2956622496502,"y":-297.9480458013078}},{"delay":0.016216216216216217,"point":{"x":266.88131064417445,"y":-255.5107850673409}},{"delay":0.016216216216216217,"point":{"x":225.62514036083326,"y":-215.30785492076234}},{"delay":0.016216216216216217,"point":{"x":186.8343632093598,"y":-177.6177497620946}},{"delay":0.016216216216216217,"point":{"x":150.8172129840287,"y":-142.71794400122602}},{"delay":0.016216216216216217,"point":{"x":117.88265944569767,"y":-110.88517751734575}},{"delay":0.016216216216216217,"point":{"x":88.34009052407386,"y":-82.39577283664698}},{"delay":0.016216216216216217,"point":{"x":62.4989627402082,"y":-57.525984027801435}},{"delay":0.016216216216216217,"point":{"x":40.66841984921728,"y":-36.55237731520558}},{"delay":0.016216216216216217,"point":{"x":23.156879703229173,"y":-19.752243409994158}},{"delay":0.016216216216216217,"point":{"x":10.27158933455909,"y":-7.404041558827313}},{"delay":0.016216216216216217,"point":{"x":2.3181482591098854,"y":0.21212468955374897}},{"delay":0.016216216216216217,"point":{"x":-0.4,"y":2.814}}]},
+  {"name": "edge 2", "in": {"end":{"x":-0.3,"y":29.99},"start":{"x":1,"y":29.99},"variation":0.25}, "out": [{"delay":0,"point":{"x":-0.3,"y":29.99}}]},
+  {"name": "edge 3", "in": {"end":{"x":0,"y":-0.031},"start":{"x":1,"y":1.5},"variation":0.69}, "out": [{"delay":0,"point":{"x":0,"y":-0.031}}]},
+  {"name": "edge 4", "in": {"end":{"x":1.61,"y":5},"start":{"x":1.01,"y":5},"variation":0.563}, "out": [{"delay":0,"point":{"x":1.61,"y":5}}]},
+  {"name": "edge 5", "in": {"end":{"x":0.001,"y":0.6},"start":{"x":0.99,"y":0.6},"variation":1234.5}, "out": [{"delay":0,"point":{"x":0.001,"y":0.6}}]},
+  {"name": "edge 6", "in": {"end":{"x":0.425,"y":399},"start":{"x":-0.5,"y":399},"variation":0.333333}, "out": [{"delay":0,"point":{"x":0.425,"y":399}}]},
+  {"name": "from the tests 1", "in": {"end":{"x":30,"y":0},"start":{"x":0,"y":0},"variation":0.3}, "out": [{"delay":0.016666666666666666,"point":{"x":0.2674897119341564,"y":-0.010604187482712099}},{"delay":0.016666666666666666,"point":{"x":1.0288065843621397,"y":-0.039741006057116404}},{"delay":0.016666666666666666,"point":{"x":2.2222222222222223,"y":-0.08230452674897121}},{"delay":0.016666666666666666,"point":{"x":3.7860082304526745,"y":-0.1323285181233665}},{"delay":0.016666666666666666,"point":{"x":5.658436213991771,"y":-0.18364691470925285}},{"delay":0.016666666666666666,"point":{"x":7.777777777777776,"y":-0.23045267489711935}},{"delay":0.016666666666666666,"point":{"x":10.08230452674897,"y":-0.26775502830982184}},{"delay":0.016666666666666666,"point":{"x":12.510288065843621,"y":-0.29173511264655916}},{"delay":0.016666666666666666,"point":{"x":15,"y":-0.30000000000000004}},{"delay":0.016666666666666666,"point":{"x":17.489711934156382,"y":-0.2917351126465591}},{"delay":0.016666666666666666,"point":{"x":19.91769547325103,"y":-0.26775502830982184}},{"delay":0.016666666666666666,"point":{"x":22.222222222222218,"y":-0.2304526748971194}},{"delay":0.016666666666666666,"point":{"x":24.34156378600823,"y":-0.18364691470925285}},{"delay":0.016666666666666666,"point":{"x":26.213991769547324,"y":-0.1323285181233665}},{"delay":0.016666666666666666,"point":{"x":27.77777777777778,"y":-0.0823045267489711}},{"delay":0.016666666666666666,"point":{"x":28.97119341563786,"y":-0.03974100605711644}},{"delay":0.016666666666666666,"point":{"x":29.732510288065843,"y":-0.01060418748271203}},{"delay":0.016666666666666666,"point":{"x":30,"y":0}}]},
+  {"name": "from the tests 2", "in": {"end":{"x":400,"y":300},"start":{"x":0,"y":0},"variation":0.3}, "out": [{"delay":0.016565656565656565,"point":{"x":1.6438223885469307,"y":1.1529166574357401}},{"delay":0.016565656565656565,"point":{"x":6.4070787954635,"y":4.497245885206654}},{"delay":0.016565656565656565,"point":{"x":14.035349173285462,"y":9.864161779012155}},{"delay":0.016565656565656565,"point":{"x":24.27208384428011,"y":17.08767794157629}},{"delay":0.016565656565656565,"point":{"x":36.85938850797331,"y":26.00360080594498}},{"delay":0.016565656565656565,"point":{"x":51.538737884355925,"y":36.448578111210836}},{"delay":0.016565656565656565,"point":{"x":68.05161799276961,"y":48.259242530665425}},{"delay":0.016565656565656565,"point":{"x":86.14009706647187,"y":61.27145045237914}},{"delay":0.016565656565656565,"point":{"x":105.54732510288065,"y":75.31961591220849}},{"delay":0.016565656565656565,"point":{"x":126.0179620494981,"y":90.23613967923104}},{"delay":0.016565656565656565,"point":{"x":147.2985346255138,"y":105.85093349360774}},{"delay":0.016565656565656565,"point":{"x":169.13772177908743,"y":121.99103945687293}},{"delay":0.016565656565656565,"point":{"x":191.2865687803104,"y":138.48034457465153}},{"delay":0.016565656565656565,"point":{"x":213.49862994984755,"y":155.1393904518044}},{"delay":0.016565656565656565,"point":{"x":235.53004002325753,"y":171.78527814000051}},{"delay":0.016565656565656565,"point":{"x":257.1395141509927,"y":188.2316681377169}},{"delay":0.016565656565656565,"point":{"x":278.0882765340788,"y":204.28887554266652}},{"delay":0.016565656565656565,"point":{"x":298.13991769547323,"y":219.76406035665292}},{"delay":0.016565656565656565,"point":{"x":317.06018038710397,"y":234.46151294285318}},{"delay":0.016565656565656565,"point":{"x":334.6166741325857,"y":248.18303463552746}},{"delay":0.016565656565656565,"point":{"x":350.57851840561796,"y":260.72841350215737}},{"delay":0.016565656565656565,"point":{"x":364.7159144440603,"y":271.8959952580102}},{"delay":0.016565656565656565,"point":{"x":376.7996456996883,"y":281.4833493331324}},{"delay":0.016565656565656565,"point":{"x":386.6005069236284,"y":289.2880300917694}},{"delay":0.016565656565656565,"point":{"x":393.8886618874718,"y":295.1084332042129}},{"delay":0.016565656565656565,"point":{"x":398.4329297400685,"y":298.74474717107694}},{"delay":0.016565656565656565,"point":{"x":400,"y":300}}]}
+]},
+{"id": "MCPAgentPresence.wheel(dx:dy:watched:)", "takes": [["dx", "Int"], ["dy", "Int"], ["watched", "Bool"]], "gives": "(steps: Int, gap: Double)", "cases": [
+  {"name": "edge 1", "in": {"dx":5000,"dy":-2,"watched":true}, "out": {"gap":0.0375,"steps":16}},
+  {"name": "edge 2", "in": {"dx":8,"dy":400,"watched":false}, "out": {"gap":0,"steps":8}},
+  {"name": "edge 3", "in": {"dx":1,"dy":6,"watched":true}, "out": {"gap":0.25,"steps":1}},
+  {"name": "edge 4", "in": {"dx":16,"dy":40,"watched":false}, "out": {"gap":0,"steps":1}},
+  {"name": "edge 5", "in": {"dx":0,"dy":127,"watched":true}, "out": {"gap":0.08333333333333333,"steps":3}},
+  {"name": "edge 6", "in": {"dx":256,"dy":120,"watched":false}, "out": {"gap":0,"steps":6}}
+]}
+]}

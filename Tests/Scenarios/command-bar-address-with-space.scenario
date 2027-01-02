@@ -1,0 +1,18 @@
+# promise: #3091
+# A full address with a space in its query ("https://…?search=hello world"), pasted in ⌘T, was searched instead of
+# opened. The rule is TypedURLTests; this is the bar: its row, Return, and the page that loads.
+budget rss=900 stalls50=40
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "searchSuggestions": false, "searchEngine": "duckduckgo"}
+pace 0.5
+
+cra://open?url=${PAGE}?n=start
+expect-log loaded 127\.0\.0\.1
+cra://commandbar?query=${PAGE}?n=hello%20world
+until-log cra://debug?commandBarRows=space Cra command bar rows space: open=1 mode=newTab selected=0 other:http://127\.0\.0\.1:\d+/\S*\?n=hello%20world
+cra://debug?commandBarReturn=space
+expect-log command bar return space: pressed
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"'page:'+location.search"} Cra cdp Runtime.evaluate .*"value":"page:\?n=hello%20world"
+
+# Words after a bare host are still searched.
+cra://commandbar?query=https://example.com%20is%20down
+until-log cra://debug?commandBarRows=words Cra command bar rows words: open=1 mode=newTab selected=0 other:https://duckduckgo\.com/\S*

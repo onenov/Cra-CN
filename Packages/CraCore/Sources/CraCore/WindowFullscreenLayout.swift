@@ -11,6 +11,11 @@ public struct WindowFullscreenLayout: Equatable, Sendable {
 
     public private(set) var fullscreen = false
 
+    /// Whether the sidebar's header lays out before AppKit's call returns. macOS animates a window out of full screen from a
+    /// picture it takes right after windowWillExitFullScreen, so a toggle that moved a turn of the run loop later stood under
+    /// the traffic lights until the window had landed (#3111). Not on the way in: that picture still has the lights.
+    public static func laysOutAtOnce(_ event: Event) -> Bool { event == .willExit }
+
     public init() {}
 
     /// `styleMaskFullscreen`: whether the window's style mask holds `.fullScreen` as the call comes. AppKit changes it

@@ -81,4 +81,21 @@ struct CommandBarShortcutTests {
         #expect(!CommandBarShortcut.newTabClosesBar(openMode: .newTab, overPage: false))
         #expect(!CommandBarShortcut.newTabClosesBar(openMode: .editURL, overPage: false))
     }
+
+    /// ⌘L with ⌘L's bar open closes it, as a second ⌘T closes ⌘T's (#3242). With no page to edit, ⌘L's bar is a new
+    /// tab's, and the second press closes that one too.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3242"))
+    func aSecondCommandLClosesTheBar() {
+        #expect(CommandBarShortcut.editURLClosesBar(openMode: .editURL, opens: .editURL, overPage: true))
+        #expect(CommandBarShortcut.editURLClosesBar(openMode: .newTab, opens: .newTab, overPage: true))
+    }
+
+    /// Otherwise ⌘L opens its bar: with none open, over ⌘T's, and where the bar isn't the one over the page.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3242"))
+    func commandLOtherwiseOpensTheBar() {
+        #expect(!CommandBarShortcut.editURLClosesBar(openMode: nil, opens: .editURL, overPage: true))
+        #expect(!CommandBarShortcut.editURLClosesBar(openMode: .newTab, opens: .editURL, overPage: true))
+        #expect(!CommandBarShortcut.editURLClosesBar(openMode: .editURL, opens: .editURL, overPage: false))
+        #expect(!CommandBarShortcut.editURLClosesBar(openMode: .newTab, opens: .newTab, overPage: false))
+    }
 }

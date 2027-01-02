@@ -1,0 +1,19 @@
+{"format": 1, "source": "ConnectionSecurity.swift", "functions": [
+{"id": "ConnectionSecurity.isSecure(url:status:)", "takes": [["url", "String"], ["status", "ConnectionSecurity.Status?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"status":{"certStatus":16,"contentStatus":1,"secureConnection":true},"url":"https://github.com/crabrowser/cra/issues/90"}, "out": false},
+  {"name": "edge 2", "in": {"status":null,"url":"http://app.localhost/https://github.com/crabrowser/cra/issues/90"}, "out": true},
+  {"name": "edge 3", "in": {"status":null,"url":"http://127.0.0.1:8080/a"}, "out": true},
+  {"name": "edge 4", "in": {"status":null,"url":"  spaced  out "}, "out": false},
+  {"name": "edge 5", "in": {"status":{"certStatus":3600,"contentStatus":4,"secureConnection":false},"url":"http://192.168.1.10/"}, "out": false},
+  {"name": "edge 6", "in": {"status":null,"url":"chrome://"}, "out": true},
+  {"name": "edge 7", "in": {"status":null,"url":"http://[::1]/"}, "out": true},
+  {"name": "from the tests 1", "in": {"status":null,"url":"http://example.com/"}, "out": false},
+  {"name": "from the tests 2", "in": {"status":null,"url":"https://example.com/"}, "out": true},
+  {"name": "from the tests 3", "in": {"status":null,"url":"http://localhost:3000/"}, "out": true},
+  {"name": "from the tests 4", "in": {"status":null,"url":"chrome-extension://abc/options.html"}, "out": true},
+  {"name": "from the tests 5", "in": {"status":{"certStatus":0,"contentStatus":0,"secureConnection":false},"url":"http://[::1]/"}, "out": true},
+  {"name": "from the tests 6", "in": {"status":{"certStatus":0,"contentStatus":0,"secureConnection":false},"url":"file:///tmp/a.html"}, "out": false},
+  {"name": "from the tests 7", "in": {"status":{"certStatus":0,"contentStatus":0,"secureConnection":false},"url":"chrome://extensions"}, "out": true},
+  {"name": "from the tests 8", "in": {"status":{"certStatus":0,"contentStatus":0,"secureConnection":true},"url":"https://example.com/"}, "out": true}
+]}
+]}

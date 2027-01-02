@@ -1,0 +1,81 @@
+{"format": 1, "source": "SearchSuggestionsNotice.swift", "functions": [
+{"id": "CommandBarTones.noticeButtonFill", "takes": [["self", "CommandBarTones"]], "gives": "RGB", "cases": [
+  {"name": "edge 1", "in": {"self":{"badge":{"b":0.01823529786465048,"g":0.01823528657380435,"r":0.07176470901716278},"fieldSelection":{"b":0.4588388387488337,"g":0.4595596683032094,"r":0.4931017365730928},"selection":{"alpha":0.86,"rgb":{"b":0.2929035592323864,"g":0.2929034986416744,"r":0.580161493177757}}}}, "out": {"b":0.19404472549853238,"g":0.19404470480304759,"r":0.29216111993278104}},
+  {"name": "edge 2", "in": {"self":{"badge":{"b":174,"g":4.01,"r":6},"fieldSelection":null,"selection":{"alpha":1234.5,"rgb":{"b":0.2929035592323864,"g":1,"r":0.580161493177757}}}}, "out": {"b":0.19404472549853238,"g":0.435562,"r":0.29216111993278104}},
+  {"name": "edge 3", "in": {"self":{"badge":{"b":174,"g":4.01,"r":6},"fieldSelection":null,"selection":{"alpha":7,"rgb":{"b":1,"g":1,"r":1}}}}, "out": {"b":0.435562,"g":0.435562,"r":0.435562}},
+  {"name": "edge 4", "in": {"self":{"badge":{"b":45,"g":4,"r":46},"fieldSelection":{"b":0.4564276914517967,"g":0.47417322260351186,"r":0.4450603805716713},"selection":{"alpha":1,"rgb":{"b":4,"g":4,"r":4}}}}, "out": {"b":1.460248,"g":1.460248,"r":1.460248}},
+  {"name": "edge 5", "in": {"self":{"badge":{"b":0,"g":0,"r":0},"fieldSelection":{"b":0.4669091463311147,"g":0.466909228732646,"r":0.4669091257307289},"selection":{"alpha":0.86,"rgb":{"b":0.13019581099607047,"g":0.466192753310662,"r":0.5470698470543617}}}}, "out": {"b":0.13846994159543982,"g":0.25323372920629633,"r":0.2808582710995819}},
+  {"name": "edge 6", "in": {"self":{"badge":{"b":0.01823529786465048,"g":98,"r":0.07176470901716278},"fieldSelection":{"b":0.4588388387488337,"g":0.4595596683032094,"r":0.4931017365730928},"selection":{"alpha":0.86,"rgb":{"b":0.2929035592323864,"g":0.2929034986416744,"r":0.580161493177757}}}}, "out": {"b":0.19404472549853238,"g":0.19404470480304759,"r":0.29216111993278104}}
+]},
+{"id": "CommandBarTones.noticeButtonOutline", "takes": [["self", "CommandBarTones"]], "gives": "RGB", "cases": [
+  {"name": "edge 1", "in": {"self":{"badge":{"b":0.9232252645859526,"g":0.9346703180274133,"r":0.9220524184049508},"fieldSelection":{"b":0.25,"g":0.45009785059381463,"r":0.4500977923011584},"selection":{"alpha":1,"rgb":{"b":0.4435095686655733,"g":0.9,"r":0.44350955700704076}}}}, "out": {"b":0.4728635582544506,"g":0.70225,"r":0.472863552396038}},
+  {"name": "edge 2", "in": {"self":{"badge":{"b":0.29019605628465694,"g":0.16470589356776213,"r":0.10588232257091632},"fieldSelection":null,"selection":{"alpha":49.5,"rgb":{"b":0.46,"g":0.46,"r":0.46}}}}, "out": {"b":0.48115,"g":0.48115,"r":0.48115}},
+  {"name": "edge 3", "in": {"self":{"badge":{"b":256,"g":100,"r":98},"fieldSelection":null,"selection":{"alpha":0.5,"rgb":{"b":0,"g":100,"r":0}}}}, "out": {"b":0.25,"g":50.5,"r":0.25}},
+  {"name": "edge 4", "in": {"self":{"badge":{"b":256,"g":100,"r":11.99},"fieldSelection":null,"selection":{"alpha":0.5,"rgb":{"b":0,"g":100,"r":0}}}}, "out": {"b":0.25,"g":50.5,"r":0.25}},
+  {"name": "edge 5", "in": {"self":{"badge":{"b":0,"g":0,"r":0},"fieldSelection":{"b":0.4669091463311147,"g":0.466909228732646,"r":0.4669091257307289},"selection":{"alpha":0.86,"rgb":{"b":0.1950464396284829,"g":0.1950464396284829,"r":0.1950464396284829}}}}, "out": {"b":0.34801083591331267,"g":0.34801083591331267,"r":0.34801083591331267}},
+  {"name": "edge 6", "in": {"self":{"badge":{"b":0.03411764035171235,"g":0.05294118010205031,"r":0.01823527330325858},"fieldSelection":{"b":0.4564276914517967,"g":0.47417322260351186,"r":0.4450603805716713},"selection":{"alpha":0.86,"rgb":{"b":0.37813388011238813,"g":0.47914771571791703,"r":0.29290342742718734}}}}, "out": {"b":0.4400122747564751,"g":0.4907717271482533,"r":0.3971839722821616}}
+]},
+{"id": "SearchSuggestionsNotice.bannerHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 60}
+]},
+{"id": "SearchSuggestionsNotice.rowPlaces(rows:banner:)", "takes": [["rows", "Int"], ["banner", "Bool"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"banner":false,"rows":30}, "out": 30},
+  {"name": "edge 2", "in": {"banner":true,"rows":254}, "out": 255},
+  {"name": "edge 3", "in": {"banner":false,"rows":219}, "out": 219},
+  {"name": "edge 4", "in": {"banner":false,"rows":6}, "out": 6},
+  {"name": "edge 5", "in": {"banner":false,"rows":64}, "out": 64},
+  {"name": "edge 6", "in": {"banner":false,"rows":11}, "out": 11}
+]},
+{"id": "SearchSuggestionsNotice.rowsListed(_:maxRows:banner:)", "takes": [["items", "Int"], ["maxRows", "Int"], ["banner", "Bool"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"banner":true,"items":0,"maxRows":0}, "out": 0},
+  {"name": "edge 2", "in": {"banner":false,"items":1,"maxRows":8}, "out": 1},
+  {"name": "edge 3", "in": {"banner":true,"items":4,"maxRows":4}, "out": 3},
+  {"name": "edge 4", "in": {"banner":true,"items":1001,"maxRows":500}, "out": 499},
+  {"name": "edge 5", "in": {"banner":false,"items":1001,"maxRows":1001}, "out": 1001},
+  {"name": "edge 6", "in": {"banner":true,"items":10,"maxRows":3599}, "out": 10}
+]},
+{"id": "SearchSuggestionsNotice.showsBadge(suggestionsOn:dismissed:bannerShown:scoped:offersSite:)", "takes": [["suggestionsOn", "Bool"], ["dismissed", "Bool"], ["bannerShown", "Bool"], ["scoped", "Bool"], ["offersSite", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"bannerShown":false,"dismissed":false,"offersSite":false,"scoped":false,"suggestionsOn":false}, "out": false},
+  {"name": "edge 2", "in": {"bannerShown":false,"dismissed":false,"offersSite":false,"scoped":false,"suggestionsOn":true}, "out": true},
+  {"name": "edge 3", "in": {"bannerShown":false,"dismissed":false,"offersSite":true,"scoped":false,"suggestionsOn":false}, "out": false},
+  {"name": "edge 4", "in": {"bannerShown":false,"dismissed":false,"offersSite":false,"scoped":true,"suggestionsOn":false}, "out": false},
+  {"name": "edge 5", "in": {"bannerShown":false,"dismissed":false,"offersSite":true,"scoped":true,"suggestionsOn":false}, "out": false},
+  {"name": "edge 6", "in": {"bannerShown":true,"dismissed":false,"offersSite":false,"scoped":false,"suggestionsOn":false}, "out": false},
+  {"name": "edge 7", "in": {"bannerShown":true,"dismissed":false,"offersSite":true,"scoped":false,"suggestionsOn":false}, "out": false},
+  {"name": "edge 8", "in": {"bannerShown":true,"dismissed":false,"offersSite":false,"scoped":true,"suggestionsOn":false}, "out": false},
+  {"name": "edge 9", "in": {"bannerShown":true,"dismissed":false,"offersSite":true,"scoped":true,"suggestionsOn":false}, "out": false},
+  {"name": "edge 10", "in": {"bannerShown":false,"dismissed":true,"offersSite":false,"scoped":false,"suggestionsOn":false}, "out": false},
+  {"name": "edge 11", "in": {"bannerShown":false,"dismissed":true,"offersSite":true,"scoped":false,"suggestionsOn":false}, "out": false},
+  {"name": "edge 12", "in": {"bannerShown":false,"dismissed":true,"offersSite":false,"scoped":true,"suggestionsOn":false}, "out": false},
+  {"name": "edge 13", "in": {"bannerShown":false,"dismissed":true,"offersSite":true,"scoped":true,"suggestionsOn":false}, "out": false},
+  {"name": "edge 14", "in": {"bannerShown":true,"dismissed":true,"offersSite":false,"scoped":false,"suggestionsOn":false}, "out": false},
+  {"name": "edge 15", "in": {"bannerShown":true,"dismissed":true,"offersSite":true,"scoped":false,"suggestionsOn":false}, "out": false},
+  {"name": "edge 16", "in": {"bannerShown":true,"dismissed":true,"offersSite":false,"scoped":true,"suggestionsOn":false}, "out": false},
+  {"name": "edge 17", "in": {"bannerShown":true,"dismissed":true,"offersSite":true,"scoped":true,"suggestionsOn":false}, "out": false},
+  {"name": "edge 18", "in": {"bannerShown":false,"dismissed":false,"offersSite":true,"scoped":false,"suggestionsOn":true}, "out": false},
+  {"name": "edge 19", "in": {"bannerShown":false,"dismissed":false,"offersSite":false,"scoped":true,"suggestionsOn":true}, "out": false},
+  {"name": "edge 20", "in": {"bannerShown":false,"dismissed":false,"offersSite":true,"scoped":true,"suggestionsOn":true}, "out": false},
+  {"name": "edge 21", "in": {"bannerShown":true,"dismissed":false,"offersSite":false,"scoped":false,"suggestionsOn":true}, "out": false},
+  {"name": "edge 22", "in": {"bannerShown":true,"dismissed":false,"offersSite":true,"scoped":false,"suggestionsOn":true}, "out": false},
+  {"name": "edge 23", "in": {"bannerShown":true,"dismissed":false,"offersSite":false,"scoped":true,"suggestionsOn":true}, "out": false},
+  {"name": "edge 24", "in": {"bannerShown":true,"dismissed":false,"offersSite":true,"scoped":true,"suggestionsOn":true}, "out": false},
+  {"name": "edge 25", "in": {"bannerShown":false,"dismissed":true,"offersSite":false,"scoped":false,"suggestionsOn":true}, "out": false},
+  {"name": "edge 26", "in": {"bannerShown":false,"dismissed":true,"offersSite":true,"scoped":false,"suggestionsOn":true}, "out": false},
+  {"name": "edge 27", "in": {"bannerShown":false,"dismissed":true,"offersSite":false,"scoped":true,"suggestionsOn":true}, "out": false},
+  {"name": "edge 28", "in": {"bannerShown":false,"dismissed":true,"offersSite":true,"scoped":true,"suggestionsOn":true}, "out": false},
+  {"name": "edge 29", "in": {"bannerShown":true,"dismissed":true,"offersSite":false,"scoped":false,"suggestionsOn":true}, "out": false},
+  {"name": "edge 30", "in": {"bannerShown":true,"dismissed":true,"offersSite":true,"scoped":false,"suggestionsOn":true}, "out": false},
+  {"name": "edge 31", "in": {"bannerShown":true,"dismissed":true,"offersSite":false,"scoped":true,"suggestionsOn":true}, "out": false},
+  {"name": "edge 32", "in": {"bannerShown":true,"dismissed":true,"offersSite":true,"scoped":true,"suggestionsOn":true}, "out": false}
+]},
+{"id": "SearchSuggestionsNotice.showsBanner(suggestionsOn:dismissed:bannerShown:)", "takes": [["suggestionsOn", "Bool"], ["dismissed", "Bool"], ["bannerShown", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"bannerShown":false,"dismissed":false,"suggestionsOn":false}, "out": false},
+  {"name": "edge 2", "in": {"bannerShown":false,"dismissed":false,"suggestionsOn":true}, "out": false},
+  {"name": "edge 3", "in": {"bannerShown":true,"dismissed":false,"suggestionsOn":false}, "out": false},
+  {"name": "edge 4", "in": {"bannerShown":false,"dismissed":true,"suggestionsOn":false}, "out": false},
+  {"name": "edge 5", "in": {"bannerShown":true,"dismissed":true,"suggestionsOn":false}, "out": false},
+  {"name": "edge 6", "in": {"bannerShown":true,"dismissed":false,"suggestionsOn":true}, "out": true},
+  {"name": "edge 7", "in": {"bannerShown":false,"dismissed":true,"suggestionsOn":true}, "out": false},
+  {"name": "edge 8", "in": {"bannerShown":true,"dismissed":true,"suggestionsOn":true}, "out": false}
+]}
+]}

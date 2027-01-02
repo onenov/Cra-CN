@@ -2,7 +2,7 @@ import Foundation
 
 /// Safari and Netscape bookmark files escape folder names, titles and addresses alike.
 public struct BookmarkTextDecoder {
-    private let reference = #/&(lt|gt|quot|amp|#(?:[0-9]+|[xX][0-9a-fA-F]+));/#
+    private let reference = #/&(lt|LT|gt|GT|quot|QUOT|amp|AMP|apos|#(?:[0-9]+|[xX][0-9a-fA-F]+));/#
 
     public init() {}
 
@@ -10,10 +10,11 @@ public struct BookmarkTextDecoder {
         // Match the original text only. A decoded ampersand must never start another reference.
         let decoded = text.replacing(reference) { match in
             switch match.1 {
-            case "lt": return "<"
-            case "gt": return ">"
-            case "quot": return "\""
-            case "amp": return "&"
+            case "lt", "LT": return "<"
+            case "gt", "GT": return ">"
+            case "quot", "QUOT": return "\""
+            case "apos": return "'"
+            case "amp", "AMP": return "&"
             default:
                 let body = match.1.dropFirst()
                 let hex = body.first == "x" || body.first == "X"

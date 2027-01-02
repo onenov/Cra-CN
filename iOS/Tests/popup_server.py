@@ -5,11 +5,13 @@ to come back to from a refused address (PlainHTTPTests), two pages to swipe Back
 (PageGestureTests), links and a script redirect to other
 apps' addresses (ExternalLinkTests), a page naming two icons (TabSwitcherIconTests), a long page
 with a link to a short one and a two-tone page for the bottom bar's tests (CollapseBottomBarTests,
-PageUnderBarTests), a page that asks for the location (LocationTests), a site that never answers (StuckPageTests) and, given a certificate, the same pages over HTTPS with that certificate,
+PageUnderBarTests), a page that asks for the location (LocationTests), a site that never answers (StuckPageTests), a page that counts its loads (PageMemoryTests), videos that start by themselves (PageVideoTests) and, given a certificate, the same pages over HTTPS with that certificate,
 which the simulator can't verify (CertificateTests). `--second-port` serves the same pages over
 plain HTTP on another port; /port names its port (RecentTabsTests). No external requests."""
 import argparse
+import base64
 import html
+import pathlib
 import struct
 import zlib
 import ssl
@@ -39,7 +41,24 @@ def triangle_png(size=64, rgb=(230, 30, 30)):
                          for y in range(size)])
 
 
+# A minute of quiet sound for a Play button (`play()`), and what it does in #state.
+SOUND = '''<script>
+const rate = 8000, bytes = new DataView(new ArrayBuffer(44 + rate * 60)), sound = new Audio();
+const put = (at, text) => [...text].forEach((c, i) => bytes.setUint8(at + i, c.charCodeAt(0)));
+put(0, 'RIFF'); bytes.setUint32(4, 36 + rate * 60, true); put(8, 'WAVEfmt '); bytes.setUint32(16, 16, true);
+bytes.setUint16(20, 1, true); bytes.setUint16(22, 1, true); bytes.setUint32(24, rate, true); bytes.setUint32(28, rate, true);
+bytes.setUint16(32, 1, true); bytes.setUint16(34, 8, true); put(36, 'data'); bytes.setUint32(40, rate * 60, true);
+for (let i = 0; i < rate * 60; i++) bytes.setUint8(44 + i, 128 + Math.sin(i / 3) * 4);
+sound.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
+for (const name of ['playing', 'pause']) sound.addEventListener(name, () => state.textContent = name == 'pause' ? 'paused' : name);
+function play() { sound.play(); }
+</script>'''
+
+
 class PopupHandler(BaseHTTPRequestHandler):
+    # How often each /counted page was asked for.
+    loads = {}
+
     def page(self, body, cookie=None):
         encoded = ('<!doctype html><meta name="viewport" content="width=device-width">'
                    '<style>body{font:20px -apple-system;padding:24px}button{font-size:20px;padding:14px}</style>'
@@ -68,6 +87,37 @@ class PopupHandler(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+
+    def counted(self, url):
+        """Says how often it was loaded, and which load signed this tab in: a page let go when memory is low is loaded
+        again (PageMemoryTests). Has a note to type, a form to send to itself and a sound to play."""
+        name = html.escape(parse_qs(url.query).get('name', [''])[0])
+        self.loads[name] = count = self.loads.get(name, 0) + 1
+        self.page(f'<title>{name}</title><h1>{name}</h1><textarea aria-label="Note" rows="2"></textarea>'
+                  f'<p>{name} loaded {count}</p><script>sessionStorage.signedIn ||= {count};'
+                  'document.write("<p>Signed in on load " + sessionStorage.signedIn + "</p>")</script>'
+                  f'<form method="post" action="/counted?name={name}"><button>Send</button></form>'
+                  '<button onclick="play()">Play</button><p id="state">quiet</p>'
+                  f'<p><a href="/slow-file?name={name}">Get file</a></p>'
+                  '<p><input type="file" accept="image/*" aria-label="Photo" onchange="document.getElementById(\'photo\').textContent = \'photo chosen\'"></p>'
+                  '<p id="photo">no photo</p>' + SOUND
+                  + ''.join(f'<p>Line {n} of a page long enough to scroll.</p>' for n in range(1, 121)))
+
+    def videos(self):
+        """Three videos the page starts itself, as X's player does, and how each one went. They come inside the page:
+        WebKit asks a server for a video in byte ranges, which this one doesn't do."""
+        pages = pathlib.Path(__file__).resolve().parents[2] / 'Tests/Fixtures/Pages'
+        silent, sound = (base64.b64encode((pages / name).read_bytes()).decode() for name in ('film.mp4', 'clip.mp4'))
+        players = (('Muted', 'muted', sound), ('Silent', '', silent), ('Loud', '', sound))
+        self.page('<title>Videos</title><h1>Videos</h1>' + ''.join(
+            f'<p id="{name}">{name} loading</p><video {muted} playsinline width="160" data-name="{name}" '
+            f'src="data:video/mp4;base64,{data}"></video>' for name, muted, data in players) + '''<script>
+for (const video of document.querySelectorAll('video')) {
+  const say = text => document.getElementById(video.dataset.name).textContent = video.dataset.name + ' ' + text;
+  video.addEventListener('timeupdate', () => { if (video.currentTime > 0) { say('plays'); video.pause(); } });
+  video.play().catch(error => { if (error.name == 'NotAllowedError') say('waits for a tap'); });
+}
+</script>''')
 
     def do_GET(self):
         url = urlsplit(self.path)
@@ -99,6 +149,8 @@ function openBlank() {{
   child.document.close();
 }}
 </script>''', cookie=f'sourceSession={mode}; Path=/' if private else 'normalSession=normal; Path=/')
+        elif url.path == '/videos':
+            self.videos()
         elif url.path == '/nested':
             self.page('''<title>Original tab</title><h1>Original tab</h1>
 <p><a href="/plain">Another page</a></p>
@@ -214,6 +266,11 @@ function createPasskey() {
             self.send_header('Content-Length', str(len(encoded)))
             self.end_headers()
             self.wfile.write(encoded)
+        elif url.path == '/hidden-downloads':
+            # Three files nobody asked for, as the page loads (#3233), and one a tap asks for.
+            self.page('<meta name="viewport" content="width=device-width"><title>Hidden Downloads</title><h1>Hidden Downloads</h1>'
+                      + '<iframe src="/private-traces/file" style="display:none"></iframe>' * 3
+                      + '<a href="/private-traces/file" style="font-size:40px">Get file</a>')
         elif url.path == '/linked-pdf':
             self.page('<meta name="viewport" content="width=device-width"><title>Linked PDF</title><h1>Linked PDF</h1>'
                       '<a href="/linked-pdf/file" style="font-size:40px">The report</a>',
@@ -256,17 +313,7 @@ function ask() {
             # A minute of quiet sound with Play, saying which it is: a space that locks pauses it (#929).
             self.page('''<meta name="viewport" content="width=device-width"><title>Sound</title><h1>Sound</h1>
 <button style="font-size:40px" onclick="play()">Play</button><p id="state">quiet</p>
-<script>
-const rate = 8000, bytes = new DataView(new ArrayBuffer(44 + rate * 60)), sound = new Audio();
-const put = (at, text) => [...text].forEach((c, i) => bytes.setUint8(at + i, c.charCodeAt(0)));
-put(0, 'RIFF'); bytes.setUint32(4, 36 + rate * 60, true); put(8, 'WAVEfmt '); bytes.setUint32(16, 16, true);
-bytes.setUint16(20, 1, true); bytes.setUint16(22, 1, true); bytes.setUint32(24, rate, true); bytes.setUint32(28, rate, true);
-bytes.setUint16(32, 1, true); bytes.setUint16(34, 8, true); put(36, 'data'); bytes.setUint32(40, rate * 60, true);
-for (let i = 0; i < rate * 60; i++) bytes.setUint8(44 + i, 128 + Math.sin(i / 3) * 4);
-sound.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
-for (const name of ['playing', 'pause']) sound.addEventListener(name, () => state.textContent = name == 'pause' ? 'paused' : name);
-function play() { sound.play(); }
-</script>''')
+''' + SOUND + '''''')
         elif url.path == '/plain':
             # A plain-http page (PlainHTTPTests), opened by a domain name: iOS's App Transport
             # Security lets IP addresses and plain `localhost` through, but not `cra.localhost`.
@@ -309,6 +356,17 @@ function play() { sound.play(); }
                       'setInterval(function(){document.getElementById("size").textContent='
                       '"shown "+c.clientWidth+"x"+c.clientHeight+" drawn "+c.width+"x"+c.height},100)'
                       '</script>', 'text/html')
+        elif url.path == '/slow-file':
+            # A download that takes 45 seconds, a byte at a time: its page is let go meanwhile (PageMemoryTests).
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/octet-stream')
+            self.send_header('Content-Disposition', f'attachment; filename="{parse_qs(url.query).get("name", ["file"])[0]}.bin"')
+            self.send_header('Content-Length', '45')
+            self.end_headers()
+            for _ in range(45):
+                self.wfile.write(b'x')
+                self.wfile.flush()
+                time.sleep(1)
         elif url.path == '/slow-gold':
             # A gold page that takes its time to answer (PageGestureTests): a tab switched to shows what is under
             # its page until then. `?seconds=12` for a test that has more to do while it loads.
@@ -323,6 +381,8 @@ function play() { sound.play(); }
             self.page('<title>Long Article</title><h1>Long Article</h1>'
                       + ''.join('<p>Paragraph %d of a long article, with enough words to take a few lines on a phone.</p>' % n
                                 for n in range(1, 121)))
+        elif url.path == '/counted':
+            self.counted(url)
         elif url.path == '/consent-locked':
             # A long article behind a Sourcepoint consent banner, as The Guardian's: while its message shows,
             # Sourcepoint marks the root and the page can't scroll. Block Cookie Banners hides the banner and has to
@@ -447,6 +507,10 @@ if (location.search === '?untapped') {{ ask('untapped'); window.open('{ad}'); }}
 
     def do_POST(self):
         length = int(self.headers.get('Content-Length', '0'))
+        if urlsplit(self.path).path == '/counted' and length <= 4096:
+            self.rfile.read(length)
+            self.counted(urlsplit(self.path))
+            return
         if urlsplit(self.path).path != '/checkout' or not 0 < length <= 4096:
             self.send_error(400)
             return

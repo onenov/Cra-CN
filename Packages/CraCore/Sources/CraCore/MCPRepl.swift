@@ -3,7 +3,7 @@ import CoreFoundation
 
 /// Policy governing which MCP tools are callable from inside `browser_repl` and which calls mutate state.
 public enum MCPReplPolicy {
-    /// Fixed 38-tool allowlist callable from `browser_repl`. Unknown or newly added tools are denied by default.
+    /// Fixed 40-tool allowlist callable from `browser_repl`. Unknown or newly added tools are denied by default.
     public static let allowedTools: Set<String> = [
         // Tabs, Sidebar & Navigation (15)
         "tabs_list", "tabs_search", "tab_open", "tab_show", "tab_close", "tab_move", "tab_update",
@@ -14,8 +14,8 @@ public enum MCPReplPolicy {
         "page_pdf", "page_download", "download_status", "download_cancel",
         // Input (8)
         "page_click", "page_hover", "page_scroll", "page_type", "page_fill", "page_press", "page_select", "page_drag",
-        // Gated (4, still subject to disabledTools / allowsScripts / allowsHistory)
-        "page_evaluate", "page_mock", "browser_headers", "history_search",
+        // Gated (6, still subject to disabledTools / allowsScripts / allowsHistory)
+        "page_evaluate", "page_mock", "page_init_script", "page_recording", "browser_headers", "history_search",
     ]
 
     /// Tools explicitly excluded from `browser_repl` (structural conflicts plus local-file upload).

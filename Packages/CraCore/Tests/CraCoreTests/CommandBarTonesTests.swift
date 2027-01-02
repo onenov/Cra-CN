@@ -194,4 +194,31 @@ struct CommandBarGlassTests {
         #expect(CommandBarTones.secondaryText(dark: true, glass: false) == ArcThemeData.Color(RGB(0.46, 0.46, 0.46), 1))
         #expect(CommandBarTones.secondaryText(dark: false, glass: false) == ArcThemeData.Color(.black, 0.4))
     }
+
+    /// Arc's dark bar, read at 2x: 4 grey at its edge over a page of 213, then 60 over a bar of 19 and 89 over one of 39.
+    /// Cra's edge was half a point of 9 % white, lost over a dark page (#3240).
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3240"))
+    func theDarkBarHasArcsTwoLines() throws {
+        let rim = try #require(CommandBarTones.rim(dark: true, centred: true, glass: false))
+        func over(_ page: Double, _ line: ArcThemeData.Color) -> Double { page * (1 - line.alpha) + line.rgb.g * 255 * line.alpha }
+        #expect(abs(over(213, rim.outer) - 4) < 2)
+        let inner = try #require(rim.inner)
+        #expect(abs(over(19, inner) - 60) < 8)
+        #expect(abs(over(39, inner) - 89) < 8)
+        #expect(rim.outerWidth == 0.5 && rim.innerWidth == 1 && rim.innerInset == 1, "side by side, neither over the other")
+    }
+
+    /// Arc's light bar: one line of 147 on every side. Cra's bar is 254 and its line was 229, which hardly showed (#3240).
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3240"))
+    func theLightBarHasArcsOneGreyLine() throws {
+        let rim = try #require(CommandBarTones.rim(dark: false, centred: true, glass: false))
+        #expect(abs(254 * (1 - rim.outer.alpha) + rim.outer.rgb.g * 255 * rim.outer.alpha - 147) < 2)
+        #expect(rim.outerWidth == 0.5 && rim.inner == nil)
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3240"), arguments: [true, false])
+    func theOtherBarsKeepTheirHairline(dark: Bool) {
+        #expect(CommandBarTones.rim(dark: dark, centred: false, glass: false) == nil, "the address's panel, a card's bar")
+        #expect(CommandBarTones.rim(dark: dark, centred: true, glass: true) == nil, "glass has an edge of its own")
+    }
 }

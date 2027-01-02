@@ -80,6 +80,12 @@ public enum L10n {
         catalog.plural(key, one: one, count)
     }
 
+    /// Counted text that was `L10n.tr("\(count) Items")` before: a language without the counted form keeps its translation
+    /// of that text, `otherwise`, until a translator adds it.
+    public static func plural(_ key: String, one: String? = nil, _ count: Int, otherwise: @autoclosure () -> String) -> String {
+        catalog.plural(key, one: one, count, otherwise: otherwise())
+    }
+
     /// `text` in lower case by the rules of Cra's language: Turkish's "İ" is "i" and its "I" is "ı" (#2389).
     public static func lowercased(_ text: String, language: String = L10n.language) -> String {
         text.lowercased(with: Locale(identifier: language))

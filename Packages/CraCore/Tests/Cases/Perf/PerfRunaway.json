@@ -1,0 +1,58 @@
+{"format": 1, "source": "Perf/PerfRunaway.swift", "functions": [
+{"id": "PerfHistoryProcess read and written", "takes": [["json", "PerfHistoryProcess"]], "gives": "PerfHistoryProcess", "cases": [
+  {"name": "edge 1", "in": {"json":{"cpuPct":-0.881,"footprintMB":-10,"kind":"gpu","sites":[]}}, "out": {"cpuPct":-0.881,"footprintMB":-10,"kind":"gpu","sites":[]}},
+  {"name": "edge 2", "in": {"json":{"cpuPct":120,"footprintMB":4096,"kind":"renderer","sites":["Mailto:a@example.com","github.com/a/b-👩‍👩‍👧🇩🇰","a,b;c"]}}, "out": {"cpuPct":120,"footprintMB":4096,"kind":"renderer","sites":["Mailto:a@example.com","github.com/a/b-👩‍👩‍👧🇩🇰","a,b;c"]}},
+  {"name": "edge 3", "in": {"json":{"cpuPct":6.01,"footprintMB":8,"kind":"gpu","sites":["{\"a\":1}","null"]}}, "out": {"cpuPct":6.01,"footprintMB":8,"kind":"gpu","sites":["{\"a\":1}","null"]}},
+  {"name": "edge 4", "in": {"json":{"cpuPct":193.582,"footprintMB":-6,"kind":"browser","sites":["github.com/a/b"]}}, "out": {"cpuPct":193.582,"footprintMB":-6,"kind":"browser","sites":["github.com/a/b"]}},
+  {"name": "edge 5", "in": {"json":{"cpuPct":-5,"footprintMB":5,"kind":"browser","sites":["a\nb\tc","a\nb\tc"," "]}}, "out": {"cpuPct":-5,"footprintMB":5,"kind":"browser","sites":["a\nb\tc","a\nb\tc"," "]}},
+  {"name": "edge 6", "in": {"json":{"cpuPct":0.99,"footprintMB":33,"kind":"renderer","sites":[" a\nb\tc ","chrome://settings","file:///Users/me/a.pdf"]}}, "out": {"cpuPct":0.99,"footprintMB":33,"kind":"renderer","sites":[" a\nb\tc ","chrome://settings","file:///Users/me/a.pdf"]}},
+  {"name": "edge 7", "in": {"json":{"cpuPct":100,"footprintMB":2,"kind":"browser","sites":["{\"a\":1}","truechrome://settings","3.5{\"a\":1}","https://www.example.com/path/page.html?q=1&b=two#parta/b/c.txt"]}}, "out": {"cpuPct":100,"footprintMB":2,"kind":"browser","sites":["{\"a\":1}","truechrome://settings","3.5{\"a\":1}","https://www.example.com/path/page.html?q=1&b=two#parta/b/c.txt"]}},
+  {"name": "edge 8", "in": {"json":{"cpuPct":7.01,"footprintMB":10,"kind":"renderer","sites":["👩‍👩‍👧🇩🇰","*.example.com","👩‍👩‍👧🇩🇰","||ads.example.com^https://user:pw@example.com:8443/a%20b","192.168.0.1","%2F%zz"]}}, "out": {"cpuPct":7.01,"footprintMB":10,"kind":"renderer","sites":["👩‍👩‍👧🇩🇰","*.example.com","👩‍👩‍👧🇩🇰","||ads.example.com^https://user:pw@example.com:8443/a%20b","192.168.0.1","%2F%zz"]}},
+  {"name": "edge 9", "in": {"json":{"cpuPct":398,"footprintMB":4,"kind":"renderer","sites":["www.instagram.com"]}}, "out": {"cpuPct":398,"footprintMB":4,"kind":"renderer","sites":["www.instagram.com"]}},
+  {"name": "edge 10", "in": {"json":{"cpuPct":399,"footprintMB":614,"kind":"renderer","sites":["www.instagram.com"]}}, "out": {"cpuPct":399,"footprintMB":614,"kind":"renderer","sites":["www.instagram.com"]}}
+]},
+{"id": "PerfRunawaySleep.applies(_:bytes:)", "takes": [["r", "PerfRunaway"], ["bytes", "Int64"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"bytes":8589934592,"r":{"reason":"cpu","usage":{"cpuPct":450,"footprintBytes":15032385536,"kind":"renderer","pid":301}}}, "out": false},
+  {"name": "from the tests 2", "in": {"bytes":8589934592,"r":{"reason":{"memory":{"gb":8}},"usage":{"cpuPct":0,"footprintBytes":9663676416,"kind":"gpu","pid":2}}}, "out": false},
+  {"name": "edge 1", "in": {"bytes":302,"r":{"reason":"cpu","usage":{"cpuPct":2.2,"footprintBytes":-1,"kind":"renderer","pid":1}}}, "out": false},
+  {"name": "from the tests 3", "in": {"bytes":2147483648,"r":{"reason":{"memory":{"gb":2}},"usage":{"cpuPct":0,"footprintBytes":2362232012,"kind":"renderer","pid":301}}}, "out": true},
+  {"name": "from the tests 4", "in": {"bytes":8589934592,"r":{"reason":{"memory":{"gb":4}},"usage":{"cpuPct":0,"footprintBytes":4831838208,"kind":"renderer","pid":301}}}, "out": false}
+]},
+{"id": "PerfRunawaySleep.bytes", "takes": [], "gives": "Int64", "cases": [
+  {"name": "value", "out": 8589934592}
+]},
+{"id": "PerfRunawaySleep.pages(for:among:)", "takes": [["pid", "Int32"], ["pages", "[(id: String, pids: Set<Int32>, shown: Bool)]"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"pages":[{"id":"👩‍👩‍👧🇩🇰","pids":[],"shown":true},{"id":"👩‍👩‍👧🇩🇰","pids":[-500],"shown":true},{"id":"agent-exclusive","pids":[4],"shown":false},{"id":"github.com/a/b","pids":[12,-499,6,29,251,450],"shown":true}],"pid":-501}, "out": []},
+  {"name": "edge 2", "in": {"pages":[{"id":"A","pids":[14],"shown":false}],"pid":801}, "out": []},
+  {"name": "edge 3", "in": {"pages":[{"id":"shown twin","pids":[502,999],"shown":false},{"id":"regular-hiddenx.com","pids":[251],"shown":false}],"pid":449}, "out": []},
+  {"name": "edge 4", "in": {"pages":[],"pid":51}, "out": []},
+  {"name": "edge 5", "in": {"pages":[{"id":"a,b;c","pids":[0,101,-1,402],"shown":true},{"id":"agent-ex","pids":[64,201],"shown":true},{"id":"x.com","pids":[24,502],"shown":false},{"id":" 3.5 ","pids":[10,8,151,502,30,303],"shown":false},{"id":"0","pids":[8],"shown":true},{"id":"ag","pids":[151],"shown":false}],"pid":502}, "out": ["x.com"," 3.5 "]},
+  {"name": "edge 6", "in": {"pages":[{"id":"Regular-hidden","pids":[],"shown":true},{"id":"instagram","pids":[0],"shown":false}],"pid":0}, "out": ["instagram"]},
+  {"name": "edge 7", "in": {"pages":[{"id":"👩‍👩‍👧🇩🇰","pids":[],"shown":false},{"id":"x.com","pids":[2],"shown":false},{"id":"x.com","pids":[100,101],"shown":false},{"id":"key=value","pids":[102,60],"shown":true}],"pid":102}, "out": []},
+  {"name": "edge 8", "in": {"pages":[{"id":"-1","pids":[5,225],"shown":true}],"pid":50}, "out": []},
+  {"name": "edge 9", "in": {"pages":[{"id":"a,b;c","pids":[0,101,-1,402],"shown":true},{"id":" https://user:pw@example.com:8443/a%20b ","pids":[5],"shown":true},{"id":"agent-ex","pids":[64,201],"shown":true},{"id":"x.com","pids":[24,502],"shown":false},{"id":" 3.5 ","pids":[10,8,151,502,30,303],"shown":false},{"id":"0","pids":[8],"shown":true},{"id":"ag","pids":[151],"shown":false}],"pid":5}, "out": []}
+]},
+{"id": "PerfRunawaySleep.pages(for:among:) (Int32, [(id: String, pids: Set<Int32>, shown: Bool, ephemeral: Bool)]) -> [String]", "takes": [["pid", "Int32"], ["pages", "[(id: String, pids: Set<Int32>, shown: Bool, ephemeral: Bool)]"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"pages":[{"ephemeral":false,"id":"Agent-exclusive","pids":[61,2,450],"shown":false},{"ephemeral":true,"id":"n","pids":[450,62],"shown":false}],"pid":12}, "out": []},
+  {"name": "edge 2", "in": {"pages":[{"ephemeral":false,"id":"a\nb\tc","pids":[400,3600],"shown":true}],"pid":401}, "out": []},
+  {"name": "edge 3", "in": {"pages":[{"ephemeral":true,"id":"*.example.com","pids":[201,-10,-9],"shown":true},{"ephemeral":false,"id":"a\nb\tc","pids":[-10,50],"shown":false},{"ephemeral":false,"id":"x.com front","pids":[-10],"shown":false},{"ephemeral":true,"id":"agent-exclusive","pids":[8,100,10],"shown":true}],"pid":-20}, "out": []},
+  {"name": "edge 4", "in": {"pages":[],"pid":1}, "out": []},
+  {"name": "edge 5", "in": {"pages":[{"ephemeral":false,"id":"x.com","pids":[400],"shown":true}],"pid":3}, "out": []},
+  {"name": "edge 6", "in": {"pages":[{"ephemeral":true,"id":"regular-hidden-x.com","pids":[251,499],"shown":true},{"ephemeral":false,"id":"example.com","pids":[112,252],"shown":true},{"ephemeral":false,"id":"{\"a\":1}","pids":[225,224,4,800],"shown":false},{"ephemeral":false,"id":"file:///Users/me/a.pdf","pids":[200,0,4,1101,31],"shown":false},{"ephemeral":true,"id":"regular-hidden-x.com","pids":[30],"shown":true},{"ephemeral":true,"id":" {\"a\":1} ","pids":[101,7,6,125,1,308],"shown":true}],"pid":225}, "out": ["{\"a\":1}"]},
+  {"name": "edge 7", "in": {"pages":[{"ephemeral":true,"id":"regular-hidden-x.com","pids":[251,499],"shown":true},{"ephemeral":false,"id":"example.com","pids":[112,252],"shown":true},{"ephemeral":false,"id":"{\"a\":1}","pids":[225,224,4,800],"shown":false},{"ephemeral":false,"id":"file:///Users/me/a.pdf","pids":[200,0,4,1101,31],"shown":false},{"ephemeral":true,"id":"regular-hidden-x.com","pids":[30],"shown":true},{"ephemeral":true,"id":" {\"a\":1} ","pids":[101,7,6,125,1,308],"shown":true}],"pid":4}, "out": ["{\"a\":1}","file:///Users/me/a.pdf"]},
+  {"name": "edge 8", "in": {"pages":[{"ephemeral":false,"id":"","pids":[501,1,101],"shown":true},{"ephemeral":false,"id":"","pids":[],"shown":true},{"ephemeral":true,"id":"same-site twin.null","pids":[5,4,999],"shown":true}],"pid":5}, "out": []},
+  {"name": "edge 9", "in": {"pages":[{"ephemeral":true,"id":"regular-hidden-x.com","pids":[251,499],"shown":true},{"ephemeral":false,"id":"example.com","pids":[112,252],"shown":true},{"ephemeral":true,"id":"agent-exclusive","pids":[503,3,5],"shown":false},{"ephemeral":false,"id":"{\"a\":1}","pids":[225,224,4,800],"shown":false},{"ephemeral":false,"id":"file:///Users/me/a.pdf","pids":[200,0,4,1101,31],"shown":false},{"ephemeral":true,"id":"regular-hidden-x.com","pids":[30],"shown":true},{"ephemeral":true,"id":" {\"a\":1} ","pids":[101,7,6,125,1,308],"shown":true}],"pid":225}, "out": ["{\"a\":1}"]}
+]},
+{"id": "PerfRunawayWatch.busyPct", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 200}
+]},
+{"id": "PerfRunawayWatch.busySamples", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "PerfRunawayWatch.calmPct", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 100}
+]},
+{"id": "PerfRunawayWatch.firstMemoryGB", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 2}
+]}
+]}

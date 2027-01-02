@@ -121,7 +121,7 @@ Before that walk, ⌘W on a Today tab follows Arc 1.177 and Dia 1.60 (10 Dec 202
 | Favorite | all done, in Arc 1.173.1's order (GitHub #600) except Share ▸ (http pages only) and Move to ▸ Profile (shared favorites only). Remove Favorite archives a space's own favorite (Arc deletes it; Library brings Cra's back); ⌘Z right after puts either kind back in its place, as Arc's undo does (#806). Cra keeps Tile Color ▸ and Use Site Icon |
 | Split | all done, in Arc 1.173.1's order (GitHub #600): Share Split View… (Arc's warning sheet, a crabrowser.app link like Share Folder…), Change Icon… (Arc's Emoji / Icon picker, with Cra's Image tab as on a tab; the row then shows the icon and "N Tabs", a favorite's tile the icon alone; the picture is `SplitData.iconImage`, which an older Cra drops when it saves), the pane submenus' Share ▸, and Archive Other Tabs / Archive Tabs Below / Above in Today. Archive Tabs Above and Other Tabs are the ⌥ rows. The toast after Share Split View… is Share Folder's ("Copied Folder URL"); Arc's couldn't be seen offline |
 | Space header / empty sidebar | done except Share Space… (*skip*), in Arc's order. Lock Space… and Remove Space Lock are Cra's own (Discussion #929). Arc 1.176.0 (a 2x capture, 30 Nov 2026): a right-click under the sidebar's rows opens the header's menu, row for row, and Cra's does since (it had New Tab, Clear Today and Edit Space… there). Rename Space… from it, the top bar, the dock and the Library opens Arc's `Rename “<name>”` dialog (SpaceRenameDialog); the header's own ••• and right-click rename in place, as Arc 1.171's did, and so does one click on the name of a space with nothing pinned, as Arc 1.176.0's does; on a space with something pinned a click on the name folds and unfolds the pinned tabs, as in Arc 1.176.0, and a double-click there renames (Cra's own, kept over Arc 1.176.0's two folds, 4 Dec 2026). Cra keeps Search Engine ▸ (#306), and with one space Hide Space Header after Manage Spaces…; Show Space Header is there while the header is hidden (one space, or Settings ▸ Tabs ▸ Space header off), and turns back on whichever hid it. Change Space Icon… then goes from the list's and the top bar's menus (no icon on screen to point at), and stays on the dock's and the Library's. A card's ••• on the Library's Spaces page leaves out Manage Spaces… and its separator, as Arc 1.176.0's does (30 Nov 2026): Export is followed by Delete Space. An existing space has no Edit Space sheet any more; a New Space sheet stays for an incognito or Blank Window |
-| Folder | Paste as New Tab, Turn "…" into Space, Copy All Links, and Arc's order (New Nested Folder… is Cra's New Folder Inside). Move to ▸ done (GitHub #662): every space, ✓ on its own, New Space…; the folder and everything in it goes to the end of that space’s Pinned. Arc 1.174's folder menu, read over AX on an offline copy (21 Nov 2026): Share Folder… ─ New Nested Folder…, Turn “…” into Space, Copy All Links, Copy All Links as Markdown ─ Change Icon…, Rename… ─ Duplicate, Move to ─ Delete; Cra's Move to ▸ sits where Arc's does, last before Delete. Share Folder… done (GitHub #357): Arc stored the folder on arc.net; Cra's crabrowser.app/folder link carries it after the # (FolderShareLink), so nothing is stored and the server never sees it. Same toast, "Copied Folder URL", after Arc's "Send this Folder to anyone" warning (AppDialog.shareLink, #356) |
+| Folder | Paste as New Tab, Copy All Links, and Arc's order (New Nested Folder… is Cra's New Folder Inside). Move to ▸ done (GitHub #662): every space, ✓ on its own, New Space…; the folder and everything in it goes to the end of that space’s Pinned. Arc 1.174's folder menu, read over AX on an offline copy (21 Nov 2026): Share Folder… ─ New Nested Folder…, Turn “…” into Space, Copy All Links, Copy All Links as Markdown ─ Change Icon…, Rename… ─ Duplicate, Move to ─ Delete; Cra's Move to ▸ sits where Arc's does, last before Delete. Turn “…” into Space done (GitHub #3239), after New Folder Inside as in Arc: a Space with the folder's name on its Space's profile takes the folder's rows into Pinned, the folder goes, and the window shows the Space with the open tab still open (`FolderIntoSpace`, scenario `folder-into-space`). The icon picked for the folder becomes the Space's; what Arc did with it was not measured. On Open folders on cards a group's menu has the row after Duplicate, and a group in Today fills the new Space's Today. Share Folder… done (GitHub #357): Arc stored the folder on arc.net; Cra's crabrowser.app/folder link carries it after the # (FolderShareLink), so nothing is stored and the server never sees it. Same toast, "Copied Folder URL", after Arc's "Send this Folder to anyone" warning (AppDialog.shareLink, #356) |
 | Toolbar address | Share ▸ (in the Site Control Center), Disable Shared Quotes (arc.net); the rest done. Blocked pop-ups (GitHub #357): Arc keeps Chromium's list (hasBlockedPopUp, showBlockedPopups) but its button wasn't seen yet; Cra shows Chrome's crossed-out window before the sliders, or "Pop-ups Blocked" under the sidebar's address, with Chrome's list and Always Allow as a menu |
 | Library button | Show media ▸ Documents, Desktop, Screenshots, Arc Captures, Downloads (Cra has them on the Library rail's Media button; Screenshots there also decides whether new screenshots join the downloads list) |
 | Page on Safari's engine | all done (GitHub #2209): WebKit's own menu on a page is Back and Reload; a page on Safari's engine (a DRM service, or a site moved there) shows the rows a Chromium page's menu has, Back, Forward, Reload \| Save As…, Print… \| View Page Source, Inspect, Back and Forward greyed with nowhere to go. Cast… is Chromium's and stays out. Menus on a link, image, selection or field stay WebKit's (`WebKitPageMenu`, scenario `webkit-page-menu`). |
@@ -149,6 +149,17 @@ than it opens (650 pt), and its width stays. It keeps that height until Cra quit
 | Advanced | Shared Quotes (arc.net); "Show full URL when Toolbar is enabled", "More Settings…" and "Reset Translated-site Prompts" done (GitHub #373); Export Data done (GitHub #1200): the button at the row's trailing edge, Arc 1.176.1's Markdown of every space and tab (`ArcDataExport`, matched byte for byte against a real Arc export), saved as "Cra Data Export.md" |
 | Icon | Cra has its own icon picker, a departure from Arc's: Arc's Icon tab is one radio list of whole icons, and Cra's composes one from two parts (GitHub #1399). Under a large preview of the icon in use, a row of marks (the C in Segments, Original, Mono or Violet) and a row of backgrounds (Auto, Sand, Silver, Midnight, Blue, Violet, Forest, Amber, Coral) each pick their part, every mark going with every background; Auto, whose tile shows half of each, is Sand while macOS is in Light and Midnight in Dark, and the others keep their background in the Dark icon style too: 32 icons and the four on Auto, each an Icon Composer icon the Dock draws in the system's icon style on macOS 26 and later (`AppIconComposition`, scenario app-icon-composer). The five that shipped before keep their ids, so a saved Midnight, Mono or Violet stays picked. Arc's own set, redrawn around Cra's C, follows as Ready-made with Cra's own scenes Arcade and Landscape (#2511), then the user's own image. The pick shows in the Dock (and the Dock tile plug-in after Cra quits). Unlike Arc's AppIconApplier it never goes on the app itself, so Finder, /Applications and Launchpad keep Cra's own: Finder's custom icon on the bundle breaks the app's signature (GitHub #724; 0.1.54 and 0.1.55 did it as Arc does; AppIconBundle, scenario app-icon-signature) |
 
+Cra's own, not in Arc: while ⌘ is held, the − that a hovered pinned tab's row shows, in a folder or not, is an ✕ that
+archives the tab, as Remove Pin does; let go, it is the − again, and a click without ⌘ keeps the tab pinned as before
+(`SidebarClose.tab`, scenario pinned-row-close-command).
+
+Cra's own, not in Arc (#3255, Victor 1 Jan 2027): while ⌥ is held, the ✕ of a hovered tab that can go beside the open page
+is "Open in Split View", the mirror of Arc's separate button, and a click on it does what ⌥-clicking the row does.
+⌥-clicking a page in a Today split in the background, side by side and with no name of its own, puts the open page on
+that split's left while there is room; any other split is opened as by a plain click. ⌥-clicking a page's name in the
+open split takes it out, as ⌥ on its ✕ does. A tab that can't join keeps its ✕, which closes it
+(`SidebarRowPress.canPrependTab`, scenarios sidebar-option-join and sidebar-option-close).
+
 Cra's own, not in Arc (GitHub #999, after Dia 1.58.1's "⌘-clicking links creates tab groups", Victor 30 Nov 2026):
 Settings ▸ Links ▸ "Group links you ⌘-click", off by default. A link ⌘-clicked (or middle-clicked) in a loose Today tab
 makes an open folder "Group N" in that tab's place with the tab and then the link's in it; further links from a tab in
@@ -169,6 +180,15 @@ that tab's place with both; later ones go after the list of the newest tab it op
 reads 1, 1a, 1b, 2, 3 (`LinkTabPlacement.listEnd`). The group goes at one tab like the others, and the tab
 left over doesn't wait for a second link again (`LinkGroupFolder.gather`, `SidebarItem.linkGroupSource`, StoreTests
 `pinnedLinkGroupsGather`, scenario link-group-pinned-command-click). Which tab waits isn't saved, as nothing shows it.
+Max ▸ Tidy new tabs automatically (Cra's own, #3250, Victor 1 Jan 2027), off by default, under Tidy Tabs and only while
+that is on: new loose tabs in Today are sorted into groups without the button, by the same model and from the same six
+tabs, five seconds after they came and once their pages have loaded. Arc only has the button. Loose tabs that were there
+before come along with a new one; on their own they wait for the button. Because nobody asked for the move, a tab on
+screen stays where it is and joins its group once it is left, no group is made for one tab, nothing moves while a row is
+renamed or dragged or the pointer moves in the sidebar, and the groups and loose tabs keep their order. A tab taken out
+of a group, by ⌘Z too, isn't sorted by itself again until Cra restarts. A tab synced from another Mac is sorted there.
+Turn On Max leaves the switch alone (`TidyTabs.Automatic`, `AutomaticTidyService`, scripts/test-tidy-tabs.sh, scenario
+tidy-tabs-automatic).
 Max ▸ Tidy Group Names (Cra's own, Victor 3 Dec 2026), off by default: a link group still called "Group N" gets a name
 from its tabs by the Mac's Apple Intelligence model once two of them have titles, the way Tidy Tabs names a group. The
 name is Cra's, so the folder stays a link group (it still gathers links and goes at one tab); a group someone renamed is a
@@ -224,6 +244,13 @@ links line up, and as Chrome and Firefox place a link's tab), not in Today as Ar
 wins over "Group links you ⌘-click". A loose pinned tab, a favorite and a live folder's tab keep Arc's rule
 (`LinkTabPlacement.inPinnedFolder`). New Tab in Group (⌥⌘T) is offered with "Open folders on cards" off as well, so a
 new tab opens in the open tab's folder, a pinned one included, from the keyboard.
+
+Cra's own, not in Arc (Victor's yes, 30 Dec 2026, #3084; nothing we measured shows Arc doing it): a force click on a link, pressing deeper on a Force Touch trackpad,
+opens the Peek a ⇧-click there opens, under a switch of its own (Settings ▸ Tabs & Links ▸ Views ▸ "Force Touch to Peek",
+on by default, right below ⇧-click's; either works with the other off). The click ends as a ⇧-click as the press turns deep, in place of macOS's Look Up. With keys held, off a
+link, and in a Peek or a Little Window (where ⇧-click opens a new window) a force click does what it did.
+So it does everywhere while macOS's own setting (Trackpad ▸ Look up & data detectors) isn't a force click
+(`ForceClickPeek`, scenarios peek-force-click, peek-force-click-webkit and peek-force-click-macos-off).
 
 Cra's own, not in Arc (Victor's yes, 22 Dec 2026, #2420): Settings ▸ Tabs & Links ▸ Behavior ▸ "Open pinned tabs in Today",
 off by default. A plain click on a pinned tab opens its saved page in a new, selected Today tab, every time, also with "Reuse
@@ -405,6 +432,11 @@ Off cards the drag is Arc's: the same stack with its count and its words floats 
 rows stay in place, dimmed, no gap opens, and Arc's line shows where they land (`SidebarDragGap.look`, scenario
 sidebar-drag-picked-stack).
 A link dragged in from a page keeps Arc's line.
+With Cards in Today only (Discussion #2536), under Open folders on cards and off by default, the groups in Today are on cards and
+pinned folders look and work as they do with cards off (`AppSettings.cards(inToday:)`, scenario folder-cards-today-only):
+Arc's row, menu and folder glyph, no color, and New Folder makes a pinned folder again. A drag is that of the section it
+is over: Arc's line in Pinned, Dia's gap in Today. A pinned folder moved to Today comes on a card with what it holds, and
+a group pinned goes off it; both keep their color for when they are back.
 
 On cards a group holds a group, a box in a box, in Today as in Pinned, as Dia's do. A folder let go in Today stays a
 group there, also one let go on a group in Today, where Arc unpacks it (`TabGroupEdits.unpacksIntoToday`). A group's
@@ -465,7 +497,7 @@ top of Today (scenario tab-group-new-group-empty). ⌘Z right after New Group wi
 the group and puts each tab back where it was, also from the group's name field until a name is typed
 (`TabGroupEdits.unmade`, scenario tab-group-undo-new-group). A group's menu, a ⌘-click group's too, is Dia's, in Dia's
 order (`TabGroupEdits.menu`, scenario tab-group-menu): the swatches, Rename… and Change Icon…; Pin; New Tab in Group and
-New Group; Separate Tabs and Duplicate; Copy All Links, Share Group… and Move to ▸; Close, and Unpin and Delete on a
+New Group; Separate Tabs, Duplicate and Arc's Turn “…” into Space (#3239); Copy All Links, Share Group… and Move to ▸; Close, and Unpin and Delete on a
 pinned group. A Tidy Tabs group's has no Rename…, Change Icon…, New Group or Move to ▸, as it has no name field or icon
 of its own, holds no group and moves to no other Space; its Pin makes a plain group of it at the top of Pinned, as the
 Create Group button on its header does. Dia's Chat With is cloud AI, and its Move to Window ▸, Move to Profile ▸
@@ -533,7 +565,10 @@ icon", off by default. Arc shows an extension's popup in a detached titled windo
 switch on it is a popover as in Safari and Chrome: the system's popover material, 12 pt corners, a 20 × 10 pt arrow whose
 tip is under the middle of the extension's button, the body centred under it and kept 4 pt inside the screen, no title
 bar, and it stays where it opened. It covers Chrome's popups and the window a popup's page opens in on a WebKit page or
-with no page (`ExtensionPopover`, scenario extension-popup-popover). Off, popups are Arc's window.
+with no page (`ExtensionPopover`, scenario extension-popup-popover). Off, popups are Arc's window. With the toolbar hidden
+(Victor's yes, 30 Dec 2026, GitHub #2434), an extension picked in the menu bar's Extensions menu has its popover under that
+menu's title (scenario extension-popup-extensions-menu-title). Its shortcut and the command bar have nothing to point at
+then, nor has the menu in full screen or with the menu bar hidden, so there it opens as Arc's window.
 
 Cra's own, not in Arc (after Dia, from Toni's screenshot of 30 Nov 2026): Settings ▸ Tabs ▸ "Tab card on hover"
 (`tabHoverCard`), off by default. A pointer resting on a tab row, the open one too, opens a card right of the sidebar,
@@ -649,7 +684,8 @@ in this sweep (Essential Shortcuts window, Library pages).
 - Live Calendar on a Google Calendar favorite (8 Nov, Victor's choice: a working version, as Arc's no longer reads):
   today's timeline on hover, the gear's Last fetch / Refresh / Disable Live Calendar, the favorite's Live Calendar ▸
   submenu (Show Hover Preview, Show Time to Next Meeting, Show Next Meeting Link ▸ Never … Ten Minutes Before), the
-  tile's countdown, a Join card from two minutes before a call, and Join Meeting ⌃⌘J.
+  tile's countdown under its icon ("in 2m", "6m ago"), a row under the favorites with the next meeting and Join from two
+  minutes before a call (Arc's look, June 2024 pictures, #3093), and Join Meeting ⌃⌘J.
 - Boosts: New Boost, the editor, Zap, CSS/JS code, Library ▸ Boosts, Window ▸ View Boosts…, the Advanced switch.
 - Window dragging from the top of webpages (Victor's choice, 7 Nov: on, as in Arc).
 - AppleScript, Arc's dictionary (Victor's choice, 7 Nov: like Arc, JavaScript off by default).
@@ -724,7 +760,8 @@ Read from a 2x still of the menu beside a capture, with two easels ("Test", "Mov
   each easel by name with the easel squiggle. An easel is picked in the menu itself: there is no
   "Send To…" row opening a second list, which is what Cra had.
 - Cra: the same field and rows. Save to Library (#2154) keeps the capture in a folder of Cra's own that Library ▸
-  Media shows as Cra Captures; clicked again, the row takes it out. Typing narrows
+  Media shows as Cra Captures; clicked again, the row takes it out. Save...'s panel gets no folder, as in Arc 1.178.2
+  (from the binary), so macOS opens it in the one used last (#3259). Typing narrows
   every row by its title, Return runs the picked row or the first one left, ↑ ↓ move, Escape ends the
   mode. At most eight easels are listed, the latest edited first; typing reaches the others. What the
   field does in Arc wasn't tried (Arc can only be looked at here), so the narrowing is Cra's reading
@@ -1076,7 +1113,8 @@ intensity slider dragged end to end (CraCore `SpaceStyleControls`; the app's `Wa
   does an archived tab picked in the command bar (scenario command-bar-archived-follows-routes; Arc's own way not seen). A click on a
   downloaded picture previews it over the dimmed Library like a Media pick; other files open in their app (#2320, giladgd's
   picture of Arc; Cra: scenario library-download-picture-previews). Downloads' empty page: "Come back after you've found some cool stuff to
-  save." Cra's Open Downloads Folder and Clear Archive moved to the rail buttons' right-click.
+  save." Cra's Open Downloads Folder and Clear Archive moved to the rail buttons' right-click. Clear Downloads (not in Arc, GitHub #652)
+  is there too: it asks first, empties Library ▸ Downloads and the hover list, and leaves every file where it is.
 - A media pick's menu (its tile's right-click and the preview's ⋯): Copy Image, —, Send via iMessage,
   AirDrop, —, Show in Finder, —, Hide from Arc (Cra: "Hide from Cra"; the file stays on disk).
 - The selected rail page's glyph and the Spaces page's + take the space's colours (an olive space: a

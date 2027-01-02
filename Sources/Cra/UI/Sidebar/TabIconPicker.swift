@@ -20,7 +20,7 @@ enum TabIconPicker {
         let makerIcon: (String) -> Bool = { SpaceListView.makerIcon($0, group: id, store: store) != nil }
         guard let item = store.item(id), let content = anchor.window?.contentView,
               item.tab != nil || item.isSplit
-                || GroupIcon.picksLikeATab(item, item: { store.item($0) }, cards: store.settings.folderCards,
+                || GroupIcon.picksLikeATab(item, item: { store.item($0) }, cards: store.cards(for: id),
                                            siteIcons: store.settings.siteIconsOnFolders, makerIcon: makerIcon)
         else { return }
         let popover = NSPopover()
@@ -48,7 +48,7 @@ enum TabIconPicker {
         popover.contentViewController = host
         popover.contentSize = host.preferredContentSize
         // Arc hangs it under the tile or the icon, its arrow pointing up at it.
-        popover.show(relativeTo: anchor.convert(rect, to: content), of: content, preferredEdge: content.isFlipped ? .maxY : .minY)
+        popover.showClearOfCorners(relativeTo: anchor.convert(rect, to: content), of: content, preferredEdge: content.isFlipped ? .maxY : .minY)
         shown = popover
     }
 

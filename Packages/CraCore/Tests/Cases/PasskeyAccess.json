@@ -1,0 +1,23 @@
+{"format": 1, "source": "PasskeyAccess.swift", "functions": [
+{"id": "PasskeyAccess.action", "takes": [["self", "PasskeyAccess"]], "gives": "PasskeyAccess.Action?", "cases": [
+  {"name": "edge 1", "in": {"self":"needsEntitlement"}, "out": null},
+  {"name": "edge 2", "in": {"self":"notSetUp"}, "out": "openAutoFillSettings"},
+  {"name": "edge 3", "in": {"self":"denied"}, "out": "openPrivacySettings"},
+  {"name": "edge 4", "in": {"self":"notAsked"}, "out": "ask"},
+  {"name": "edge 5", "in": {"self":"allowed"}, "out": null}
+]},
+{"id": "PasskeyAccess.explanation", "takes": [["self", "PasskeyAccess"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"needsEntitlement"}, "out": "This copy can’t use the Mac’s passkeys. Cra from crabrowser.app can."},
+  {"name": "edge 2", "in": {"self":"denied"}, "out": "Allow Cra in Privacy & Security ▸ Passkeys Access for Web Browsers."},
+  {"name": "edge 3", "in": {"self":"allowed"}, "out": "Websites can use the passkeys saved on this Mac."},
+  {"name": "edge 4", "in": {"self":"notSetUp"}, "out": "Set up a passkey app in System Settings ▸ AutoFill & Passwords."},
+  {"name": "edge 5", "in": {"self":"notAsked"}, "out": "Let websites use the passkeys saved on this Mac."}
+]},
+{"id": "PasskeyAccess.isReady", "takes": [["self", "PasskeyAccess"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"needsEntitlement"}, "out": false},
+  {"name": "edge 2", "in": {"self":"denied"}, "out": false},
+  {"name": "edge 3", "in": {"self":"allowed"}, "out": true},
+  {"name": "edge 4", "in": {"self":"notSetUp"}, "out": false},
+  {"name": "edge 5", "in": {"self":"notAsked"}, "out": false}
+]}
+]}

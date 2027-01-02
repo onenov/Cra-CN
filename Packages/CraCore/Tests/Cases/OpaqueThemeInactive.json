@@ -1,0 +1,32 @@
+{"format": 1, "source": "OpaqueThemeInactive.swift", "functions": [
+{"id": "OpaqueThemeInactive.apply(_:shift:)", "takes": [["channel", "Double"], ["shift", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"channel":226,"shift":64}, "out": 1},
+  {"name": "edge 2", "in": {"channel":0.2,"shift":21}, "out": 1},
+  {"name": "edge 3", "in": {"channel":-0.8,"shift":0.35}, "out": 0},
+  {"name": "edge 4", "in": {"channel":-0.8,"shift":1.5}, "out": 0.7},
+  {"name": "edge 5", "in": {"channel":0.2,"shift":0}, "out": 0.2},
+  {"name": "edge 6", "in": {"channel":0.1,"shift":0.35}, "out": 0.44999999999999996},
+  {"name": "from the tests 1", "in": {"channel":0.9607843137254902,"shift":0.0392156862745098}, "out": 1}
+]},
+{"id": "OpaqueThemeInactive.darkShift", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": -0.10470588235294118}
+]},
+{"id": "OpaqueThemeInactive.lightShift(intensity:)", "takes": [["intensity", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"intensity":1}, "out": 0.02235294117647059},
+  {"name": "edge 1", "in": {"intensity":255.01}, "out": 0.02235294117647059},
+  {"name": "edge 2", "in": {"intensity":-1}, "out": 0.11372549019607843},
+  {"name": "edge 3", "in": {"intensity":0.343333}, "out": 0.06748587973856209},
+  {"name": "edge 4", "in": {"intensity":0.008}, "out": 0.11258039215686273},
+  {"name": "edge 5", "in": {"intensity":0.01}, "out": 0.11229411764705884}
+]},
+{"id": "OpaqueThemeInactive.shift(opaque:dark:windowActive:intensity:)", "takes": [["opaque", "Bool"], ["dark", "Bool"], ["windowActive", "Bool"], ["intensity", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"dark":false,"intensity":50,"opaque":false,"windowActive":true}, "out": 0},
+  {"name": "edge 2", "in": {"dark":false,"intensity":216.5,"opaque":true,"windowActive":false}, "out": 0.02235294117647059},
+  {"name": "edge 3", "in": {"dark":true,"intensity":1.5,"opaque":true,"windowActive":false}, "out": -0.10470588235294118},
+  {"name": "edge 4", "in": {"dark":false,"intensity":-0.99,"opaque":true,"windowActive":false}, "out": 0.11372549019607843},
+  {"name": "edge 5", "in": {"dark":false,"intensity":0.75,"opaque":true,"windowActive":false}, "out": 0.03398692810457517},
+  {"name": "edge 6", "in": {"dark":false,"intensity":0.5,"opaque":true,"windowActive":false}, "out": 0.049019607843137254},
+  {"name": "from the tests 1", "in": {"dark":false,"intensity":0,"opaque":true,"windowActive":false}, "out": 0.11372549019607843},
+  {"name": "from the tests 2", "in": {"dark":true,"intensity":0.5,"opaque":true,"windowActive":true}, "out": 0}
+]}
+]}

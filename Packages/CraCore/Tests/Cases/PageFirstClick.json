@@ -1,0 +1,50 @@
+{"format": 1, "source": "PageFirstClick.swift", "functions": [
+{"id": "PageFirstClick.activationSlack", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.05}
+]},
+{"id": "PageFirstClick.broughtCraForward(craIsActive:clickedAt:activatedAt:)", "takes": [["craIsActive", "Bool"], ["clickedAt", "Double"], ["activatedAt", "Double?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"activatedAt":101.03,"clickedAt":200.04,"craIsActive":true}, "out": false},
+  {"name": "edge 2", "in": {"activatedAt":null,"clickedAt":1.05,"craIsActive":true}, "out": false},
+  {"name": "edge 3", "in": {"activatedAt":256,"clickedAt":99,"craIsActive":false}, "out": true},
+  {"name": "edge 4", "in": {"activatedAt":-105,"clickedAt":98.99,"craIsActive":true}, "out": false},
+  {"name": "edge 5", "in": {"activatedAt":0.009,"clickedAt":0.05,"craIsActive":true}, "out": true},
+  {"name": "from the tests 1", "in": {"activatedAt":100,"clickedAt":105,"craIsActive":true}, "out": false},
+  {"name": "from the tests 2", "in": {"activatedAt":null,"clickedAt":105,"craIsActive":true}, "out": false},
+  {"name": "from the tests 3", "in": {"activatedAt":null,"clickedAt":100,"craIsActive":false}, "out": true},
+  {"name": "from the tests 4", "in": {"activatedAt":100,"clickedAt":100.03,"craIsActive":true}, "out": true}
+]},
+{"id": "PageFirstClick.floatingSidebarClick(craIsActive:switchFromBehind:)", "takes": [["craIsActive", "Bool"], ["switchFromBehind", "Bool"]], "gives": "(bringsCraForward: Bool, rowTakesClick: Bool)", "cases": [
+  {"name": "edge 1", "in": {"craIsActive":false,"switchFromBehind":false}, "out": {"bringsCraForward":true,"rowTakesClick":false}},
+  {"name": "edge 2", "in": {"craIsActive":true,"switchFromBehind":false}, "out": {"bringsCraForward":false,"rowTakesClick":true}},
+  {"name": "edge 3", "in": {"craIsActive":false,"switchFromBehind":true}, "out": {"bringsCraForward":true,"rowTakesClick":true}},
+  {"name": "edge 4", "in": {"craIsActive":true,"switchFromBehind":true}, "out": {"bringsCraForward":false,"rowTakesClick":true}}
+]},
+{"id": "PageFirstClick.reachesPage(craIsActive:clickedAt:activatedAt:chromiumAnswer:)", "takes": [["craIsActive", "Bool"], ["clickedAt", "Double?"], ["activatedAt", "Double?"], ["chromiumAnswer", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"activatedAt":104,"chromiumAnswer":false,"clickedAt":50.015,"craIsActive":false}, "out": false},
+  {"name": "edge 2", "in": {"activatedAt":null,"chromiumAnswer":true,"clickedAt":100.02,"craIsActive":false}, "out": false},
+  {"name": "edge 3", "in": {"activatedAt":106,"chromiumAnswer":true,"clickedAt":3599,"craIsActive":false}, "out": false},
+  {"name": "edge 4", "in": {"activatedAt":null,"chromiumAnswer":false,"clickedAt":null,"craIsActive":false}, "out": false},
+  {"name": "edge 5", "in": {"activatedAt":98.01,"chromiumAnswer":true,"clickedAt":99.01,"craIsActive":true}, "out": true},
+  {"name": "edge 6", "in": {"activatedAt":-0.02,"chromiumAnswer":false,"clickedAt":-0.05,"craIsActive":true}, "out": false},
+  {"name": "from the tests 1", "in": {"activatedAt":100,"chromiumAnswer":true,"clickedAt":105,"craIsActive":true}, "out": true},
+  {"name": "from the tests 2", "in": {"activatedAt":100,"chromiumAnswer":false,"clickedAt":105,"craIsActive":true}, "out": false},
+  {"name": "from the tests 3", "in": {"activatedAt":null,"chromiumAnswer":true,"clickedAt":105,"craIsActive":true}, "out": true},
+  {"name": "from the tests 4", "in": {"activatedAt":100,"chromiumAnswer":true,"clickedAt":100.03,"craIsActive":true}, "out": false}
+]},
+{"id": "PageFirstClick.sidebarRowTakesClick(broughtCraForward:switchFromBehind:)", "takes": [["broughtCraForward", "Bool"], ["switchFromBehind", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"broughtCraForward":false,"switchFromBehind":false}, "out": true},
+  {"name": "edge 2", "in": {"broughtCraForward":true,"switchFromBehind":false}, "out": false},
+  {"name": "edge 3", "in": {"broughtCraForward":false,"switchFromBehind":true}, "out": true},
+  {"name": "edge 4", "in": {"broughtCraForward":true,"switchFromBehind":true}, "out": true}
+]},
+{"id": "PageFirstClick.sidebarRowTakesFirstMouse(switchFromBehind:)", "takes": [["switchFromBehind", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"switchFromBehind":false}, "out": false},
+  {"name": "edge 2", "in": {"switchFromBehind":true}, "out": true}
+]},
+{"id": "PageFirstClick.sidebarRowTakesFirstMouse(switchFromBehind:broughtCraForward:)", "takes": [["switchFromBehind", "Bool"], ["broughtCraForward", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"broughtCraForward":false,"switchFromBehind":false}, "out": true},
+  {"name": "edge 2", "in": {"broughtCraForward":true,"switchFromBehind":false}, "out": false},
+  {"name": "edge 3", "in": {"broughtCraForward":false,"switchFromBehind":true}, "out": true},
+  {"name": "edge 4", "in": {"broughtCraForward":true,"switchFromBehind":true}, "out": true}
+]}
+]}

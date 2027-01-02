@@ -1,0 +1,41 @@
+# promise: #3240
+# A second click on the sidebar's New Tab row closes the command bar, as a second Command-T does and as Arc's does
+# (GitHub #3240, ikoshura, 1.0.8). The press closed the bar and the release opened it again: it flickered and stayed.
+# Real clicks through the window server (scripts/hid-click/click.m). The window is wide enough that the bar, in its
+# middle, leaves the sidebar's row free.
+requires screen
+env CRA_TEST_BACKGROUND=0
+budget rss=700 stalls50=10 perfcpu=0.2
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "searchSuggestions": false}
+cra://open?url=${PAGE}?n=behind
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?mainFrame=60,80,1400,760
+wait 1
+cra://debug?activate=1
+wait 1
+click new-tab-row
+until-log cra://debug?commandBarRows=first Cra command bar rows first: open=1 mode=newTab
+
+# The second click closes it on release, and the tab behind is still the open one (the press keeps the bar open, as
+# Arc's does, so the closing line comes from New Tab's own action, not from a press that had already closed it).
+click new-tab-row
+expect-log command bar: New Tab again, the bar closes$
+cra://debug?commandBarRows=second
+expect-log Cra command bar rows second: open=0
+cra://debug?browserWindows=second
+expect-log browser windows second: kind=normal .*open=\S*n=behind
+
+# The third opens it again.
+click new-tab-row
+until-log cra://debug?commandBarRows=third Cra command bar rows third: open=1 mode=newTab
+
+# Over the address's bar New Tab opens its own.
+cra://dismiss
+until-log cra://debug?commandBarRows=gone Cra command bar rows gone: open=0
+cra://action/editURL
+until-log cra://debug?commandBarRows=edit Cra command bar rows edit: open=1 mode=editURL
+click new-tab-row
+until-log cra://debug?commandBarRows=over-edit Cra command bar rows over-edit: open=1 mode=newTab
+cra://dismiss
+reject-log fault:

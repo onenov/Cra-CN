@@ -1,0 +1,29 @@
+# "Show scroll bars: Always", as macOS has it with a plain mouse: five picked tabs fold into one row as their drag starts, the
+# list fits then and its scroll bar goes, and the rows get its 8 pt back. The stack had no picture that wide and stayed 8 pt
+# narrower than the gap under it (fill=unshot). key=row: the picture changed once, to the wider one.
+# sidebar-drag-picked-stack has the same drag without a scroll bar.
+budget rss=900 stalls50=20
+arg -AppleShowScrollBars
+arg Always
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "autoArchiveEnabled": false, "folderCards": true}
+seed sidebar.json {"version":1,"spaceOrder":["A0000000-0000-0000-0000-000000000001"],"spaces":[{"id":"A0000000-0000-0000-0000-000000000001","title":"Home","emoji":"🏠","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]},"favoritesContainerID":"C0000000-0000-0000-0000-000000000011","pinnedContainerID":"C0000000-0000-0000-0000-000000000012","todayContainerID":"C0000000-0000-0000-0000-000000000013","createdAt":"2026-12-11T09:00:00Z"}],"items":[{"id":"C0000000-0000-0000-0000-000000000011","children":[],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000012","children":["E0000000-0000-0000-0000-000000000099"],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000013","children":["E0000000-0000-0000-0000-000000000001","E0000000-0000-0000-0000-000000000002","E0000000-0000-0000-0000-000000000003","E0000000-0000-0000-0000-000000000004","E0000000-0000-0000-0000-000000000005","E0000000-0000-0000-0000-000000000006","E0000000-0000-0000-0000-000000000007","E0000000-0000-0000-0000-000000000008","E0000000-0000-0000-0000-000000000009","E0000000-0000-0000-0000-00000000000a"],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"E0000000-0000-0000-0000-000000000099","parentID":"C0000000-0000-0000-0000-000000000012","children":[],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=p1","savedURL":"http://127.0.0.1:9/?n=p1","savedTitle":"P1"}}}},{"id":"E0000000-0000-0000-0000-000000000001","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=a","savedTitle":"A"}}}},{"id":"E0000000-0000-0000-0000-000000000002","parentID":"C0000000-0000-0000-0000-000000000013","title":"B","children":[],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=b","savedTitle":"B"}}}},{"id":"E0000000-0000-0000-0000-000000000003","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=c","savedTitle":"C"}}}},{"id":"E0000000-0000-0000-0000-000000000004","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=d","savedTitle":"D"}}}},{"id":"E0000000-0000-0000-0000-000000000005","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=e","savedTitle":"E"}}}},{"id":"E0000000-0000-0000-0000-000000000006","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=f","savedTitle":"F"}}}},{"id":"E0000000-0000-0000-0000-000000000007","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=g","savedTitle":"G"}}}},{"id":"E0000000-0000-0000-0000-000000000008","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=h","savedTitle":"H"}}}},{"id":"E0000000-0000-0000-0000-000000000009","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=i","savedTitle":"I"}}}},{"id":"E0000000-0000-0000-0000-00000000000a","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-12-11T09:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=j","savedTitle":"J"}}}}]}
+wait 3
+cra://debug?listHeight=before
+expect-log list height before: .* scrolls=yes scroller=shown legacy=yes
+# B, C, D, G and H.
+cra://debug?clickRow=E0000000-0000-0000-0000-000000000002
+wait 1
+cra://debug?clickRow=E0000000-0000-0000-0000-000000000003&mods=1048576
+wait 0.5
+cra://debug?clickRow=E0000000-0000-0000-0000-000000000004&mods=1048576
+wait 0.5
+cra://debug?clickRow=E0000000-0000-0000-0000-000000000007&mods=1048576
+wait 0.5
+cra://debug?clickRow=E0000000-0000-0000-0000-000000000008&mods=1048576
+wait 0.5
+cra://debug?reorder=own&drag=E0000000-0000-0000-0000-000000000004&path=E0000000-0000-0000-0000-000000000004:0.5&hold=0&keep=1
+expect-log reorder own: ticks=[0-9]+ places=none$
+until-log cra://debug?dragGap=own drag gap own: gap 41 d0 after \S+ before \S+ moved=none float=l8 r8 h38 fill=selected stack=5 cards=2 badge=red title="B and 4 more" key=row line=none$
+cra://debug?dragItem=own
+expect-log drag item own: l8 r0 h52 key=row space=Home window=this$
+cra://debug?dragDrop=own

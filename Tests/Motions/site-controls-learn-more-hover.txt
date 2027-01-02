@@ -1,0 +1,20 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+CATextLayer contents 250 ms curve 0.25,0.10,0.25,1.00
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+NSImageView transform 400 ms keyframes 3 linear
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+SidebarGlyphButton transform 400 ms keyframes 3 linear
+SidebarLabel transition fade 100 ms linear
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+_TtC3CraP33_9606FD7B579435143CA445F990095EEC9ToastView group 450 ms: opacity 450 ms keyframes 3 linear
+_TtC3CraP33_9606FD7B579435143CA445F990095EEC9ToastView group 450 ms: transform.scale 450 ms curve 0.42,0.00,1.00,1.00
+_TtC3CraP33_9606FD7B579435143CA445F990095EEC9ToastView transform.scale 540 ms spring mass=1.00 stiffness=440 damping=28.0
+_TtC3CraP33_F28105A05D1C785FB2F7530C7D90356028SidebarAddressAccessoryStrip opacity 0.00→1.00 150 ms curve 0.00,0.00,0.58,1.00

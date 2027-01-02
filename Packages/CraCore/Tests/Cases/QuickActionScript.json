@@ -1,0 +1,5 @@
+{"format": 1, "source": "QuickActionScript.swift", "functions": [
+{"id": "QuickActionInvocation.template", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "// args: words after the alias. currentURL: the page URL, or null.\n// Return an HTTP(S) URL, or null to search normally.\nreturn null;"}
+]}
+]}

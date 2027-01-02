@@ -31,9 +31,16 @@ public struct ExtensionProfiles: Codable, Equatable, Sendable {
     /// --cra-load-extension-profiles for the --load-extension `folders` in that order: each one's
     /// profiles joined by "|", "*" for every profile. nil when every folder loads everywhere.
     /// `containers`: tab containers' folders, which load a folder any profile loads (a container is one folder for every
-    /// space, whatever its profile).
-    public func commandLineValue(forFolders names: [String], containers: [String] = []) -> String? {
-        let values = names.map { name in folders[name].map { list in Array(Set(list.isEmpty ? [] : list + containers)).sorted().joined(separator: "|") } ?? "*" }
+    /// space, whatever its profile). `storeInstalls`: by folder in Extensions/, the containers that have the Web Store's
+    /// install of it, which the copy would replace (#3172).
+    public func commandLineValue(forFolders names: [String], containers: [String] = [],
+                                 storeInstalls: [String: Set<String>] = [:]) -> String? {
+        let values = names.map { name in
+            folders[name].map { list in
+                let loading = containers.filter { storeInstalls[name]?.contains($0) != true }
+                return Array(Set(list.isEmpty ? [] : list + loading)).sorted().joined(separator: "|")
+            } ?? "*"
+        }
         return values.allSatisfy { $0 == "*" } ? nil : values.joined(separator: ",")
     }
 

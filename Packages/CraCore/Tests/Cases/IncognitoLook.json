@@ -1,0 +1,16 @@
+{"format": 1, "source": "IncognitoLook.swift", "functions": [
+{"id": "IncognitoLook.cardLight(_:systemDark:forcedDark:incognito:)", "takes": [["appearance", "String"], ["systemDark", "Bool"], ["forcedDark", "Bool?"], ["incognito", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"appearance":"light","forcedDark":null,"incognito":false,"systemDark":true}, "out": true},
+  {"name": "edge 2", "in": {"appearance":"Arc's faint card, not the white 0.65","forcedDark":false,"incognito":true,"systemDark":false}, "out": false},
+  {"name": "edge 3", "in": {"appearance":"dark","forcedDark":null,"incognito":false,"systemDark":false}, "out": false},
+  {"name": "edge 4", "in": {"appearance":"cm+shift+t","forcedDark":true,"incognito":false,"systemDark":true}, "out": false},
+  {"name": "edge 5", "in": {"appearance":"javascript:alert(1)","forcedDark":null,"incognito":false,"systemDark":true}, "out": false},
+  {"name": "from the tests 1", "in": {"appearance":"dark","forcedDark":null,"incognito":true,"systemDark":true}, "out": false},
+  {"name": "from the tests 2", "in": {"appearance":"auto","forcedDark":null,"incognito":false,"systemDark":false}, "out": true},
+  {"name": "from the tests 3", "in": {"appearance":"dark","forcedDark":false,"incognito":false,"systemDark":true}, "out": true}
+]},
+{"id": "IncognitoLook.commandBarDark(incognito:)", "takes": [["incognito", "Bool"]], "gives": "Bool?", "cases": [
+  {"name": "edge 1", "in": {"incognito":false}, "out": null},
+  {"name": "edge 2", "in": {"incognito":true}, "out": true}
+]}
+]}

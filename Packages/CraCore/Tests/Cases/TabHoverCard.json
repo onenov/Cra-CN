@@ -1,0 +1,145 @@
+{"format": 1, "source": "TabHoverCard.swift", "functions": [
+{"id": "TabHoverCard.buttons(for:)", "takes": [["tab", "TabHoverCard.Tab"]], "gives": "[TabHoverCard.Slot]", "cases": [
+  {"name": "from the tests 1", "in": {"tab":{"appleIntelligence":true,"askOnPage":true,"blank":false,"canSplit":true,"open":false,"pinned":false}}, "out": [{"enabled":true,"help":"Pin Tab","kind":"pin","symbol":"pin"},{"enabled":true,"help":"Add to Favorites","kind":"favorite","symbol":"star"},{"enabled":true,"help":"Open in Split View","kind":"split","symbol":"rectangle.split.2x1"},{"enabled":true,"help":"Ask on Page","kind":"ask","symbol":"bubble.left"}]},
+  {"name": "from the tests 2", "in": {"tab":{"appleIntelligence":false,"askOnPage":false,"blank":true,"canSplit":true,"open":false,"pinned":false}}, "out": [{"enabled":true,"help":"Open in Split View","kind":"split","symbol":"rectangle.split.2x1"}]},
+  {"name": "from the tests 3", "in": {"tab":{"appleIntelligence":false,"askOnPage":false,"blank":false,"canSplit":true,"open":false,"pinned":true}}, "out": [{"enabled":true,"help":"Unpin Tab","kind":"pin","symbol":"pin.slash"},{"enabled":true,"help":"Add to Favorites","kind":"favorite","symbol":"star"},{"enabled":true,"help":"Open in Split View","kind":"split","symbol":"rectangle.split.2x1"}]},
+  {"name": "from the tests 4", "in": {"tab":{"appleIntelligence":false,"askOnPage":false,"blank":false,"canSplit":false,"open":true,"pinned":false}}, "out": [{"enabled":true,"help":"Pin Tab","kind":"pin","symbol":"pin"},{"enabled":true,"help":"Add to Favorites","kind":"favorite","symbol":"star"},{"enabled":true,"help":"Add Split View","kind":"split","symbol":"rectangle.split.2x1"}]},
+  {"name": "edge 1", "in": {"tab":{"appleIntelligence":true,"askOnPage":true,"blank":true,"canSplit":true,"open":true,"pinned":true}}, "out": [{"enabled":true,"help":"Add Split View","kind":"split","symbol":"rectangle.split.2x1"},{"enabled":true,"help":"Ask on Page","kind":"ask","symbol":"bubble.left"}]},
+  {"name": "from the tests 5", "in": {"tab":{"appleIntelligence":false,"askOnPage":true,"blank":false,"canSplit":true,"open":false,"pinned":false}}, "out": [{"enabled":true,"help":"Pin Tab","kind":"pin","symbol":"pin"},{"enabled":true,"help":"Add to Favorites","kind":"favorite","symbol":"star"},{"enabled":true,"help":"Open in Split View","kind":"split","symbol":"rectangle.split.2x1"}]}
+]},
+{"id": "TabHoverCard.cardHeight(titleLines:showsSite:lineHeight:)", "takes": [["titleLines", "Int"], ["showsSite", "Bool"], ["lineHeight", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"lineHeight":16,"showsSite":true,"titleLines":1}, "out": 91},
+  {"name": "from the tests 2", "in": {"lineHeight":16,"showsSite":true,"titleLines":2}, "out": 107},
+  {"name": "edge 1", "in": {"lineHeight":-91,"showsSite":true,"titleLines":91}, "out": 0},
+  {"name": "edge 2", "in": {"lineHeight":0.99,"showsSite":false,"titleLines":500}, "out": 91},
+  {"name": "edge 3", "in": {"lineHeight":91,"showsSite":true,"titleLines":47}, "out": 182},
+  {"name": "edge 4", "in": {"lineHeight":32.4,"showsSite":true,"titleLines":158}, "out": 123.4},
+  {"name": "from the tests 3", "in": {"lineHeight":16,"showsSite":false,"titleLines":2}, "out": 91}
+]},
+{"id": "TabHoverCard.cardTop(rowMidY:height:windowMinY:windowMaxY:inset:)", "takes": [["rowMidY", "CGFloat"], ["height", "CGFloat"], ["windowMinY", "CGFloat"], ["windowMaxY", "CGFloat"], ["inset", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"height":91,"inset":18,"rowMidY":30,"windowMaxY":900,"windowMinY":0}, "out": 109},
+  {"name": "edge 1", "in": {"height":200,"inset":119.665,"rowMidY":198.01,"windowMaxY":200.01,"windowMinY":-0.01}, "out": 319.655},
+  {"name": "edge 2", "in": {"height":1.5,"inset":0,"rowMidY":400,"windowMaxY":0,"windowMinY":-400}, "out": 0},
+  {"name": "edge 3", "in": {"height":1e-06,"inset":899.99,"rowMidY":12,"windowMaxY":168,"windowMinY":90}, "out": 989.990001},
+  {"name": "edge 4", "in": {"height":1440,"inset":1e-06,"rowMidY":17.5,"windowMaxY":1,"windowMinY":1.000001}, "out": 1441.000002},
+  {"name": "from the tests 2", "in": {"height":91,"inset":18,"rowMidY":400,"windowMaxY":900,"windowMinY":0}, "out": 445.5}
+]},
+{"id": "TabHoverCard.iconMidY(titleLines:showsSite:lineHeight:)", "takes": [["titleLines", "Int"], ["showsSite", "Bool"], ["lineHeight", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"lineHeight":16,"showsSite":true,"titleLines":1}, "out": 31.5},
+  {"name": "edge 1", "in": {"lineHeight":113.75,"showsSite":true,"titleLines":19}, "out": 1104.125},
+  {"name": "from the tests 2", "in": {"lineHeight":16,"showsSite":true,"titleLines":2}, "out": 39.5},
+  {"name": "from the tests 3", "in": {"lineHeight":16,"showsSite":false,"titleLines":1}, "out": 23},
+  {"name": "from the tests 4", "in": {"lineHeight":16,"showsSite":false,"titleLines":2}, "out": 31},
+  {"name": "edge 2", "in": {"lineHeight":0,"showsSite":true,"titleLines":1}, "out": 23.5}
+]},
+{"id": "TabHoverCard.opens(setting:row:)", "takes": [["setting", "Bool"], ["row", "TabHoverCard.Row"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"row":{"buttonDown":false,"dragging":false,"picks":1,"previewCard":false,"renaming":false,"scrolling":true},"setting":true}, "out": false},
+  {"name": "from the tests 2", "in": {"row":{"buttonDown":false,"dragging":false,"picks":1,"previewCard":true,"renaming":false,"scrolling":false},"setting":true}, "out": false},
+  {"name": "from the tests 3", "in": {"row":{"buttonDown":false,"dragging":false,"picks":1,"previewCard":false,"renaming":false,"scrolling":false},"setting":true}, "out": true},
+  {"name": "from the tests 4", "in": {"row":{"buttonDown":false,"dragging":false,"picks":1,"previewCard":false,"renaming":true,"scrolling":false},"setting":true}, "out": false},
+  {"name": "from the tests 5", "in": {"row":{"buttonDown":false,"dragging":true,"picks":1,"previewCard":false,"renaming":false,"scrolling":false},"setting":true}, "out": false},
+  {"name": "from the tests 6", "in": {"row":{"buttonDown":true,"dragging":false,"picks":1,"previewCard":false,"renaming":false,"scrolling":false},"setting":true}, "out": false},
+  {"name": "from the tests 7", "in": {"row":{"buttonDown":false,"dragging":false,"picks":2,"previewCard":false,"renaming":false,"scrolling":false},"setting":true}, "out": false},
+  {"name": "from the tests 8", "in": {"row":{"buttonDown":false,"dragging":false,"picks":1,"previewCard":false,"renaming":false,"scrolling":false},"setting":false}, "out": false}
+]},
+{"id": "TabHoverCard.site(url:)", "takes": [["url", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"url":""}, "out": null},
+  {"name": "from the tests 2", "in": {"url":"http://127.0.0.1:52011/page.html?n=one"}, "out": "127.0.0.1"},
+  {"name": "from the tests 3", "in": {"url":"about:blank"}, "out": null},
+  {"name": "from the tests 4", "in": {"url":"https://www.github.com/VictorKildahl/cra"}, "out": "github.com"},
+  {"name": "from the tests 5", "in": {"url":"https://en.wikipedia.org/wiki/Arc_(web_browser)"}, "out": "en.wikipedia.org"},
+  {"name": "edge 1", "in": {"url":"https://www.xample.com/path/page.html?q=1&b=two#part"}, "out": "xample.com"}
+]},
+{"id": "TabHoverCard.siteTop(titleLines:lineHeight:)", "takes": [["titleLines", "Int"], ["lineHeight", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"lineHeight":16,"titleLines":1}, "out": 32},
+  {"name": "edge 1", "in": {"lineHeight":21.114,"titleLines":32}, "out": 686.534},
+  {"name": "from the tests 2", "in": {"lineHeight":16,"titleLines":2}, "out": 48},
+  {"name": "edge 2", "in": {"lineHeight":1.5,"titleLines":2}, "out": 33.5},
+  {"name": "edge 3", "in": {"lineHeight":90.99,"titleLines":16}, "out": 1396.85},
+  {"name": "edge 4", "in": {"lineHeight":65,"titleLines":17}, "out": 1072}
+]},
+{"id": "TabHoverCard.slotCenters(count:width:)", "takes": [["count", "Int"], ["width", "CGFloat"]], "gives": "[CGFloat]", "cases": [
+  {"name": "from the tests 1", "in": {"count":0,"width":198}, "out": []},
+  {"name": "from the tests 2", "in": {"count":1,"width":198}, "out": [99]},
+  {"name": "from the tests 3", "in": {"count":3,"width":198}, "out": [33,99,165]},
+  {"name": "edge 1", "in": {"count":2,"width":28.01}, "out": [7.0025,21.0075]},
+  {"name": "edge 2", "in": {"count":63,"width":256}, "out": [2.0317460317460316,6.095238095238095,10.158730158730158,14.222222222222221,18.285714285714285,22.349206349206348,26.41269841269841,30.476190476190474,34.53968253968254,38.6031746031746,42.666666666666664,46.73015873015873,50.79365079365079,54.857142857142854,58.92063492063492,62.98412698412698,67.04761904761905,71.11111111111111,75.17460317460318,79.23809523809524,83.3015873015873,87.36507936507937,91.42857142857143,95.4920634920635,99.55555555555556,103.61904761904762,107.68253968253968,111.74603174603175,115.80952380952381,119.87301587301587,123.93650793650794,128,132.06349206349208,136.12698412698413,140.1904761904762,144.25396825396825,148.31746031746033,152.38095238095238,156.44444444444446,160.5079365079365,164.57142857142858,168.63492063492063,172.6984126984127,176.76190476190476,180.82539682539684,184.88888888888889,188.95238095238096,193.015873015873,197.0793650793651,201.14285714285714,205.20634920634922,209.26984126984127,213.33333333333334,217.3968253968254,221.46031746031747,225.52380952380952,229.5873015873016,233.65079365079364,237.71428571428572,241.77777777777777,245.84126984126985,249.9047619047619,253.96825396825398]},
+  {"name": "edge 3", "in": {"count":2,"width":0}, "out": [0,0]},
+  {"name": "edge 4", "in": {"count":4,"width":0}, "out": [0,0,0,0]},
+  {"name": "edge 5", "in": {"count":28,"width":0}, "out": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+]},
+{"id": "TabHoverCard.width(name:site:)", "takes": [["name", "CGFloat"], ["site", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"name":116,"site":0}, "out": 168},
+  {"name": "from the tests 2", "in": {"name":10.1,"site":0}, "out": 168},
+  {"name": "from the tests 3", "in": {"name":68.4,"site":50.8}, "out": 168},
+  {"name": "from the tests 4", "in": {"name":146,"site":0}, "out": 198},
+  {"name": "from the tests 5", "in": {"name":116.2,"site":0}, "out": 169},
+  {"name": "from the tests 6", "in": {"name":140,"site":50.8}, "out": 192}
+]},
+{"id": "TabHoverCardMetrics.buttonCenterY", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 18.5}
+]},
+{"id": "TabHoverCardMetrics.buttonSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 28}
+]},
+{"id": "TabHoverCardMetrics.corner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "TabHoverCardMetrics.glyphSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "TabHoverCardMetrics.height", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 91}
+]},
+{"id": "TabHoverCardMetrics.iconColumn", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "TabHoverCardMetrics.iconSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "TabHoverCardMetrics.maxWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 198}
+]},
+{"id": "TabHoverCardMetrics.minWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 168}
+]},
+{"id": "TabHoverCardMetrics.ring", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "TabHoverCardMetrics.siteBaselineGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 17}
+]},
+{"id": "TabHoverCardMetrics.siteSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "TabHoverCardMetrics.titleInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "TabHoverCardMetrics.titleLines", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "TabHoverCardMetrics.titleSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "TabHoverCardMetrics.titleTop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 15}
+]},
+{"id": "TabHoverCardMotion.closeDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "TabHoverCardMotion.closeDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.07}
+]},
+{"id": "TabHoverCardMotion.closeScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.95}
+]},
+{"id": "TabHoverCardMotion.openDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.075}
+]},
+{"id": "TabHoverCardMotion.openScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "TabHoverCardMotion.showDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]}
+]}

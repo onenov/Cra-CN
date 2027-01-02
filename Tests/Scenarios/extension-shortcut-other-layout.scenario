@@ -1,0 +1,15 @@
+# promise: #3229
+# An extension's shortcut works on a keyboard layout that can't type its letter, as Cra's own and Chrome's do: on a
+# Russian layout the key of the fixture's ⌥⇧Y types "Н", and it opens the popup by its place. It found no shortcut before.
+budget rss=900 stalls50=20 perfcpu=0.2
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": true}
+cra://debug?installExtension=${FIXTURES}/CommandsExtension
+relaunch
+cra://debug?windowSize=1200x800
+cra://debug?keyboardLayout=com.apple.keylayout.Russian
+cra://open?url=${PAGE}?n=shortcut-russian
+wait 3
+until-log cra://debug?chromePref=extensions.commands chrome pref extensions\.commands: .*"mac:Alt\+Shift\+Y":\{"command_name":"_execute_action"
+cra://debug?key=%D0%9D,16,655360
+expect-log extension command [a-p]{8}: opens its popup
+expect-log "GET /page\.html\?n=commands-popup-opened HTTP

@@ -1,0 +1,28 @@
+{"format": 1, "source": "FloatingSidebarUnderSheet.swift", "functions": [
+{"id": "FloatingSidebarUnderSheet.covers(sheetOpen:sidebarDetached:)", "takes": [["sheetOpen", "Bool"], ["sidebarDetached", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"sheetOpen":true,"sidebarDetached":true}, "out": true},
+  {"name": "from the tests 2", "in": {"sheetOpen":false,"sidebarDetached":true}, "out": false},
+  {"name": "from the tests 3", "in": {"sheetOpen":true,"sidebarDetached":false}, "out": false},
+  {"name": "edge 1", "in": {"sheetOpen":false,"sidebarDetached":false}, "out": false}
+]},
+{"id": "FloatingSidebarUnderSheet.dim(dark:)", "takes": [["dark", "Bool"]], "gives": "FloatingSidebarUnderSheet.Dim", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true}, "out": {"alpha":0.482,"white":0.135}},
+  {"name": "from the tests 2", "in": {"dark":false}, "out": {"alpha":0.616,"white":0.773}}
+]},
+{"id": "FloatingSidebarUnderSheet.dimmedEdgeWhite(dark:)", "takes": [["dark", "Bool"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true}, "out": 0.58307},
+  {"name": "from the tests 2", "in": {"dark":false}, "out": 0.860168}
+]},
+{"id": "FloatingSidebarUnderSheet.fade", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "FloatingSidebarUnderSheet.hidesSidebar(askedFromSidebar:heldOpen:)", "takes": [["askedFromSidebar", "Bool"], ["heldOpen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"askedFromSidebar":true,"heldOpen":true}, "out": false},
+  {"name": "from the tests 2", "in": {"askedFromSidebar":false,"heldOpen":true}, "out": false},
+  {"name": "from the tests 3", "in": {"askedFromSidebar":true,"heldOpen":false}, "out": false},
+  {"name": "from the tests 4", "in": {"askedFromSidebar":false,"heldOpen":false}, "out": true}
+]},
+{"id": "SheetBeginning.askedFromSidebar", "takes": [], "gives": "Bool?", "cases": [
+  {"name": "value", "out": null}
+]}
+]}

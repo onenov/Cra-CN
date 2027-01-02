@@ -1,3 +1,4 @@
+# promise: #3110
 # Discussion #2773. Two synthetic fingers through Chromium's HistorySwiper with a real
 # page's delegate. The gesture can replace, but must never add to, ordinary Back/Forward.
 budget rss=900 stalls50=40
@@ -24,8 +25,16 @@ cra://debug?holdSwipe=-0.045,-0.07
 expect-log held swipe -0.045,-0.07: idle$
 cra://debug?historyMenu=withdrawn
 expect-log history menu withdrawn: closed$
+# The fingers are still down, and what they do next is not a scroll of the page (#3110).
+cra://debug?holdSwipe=wheel
+expect-log held swipe wheel: consumed$
 cra://debug?holdSwipe=-0.07
 cra://debug?holdSwipe=lift
+cra://debug?holdSwipe=momentum
+expect-log held swipe momentum: consumed$
+# The next gesture scrolls the page again.
+cra://debug?holdSwipe=scroll
+expect-log held swipe scroll: page$
 wait 1
 cra://debug?back=withdrawn
 expect-log back withdrawn: selected=\S+n=three back=1 today=1$
@@ -57,18 +66,37 @@ expect-log back jump: selected=\S+n=one back=0 today=1$
 cra://debug?historyMenu=gone
 expect-log history menu gone: closed$
 
-# Forward mirrors Back. Slide past the starting row towards the empty side to cancel.
+# Forward mirrors Back. Slid past the starting row, the list keeps it highlighted (#3110). A pull to the side cancels.
 cra://debug?holdSwipe=forward
 wait 1
 cra://debug?historyMenu=other
 expect-log history menu other: rows=2 .* selected=0$
 cra://debug?holdSwipe=-0.08
-cra://debug?historyMenu=clear
-expect-log history menu clear: rows=2 .* selected=-1$
+cra://debug?historyMenu=pastEnd
+expect-log history menu pastEnd: rows=2 .* selected=0$
+cra://debug?holdSwipe=0.045,-0.08
+expect-log held swipe 0.045,-0.08: idle$
 cra://debug?holdSwipe=lift
+# Lifted with speed left, as in #3110: the list goes and the page stays where it is.
+cra://debug?holdSwipe=momentum
+expect-log held swipe momentum: consumed$
 wait 1
 cra://debug?back=stayed
 expect-log back stayed: selected=\S+n=one back=0 today=1$
+
+# Lifted past the end, it goes to the page that is still highlighted.
+cra://debug?holdSwipe=forward
+wait 1
+cra://debug?holdSwipe=-0.08
+cra://debug?holdSwipe=lift
+wait 1
+cra://debug?back=pastEnd
+expect-log back pastEnd: selected=\S+n=two back=1 today=1$
+cra://debug?holdSwipe=back
+cra://debug?holdSwipe=lift
+wait 1
+cra://debug?back=home
+expect-log back home: selected=\S+n=one back=0 today=1$
 
 cra://debug?holdSwipe=forward
 wait 1
@@ -148,6 +176,13 @@ expect-log history menu nextStep: rows=12 .* selected=9$
 cra://debug?holdSwipe=-0.062
 cra://debug?historyMenu=reverseStep
 expect-log history menu reverseStep: rows=12 .* selected=10$
+# A slide down the whole list that curves to the side, then back up, keeps the list (#3110).
+cra://debug?holdSwipe=-0.06,-0.4
+cra://debug?historyMenu=curved
+expect-log history menu curved: rows=12 .* selected=\d+$
+cra://debug?holdSwipe=-0.06,-0.06
+cra://debug?historyMenu=curvedBack
+expect-log history menu curvedBack: rows=12 .* selected=\d+$
 cra://debug?holdSwipe=-0.460000
 wait 0.3
 cra://debug?historyMenu=shortback

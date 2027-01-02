@@ -72,8 +72,8 @@ cra://debug?settingsLayout=tabs/newTabs
 expect-log settings layout tabs/newTabs: ok
 cra://debug?settingsPane=tabs/views
 wait 1
-cra://debug?settingsRows=peek&find=Peek at links to other sites in every tab
-expect-log settings rows peek: Peek at links to other sites in every tab=shown$
+cra://debug?settingsRows=peek&find=Force Touch to Peek|Peek at links to other sites in every tab
+expect-log settings rows peek: Force Touch to Peek=shown, Peek at links to other sites in every tab=shown$
 cra://debug?settingsLayout=tabs/views
 expect-log settings layout tabs/views: ok
 cra://debug?settingsPane=ai/max

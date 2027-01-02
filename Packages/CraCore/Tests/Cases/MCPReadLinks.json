@@ -1,0 +1,8 @@
+{"format": 1, "source": "MCPReadLinks.swift", "functions": [
+{"id": "MCPReadLinks.limit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 50}
+]},
+{"id": "MCPReadLinks.script", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "      const seenLinks = new Set();\n      const pushLink = a => {\n        if (links.length >= 50 || !(a instanceof HTMLAnchorElement)) return;\n        const raw = a.getAttribute('href');\n        if (raw === null) return;\n        const trimmed = raw.replace(/^[\\u0000-\\u0020]+|[\\u0000-\\u0020]+$/g, '');\n        if (!trimmed || !trimmed.trim()) return;\n        const proto = String(a.protocol || '').toLowerCase();\n        if (proto === 'javascript:' || /^javascript:/i.test(trimmed.replace(/[\\t\\n\\r]+/g, ''))) return;\n        const url = cut(a.href || '', 1000);\n        if (!url.trim() || /^javascript:/i.test(url.trim())) return;\n        const text = cut(a.innerText || '', 150);\n        const key = text.length + ':' + text + '\\0' + url;\n        if (seenLinks.has(key)) return;\n        seenLinks.add(key);\n        links.push({text, url});\n      };"}
+]}
+]}

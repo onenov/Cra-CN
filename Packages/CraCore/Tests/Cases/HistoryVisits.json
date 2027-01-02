@@ -1,0 +1,9 @@
+{"format": 1, "source": "HistoryVisits.swift", "functions": [
+{"id": "HistoryVisits.counts(statusCode:)", "takes": [["statusCode", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"statusCode":199}, "out": true},
+  {"name": "edge 2", "in": {"statusCode":404}, "out": false}
+]},
+{"id": "HistoryVisits.redirectColumns", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["transition","url"]}
+]}
+]}

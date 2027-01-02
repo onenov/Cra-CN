@@ -1,0 +1,8 @@
+{"format": 1, "source": "CommandBarComposing.swift", "functions": [
+{"id": "CommandBarComposing.change(composing:deleting:)", "takes": [["composing", "Bool"], ["deleting", "Bool"]], "gives": "CommandBarComposing.Change", "cases": [
+  {"name": "from the tests 1", "in": {"composing":true,"deleting":true}, "out": {"completes":false,"lists":true,"settles":false}},
+  {"name": "from the tests 2", "in": {"composing":false,"deleting":true}, "out": {"completes":false,"lists":true,"settles":true}},
+  {"name": "from the tests 3", "in": {"composing":true,"deleting":false}, "out": {"completes":false,"lists":true,"settles":false}},
+  {"name": "from the tests 4", "in": {"composing":false,"deleting":false}, "out": {"completes":true,"lists":true,"settles":true}}
+]}
+]}

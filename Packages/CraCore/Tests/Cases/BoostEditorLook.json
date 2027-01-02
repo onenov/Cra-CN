@@ -1,0 +1,42 @@
+{"format": 1, "source": "BoostEditorLook.swift", "functions": [
+{"id": "BoostEditorLook.button", "takes": [], "gives": "BoostEditorLook.Shade", "cases": [
+  {"name": "value", "out": {"b":237,"g":235,"r":235}}
+]},
+{"id": "BoostEditorLook.buttonFill(hovered:)", "takes": [["hovered", "Bool"]], "gives": "BoostEditorLook.Shade", "cases": [
+  {"name": "edge 1", "in": {"hovered":false}, "out": {"b":237,"g":235,"r":235}},
+  {"name": "edge 2", "in": {"hovered":true}, "out": {"b":224,"g":223,"r":223}}
+]},
+{"id": "BoostEditorLook.buttonHover", "takes": [], "gives": "BoostEditorLook.Shade", "cases": [
+  {"name": "value", "out": {"b":224,"g":223,"r":223}}
+]},
+{"id": "BoostEditorLook.done", "takes": [], "gives": "BoostEditorLook.Shade", "cases": [
+  {"name": "value", "out": {"b":172,"g":171,"r":171}}
+]},
+{"id": "BoostEditorLook.doneHover", "takes": [], "gives": "BoostEditorLook.Shade", "cases": [
+  {"name": "value", "out": {"b":148,"g":147,"r":147}}
+]},
+{"id": "BoostEditorLook.fontDisc(picked:hovered:)", "takes": [["picked", "Bool"], ["hovered", "Bool"]], "gives": "BoostEditorLook.Shade?", "cases": [
+  {"name": "edge 1", "in": {"hovered":false,"picked":false}, "out": null},
+  {"name": "edge 2", "in": {"hovered":true,"picked":false}, "out": {"b":236,"g":236,"r":236}},
+  {"name": "edge 3", "in": {"hovered":false,"picked":true}, "out": {"b":217,"g":217,"r":217}},
+  {"name": "edge 4", "in": {"hovered":true,"picked":true}, "out": {"b":217,"g":217,"r":217}}
+]},
+{"id": "BoostEditorLook.fontHover", "takes": [], "gives": "BoostEditorLook.Shade", "cases": [
+  {"name": "value", "out": {"b":236,"g":236,"r":236}}
+]},
+{"id": "BoostEditorLook.fontPicked", "takes": [], "gives": "BoostEditorLook.Shade", "cases": [
+  {"name": "value", "out": {"b":217,"g":217,"r":217}}
+]},
+{"id": "BoostEditorLook.header", "takes": [], "gives": "BoostEditorLook.Shade", "cases": [
+  {"name": "value", "out": {"b":247,"g":245,"r":245}}
+]},
+{"id": "BoostEditorLook.movableByBackground", "takes": [], "gives": "Bool", "cases": [
+  {"name": "value", "out": true}
+]},
+{"id": "BoostEditorLook.panel", "takes": [], "gives": "BoostEditorLook.Shade", "cases": [
+  {"name": "value", "out": {"b":255,"g":253,"r":253}}
+]},
+{"id": "BoostEditorLook.remembersPosition", "takes": [], "gives": "Bool", "cases": [
+  {"name": "value", "out": false}
+]}
+]}

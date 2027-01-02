@@ -266,6 +266,11 @@ with a provisioning profile, the way Chrome, Arc and Dia ship:
 | `keychain-access-groups` = `<team>.dk.kildahl.cra.webauthn` | Chromium's Touch ID passkeys, stored in Cra's keychain group. `engine/chromium/patches/webauthn-keychain-access-group.patch` derives the group from the app's `application-identifier` (Chromium's branding has no team ID). |
 | `com.apple.developer.web-browser.public-key-credential` | iCloud Keychain passkeys (Passwords app), through Chromium's own iCloud Keychain code. Managed: Apple must approve it. |
 
+Known limit (#3136): on macOS 14, Sign in with Apple can refuse an iCloud Keychain passkey with "Your browser needs
+to be updated". Apple's page asks for data stored with the passkey (`largeBlob`), and on the reporter's Mac (14.8.10)
+it came back without any; Google Chrome shows the same error. Signing in works there with the site on Safari's engine (Site Control
+Center ▸ Safari's Engine) or with the passkey on a phone.
+
 One-time setup, as the Account Holder:
 
 1. Request the entitlement for `dk.kildahl.cra` at
@@ -399,13 +404,20 @@ are the controls. Details and Arc's original are in `docs/arc-reverse-engineerin
   the ZIPs and feeds (the workflow uploads `dist/*` and includes patches in `SHA256SUMS.txt`).
   Set `CRA_DELTAS=0` to skip automatic downloads or supply `CRA_DELTA_PREV_APPS` with local app
   paths, one per line. Test with `scripts/test-appcast-deltas.sh`.
+- **A newer release while an update waits.** Sparkle looks for nothing newer once an update is downloaded, so a Cra
+  that wasn't restarted across two releases updated twice (30 Dec 2026). Cra reads the feed itself meanwhile (CraCore
+  `StagedUpdateRefresh`): every 8 hours, before the automatic restart, and when a person clicks the banner or Check for
+  Updates…. A newer release has the waiting one thrown away and is downloaded; after a click the updater window shows the
+  download and Cra restarts when it is done. Without an answer from the feed the waiting update is installed. A download
+  that fails is tried again after 1, 5, 15 and 60 minutes. Quitting installs what waits, without a look.
+  `scripts/test-update-newest.sh` runs it all with the vendored Sparkle in a stand-in app.
 - **Fetching Sparkle** takes a kernel lock (`lockf` on `vendor/.sparkle.lock`), so the test suites `scripts/test.sh`
   runs side by side don't replace the folder under each other, and a killed fetch leaves no lock behind
   (`scripts/test-fetch-sparkle.sh`).
 
 ### Maintenance release feed
 
-Each release ships one version. The app checks `https://io.orevx.com/update/Browser/Cra/current/`
+Each release ships one version. The app checks `https://io.orevx.com/App/Cra/current/`
 with `appcast.xml` for Apple silicon or `appcast-intel.xml` for Intel. The app ignores
 any old `updateChannel` value. Each feed contains one signed full archive and optional deltas.
 The NAS publisher mirrors these files to the matching legacy Stable URLs for older clients.
@@ -426,6 +438,9 @@ ungoogled-chromium's and the branding in the tree. Publish both CPUs into one pr
 build of the same Chrome version. `publish-engine.sh` also writes the file's SHA-256 there (`PINNED_RELEASE`,
 `SHA256_arm64`, `SHA256_x64`; `scripts/pin-engine.py`): commit it with the new `ENGINE_RELEASE`. A build takes no other
 file, also when the one on GitHub was replaced.
+
+An archive from anywhere else goes in with `ENGINE_URL`, and with its own SHA-256 in `ENGINE_SHA256` it is checked the
+same way. A mismatch names both hashes and the CPU, and nothing is installed.
 
 **A release ships an engine with every Chrome security fix.** Pushing a `vX.Y.Z` tag from Claude Code runs
 `scripts/check-engine-release-hook.sh`, which stops the push when `ENGINE_VERSION` lacks a security

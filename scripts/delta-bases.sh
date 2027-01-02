@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 DIR="$1"
 SUFFIX="$2"
 FEED="appcast$(echo "$SUFFIX" | tr '[:upper:]' '[:lower:]').xml"
-ROOT=https://io.orevx.com/update/Browser/Cra
+ROOT=https://io.orevx.com/App/Cra
 SIGN=vendor/sparkle/bin/sign_update
 
 fetch_base() {

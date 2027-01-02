@@ -1,0 +1,33 @@
+# promise: #3250
+# Settings ▸ Links ▸ "Group links you ⌘-click" takes the page menu's Open Link in New Tab too, which opens its tab behind
+# the page: the first link from a loose Today tab makes "Group 1" with the page and the link in it, the next one goes to
+# the group's end, and the page stays in front (reported as not grouping, from Google's results). The order is CraCore's
+# (LinkTabPlacement.linkTabSlots); link-group-command-click has the same with ⌘-clicks.
+budget rss=1200 stalls50=40
+home
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "newTabsAtTop": false, "groupCommandClickedLinks": true, "openLinksInForeground": false}
+
+cra://debug?windowSize=1200x800
+cra://open?url=${PAGE}?n=other
+expect-log n=other HTTP
+cra://open?url=${PAGE}?n=page
+expect-log n=page HTTP
+cra://debug?cdp=Runtime.evaluate&params={"expression":"const a=document.createElement('a');a.id='menu-link';a.href='${PAGE}?n=l1';a.textContent='link';a.style='position:fixed;inset:0;z-index:99999';document.body.append(a);'placed l1'"}
+expect-log "value":"placed l1"
+cra://debug?nextPageMenuCommand=IDC_CONTENT_CONTEXT_OPENLINKNEWTAB
+expect-log Cra next page menu command IDC_CONTENT_CONTEXT_OPENLINKNEWTAB: set
+cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mousePressed","x":300,"y":300,"button":"right","buttons":2,"clickCount":1}
+cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mouseReleased","x":300,"y":300,"button":"right","buttons":0,"clickCount":1}
+expect-log n=l1 HTTP
+until-log cra://debug?todayOrder=one today order one: \S+n=other \| Group 1\{\S+n=page , \S+n=l1\}$
+
+cra://debug?cdp=Runtime.evaluate&params={"expression":"document.getElementById('menu-link').href='${PAGE}?n=l2';'placed l2'"}
+expect-log "value":"placed l2"
+cra://debug?nextPageMenuCommand=IDC_CONTENT_CONTEXT_OPENLINKNEWTAB
+expect-log Cra next page menu command IDC_CONTENT_CONTEXT_OPENLINKNEWTAB: set
+cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mousePressed","x":300,"y":300,"button":"right","buttons":2,"clickCount":1}
+cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mouseReleased","x":300,"y":300,"button":"right","buttons":0,"clickCount":1}
+expect-log n=l2 HTTP
+until-log cra://debug?todayOrder=two today order two: \S+n=other \| Group 1\{\S+n=page , \S+n=l1 , \S+n=l2\}$
+cra://debug?selectedTab=still
+expect-log selected tab still: \S+n=page$

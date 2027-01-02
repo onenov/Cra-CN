@@ -1,0 +1,10 @@
+# promise: #3163
+# A plain target=_blank link has no opener. Chromium may start the navigation
+# before Cra adopts the page. Only a tab that never showed a document goes.
+home
+budget rss=900 stalls50=25
+cra://open?url=${PAGE}?n=opener
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?cdp=Runtime.evaluate&params={"expression":"(a=>{a.href='/pack.zip';a.target='_blank';document.body.append(a);a.click()})(document.createElement('a'))","userGesture":true}
+until-log cra://debug?downloadState=zip&listed=1 download state zip: running=false .* finished=1 listed=1
+until-log cra://debug?back=linked back linked: selected=.*page\.html\?n=opener .*today=1$

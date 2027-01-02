@@ -1,0 +1,27 @@
+{"format": 1, "source": "DataFolderOwner.swift", "functions": [
+{"id": "DataFolderOwner.isFree(lockTarget:host:me:isAlive:)", "takes": [["lockTarget", "String?"], ["host", "String"], ["me", "Int32"], ["isAlive", "(Int32) -> Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"host":"-","isAlive":{"else":false,"table":[[[64],true],[[0],true],[[777],true],[[500],false]]},"lockTarget":"victors-mac-book","me":30}, "out": false},
+  {"name": "edge 2", "in": {"host":"","isAlive":{"else":true,"table":[[[0],false]]},"lockTarget":"mac","me":388}, "out": false},
+  {"name": "edge 3", "in": {"host":"mac-00","isAlive":{"else":false,"table":[[[777],true],[[776],true],[[500],false],[[15],true],[[501],true],[[388],true],[[127],true],[[1],true]]},"lockTarget":"mac","me":777}, "out": false},
+  {"name": "edge 4", "in": {"host":"victors-mac-book","isAlive":{"else":false,"table":[[[1],true],[[0],true]]},"lockTarget":"mac","me":127}, "out": false},
+  {"name": "edge 5", "in": {"host":"mac","isAlive":{"else":true,"table":[[[0],false]]},"lockTarget":"mac-777","me":388}, "out": false},
+  {"name": "edge 6", "in": {"host":"-","isAlive":{"else":false,"table":[[[500],false],[[0],false],[[33],true],[[200],false],[[256],true],[[501],false]]},"lockTarget":null,"me":501}, "out": true},
+  {"name": "edge 7", "in": {"host":"-","isAlive":{"else":false,"table":[]},"lockTarget":"-","me":1}, "out": false},
+  {"name": "from the tests 1", "in": {"host":"mac","isAlive":{"else":false,"table":[]},"lockTarget":null,"me":777}, "out": true},
+  {"name": "from the tests 2", "in": {"host":"mac","isAlive":{"else":false,"table":[]},"lockTarget":"mac-777","me":777}, "out": true},
+  {"name": "from the tests 3", "in": {"host":"mac","isAlive":{"else":true,"table":[[[500],true]]},"lockTarget":"mac-500","me":777}, "out": false},
+  {"name": "from the tests 4", "in": {"host":"mac","isAlive":{"else":false,"table":[[[321],false]]},"lockTarget":"mac-321","me":777}, "out": true}
+]},
+{"id": "DataFolderOwner.other(lockTarget:host:me:isAlive:)", "takes": [["lockTarget", "String?"], ["host", "String"], ["me", "Int32"], ["isAlive", "(Int32) -> Bool"]], "gives": "Int32?", "cases": [
+  {"name": "edge 1", "in": {"host":"other-321","isAlive":{"else":true,"table":[[[33],true]]},"lockTarget":"garbage","me":32}, "out": null},
+  {"name": "edge 2", "in": {"host":"","isAlive":{"else":true,"table":[[[250],false],[[125],false],[[0],false],[[15],false]]},"lockTarget":"Garbage","me":0}, "out": null},
+  {"name": "edge 3", "in": {"host":"mac-book","isAlive":{"else":false,"table":[]},"lockTarget":"mac-book-777","me":4}, "out": null},
+  {"name": "edge 4", "in": {"host":"mailto:a@example.com","isAlive":{"else":false,"table":[[[0],true],[[250],true]]},"lockTarget":"mac-book-500","me":500}, "out": null},
+  {"name": "edge 5", "in": {"host":"no lock, or our own","isAlive":{"else":true,"table":[[[3],true],[[250],true],[[778],false],[[251],true],[[51],false],[[-500],false],[[125],true],[[0],true]]},"lockTarget":null,"me":2}, "out": null},
+  {"name": "edge 6", "in": {"host":"mac-book","isAlive":{"else":false,"table":[[[1441],false],[[0],false],[[776],true],[[59],false],[[777],true],[[1],true]]},"lockTarget":"mac-book-777","me":0}, "out": 777},
+  {"name": "from the tests 1", "in": {"host":"mac-book","isAlive":{"else":false,"table":[]},"lockTarget":null,"me":777}, "out": null},
+  {"name": "from the tests 2", "in": {"host":"mac-book","isAlive":{"else":false,"table":[]},"lockTarget":"garbage","me":777}, "out": null},
+  {"name": "from the tests 3", "in": {"host":"mac-book","isAlive":{"else":false,"table":[]},"lockTarget":"mac-book-777","me":777}, "out": null},
+  {"name": "from the tests 4", "in": {"host":"mac-book","isAlive":{"else":false,"table":[[[321],false]]},"lockTarget":"mac-book-321","me":777}, "out": null}
+]}
+]}

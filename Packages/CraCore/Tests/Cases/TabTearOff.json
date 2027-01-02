@@ -1,0 +1,36 @@
+{"format": 1, "source": "TabTearOff.swift", "functions": [
+{"id": "TabTearOff.copiesTab(pinned:)", "takes": [["pinned", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"pinned":false}, "out": false},
+  {"name": "edge 2", "in": {"pinned":true}, "out": true}
+]},
+{"id": "TabTearOff.frame(size:droppedAt:visible:)", "takes": [["size", "CGSize"], ["point", "CGPoint"], ["visible", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"point":{"x":125,"y":24.01},"size":{"height":900,"width":700},"visible":{"height":186.454,"width":1,"x":250,"y":901}}, "out": {"height":900,"width":700,"x":125,"y":24.01}},
+  {"name": "edge 2", "in": {"point":{"x":0,"y":0},"size":{"height":0,"width":0},"visible":{"height":0.01,"width":4,"x":-1,"y":800}}, "out": {"height":0,"width":0,"x":0,"y":0}},
+  {"name": "edge 3", "in": {"point":{"x":451,"y":570},"size":{"height":0,"width":0},"visible":{"height":4.99,"width":2200,"x":-700,"y":820}}, "out": {"height":0,"width":0,"x":451,"y":570}},
+  {"name": "edge 4", "in": {"point":{"x":251,"y":21},"size":{"height":1440,"width":25},"visible":{"height":800,"width":1719,"x":1439,"y":20}}, "out": {"height":760,"width":25,"x":1459,"y":40}},
+  {"name": "edge 5", "in": {"point":{"x":0,"y":99.98},"size":{"height":1441,"width":99.99},"visible":{"height":636.99,"width":5,"x":1441.01,"y":349}}, "out": {"height":1441,"width":99.99,"x":0,"y":99.98}},
+  {"name": "edge 6", "in": {"point":{"x":293.847,"y":1},"size":{"height":472.372,"width":759},"visible":{"height":492.801,"width":145.072,"x":0.5,"y":558.5}}, "out": {"height":452.801,"width":105.072,"x":20.5,"y":578.5}},
+  {"name": "edge 7", "in": {"point":{"x":1.99,"y":1100.24},"size":{"height":0.99,"width":1100.25},"visible":{"height":299,"width":1101.25,"x":1.25,"y":0.99}}, "out": {"height":0.99,"width":1061.25,"x":21.25,"y":279}}
+]},
+{"id": "TabTearOff.inset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 20}
+]},
+{"id": "TabTearOff.tearsOff(isTab:incognito:dropAccepted:overAppWindow:)", "takes": [["isTab", "Bool"], ["incognito", "Bool"], ["dropAccepted", "Bool"], ["overAppWindow", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"dropAccepted":false,"incognito":false,"isTab":false,"overAppWindow":false}, "out": false},
+  {"name": "edge 2", "in": {"dropAccepted":false,"incognito":false,"isTab":true,"overAppWindow":false}, "out": true},
+  {"name": "edge 3", "in": {"dropAccepted":false,"incognito":false,"isTab":false,"overAppWindow":true}, "out": false},
+  {"name": "edge 4", "in": {"dropAccepted":true,"incognito":false,"isTab":false,"overAppWindow":false}, "out": false},
+  {"name": "edge 5", "in": {"dropAccepted":true,"incognito":false,"isTab":false,"overAppWindow":true}, "out": false},
+  {"name": "edge 6", "in": {"dropAccepted":false,"incognito":true,"isTab":false,"overAppWindow":false}, "out": false},
+  {"name": "edge 7", "in": {"dropAccepted":false,"incognito":true,"isTab":false,"overAppWindow":true}, "out": false},
+  {"name": "edge 8", "in": {"dropAccepted":true,"incognito":true,"isTab":false,"overAppWindow":false}, "out": false},
+  {"name": "edge 9", "in": {"dropAccepted":true,"incognito":true,"isTab":false,"overAppWindow":true}, "out": false},
+  {"name": "edge 10", "in": {"dropAccepted":false,"incognito":false,"isTab":true,"overAppWindow":true}, "out": false},
+  {"name": "edge 11", "in": {"dropAccepted":true,"incognito":false,"isTab":true,"overAppWindow":false}, "out": false},
+  {"name": "edge 12", "in": {"dropAccepted":true,"incognito":false,"isTab":true,"overAppWindow":true}, "out": false},
+  {"name": "edge 13", "in": {"dropAccepted":false,"incognito":true,"isTab":true,"overAppWindow":false}, "out": false},
+  {"name": "edge 14", "in": {"dropAccepted":false,"incognito":true,"isTab":true,"overAppWindow":true}, "out": false},
+  {"name": "edge 15", "in": {"dropAccepted":true,"incognito":true,"isTab":true,"overAppWindow":false}, "out": false},
+  {"name": "edge 16", "in": {"dropAccepted":true,"incognito":true,"isTab":true,"overAppWindow":true}, "out": false}
+]}
+]}

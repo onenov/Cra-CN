@@ -12,6 +12,10 @@ public enum MobileLaunchLink {
     /// The bundle identifiers of the app and its extensions all start with this.
     public static let ownBundlePrefix = "dk.kildahl.cra"
 
+    /// Whether `link` is one of Cra's own (`cra://search`), in any case, as a scheme reads. Such a link does what it names
+    /// or nothing at all: it is never an address to open a page with.
+    public static func isCraLink(_ link: URL) -> Bool { link.scheme?.lowercased() == "cra" }
+
     /// Whether a link opened by `sourceApplication` comes from Cra itself or its widget.
     public static func isOwn(sourceApplication: String?) -> Bool {
         guard let source = sourceApplication else { return false }

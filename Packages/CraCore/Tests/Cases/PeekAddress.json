@@ -1,0 +1,32 @@
+{"format": 1, "source": "PeekAddress.swift", "functions": [
+{"id": "PeekAddress.cardHasBar(showToolbar:autoHidePeekToolbar:easel:)", "takes": [["showToolbar", "Bool"], ["autoHidePeekToolbar", "Bool"], ["easel", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"autoHidePeekToolbar":false,"easel":false,"showToolbar":false}, "out": false},
+  {"name": "edge 2", "in": {"autoHidePeekToolbar":false,"easel":true,"showToolbar":false}, "out": false},
+  {"name": "edge 3", "in": {"autoHidePeekToolbar":true,"easel":false,"showToolbar":false}, "out": true},
+  {"name": "edge 4", "in": {"autoHidePeekToolbar":true,"easel":true,"showToolbar":false}, "out": false},
+  {"name": "edge 5", "in": {"autoHidePeekToolbar":false,"easel":false,"showToolbar":true}, "out": true},
+  {"name": "edge 6", "in": {"autoHidePeekToolbar":false,"easel":true,"showToolbar":true}, "out": false},
+  {"name": "edge 7", "in": {"autoHidePeekToolbar":true,"easel":false,"showToolbar":true}, "out": true},
+  {"name": "edge 8", "in": {"autoHidePeekToolbar":true,"easel":true,"showToolbar":true}, "out": false}
+]},
+{"id": "PeekAddress.fieldAccessories(_:)", "takes": [["items", "[ToolbarComposition.Item]"]], "gives": "[ToolbarComposition.Item]", "cases": [
+  {"name": "edge 1", "in": {"items":["addSplit",{"forward":{"enabled":true}},{"forward":{"enabled":true}}]}, "out": ["addSplit",{"forward":{"enabled":true}},{"forward":{"enabled":true}}]},
+  {"name": "edge 2", "in": {"items":["secondDivider","network"]}, "out": ["secondDivider","network"]},
+  {"name": "edge 3", "in": {"items":["console",{"back":{"enabled":false}},"copyURL"]}, "out": ["console",{"back":{"enabled":false}},"copyURL"]},
+  {"name": "edge 4", "in": {"items":["blockedPopups","captureWindow","console","divider",{"reload":{"enabled":true,"loading":false}},"toggleSidebar"]}, "out": ["blockedPopups","captureWindow","console","divider",{"reload":{"enabled":true,"loading":false}},"toggleSidebar"]},
+  {"name": "edge 5", "in": {"items":[{"reader":{"open":false}}]}, "out": []},
+  {"name": "edge 6", "in": {"items":[{"pinnedExtension":["👩‍👩‍👧🇩🇰"]},"console"]}, "out": [{"pinnedExtension":["👩‍👩‍👧🇩🇰"]},"console"]},
+  {"name": "edge 7", "in": {"items":[{"pinnedExtension":["👩‍👩‍👧🇩🇰"]},{"pinnedExtension":["https://github.com/crabrowser/cra/issues/1733"]}]}, "out": [{"pinnedExtension":["👩‍👩‍👧🇩🇰"]},{"pinnedExtension":["https://github.com/crabrowser/cra/issues/1733"]}]},
+  {"name": "edge 8", "in": {"items":["closePane"]}, "out": ["closePane"]},
+  {"name": "from the tests 1", "in": {"items":["copyURL","extensions",{"reader":{"open":false}}]}, "out": ["copyURL","extensions"]},
+  {"name": "from the tests 2", "in": {"items":[{"pinnedExtension":["ublock"]},"copyURL","extensions"]}, "out": [{"pinnedExtension":["ublock"]},"copyURL","extensions"]}
+]},
+{"id": "PeekAddress.sidebarShows(peek:showToolbar:)", "takes": [["peek", "PeekAddress.Page?"], ["showToolbar", "Bool"]], "gives": "PeekAddress.Page?", "cases": [
+  {"name": "edge 1", "in": {"peek":{"canGoBack":true,"canGoForward":true,"id":"00000004-0000-4000-8000-000000000004","isLoading":false,"url":"#ff8800"},"showToolbar":true}, "out": null},
+  {"name": "edge 2", "in": {"peek":null,"showToolbar":false}, "out": null},
+  {"name": "edge 3", "in": {"peek":{"canGoBack":false,"canGoForward":false,"id":"00000006-0000-4000-8000-000000000006","isLoading":true,"url":"https://github.com/crabrowser/cra/issues/1891.sub.example.co.uk"},"showToolbar":false}, "out": {"canGoBack":false,"canGoForward":false,"id":"00000006-0000-4000-8000-000000000006","isLoading":true,"url":"https://github.com/crabrowser/cra/issues/1891.sub.example.co.uk"}},
+  {"name": "edge 4", "in": {"peek":{"canGoBack":true,"canGoForward":false,"id":"00000001-0000-4000-8000-000000000001","isLoading":true,"url":"https://github.com/crabrowser/cra/issues/1891"},"showToolbar":false}, "out": {"canGoBack":true,"canGoForward":false,"id":"00000001-0000-4000-8000-000000000001","isLoading":true,"url":"https://github.com/crabrowser/cra/issues/1891"}},
+  {"name": "edge 5", "in": {"peek":{"canGoBack":true,"canGoForward":false,"id":"00000001-0000-4000-8000-000000000001","isLoading":true,"url":"192.168.0."},"showToolbar":false}, "out": {"canGoBack":true,"canGoForward":false,"id":"00000001-0000-4000-8000-000000000001","isLoading":true,"url":"192.168.0."}},
+  {"name": "edge 6", "in": {"peek":{"canGoBack":false,"canGoForward":false,"id":"00000003-0000-4000-8000-000000000003","isLoading":false,"url":"Ublock"},"showToolbar":false}, "out": {"canGoBack":false,"canGoForward":false,"id":"00000003-0000-4000-8000-000000000003","isLoading":false,"url":"Ublock"}}
+]}
+]}

@@ -140,6 +140,15 @@ extension MainWindowController {
         return "open=1 away=\(overlay.isAway ? 1 : 0)"
     }
 
+    /// cra://debug?captureSaveFolder= (#3259).
+    var debugCaptureSaveFolder: String { Self.saveFolder(of: captureOverlay?.sheetHost.attachedSheet) }
+
+    /// Whose folder a save panel opens in: one nobody gave a folder reports the one macOS opens it in.
+    static func saveFolder(of sheet: NSWindow?) -> String {
+        guard let panel = sheet as? NSSavePanel else { return "no panel" }
+        return panel.directoryURL?.standardizedFileURL == NSSavePanel().directoryURL?.standardizedFileURL ? "system" : "own"
+    }
+
     /// cra://debug?captureEditor= (#2154).
     func debugCaptureEditor(_ command: String) -> String { captureOverlay?.editor?.debug(command) ?? "closed" }
 

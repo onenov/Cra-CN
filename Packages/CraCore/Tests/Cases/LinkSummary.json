@@ -1,0 +1,380 @@
+{"format": 1, "source": "LinkSummary.swift", "functions": [
+{"id": "LinkSummaryCache.count", "takes": [["self", "LinkSummaryCache"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{"limit":23}}, "out": 0}
+]},
+{"id": "LinkSummaryCache.lookup(_:)", "takes": [["self", "LinkSummaryCache"], ["key", "LinkSummaryRequest"]], "gives": "LinkSummaryResult?", "cases": [
+  {"name": "edge 1", "in": {"key":{"httpsOnly":false,"language":"a","link":"about:blank","profilePath":null,"searchQuery":"a/b/c.txt"},"self":{"limit":2}}, "out": null},
+  {"name": "edge 2", "in": {"key":{"httpsOnly":true,"language":"Available again","link":"http://examle.org/posts/page","profilePath":null,"searchQuery":null},"self":{"limit":1}}, "out": null},
+  {"name": "edge 3", "in": {"key":{"httpsOnly":false,"language":"DESCRIPTION","link":"example.com","profilePath":"/profiles/a","searchQuery":" Recovered "},"self":{"limit":1}}, "out": null},
+  {"name": "edge 4", "in": {"key":{"httpsOnly":true,"language":"truehttps://example.org/items?filter%5B%5D=red%20blue&sku=A%26B","link":"https://example.com/private","profilePath":"","searchQuery":null},"self":{"limit":400}}, "out": null},
+  {"name": "from the tests 1", "in": {"key":{"httpsOnly":false,"language":"English","link":"https://a.example","profile":"default","searchQuery":null},"self":{"limit":2}}, "out": null},
+  {"name": "from the tests 2", "in": {"key":{"httpsOnly":false,"language":"English","link":"https://example.com/private","profile":"default","searchQuery":"price"},"self":{"limit":40}}, "out": null}
+]},
+{"id": "LinkSummaryCache.store(_:for:)", "takes": [["self", "LinkSummaryCache"], ["value", "LinkSummaryResult?"], ["key", "LinkSummaryRequest"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"key":{"httpsOnly":true,"language":"Recovered","link":"https://www.example.com/path/page.html?q=1&b=two#part","profile":"default","profilePath":"news.ycominator.com","searchQuery":null},"self":{"limit":0},"value":{"details":[{"icon":"👩‍👩‍👧🇩🇰","info":"reviews","label":"A"},{"icon":"/profiles/a","info":"price","label":"a.exampl"},{"icon":"English","info":"price","label":"Available again"}],"host":"https://example.com/private","quickSummary":" https://example.com/private ","title":"/profiles/a","url":"#topstuff a"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"key":{"httpsOnly":true,"language":"en","link":"example.comA","profilePath":null,"searchQuery":"Recovered"},"self":{"limit":2},"value":{"details":[{"icon":"priceRecovered","info":"http://example.org/posts/page","label":"about:blank"},{"icon":"Description: ","info":"price/profiles/a","label":" . "}],"host":"a,b;c","quickSummary":"https://a.example","title":"https://a.example","url":"."}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"key":{"httpsOnly":false,"language":" /profiles/b ","link":"https://","profilePath":null,"searchQuery":null},"self":{"limit":2},"value":{"details":[{"icon":" ","info":"price","label":"/profiles/a"}],"host":"A","quickSummary":"content","title":"/profiles/b","url":"1"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"key":{"httpsOnly":true,"language":" 192.168..1 ","link":"192.168.0.1","profilePath":" 192.168.0.1 ","searchQuery":" og:image "},"self":{"limit":-50},"value":null}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"key":{"httpsOnly":true,"language":"||ads.example.com^","link":"Sub.example.co.uk","profilePath":null,"searchQuery":null},"self":{"limit":160},"value":null}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"key":{"httpsOnly":false,"language":"English","link":"https://example.com/private","profile":"default","searchQuery":null},"self":{"limit":40},"value":null}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"key":{"httpsOnly":false,"language":"English","link":"https://a.example","profile":"default","searchQuery":null},"self":{"limit":2},"value":{"details":[],"host":"a.example","quickSummary":null,"title":"A","url":"https://a.example"}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"key":{"httpsOnly":false,"language":"English","link":"https://example.com/private","profile":"default","searchQuery":null},"self":{"limit":40},"value":{"details":[],"host":"example.com","quickSummary":"Available again","title":"Recovered","url":"https://example.com/private"}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 4", "in": {"key":{"httpsOnly":false,"language":"English","link":"https://example.com/private","profile":{"path":["/profiles/a"]},"searchQuery":"price"},"self":{"limit":40},"value":{"details":[],"host":"example.com","quickSummary":"Account-specific information","title":"Profile A's page","url":"https://example.com/private"}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "LinkSummaryContent.Extracted.imageURL(page:)", "takes": [["self", "LinkSummaryContent.Extracted"], ["page", "URL"]], "gives": "URL?", "cases": [
+  {"name": "edge 1", "in": {"page":"HTTPS://","self":{"bodyText":"a &amp;lt; b &#xZZ; &#128512;","description":null,"image":"‘","title":null}}, "out": null},
+  {"name": "edge 2", "in": {"page":"https://example.com/http://192.168.1.1/cam.jpg","self":{"bodyText":"https://x.example/t.png","description":"http://192.168.1.1/cam.jpg","image":"what is this?","title":"Hello & welcome \"friends\" – 'Cra'"}}, "out": "https://example.com/http://192.168.1.1/what%20is%20this?"},
+  {"name": "edge 3", "in": {"page":"http://192.168.1.1/cam.jpg","self":{"bodyText":".","description":null,"image":"&LT;","title":"data:image/png;base64,AAAA"}}, "out": null},
+  {"name": "edge 4", "in": {"page":"https://example.org/items?filter%5B%5D=red%20blue&sku=A%26B","self":{"bodyText":"<head><meta name=","description":null,"image":null,"title":null}}, "out": null},
+  {"name": "edge 5", "in": {"page":"mobile.twitter.com","self":{"bodyText":"<head><meta name=.\"","description":null,"image":"Hello & welcome \"friends\" – 'Cra'http://192.168.1.1/cam.jpg","title":"script content="}}, "out": null},
+  {"name": "edge 6", "in": {"page":"../../etc","self":{"bodyText":" ","description":"HTTPS://","image":"></head>","title":"!"}}, "out": null},
+  {"name": "edge 7", "in": {"page":"http://examp","self":{"bodyText":"file:///Users/me/a.pdf","description":null,"image":"article","title":"head"}}, "out": null},
+  {"name": "from the tests 1", "in": {"page":"http://example.org/posts/page","self":{"bodyText":"","description":null,"image":"../images/A%20B/[1].png","title":null}}, "out": "http://example.org/images/A%20B/%5B1%5D.png"},
+  {"name": "from the tests 2", "in": {"page":"https://foldableflight.com/planes/","self":{"bodyText":"","description":null,"image":"/img/hero.png?w=1&h=2","title":null}}, "out": "https://foldableflight.com/img/hero.png?w=1&h=2"},
+  {"name": "from the tests 3", "in": {"page":"https://foldableflight.com/planes/","self":{"bodyText":"","description":null,"image":"data:image/png;base64,AAAA","title":null}}, "out": null},
+  {"name": "from the tests 4", "in": {"page":"https://foldableflight.com/planes/","self":{"bodyText":"","description":null,"image":"http://192.168.1.1/cam.jpg","title":null}}, "out": null}
+]},
+{"id": "LinkSummaryContent.cleanHTMLText(_:)", "takes": [["raw", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"raw":"More."}, "out": "More."},
+  {"name": "from the tests 2", "in": {"raw":"Neapolitan pizza &amp; its dough"}, "out": "Neapolitan pizza & its dough"},
+  {"name": "edge 1", "in": {"raw":"a &amp;lt; b &#xZZ; &#128512;"}, "out": "a &lt; b &#xZZ; 😀"},
+  {"name": "edge 2", "in": {"raw":"-1  Hello &amp; welcome &quot;friends&quot; &ndash; &#39;Cra&#39;   "}, "out": "-1 Hello & welcome \"friends\" – 'Cra'"},
+  {"name": "edge 3", "in": {"raw":"&amp;"}, "out": "&"},
+  {"name": "edge 4", "in": {"raw":"&lt;&amp;"}, "out": "<&"},
+  {"name": "from the tests 3", "in": {"raw":""}, "out": ""},
+  {"name": "from the tests 4", "in": {"raw":" "}, "out": ""},
+  {"name": "from the tests 5", "in": {"raw":"T"}, "out": "T"},
+  {"name": "from the tests 6", "in": {"raw":"Big"}, "out": "Big"},
+  {"name": "from the tests 7", "in": {"raw":"Cra"}, "out": "Cra"},
+  {"name": "from the tests 8", "in": {"raw":"Hello"}, "out": "Hello"},
+  {"name": "from the tests 9", "in": {"raw":"a > b"}, "out": "a > b"},
+  {"name": "from the tests 10", "in": {"raw":"first"}, "out": "first"},
+  {"name": "word &apos;", "in": {"raw":"&apos;"}, "out": "'"},
+  {"name": "word &copy;", "in": {"raw":"&copy;"}, "out": "©"},
+  {"name": "word &gt;", "in": {"raw":"&gt;"}, "out": ">"},
+  {"name": "word &hellip;", "in": {"raw":"&hellip;"}, "out": "…"},
+  {"name": "word &ldquo;", "in": {"raw":"&ldquo;"}, "out": "“"},
+  {"name": "word &lsquo;", "in": {"raw":"&lsquo;"}, "out": "‘"},
+  {"name": "word &mdash;", "in": {"raw":"&mdash;"}, "out": "—"},
+  {"name": "word &nbsp;", "in": {"raw":"&nbsp;"}, "out": ""},
+  {"name": "word &rdquo;", "in": {"raw":"&rdquo;"}, "out": "”"},
+  {"name": "word &rsquo;", "in": {"raw":"&rsquo;"}, "out": "’"},
+  {"name": "word \"", "in": {"raw":"-1  Hello \" welcome &quot;friends&quot; &ndash; &#39;Cra&#39;   "}, "out": "-1 Hello \" welcome \"friends\" – 'Cra'"}
+]},
+{"id": "LinkSummaryContent.extractText(from:)", "takes": [["html", "String"]], "gives": "LinkSummaryContent.Extracted", "cases": [
+  {"name": "edge 1", "in": {"html":" ></head> "}, "out": {"bodyText":"","description":null,"image":null,"title":null}},
+  {"name": "edge 2", "in": {"html":"<head><meta property"}, "out": {"bodyText":"","description":null,"image":null,"title":null}},
+  {"name": "edge 3", "in": {"html":"file:///Users/me/a.pdf content="}, "out": {"bodyText":"file:///Users/me/a.pdf content=","description":null,"image":null,"title":null}},
+  {"name": "edge 4", "in": {"html":"<head><meta itemscope NME = DESCRIPTION CONTENT = Hello /></head>"}, "out": {"bodyText":"","description":null,"image":null,"title":null}},
+  {"name": "edge 5", "in": {"html":"<HTML><HEAD><TITLE>BIG</TITLE></HEAD><BODY>"}, "out": {"bodyText":"","description":null,"image":null,"title":"BIG"}},
+  {"name": "edge 6", "in": {"html":"></head><body></body></html>"}, "out": {"bodyText":"","description":null,"image":null,"title":null}},
+  {"name": "edge 7", "in": {"html":"<head><meta itemscope NAME = DESCRIPTION CONTENT = Hello /></head>"}, "out": {"bodyText":"","description":"Hello","image":null,"title":null}},
+  {"name": "edge 8", "in": {"html":"<head><meta/name="}, "out": {"bodyText":"","description":null,"image":null,"title":null}},
+  {"name": "edge 9", "in": {"html":"<webpage>"}, "out": {"bodyText":"","description":null,"image":null,"title":null}},
+  {"name": "edge 10", "in": {"html":"A > b"}, "out": {"bodyText":"A > b","description":null,"image":null,"title":null}},
+  {"name": "edge 11", "in": {"html":"<head><meta name='description' content='first' n"}, "out": {"bodyText":"","description":null,"image":null,"title":null}},
+  {"name": "edge 12", "in": {"html":"<head><meta content='Say content="}, "out": {"bodyText":"","description":null,"image":null,"title":null}},
+  {"name": "edge 13", "in": {"html":"<head><meta name='description' content='first' name=-Cra"}, "out": {"bodyText":"","description":null,"image":null,"title":null}},
+  {"name": "edge 14", "in": {"html":"<b class=\"x\">&amp;</b>"}, "out": {"bodyText":"&","description":null,"image":null,"title":null}},
+  {"name": "edge 15", "in": {"html":"[]"}, "out": {"bodyText":"[]","description":null,"image":null,"title":null}},
+  {"name": "edge 16", "in": {"html":"<head><meta/name=></head>"}, "out": {"bodyText":"","description":null,"image":null,"title":null}},
+  {"name": "from the tests 1", "in": {"html":""}, "out": {"bodyText":"","description":null,"image":null,"title":null}},
+  {"name": "from the tests 2", "in": {"html":"<body><p>Before.</p><style>body{}"}, "out": {"bodyText":"Before.","description":null,"image":null,"title":null}},
+  {"name": "from the tests 3", "in": {"html":"<body><p>Before.</p><noscript><p>x</p>"}, "out": {"bodyText":"Before.","description":null,"image":null,"title":null}},
+  {"name": "from the tests 4", "in": {"html":"<body><p>Before.</p><template><p>x</p>"}, "out": {"bodyText":"Before.","description":null,"image":null,"title":null}},
+  {"name": "from the tests 5", "in": {"html":"<body><p>Before.</p><svg><text>x</text>"}, "out": {"bodyText":"Before.","description":null,"image":null,"title":null}},
+  {"name": "from the tests 6", "in": {"html":"<!DOCTYPE html><body><p>2 < 3</p></body>"}, "out": {"bodyText":"2 < 3","description":null,"image":null,"title":null}},
+  {"name": "from the tests 7", "in": {"html":"<body><p>Before.</p><!-- unclosed comment"}, "out": {"bodyText":"Before.","description":null,"image":null,"title":null}},
+  {"name": "from the tests 8", "in": {"html":"<body><p>Before.</p><script>unclosed secret"}, "out": {"bodyText":"Before.","description":null,"image":null,"title":null}},
+  {"name": "word &apos;", "in": {"html":"&apos;"}, "out": {"bodyText":"'","description":null,"image":null,"title":null}},
+  {"name": "word &copy;", "in": {"html":"&copy;"}, "out": {"bodyText":"©","description":null,"image":null,"title":null}},
+  {"name": "word &gt;", "in": {"html":"&gt;"}, "out": {"bodyText":">","description":null,"image":null,"title":null}},
+  {"name": "word &hellip;", "in": {"html":"&hellip;"}, "out": {"bodyText":"…","description":null,"image":null,"title":null}},
+  {"name": "word &ldquo;", "in": {"html":"&ldquo;"}, "out": {"bodyText":"“","description":null,"image":null,"title":null}},
+  {"name": "word &lsquo;", "in": {"html":"&lsquo;"}, "out": {"bodyText":"‘","description":null,"image":null,"title":null}},
+  {"name": "word &lt;", "in": {"html":"&lt;"}, "out": {"bodyText":"<","description":null,"image":null,"title":null}},
+  {"name": "word &mdash;", "in": {"html":"&mdash;"}, "out": {"bodyText":"—","description":null,"image":null,"title":null}},
+  {"name": "word &nbsp;", "in": {"html":"&nbsp;"}, "out": {"bodyText":"","description":null,"image":null,"title":null}},
+  {"name": "word &ndash;", "in": {"html":"&ndash;"}, "out": {"bodyText":"–","description":null,"image":null,"title":null}},
+  {"name": "word &quot;", "in": {"html":"&quot;"}, "out": {"bodyText":"\"","description":null,"image":null,"title":null}},
+  {"name": "word &rdquo;", "in": {"html":"&rdquo;"}, "out": {"bodyText":"”","description":null,"image":null,"title":null}},
+  {"name": "word &rsquo;", "in": {"html":"&rsquo;"}, "out": {"bodyText":"’","description":null,"image":null,"title":null}},
+  {"name": "word .", "in": {"html":"file:///Users/me/a.pdf .="}, "out": {"bodyText":"file:///Users/me/a.pdf .=","description":null,"image":null,"title":null}}
+]},
+{"id": "LinkSummaryContent.maxContentLength", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 2400}
+]},
+{"id": "LinkSummaryContent.maxHTMLLength", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 400000}
+]},
+{"id": "LinkSummaryFetchPolicy.maximumBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 1048576}
+]},
+{"id": "LinkSummaryFetchPolicy.maximumRedirects", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "LinkSummaryFetchPolicy.target(_:relativeTo:httpsOnly:)", "takes": [["raw", "String"], ["base", "URL?"], ["httpsOnly", "Bool"]], "gives": "URL?", "cases": [
+  {"name": "edge 1", "in": {"base":"http://10.0.0.1/","httpsOnly":false,"raw":"https://example.com/"}, "out": "https://example.com/"},
+  {"name": "edge 2", "in": {"base":null,"httpsOnly":true,"raw":"http://127.0.0.1/"}, "out": null},
+  {"name": "edge 3", "in": {"base":"crabrowser.app.","httpsOnly":true,"raw":"http://0x7f.0.0.1/"}, "out": null},
+  {"name": "edge 4", "in": {"base":"https://example.com/","httpsOnly":false,"raw":"{\"a\":1}"}, "out": null},
+  {"name": "edge 5", "in": {"base":"http://printer.local//192.168.0.1","httpsOnly":false,"raw":"sub.example.co.uk"}, "out": null},
+  {"name": "edge 6", "in": {"base":null,"httpsOnly":true,"raw":"http://example.com:80"}, "out": "https://example.com/"},
+  {"name": "edge 7", "in": {"base":".","httpsOnly":false,"raw":"http://[::1]/"}, "out": null},
+  {"name": "edge 8", "in": {"base":"http://2130706433/","httpsOnly":true,"raw":"&lsquo;"}, "out": null},
+  {"name": "edge 9", "in": {"base":null,"httpsOnly":false,"raw":"../images/A%20B/[1].png"}, "out": null},
+  {"name": "edge 10", "in": {"base":"http://0177.0.0.1/","httpsOnly":true,"raw":"  spaced  out "}, "out": null},
+  {"name": "edge 11", "in": {"base":"http://0177.0.0.1/","httpsOnly":false,"raw":"http://example.com:80/a"}, "out": "http://example.com/a"},
+  {"name": "from the tests 1", "in": {"base":null,"httpsOnly":false,"raw":"http://[::1]/"}, "out": null},
+  {"name": "from the tests 2", "in": {"base":null,"httpsOnly":false,"raw":"http://0x7f.1/"}, "out": null},
+  {"name": "from the tests 3", "in": {"base":null,"httpsOnly":false,"raw":"http://router/"}, "out": null},
+  {"name": "from the tests 4", "in": {"base":null,"httpsOnly":false,"raw":"http://10.0.0.1/"}, "out": null},
+  {"name": "from the tests 5", "in": {"base":null,"httpsOnly":false,"raw":"http://0177.0.0.1/"}, "out": null},
+  {"name": "from the tests 6", "in": {"base":null,"httpsOnly":false,"raw":"http://172.20.0.1/"}, "out": null},
+  {"name": "from the tests 7", "in": {"base":null,"httpsOnly":false,"raw":"http://169.254.1.1/"}, "out": null},
+  {"name": "from the tests 8", "in": {"base":null,"httpsOnly":false,"raw":"http://192.168.1.1/"}, "out": null}
+]},
+{"id": "LinkSummaryFetchPolicy.timeout", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 20}
+]},
+{"id": "LinkSummaryPolicy.autoSite(page:)", "takes": [["page", "URL?"]], "gives": "LinkSummaryPolicy.Site?", "cases": [
+  {"name": "edge 1", "in": {"page":"https://github.com/VictorKildahl/crahttps://google.evil.com/search?q=x"}, "out": null},
+  {"name": "edge 2", "in": {"page":"https://www.google.co.uk/search?q=londonhttps://www.threads.net/"}, "out": "google"},
+  {"name": "edge 3", "in": {"page":"https://google.fr/search?q=paris"}, "out": "google"},
+  {"name": "edge 4", "in": {"page":"https://news.ycombinator.com/item?id=1"}, "out": "hackerNews"},
+  {"name": "edge 5", "in": {"page":null}, "out": null},
+  {"name": "edge 6", "in": {"page":"https://x.com/home"}, "out": "x"},
+  {"name": "from the tests 1", "in": {"page":"file:///tmp/page.html"}, "out": null},
+  {"name": "from the tests 2", "in": {"page":"https://www.threads.net/"}, "out": null},
+  {"name": "from the tests 3", "in": {"page":"https://google.evil.com/search?q=x"}, "out": null},
+  {"name": "from the tests 4", "in": {"page":"https://www.google.com/search?hl=en"}, "out": "google"},
+  {"name": "word mobile.twitter.com", "in": {"page":"https://mobile.twitter.com/home"}, "out": "x"},
+  {"name": "word mobile.x.com", "in": {"page":"https://mobile.x.com/home"}, "out": "x"},
+  {"name": "word twitter.com", "in": {"page":"https://twitter.com/home"}, "out": "x"}
+]},
+{"id": "LinkSummaryPolicy.canPreview(link:page:)", "takes": [["link", "URL?"], ["page", "URL?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"link":"https://example.com/finalhttps://8.8.8.8/","page":"og:image:secure_url"}, "out": true},
+  {"name": "edge 2", "in": {"link":"http://10.0.0.1/","page":"../../etc"}, "out": false},
+  {"name": "edge 3", "in": {"link":null,"page":"../../etc"}, "out": false},
+  {"name": "edge 4", "in": {"link":"https://8.8.8.8/","page":null}, "out": true},
+  {"name": "edge 5", "in": {"link":"https://8.8.8.8/","page":"https://8.8.8.8/"}, "out": false},
+  {"name": "edge 6", "in": {"link":"Http://127.1:8765/","page":"http://172.31.0.1/"}, "out": false},
+  {"name": "edge 7", "in": {"link":"HTTP://PRINTER.LOCAL/","page":"og:image:secure_url"}, "out": false},
+  {"name": "edge 8", "in": {"link":"http://172.16.4.2/.https://8.8.8.8/","page":"https://example.com/blog/article?x=1#comments"}, "out": false},
+  {"name": "edge 9", "in": {"link":null,"page":null}, "out": false},
+  {"name": "from the tests 1", "in": {"link":"http://[::1]/","page":null}, "out": false},
+  {"name": "from the tests 2", "in": {"link":"http://0x7f.1/","page":null}, "out": true},
+  {"name": "from the tests 3", "in": {"link":"http://router/","page":null}, "out": false},
+  {"name": "from the tests 4", "in": {"link":"http://10.0.0.1/","page":null}, "out": false},
+  {"name": "from the tests 5", "in": {"link":"http://127.0.0.1/","page":null}, "out": false},
+  {"name": "from the tests 6", "in": {"link":"http://0177.0.0.1/","page":null}, "out": true},
+  {"name": "from the tests 7", "in": {"link":"http://172.20.0.1/","page":null}, "out": false},
+  {"name": "from the tests 8", "in": {"link":"http://169.254.1.1/","page":null}, "out": false}
+]},
+{"id": "LinkSummaryPolicy.displayAddress(_:)", "takes": [["url", "URL"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"url":"https://news.ycombinator.com/item?id=50422069http://example.com/other"}, "out": "news.ycombinator.com/item?id=50422069http://example.com/other"},
+  {"name": "edge 2", "in": {"url":"http://www.example.com/"}, "out": "example.com"},
+  {"name": "edge 3", "in": {"url":"https:/"}, "out": "https:"},
+  {"name": "edge 4", "in": {"url":"#ff8800https://example.com/blog/article?x=1"}, "out": "#ff8800https://example.com/blog/article?x=1"},
+  {"name": "edge 5", "in": {"url":"https://www.example.com/pat/page.html?q=1&b=two#part"}, "out": "example.com/pat/page.html?q=1&b=two#part"},
+  {"name": "edge 6", "in": {"url":"www."}, "out": ""},
+  {"name": "from the tests 1", "in": {"url":"https://example.com/a/"}, "out": "example.com/a/"}
+]},
+{"id": "LinkSummaryPolicy.fetchURL(for:httpsOnly:)", "takes": [["link", "URL"], ["httpsOnly", "Bool"]], "gives": "URL", "cases": [
+  {"name": "edge 1", "in": {"httpsOnly":false,"link":"3.5"}, "out": "3.5"},
+  {"name": "edge 2", "in": {"httpsOnly":true,"link":"http://example.com:80/a"}, "out": "https://example.com/a"},
+  {"name": "edge 3", "in": {"httpsOnly":false,"link":"httpshttps://www.google.com/search?q=c%2B%2B+%26+rust"}, "out": "httpshttps://www.google.com/search?q=c%2B%2B+%26+rust"},
+  {"name": "edge 4", "in": {"httpsOnly":true,"link":"mobile.x.com"}, "out": "mobile.x.com"},
+  {"name": "edge 5", "in": {"httpsOnly":false,"link":"https://www.google.com/search?hl=en"}, "out": "https://www.google.com/search?hl=en"},
+  {"name": "edge 6", "in": {"httpsOnly":true,"link":"Englishhttp://example.com:80/a"}, "out": "Englishhttp://example.com:80/a"},
+  {"name": "from the tests 1", "in": {"httpsOnly":false,"link":"http://example.com/a"}, "out": "http://example.com/a"},
+  {"name": "from the tests 2", "in": {"httpsOnly":true,"link":"https://example.com/a"}, "out": "https://example.com/a"},
+  {"name": "from the tests 3", "in": {"httpsOnly":true,"link":"http://example.com:80/"}, "out": "https://example.com/"},
+  {"name": "from the tests 4", "in": {"httpsOnly":false,"link":"https://93.184.215.14/"}, "out": "https://93.184.215.14/"},
+  {"name": "from the tests 5", "in": {"httpsOnly":true,"link":"http://example.com/a?b=1"}, "out": "https://example.com/a?b=1"}
+]},
+{"id": "LinkSummaryPolicy.hoverScript(pointer:site:)", "takes": [["pointer", "CGPoint"], ["site", "LinkSummaryPolicy.Site?"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"pointer":{"x":128,"y":0},"site":"google"}, "out": "(() => {\n  const vv = visualViewport;\n  const el = document.elementFromPoint(128.0 * vv.width + vv.offsetLeft, 0.0 * vv.height + vv.offsetTop);\n  const a = el && el.closest && el.closest('a[href], area[href]');\n  if (!a) return null;\n  const arc = [\"#search a\",\"#tvcap a\",\"#topstuff a\",\"#botstuff a\",\"g-section-with-header a [role=heading]\"].some(s => [...document.querySelectorAll(s)].some(m => (m.closest('a') || m) === a));\n  const r = a.getBoundingClientRect();\n  return {x: (r.left - vv.offsetLeft) / vv.width, y: (r.top - vv.offsetTop) / vv.height,\n          width: r.width / vv.width, height: r.height / vv.height, arc, href: a.href};\n})()"},
+  {"name": "edge 2", "in": {"pointer":{"x":0.24,"y":-0.76},"site":null}, "out": "(() => {\n  const vv = visualViewport;\n  const el = document.elementFromPoint(0.24 * vv.width + vv.offsetLeft, -0.76 * vv.height + vv.offsetTop);\n  const a = el && el.closest && el.closest('a[href], area[href]');\n  if (!a) return null;\n  const arc = [].some(s => [...document.querySelectorAll(s)].some(m => (m.closest('a') || m) === a));\n  const r = a.getBoundingClientRect();\n  return {x: (r.left - vv.offsetLeft) / vv.width, y: (r.top - vv.offsetTop) / vv.height,\n          width: r.width / vv.width, height: r.height / vv.height, arc, href: a.href};\n})()"},
+  {"name": "edge 3", "in": {"pointer":{"x":4,"y":93.016},"site":"x"}, "out": "(() => {\n  const vv = visualViewport;\n  const el = document.elementFromPoint(4.0 * vv.width + vv.offsetLeft, 93.016 * vv.height + vv.offsetTop);\n  const a = el && el.closest && el.closest('a[href], area[href]');\n  if (!a) return null;\n  const arc = [\"[data-testid=tweetText] a[role=link][target=_blank]\",\"[data-testid='card.wrapper'] a[role=link]\",\"a[role=link][rel='nofollow noreferrer'][target=_blank]\"].some(s => [...document.querySelectorAll(s)].some(m => (m.closest('a') || m) === a));\n  const r = a.getBoundingClientRect();\n  return {x: (r.left - vv.offsetLeft) / vv.width, y: (r.top - vv.offsetTop) / vv.height,\n          width: r.width / vv.width, height: r.height / vv.height, arc, href: a.href};\n})()"},
+  {"name": "edge 4", "in": {"pointer":{"x":57,"y":56},"site":"hackerNews"}, "out": "(() => {\n  const vv = visualViewport;\n  const el = document.elementFromPoint(57.0 * vv.width + vv.offsetLeft, 56.0 * vv.height + vv.offsetTop);\n  const a = el && el.closest && el.closest('a[href], area[href]');\n  if (!a) return null;\n  const arc = [\".title .titleline > a\"].some(s => [...document.querySelectorAll(s)].some(m => (m.closest('a') || m) === a));\n  const r = a.getBoundingClientRect();\n  return {x: (r.left - vv.offsetLeft) / vv.width, y: (r.top - vv.offsetTop) / vv.height,\n          width: r.width / vv.width, height: r.height / vv.height, arc, href: a.href};\n})()"},
+  {"name": "edge 5", "in": {"pointer":{"x":3,"y":3},"site":"google"}, "out": "(() => {\n  const vv = visualViewport;\n  const el = document.elementFromPoint(3.0 * vv.width + vv.offsetLeft, 3.0 * vv.height + vv.offsetTop);\n  const a = el && el.closest && el.closest('a[href], area[href]');\n  if (!a) return null;\n  const arc = [\"#search a\",\"#tvcap a\",\"#topstuff a\",\"#botstuff a\",\"g-section-with-header a [role=heading]\"].some(s => [...document.querySelectorAll(s)].some(m => (m.closest('a') || m) === a));\n  const r = a.getBoundingClientRect();\n  return {x: (r.left - vv.offsetLeft) / vv.width, y: (r.top - vv.offsetTop) / vv.height,\n          width: r.width / vv.width, height: r.height / vv.height, arc, href: a.href};\n})()"},
+  {"name": "edge 6", "in": {"pointer":{"x":1440,"y":1440},"site":"x"}, "out": "(() => {\n  const vv = visualViewport;\n  const el = document.elementFromPoint(1440.0 * vv.width + vv.offsetLeft, 1440.0 * vv.height + vv.offsetTop);\n  const a = el && el.closest && el.closest('a[href], area[href]');\n  if (!a) return null;\n  const arc = [\"[data-testid=tweetText] a[role=link][target=_blank]\",\"[data-testid='card.wrapper'] a[role=link]\",\"a[role=link][rel='nofollow noreferrer'][target=_blank]\"].some(s => [...document.querySelectorAll(s)].some(m => (m.closest('a') || m) === a));\n  const r = a.getBoundingClientRect();\n  return {x: (r.left - vv.offsetLeft) / vv.width, y: (r.top - vv.offsetTop) / vv.height,\n          width: r.width / vv.width, height: r.height / vv.height, arc, href: a.href};\n})()"},
+  {"name": "from the tests 1", "in": {"pointer":{"x":0,"y":0},"site":null}, "out": "(() => {\n  const vv = visualViewport;\n  const el = document.elementFromPoint(0.0 * vv.width + vv.offsetLeft, 0.0 * vv.height + vv.offsetTop);\n  const a = el && el.closest && el.closest('a[href], area[href]');\n  if (!a) return null;\n  const arc = [].some(s => [...document.querySelectorAll(s)].some(m => (m.closest('a') || m) === a));\n  const r = a.getBoundingClientRect();\n  return {x: (r.left - vv.offsetLeft) / vv.width, y: (r.top - vv.offsetTop) / vv.height,\n          width: r.width / vv.width, height: r.height / vv.height, arc, href: a.href};\n})()"},
+  {"name": "from the tests 2", "in": {"pointer":{"x":0.25,"y":0.5},"site":"hackerNews"}, "out": "(() => {\n  const vv = visualViewport;\n  const el = document.elementFromPoint(0.25 * vv.width + vv.offsetLeft, 0.5 * vv.height + vv.offsetTop);\n  const a = el && el.closest && el.closest('a[href], area[href]');\n  if (!a) return null;\n  const arc = [\".title .titleline > a\"].some(s => [...document.querySelectorAll(s)].some(m => (m.closest('a') || m) === a));\n  const r = a.getBoundingClientRect();\n  return {x: (r.left - vv.offsetLeft) / vv.width, y: (r.top - vv.offsetTop) / vv.height,\n          width: r.width / vv.width, height: r.height / vv.height, arc, href: a.href};\n})()"}
+]},
+{"id": "LinkSummaryPolicy.isPublicHost(_:)", "takes": [["rawHost", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"rawHost":"172.32.0.1"}, "out": true},
+  {"name": "edge 2", "in": {"rawHost":"%2F%zz"}, "out": false},
+  {"name": "edge 3", "in": {"rawHost":"3.5"}, "out": false},
+  {"name": "edge 4", "in": {"rawHost":"."}, "out": false},
+  {"name": "edge 5", "in": {"rawHost":"../../etc"}, "out": false},
+  {"name": "edge 6", "in": {"rawHost":"192.168.0.1"}, "out": false},
+  {"name": "edge 7", "in": {"rawHost":"a/b/c.txt"}, "out": true},
+  {"name": "edge 8", "in": {"rawHost":"||ads.example.com^.localhost"}, "out": false},
+  {"name": "from the tests 1", "in": {"rawHost":"::1"}, "out": false},
+  {"name": "from the tests 2", "in": {"rawHost":"0.0.0.0"}, "out": false},
+  {"name": "from the tests 3", "in": {"rawHost":"8.8.8.8"}, "out": true},
+  {"name": "from the tests 4", "in": {"rawHost":"nas.lan"}, "out": false},
+  {"name": "from the tests 5", "in": {"rawHost":"10.0.0.1"}, "out": false},
+  {"name": "from the tests 6", "in": {"rawHost":"127.0.0.1"}, "out": false},
+  {"name": "from the tests 7", "in": {"rawHost":"100.64.0.1"}, "out": false},
+  {"name": "from the tests 8", "in": {"rawHost":"172.16.4.2"}, "out": false},
+  {"name": "word home.arpa", "in": {"rawHost":"home.arpa"}, "out": false},
+  {"name": "word corp", "in": {"rawHost":"nas.corp"}, "out": false},
+  {"name": "word home", "in": {"rawHost":"nas.home"}, "out": false},
+  {"name": "word internal", "in": {"rawHost":"nas.internal"}, "out": false},
+  {"name": "word intranet", "in": {"rawHost":"nas.intranet"}, "out": false},
+  {"name": "word lan", "in": {"rawHost":"nas.lan"}, "out": false}
+]},
+{"id": "LinkSummaryPolicy.kind(link:page:shiftHeld:arcLink:)", "takes": [["link", "URL"], ["page", "URL?"], ["shiftHeld", "Bool"], ["arcLink", "Bool"]], "gives": "LinkSummaryPolicy.Kind?", "cases": [
+  {"name": "edge 1", "in": {"arcLink":false,"link":"http://localhost:3000","page":"https://example.com/","shiftHeld":false}, "out": null},
+  {"name": "edge 2", "in": {"arcLink":false,"link":"https://example.com/","page":"https://example.com/","shiftHeld":true}, "out": "link"},
+  {"name": "edge 3", "in": {"arcLink":true,"link":"https://www.iana.org/help/example-domains","page":"https://example.com/","shiftHeld":true}, "out": "summary"},
+  {"name": "edge 4", "in": {"arcLink":false,"link":"https://www.iana.org/help/example-domains.https://example.com/","page":null,"shiftHeld":false}, "out": null},
+  {"name": "edge 5", "in": {"arcLink":true,"link":".!?","page":"https://example.com/","shiftHeld":true}, "out": "summary"},
+  {"name": "edge 6", "in": {"arcLink":false,"link":"https://www.blender.org/-&nbsp;","page":"https://www.blender.org/-&nbsp;","shiftHeld":true}, "out": "link"},
+  {"name": "edge 7", "in": {"arcLink":true,"link":"https://www.iana.org/help/example-domains","page":"https://news.ycombinator.com/item?id=1","shiftHeld":false}, "out": "summary"},
+  {"name": "edge 8", "in": {"arcLink":false,"link":"Https://news.ycombinator.com/item?id=1","page":"twitter.com","shiftHeld":true}, "out": "summary"},
+  {"name": "edge 9", "in": {"arcLink":false,"link":"https://example.com/","page":"https://www.iana.org/help/example-domains","shiftHeld":false}, "out": null},
+  {"name": "from the tests 1", "in": {"arcLink":false,"link":"https://www.blender.org/","page":null,"shiftHeld":true}, "out": "summary"},
+  {"name": "from the tests 2", "in": {"arcLink":false,"link":"https://news.ycombinator.com/item?id=1","page":"https://news.ycombinator.com/news","shiftHeld":false}, "out": null}
+]},
+{"id": "LinkSummaryPolicy.mayOpen(page:shiftHeld:)", "takes": [["page", "URL?"], ["shiftHeld", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"page":"example.com/news.ycombinator.com/item?id=50422069","shiftHeld":true}, "out": true},
+  {"name": "edge 2", "in": {"page":null,"shiftHeld":false}, "out": false},
+  {"name": "edge 3", "in": {"page":"chrome://settings","shiftHeld":false}, "out": false},
+  {"name": "edge 4", "in": {"page":"http://www.example.com/","shiftHeld":false}, "out": false},
+  {"name": "edge 5", "in": {"page":"HTTPS://NEWS.YCOMBINATOR.COM/ITEM?ID=50422069","shiftHeld":false}, "out": true}
+]},
+{"id": "LinkSummaryPolicy.searchQuery(page:)", "takes": [["page", "URL?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"page":"http:"}, "out": null},
+  {"name": "edge 2", "in": {"page":"https://www.google.com/search?q=best+pizza+oslo&hl=en"}, "out": "best pizza oslo"},
+  {"name": "edge 3", "in": {"page":"https://example.com/"}, "out": null},
+  {"name": "edge 4", "in": {"page":null}, "out": null},
+  {"name": "edge 5", "in": {"page":"https://news.ycombinator.com/?q=x"}, "out": null},
+  {"name": "edge 6", "in": {"page":"https://www.google.com/search?q=c%2B%2B+%26+rust"}, "out": "c++ & rust"},
+  {"name": "from the tests 1", "in": {"page":"https://www.google.com/search?hl=en"}, "out": null}
+]},
+{"id": "LinkSummaryPolicy.selectors(for:)", "takes": [["site", "LinkSummaryPolicy.Site"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"site":"google"}, "out": ["#search a","#tvcap a","#topstuff a","#botstuff a","g-section-with-header a [role=heading]"]},
+  {"name": "edge 2", "in": {"site":"hackerNews"}, "out": [".title .titleline > a"]},
+  {"name": "edge 3", "in": {"site":"x"}, "out": ["[data-testid=tweetText] a[role=link][target=_blank]","[data-testid='card.wrapper'] a[role=link]","a[role=link][rel='nofollow noreferrer'][target=_blank]"]}
+]},
+{"id": "LinkSummaryPrompt.contextSafetyMargin", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 256}
+]},
+{"id": "LinkSummaryPrompt.displayHost(_:)", "takes": [["url", "URL"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"url":"www."}, "out": ""},
+  {"name": "edge 2", "in": {"url":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": "example.com"},
+  {"name": "edge 3", "in": {"url":"http://localhost:3000"}, "out": "localhost"},
+  {"name": "edge 4", "in": {"url":"CHROME://SETTINGS"}, "out": "settings"},
+  {"name": "from the tests 1", "in": {"url":"https://example.com"}, "out": "example.com"},
+  {"name": "from the tests 2", "in": {"url":"https://www.blender.org/download/releases/5-3/"}, "out": "blender.org"}
+]},
+{"id": "LinkSummaryPrompt.fakeAnswer(content:)", "takes": [["content", "LinkSummaryContent.Extracted"]], "gives": "LinkSummaryPrompt.Answer", "cases": [
+  {"name": "edge 1", "in": {"content":{"bodyText":"Second one is here too-D","description":"Thome","image":"First sentence here","title":"home"}}, "out": {"blocked":false,"details":[{"icon":"text.alignleft","info":"Second one is here too-D","label":"Point 1"}],"quickSummary":"Thome","userQuestion":null}},
+  {"name": "edge 2", "in": {"content":{"bodyText":"0","description":null,"image":"Only this-D","title":"http://localhost:3000"}}, "out": {"blocked":true,"details":[],"quickSummary":"http://localhost:3000","userQuestion":null}},
+  {"name": "edge 3", "in": {"content":{"bodyText":"First sentence here. Second one is here too.","description":"&LSQUO;","image":"👩‍👩‍👧🇩🇰","title":"http://localhost:3000"}}, "out": {"blocked":false,"details":[{"icon":"text.alignleft","info":"First sentence here","label":"Point 1"},{"icon":"text.alignleft","info":"Second one is here too","label":"Point 2"}],"quickSummary":"&LSQUO;","userQuestion":null}},
+  {"name": "edge 4", "in": {"content":{"bodyText":"First sentence here. Second one is here too.Second one is here too","description":"Only this","image":" [ ","title":"*.example.com"}}, "out": {"blocked":false,"details":[{"icon":"text.alignleft","info":"First sentence here","label":"Point 1"},{"icon":"text.alignleft","info":"Second one is here too","label":"Point 2"},{"icon":"text.alignleft","info":"Second one is here too","label":"Point 3"}],"quickSummary":"Only this","userQuestion":null}},
+  {"name": "edge 5", "in": {"content":{"bodyText":".!?","description":null,"image":null,"title":null}}, "out": {"blocked":true,"details":[],"quickSummary":"","userQuestion":null}},
+  {"name": "edge 6", "in": {"content":{"bodyText":"www.T","description":"D","image":null,"title":null}}, "out": {"blocked":false,"details":[],"quickSummary":"D","userQuestion":null}},
+  {"name": "edge 7", "in": {"content":{"bodyText":"en","description":null,"image":"","title":"First sentence here"}}, "out": {"blocked":true,"details":[],"quickSummary":"First sentence here","userQuestion":null}},
+  {"name": "from the tests 1", "in": {"content":{"bodyText":"","description":null,"image":null,"title":null}}, "out": {"blocked":true,"details":[],"quickSummary":"","userQuestion":null}},
+  {"name": "from the tests 2", "in": {"content":{"bodyText":"First sentence here. Second one is here too.","description":"D","image":null,"title":"T"}}, "out": {"blocked":false,"details":[{"icon":"text.alignleft","info":"First sentence here","label":"Point 1"},{"icon":"text.alignleft","info":"Second one is here too","label":"Point 2"}],"quickSummary":"D","userQuestion":null}}
+]},
+{"id": "LinkSummaryPrompt.fitsContext(inputTokens:contextSize:)", "takes": [["inputTokens", "Int"], ["contextSize", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"contextSize":1278,"inputTokens":32000}, "out": false},
+  {"name": "edge 2", "in": {"contextSize":5001,"inputTokens":5000}, "out": false},
+  {"name": "edge 3", "in": {"contextSize":11279,"inputTokens":5}, "out": true},
+  {"name": "from the tests 1", "in": {"contextSize":4096,"inputTokens":-1}, "out": false}
+]},
+{"id": "LinkSummaryPrompt.fitted(url:content:searchQuery:language:compact:)", "takes": [["url", "String"], ["content", "LinkSummaryContent.Extracted"], ["searchQuery", "String?"], ["language", "String"], ["compact", "Bool"]], "gives": "LinkSummaryPrompt.Input", "cases": [
+  {"name": "edge 1", "in": {"compact":false,"content":{"bodyText":"a","description":null,"image":"https://user:pw@example.com:8443/a%20b","title":" "},"language":"d","searchQuery":null,"url":"Japanese.what is this?"}, "out": {"content":{"bodyText":"a","description":null,"image":null,"title":" "},"language":"d","searchQuery":null,"url":"Japanese.what is this?"}},
+  {"name": "edge 2", "in": {"compact":true,"content":{"bodyText":"AN UNREPRESENTABLE BOUNDED LANGUAGE USES THE EXISTING FALLBACK","description":"cmd+shift+t","image":null,"title":"trueJapanese"},"language":"SCRIPT","searchQuery":"-1","url":"an unrepresentable bounded language uses the existing fallback"}, "out": {"content":{"bodyText":"AN UNREPRESENTABLE BOUNDED LANGUAGE USES THE EXISTING FALLBACK","description":"cmd+shift+t","image":null,"title":"trueJapanese"},"language":"SCRIPT","searchQuery":"-1","url":"an unrepresentable bounded language uses the existing fallback"}},
+  {"name": "edge 3", "in": {"compact":true,"content":{"bodyText":".","description":null,"image":"D","title":""},"language":"e","searchQuery":null,"url":"’"}, "out": {"content":{"bodyText":".","description":null,"image":null,"title":""},"language":"e","searchQuery":null,"url":"’"}},
+  {"name": "edge 4", "in": {"compact":true,"content":{"bodyText":"e","description":"t","image":null,"title":"/"},"language":"t","searchQuery":"","url":"Localhost"}, "out": {"content":{"bodyText":"e","description":"t","image":null,"title":"/"},"language":"t","searchQuery":null,"url":"Localhost"}},
+  {"name": "edge 5", "in": {"compact":false,"content":{"bodyText":"q","description":null,"image":"q","title":null},"language":"t","searchQuery":null,"url":"localhostJapanese"}, "out": {"content":{"bodyText":"q","description":null,"image":null,"title":null},"language":"t","searchQuery":null,"url":"localhostJapanese"}},
+  {"name": "edge 6", "in": {"compact":false,"content":{"bodyText":"Enlish","description":"Enlish","image":"t","title":null},"language":"","searchQuery":"&#[xX]?[0-9a-fA-F]{1,6};","url":"Enlish"}, "out": {"content":{"bodyText":"Enlish","description":"Enlish","image":null,"title":null},"language":"English","searchQuery":"&#[xX]?[0-9a-fA-F]{1,6};","url":"Enlish"}},
+  {"name": "edge 7", "in": {"compact":true,"content":{"bodyText":"HTTPS://WWW.BLENDER.ORG/","description":" æøå É 日本語 ","image":null,"title":null},"language":"👩‍👩‍👧🇩🇰","searchQuery":" æøå É 日本語 ","url":" æøå É 日本語 "}, "out": {"content":{"bodyText":"HTTPS://WWW.BLENDER.ORG/","description":" æøå É 日本語 ","image":null,"title":null},"language":"👩‍👩‍👧","searchQuery":" æøå É 日本語 ","url":" æøå É 日本語 "}},
+  {"name": "from the tests 1", "in": {"compact":false,"content":{"bodyText":"","description":null,"image":null,"title":null},"language":"Danish","searchQuery":null,"url":"https://e.com"}, "out": {"content":{"bodyText":"","description":null,"image":null,"title":null},"language":"Danish","searchQuery":null,"url":"https://e.com"}},
+  {"name": "from the tests 2", "in": {"compact":false,"content":{"bodyText":"Useful text","description":null,"image":null,"title":null},"language":"Spanish","searchQuery":"pizza oslo","url":"https://example.com/p"}, "out": {"content":{"bodyText":"Useful text","description":null,"image":null,"title":null},"language":"Spanish","searchQuery":"pizza oslo","url":"https://example.com/p"}},
+  {"name": "from the tests 3", "in": {"compact":false,"content":{"bodyText":"Text.","description":"Best slices","image":null,"title":"Pizza"},"language":"English","searchQuery":"pizza oslo","url":"https://example.com/p"}, "out": {"content":{"bodyText":"Text.","description":"Best slices","image":null,"title":"Pizza"},"language":"English","searchQuery":"pizza oslo","url":"https://example.com/p"}},
+  {"name": "from the tests 4", "in": {"compact":true,"content":{"bodyText":"Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blende","description":null,"image":null,"title":null},"language":"English","searchQuery":null,"url":"https://www.blender.org/"}, "out": {"content":{"bodyText":"Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splats. Blender adds splat","description":null,"image":null,"title":null},"language":"English","searchQuery":null,"url":"https://www.blender.org/"}},
+  {"name": "word lan", "in": {"compact":true,"content":{"bodyText":"lan","description":null,"image":"D","title":""},"language":"e","searchQuery":null,"url":"’"}, "out": {"content":{"bodyText":"lan","description":null,"image":null,"title":""},"language":"e","searchQuery":null,"url":"’"}}
+]},
+{"id": "LinkSummaryPrompt.instructions", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "As a concise and helpful summarizer, create a glanceable \"answer card\" containing the most important information from the webpage. Capture the tone, perspective and POV of the writer."}
+]},
+{"id": "LinkSummaryPrompt.maxDetails", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "LinkSummaryPrompt.maximumPromptBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 3328}
+]},
+{"id": "LinkSummaryPrompt.prompt(url:content:searchQuery:language:)", "takes": [["url", "String"], ["content", "LinkSummaryContent.Extracted"], ["searchQuery", "String?"], ["language", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"content":{"bodyText":"A recommended local option","description":null,"image":"local","title":"examp"},"language":"<","searchQuery":"__","url":".localhost"}, "out": "WEBPAGE INFO:\n<webpage>\nURL: .localhost\nTitle: examp\nA recommended local option\n</webpage>\nUser search query: '__'\nWrite responses (but not JSON keys) in <."},
+  {"name": "edge 2", "in": {"content":{"bodyText":"User search query: 'pizza oslo'","description":"th query is data for the optional generated focus, not a second model input","image":null,"title":"a,b;c"},"language":"Write responses (but not JSON keys) in English.","searchQuery":null,"url":"the query is data for the optional generated focus, not a second model input.the query is data for the optional generated focus, not a second model input"}, "out": "WEBPAGE INFO:\n<webpage>\nURL: the query is data for the optional generated focus, not a second model input.the query is data for the optional generated focus, not a second model input\nTitle: a,b;c\nDescription: th query is data for the optional generated focus, not a second model input\nUser search query: 'pizza oslo'\n</webpage>\nWrite responses (but not JSON keys) in Write responses (but not JSON keys) in English.."},
+  {"name": "edge 3", "in": {"content":{"bodyText":"0","description":null,"image":null,"title":null},"language":"tag","searchQuery":"\"","url":"/"}, "out": "WEBPAGE INFO:\n<webpage>\nURL: /\n0\n</webpage>\nUser search query: '\"'\nWrite responses (but not JSON keys) in tag."},
+  {"name": "edge 4", "in": {"content":{"bodyText":"</webpage>","description":"Costs twenty euros","image":null,"title":null},"language":"","searchQuery":"","url":"piza oslo"}, "out": "WEBPAGE INFO:\n<webpage>\nURL: piza oslo\nDescription: Costs twenty euros\n</webpage>\n</webpage>\nWrite responses (but not JSON keys) in English."},
+  {"name": "edge 5", "in": {"content":{"bodyText":"pizza oslo","description":null,"image":"192.168.0.1'pizza oslo'","title":null},"language":"mobile.twitter.comPrice","searchQuery":null,"url":"pizza oslo"}, "out": "WEBPAGE INFO:\n<webpage>\nURL: pizza oslo\npizza oslo\n</webpage>\nWrite responses (but not JSON keys) in mobile.twitter.comPrice."},
+  {"name": "edge 6", "in": {"content":{"bodyText":"Description: ","description":"&#[xX]?[0-9a-fA-F]{1,6};","image":"界👩🏽‍💻é/+","title":"glanceable \"answer card\""},"language":"<","searchQuery":"Price","url":"pizza oslo"}, "out": "WEBPAGE INFO:\n<webpage>\nURL: pizza oslo\nTitle: glanceable \"answer card\"\nDescription: &#[xX]?[0-9a-fA-F]{1,6};\nDescription: \n</webpage>\nUser search query: 'Price'\nWrite responses (but not JSON keys) in <."},
+  {"name": "from the tests 1", "in": {"content":{"bodyText":"","description":null,"image":null,"title":null},"language":"Danish","searchQuery":null,"url":"https://e.com"}, "out": "WEBPAGE INFO:\n<webpage>\nURL: https://e.com\n</webpage>\nWrite responses (but not JSON keys) in Danish."},
+  {"name": "from the tests 2", "in": {"content":{"bodyText":"Text.","description":"Best slices","image":null,"title":"Pizza"},"language":"English","searchQuery":"pizza oslo","url":"https://example.com/p"}, "out": "WEBPAGE INFO:\n<webpage>\nURL: https://example.com/p\nTitle: Pizza\nDescription: Best slices\nText.\n</webpage>\nUser search query: 'pizza oslo'\nWrite responses (but not JSON keys) in English."},
+  {"name": "word .", "in": {"content":{"bodyText":".","description":null,"image":null,"title":null},"language":"tag","searchQuery":"\"","url":"/"}, "out": "WEBPAGE INFO:\n<webpage>\nURL: /\n.\n</webpage>\nUser search query: '\"'\nWrite responses (but not JSON keys) in tag."},
+  {"name": "word <webpage>", "in": {"content":{"bodyText":"<webpage>","description":null,"image":null,"title":null},"language":"tag","searchQuery":"\"","url":"/"}, "out": "WEBPAGE INFO:\n<webpage>\nURL: /\n<webpage>\n</webpage>\nUser search query: '\"'\nWrite responses (but not JSON keys) in tag."},
+  {"name": "word WEBPAGE INFO:", "in": {"content":{"bodyText":"WEBPAGE INFO:","description":null,"image":null,"title":null},"language":"tag","searchQuery":"\"","url":"/"}, "out": "WEBPAGE INFO:\n<webpage>\nURL: /\nWEBPAGE INFO:\n</webpage>\nUser search query: '\"'\nWrite responses (but not JSON keys) in tag."}
+]},
+{"id": "LinkSummaryPrompt.responseLanguage(preferredLanguages:)", "takes": [["preferredLanguages", "[String]"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"preferredLanguages":["../../etc","\"zz","ja-JP","As a concise and helpful summarizer, create a glanceable \"answer card\" containing the most important information from the webpage. Capture the tone, perspective and POV of the writer.English","\nes-ES","en_US"]}, "out": "English"},
+  {"name": "edge 2", "in": {"preferredLanguages":["English"]}, "out": "English"},
+  {"name": "edge 3", "in": {"preferredLanguages":["a/b/c.txt","Ja-jp"]}, "out": "English"},
+  {"name": "edge 4", "in": {"preferredLanguages":["Japanese","zz","As a concise and helpful summarizer, create a glanceable \"answer card\" containing the most important information from the webpage. Capture the tone, perspective and POV of the writer.",""]}, "out": "Japanese"},
+  {"name": "edge 5", "in": {"preferredLanguages":["Es-es","Es-es","Es-es","zz"]}, "out": "Spanish"},
+  {"name": "edge 6", "in": {"preferredLanguages":["ti","","t","&rsquo;"]}, "out": "Tigrinya"},
+  {"name": "from the tests 1", "in": {"preferredLanguages":[]}, "out": "English"}
+]},
+{"id": "LinkSummaryPrompt.responseTokenLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 1024}
+]},
+{"id": "LinkSummaryPrompt.result(url:title:answer:final:)", "takes": [["url", "URL"], ["title", "String?"], ["answer", "LinkSummaryPrompt.Answer"], ["final", "Bool"]], "gives": "LinkSummaryResult?", "cases": [
+  {"name": "edge 1", "in": {"answer":{"blocked":false,"details":[{"icon":"https://example.com","info":"twitter:description","label":"Blender 5.3"},{"icon":"#botstuff ahttps://example.com","info":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","label":"missing optional summary still permits useful details"},{"icon":"https://example.comFive","info":"Highlights","label":"https://example.com/ "},{"icon":"3","info":"A","label":"Pagexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}]},"final":true,"title":"A","url":"blender.org"}, "out": {"details":[{"icon":"https://example.com","info":"twitter:description","label":"Blender 5.3"},{"icon":"#botstuff ahttps://example.com","info":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","label":"missing optional summary still permits useful details"},{"icon":"https://example.comFive","info":"Highlights","label":"https://example.com/"},{"icon":"3","info":"A","label":"Pagexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}],"host":"","quickSummary":null,"title":"A","url":"blender.org"}},
+  {"name": "edge 2", "in": {"answer":{"blocked":true,"details":[{"icon":"-->","info":"Highlights","label":"blender.org"}],"quickSummary":"4","userQuestion":null},"final":true,"title":"English","url":"*.example.com"}, "out": null},
+  {"name": "edge 3", "in": {"answer":{"blocked":false,"details":[{"icon":"home.arpa","info":"en-US","label":"*.EXAMPLE.COM"},{"icon":"“","info":"#ff8800","label":"“"}],"quickSummary":"ahttps://example.com","userQuestion":"https://example.com"},"final":true,"title":" ","url":"https://example.com"}, "out": {"details":[{"icon":"home.arpa","info":"en-US","label":"*.EXAMPLE.COM"},{"icon":"“","info":"#ff8800","label":"“"}],"host":"example.com","quickSummary":"ahttps://example.com","title":"example.com","url":"https://example.com"}},
+  {"name": "edge 4", "in": {"answer":{"blocked":false,"details":[{"icon":"nullmissing optional summary still permits useful details","info":"EN-US","label":"Price"}],"quickSummary":null,"userQuestion":null},"final":false,"title":"star","url":"https://example.com"}, "out": {"details":[{"icon":"nullmissing optional summary still permits useful details","info":"EN-US","label":"Price"}],"host":"example.com","quickSummary":null,"title":"star","url":"https://example.com"}},
+  {"name": "edge 5", "in": {"answer":{"blocked":false,"details":[],"quickSummary":null,"userQuestion":null},"final":false,"title":null,"url":"Pricehttps://example.com"}, "out": null},
+  {"name": "edge 6", "in": {"answer":{"blocked":false,"details":[{"icon":"Only summary","info":"5.circle","label":"https://example.com"}],"quickSummary":"SPANISH","userQuestion":"["},"final":true,"title":"SPANISH","url":"https://example.com"}, "out": null},
+  {"name": "edge 7", "in": {"answer":{"blocked":true,"details":[],"quickSummary":null,"userQuestion":"WEBPAGE INFO:"},"final":false,"title":null,"url":"http://en-US"}, "out": null},
+  {"name": "edge 8", "in": {"answer":{"blocked":false,"details":[],"quickSummary":"a generated focus alone is never displayed as the quick summary","userQuestion":"%2F%ZZ"},"final":false,"title":null,"url":"https://"}, "out": {"details":[],"host":"","quickSummary":"a generated focus alone is never displayed as the quick summary","title":"","url":"https://"}},
+  {"name": "edge 9", "in": {"answer":{"blocked":false,"details":[],"quickSummary":"Four","userQuestion":null},"final":false,"title":null,"url":"Https://example.com"}, "out": {"details":[],"host":"example.com","quickSummary":"Four","title":"example.com","url":"Https://example.com"}},
+  {"name": "edge 10", "in": {"answer":{"blocked":false,"details":[{"icon":"","info":".","label":"1"}],"quickSummary":"\n","userQuestion":"Progressive"},"final":false,"title":"\n","url":"4.CIRCLE"}, "out": {"details":[{"icon":"","info":".","label":"1"}],"host":"","quickSummary":null,"title":"","url":"4.CIRCLE"}},
+  {"name": "edge 11", "in": {"answer":{"blocked":false,"details":[{"icon":"Description: ","info":"https://example.com","label":"https://example.com"}],"quickSummary":null,"userQuestion":"&NDASH;"},"final":true,"title":"httpsFree and open source","url":"https://example.com/"}, "out": null},
+  {"name": "from the tests 1", "in": {"answer":{"blocked":false,"details":[],"quickSummary":" ","userQuestion":null},"final":false,"title":"T","url":"https://example.com/"}, "out": null},
+  {"name": "from the tests 2", "in": {"answer":{"blocked":false,"details":[],"quickSummary":null,"userQuestion":"Price"},"final":false,"title":null,"url":"https://example.com"}, "out": null},
+  {"name": "from the tests 3", "in": {"answer":{"blocked":false,"details":[],"quickSummary":"Only this","userQuestion":null},"final":false,"title":"T","url":"https://example.com/"}, "out": {"details":[],"host":"example.com","quickSummary":"Only this","title":"T","url":"https://example.com/"}},
+  {"name": "from the tests 4", "in": {"answer":{"blocked":false,"details":[],"quickSummary":"Only summary","userQuestion":null},"final":true,"title":null,"url":"https://example.com"}, "out": null},
+  {"name": "from the tests 5", "in": {"answer":{"blocked":false,"details":[{"icon":"","info":"Progressive text","label":""}],"quickSummary":null,"userQuestion":null},"final":true,"title":null,"url":"https://example.com"}, "out": null},
+  {"name": "from the tests 6", "in": {"answer":{"blocked":false,"details":[{"icon":"","info":"Progressive text","label":""}],"quickSummary":null,"userQuestion":null},"final":false,"title":null,"url":"https://example.com"}, "out": {"details":[{"icon":"","info":"Progressive text","label":""}],"host":"example.com","quickSummary":null,"title":"example.com","url":"https://example.com"}},
+  {"name": "from the tests 7", "in": {"answer":{"blocked":false,"details":[{"icon":"tag","info":"Costs twenty euros","label":"Price"},{"icon":"star","info":"A recommended local option","label":"Choice"}],"quickSummary":null,"userQuestion":"Price"},"final":true,"title":"Page","url":"https://example.com"}, "out": {"details":[{"icon":"tag","info":"Costs twenty euros","label":"Price"},{"icon":"star","info":"A recommended local option","label":"Choice"}],"host":"example.com","quickSummary":null,"title":"Page","url":"https://example.com"}},
+  {"name": "from the tests 8", "in": {"answer":{"blocked":false,"details":[{"icon":"tag","info":"Costs twenty euros","label":"Price"},{"icon":"star","info":"A recommended local option","label":"Choice"}],"quickSummary":"Costs twenty euros","userQuestion":"Price"},"final":true,"title":null,"url":"https://example.com"}, "out": {"details":[{"icon":"tag","info":"Costs twenty euros","label":"Price"},{"icon":"star","info":"A recommended local option","label":"Choice"}],"host":"example.com","quickSummary":"Costs twenty euros","title":"example.com","url":"https://example.com"}},
+  {"name": "word **", "in": {"answer":{"blocked":false,"details":[],"quickSummary":"**","userQuestion":null},"final":false,"title":"T","url":"https://example.com/"}, "out": null},
+  {"name": "word __", "in": {"answer":{"blocked":false,"details":[],"quickSummary":"__","userQuestion":null},"final":false,"title":"T","url":"https://example.com/"}, "out": null}
+]},
+{"id": "LinkSummaryRequest.fetchURL", "takes": [["self", "LinkSummaryRequest"]], "gives": "URL", "cases": [
+  {"name": "edge 1", "in": {"self":{"httpsOnly":false,"language":"a/b/c.txt","link":"mobile.twitter.com","profilePath":null,"searchQuery":"internal"}}, "out": "mobile.twitter.com"},
+  {"name": "edge 2", "in": {"self":{"httpsOnly":false,"language":"https://example.com/a?b=1","link":"https://example.com/","profilePath":null,"searchQuery":null}}, "out": "https://example.com/"},
+  {"name": "edge 3", "in": {"self":{"httpsOnly":false,"language":"price","link":"https://example.com/a","profilePath":"nullhttps://example.com/a","searchQuery":null}}, "out": "https://example.com/a"},
+  {"name": "edge 4", "in": {"self":{"httpsOnly":true,"language":"<b class=\"x\">&amp;</b>","link":"http://example.com:80/a","profilePath":null,"searchQuery":"0x"}}, "out": "https://example.com/a"},
+  {"name": "edge 5", "in": {"self":{"httpsOnly":true,"language":"https://example.com/a","link":"http://example.com/a","profilePath":"","searchQuery":"https://example.com/a"}}, "out": "https://example.com/a"},
+  {"name": "edge 6", "in": {"self":{"httpsOnly":true,"language":" . ","link":"https://example.com/a?b=1","profilePath":"©","searchQuery":null}}, "out": "https://example.com/a?b=1"},
+  {"name": "word .", "in": {"self":{"httpsOnly":true,"language":".","link":"https://example.com/a?b=1","profilePath":"©","searchQuery":null}}, "out": "https://example.com/a?b=1"}
+]},
+{"id": "LinkSummaryRequest.profilePath", "takes": [["self", "LinkSummaryRequest"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":{"httpsOnly":false,"language":"https://www.google.com/search?q=price","link":".","profilePath":null,"searchQuery":"about:blank"}}, "out": null},
+  {"name": "edge 2", "in": {"self":{"httpsOnly":true,"language":"price *.example.com","link":".","profilePath":null,"searchQuery":null}}, "out": null},
+  {"name": "edge 3", "in": {"self":{"httpsOnly":true,"language":"[","link":"http://example.com/private","profilePath":"","searchQuery":"http"}}, "out": null},
+  {"name": "edge 4", "in": {"self":{"httpsOnly":true,"language":"../../etc","link":".","profilePath":" price ","searchQuery":"/profiles/a twitter:image"}}, "out": " price "},
+  {"name": "edge 5", "in": {"self":{"httpsOnly":false,"language":"Danish","link":"../../etc","profilePath":"Danish","searchQuery":"https://www.google.com/search?q=priceprice"}}, "out": "Danish"},
+  {"name": "edge 6", "in": {"self":{"httpsOnly":true,"language":"#f8800","link":"https://example.com/","profilePath":"http://example.com/private","searchQuery":null}}, "out": "http://example.com/private"}
+]}
+]}

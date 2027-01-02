@@ -1,0 +1,54 @@
+{"format": 1, "source": "LinkHandlerSites.swift", "functions": [
+{"id": "LinkHandlerSites.Site.detail", "takes": [["self", "LinkHandlerSites.Site"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"blocked":false,"host":"calendar.example","isDefault":true,"scheme":"webcal","url":"https://calendar.example/?%s"}}, "out": "Opens calendar links"},
+  {"name": "edge 2", "in": {"self":{"blocked":false,"host":"проверка","isDefault":true,"scheme":"what is this?","url":"what is this?"}}, "out": "Opens what is this?: links"},
+  {"name": "edge 3", "in": {"self":{"blocked":true,"host":"the English still finds itOpens ","isDefault":false,"scheme":"ssh","url":"L10nTests settings probe"}}, "out": "Asked to open SSH links, turned down"},
+  {"name": "edge 4", "in": {"self":{"blocked":true,"host":"scheme","isDefault":true,"scheme":"callto","url":"settings probe"}}, "out": "Asked to open phone links, turned down"},
+  {"name": "edge 5", "in": {"self":{"blocked":false,"host":"chat.example","isDefault":true,"scheme":"irc","url":"https://chat.example/?%s"}}, "out": "Opens chat links"},
+  {"name": "edge 6", "in": {"self":{"blocked":false,"host":"mail.google.com","isDefault":true,"scheme":"sms","url":"https://mail.google.com/?%s"}}, "out": "Opens text message links"},
+  {"name": "edge 7", "in": {"self":{"blocked":false,"host":"outlook.example","isDefault":false,"scheme":"nntp","url":"https://outlook.example/?%s"}}, "out": "Can open newsgroup links"},
+  {"name": "edge 8", "in": {"self":{"blocked":false,"host":"outlook.example","isDefault":false,"scheme":"mailto","url":"https://outlook.example/?%s"}}, "out": "Can open email links"},
+  {"name": "edge 9", "in": {"self":{"blocked":false,"host":"outlook.example","isDefault":false,"scheme":"BITCOIN","url":"https://outlook.example/?%s"}}, "out": "Can open bitcoin links"}
+]},
+{"id": "LinkHandlerSites.Site.id", "takes": [["self", "LinkHandlerSites.Site"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"blocked":true,"host":"spam.example","isDefault":false,"scheme":"https://github.com/crabrowser/cra/discussions/470","url":"https://spam.example/?%s"}}, "out": "blocked https://github.com/crabrowser/cra/discussions/470 https://spam.example/?%s"},
+  {"name": "edge 2", "in": {"self":{"blocked":false,"host":"ircs","isDefault":true,"scheme":"webcal","url":"https://calendar.example/?%s"}}, "out": "allowed webcal https://calendar.example/?%s"},
+  {"name": "edge 3", "in": {"self":{"blocked":false,"host":"a/b/c.txt","isDefault":true,"scheme":"irc","url":"https://chat.example/?%s"}}, "out": "allowed irc https://chat.example/?%s"},
+  {"name": "edge 4", "in": {"self":{"blocked":true,"host":"outlook.example","isDefault":false,"scheme":"mailto","url":"https://outlook.example/?%s"}}, "out": "blocked mailto https://outlook.example/?%s"},
+  {"name": "edge 5", "in": {"self":{"blocked":true,"host":"c","isDefault":true,"scheme":"Default","url":"map links"}}, "out": "blocked default map links"},
+  {"name": "edge 6", "in": {"self":{"blocked":true,"host":"d","isDefault":true,"scheme":"{\"a\":1}","url":"d"}}, "out": "blocked {\"a\":1} d"}
+]},
+{"id": "LinkHandlerSites.kind(of:)", "takes": [["scheme", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"scheme":"geo"}, "out": "map links"},
+  {"name": "from the tests 2", "in": {"scheme":"web+"}, "out": "web+: links"},
+  {"name": "from the tests 3", "in": {"scheme":"web+coffee"}, "out": "coffee links"},
+  {"name": "from the tests 4", "in": {"scheme":"sms"}, "out": "text message links"},
+  {"name": "from the tests 5", "in": {"scheme":"tel"}, "out": "phone links"},
+  {"name": "from the tests 6", "in": {"scheme":"nntp"}, "out": "newsgroup links"},
+  {"name": "from the tests 7", "in": {"scheme":"magnet"}, "out": "magnet links"},
+  {"name": "from the tests 8", "in": {"scheme":"mailto"}, "out": "email links"},
+  {"name": "from the tests 9", "in": {"scheme":"matrix"}, "out": "chat links"},
+  {"name": "from the tests 10", "in": {"scheme":"webcal"}, "out": "calendar links"},
+  {"name": "from the tests 11", "in": {"scheme":"bitcoin"}, "out": "bitcoin links"},
+  {"name": "edge 1", "in": {"scheme":"ssh"}, "out": "SSH links"},
+  {"name": "from the tests 12", "in": {"scheme":"openpgp4fpr"}, "out": "openpgp4fpr: links"},
+  {"name": "word callto", "in": {"scheme":"callto"}, "out": "phone links"},
+  {"name": "word im", "in": {"scheme":"im"}, "out": "chat links"},
+  {"name": "word irc", "in": {"scheme":"irc"}, "out": "chat links"},
+  {"name": "word ircs", "in": {"scheme":"ircs"}, "out": "chat links"},
+  {"name": "word mms", "in": {"scheme":"mms"}, "out": "text message links"},
+  {"name": "word news", "in": {"scheme":"news"}, "out": "newsgroup links"},
+  {"name": "word smsto", "in": {"scheme":"smsto"}, "out": "text message links"},
+  {"name": "word snews", "in": {"scheme":"snews"}, "out": "newsgroup links"},
+  {"name": "word xmpp", "in": {"scheme":"xmpp"}, "out": "chat links"}
+]},
+{"id": "LinkHandlerSites.ordered(_:)", "takes": [["sites", "[LinkHandlerSites.Site]"]], "gives": "[LinkHandlerSites.Site]", "cases": [
+  {"name": "from the tests 1", "in": {"sites":[{"blocked":true,"host":"spam.example","isDefault":false,"scheme":"mailto","url":"https://spam.example/?%s"},{"blocked":false,"host":"calendar.example","isDefault":true,"scheme":"webcal","url":"https://calendar.example/?%s"},{"blocked":false,"host":"outlook.example","isDefault":false,"scheme":"mailto","url":"https://outlook.example/?%s"},{"blocked":false,"host":"mail.google.com","isDefault":true,"scheme":"mailto","url":"https://mail.google.com/?%s"},{"blocked":false,"host":"chat.example","isDefault":true,"scheme":"irc","url":"https://chat.example/?%s"}]}, "out": [{"blocked":false,"host":"mail.google.com","isDefault":true,"scheme":"mailto","url":"https://mail.google.com/?%s"},{"blocked":false,"host":"outlook.example","isDefault":false,"scheme":"mailto","url":"https://outlook.example/?%s"},{"blocked":false,"host":"chat.example","isDefault":true,"scheme":"irc","url":"https://chat.example/?%s"},{"blocked":false,"host":"calendar.example","isDefault":true,"scheme":"webcal","url":"https://calendar.example/?%s"},{"blocked":true,"host":"spam.example","isDefault":false,"scheme":"mailto","url":"https://spam.example/?%s"}]},
+  {"name": "edge 1", "in": {"sites":[{"blocked":false,"host":"calendar.example","isDefault":true,"scheme":"mailto","url":"IRC"},{"blocked":false,"host":"mailto.outlook.example","isDefault":true,"scheme":"webcal-mailto","url":"calendar.example"}]}, "out": [{"blocked":false,"host":"calendar.example","isDefault":true,"scheme":"mailto","url":"IRC"},{"blocked":false,"host":"mailto.outlook.example","isDefault":true,"scheme":"webcal-mailto","url":"calendar.example"}]},
+  {"name": "edge 2", "in": {"sites":[{"blocked":false,"host":"chat.example","isDefault":true,"scheme":"irc","url":"https://chat.example/?%s"}]}, "out": [{"blocked":false,"host":"chat.example","isDefault":true,"scheme":"irc","url":"https://chat.example/?%s"}]},
+  {"name": "edge 3", "in": {"sites":[]}, "out": []},
+  {"name": "edge 4", "in": {"sites":[{"blocked":false,"host":"calendar.example","isDefault":true,"scheme":"webcal","url":"https://calendar.example/?%s"},{"blocked":false,"host":"ailto","isDefault":false,"scheme":" xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ","url":"mail.google.com"},{"blocked":false,"host":"Email links","isDefault":false,"scheme":"mailto","url":"https://outlook.example/?%s"},{"blocked":false,"host":"calendar.example","isDefault":true,"scheme":"webcal","url":"https://calendar.example/?%s"}]}, "out": [{"blocked":false,"host":"Email links","isDefault":false,"scheme":"mailto","url":"https://outlook.example/?%s"},{"blocked":false,"host":"ailto","isDefault":false,"scheme":" xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ","url":"mail.google.com"},{"blocked":false,"host":"calendar.example","isDefault":true,"scheme":"webcal","url":"https://calendar.example/?%s"},{"blocked":false,"host":"calendar.example","isDefault":true,"scheme":"webcal","url":"https://calendar.example/?%s"}]},
+  {"name": "edge 5", "in": {"sites":[{"blocked":false,"host":"19.168.0.1","isDefault":true,"scheme":"mailto","url":"outlook.example"},{"blocked":true,"host":"mailto","isDefault":false,"scheme":"mailto","url":"https://spam.example/?%s"}]}, "out": [{"blocked":false,"host":"19.168.0.1","isDefault":true,"scheme":"mailto","url":"outlook.example"},{"blocked":true,"host":"mailto","isDefault":false,"scheme":"mailto","url":"https://spam.example/?%s"}]},
+  {"name": "edge 6", "in": {"sites":[{"blocked":true,"host":"spam.example","isDefault":false,"scheme":"mailto","url":"https://spam.example/?%s"},{"blocked":false,"host":"chat.example","isDefault":true,"scheme":"irc","url":"https://chat.example/?%s"},{"blocked":true,"host":"*.example.com","isDefault":false,"scheme":"mailto","url":"https://spam.example/?%s"}]}, "out": [{"blocked":false,"host":"chat.example","isDefault":true,"scheme":"irc","url":"https://chat.example/?%s"},{"blocked":true,"host":"*.example.com","isDefault":false,"scheme":"mailto","url":"https://spam.example/?%s"},{"blocked":true,"host":"spam.example","isDefault":false,"scheme":"mailto","url":"https://spam.example/?%s"}]}
+]}
+]}

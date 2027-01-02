@@ -1,0 +1,27 @@
+{"format": 1, "source": "LittleWindowArchive.swift", "functions": [
+{"id": "LittleWindowArchive read and written", "takes": [["json", "LittleWindowArchive"]], "gives": "LittleWindowArchive", "cases": [
+  {"name": "edge 1", "in": {"json":"oneHour"}, "out": "oneHour"},
+  {"name": "edge 2", "in": {"json":"sixHours"}, "out": "sixHours"},
+  {"name": "edge 3", "in": {"json":"twelveHours"}, "out": "twelveHours"}
+]},
+{"id": "LittleWindowArchive.expired(lastUsed:now:isKey:)", "takes": [["self", "LittleWindowArchive"], ["lastUsed", "Date"], ["now", "Date"], ["isKey", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"isKey":true,"lastUsed":"2035-11-24T12:00:00Z","now":"2035-11-24T11:54:00Z","self":"sixHours"}, "out": false},
+  {"name": "edge 2", "in": {"isKey":false,"lastUsed":"1970-01-01T00:00:00Z","now":"1906-08-16T20:26:40Z","self":"oneHour"}, "out": false},
+  {"name": "edge 3", "in": {"isKey":false,"lastUsed":"2026-01-15T11:59:59Z","now":"2026-01-15T12:00:00.500Z","self":"oneHour"}, "out": false},
+  {"name": "edge 4", "in": {"isKey":false,"lastUsed":"2026-01-15T11:00:00Z","now":"2026-01-13T11:00:00Z","self":"sixHours"}, "out": false},
+  {"name": "edge 5", "in": {"isKey":false,"lastUsed":"2016-03-08T12:00:00Z","now":"2026-01-15T11:58:59Z","self":"twelveHours"}, "out": true},
+  {"name": "edge 6", "in": {"isKey":true,"lastUsed":"2026-01-15T12:00:00.500Z","now":"2026-03-16T12:00:00.500Z","self":"sixHours"}, "out": false},
+  {"name": "from the tests 1", "in": {"isKey":true,"lastUsed":"2027-01-15T08:00:00Z","now":"2027-01-16T08:00:00Z","self":"oneHour"}, "out": false},
+  {"name": "from the tests 2", "in": {"isKey":false,"lastUsed":"2027-01-15T08:00:00Z","now":"2027-01-15T14:00:00Z","self":"sixHours"}, "out": true}
+]},
+{"id": "LittleWindowArchive.label", "takes": [["self", "LittleWindowArchive"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"oneHour"}, "out": "1 hour"},
+  {"name": "edge 2", "in": {"self":"sixHours"}, "out": "6 hours (default)"},
+  {"name": "edge 3", "in": {"self":"twelveHours"}, "out": "12 hours"}
+]},
+{"id": "LittleWindowArchive.seconds", "takes": [["self", "LittleWindowArchive"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":"oneHour"}, "out": 3600},
+  {"name": "edge 2", "in": {"self":"sixHours"}, "out": 21600},
+  {"name": "edge 3", "in": {"self":"twelveHours"}, "out": 43200}
+]}
+]}

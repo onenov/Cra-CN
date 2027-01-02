@@ -1,0 +1,58 @@
+{"format": 1, "source": "CommandBarScopeHint.swift", "functions": [
+{"id": "CommandBarScopeHint.connector", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "or"}
+]},
+{"id": "CommandBarScopeHint.hintToKeycapGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "CommandBarScopeHint.homeHintToKeycapGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "CommandBarScopeHint.homeLeadingGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "CommandBarScopeHint.keycapCornerRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "CommandBarScopeHint.keycapHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 23}
+]},
+{"id": "CommandBarScopeHint.keycapPaddingX", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "CommandBarScopeHint.layout(rightEdge:midY:hintSize:tabKeycapSize:connectorSize:spaceKeycapSize:hintToKeycapGap:leadingGap:)", "takes": [["rightEdge", "CGFloat"], ["midY", "CGFloat"], ["hintSize", "CGSize"], ["tabKeycapSize", "CGSize"], ["connectorSize", "CGSize?"], ["spaceKeycapSize", "CGSize?"], ["hintToKeycapGap", "CGFloat"], ["leadingGap", "CGFloat"]], "gives": "CommandBarScopeHint.Layout", "cases": [
+  {"name": "edge 1", "in": {"connectorSize":{"height":1440,"width":1.5},"hintSize":{"height":433,"width":3},"hintToKeycapGap":101,"leadingGap":7,"midY":14,"rightEdge":0,"spaceKeycapSize":{"height":20.5,"width":255},"tabKeycapSize":{"height":7,"width":5.01}}, "out": {"connector":{"height":1440,"width":1.5,"x":-357.5,"y":-706},"fieldMaxX":-574.51,"hint":{"height":433,"width":3,"x":-567.51,"y":-202.5},"spaceKeycap":{"height":20.5,"width":255,"x":-255,"y":3.75},"tabKeycap":{"height":7,"width":5.01,"x":-463.51,"y":10.5}}},
+  {"name": "edge 2", "in": {"connectorSize":{"height":7.527,"width":256},"hintSize":{"height":585,"width":585},"hintToKeycapGap":0,"leadingGap":48,"midY":10000,"rightEdge":0,"spaceKeycapSize":null,"tabKeycapSize":{"height":1060.01,"width":434.01}}, "out": {"connector":null,"fieldMaxX":-1067.01,"hint":{"height":585,"width":585,"x":-1019.01,"y":9707.5},"spaceKeycap":null,"tabKeycap":{"height":1060.01,"width":434.01,"x":-434.01,"y":9469.995}}},
+  {"name": "edge 3", "in": {"connectorSize":null,"hintSize":{"height":14,"width":0.009999},"hintToKeycapGap":200.01,"leadingGap":1.5,"midY":7.062,"rightEdge":1.397,"spaceKeycapSize":null,"tabKeycapSize":{"height":625,"width":434}}, "out": {"connector":null,"fieldMaxX":-634.122999,"hint":{"height":14,"width":0.009999,"x":-632.622999,"y":0.06200000000000028},"spaceKeycap":null,"tabKeycap":{"height":625,"width":434,"x":-432.603,"y":-305.438}}},
+  {"name": "edge 4", "in": {"connectorSize":null,"hintSize":{"height":6.502,"width":0.317},"hintToKeycapGap":8,"leadingGap":2.01,"midY":0.317,"rightEdge":24,"spaceKeycapSize":null,"tabKeycapSize":{"height":5.502,"width":6.502}}, "out": {"connector":null,"fieldMaxX":7.171000000000001,"hint":{"height":6.502,"width":0.317,"x":9.181000000000001,"y":-2.9339999999999997},"spaceKeycap":null,"tabKeycap":{"height":5.502,"width":6.502,"x":17.498,"y":-2.4339999999999997}}},
+  {"name": "edge 5", "in": {"connectorSize":null,"hintSize":{"height":544,"width":3},"hintToKeycapGap":3599,"leadingGap":544,"midY":19.5,"rightEdge":0,"spaceKeycapSize":{"height":24,"width":25},"tabKeycapSize":{"height":2,"width":0.333333}}, "out": {"connector":null,"fieldMaxX":-4146.3333330000005,"hint":{"height":544,"width":3,"x":-3602.333333,"y":-252.5},"spaceKeycap":null,"tabKeycap":{"height":2,"width":0.333333,"x":-0.333333,"y":18.5}}},
+  {"name": "edge 6", "in": {"connectorSize":null,"hintSize":{"height":0,"width":47.99},"hintToKeycapGap":420,"leadingGap":20.5,"midY":200,"rightEdge":4,"spaceKeycapSize":{"height":1234.49,"width":100},"tabKeycapSize":{"height":0,"width":0}}, "out": {"connector":null,"fieldMaxX":-484.49,"hint":{"height":0,"width":47.99,"x":-463.99,"y":200},"spaceKeycap":null,"tabKeycap":{"height":0,"width":0,"x":4,"y":200}}},
+  {"name": "edge 7", "in": {"connectorSize":{"height":2,"width":5},"hintSize":{"height":400,"width":48},"hintToKeycapGap":0.495,"leadingGap":24,"midY":24,"rightEdge":800,"spaceKeycapSize":{"height":499,"width":3601},"tabKeycapSize":{"height":24,"width":99}}, "out": {"connector":{"height":2,"width":5,"x":-2806.495,"y":23},"fieldMaxX":-2978.4849999999997,"hint":{"height":400,"width":48,"x":-2954.4849999999997,"y":-176},"spaceKeycap":{"height":499,"width":3601,"x":-2801,"y":-225.5},"tabKeycap":{"height":24,"width":99,"x":-2905.99,"y":12}}},
+  {"name": "edge 8", "in": {"connectorSize":{"height":24.01,"width":14},"hintSize":{"height":23,"width":0.25},"hintToKeycapGap":199,"leadingGap":14,"midY":587,"rightEdge":516,"spaceKeycapSize":{"height":1,"width":0},"tabKeycapSize":{"height":240.53,"width":0}}, "out": {"connector":{"height":24.01,"width":14,"x":303,"y":574.995},"fieldMaxX":-109.25,"hint":{"height":23,"width":0.25,"x":-95.25,"y":575.5},"spaceKeycap":{"height":1,"width":0,"x":516,"y":586.5},"tabKeycap":{"height":240.53,"width":0,"x":104,"y":466.735}}},
+  {"name": "edge 9", "in": {"connectorSize":{"height":12,"width":0},"hintSize":{"height":516,"width":516},"hintToKeycapGap":501,"leadingGap":50.01,"midY":3.01,"rightEdge":516,"spaceKeycapSize":{"height":22.99,"width":1060},"tabKeycapSize":{"height":515.99,"width":48}}, "out": {"connector":{"height":12,"width":0,"x":-1045,"y":-2.99},"fieldMaxX":-2661.01,"hint":{"height":516,"width":516,"x":-2611,"y":-254.99},"spaceKeycap":{"height":22.99,"width":1060,"x":-544,"y":-8.485},"tabKeycap":{"height":515.99,"width":48,"x":-1594,"y":-254.985}}},
+  {"name": "edge 10", "in": {"connectorSize":{"height":100,"width":100},"hintSize":{"height":500.01,"width":2.5},"hintToKeycapGap":-3.49,"leadingGap":0,"midY":-2.49,"rightEdge":2.49,"spaceKeycapSize":{"height":3601,"width":546.49},"tabKeycapSize":{"height":2.49,"width":2.49}}, "out": {"connector":{"height":100,"width":100,"x":-640.51,"y":-52.49},"fieldMaxX":-638.52,"hint":{"height":500.01,"width":2.5,"x":-638.52,"y":-252.495},"spaceKeycap":{"height":3601,"width":546.49,"x":-544,"y":-1802.99},"tabKeycap":{"height":2.49,"width":2.49,"x":-639.51,"y":-3.7350000000000003}}},
+  {"name": "from the tests 1", "in": {"connectorSize":null,"hintSize":{"height":16,"width":100},"hintToKeycapGap":10,"leadingGap":14,"midY":32,"rightEdge":658,"spaceKeycapSize":null,"tabKeycapSize":{"height":23,"width":32}}, "out": {"connector":null,"fieldMaxX":502,"hint":{"height":16,"width":100,"x":516,"y":24},"spaceKeycap":null,"tabKeycap":{"height":23,"width":32,"x":626,"y":20.5}}},
+  {"name": "from the tests 2", "in": {"connectorSize":{"height":16,"width":14},"hintSize":{"height":16,"width":100},"hintToKeycapGap":10,"leadingGap":14,"midY":32,"rightEdge":658,"spaceKeycapSize":{"height":23,"width":48},"tabKeycapSize":{"height":23,"width":32}}, "out": {"connector":{"height":16,"width":14,"x":586,"y":24},"fieldMaxX":420,"hint":{"height":16,"width":100,"x":434,"y":24},"spaceKeycap":{"height":23,"width":48,"x":610,"y":20.5},"tabKeycap":{"height":23,"width":32,"x":544,"y":20.5}}}
+]},
+{"id": "CommandBarScopeHint.leadingGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "CommandBarScopeHint.showsSpace", "takes": [["self", "CommandBarScopeHint"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"acceptsSpace":true,"text":"Search YouTube Tab or Space"}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"acceptsSpace":false,"text":"or"}}, "out": false}
+]},
+{"id": "CommandBarScopeHint.spaceKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Space"}
+]},
+{"id": "CommandBarScopeHint.summary", "takes": [["self", "CommandBarScopeHint"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"acceptsSpace":false,"text":"Space keyThe page changed in the way you asked about."}}, "out": "Space keyThe page changed in the way you asked about. Tab"},
+  {"name": "edge 2", "in": {"self":{"acceptsSpace":true,"text":"The page changed in the way you asked about."}}, "out": "The page changed in the way you asked about. Tab or Space"},
+  {"name": "edge 3", "in": {"self":{"acceptsSpace":false,"text":"Bu Sayfada 1 Açılır Pencere EngellendiSpace"}}, "out": "Bu Sayfada 1 Açılır Pencere EngellendiSpace Tab"},
+  {"name": "edge 4", "in": {"self":{"acceptsSpace":false,"text":"The page changed in the way you asked about."}}, "out": "The page changed in the way you asked about. Tab"},
+  {"name": "edge 5", "in": {"self":{"acceptsSpace":false,"text":"sub.example.co.uk"}}, "out": "sub.example.co.uk Tab"},
+  {"name": "edge 6", "in": {"self":{"acceptsSpace":false,"text":"true"}}, "out": "true Tab"}
+]},
+{"id": "CommandBarScopeHint.tabKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Tab"}
+]}
+]}

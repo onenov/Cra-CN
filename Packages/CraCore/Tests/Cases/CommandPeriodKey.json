@@ -1,0 +1,13 @@
+{"format": 1, "source": "CommandPeriodKey.swift", "functions": [
+{"id": "CommandPeriodKey.isItsEscape(fromPage:pressed:pressedAgo:)", "takes": [["fromPage", "KeyChord.Press"], ["pressed", "KeyChord.Press?"], ["pressedAgo", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"fromPage":{"characters":"*.example.com","keyCode":0,"modifiers":1},"pressed":{"characters":"ב","keyCode":8,"modifiers":1179648},"pressedAgo":53}, "out": false},
+  {"name": "edge 2", "in": {"fromPage":{"characters":"ב","keyCode":8,"modifiers":32},"pressed":null,"pressedAgo":31}, "out": false},
+  {"name": "edge 3", "in": {"fromPage":{"characters":".","keyCode":117,"modifiers":1179648},"pressed":{"characters":".","keyCode":33,"modifiers":1048576},"pressedAgo":99.01}, "out": false},
+  {"name": "from the tests 1", "in": {"fromPage":{"characters":"\u001b","keyCode":53,"modifiers":0},"pressed":{"characters":".","keyCode":47,"modifiers":0},"pressedAgo":0.05}, "out": false},
+  {"name": "from the tests 2", "in": {"fromPage":{"characters":"\u001b","keyCode":53,"modifiers":0},"pressed":{"characters":"\u001b","keyCode":53,"modifiers":0},"pressedAgo":0.05}, "out": false},
+  {"name": "from the tests 3", "in": {"fromPage":{"characters":"\u001b","keyCode":53,"modifiers":0},"pressed":{"characters":".","keyCode":41,"modifiers":1048576},"pressedAgo":0.05}, "out": true}
+]},
+{"id": "CommandPeriodKey.window", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]}
+]}

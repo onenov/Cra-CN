@@ -7,7 +7,7 @@ trap 'rm -rf "$TEST_DIR"' EXIT
 source scripts/harness-cracore.sh
 xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \
   "${CRACORE[@]}" Sources/Cra/App/L10nText.swift Sources/Cra/UI/Colors.swift Sources/Cra/UI/BrandMark.swift \
-  Sources/Cra/UI/Windows/DialogComponents.swift Sources/Cra/UI/Windows/DialogClick.swift \
+  Sources/Cra/UI/Design/Motion.swift Sources/Cra/Perf/MotionLog.swift Sources/Cra/UI/Windows/DialogComponents.swift Sources/Cra/UI/Windows/DialogClick.swift \
   Sources/Cra/UI/Windows/PermissionPromptView.swift Sources/Cra/UI/Windows/PermissionPopover.swift \
   Tests/PermissionPromptClickTests.swift -o "$TEST_DIR/permission-prompt-tests"
 "$TEST_DIR/permission-prompt-tests"

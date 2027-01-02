@@ -1,0 +1,431 @@
+{"format": 1, "source": "HomePage.swift", "functions": [
+{"id": "DefaultBrowserTrial read and written", "takes": [["json", "DefaultBrowserTrial"]], "gives": "DefaultBrowserTrial", "cases": [
+  {"name": "edge 1", "in": {"json":{"started":"2026-01-15T12:00:59Z"}}, "out": {"started":"2026-01-15T12:00:59Z"}},
+  {"name": "edge 2", "in": {"json":{"previousApp":"https:/","started":"2026-01-22T12:00:00Z"}}, "out": {"previousApp":"https:/","started":"2026-01-22T12:00:00Z"}},
+  {"name": "edge 3", "in": {"json":{"previousApp":"A\nb\tc","started":"2025-12-16T12:00:00Z"}}, "out": {"previousApp":"A\nb\tc","started":"2025-12-16T12:00:00Z"}},
+  {"name": "edge 4", "in": {"json":{"previousApp":null,"started":"2026-01-15T12:00:59Z"}}, "out": {"started":"2026-01-15T12:00:59Z"}},
+  {"name": "edge 5", "in": {"json":{"previousApp":"{\"a\":1}","started":"2026-01-15T12:00:00Z"}}, "out": {"previousApp":"{\"a\":1}","started":"2026-01-15T12:00:00Z"}},
+  {"name": "edge 6", "in": {"json":{"previousApp":"about:","started":"2026-01-15T12:00:00.500Z"}}, "out": {"previousApp":"about:","started":"2026-01-15T12:00:00.500Z"}},
+  {"name": "edge 7", "in": {"json":{"previousApp":"{\"a\":1}<b class=\"x\">&amp;</b>","started":"2026-01-15T12:00:00Z"}}, "out": {"previousApp":"{\"a\":1}<b class=\"x\">&amp;</b>","started":"2026-01-15T12:00:00Z"}},
+  {"name": "edge 8", "in": {"json":{"started":"2026-01-15T11:00:00Z"}}, "out": {"started":"2026-01-15T11:00:00Z"}},
+  {"name": "edge 9", "in": {"json":{"previousApp":"about:","started":"2026-01-15T12:00:00Z"}}, "out": {"previousApp":"about:","started":"2026-01-15T12:00:00Z"}},
+  {"name": "edge 10", "in": {"json":{"previousApp":"chrome://newtab/","started":"2025-12-16T12:00:00Z"}}, "out": {"previousApp":"chrome://newtab/","started":"2025-12-16T12:00:00Z"}}
+]},
+{"id": "HomePage.adoptsRestoredEmptyTab(opens:inSplit:lone:emptyTab:named:customIcon:)", "takes": [["opens", "NewTabOpens"], ["inSplit", "Bool"], ["lone", "Bool"], ["emptyTab", "Bool"], ["named", "Bool"], ["customIcon", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"customIcon":false,"emptyTab":true,"inSplit":false,"lone":true,"named":true,"opens":"homePage"}, "out": false},
+  {"name": "from the tests 2", "in": {"customIcon":true,"emptyTab":true,"inSplit":false,"lone":true,"named":false,"opens":"homePage"}, "out": false},
+  {"name": "edge 1", "in": {"customIcon":false,"emptyTab":false,"inSplit":false,"lone":false,"named":false,"opens":"webPage"}, "out": false},
+  {"name": "from the tests 3", "in": {"customIcon":false,"emptyTab":true,"inSplit":true,"lone":true,"named":false,"opens":"homePage"}, "out": false},
+  {"name": "from the tests 4", "in": {"customIcon":false,"emptyTab":true,"inSplit":false,"lone":true,"named":false,"opens":"homePage"}, "out": true},
+  {"name": "from the tests 5", "in": {"customIcon":false,"emptyTab":false,"inSplit":false,"lone":true,"named":false,"opens":"homePage"}, "out": false},
+  {"name": "from the tests 6", "in": {"customIcon":false,"emptyTab":true,"inSplit":false,"lone":true,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 2", "in": {"customIcon":false,"emptyTab":false,"inSplit":false,"lone":false,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 3", "in": {"customIcon":true,"emptyTab":false,"inSplit":false,"lone":false,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 4", "in": {"customIcon":false,"emptyTab":false,"inSplit":false,"lone":false,"named":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 5", "in": {"customIcon":true,"emptyTab":false,"inSplit":false,"lone":false,"named":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 6", "in": {"customIcon":false,"emptyTab":true,"inSplit":false,"lone":false,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 7", "in": {"customIcon":true,"emptyTab":true,"inSplit":false,"lone":false,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 8", "in": {"customIcon":false,"emptyTab":true,"inSplit":false,"lone":false,"named":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 9", "in": {"customIcon":true,"emptyTab":true,"inSplit":false,"lone":false,"named":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 10", "in": {"customIcon":false,"emptyTab":false,"inSplit":false,"lone":true,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 11", "in": {"customIcon":true,"emptyTab":false,"inSplit":false,"lone":true,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 12", "in": {"customIcon":false,"emptyTab":false,"inSplit":false,"lone":true,"named":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 13", "in": {"customIcon":true,"emptyTab":false,"inSplit":false,"lone":true,"named":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 14", "in": {"customIcon":true,"emptyTab":true,"inSplit":false,"lone":true,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 15", "in": {"customIcon":false,"emptyTab":true,"inSplit":false,"lone":true,"named":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 16", "in": {"customIcon":true,"emptyTab":true,"inSplit":false,"lone":true,"named":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 17", "in": {"customIcon":false,"emptyTab":false,"inSplit":true,"lone":false,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 18", "in": {"customIcon":true,"emptyTab":false,"inSplit":true,"lone":false,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 19", "in": {"customIcon":false,"emptyTab":false,"inSplit":true,"lone":false,"named":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 20", "in": {"customIcon":true,"emptyTab":false,"inSplit":true,"lone":false,"named":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 21", "in": {"customIcon":false,"emptyTab":true,"inSplit":true,"lone":false,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 22", "in": {"customIcon":true,"emptyTab":true,"inSplit":true,"lone":false,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 23", "in": {"customIcon":false,"emptyTab":true,"inSplit":true,"lone":false,"named":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 24", "in": {"customIcon":true,"emptyTab":true,"inSplit":true,"lone":false,"named":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 25", "in": {"customIcon":false,"emptyTab":false,"inSplit":true,"lone":true,"named":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 26", "in": {"customIcon":true,"emptyTab":false,"inSplit":true,"lone":true,"named":false,"opens":"commandBar"}, "out": false}
+]},
+{"id": "HomePage.closesLeftTab(homeTab:selected:stillEmpty:)", "takes": [["homeTab", "UUID?"], ["selected", "UUID?"], ["stillEmpty", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"homeTab":"00000001-0000-4000-8000-000000000001","selected":null,"stillEmpty":true}, "out": true},
+  {"name": "from the tests 2", "in": {"homeTab":"00000001-0000-4000-8000-000000000001","selected":"00000001-0000-4000-8000-000000000001","stillEmpty":true}, "out": false},
+  {"name": "from the tests 3", "in": {"homeTab":null,"selected":"00000001-0000-4000-8000-000000000001","stillEmpty":true}, "out": false},
+  {"name": "edge 1", "in": {"homeTab":null,"selected":null,"stillEmpty":false}, "out": false},
+  {"name": "from the tests 4", "in": {"homeTab":"00000001-0000-4000-8000-000000000001","selected":"00000002-0000-4000-8000-000000000002","stillEmpty":true}, "out": true},
+  {"name": "from the tests 5", "in": {"homeTab":"00000001-0000-4000-8000-000000000001","selected":"00000002-0000-4000-8000-000000000002","stillEmpty":false}, "out": false}
+]},
+{"id": "HomePage.dimmedAlpha(colors:)", "takes": [["colors", "[String]"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"colors":["#1B2A4A"]}, "out": 0.5},
+  {"name": "from the tests 2", "in": {"colors":["#F2EAE4","#EFF1E3","#F3E4E7"]}, "out": 0.55},
+  {"name": "from the tests 3", "in": {"colors":["#FFFFFF"]}, "out": 0.5900000000000001},
+  {"name": "edge 1", "in": {"colors":["localhost","#B6B6B6","#FFFFFF"]}, "out": 0.51},
+  {"name": "edge 2", "in": {"colors":["#1B2A4A","0"]}, "out": 0.5},
+  {"name": "edge 3", "in": {"colors":["#ff8800#1B2A4A","null","#FFFFFF"]}, "out": 0.5900000000000001},
+  {"name": "edge 4", "in": {"colors":["about:","#FFF"]}, "out": 0.5},
+  {"name": "edge 5", "in": {"colors":["Localhost","a\nb\tc","192.168.0.1","192.168.0.1","#ff8800","newtab"]}, "out": 0.5}
+]},
+{"id": "HomePage.dimmedCard", "takes": [], "gives": "(ink: Double, alpha: Double)", "cases": [
+  {"name": "value", "out": {"alpha":0.5,"ink":0.07058823529411765}}
+]},
+{"id": "HomePage.dimsCard(newTabPage:onTab:appearanceLight:)", "takes": [["newTabPage", "Bool"], ["onTab", "Bool"], ["appearanceLight", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"appearanceLight":true,"newTabPage":false,"onTab":true}, "out": false},
+  {"name": "from the tests 2", "in": {"appearanceLight":true,"newTabPage":true,"onTab":false}, "out": false},
+  {"name": "from the tests 3", "in": {"appearanceLight":false,"newTabPage":false,"onTab":true}, "out": true},
+  {"name": "from the tests 4", "in": {"appearanceLight":false,"newTabPage":true,"onTab":false}, "out": true},
+  {"name": "from the tests 5", "in": {"appearanceLight":false,"newTabPage":false,"onTab":false}, "out": false},
+  {"name": "edge 1", "in": {"appearanceLight":true,"newTabPage":false,"onTab":false}, "out": false},
+  {"name": "edge 2", "in": {"appearanceLight":false,"newTabPage":true,"onTab":true}, "out": true},
+  {"name": "edge 3", "in": {"appearanceLight":true,"newTabPage":true,"onTab":true}, "out": false}
+]},
+{"id": "HomePage.drawsLight(appearanceLight:colors:dimmed:)", "takes": [["appearanceLight", "Bool"], ["colors", "[String]"], ["dimmed", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"appearanceLight":false,"colors":["#3A2F5B"],"dimmed":false}, "out": false},
+  {"name": "from the tests 2", "in": {"appearanceLight":false,"colors":["#1B2A4A","#24375E"],"dimmed":false}, "out": false},
+  {"name": "from the tests 3", "in": {"appearanceLight":false,"colors":["#1B2A4A"],"dimmed":true}, "out": false},
+  {"name": "from the tests 4", "in": {"appearanceLight":false,"colors":["#F2EAE4","#EFF1E3","#F3E4E7"],"dimmed":false}, "out": true},
+  {"name": "from the tests 5", "in": {"appearanceLight":true,"colors":["#1B2A4A"],"dimmed":false}, "out": true},
+  {"name": "edge 1", "in": {"appearanceLight":false,"colors":["github.com/a/b"],"dimmed":false}, "out": true},
+  {"name": "edge 2", "in": {"appearanceLight":false,"colors":["ABOUT:","#1B2A4A","#F3E4E7","#1B2A4A#D9534F"],"dimmed":false}, "out": true},
+  {"name": "edge 3", "in": {"appearanceLight":false,"colors":["#1B2A4"],"dimmed":false}, "out": true},
+  {"name": "edge 4", "in": {"appearanceLight":false,"colors":["#F2EAE4","#E0736B/#F2EAE4"],"dimmed":false}, "out": true}
+]},
+{"id": "HomePage.escapeClosesTab(onHomeTab:typed:)", "takes": [["onHomeTab", "Bool"], ["typed", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"onHomeTab":true,"typed":""}, "out": true},
+  {"name": "from the tests 2", "in": {"onHomeTab":false,"typed":""}, "out": false},
+  {"name": "from the tests 3", "in": {"onHomeTab":true,"typed":"git"}, "out": false}
+]},
+{"id": "HomePage.fillsEmptyWindow(opens:)", "takes": [["opens", "NewTabOpens"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"opens":"webPage"}, "out": false},
+  {"name": "from the tests 2", "in": {"opens":"homePage"}, "out": true},
+  {"name": "from the tests 3", "in": {"opens":"commandBar"}, "out": false}
+]},
+{"id": "HomePage.ground(colors:appearanceLight:dimmed:)", "takes": [["colors", "[String]"], ["appearanceLight", "Bool"], ["dimmed", "Bool"]], "gives": "(r: Double, g: Double, b: Double)", "cases": [
+  {"name": "from the tests 1", "in": {"appearanceLight":false,"colors":["#1B2A4A"],"dimmed":true}, "out": {"b":0.18039215686274512,"g":0.11764705882352941,"r":0.08823529411764705}},
+  {"name": "from the tests 2", "in": {"appearanceLight":false,"colors":["#F2EAE4","#EFF1E3","#F3E4E7"],"dimmed":true}, "out": {"b":0.4423529411764705,"g":0.4523529411764705,"r":0.4647058823529411}},
+  {"name": "from the tests 3", "in": {"appearanceLight":false,"colors":["#1B2A4A","#24375E"],"dimmed":false}, "out": {"b":0.39769795438974265,"g":0.27265864082737923,"r":0.212780659684839}},
+  {"name": "from the tests 4", "in": {"appearanceLight":true,"colors":["#2E8B57"],"dimmed":false}, "out": {"b":0.7694117647058824,"g":0.8407843137254902,"r":0.7131372549019608}},
+  {"name": "from the tests 5", "in": {"appearanceLight":false,"colors":["#FFFFFF"],"dimmed":true}, "out": {"b":0.45164705882352935,"g":0.45164705882352935,"r":0.45164705882352935}},
+  {"name": "from the tests 6", "in": {"appearanceLight":false,"colors":["#F2EAE4","#EFF1E3","#F3E4E7"],"dimmed":false}, "out": {"b":0.932875816993464,"g":0.9473202614379085,"r":0.9651633986928103}},
+  {"name": "edge 1", "in": {"appearanceLight":false,"colors":["a\nb\tc","#24375E"," #FFFFFF ","chrome://newtab/"],"dimmed":true}, "out": {"b":0.37745098039215685,"g":0.3392156862745098,"r":0.3205882352941176}},
+  {"name": "edge 2", "in": {"appearanceLight":false,"colors":[" "],"dimmed":true}, "out": {"b":0.5,"g":0.5,"r":0.5}},
+  {"name": "edge 3", "in": {"appearanceLight":false,"colors":["#FFF","#FFFFFF"],"dimmed":true}, "out": {"b":0.45164705882352935,"g":0.45164705882352935,"r":0.45164705882352935}},
+  {"name": "edge 4", "in": {"appearanceLight":false,"colors":["#3A2F5B  light="],"dimmed":false}, "out": {"b":0.5,"g":0.5,"r":0.5}},
+  {"name": "edge 5", "in": {"appearanceLight":true,"colors":[" #3A2F5B ","#F3E4E7- #3A2F5B ","#D9534F","#F3E4E7- #3A2F5B "],"dimmed":false}, "out": {"b":0.7666666666666667,"g":0.7392156862745098,"r":0.8387254901960784}}
+]},
+{"id": "HomePage.listsRows(query:scoped:)", "takes": [["query", "String"], ["scoped", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"query":"","scoped":true}, "out": true},
+  {"name": "from the tests 2", "in": {"query":"","scoped":false}, "out": false},
+  {"name": "from the tests 3", "in": {"query":"g","scoped":false}, "out": true}
+]},
+{"id": "HomePage.newTab(opens:homeShown:forGroup:standalone:locked:)", "takes": [["opens", "NewTabOpens"], ["homeShown", "Bool"], ["forGroup", "Bool"], ["standalone", "Bool"], ["locked", "Bool"]], "gives": "HomePage.NewTab", "cases": [
+  {"name": "from the tests 1", "in": {"forGroup":false,"homeShown":true,"locked":true,"opens":"webPage","standalone":false}, "out": "bar"},
+  {"name": "from the tests 2", "in": {"forGroup":false,"homeShown":true,"locked":false,"opens":"homePage","standalone":true}, "out": "barOnHome"},
+  {"name": "from the tests 3", "in": {"forGroup":false,"homeShown":false,"locked":false,"opens":"webPage","standalone":true}, "out": "bar"},
+  {"name": "from the tests 4", "in": {"forGroup":false,"homeShown":true,"locked":false,"opens":"webPage","standalone":false}, "out": "pageTab"},
+  {"name": "from the tests 5", "in": {"forGroup":true,"homeShown":true,"locked":false,"opens":"homePage","standalone":false}, "out": "bar"},
+  {"name": "from the tests 6", "in": {"forGroup":false,"homeShown":false,"locked":false,"opens":"homePage","standalone":true}, "out": "bar"},
+  {"name": "from the tests 7", "in": {"forGroup":false,"homeShown":false,"locked":false,"opens":"homePage","standalone":false}, "out": "homeTab"},
+  {"name": "from the tests 8", "in": {"forGroup":false,"homeShown":false,"locked":true,"opens":"webPage","standalone":false}, "out": "bar"},
+  {"name": "from the tests 9", "in": {"forGroup":false,"homeShown":true,"locked":true,"opens":"homePage","standalone":false}, "out": "bar"},
+  {"name": "from the tests 10", "in": {"forGroup":true,"homeShown":false,"locked":false,"opens":"webPage","standalone":false}, "out": "bar"},
+  {"name": "from the tests 11", "in": {"forGroup":false,"homeShown":false,"locked":false,"opens":"webPage","standalone":false}, "out": "pageTab"},
+  {"name": "from the tests 12", "in": {"forGroup":false,"homeShown":false,"locked":true,"opens":"homePage","standalone":false}, "out": "bar"},
+  {"name": "from the tests 13", "in": {"forGroup":false,"homeShown":true,"locked":false,"opens":"homePage","standalone":false}, "out": "barOnHome"},
+  {"name": "from the tests 14", "in": {"forGroup":true,"homeShown":false,"locked":false,"opens":"homePage","standalone":false}, "out": "bar"},
+  {"name": "from the tests 15", "in": {"forGroup":false,"homeShown":true,"locked":true,"opens":"commandBar","standalone":false}, "out": "bar"},
+  {"name": "from the tests 16", "in": {"forGroup":false,"homeShown":false,"locked":false,"opens":"commandBar","standalone":true}, "out": "bar"},
+  {"name": "from the tests 17", "in": {"forGroup":false,"homeShown":false,"locked":true,"opens":"commandBar","standalone":false}, "out": "bar"},
+  {"name": "from the tests 18", "in": {"forGroup":false,"homeShown":true,"locked":false,"opens":"commandBar","standalone":false}, "out": "bar"},
+  {"name": "from the tests 19", "in": {"forGroup":false,"homeShown":false,"locked":false,"opens":"commandBar","standalone":false}, "out": "bar"},
+  {"name": "edge 1", "in": {"forGroup":false,"homeShown":false,"locked":true,"opens":"commandBar","standalone":true}, "out": "bar"},
+  {"name": "edge 2", "in": {"forGroup":true,"homeShown":false,"locked":false,"opens":"commandBar","standalone":false}, "out": "bar"},
+  {"name": "edge 3", "in": {"forGroup":true,"homeShown":false,"locked":true,"opens":"commandBar","standalone":false}, "out": "bar"},
+  {"name": "edge 4", "in": {"forGroup":true,"homeShown":false,"locked":false,"opens":"commandBar","standalone":true}, "out": "bar"},
+  {"name": "edge 5", "in": {"forGroup":true,"homeShown":false,"locked":true,"opens":"commandBar","standalone":true}, "out": "bar"},
+  {"name": "edge 6", "in": {"forGroup":false,"homeShown":true,"locked":false,"opens":"commandBar","standalone":true}, "out": "bar"},
+  {"name": "edge 7", "in": {"forGroup":false,"homeShown":true,"locked":true,"opens":"commandBar","standalone":true}, "out": "bar"},
+  {"name": "edge 8", "in": {"forGroup":true,"homeShown":true,"locked":false,"opens":"commandBar","standalone":false}, "out": "bar"},
+  {"name": "edge 9", "in": {"forGroup":true,"homeShown":true,"locked":true,"opens":"commandBar","standalone":false}, "out": "bar"},
+  {"name": "edge 10", "in": {"forGroup":true,"homeShown":true,"locked":false,"opens":"commandBar","standalone":true}, "out": "bar"},
+  {"name": "edge 11", "in": {"forGroup":true,"homeShown":true,"locked":true,"opens":"commandBar","standalone":true}, "out": "bar"},
+  {"name": "edge 12", "in": {"forGroup":false,"homeShown":false,"locked":true,"opens":"homePage","standalone":true}, "out": "bar"},
+  {"name": "edge 13", "in": {"forGroup":true,"homeShown":false,"locked":true,"opens":"homePage","standalone":false}, "out": "bar"}
+]},
+{"id": "HomePage.readableAccent(_:on:light:)", "takes": [["accent", "(r: Double, g: Double, b: Double)"], ["ground", "(r: Double, g: Double, b: Double)"], ["light", "Bool"]], "gives": "(r: Double, g: Double, b: Double)", "cases": [
+  {"name": "from the tests 1", "in": {"accent":{"b":0.35,"g":0.15,"r":0.1},"ground":{"b":1,"g":1,"r":1},"light":true}, "out": {"b":0.35,"g":0.15000000000000002,"r":0.09999999999999998}},
+  {"name": "from the tests 2", "in": {"accent":{"b":1,"g":0.5372549019607843,"r":0.5137254901960784},"ground":{"b":1,"g":0.8380392156862745,"r":0.8298039215686275},"light":true}, "out": {"b":1,"g":0.2422549019607843,"r":0.2037254901960781}},
+  {"name": "from the tests 3", "in": {"accent":{"b":1,"g":1,"r":1},"ground":{"b":0.45164705882352935,"g":0.45164705882352935,"r":0.45164705882352935},"light":false}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "from the tests 4", "in": {"accent":{"b":0.8941176470588236,"g":0.9176470588235294,"r":0.9490196078431372},"ground":{"b":0.932875816993464,"g":0.9473202614379085,"r":0.9651633986928103},"light":true}, "out": {"b":0.2707696078431372,"g":0.39574019607843075,"r":0.5623676470588228}},
+  {"name": "from the tests 5", "in": {"accent":{"b":0.3411764705882353,"g":0.5450980392156862,"r":0.1803921568627451},"ground":{"b":0.7694117647058824,"g":0.8407843137254902,"r":0.7131372549019608},"light":true}, "out": {"b":0.24712241653418116,"g":0.3948277689454158,"r":0.13066242713301535}},
+  {"name": "from the tests 6", "in": {"accent":{"b":0.29411764705882354,"g":0.8235294117647058,"r":0.9490196078431372},"ground":{"b":0.5449880886934213,"g":0.8879970679860729,"r":0.967799157045996},"light":true}, "out": {"b":0.03389007416438078,"g":0.3858254597175652,"r":0.4692471807375794}},
+  {"name": "from the tests 7", "in": {"accent":{"b":0.8941176470588236,"g":0.9176470588235294,"r":0.9490196078431372},"ground":{"b":0.4423529411764705,"g":0.4523529411764705,"r":0.4647058823529411},"light":false}, "out": {"b":0.9751176470588236,"g":0.9806470588235294,"r":0.9880196078431372}},
+  {"name": "edge 1", "in": {"accent":{"b":1,"g":0.5372549019607843,"r":-0.9},"ground":{"b":1,"g":0.8380392156862745,"r":0.8298039215686275},"light":true}, "out": {"b":0.6999999999999997,"g":0.37607843137254826,"r":-0.6299999999999997}},
+  {"name": "from the tests 8", "in": {"accent":{"b":0.2901960784313726,"g":0.16470588235294117,"r":0.10588235294117647},"ground":{"b":0.39769795438974265,"g":0.27265864082737923,"r":0.212780659684839},"light":false}, "out": {"b":0.8652882935352362,"g":0.7056299747621827,"r":0.6307901378373139}}
+]},
+{"id": "HomePage.rowMarkShades", "takes": [], "gives": "[CGFloat]", "cases": [
+  {"name": "value", "out": [0.5,0.64,0.8,1]}
+]},
+{"id": "HomePage.rowShowsMark(opens:emptyTab:customIcon:asked:)", "takes": [["opens", "NewTabOpens"], ["emptyTab", "Bool"], ["customIcon", "Bool"], ["asked", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"asked":false,"customIcon":false,"emptyTab":true,"opens":"webPage"}, "out": false},
+  {"name": "from the tests 2", "in": {"asked":false,"customIcon":true,"emptyTab":true,"opens":"homePage"}, "out": false},
+  {"name": "from the tests 3", "in": {"asked":false,"customIcon":false,"emptyTab":true,"opens":"homePage"}, "out": true},
+  {"name": "from the tests 4", "in": {"asked":false,"customIcon":false,"emptyTab":false,"opens":"homePage"}, "out": false},
+  {"name": "from the tests 5", "in": {"asked":false,"customIcon":false,"emptyTab":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 1", "in": {"asked":false,"customIcon":false,"emptyTab":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 2", "in": {"asked":true,"customIcon":false,"emptyTab":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 3", "in": {"asked":false,"customIcon":true,"emptyTab":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 4", "in": {"asked":true,"customIcon":true,"emptyTab":false,"opens":"commandBar"}, "out": false},
+  {"name": "edge 5", "in": {"asked":true,"customIcon":false,"emptyTab":true,"opens":"commandBar"}, "out": true},
+  {"name": "edge 6", "in": {"asked":false,"customIcon":true,"emptyTab":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 7", "in": {"asked":true,"customIcon":true,"emptyTab":true,"opens":"commandBar"}, "out": false},
+  {"name": "edge 8", "in": {"asked":true,"customIcon":false,"emptyTab":false,"opens":"homePage"}, "out": false},
+  {"name": "edge 9", "in": {"asked":false,"customIcon":true,"emptyTab":false,"opens":"homePage"}, "out": false},
+  {"name": "edge 10", "in": {"asked":true,"customIcon":true,"emptyTab":false,"opens":"homePage"}, "out": false},
+  {"name": "edge 11", "in": {"asked":true,"customIcon":false,"emptyTab":true,"opens":"homePage"}, "out": true},
+  {"name": "edge 12", "in": {"asked":true,"customIcon":true,"emptyTab":true,"opens":"homePage"}, "out": false},
+  {"name": "edge 13", "in": {"asked":false,"customIcon":false,"emptyTab":false,"opens":"webPage"}, "out": false},
+  {"name": "edge 14", "in": {"asked":true,"customIcon":false,"emptyTab":false,"opens":"webPage"}, "out": false},
+  {"name": "edge 15", "in": {"asked":false,"customIcon":true,"emptyTab":false,"opens":"webPage"}, "out": false},
+  {"name": "edge 16", "in": {"asked":true,"customIcon":true,"emptyTab":false,"opens":"webPage"}, "out": false},
+  {"name": "edge 17", "in": {"asked":true,"customIcon":false,"emptyTab":true,"opens":"webPage"}, "out": true},
+  {"name": "edge 18", "in": {"asked":false,"customIcon":true,"emptyTab":true,"opens":"webPage"}, "out": false},
+  {"name": "edge 19", "in": {"asked":true,"customIcon":true,"emptyTab":true,"opens":"webPage"}, "out": false}
+]},
+{"id": "HomePage.shows(opens:panes:noTab:emptyTab:inSplit:asked:)", "takes": [["opens", "NewTabOpens"], ["panes", "Int"], ["noTab", "Bool"], ["emptyTab", "Bool"], ["inSplit", "Bool"], ["asked", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"asked":false,"emptyTab":false,"inSplit":false,"noTab":true,"opens":"webPage","panes":0}, "out": false},
+  {"name": "from the tests 2", "in": {"asked":false,"emptyTab":true,"inSplit":true,"noTab":false,"opens":"homePage","panes":1}, "out": false},
+  {"name": "from the tests 3", "in": {"asked":false,"emptyTab":true,"inSplit":false,"noTab":false,"opens":"commandBar","panes":1}, "out": false},
+  {"name": "from the tests 4", "in": {"asked":false,"emptyTab":false,"inSplit":false,"noTab":true,"opens":"homePage","panes":0}, "out": true},
+  {"name": "from the tests 5", "in": {"asked":true,"emptyTab":true,"inSplit":true,"noTab":false,"opens":"webPage","panes":1}, "out": false},
+  {"name": "from the tests 6", "in": {"asked":true,"emptyTab":true,"inSplit":false,"noTab":false,"opens":"webPage","panes":1}, "out": true},
+  {"name": "from the tests 7", "in": {"asked":false,"emptyTab":true,"inSplit":true,"noTab":false,"opens":"homePage","panes":2}, "out": false},
+  {"name": "from the tests 8", "in": {"asked":true,"emptyTab":false,"inSplit":false,"noTab":false,"opens":"webPage","panes":1}, "out": false},
+  {"name": "from the tests 9", "in": {"asked":false,"emptyTab":true,"inSplit":false,"noTab":false,"opens":"homePage","panes":1}, "out": true},
+  {"name": "from the tests 10", "in": {"asked":false,"emptyTab":false,"inSplit":false,"noTab":false,"opens":"homePage","panes":1}, "out": false}
+]},
+{"id": "HomePage.site(typed:name:)", "takes": [["typed", "String"], ["name", "String"]], "gives": "FrequentSites.Site?", "cases": [
+  {"name": "edge 1", "in": {"name":"||ads.example.com^","typed":"."}, "out": {"host":".","title":"||ads.example.com^","url":"https://./"}},
+  {"name": "edge 2", "in": {"name":"hrome://newtab/","typed":"github.com ."}, "out": null},
+  {"name": "edge 3", "in": {"name":"/","typed":"/"}, "out": null},
+  {"name": "edge 4", "in": {"name":" ","typed":"github.com"}, "out": {"host":"github.com","title":"Github","url":"https://github.com/"}},
+  {"name": "edge 5", "in": {"name":" ","typed":"localhost"}, "out": {"host":"localhost","title":"Localhost","url":"https://localhost/"}},
+  {"name": "edge 6", "in": {"name":"","typed":" *.example.com "}, "out": {"host":"*.example.com","title":"*.example","url":"https://*.example.com/"}},
+  {"name": "edge 7", "in": {"name":"http://www.example.org/page?x=1github.com","typed":"http://www.example.org/page?x=1"}, "out": {"host":"example.org","title":"http://www.example.org/page?x=1github.com","url":"http://www.example.org/page?x=1"}},
+  {"name": "from the tests 1", "in": {"name":"","typed":"word"}, "out": null},
+  {"name": "from the tests 2", "in": {"name":"","typed":"ftp://files.example.com"}, "out": null},
+  {"name": "from the tests 3", "in": {"name":"","typed":"http://www.example.org/page?x=1"}, "out": {"host":"example.org","title":"Example","url":"http://www.example.org/page?x=1"}},
+  {"name": "from the tests 4", "in": {"name":" Cra repo ","typed":"GitHub.com/VictorKildahl/cra"}, "out": {"host":"github.com","title":"Cra repo","url":"https://github.com/VictorKildahl/cra"}}
+]},
+{"id": "HomePageChoices read and written", "takes": [["json", "HomePageChoices"]], "gives": "HomePageChoices", "cases": [
+  {"name": "edge 1", "in": {"json":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": {"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}},
+  {"name": "edge 2", "in": {"json":{"defaultBrowserSnoozedUntil":"2026-01-15T11:58:59Z","defaultBrowserTrial":{"started":"2026-01-15T12:00:00Z"},"greeting":true,"pinnedSites":[{"host":"example.com","title":"https://example.com/ ","url":".github.com/a/b"},{"host":"007 https://example.com/ ","title":"https://a","url":" newtab "},{"host":"https://","title":"https://","url":"about:"}],"siteOrder":[".github.com/a/b"," ","."],"sites":false,"whatsNew":true,"whatsNewVersion":" what is this?"}}, "out": {"defaultBrowserSnoozedUntil":"2026-01-15T11:58:59Z","defaultBrowserTrial":{"started":"2026-01-15T12:00:00Z"},"greeting":true,"pinnedSites":[{"host":"example.com","title":"https://example.com/ ","url":".github.com/a/b"},{"host":"007 https://example.com/ ","title":"https://a","url":" newtab "},{"host":"https://","title":"https://","url":"about:"}],"siteOrder":[".github.com/a/b"," ","."],"sites":false,"whatsNew":true,"whatsNewVersion":" what is this?"}},
+  {"name": "edge 3", "in": {"json":{"defaultBrowserSnoozedUntil":"2026-01-15T11:00:00Z","greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": {"defaultBrowserSnoozedUntil":"2026-01-15T11:00:00Z","greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}},
+  {"name": "edge 4", "in": {"json":{"greeting":false,"pinnedSites":[{"host":"æøå É 日本語.newtab","title":"  spaced  out mailto:a@example.com","url":"newtab"}],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": {"greeting":false,"pinnedSites":[{"host":"æøå É 日本語.newtab","title":"  spaced  out mailto:a@example.com","url":"newtab"}],"siteOrder":[],"sites":false,"whatsNew":true}},
+  {"name": "edge 5", "in": {"json":{"defaultBrowserSnoozedUntil":"2026-01-15T12:00:59Z","defaultBrowserTrial":{"previousApp":"://","started":"2026-01-15T11:58:59Z"},"greeting":true,"pinnedSites":[{"host":"://","title":" localhost ","url":" "},{"host":"cmd+shift+t","title":".","url":"https://www.example.com/path/page.html?q=1&b=two#part"}],"siteOrder":[],"sites":false,"whatsNew":false,"whatsNewVersion":"newtab"}}, "out": {"defaultBrowserSnoozedUntil":"2026-01-15T12:00:59Z","defaultBrowserTrial":{"previousApp":"://","started":"2026-01-15T11:58:59Z"},"greeting":true,"pinnedSites":[{"host":"://","title":" localhost ","url":" "},{"host":"cmd+shift+t","title":".","url":"https://www.example.com/path/page.html?q=1&b=two#part"}],"siteOrder":[],"sites":false,"whatsNew":false,"whatsNewVersion":"newtab"}},
+  {"name": "edge 6", "in": {"json":{"defaultBrowserSnoozedUntil":"2026-01-15T12:00:00Z","defaultBrowserTrial":{"previousApp":"about:","started":"2026-01-15T12:01:00Z"},"greeting":true,"pinnedSites":[{"host":"newtab","title":"newtab","url":"LOCALHOST"},{"host":"LOCALHOST","title":"👩‍👩‍👧🇩🇰-newtab","url":" "}],"siteOrder":["newtab","<b class=\"x\">&amp;</b>","."],"sites":true,"whatsNew":false,"whatsNewVersion":"about:"}}, "out": {"defaultBrowserSnoozedUntil":"2026-01-15T12:00:00Z","defaultBrowserTrial":{"previousApp":"about:","started":"2026-01-15T12:01:00Z"},"greeting":true,"pinnedSites":[{"host":"newtab","title":"newtab","url":"LOCALHOST"},{"host":"LOCALHOST","title":"👩‍👩‍👧🇩🇰-newtab","url":" "}],"siteOrder":["newtab","<b class=\"x\">&amp;</b>","."],"sites":true,"whatsNew":false,"whatsNewVersion":"about:"}},
+  {"name": "edge 7", "in": {"json":{"greeting":true,"pinnedSites":[{"host":"  ","title":"  ","url":"://||ads.example.com^"},{"host":"  ","title":" ","url":"https://"},{"host":"chrome_url_overrides","title":"newtab","url":"https:/"},{"host":"https://www.example.com/path/page.html?q=1&b=two#part-3.5","title":"007","url":" https://www.example.com/path/page.html?q=1&b=two#part"},{"host":"://","title":"localhost","url":"A"},{"host":"about:","title":"https://","url":"newtab"}],"siteOrder":["  spaced  out ","newtabA","007",".","chrome://ne","http://localhost:3000"],"sites":true,"whatsNew":false}}, "out": {"greeting":true,"pinnedSites":[{"host":"  ","title":"  ","url":"://||ads.example.com^"},{"host":"  ","title":" ","url":"https://"},{"host":"chrome_url_overrides","title":"newtab","url":"https:/"},{"host":"https://www.example.com/path/page.html?q=1&b=two#part-3.5","title":"007","url":" https://www.example.com/path/page.html?q=1&b=two#part"},{"host":"://","title":"localhost","url":"A"},{"host":"about:","title":"https://","url":"newtab"}],"siteOrder":["  spaced  out ","newtabA","007",".","chrome://ne","http://localhost:3000"],"sites":true,"whatsNew":false}},
+  {"name": "edge 8", "in": {"json":{"defaultBrowserTrial":{"previousApp":".","started":"2026-01-15T12:00:00.500Z"},"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true,"whatsNewVersion":null}}, "out": {"defaultBrowserTrial":{"previousApp":".","started":"2026-01-15T12:00:00.500Z"},"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}},
+  {"name": "edge 9", "in": {"json":{"defaultBrowserSnoozedUntil":"2026-01-16T12:00:00Z","defaultBrowserTrial":{"previousApp":"about:","started":"2026-01-15T12:00:00.500Z"},"greeting":true,"pinnedSites":[],"siteOrder":[" :// ",".","CHROME"],"sites":false,"whatsNew":true,"whatsNewDismissed":" :// ","whatsNewVersion":"."}}, "out": {"defaultBrowserSnoozedUntil":"2026-01-16T12:00:00Z","defaultBrowserTrial":{"previousApp":"about:","started":"2026-01-15T12:00:00.500Z"},"greeting":true,"pinnedSites":[],"siteOrder":[" :// ",".","CHROME"],"sites":false,"whatsNew":true,"whatsNewDismissed":" :// ","whatsNewVersion":"."}},
+  {"name": "edge 10", "in": {"json":{"defaultBrowserSnoozedUntil":"2026-01-15T12:00:01Z","defaultBrowserTrial":{"previousApp":"A\nb\tc","started":"2026-01-15T12:00:00Z"},"greeting":false,"pinnedSites":[{"host":"://æøå É 日本語","title":" ","url":"#FFF"},{"host":"://æøå É 日本語","title":"/","url":"://"},{"host":"/","title":"c","url":" "},{"host":"://A","title":" ","url":"https://"}],"siteOrder":[],"sites":false,"whatsNew":true,"whatsNewVersion":"a\nb\tc"}}, "out": {"defaultBrowserSnoozedUntil":"2026-01-15T12:00:01Z","defaultBrowserTrial":{"previousApp":"A\nb\tc","started":"2026-01-15T12:00:00Z"},"greeting":false,"pinnedSites":[{"host":"://æøå É 日本語","title":" ","url":"#FFF"},{"host":"://æøå É 日本語","title":"/","url":"://"},{"host":"/","title":"c","url":" "},{"host":"://A","title":" ","url":"https://"}],"siteOrder":[],"sites":false,"whatsNew":true,"whatsNewVersion":"a\nb\tc"}},
+  {"name": "edge 11", "in": {"json":{"defaultBrowserSnoozedUntil":"2025-12-16T12:00:00Z","greeting":false,"pinnedSites":[{"host":"0","title":"a\nb\tc","url":"*.example.com."},{"host":"CHROME_URL_OVERRIDES","title":"*.example.com.","url":"https://user:pw@example.com:8443/a%20b"},{"host":"../../etc","title":"github.com/a/b","url":" "},{"host":"[1,2]","title":".","url":"https://"},{"host":"a/b/c.txt 0","title":" ","url":"a,b;c-||ads.example.com^"},{"host":"://","title":"a/b/c.txt- ","url":"chrome"}],"siteOrder":[" "," ","CHROME"],"sites":true,"whatsNew":true,"whatsNewDismissed":"chrome","whatsNewVersion":" ||ads.example.com^"}}, "out": {"defaultBrowserSnoozedUntil":"2025-12-16T12:00:00Z","greeting":false,"pinnedSites":[{"host":"0","title":"a\nb\tc","url":"*.example.com."},{"host":"CHROME_URL_OVERRIDES","title":"*.example.com.","url":"https://user:pw@example.com:8443/a%20b"},{"host":"../../etc","title":"github.com/a/b","url":" "},{"host":"[1,2]","title":".","url":"https://"},{"host":"a/b/c.txt 0","title":" ","url":"a,b;c-||ads.example.com^"},{"host":"://","title":"a/b/c.txt- ","url":"chrome"}],"siteOrder":[" "," ","CHROME"],"sites":true,"whatsNew":true,"whatsNewDismissed":"chrome","whatsNewVersion":" ||ads.example.com^"}},
+  {"name": "edge 12", "in": {"json":{"defaultBrowserSnoozedUntil":null,"defaultBrowserTrial":{"previousApp":".","started":"2026-01-15T12:00:00.500Z"},"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true,"whatsNewVersion":null}}, "out": {"defaultBrowserTrial":{"previousApp":".","started":"2026-01-15T12:00:00.500Z"},"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}
+]},
+{"id": "HomePageChoices.add(_:)", "takes": [["self", "HomePageChoices"], ["site", "FrequentSites.Site"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-15T11:58:59Z","defaultBrowserTrial":{"started":"2026-01-13T12:00:00Z"},"greeting":true,"pinnedSites":[],"siteOrder":["chrome_url_overrides"],"sites":false,"whatsNew":false,"whatsNewDismissed":"https://s  ","whatsNewVersion":"://"},"site":{"host":"https://github.com/-localhost","title":"0","url":" ninth "}}, "out": {"self":{"changed":{"pinnedSites":[{"host":"https://github.com/-localhost","title":"0","url":" ninth "}],"sites":true}}}},
+  {"name": "edge 2", "in": {"self":{"defaultBrowserTrial":{"previousApp":null,"started":"2026-01-15T12:00:59Z"},"greeting":true,"pinnedSites":[{"host":"chrome","title":"cmd+shift+t","url":"a\nb\tcninth"},{"host":"key=value","title":"newtab","url":", s"},{"host":":/","title":"cmd+shift+t","url":"figma.com.example"},{"host":"#FFF","title":"/","url":": true}"}],"siteOrder":["#FF",": true}","Docs.example"],"sites":false,"whatsNew":false,"whatsNewDismissed":"not a site","whatsNewVersion":"../../etc"},"site":{"host":"s","title":"https://","url":" "}}, "out": {"self":{"changed":{"pinnedSites":[{"host":"chrome","title":"cmd+shift+t","url":"a\nb\tcninth"},{"host":"key=value","title":"newtab","url":", s"},{"host":":/","title":"cmd+shift+t","url":"figma.com.example"},{"host":"#FFF","title":"/","url":": true}"},{"host":"s","title":"https://","url":" "}],"sites":true}}}},
+  {"name": "edge 3", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-16T12:00:00Z","defaultBrowserTrial":{"previousApp":"sub.example.co.uk","started":"2026-01-15T12:00:00.500Z"},"greeting":true,"pinnedSites":[{"host":"ht","title":"://","url":"a\nb\tc"}],"siteOrder":["ninth","https://s0","https://s/ "],"sites":false,"whatsNew":true,"whatsNewDismissed":"||ads.example.com^"},"site":{"host":"ht","title":"://","url":"-1"}}, "out": {"self":{"changed":{"pinnedSites":[{"host":"ht","title":"://","url":"-1"}],"sites":true}}}},
+  {"name": "edge 4", "in": {"self":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true},"site":{"host":"GitHub","title":"ninth","url":"key=value"}}, "out": {"self":{"changed":{"pinnedSites":[{"host":"GitHub","title":"ninth","url":"key=value"}],"sites":true}}}},
+  {"name": "edge 5", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-15T12:00:00Z","defaultBrowserTrial":{"previousApp":"{\"a\":1}<b class=\"x\">&amp;</b>","started":"2026-01-15T12:00:00Z"},"greeting":true,"pinnedSites":[{"host":"about:github.com","title":"/.: true, ","url":".example"},{"host":"word","title":"words","url":"chrome_url_overrides"}],"siteOrder":["about:github.comhttps://github.com/","word","Github"],"sites":true,"whatsNew":true,"whatsNewDismissed":"/.: true, "},"site":{"host":"words","title":"0","url":"https://s/ftp://files.example.com"}}, "out": {"self":{"changed":{"pinnedSites":[{"host":"about:github.com","title":"/.: true, ","url":".example"},{"host":"word","title":"words","url":"chrome_url_overrides"},{"host":"words","title":"0","url":"https://s/ftp://files.example.com"}]}}}},
+  {"name": "edge 6", "in": {"self":{"greeting":false,"pinnedSites":[{"host":"chrome","title":"https://user:pw@example.com:8443/a%20b","url":"chrome"},{"host":"mail.example","title":".EXAMPLE","url":"  spaced  out "}],"siteOrder":[],"sites":false,"whatsNew":true},"site":{"host":"S0","title":"👩‍👩‍👧🇩🇰","url":"  spaced  out "}}, "out": {"self":{"changed":{"pinnedSites":[{"host":"chrome","title":"https://user:pw@example.com:8443/a%20b","url":"chrome"},{"host":"mail.example","title":".EXAMPLE","url":"  spaced  out "},{"host":"S0","title":"👩‍👩‍👧🇩🇰","url":"  spaced  out "}],"sites":true}}}},
+  {"name": "from the tests 1", "in": {"self":{"greeting":false,"pinnedSites":[{"host":"s0","title":"s0","url":"https://s0/"}],"siteOrder":[],"sites":true,"whatsNew":true},"site":{"host":"s1","title":"s1","url":"https://s1/"}}, "out": {"self":{"changed":{"pinnedSites":[{"host":"s0","title":"s0","url":"https://s0/"},{"host":"s1","title":"s1","url":"https://s1/"}]}}}},
+  {"name": "from the tests 2", "in": {"self":{"defaultBrowserTrial":{"previousApp":"/Applications/Google Chrome.app","started":"2027-01-03T18:13:20Z"},"greeting":true,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true,"whatsNewVersion":"0.1.70"},"site":{"host":"a.com","title":"A","url":"https://a.com/"}}, "out": {"self":{"changed":{"pinnedSites":[{"host":"a.com","title":"A","url":"https://a.com/"}],"sites":true}}}},
+  {"name": "from the tests 3", "in": {"self":{"greeting":false,"pinnedSites":[{"host":"s0","title":"s0","url":"https://s0/"},{"host":"s1","title":"s1","url":"https://s1/"},{"host":"s2","title":"s2","url":"https://s2/"},{"host":"s3","title":"s3","url":"https://s3/"},{"host":"s4","title":"s4","url":"https://s4/"},{"host":"s5","title":"s5","url":"https://s5/"},{"host":"s6","title":"s6","url":"https://s6/"},{"host":"s7","title":"s7","url":"https://s7/"}],"siteOrder":[],"sites":true,"whatsNew":true},"site":{"host":"s0","title":"s0","url":"https://s0/"}}, "out": {"self":{"changed":{"pinnedSites":[{"host":"s1","title":"s1","url":"https://s1/"},{"host":"s2","title":"s2","url":"https://s2/"},{"host":"s3","title":"s3","url":"https://s3/"},{"host":"s4","title":"s4","url":"https://s4/"},{"host":"s5","title":"s5","url":"https://s5/"},{"host":"s6","title":"s6","url":"https://s6/"},{"host":"s7","title":"s7","url":"https://s7/"},{"host":"s0","title":"s0","url":"https://s0/"}]}}}},
+  {"name": "from the tests 4", "in": {"self":{"greeting":false,"pinnedSites":[{"host":"s0","title":"s0","url":"https://s0/"},{"host":"s1","title":"s1","url":"https://s1/"},{"host":"s2","title":"s2","url":"https://s2/"},{"host":"s3","title":"s3","url":"https://s3/"},{"host":"s4","title":"s4","url":"https://s4/"},{"host":"s5","title":"s5","url":"https://s5/"},{"host":"s6","title":"s6","url":"https://s6/"},{"host":"s7","title":"s7","url":"https://s7/"}],"siteOrder":[],"sites":true,"whatsNew":true},"site":{"host":"ninth","title":"ninth","url":"https://ninth/"}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "HomePageChoices.canAdd(_:)", "takes": [["self", "HomePageChoices"], ["site", "FrequentSites.Site"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true},"site":{"host":"192.168..1","title":"https://github.com/crabrowser/cra/issues/1920","url":"S"}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-14T12:00:00Z","defaultBrowserTrial":{"previousApp":"{\"a\":1}","started":"2026-01-15T12:00:00Z"},"greeting":true,"pinnedSites":[{"host":".example/","title":"localhost","url":"3.5"},{"host":" a/b/c.txt ","title":"homeSites s","url":" s0 "},{"host":"newta","title":"s0","url":" S0 "}],"siteOrder":["../../etc","","https://"],"sites":false,"whatsNew":false,"whatsNewDismissed":"localhost","whatsNewVersion":"newta"},"site":{"host":"://","title":"s","url":"   "}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"whatsNewDismissed":"mail.example.ninthhttps://github.com/crabrowser/cra/issues/1920S","whatsNewVersion":" "},"site":{"host":"{\"a\":1}","title":"github.com/a/bS","url":"homeSites.example/"}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"defaultBrowserSnoozedUntil":"1906-08-16T20:26:40Z","defaultBrowserTrial":{"previousApp":"A\nb\tc","started":"2025-12-16T12:00:00Z"},"greeting":true,"pinnedSites":[{"host":"A/B/C.TXT","title":"mailto:a@example.co","url":"{\"a\":1}"},{"host":"mailto:a@example.co","title":"","url":"/"}],"siteOrder":[],"sites":true,"whatsNew":true,"whatsNewVersion":"https://"},"site":{"host":" .example ","title":"http://localhost:3000","url":""}}, "out": true},
+  {"name": "edge 5", "in": {"self":{"defaultBrowserSnoozedUntil":"2216-03-04T22:40:00Z","defaultBrowserTrial":{"previousApp":"github.com/a/b","started":"2025-12-16T12:00:00Z"},"greeting":false,"pinnedSites":[{"host":".","title":"A","url":"s"}],"siteOrder":["A","nint"],"sites":true,"whatsNew":false,"whatsNewVersion":".EXAMPLE"},"site":{"host":"example.com","title":"://","url":"newtab"}}, "out": true},
+  {"name": "edge 6", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-15T11:58:59Z","defaultBrowserTrial":{"previousApp":"#fff","started":"2025-12-16T12:00:00Z"},"greeting":true,"pinnedSites":[{"host":".example","title":"/","url":"s"},{"host":"mail.example .example/","title":"JAVASCRIPT:ALERT(1)","url":"%2F%zz"}],"siteOrder":["#ff8800"," .example ","https://www.example.com/path/page.html?q=1&b=two#parthttps://github.com/crabrowser/cra/issues/1920"],"sites":false,"whatsNew":false,"whatsNewDismissed":" ","whatsNewVersion":"A\nB\tC"},"site":{"host":"docs.example","title":"s0/A\nB\tC","url":"s0"}}, "out": true},
+  {"name": "edge 7", "in": {"self":{"greeting":false,"pinnedSites":[],"siteOrder":["s"],"sites":false,"whatsNew":true},"site":{"host":"ninth","title":"s","url":"-1s"}}, "out": true},
+  {"name": "edge 8", "in": {"self":{"defaultBrowserTrial":null,"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true},"site":{"host":".","title":"newtab","url":"."}}, "out": true},
+  {"name": "from the tests 1", "in": {"self":{"greeting":false,"pinnedSites":[{"host":"s0","title":"s0","url":"https://s0/"}],"siteOrder":[],"sites":true,"whatsNew":true},"site":{"host":"s1","title":"s1","url":"https://s1/"}}, "out": true},
+  {"name": "from the tests 2", "in": {"self":{"greeting":false,"pinnedSites":[{"host":"s0","title":"s0","url":"https://s0/"},{"host":"s1","title":"s1","url":"https://s1/"}],"siteOrder":[],"sites":true,"whatsNew":true},"site":{"host":"s2","title":"s2","url":"https://s2/"}}, "out": true},
+  {"name": "from the tests 3", "in": {"self":{"defaultBrowserTrial":{"previousApp":"/Applications/Google Chrome.app","started":"2027-01-03T18:13:20Z"},"greeting":true,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true,"whatsNewVersion":"0.1.70"},"site":{"host":"a.com","title":"A","url":"https://a.com/"}}, "out": true},
+  {"name": "from the tests 4", "in": {"self":{"greeting":false,"pinnedSites":[{"host":"s0","title":"s0","url":"https://s0/"},{"host":"s1","title":"s1","url":"https://s1/"},{"host":"s2","title":"s2","url":"https://s2/"},{"host":"s3","title":"s3","url":"https://s3/"},{"host":"s4","title":"s4","url":"https://s4/"},{"host":"s5","title":"s5","url":"https://s5/"},{"host":"s6","title":"s6","url":"https://s6/"},{"host":"s7","title":"s7","url":"https://s7/"}],"siteOrder":[],"sites":true,"whatsNew":true},"site":{"host":"s0","title":"s0","url":"https://s0/"}}, "out": true},
+  {"name": "from the tests 5", "in": {"self":{"greeting":false,"pinnedSites":[{"host":"s0","title":"s0","url":"https://s0/"},{"host":"s1","title":"s1","url":"https://s1/"},{"host":"s2","title":"s2","url":"https://s2/"},{"host":"s3","title":"s3","url":"https://s3/"},{"host":"s4","title":"s4","url":"https://s4/"},{"host":"s5","title":"s5","url":"https://s5/"},{"host":"s6","title":"s6","url":"https://s6/"},{"host":"s7","title":"s7","url":"https://s7/"}],"siteOrder":[],"sites":true,"whatsNew":true},"site":{"host":"ninth","title":"ninth","url":"https://ninth/"}}, "out": false}
+]},
+{"id": "HomePageChoices.choseCraAsDefault()", "takes": [["self", "HomePageChoices"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-15T21:00:00Z","defaultBrowserTrial":{"previousApp":"chrome://newtab/","started":"2025-12-16T12:00:00Z"},"greeting":false,"pinnedSites":[{"host":"://","title":"Safar","url":"chrome_url_overrides"},{"host":"Safari","title":"/","url":"mailto:a@example.com"},{"host":"<b class=\"x\">&amp;</b>","title":"Safari","url":"{\"a\":1}"},{"host":" ","title":"newtabSafari","url":"https://www.example.com/path/page.html?q=1&b=two#part"},{"host":"SAFARI","title":"Safari","url":"SAFARI"},{"host":"SAFARI","title":"192.168.0.1","url":" "}],"siteOrder":["Safar","HTTPS://EXAMPLE.COM/"],"sites":false,"whatsNew":false}}, "out": {"self":{"changed":{"defaultBrowserSnoozedUntil":null,"defaultBrowserTrial":null}}}},
+  {"name": "edge 3", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-15T12:59:59Z","greeting":false,"pinnedSites":[{"host":"a","title":"007Safari","url":"Saari"},{"host":"Javascript:alert(1)","title":"newtab","url":" "},{"host":" true ","title":"../../e","url":"SafariSafari"},{"host":"Safari","title":"Safari","url":"Safari"},{"host":"Safari","title":"Newtab","url":"chrome_url_overrides"},{"host":"Safari","title":"Safari","url":" Safari"}],"siteOrder":[" "],"sites":false,"whatsNew":true,"whatsNewDismissed":" ","whatsNewVersion":" true "}}, "out": {"self":{"changed":{"defaultBrowserSnoozedUntil":null}}}},
+  {"name": "edge 4", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-15T12:00:09Z","greeting":true,"pinnedSites":[{"host":".","title":"","url":""},{"host":"SafariSafari","title":"Safari","url":"Safari/"}],"siteOrder":[" ","SafariSafari"],"sites":false,"whatsNew":false}}, "out": {"self":{"changed":{"defaultBrowserSnoozedUntil":null}}}},
+  {"name": "edge 5", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-15T11:51:00Z","defaultBrowserTrial":{"previousApp":"#ff8800","started":"2025-01-15T12:00:00Z"},"greeting":false,"pinnedSites":[{"host":"HTTPS://USER:PW@EXAMPLE.COM:8443/A%20B","title":"file:///Users/me/a.pdf","url":"Safari"}],"siteOrder":["Safari"],"sites":true,"whatsNew":true,"whatsNewDismissed":"afari","whatsNewVersion":" Safari "}}, "out": {"self":{"changed":{"defaultBrowserSnoozedUntil":null,"defaultBrowserTrial":null}}}},
+  {"name": "edge 6", "in": {"self":{"greeting":false,"pinnedSites":[{"host":"lo","title":"Safari-Safari","url":"Safari"}],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-15T11:59:59Z","defaultBrowserTrial":{"previousApp":null,"started":"2025-12-16T12:00:00Z"},"greeting":true,"pinnedSites":[{"host":"Safari","title":" Safari","url":"Safari"},{"host":"Safari","title":":/","url":"://"},{"host":"localhost","title":"SAFARI","url":"Safari"},{"host":" ","title":"Sa","url":"SAFARI"}],"siteOrder":["https://","https://","Chrome","newtab","localhost","SAFARI"],"sites":true,"whatsNew":true,"whatsNewDismissed":".Safari","whatsNewVersion":"0"}}, "out": {"self":{"changed":{"defaultBrowserSnoozedUntil":null,"defaultBrowserTrial":null}}}},
+  {"name": "edge 8", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-15T12:00:00Z","greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": {"self":{"changed":{"defaultBrowserSnoozedUntil":null}}}},
+  {"name": "edge 9", "in": {"self":{"defaultBrowserTrial":{"previousApp":"Safari","started":"2026-01-15T12:00:00Z"},"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": {"self":{"changed":{"defaultBrowserTrial":null}}}}
+]},
+{"id": "HomePageChoices.noteUpdate(to:)", "takes": [["self", "HomePageChoices"], ["version", "String"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true},"version":"1.0.3"}, "out": {"self":{"changed":{"whatsNewVersion":"1.0.3"}}}},
+  {"name": "edge 2", "in": {"self":{"defaultBrowserTrial":{"previousApp":"A\nb\tc","started":"2223-07-06T14:13:20Z"},"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true},"version":"1.0.1"}, "out": {"self":{"changed":{"whatsNewVersion":"1.0.1"}}}},
+  {"name": "edge 3", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-16T12:00:00Z","defaultBrowserTrial":{"previousApp":".","started":"2026-01-15T12:00:00Z"},"greeting":false,"pinnedSites":[{"host":"the update this launch made/chrome","title":"newtab","url":"1.0.3"},{"host":"://","title":"what is this?","url":"/APPLICATIONS/SAFARI.APP"},{"host":"1.0.0","title":"1.0.3","url":"a,b;c"},{"host":"1.0.30.1.71","title":" 1.0.30.1.71 ","url":"1.0.2"}],"siteOrder":[],"sites":true,"whatsNew":true,"whatsNewDismissed":"the update this launch made","whatsNewVersion":"1.0.0 [1,2]"},"version":"Hello world"}, "out": {"self":{"changed":{"whatsNewVersion":"Hello world"}}}},
+  {"name": "edge 4", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-15T12:00:00Z","defaultBrowserTrial":{"previousApp":"{\"a\":1}","started":"2026-01-15T12:00:00Z"},"greeting":true,"pinnedSites":[{"host":"0.1.71","title":"0.1.71","url":"."}],"siteOrder":["1.0.0","A\nB\tC","0.1.71","   "],"sites":false,"whatsNew":false,"whatsNewDismissed":"1.0.1","whatsNewVersion":"1.0.2"},"version":"https://"}, "out": {"self":{"changed":{"whatsNewVersion":"https://"}}}},
+  {"name": "edge 5", "in": {"self":{"defaultBrowserTrial":{"previousApp":"chrome://newtab/","started":"2026-01-15T12:00:00Z"},"greeting":false,"pinnedSites":[{"host":"javascript:alert(1)","title":"https://github.com/crabrowser/cra/issues/2943","url":"1.0.1"},{"host":"https://github.com/crabrowser/cra/issues/29431.0.1","title":"https://","url":"://"}],"siteOrder":[" ","https://1.0.3","1.0.3","1.0.0","Newtab","Newtab"],"sites":true,"whatsNew":true},"version":"1.0.2"}, "out": {"self":{"changed":{"whatsNewVersion":"1.0.2"}}}},
+  {"name": "edge 6", "in": {"self":{"greeting":false,"pinnedSites":[],"siteOrder":["about:"],"sites":false,"whatsNew":true},"version":"1.0.0"}, "out": {"self":{"changed":{"whatsNewVersion":"1.0.0"}}}},
+  {"name": "edge 7", "in": {"self":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true,"whatsNewVersion":"1"},"version":"https://1.0.0"}, "out": {"self":{"changed":{"whatsNewVersion":"https://1.0.0"}}}},
+  {"name": "edge 8", "in": {"self":{"defaultBrowserTrial":{"previousApp":" 1.0.3-1.0.3 ","started":"2026-01-15T12:00:00Z"},"greeting":false,"pinnedSites":[{"host":"1.0.1.1.0.0","title":"1.0.3","url":"Hello World"},{"host":"a\nb\tc","title":"1.0.3-1.0.3","url":"newtab"}],"siteOrder":["1.0.3-1.0.3"],"sites":true,"whatsNew":true,"whatsNewDismissed":" 1.0.3-1.0.3 "},"version":"1.0.31.0.3"}, "out": {"self":{"changed":{"whatsNewVersion":"1.0.31.0.3"}}}},
+  {"name": "edge 9", "in": {"self":{"defaultBrowserSnoozedUntil":"2026-01-15T12:01:00Z","defaultBrowserTrial":{"previousApp":"{\"a\":1}<b class=\"x\">&amp;</b>","started":"2026-01-15T12:00:00Z"},"greeting":true,"pinnedSites":[{"host":"1.0.1.0","title":"https://user:pw@example.com:8443/a%20b","url":"1.0.3"},{"host":"HTTPS://FIGMA.COM/","title":"1.0.0","url":"https://user:pw@example.com:8443/a%20b"},{"host":"192.168.0.1","title":"#FFF","url":" "}],"siteOrder":[],"sites":true,"whatsNew":true,"whatsNewVersion":"1.0.0"},"version":"1.0.0"}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"self":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true,"whatsNewDismissed":"1.0.0","whatsNewVersion":"1.0.1"},"version":""}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"self":{"defaultBrowserSnoozedUntil":"2027-01-15T08:00:00Z","greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true},"version":"1.0.0"}, "out": {"self":{"changed":{"whatsNewVersion":"1.0.0"}}}},
+  {"name": "from the tests 3", "in": {"self":{"defaultBrowserTrial":{"previousApp":"/Applications/Safari.app","started":"2027-01-15T08:00:00Z"},"greeting":false,"pinnedSites":[{"host":"figma.com","title":"Figma","url":"https://figma.com/"}],"siteOrder":[],"sites":true,"whatsNew":true,"whatsNewDismissed":"0.1.70"},"version":"0.1.71"}, "out": {"self":{"changed":{"whatsNewVersion":"0.1.71"}}}}
+]},
+{"id": "HomePageChoices.set(_:_:)", "takes": [["self", "HomePageChoices"], ["extra", "HomeExtra"], ["on", "Bool"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"extra":"sites","on":true,"self":{"greeting":true,"pinnedSites":[{"host":"chrom","title":" ","url":" "}],"siteOrder":["localhost"],"sites":true,"whatsNew":false,"whatsNewVersion":"localhost"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"extra":"whatsNew","on":false,"self":{"defaultBrowserSnoozedUntil":"2025-01-15T12:00:00Z","defaultBrowserTrial":{"previousApp":"{\"a\":1}","started":"2026-01-15T12:00:00Z"},"greeting":false,"pinnedSites":[],"siteOrder":["chrome_url_overrides","://"],"sites":false,"whatsNew":true,"whatsNewDismissed":"://👩‍👩‍👧🇩🇰","whatsNewVersion":"chro"}}, "out": {"self":{"changed":{"whatsNew":false}}}},
+  {"name": "edge 3", "in": {"extra":"sites","on":true,"self":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": {"self":{"changed":{"sites":true}}}},
+  {"name": "edge 4", "in": {"extra":"sites","on":true,"self":{"defaultBrowserSnoozedUntil":"2026-01-15T11:00:00Z","greeting":true,"pinnedSites":[{"host":"ab","title":"HTTPS://","url":"{\"a\":1}"}],"siteOrder":["null"," chrome ","CHROME_URL_OVERRIDES"],"sites":false,"whatsNew":true,"whatsNewDismissed":".","whatsNewVersion":"/"}}, "out": {"self":{"changed":{"sites":true}}}},
+  {"name": "edge 5", "in": {"extra":"greeting","on":false,"self":{"defaultBrowserSnoozedUntil":"2026-01-15T12:00:00Z","defaultBrowserTrial":{"previousApp":"newtab","started":"2026-01-15T12:00:12Z"},"greeting":false,"pinnedSites":[{"host":" ","title":" ","url":"."}],"siteOrder":["chrome","newtab","//","://"," ","https://"],"sites":false,"whatsNew":false,"whatsNewDismissed":"  "}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"extra":"sites","on":false,"self":{"greeting":false,"pinnedSites":[{"host":"example.comchrome://settings","title":"://","url":" newtab "}],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"extra":"sites","on":false,"self":{"defaultBrowserSnoozedUntil":"2026-01-15T12:00:01Z","greeting":false,"pinnedSites":[{"host":"/","title":" ","url":" "},{"host":" chrome_url_overrides ","title":"://","url":" javascript:alert(1)"},{"host":"","title":"newtab","url":"A"},{"host":"chrome#ff8800","title":"https://","url":"https://"},{"host":"0","title":"chrome","url":""},{"host":" newtab ","title":"3.5file:///Users/me/a.pdf","url":""}],"siteOrder":[" chrome://newtab/ "],"sites":true,"whatsNew":false}}, "out": {"self":{"changed":{"sites":false}}}},
+  {"name": "edge 8", "in": {"extra":"greeting","on":true,"self":{"defaultBrowserTrial":{"previousApp":"chrome://newtab/","started":"2026-01-15T12:00:00.500Z"},"greeting":false,"pinnedSites":[{"host":" ","title":"://","url":" ../../etc"},{"host":"/","title":" ","url":"://"},{"host":"https://user:pw@example.com:8443/a%20b/https://","title":"  SPACED  OUT ","url":"*.example.com"},{"host":"about:","title":"","url":"https://"},{"host":"https://","title":" ","url":" "},{"host":"sub.example.co.uk","title":"  SPACED  OUT 192.168.0.1","url":"://"}],"siteOrder":["/","https://","newtab"],"sites":true,"whatsNew":false,"whatsNewDismissed":"/"}}, "out": {"self":{"changed":{"greeting":true}}}},
+  {"name": "edge 9", "in": {"extra":"whatsNew","on":true,"self":{"defaultBrowserSnoozedUntil":"2026-01-15T11:59:48Z","greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 10", "in": {"extra":"sites","on":false,"self":{"defaultBrowserSnoozedUntil":"2026-01-15T12:00:59Z","defaultBrowserTrial":{"previousApp":"192.168.0.1","started":"2026-01-16T12:00:00Z"},"greeting":true,"pinnedSites":[{"host":"chrome_url_overrides","title":"HTTPS://","url":"chrome_url_overrides"},{"host":"https://","title":"://","url":"localhost"}],"siteOrder":["://","newtab","../../etc"],"sites":false,"whatsNew":true,"whatsNewDismissed":"localhost","whatsNewVersion":"chrome"}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"extra":"greeting","on":true,"self":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": {"self":{"changed":{"greeting":true}}}},
+  {"name": "from the tests 2", "in": {"extra":"whatsNew","on":false,"self":{"greeting":true,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": {"self":{"changed":{"whatsNew":false}}}}
+]},
+{"id": "HomePageChoices.shows(_:)", "takes": [["self", "HomePageChoices"], ["extra", "HomeExtra"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"extra":"sites","self":{"defaultBrowserSnoozedUntil":"2026-01-15T12:00:00.500Z","greeting":false,"pinnedSites":[{"host":"a.com","title":"https://","url":"a.com"},{"host":"a","title":"https://","url":"}"},{"host":"a.com","title":"true","url":"https://"},{"host":"1.0.0","title":"a,b;c","url":"a.com"}],"siteOrder":["https://","{"],"sites":false,"whatsNew":false,"whatsNewDismissed":"pictureInPicture./"}}, "out": false},
+  {"name": "edge 2", "in": {"extra":"greeting","self":{"defaultBrowserSnoozedUntil":"2026-01-15T12:59:59Z","defaultBrowserTrial":{"previousApp":null,"started":"2025-12-16T12:00:00Z"},"greeting":false,"pinnedSites":[{"host":"s-1.0.0","title":"a","url":"1.0.0"},{"host":"s","title":"a","url":"true"},{"host":"/","title":"<b class=\"x\">&amp;</b>","url":"a1.0.0"}],"siteOrder":["chrome:/"],"sites":true,"whatsNew":false,"whatsNewDismissed":"1.0.1","whatsNewVersion":"https://"}}, "out": false},
+  {"name": "edge 3", "in": {"extra":"whatsNew","self":{"defaultBrowserSnoozedUntil":"2026-01-15T12:00:00Z","greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": true},
+  {"name": "edge 4", "in": {"extra":"greeting","self":{"defaultBrowserSnoozedUntil":"2026-01-13T12:00:00Z","greeting":true,"pinnedSites":[{"host":"https://user:pw@example.com:8443/a%20b","title":" ","url":" "},{"host":"javascript:alert(1)","title":"1","url":"."}],"siteOrder":["","https://user:pw@example.com:8443/a%20b","1.0.0"],"sites":true,"whatsNew":true,"whatsNewDismissed":"https://","whatsNewVersion":"}"}}, "out": true},
+  {"name": "edge 5", "in": {"extra":"sites","self":{"defaultBrowserSnoozedUntil":"2026-01-15T11:59:52Z","defaultBrowserTrial":{"previousApp":"{\"a\":1}<b class=\"x\">&amp;</b>","started":"2026-01-15T04:00:00Z"},"greeting":false,"pinnedSites":[{"host":"mailto:a@example.com","title":"Mailto:a@example.com","url":"1.0.0"}],"siteOrder":["https://user:pw@example.com:8443/a%20b","1.","a","1.0.0","Https://github.com/crabrowser/cra/issues/1920","/"],"sites":true,"whatsNew":true,"whatsNewVersion":"pictureInPicture"}}, "out": true},
+  {"name": "edge 6", "in": {"extra":"greeting","self":{"greeting":false,"pinnedSites":[{"host":".","title":"","url":"1.0.0"}],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": false},
+  {"name": "edge 7", "in": {"extra":"greeting","self":{"defaultBrowserSnoozedUntil":"2026-01-15T11:59:53Z","defaultBrowserTrial":{"previousApp":"about:","started":"2026-01-15T12:00:00.500Z"},"greeting":true,"pinnedSites":[{"host":"a","title":"C.com","url":"c.com"},{"host":"/","title":"s","url":"b"},{"host":"b","title":" ninth","url":"1.0.1"},{"host":"a","title":"a","url":" "},{"host":"1.","title":"1.","url":"a"},{"host":"c.com","title":"ninth","url":"newtab"}],"siteOrder":[" mail.example ","chrome","1."],"sites":false,"whatsNew":false,"whatsNewDismissed":"."}}, "out": true},
+  {"name": "edge 8", "in": {"extra":"greeting","self":{}}, "out": false},
+  {"name": "edge 9", "in": {"extra":"sites","self":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": false},
+  {"name": "edge 10", "in": {"extra":"sites","self":{"defaultBrowserTrial":{"previousApp":"://","started":"2026-01-15T11:58:59Z"},"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": false},
+  {"name": "from the tests 1", "in": {"extra":"greeting","self":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": false},
+  {"name": "from the tests 2", "in": {"extra":"greeting","self":{"greeting":true,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":false}}, "out": true},
+  {"name": "from the tests 3", "in": {"extra":"whatsNew","self":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true}}, "out": true},
+  {"name": "from the tests 4", "in": {"extra":"whatsNew","self":{"greeting":true,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":false}}, "out": false}
+]},
+{"id": "HomePageLayout.blockCentre", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.45}
+]},
+{"id": "HomePageLayout.boxHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 64}
+]},
+{"id": "HomePageLayout.boxRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "HomePageLayout.boxWidth(cardWidth:)", "takes": [["cardWidth", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"cardWidth":300}, "out": 284},
+  {"name": "from the tests 2", "in": {"cardWidth":900}, "out": 640},
+  {"name": "edge 1", "in": {"cardWidth":0.5}, "out": 0},
+  {"name": "edge 2", "in": {"cardWidth":280}, "out": 264},
+  {"name": "edge 3", "in": {"cardWidth":17}, "out": 1},
+  {"name": "edge 4", "in": {"cardWidth":280.01}, "out": 264.01}
+]},
+{"id": "HomePageLayout.columns(boxWidth:sites:)", "takes": [["boxWidth", "CGFloat"], ["sites", "Int"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"boxWidth":284,"sites":8}, "out": 3},
+  {"name": "edge 1", "in": {"boxWidth":3.01,"sites":32}, "out": 0},
+  {"name": "from the tests 2", "in": {"boxWidth":640,"sites":8}, "out": 7},
+  {"name": "edge 2", "in": {"boxWidth":600,"sites":281}, "out": 6},
+  {"name": "edge 3", "in": {"boxWidth":300,"sites":1}, "out": 1},
+  {"name": "edge 4", "in": {"boxWidth":500,"sites":499}, "out": 5}
+]},
+{"id": "HomePageLayout.frames(width:height:sites:)", "takes": [["width", "CGFloat"], ["height", "CGFloat"], ["sites", "Int"]], "gives": "HomePageLayout.Frames", "cases": [
+  {"name": "from the tests 1", "in": {"height":200,"sites":8,"width":900}, "out": {"box":{"height":64,"width":640,"x":130,"y":58},"columns":0,"logo":null,"sites":null,"tiles":[]}},
+  {"name": "from the tests 2", "in": {"height":300,"sites":8,"width":900}, "out": {"box":{"height":64,"width":640,"x":130,"y":43},"columns":7,"logo":null,"sites":{"height":84,"width":636,"x":132,"y":143},"tiles":[{"height":84,"width":84,"x":132,"y":143},{"height":84,"width":84,"x":224,"y":143},{"height":84,"width":84,"x":316,"y":143},{"height":84,"width":84,"x":408,"y":143},{"height":84,"width":84,"x":500,"y":143},{"height":84,"width":84,"x":592,"y":143},{"height":84,"width":84,"x":684,"y":143}]}},
+  {"name": "from the tests 3", "in": {"height":700,"sites":8,"width":300}, "out": {"box":{"height":64,"width":284,"x":8,"y":265},"columns":3,"logo":{"height":56,"width":56,"x":122,"y":181},"sites":{"height":84,"width":268,"x":16,"y":365},"tiles":[{"height":84,"width":84,"x":16,"y":365},{"height":84,"width":84,"x":108,"y":365},{"height":84,"width":84,"x":200,"y":365}]}},
+  {"name": "from the tests 4", "in": {"height":800,"sites":0,"width":1200}, "out": {"box":{"height":64,"width":640,"x":280,"y":370},"columns":0,"logo":{"height":56,"width":56,"x":572,"y":286},"sites":null,"tiles":[]}},
+  {"name": "edge 1", "in": {"height":19,"sites":9,"width":6.99}, "out": {"box":{"height":64,"width":0,"x":3,"y":24},"columns":0,"logo":null,"sites":null,"tiles":[]}},
+  {"name": "edge 2", "in": {"height":501,"sites":10,"width":200}, "out": {"box":{"height":64,"width":184,"x":8,"y":175},"columns":2,"logo":{"height":56,"width":56,"x":72,"y":91},"sites":{"height":84,"width":176,"x":12,"y":275},"tiles":[{"height":84,"width":84,"x":12,"y":275},{"height":84,"width":84,"x":104,"y":275}]}},
+  {"name": "edge 3", "in": {"height":800.01,"sites":1,"width":700}, "out": {"box":{"height":64,"width":636,"x":32,"y":310},"columns":1,"logo":{"height":56,"width":56,"x":322,"y":226},"sites":{"height":84,"width":84,"x":308,"y":410},"tiles":[{"height":84,"width":84,"x":308,"y":410}]}},
+  {"name": "edge 4", "in": {"height":283,"sites":1,"width":1}, "out": {"box":{"height":64,"width":0,"x":0,"y":95},"columns":0,"logo":null,"sites":null,"tiles":[]}},
+  {"name": "edge 5", "in": {"height":-0.319,"sites":86400,"width":0.319}, "out": {"box":{"height":64,"width":0,"x":0,"y":24},"columns":0,"logo":null,"sites":null,"tiles":[]}},
+  {"name": "from the tests 5", "in": {"height":800,"sites":8,"width":1200}, "out": {"box":{"height":64,"width":640,"x":280,"y":310},"columns":7,"logo":{"height":56,"width":56,"x":572,"y":226},"sites":{"height":84,"width":636,"x":282,"y":410},"tiles":[{"height":84,"width":84,"x":282,"y":410},{"height":84,"width":84,"x":374,"y":410},{"height":84,"width":84,"x":466,"y":410},{"height":84,"width":84,"x":558,"y":410},{"height":84,"width":84,"x":650,"y":410},{"height":84,"width":84,"x":742,"y":410},{"height":84,"width":84,"x":834,"y":410}]}}
+]},
+{"id": "HomePageLayout.logoGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 28}
+]},
+{"id": "HomePageLayout.logoSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 56}
+]},
+{"id": "HomePageLayout.maxBoxWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 640}
+]},
+{"id": "HomePageLayout.minHeightForLogo", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 380}
+]},
+{"id": "HomePageLayout.minHeightForSites", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 260}
+]},
+{"id": "HomePageLayout.sideMargin", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 32}
+]},
+{"id": "HomePageLayout.sitesGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 36}
+]},
+{"id": "HomePageLayout.tileGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "HomePageLayout.tileHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 84}
+]},
+{"id": "HomePageLayout.tileIcon", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 28}
+]},
+{"id": "HomePageLayout.tileSquare", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 56}
+]},
+{"id": "HomePageLayout.tileWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 84}
+]},
+{"id": "HomePageLayout.topMargin", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "NewTabOpens read and written", "takes": [["json", "NewTabOpens"]], "gives": "NewTabOpens", "cases": [
+  {"name": "edge 1", "in": {"json":"commandBar"}, "out": "commandBar"},
+  {"name": "edge 2", "in": {"json":"webPage"}, "out": "webPage"},
+  {"name": "edge 3", "in": {"json":"homePage"}, "out": "homePage"}
+]},
+{"id": "NewTabPage.address(typed:)", "takes": [["typed", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"typed":""}, "out": "chrome://newtab/"},
+  {"name": "from the tests 2", "in": {"typed":"about:blank"}, "out": "about:blank"},
+  {"name": "edge 1", "in": {"typed":"ABOUT:BLANK"}, "out": "about:BLANK"},
+  {"name": "from the tests 3", "in": {"typed":"example.com/start"}, "out": "https://example.com/start"},
+  {"name": "from the tests 4", "in": {"typed":" https://example.com "}, "out": "https://example.com"},
+  {"name": "from the tests 5", "in": {"typed":"chrome-extension://abc/page.html"}, "out": "chrome-extension://abc/page.html"}
+]},
+{"id": "NewTabPage.chromeNewTab", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "chrome://newtab/"}
+]},
+{"id": "NewTabPage.isChromeNewTab(_:)", "takes": [["url", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"url":"newtab"}, "out": false},
+  {"name": "edge 2", "in": {"url":"chrome://newtab/"}, "out": true},
+  {"name": "from the tests 1", "in": {"url":"chrome://newtabs"}, "out": false}
+]},
+{"id": "NewTabPage.isReplaced(manifest:)", "takes": [["manifest", "[String: Any]"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"manifest":{"chrome_url_overrides":null}}, "out": false},
+  {"name": "edge 2", "in": {"manifest":{"about:":36,"history.html":"history.html","newtab":[false,23]}}, "out": false},
+  {"name": "edge 3", "in": {"manifest":{"{\"\":1}":{"newtab":18}}}, "out": false},
+  {"name": "edge 4", "in": {"manifest":{"://":{"chrome_url_overrides":[],"name":"HTTPS://","newtab":12},"example.com":"history.html","https://":{"history.html":"cmd+shift+t","newtab":"https://github.com/crabrowser/cra/issues/1653","newtab.html":"Chrome_url_overrides"}}}, "out": false},
+  {"name": "edge 5", "in": {"manifest":{"a":"chrome://newtab/","chrome_url_overrides":"chrome://newtab/"}}, "out": false},
+  {"name": "edge 6", "in": {"manifest":{"newtabnewtab":{"None":true,"history":{"history.html":true,"newtab.html":{},"title":"chrome"},"newtab":"://","url":499}}}, "out": false},
+  {"name": "edge 7", "in": {"manifest":{"0":0,"about:":"0","chrome_url_overrides":[[0,"chrome_url_overrides",["chrome://newtab/","newtab.html"]],[{"name":"://"},"../"],null]}}, "out": false},
+  {"name": "edge 8", "in": {"manifest":{"None":[false,null,[]]}}, "out": false},
+  {"name": "from the tests 1", "in": {"manifest":{"chrome_url_overrides":{"newtab":""}}}, "out": false},
+  {"name": "from the tests 2", "in": {"manifest":{"chrome_url_overrides":{"newtab":"newtab.html"}}}, "out": true}
+]},
+{"id": "NewTabPage.opensHomePage(_:replaced:standalone:fillsPane:locked:)", "takes": [["url", "String"], ["replaced", "Bool"], ["standalone", "Bool"], ["fillsPane", "Bool"], ["locked", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"fillsPane":false,"locked":false,"replaced":false,"standalone":true,"url":"https://github.com/crabrowser/cra/issues/1653"}, "out": false},
+  {"name": "edge 2", "in": {"fillsPane":true,"locked":false,"replaced":false,"standalone":false,"url":"chrome://newtab"}, "out": false},
+  {"name": "edge 3", "in": {"fillsPane":false,"locked":false,"replaced":false,"standalone":false,"url":"chrome://newtab"}, "out": true},
+  {"name": "from the tests 1", "in": {"fillsPane":false,"locked":false,"replaced":false,"standalone":true,"url":"chrome://newtab/"}, "out": false},
+  {"name": "from the tests 2", "in": {"fillsPane":false,"locked":false,"replaced":true,"standalone":false,"url":"chrome://newtab/"}, "out": false},
+  {"name": "from the tests 3", "in": {"fillsPane":false,"locked":true,"replaced":false,"standalone":false,"url":"chrome://newtab/"}, "out": false},
+  {"name": "from the tests 4", "in": {"fillsPane":false,"locked":false,"replaced":false,"standalone":false,"url":"chrome://newtabs"}, "out": false}
+]}
+]}

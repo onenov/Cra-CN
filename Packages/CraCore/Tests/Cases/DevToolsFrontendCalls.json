@@ -1,0 +1,25 @@
+{"format": 1, "source": "DevToolsFrontendCalls.swift", "functions": [
+{"id": "DevToolsFrontendCalls.armPicker", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "(function(){var n=0;function arm(){import('./ui/legacy/legacy.js').then(function(UI){var r=UI.ActionRegistry.ActionRegistry.instance();if(!r.hasAction('elements.toggle-element-search')){if(++n<50)setTimeout(arm,100);return;}var a=r.getAction('elements.toggle-element-search');if(!a.toggled())a.execute();});}arm();})();"}
+]},
+{"id": "DevToolsFrontendCalls.command(_:shows:frontendUp:)", "takes": [["self", "DevToolsFrontendCalls"], ["action", "String?"], ["shows", "Bool"], ["frontendUp", "Bool"]], "gives": "(engineAction: String?, now: DevToolsFrontendCalls.Step)", "cases": [
+  {"name": "edge 1", "in": {"action":"https://example.com/","frontendUp":false,"self":{},"shows":true}, "out": {"result":{"engineAction":"https://example.com/","now":{"script":null,"takesKeys":false}},"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"action":"inspect","frontendUp":false,"self":{},"shows":true}, "out": {"result":{"engineAction":"elements","now":{"script":null,"takesKeys":false}},"self":{"changed":{"waiting":"(function(){var n=0;function arm(){import('./ui/legacy/legacy.js').then(function(UI){var r=UI.ActionRegistry.ActionRegistry.instance();if(!r.hasAction('elements.toggle-element-search')){if(++n<50)setTimeout(arm,100);return;}var a=r.getAction('elements.toggle-element-search');if(!a.toggled())a.execute();});}arm();})();"}}}},
+  {"name": "edge 3", "in": {"action":"inspect","frontendUp":true,"self":{},"shows":true}, "out": {"result":{"engineAction":"inspect","now":{"script":null,"takesKeys":true}},"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"action":null,"frontendUp":true,"self":{},"shows":false}, "out": {"result":{"engineAction":null,"now":{"script":null,"takesKeys":false}},"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"action":"elements","frontendUp":false,"self":{},"shows":true}, "out": {"result":{"engineAction":"elements","now":{"script":null,"takesKeys":false}},"self":{"changed":{"waiting":"InspectorFrontendAPI.showPanel('elements')"}}}},
+  {"name": "edge 6", "in": {"action":"elements","frontendUp":true,"self":{},"shows":false}, "out": {"result":{"engineAction":"elements","now":{"script":"InspectorFrontendAPI.showPanel('elements')","takesKeys":false}},"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"action":"var r=UI.ActionRegistry.ActionRegistry.instance();if(!r.hasAction('elements.toggle-element-search')){","frontendUp":false,"self":{},"shows":false}, "out": {"result":{"engineAction":"var r=UI.ActionRegistry.ActionRegistry.instance();if(!r.hasAction('elements.toggle-element-search')){","now":{"script":null,"takesKeys":false}},"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"action":null,"frontendUp":false,"self":{"waiting":null},"shows":true}, "out": {"result":{"engineAction":null,"now":{"script":null,"takesKeys":false}},"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"action":"sources","frontendUp":true,"self":{"waiting":null},"shows":true}, "out": {"result":{"engineAction":"sources","now":{"script":null,"takesKeys":true}},"self":{"changed":{}}}},
+  {"name": "word console", "in": {"action":"console","frontendUp":true,"self":{},"shows":true}, "out": {"result":{"engineAction":"console","now":{"script":"InspectorFrontendAPI.showPanel('console')","takesKeys":true}},"self":{"changed":{}}}},
+  {"name": "word network", "in": {"action":"network","frontendUp":true,"self":{},"shows":true}, "out": {"result":{"engineAction":"network","now":{"script":"InspectorFrontendAPI.showPanel('network')","takesKeys":true}},"self":{"changed":{}}}}
+]},
+{"id": "DevToolsFrontendCalls.frontendShowsPanel(first:)", "takes": [["self", "DevToolsFrontendCalls"], ["first", "Bool"]], "gives": "DevToolsFrontendCalls.Step", "cases": [
+  {"name": "edge 1", "in": {"first":true,"self":{}}, "out": {"result":{"script":null,"takesKeys":true},"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"first":false,"self":{}}, "out": {"result":{"script":null,"takesKeys":false},"self":{"changed":{}}}}
+]},
+{"id": "DevToolsFrontendCalls.panels", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["console","elements","network"]}
+]}
+]}

@@ -1,0 +1,18 @@
+{"format": 1, "source": "ToolbarAddressText.swift", "functions": [
+{"id": "ToolbarAddressText.make(url:host:showsFullURL:)", "takes": [["url", "String"], ["host", "String"], ["showsFullURL", "Bool"]], "gives": "ToolbarAddressText", "cases": [
+  {"name": "edge 1", "in": {"host":"://","showsFullURL":true,"url":"://"}, "out": {"host":"://","lead":"","path":""}},
+  {"name": "edge 2", "in": {"host":"https://github.com/VictorKildahl/cra/issues?q=is:issue+full+url+.https://https.dev/","showsFullURL":false,"url":"Http://"}, "out": {"host":"https://github.com/VictorKildahl/cra/issues?q=is:issue+full+url+.https://https.dev/","lead":"","path":""}},
+  {"name": "edge 3", "in": {"host":" 👩‍👩‍👧🇩🇰 ","showsFullURL":true,"url":"https://example.com/a"}, "out": {"host":"https://example.com/a","lead":"","path":""}},
+  {"name": "edge 4", "in": {"host":"https://github.com/crabrowser/cra/issues/2000nothing cut at 70 characters","showsFullURL":true,"url":"chrome://settings"}, "out": {"host":"cra://settings","lead":"","path":""}},
+  {"name": "edge 5", "in": {"host":"","showsFullURL":true,"url":"👩‍👩‍👧🇩🇰"}, "out": {"host":"👩‍👩‍👧🇩🇰","lead":"","path":""}},
+  {"name": "edge 6", "in": {"host":"github.com","showsFullURL":true,"url":"/?utm=1"}, "out": {"host":"/?utm=1","lead":"","path":""}},
+  {"name": "edge 7", "in": {"host":"{\"a\":1}","showsFullURL":true,"url":" :// "}, "out": {"host":" :// ","lead":"","path":""}},
+  {"name": "edge 8", "in": {"host":"http://localhost:3000","showsFullURL":true,"url":"://."}, "out": {"host":"://.","lead":"","path":""}},
+  {"name": "edge 9", "in": {"host":"://","showsFullURL":true,"url":"HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/2000"}, "out": {"host":"HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/2000","lead":"","path":""}},
+  {"name": "edge 10", "in": {"host":"http://localhost:3000","showsFullURL":true,"url":"http://localhost:3000/x#ymailto:a@example.com"}, "out": {"host":"http://localhost:3000/x#ymailto:a@example.com","lead":"","path":""}},
+  {"name": "from the tests 1", "in": {"host":"","showsFullURL":true,"url":"about:blank"}, "out": {"host":"about:blank","lead":"","path":""}},
+  {"name": "from the tests 2", "in": {"host":"https.dev","showsFullURL":true,"url":"https://https.dev/"}, "out": {"host":"https.dev","lead":"https://","path":"/"}},
+  {"name": "from the tests 3", "in": {"host":"extensions","showsFullURL":true,"url":"chrome://extensions"}, "out": {"host":"extensions","lead":"cra://","path":""}},
+  {"name": "from the tests 4", "in": {"host":"example.com","showsFullURL":true,"url":"https://www.example.com/?utm=1"}, "out": {"host":"example.com","lead":"https://www.","path":"/?utm=1"}}
+]}
+]}

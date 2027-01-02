@@ -70,6 +70,7 @@ extension LittleWindowController {
         madeLinkPreview?.close()
         dropPermissionRequests(.tabGone)
         commandBarGoesWithWindow()
+        peekParent?.browsers.forgetPeek(pageID)
         endPeek()
         // Every window still hanging on it goes, as a browser window's do (tearDown). The engine's page window is one
         // pageWindows misses (the page has no hostWindow there): a closed window kept it as a child, and when Chromium
@@ -338,6 +339,21 @@ extension LittleWindowController {
 
     func browser(_ browser: CraBrowser, didChangeSoundPlaying playing: Bool) {
         if browser === self.browser { soundPlaying = playing }
+    }
+
+    func browser(_ browser: CraBrowser, didChangeMediaSessionState state: CraMediaSessionState, controllable: Bool) {
+        guard browser === self.browser else { return }
+        playerChanged(playerCard.update(.init(state), controllable: controllable), of: browser)
+    }
+
+    /// A WebKit page reports no media session: its card follows its sound, as a tab's does.
+    func browser(_ browser: CraBrowser, didChangeAudible audible: Bool) {
+        guard browser === self.browser, !browser.reportsMediaSession, !browser.hasUncontrollableSound else { return }
+        playerChanged(.show(playing: audible), of: browser)
+    }
+
+    private func playerChanged(_ change: PlayerCardSession.Change, of browser: CraBrowser) {
+        peekParent?.browsers.peek(pageID, page: browser, onScreen: !isParked, changed: change)
     }
 
     func browser(_ browser: CraBrowser, didChangeURL url: String) {

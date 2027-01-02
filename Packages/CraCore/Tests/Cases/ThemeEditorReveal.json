@@ -1,0 +1,114 @@
+{"format": 1, "source": "ThemeEditorReveal.swift", "functions": [
+{"id": "ThemeEditorCard.materialBase", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 27}
+]},
+{"id": "ThemeEditorCard.materialGain", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.52}
+]},
+{"id": "ThemeEditorCard.shade(theme:backdrop:)", "takes": [["t", "Double"], ["b", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"b":0,"t":-0.34}, "out": 15.433076923076921},
+  {"name": "edge 2", "in": {"b":31,"t":31}, "out": 37.99230769230769},
+  {"name": "edge 3", "in": {"b":0.194,"t":-0.9}, "out": 15.254353846153846},
+  {"name": "edge 4", "in": {"b":0.5,"t":2}, "out": 16.573076923076922},
+  {"name": "edge 5", "in": {"b":0.3,"t":2}, "out": 16.51307692307692},
+  {"name": "edge 6", "in": {"b":1.001,"t":3}, "out": 17.146453846153847}
+]},
+{"id": "ThemeEditorCard.showThrough", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.3}
+]},
+{"id": "ThemeEditorCard.tint", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.42307692307692313}
+]},
+{"id": "ThemeEditorDismissal.duration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "ThemeEditorDismissal.endScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.56}
+]},
+{"id": "ThemeEditorDismissal.sample(at:duration:)", "takes": [["time", "Double"], ["duration", "Double"]], "gives": "(scale: CGFloat, opacity: CGFloat)", "cases": [
+  {"name": "from the tests 1", "in": {"duration":0.2,"time":0}, "out": {"opacity":1,"scale":1}},
+  {"name": "from the tests 2", "in": {"duration":0.2,"time":1}, "out": {"opacity":0,"scale":0.56}},
+  {"name": "from the tests 3", "in": {"duration":0.2,"time":0.1}, "out": {"opacity":0.42,"scale":0.78}},
+  {"name": "edge 1", "in": {"duration":10,"time":10}, "out": {"opacity":0,"scale":0.56}},
+  {"name": "from the tests 4", "in": {"duration":0.2,"time":0.01}, "out": {"opacity":0.9904468200000001,"scale":0.99681}},
+  {"name": "from the tests 5", "in": {"duration":0.2,"time":0.02}, "out": {"opacity":0.96329088,"scale":0.98768}},
+  {"name": "from the tests 6", "in": {"duration":0.2,"time":0.2}, "out": {"opacity":0,"scale":0.56}}
+]},
+{"id": "ThemeEditorPlacement.besideCard(cardMinX:cardMaxX:panelWidth:side:screenMinX:screenMaxX:)", "takes": [["cardMinX", "CGFloat"], ["cardMaxX", "CGFloat"], ["panelWidth", "CGFloat"], ["side", "CGFloat"], ["screenMinX", "CGFloat"], ["screenMaxX", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"cardMaxX":250,"cardMinX":50,"panelWidth":382,"screenMaxX":300,"screenMinX":0,"side":13.5}, "out": -13.5},
+  {"name": "from the tests 2", "in": {"cardMaxX":1339,"cardMinX":1100,"panelWidth":382,"screenMaxX":1920,"screenMinX":0,"side":13.5}, "out": 1339},
+  {"name": "from the tests 3", "in": {"cardMaxX":1700,"cardMinX":1460,"panelWidth":382,"screenMaxX":1920,"screenMinX":0,"side":13.5}, "out": 1078},
+  {"name": "from the tests 4", "in": {"cardMaxX":1551.5,"cardMinX":1300,"panelWidth":382,"screenMaxX":1920,"screenMinX":0,"side":13.5}, "out": 1551.5},
+  {"name": "edge 1", "in": {"cardMaxX":13.5,"cardMinX":1544.594,"panelWidth":1551.5,"screenMaxX":3601,"screenMinX":1328.898,"side":2.966}, "out": 13.5},
+  {"name": "edge 2", "in": {"cardMaxX":0,"cardMinX":1338,"panelWidth":19.135,"screenMaxX":382,"screenMinX":0.2,"side":1338}, "out": 0},
+  {"name": "edge 3", "in": {"cardMaxX":13.5,"cardMinX":1551.5,"panelWidth":21,"screenMaxX":0.128,"screenMinX":-1,"side":1551.5}, "out": 13.5}
+]},
+{"id": "ThemeEditorPlacement.cardTop(click:cardHeight:windowHeight:margin:)", "takes": [["click", "CGFloat?"], ["cardHeight", "CGFloat"], ["windowHeight", "CGFloat"], ["margin", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"cardHeight":1334,"click":12,"margin":1334,"windowHeight":12}, "out": 1334},
+  {"name": "edge 2", "in": {"cardHeight":0,"click":null,"margin":1441,"windowHeight":1441}, "out": 1441},
+  {"name": "edge 3", "in": {"cardHeight":1.34,"click":null,"margin":1440,"windowHeight":285}, "out": 1440},
+  {"name": "edge 4", "in": {"cardHeight":778,"click":779,"margin":0,"windowHeight":48.5}, "out": 0},
+  {"name": "edge 5", "in": {"cardHeight":669.345,"click":502,"margin":262.5,"windowHeight":251}, "out": 262.5},
+  {"name": "edge 6", "in": {"cardHeight":-0.5,"click":799,"margin":901.01,"windowHeight":900.01}, "out": 901.01},
+  {"name": "from the tests 1", "in": {"cardHeight":503,"click":300,"margin":12,"windowHeight":800}, "out": 48.5}
+]},
+{"id": "ThemeEditorPlacement.panelBottom(clickY:panelHeight:screenTop:visible:)", "takes": [["clickY", "CGFloat"], ["panelHeight", "CGFloat"], ["screenTop", "CGFloat"], ["visible", "CGRect"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"clickY":1,"panelHeight":0.044,"screenTop":1.5,"visible":{"height":1.5,"width":0,"x":27.146,"y":650.483}}, "out": 650.483},
+  {"name": "edge 2", "in": {"clickY":-1234.5,"panelHeight":255,"screenTop":100,"visible":{"height":30,"width":1439.99,"x":801,"y":100}}, "out": 100},
+  {"name": "edge 3", "in": {"clickY":90,"panelHeight":89,"screenTop":1728,"visible":{"height":0.52,"width":0,"x":0,"y":1297}}, "out": 1297},
+  {"name": "edge 4", "in": {"clickY":1117,"panelHeight":1116,"screenTop":1117,"visible":{"height":534,"width":476,"x":20,"y":0}}, "out": 0},
+  {"name": "edge 5", "in": {"clickY":1.3,"panelHeight":128.01,"screenTop":0.25,"visible":{"height":101.3,"width":50,"x":127.01,"y":0.24}}, "out": 0.24},
+  {"name": "edge 6", "in": {"clickY":1116.99,"panelHeight":1728,"screenTop":1729,"visible":{"height":745,"width":10.01,"x":100.01,"y":-1}}, "out": -1},
+  {"name": "from the tests 1", "in": {"clickY":100,"panelHeight":534,"screenTop":1117,"visible":{"height":994,"width":1728,"x":0,"y":90}}, "out": 90}
+]},
+{"id": "ThemeEditorReveal.anchor(click:cardTop:cardBottom:)", "takes": [["click", "CGPoint?"], ["cardTop", "CGFloat"], ["cardBottom", "CGFloat"]], "gives": "CGPoint", "cases": [
+  {"name": "from the tests 1", "in": {"cardBottom":515,"cardTop":12,"click":null}, "out": {"x":0,"y":263.5}},
+  {"name": "from the tests 2", "in": {"cardBottom":515,"cardTop":12,"click":{"x":50,"y":-40}}, "out": {"x":0,"y":12}},
+  {"name": "edge 1", "in": {"cardBottom":58.167,"cardTop":1129,"click":{"x":58.167,"y":58.167}}, "out": {"x":0,"y":58.167}},
+  {"name": "edge 2", "in": {"cardBottom":0.25,"cardTop":99,"click":{"x":0,"y":100}}, "out": {"x":0,"y":0.25}},
+  {"name": "edge 3", "in": {"cardBottom":0,"cardTop":1235.5,"click":{"x":2.5,"y":778.5}}, "out": {"x":0,"y":0}},
+  {"name": "edge 4", "in": {"cardBottom":11,"cardTop":263.5,"click":{"x":0.166667,"y":1117}}, "out": {"x":0,"y":11}}
+]},
+{"id": "ThemeEditorReveal.damping", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 28.828732585882804}
+]},
+{"id": "ThemeEditorReveal.dampingFraction", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.78}
+]},
+{"id": "ThemeEditorReveal.opacity(at:)", "takes": [["t", "Double"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"t":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"t":0.27}, "out": 1},
+  {"name": "from the tests 3", "in": {"t":0.048}, "out": 0.24567471143835118},
+  {"name": "from the tests 4", "in": {"t":0.076}, "out": 0.4657327269907189},
+  {"name": "from the tests 5", "in": {"t":0.094}, "out": 0.5953831400162658},
+  {"name": "from the tests 6", "in": {"t":0.123}, "out": 0.7655377560324079}
+]},
+{"id": "ThemeEditorReveal.progress(at:)", "takes": [["t", "Double"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"t":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"t":0.1}, "out": 0.6348110340721431},
+  {"name": "from the tests 3", "in": {"t":0.2}, "out": 0.986404594324092},
+  {"name": "from the tests 4", "in": {"t":0.3}, "out": 1.0178510317390024},
+  {"name": "from the tests 5", "in": {"t":0.4}, "out": 1.004161636698369},
+  {"name": "from the tests 6", "in": {"t":0.5}, "out": 0.9997936103907356}
+]},
+{"id": "ThemeEditorReveal.response", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.34}
+]},
+{"id": "ThemeEditorReveal.scale(at:)", "takes": [["t", "Double"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"t":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"t":0.1}, "out": 0.6348110340721431},
+  {"name": "from the tests 3", "in": {"t":0.2}, "out": 0.986404594324092},
+  {"name": "from the tests 4", "in": {"t":0.3}, "out": 1.0178510317390024},
+  {"name": "from the tests 5", "in": {"t":0.4}, "out": 1.004161636698369},
+  {"name": "from the tests 6", "in": {"t":0.5}, "out": 0.9997936103907356}
+]},
+{"id": "ThemeEditorReveal.startOpacity", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0}
+]},
+{"id": "ThemeEditorReveal.startScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0}
+]},
+{"id": "ThemeEditorReveal.stiffness", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 341.50880280586006}
+]}
+]}

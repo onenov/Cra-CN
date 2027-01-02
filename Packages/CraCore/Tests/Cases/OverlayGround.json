@@ -1,0 +1,6 @@
+{"format": 1, "source": "OverlayGround.swift", "functions": [
+{"id": "OverlayGround.material(drawnInWindow:)", "takes": [["drawnInWindow", "Bool"]], "gives": "OverlayGround", "cases": [
+  {"name": "edge 1", "in": {"drawnInWindow":false}, "out": "behindWindow"},
+  {"name": "edge 2", "in": {"drawnInWindow":true}, "out": "withinWindow"}
+]}
+]}

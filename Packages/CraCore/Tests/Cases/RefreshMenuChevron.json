@@ -1,0 +1,10 @@
+{"format": 1, "source": "RefreshMenuChevron.swift", "functions": [
+{"id": "RefreshMenuChevron.menuOrigin(click:height:)", "takes": [["click", "(x: Double, y: Double)?"], ["height", "Double"]], "gives": "(x: Double, y: Double)", "cases": [
+  {"name": "from the tests 1", "in": {"click":null,"height":32}, "out": {"x":0,"y":36}},
+  {"name": "from the tests 2", "in": {"click":{"x":9,"y":17},"height":32}, "out": {"x":9,"y":17}},
+  {"name": "edge 1", "in": {"click":{"x":-32,"y":4.95},"height":0}, "out": {"x":-32,"y":4.95}},
+  {"name": "edge 2", "in": {"click":{"x":0,"y":0},"height":9}, "out": {"x":0,"y":0}},
+  {"name": "edge 3", "in": {"click":{"x":255,"y":255.01},"height":8.172}, "out": {"x":255,"y":255.01}},
+  {"name": "edge 4", "in": {"click":{"x":-0.99,"y":-0.076},"height":-0.98}, "out": {"x":-0.99,"y":-0.076}}
+]}
+]}

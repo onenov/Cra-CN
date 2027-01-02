@@ -1,0 +1,198 @@
+{"format": 1, "source": "HomeLayout.swift", "functions": [
+{"id": "HomeMark.border", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 19}
+]},
+{"id": "HomeMark.center(from:to:radius:)", "takes": [["a", "CGPoint"], ["b", "CGPoint"], ["r", "CGFloat"]], "gives": "CGPoint", "cases": [
+  {"name": "edge 1", "in": {"a":{"x":99,"y":99},"b":{"x":99.01,"y":60},"r":2}, "out": {"x":99.005,"y":79.5}},
+  {"name": "edge 2", "in": {"a":{"x":0.08,"y":0.08},"b":{"x":30.01,"y":1.08},"r":48}, "out": {"x":16.567865937571128,"y":-44.99937751150388}},
+  {"name": "edge 3", "in": {"a":{"x":14.25,"y":1},"b":{"x":0.08,"y":64},"r":6}, "out": {"x":7.165,"y":32.5}},
+  {"name": "edge 4", "in": {"a":{"x":-0.001,"y":0.56},"b":{"x":7,"y":3.25},"r":18}, "out": {"x":9.813835765660052,"y":-14.528704347727151}},
+  {"name": "edge 5", "in": {"a":{"x":0.25,"y":0.25},"b":{"x":0.25,"y":0.25},"r":2}, "out": {"x":0.25,"y":0.25}},
+  {"name": "edge 6", "in": {"a":{"x":34.841,"y":0.5},"b":{"x":-34.841,"y":6},"r":-0.92}, "out": {"x":0,"y":3.25}}
+]},
+{"id": "HomeMark.delays", "takes": [], "gives": "[Double]", "cases": [
+  {"name": "value", "out": [0.08,0.08,0.17,0.25]}
+]},
+{"id": "HomeMark.drifts", "takes": [], "gives": "[Bool]", "cases": [
+  {"name": "value", "out": [false,false,false,true]}
+]},
+{"id": "HomeMark.gapToBar", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "HomeMark.hidden(topAboveBar:)", "takes": [["topAboveBar", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"topAboveBar":0.05}, "out": 2.05},
+  {"name": "edge 2", "in": {"topAboveBar":99}, "out": 101},
+  {"name": "edge 3", "in": {"topAboveBar":1.05}, "out": 3.05},
+  {"name": "edge 4", "in": {"topAboveBar":364}, "out": 366},
+  {"name": "edge 5", "in": {"topAboveBar":23.99}, "out": 25.99},
+  {"name": "edge 6", "in": {"topAboveBar":1.25}, "out": 3.25}
+]},
+{"id": "HomeMark.neutralChroma", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.06}
+]},
+{"id": "HomeMark.radius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 18}
+]},
+{"id": "HomeMark.segments", "takes": [], "gives": "[(from: CGPoint, to: CGPoint)]", "cases": [
+  {"name": "value", "out": [{"from":{"x":23,"y":47.59},"to":{"x":43.08,"y":46.18}},{"from":{"x":14.04,"y":30.74},"to":{"x":24.68,"y":48.44}},{"from":{"x":25.26,"y":15.31},"to":{"x":14.01,"y":32.63}},{"from":{"x":43.08,"y":17.82},"to":{"x":23.55,"y":16.11}}]}
+]},
+{"id": "HomeMark.stroke", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "HomeMark.tones(hue:saturation:brightness:)", "takes": [["hue", "Double"], ["saturation", "Double"], ["brightness", "Double"]], "gives": "[(hue: Double, saturation: Double, brightness: Double)]", "cases": [
+  {"name": "from the tests 1", "in": {"brightness":0.8,"hue":0.6,"saturation":0.6}, "out": [{"brightness":0.6000000000000001,"hue":0.6,"saturation":0.66},{"brightness":0.7066666666666668,"hue":0.6,"saturation":0.55},{"brightness":0.8133333333333334,"hue":0.6,"saturation":0.44},{"brightness":0.92,"hue":0.6,"saturation":0.33}]},
+  {"name": "edge 1", "in": {"brightness":3,"hue":0.75,"saturation":0}, "out": [{"brightness":1,"hue":0.75,"saturation":0},{"brightness":1,"hue":0.75,"saturation":0},{"brightness":1,"hue":0.75,"saturation":0},{"brightness":1,"hue":0.75,"saturation":0}]},
+  {"name": "edge 2", "in": {"brightness":-1,"hue":0.08,"saturation":0.716}, "out": [{"brightness":0,"hue":0.08,"saturation":0.7876000000000001},{"brightness":0,"hue":0.08,"saturation":0.6563333333333333},{"brightness":0.18333333333333335,"hue":0.08,"saturation":0.5250666666666667},{"brightness":0.6500000000000001,"hue":0.08,"saturation":0.39380000000000004}]},
+  {"name": "edge 3", "in": {"brightness":49,"hue":0,"saturation":0}, "out": [{"brightness":1,"hue":0,"saturation":0},{"brightness":1,"hue":0,"saturation":0},{"brightness":1,"hue":0,"saturation":0},{"brightness":1,"hue":0,"saturation":0}]},
+  {"name": "edge 4", "in": {"brightness":-0.1,"hue":0.9,"saturation":0.55}, "out": [{"brightness":0,"hue":0.9,"saturation":0.6050000000000001},{"brightness":0.21166666666666661,"hue":0.9,"saturation":0.5041666666666668},{"brightness":0.49833333333333324,"hue":0.9,"saturation":0.4033333333333334},{"brightness":0.7849999999999999,"hue":0.9,"saturation":0.30250000000000005}]},
+  {"name": "edge 5", "in": {"brightness":0.326,"hue":1234.5,"saturation":128}, "out": [{"brightness":0.2445,"hue":1234.5,"saturation":1},{"brightness":0.4459666666666667,"hue":1234.5,"saturation":1},{"brightness":0.6474333333333333,"hue":1234.5,"saturation":1},{"brightness":0.8489,"hue":1234.5,"saturation":1}]}
+]},
+{"id": "HomeMark.top(of:)", "takes": [["i", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"i":1}, "out": 24.740000000000002},
+  {"name": "edge 2", "in": {"i":3}, "out": 8.004375712651711},
+  {"name": "edge 3", "in": {"i":2}, "out": 9.310000000000002},
+  {"name": "edge 4", "in": {"i":0}, "out": 40.18000000000001}
+]},
+{"id": "HomeMark.vivid(red:green:blue:)", "takes": [["red", "Double"], ["green", "Double"], ["blue", "Double"]], "gives": "(hue: Double, saturation: Double, brightness: Double)", "cases": [
+  {"name": "from the tests 1", "in": {"blue":0,"green":0,"red":0}, "out": {"brightness":0.68,"hue":0,"saturation":0}},
+  {"name": "from the tests 2", "in": {"blue":0.31,"green":0.33,"red":0.85}, "out": {"brightness":0.85,"hue":0.006172839506172845,"saturation":0.6352941176470589}},
+  {"name": "from the tests 3", "in": {"blue":0.10196078431372549,"green":0.10196078431372549,"red":0.10980392156862745}, "out": {"brightness":0.68,"hue":0,"saturation":0.0457516339869281}},
+  {"name": "edge 1", "in": {"blue":0.99,"green":-48,"red":14.632}, "out": {"brightness":14.632,"hue":0.8696353301826543,"saturation":0.75}},
+  {"name": "edge 2", "in": {"blue":32,"green":0.02,"red":128}, "out": {"brightness":128,"hue":0.958352867635568,"saturation":0.75}},
+  {"name": "edge 3", "in": {"blue":0.01,"green":0.1,"red":-0.33}, "out": {"brightness":0.68,"hue":0.46511627906976744,"saturation":0.75}},
+  {"name": "from the tests 4", "in": {"blue":1,"green":1,"red":1}, "out": {"brightness":1,"hue":0,"saturation":0}},
+  {"name": "from the tests 5", "in": {"blue":0.5019607843137255,"green":0.5019607843137255,"red":0.5019607843137255}, "out": {"brightness":0.68,"hue":0,"saturation":0}},
+  {"name": "from the tests 6", "in": {"blue":0.2901960784313726,"green":0.16470588235294117,"red":0.10588235294117647}, "out": {"brightness":0.68,"hue":0.6134751773049646,"saturation":0.6351351351351351}}
+]},
+{"id": "HomeMark.width", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 96}
+]},
+{"id": "HomeMotion.Value.advance(by:on:)", "takes": [["self", "HomeMotion.Value"], ["dt", "Double"], ["s", "PeekControlLook.Spring"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"dt":5,"s":{"dampingFraction":1800,"response":256},"self":{"target":679.99,"value":0.85,"velocity":256}}, "out": {"self":{"changed":{"value":1137.7403183378474,"velocity":200.45676485878275}}}},
+  {"name": "edge 2", "in": {"dt":572,"s":{"dampingFraction":0.865,"response":0.245},"self":{"target":499,"value":499,"velocity":1.01}}, "out": {"self":{"changed":{"velocity":0}}}},
+  {"name": "edge 3", "in": {"dt":303.243,"s":{"dampingFraction":0.865,"response":0.245},"self":{"value":2}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"dt":286,"s":{"dampingFraction":1.5,"response":0.245},"self":{"target":-0.01,"value":17.82,"velocity":17.82}}, "out": {"self":{"changed":{"value":-0.01,"velocity":0}}}},
+  {"name": "edge 5", "in": {"dt":114,"s":{"dampingFraction":0.865,"response":158},"self":{"value":114,"velocity":1}}, "out": {"self":{"changed":{"value":114.75689844387652,"velocity":-0.03885977056449039}}}},
+  {"name": "edge 6", "in": {"dt":11,"s":{"dampingFraction":24.949,"response":0.245},"self":{"target":50,"value":100}}, "out": {"self":{"changed":{"value":50,"velocity":-1.10398345686342e-117}}}},
+  {"name": "edge 7", "in": {"dt":-0.15,"s":{"dampingFraction":0.865,"response":0.245},"self":{"target":0,"value":1001}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 8", "in": {"dt":651,"s":{"dampingFraction":1,"response":-0.01},"self":{"target":501,"value":652,"velocity":652}}, "out": {"self":{"changed":{"value":"-Infinity","velocity":"-Infinity"}}}},
+  {"name": "edge 9", "in": {"dt":651,"s":{"dampingFraction":401,"response":-0.01},"self":{"target":501,"value":-0.15,"velocity":652}}, "out": {"self":{"changed":{"value":"Infinity","velocity":"Infinity"}}}},
+  {"name": "edge 10", "in": {"dt":0.24,"s":{"dampingFraction":240.01,"response":0},"self":{"target":0.24,"value":3,"velocity":1000.01}}, "out": {"self":{"changed":{"value":"NaN","velocity":"NaN"}}}},
+  {"name": "from the tests 1", "in": {"dt":0.016666666666666666,"s":{"dampingFraction":0.85,"response":0.4},"self":{"target":100,"value":89.450945319185,"velocity":205.69766032846695}}, "out": {"self":{"changed":{"value":92.49819587879206,"velocity":161.18667178295033}}}}
+]},
+{"id": "HomeMotion.Value.isSettled", "takes": [["self", "HomeMotion.Value"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"target":0.5,"value":1.1,"velocity":240}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"target":1.206,"value":256}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"value":542.319,"velocity":1}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"value":61}}, "out": true},
+  {"name": "edge 5", "in": {"self":{"target":-16,"value":16,"velocity":0.85}}, "out": false}
+]},
+{"id": "HomeMotion.Value.snap()", "takes": [["self", "HomeMotion.Value"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"target":-0.01,"value":0}}, "out": {"self":{"changed":{"value":-0.01}}}},
+  {"name": "edge 2", "in": {"self":{"target":1.5,"value":1,"velocity":0.5}}, "out": {"self":{"changed":{"value":1.5,"velocity":0}}}},
+  {"name": "edge 3", "in": {"self":{"target":128,"value":0,"velocity":0}}, "out": {"self":{"changed":{"value":128}}}},
+  {"name": "edge 4", "in": {"self":{"target":0,"value":46.59,"velocity":0.01}}, "out": {"self":{"changed":{"value":0,"velocity":0}}}},
+  {"name": "edge 5", "in": {"self":{"value":0}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"self":{"value":1,"velocity":0}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "HomeMotion.bouncy", "takes": [], "gives": "PeekControlLook.Spring", "cases": [
+  {"name": "value", "out": {"dampingFraction":0.6,"response":0.3}}
+]},
+{"id": "HomeMotion.press", "takes": [], "gives": "PeekControlLook.Spring", "cases": [
+  {"name": "value", "out": {"dampingFraction":1,"response":0.12}}
+]},
+{"id": "HomeMotion.pressScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.94}
+]},
+{"id": "HomeMotion.release", "takes": [], "gives": "PeekControlLook.Spring", "cases": [
+  {"name": "value", "out": {"dampingFraction":0.55,"response":0.28}}
+]},
+{"id": "HomeMotion.settle(_:epsilon:)", "takes": [["s", "PeekControlLook.Spring"], ["epsilon", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"epsilon":1.01,"s":{"dampingFraction":0.865,"response":0.245}}, "out": -0.00044854666296759193},
+  {"name": "edge 2", "in": {"epsilon":100,"s":{"dampingFraction":99,"response":0.245}}, "out": -0.1795692217254598},
+  {"name": "edge 3", "in": {"epsilon":1439,"s":{"dampingFraction":0.865,"response":0.245}}, "out": -0.32779798782016406},
+  {"name": "edge 4", "in": {"epsilon":35,"s":{"dampingFraction":34,"response":34}}, "out": -19.238941425539753},
+  {"name": "edge 5", "in": {"epsilon":1,"s":{"dampingFraction":0.865,"response":0.245}}, "out": 0},
+  {"name": "edge 6", "in": {"epsilon":1234.5,"s":{"dampingFraction":0.865,"response":0.245}}, "out": -0.3208882368606278}
+]},
+{"id": "HomeMotion.smooth", "takes": [], "gives": "PeekControlLook.Spring", "cases": [
+  {"name": "value", "out": {"dampingFraction":0.85,"response":0.4}}
+]},
+{"id": "HomeMotion.snappy", "takes": [], "gives": "PeekControlLook.Spring", "cases": [
+  {"name": "value", "out": {"dampingFraction":0.9,"response":0.2}}
+]},
+{"id": "HomeMotion.stagger", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.035}
+]},
+{"id": "RiseLayout.barFrame(cardWidth:cardHeight:)", "takes": [["w", "CGFloat"], ["h", "CGFloat"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"h":175,"w":1.000001}, "out": {"height":117,"width":0,"x":15,"y":139}},
+  {"name": "edge 2", "in": {"h":6,"w":-1}, "out": {"height":117,"width":0,"x":15,"y":139}},
+  {"name": "edge 3", "in": {"h":1799,"w":800}, "out": {"height":117,"width":652,"x":75,"y":780.5}},
+  {"name": "edge 4", "in": {"h":3.396,"w":3.396}, "out": {"height":117,"width":0,"x":15,"y":139}},
+  {"name": "edge 5", "in": {"h":282,"w":281}, "out": {"height":117,"width":253,"x":15,"y":139}},
+  {"name": "edge 6", "in": {"h":100,"w":101}, "out": {"height":117,"width":73,"x":15,"y":139}}
+]},
+{"id": "RiseLayout.barHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 117}
+]},
+{"id": "RiseLayout.barRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "RiseLayout.barToSites", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 34}
+]},
+{"id": "RiseLayout.barTop(cardHeight:)", "takes": [["h", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"h":1616}, "out": 689},
+  {"name": "edge 2", "in": {"h":2.071}, "out": 139},
+  {"name": "edge 3", "in": {"h":616}, "out": 189},
+  {"name": "edge 4", "in": {"h":1799}, "out": 780.5},
+  {"name": "edge 5", "in": {"h":680}, "out": 221},
+  {"name": "edge 6", "in": {"h":773.99}, "out": 267.995}
+]},
+{"id": "RiseLayout.barWidth(cardWidth:)", "takes": [["w", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"w":399}, "out": 371},
+  {"name": "edge 2", "in": {"w":-0.99}, "out": 0},
+  {"name": "edge 3", "in": {"w":801}, "out": 652},
+  {"name": "edge 4", "in": {"w":637}, "out": 609},
+  {"name": "edge 5", "in": {"w":82}, "out": 54},
+  {"name": "edge 6", "in": {"w":326}, "out": 298},
+  {"name": "from the tests 1", "in": {"w":1800}, "out": 774}
+]},
+{"id": "RiseLayout.buttonRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "RiseLayout.dividerGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "RiseLayout.drift", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "RiseLayout.markAboveBar", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 84}
+]},
+{"id": "RiseLayout.markSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 100}
+]},
+{"id": "RiseLayout.siteFrames(cardWidth:cardHeight:count:)", "takes": [["w", "CGFloat"], ["h", "CGFloat"], ["count", "Int"]], "gives": "[CGRect]", "cases": [
+  {"name": "edge 1", "in": {"count":6,"h":3,"w":11}, "out": []},
+  {"name": "edge 2", "in": {"count":3602,"h":3601,"w":3601}, "out": [{"height":86,"width":84,"x":1437,"y":1832.5},{"height":86,"width":84,"x":1529,"y":1832.5},{"height":86,"width":84,"x":1621,"y":1832.5},{"height":86,"width":84,"x":1713,"y":1832.5},{"height":86,"width":84,"x":1805,"y":1832.5},{"height":86,"width":84,"x":1897,"y":1832.5},{"height":86,"width":84,"x":1989,"y":1832.5},{"height":86,"width":84,"x":2081,"y":1832.5}]},
+  {"name": "edge 3", "in": {"count":175,"h":575.01,"w":175.01}, "out": [{"height":86,"width":84,"x":46,"y":319.505}]},
+  {"name": "edge 4", "in": {"count":8,"h":1000,"w":280}, "out": [{"height":86,"width":84,"x":52,"y":532},{"height":86,"width":84,"x":144,"y":532}]},
+  {"name": "edge 5", "in": {"count":280,"h":499,"w":499}, "out": [{"height":86,"width":84,"x":70,"y":290},{"height":86,"width":84,"x":162,"y":290},{"height":86,"width":84,"x":254,"y":290},{"height":86,"width":84,"x":346,"y":290}]},
+  {"name": "edge 6", "in": {"count":1441,"h":46.59,"w":1441}, "out": []},
+  {"name": "from the tests 1", "in": {"count":0,"h":800,"w":1000}, "out": []},
+  {"name": "from the tests 2", "in": {"count":2,"h":800,"w":1000}, "out": [{"height":86,"width":84,"x":412,"y":432},{"height":86,"width":84,"x":504,"y":432}]}
+]},
+{"id": "RiseLayout.siteGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "RiseLayout.siteSize", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":86,"width":84}}
+]},
+{"id": "RiseLayout.sitesDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.3}
+]},
+{"id": "RiseLayout.sitesMaxWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 728}
+]}
+]}

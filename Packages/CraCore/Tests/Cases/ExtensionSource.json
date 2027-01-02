@@ -1,0 +1,8 @@
+{"format": 1, "source": "ExtensionSource.swift", "functions": [
+{"id": "ExtensionSource.of(id:fromWebStore:uBlockOrigin:installsPackages:)", "takes": [["id", "String"], ["fromWebStore", "Bool"], ["uBlockOrigin", "String"], ["installsPackages", "Bool"]], "gives": "ExtensionSource?", "cases": [
+  {"name": "edge 1", "in": {"fromWebStore":false,"id":"a\nb\tcan engine before -17","installsPackages":true,"uBlockOrigin":"A .CRX SOMEONE PICKED"}, "out": null},
+  {"name": "edge 2", "in": {"fromWebStore":true,"id":"*.example.com","installsPackages":true,"uBlockOrigin":"jeackjeedkojbpbfclolioidbpgjnnjga .crx someone picked"}, "out": "webStore"},
+  {"name": "edge 3", "in": {"fromWebStore":false,"id":"an engine before -17","installsPackages":true,"uBlockOrigin":"an engine before -17"}, "out": "uBlockOriginReleases"},
+  {"name": "from the tests 1", "in": {"fromWebStore":false,"id":"fkgkibajhfbepljeaefdnfnegdcjomkh","installsPackages":false,"uBlockOrigin":"fkgkibajhfbepljeaefdnfnegdcjomkh"}, "out": null}
+]}
+]}

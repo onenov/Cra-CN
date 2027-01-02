@@ -1,0 +1,56 @@
+{"format": 1, "source": "PictureInPictureGesture.swift", "functions": [
+{"id": "PictureInPictureGesture.corner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "PictureInPictureGesture.edge(at:in:)", "takes": [["p", "CGPoint"], ["size", "CGSize"]], "gives": "PictureInPictureGesture.Edge", "cases": [
+  {"name": "from the tests 1", "in": {"p":{"x":2,"y":2},"size":{"height":440,"width":782}}, "out": "bottomLeft"},
+  {"name": "from the tests 2", "in": {"p":{"x":200,"y":2},"size":{"height":270,"width":480}}, "out": "bottom"},
+  {"name": "from the tests 3", "in": {"p":{"x":0,"y":220},"size":{"height":440,"width":782}}, "out": "left"},
+  {"name": "from the tests 4", "in": {"p":{"x":2,"y":268},"size":{"height":270,"width":480}}, "out": "topLeft"},
+  {"name": "from the tests 5", "in": {"p":{"x":478,"y":2},"size":{"height":270,"width":480}}, "out": "bottomRight"},
+  {"name": "from the tests 6", "in": {"p":{"x":-1,"y":220},"size":{"height":440,"width":782}}, "out": "none"},
+  {"name": "from the tests 7", "in": {"p":{"x":20,"y":438},"size":{"height":440,"width":782}}, "out": "top"},
+  {"name": "from the tests 8", "in": {"p":{"x":478,"y":100},"size":{"height":270,"width":480}}, "out": "right"},
+  {"name": "from the tests 9", "in": {"p":{"x":780,"y":438},"size":{"height":440,"width":782}}, "out": "topRight"},
+  {"name": "from the tests 10", "in": {"p":{"x":100,"y":30},"size":{"height":440,"width":782}}, "out": "none"},
+  {"name": "edge 1", "in": {"p":{"x":64,"y":7},"size":{"height":0.01,"width":0.01}}, "out": "none"},
+  {"name": "edge 2", "in": {"p":{"x":0.25,"y":100.01},"size":{"height":1974.99,"width":100}}, "out": "left"},
+  {"name": "edge 3", "in": {"p":{"x":300,"y":1699},"size":{"height":7.043,"width":399}}, "out": "none"},
+  {"name": "from the tests 11", "in": {"p":{"x":2,"y":428},"size":{"height":440,"width":782}}, "out": "topLeft"},
+  {"name": "from the tests 12", "in": {"p":{"x":770,"y":2},"size":{"height":440,"width":782}}, "out": "bottomRight"},
+  {"name": "from the tests 13", "in": {"p":{"x":12,"y":438},"size":{"height":440,"width":782}}, "out": "topLeft"}
+]},
+{"id": "PictureInPictureGesture.frame(mouse:minSize:maxSize:)", "takes": [["self", "PictureInPictureGesture"], ["mouse", "CGPoint"], ["minSize", "CGSize"], ["maxSize", "CGSize"]], "gives": "CGRect?", "cases": [
+  {"name": "edge 1", "in": {"maxSize":{"height":1440,"width":1},"minSize":{"height":437,"width":7},"mouse":{"x":640,"y":2},"self":{"frame":{"height":437,"width":0,"x":15,"y":1},"mouse":{"x":200,"y":0.11},"resizes":true}}, "out": {"result":{"height":437,"width":0,"x":455,"y":2.8899999999999997},"self":{"changed":{"isDragging":true}}}},
+  {"name": "edge 2", "in": {"maxSize":{"height":165.587,"width":640},"minSize":{"height":0.246,"width":824.01},"mouse":{"x":824,"y":2},"self":{"frame":{"height":400,"width":16,"x":1,"y":1.246},"mouse":{"x":3,"y":81},"resizes":true}}, "out": {"result":{"height":20600,"width":824,"x":-807,"y":-20198.754},"self":{"changed":{"isDragging":true}}}},
+  {"name": "edge 3", "in": {"maxSize":{"height":100,"width":0.5},"minSize":{"height":0.01,"width":640},"mouse":{"x":3.01,"y":8},"self":{"frame":{"height":250,"width":1648,"x":-0.5,"y":3},"mouse":{"x":1077,"y":239.99},"resizes":true}}, "out": {"result":{"height":250,"width":1648,"x":-1074.49,"y":-228.99},"self":{"changed":{"isDragging":true}}}},
+  {"name": "edge 4", "in": {"maxSize":{"height":0,"width":99},"minSize":{"height":17.51,"width":16.51},"mouse":{"x":824,"y":2},"self":{"frame":{"height":400,"width":16,"x":1,"y":1.246},"mouse":{"x":3,"y":81},"resizes":true}}, "out": {"result":{"height":425,"width":17,"x":0,"y":-23.75400000000002},"self":{"changed":{"isDragging":true}}}},
+  {"name": "edge 5", "in": {"maxSize":{"height":1,"width":177.99},"minSize":{"height":1440.01,"width":0.9},"mouse":{"x":-0.01,"y":1},"self":{"frame":{"height":1800,"width":16,"x":0,"y":-0.5},"mouse":{"x":1440.01,"y":-1},"resizes":true}}, "out": {"result":{"height":1800,"width":16,"x":-1440.02,"y":1.5},"self":{"changed":{"isDragging":true}}}},
+  {"name": "edge 6", "in": {"maxSize":{"height":30,"width":359.99},"minSize":{"height":31.95,"width":0.5},"mouse":{"x":1703.99,"y":780},"self":{"frame":{"height":0.01,"width":1,"x":400,"y":1439},"mouse":{"x":1,"y":29.99},"resizes":false}}, "out": {"result":{"height":0.01,"width":1,"x":2102.99,"y":2189.01},"self":{"changed":{"isDragging":true}}}},
+  {"name": "edge 7", "in": {"maxSize":{"height":540,"width":899},"minSize":{"height":25,"width":26},"mouse":{"x":33,"y":99.99},"self":{"frame":{"height":719,"width":1727,"x":-10000,"y":8.01},"mouse":{"x":3600,"y":-10000},"resizes":false}}, "out": {"result":{"height":719,"width":1727,"x":-13567,"y":10108},"self":{"changed":{"isDragging":true}}}},
+  {"name": "edge 8", "in": {"maxSize":{"height":780,"width":827.727},"minSize":{"height":24,"width":125},"mouse":{"x":5.01,"y":20},"self":{"frame":{"height":826.727,"width":827.727,"x":827.727,"y":2166.99},"mouse":{"x":2167.99,"y":828.727},"resizes":true}}, "out": {"result":{"height":826.727,"width":827.727,"x":-1335.2529999999997,"y":1358.263},"self":{"changed":{"isDragging":true}}}},
+  {"name": "edge 9", "in": {"maxSize":{"height":780,"width":827.727},"minSize":{"height":0.25,"width":0.01},"mouse":{"x":5.01,"y":20},"self":{"frame":{"height":826.727,"width":827.727,"x":827.727,"y":2166.99},"mouse":{"x":2167.99,"y":828.727},"resizes":true}}, "out": {"result":{"height":826.727,"width":827.727,"x":-1335.2529999999997,"y":1358.263},"self":{"changed":{"isDragging":true}}}}
+]},
+{"id": "PictureInPictureGesture.grip", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "PictureInPictureGesture.returnsToTab(clickCount:)", "takes": [["self", "PictureInPictureGesture"], ["clickCount", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"clickCount":1000,"self":{"frame":{"height":40,"width":100,"x":257,"y":3},"mouse":{"x":40,"y":42},"resizes":false}}, "out": false},
+  {"name": "edge 2", "in": {"clickCount":1440,"self":{"frame":{"height":1234.5,"width":221,"x":31,"y":4},"mouse":{"x":221,"y":221},"resizes":true}}, "out": false},
+  {"name": "edge 3", "in": {"clickCount":16,"self":{"frame":{"height":40,"width":39,"x":3.01,"y":40},"mouse":{"x":41,"y":3},"resizes":true}}, "out": false},
+  {"name": "edge 4", "in": {"clickCount":40,"self":{"frame":{"height":16,"width":1.01,"x":-0.01,"y":-0.01},"mouse":{"x":44.324,"y":399},"resizes":false}}, "out": false},
+  {"name": "edge 5", "in": {"clickCount":9,"self":{"frame":{"height":30,"width":25,"x":4,"y":324.557},"mouse":{"x":3600,"y":1.99},"resizes":true}}, "out": false},
+  {"name": "edge 6", "in": {"clickCount":1,"self":{"frame":{"height":2.5,"width":28.891,"x":7,"y":2.51},"mouse":{"x":1234.5,"y":2.5},"resizes":false}}, "out": false}
+]},
+{"id": "PictureInPictureGesture.room(in:)", "takes": [["self", "PictureInPictureGesture"], ["visible", "CGRect"]], "gives": "CGSize", "cases": [
+  {"name": "edge 1", "in": {"self":{"frame":{"height":100,"width":1278,"x":0.25,"y":1000.01},"mouse":{"x":500,"y":501},"resizes":true},"visible":{"height":1083,"width":2,"x":0,"y":0.5}}, "out": {"height":1.7976931348623157e+308,"width":1.7976931348623157e+308}},
+  {"name": "edge 2", "in": {"self":{"frame":{"height":8.064,"width":800,"x":8.064,"y":801},"mouse":{"x":801,"y":801},"resizes":true},"visible":{"height":59,"width":1071,"x":-801,"y":501}}, "out": {"height":8.064,"width":800}},
+  {"name": "edge 3", "in": {"self":{"frame":{"height":800,"width":3600,"x":10000,"y":0.9},"mouse":{"x":10000,"y":0.9},"resizes":true},"visible":{"height":10000,"width":0.01,"x":49,"y":3600.01}}, "out": {"height":800,"width":13551}},
+  {"name": "edge 4", "in": {"self":{"frame":{"height":25,"width":270,"x":1083,"y":272},"mouse":{"x":271,"y":271},"resizes":false},"visible":{"height":16,"width":502,"x":767.99,"y":3600}}, "out": {"height":1.7976931348623157e+308,"width":1.7976931348623157e+308}},
+  {"name": "edge 5", "in": {"self":{"frame":{"height":800,"width":3600,"x":10000,"y":0.9},"mouse":{"x":10000,"y":0.9},"resizes":true,"startMouse":{"x":502,"y":0}},"visible":{"height":1729,"width":0,"x":0,"y":502}}, "out": {"height":800,"width":13600}},
+  {"name": "edge 6", "in": {"self":{"frame":{"height":800,"width":3600,"x":10000,"y":0.9},"mouse":{"x":10000,"y":0.9},"resizes":true},"visible":{"height":1440,"width":112.888,"x":225.776,"y":112.888}}, "out": {"height":800,"width":13374.224}}
+]},
+{"id": "PictureInPictureGesture.threshold", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 3}
+]}
+]}

@@ -1,0 +1,88 @@
+{"format": 1, "source": "ChromePageAddress.swift", "functions": [
+{"id": "ChromePageAddress.arcPrefix", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "arc://"}
+]},
+{"id": "ChromePageAddress.chromePrefix", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "chrome://"}
+]},
+{"id": "ChromePageAddress.commandBarPreview(_:)", "takes": [["url", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"url":"http://"}, "out": ""},
+  {"name": "edge 2", "in": {"url":"chrome://settings/"}, "out": "cra://settings"},
+  {"name": "edge 3", "in": {"url":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"},
+  {"name": "edge 4", "in": {"url":"cra://settings-/"}, "out": "cra://settings-"},
+  {"name": "edge 5", "in": {"url":" … "}, "out": " … "},
+  {"name": "edge 6", "in": {"url":"https://example.com/"}, "out": "example.com"},
+  {"name": "edge 7", "in": {"url":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"}, "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"},
+  {"name": "edge 8", "in": {"url":""}, "out": ""},
+  {"name": "edge 9", "in": {"url":"#FFF"}, "out": "#FFF"},
+  {"name": "edge 10", "in": {"url":"a\nb\tc"}, "out": "a\nb\tc"},
+  {"name": "edge 11", "in": {"url":"CHROME://"}, "out": "cra:/"},
+  {"name": "edge 12", "in": {"url":"Cmd+shift+t"}, "out": "Cmd+shift+t"},
+  {"name": "edge 13", "in": {"url":"CRA://SETTINGS/SEARCHENGINES"}, "out": "CRA://SETTINGS/SEARCHENGINES"},
+  {"name": "from the tests 1", "in": {"url":"/"}, "out": ""},
+  {"name": "from the tests 2", "in": {"url":"http:///"}, "out": ""},
+  {"name": "from the tests 3", "in": {"url":"https:///"}, "out": ""},
+  {"name": "from the tests 4", "in": {"url":"https://example.com/duck"}, "out": "example.com/duck"},
+  {"name": "from the tests 5", "in": {"url":"https://duckduckgo.com/?q=test"}, "out": "duckduckgo.com/?q=test"},
+  {"name": "from the tests 6", "in": {"url":"https://duckduckgo.com/?q=other"}, "out": "duckduckgo.com/?q=other"},
+  {"name": "from the tests 7", "in": {"url":"https://www.duckduckgo.com/?q=Test"}, "out": "duckduckgo.com/?q=Test"},
+  {"name": "from the tests 8", "in": {"url":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/"}, "out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+  {"name": "word http://www.", "in": {"url":"http://www."}, "out": ""}
+]},
+{"id": "ChromePageAddress.craPrefix", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "cra://"}
+]},
+{"id": "ChromePageAddress.display(_:)", "takes": [["url", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"url":"https://xn--hz767205604493046e.com/path"}, "out": "https://xn--hz767205604493046e.com/path"},
+  {"name": "from the tests 2", "in": {"url":"https://xn--90afbaegsvtbbvj3lm.xn--p1ai/"}, "out": "https://мысдобройодежды.рф/"},
+  {"name": "from the tests 3", "in": {"url":"chrome://settings"}, "out": "cra://settings"},
+  {"name": "edge 1", "in": {"url":"%2F"}, "out": "%2F"},
+  {"name": "edge 2", "in": {"url":"HTTPS://WWW.XN--90AFBAEGSVTBBVJ3LM.XN--P1AI/A"}, "out": "HTTPS://www.мысдобройодежды.рф/A"},
+  {"name": "edge 3", "in": {"url":"xn--uv767205604493046e.com"}, "out": "xn--uv767205604493046e.com"},
+  {"name": "edge 4", "in": {"url":"CRA://flags/#smooth-scrolling"}, "out": "CRA://flags/#smooth-scrolling"},
+  {"name": "edge 5", "in": {"url":"[1,2]"}, "out": "[1,2]"},
+  {"name": "edge 6", "in": {"url":"arc://"}, "out": "arc://"},
+  {"name": "from the tests 4", "in": {"url":""}, "out": ""},
+  {"name": "from the tests 5", "in": {"url":"/"}, "out": "/"},
+  {"name": "from the tests 6", "in": {"url":"chrome:"}, "out": "chrome:"},
+  {"name": "from the tests 7", "in": {"url":"http:///"}, "out": "http:///"},
+  {"name": "from the tests 8", "in": {"url":"https:///"}, "out": "https:///"},
+  {"name": "from the tests 9", "in": {"url":"chrome://ü"}, "out": "cra://ü"},
+  {"name": "from the tests 10", "in": {"url":"about:blank"}, "out": "about:blank"},
+  {"name": "from the tests 11", "in": {"url":"chrome://́x"}, "out": "chrome://́x"}
+]},
+{"id": "ChromePageAddress.query(_:)", "takes": [["q", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"q":"arc://"}, "out": "arc://"},
+  {"name": "edge 2", "in": {"q":"chrome://extensions https://"}, "out": "cra://extensions https://"},
+  {"name": "edge 3", "in": {"q":"CRA://SETT"}, "out": "CRA://SETT"},
+  {"name": "edge 4", "in": {"q":"https://www."}, "out": "https://www."},
+  {"name": "edge 5", "in": {"q":"<b class=\"x\">&amp;</b>"}, "out": "<b class=\"x\">&amp;</b>"},
+  {"name": "edge 6", "in": {"q":"Https://www."}, "out": "Https://www."},
+  {"name": "edge 7", "in": {"q":"CHROME://sett"}, "out": "cra://sett"},
+  {"name": "from the tests 1", "in": {"q":""}, "out": ""},
+  {"name": "from the tests 2", "in": {"q":"chrome:"}, "out": "chrome:"},
+  {"name": "from the tests 3", "in": {"q":"settings"}, "out": "settings"},
+  {"name": "from the tests 4", "in": {"q":"cra://sett"}, "out": "cra://sett"},
+  {"name": "from the tests 5", "in": {"q":"chrome://́x"}, "out": "chrome://́x"},
+  {"name": "from the tests 6", "in": {"q":"chrome://sett"}, "out": "cra://sett"},
+  {"name": "from the tests 7", "in": {"q":"https://example.com"}, "out": "https://example.com"}
+]},
+{"id": "ChromePageAddress.typed(_:)", "takes": [["text", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"text":"https://мысдобройодежды.рф/catalog"}, "out": "https://мысдобройодежды.рф/catalog"},
+  {"name": "edge 1", "in": {"text":"cra://sttings"}, "out": "chrome://sttings"},
+  {"name": "edge 2", "in": {"text":"Hello World"}, "out": "Hello World"},
+  {"name": "edge 3", "in": {"text":"arc://"}, "out": "chrome://"},
+  {"name": "edge 4", "in": {"text":"/"}, "out": "/"},
+  {"name": "edge 5", "in": {"text":"cra://ücra:"}, "out": "chrome://ücra:"},
+  {"name": "edge 6", "in": {"text":"CHROME://sett"}, "out": "CHROME://sett"},
+  {"name": "edge 7", "in": {"text":"cRa://flags/#a"}, "out": "chrome://flags/#a"},
+  {"name": "from the tests 2", "in": {"text":""}, "out": ""},
+  {"name": "from the tests 3", "in": {"text":"~"}, "out": "~"},
+  {"name": "from the tests 4", "in": {"text":"go/"}, "out": "go/"},
+  {"name": "from the tests 5", "in": {"text":"arc:"}, "out": "arc:"},
+  {"name": "from the tests 6", "in": {"text":"cra:"}, "out": "cra:"},
+  {"name": "from the tests 7", "in": {"text":"[::1]"}, "out": "[::1]"},
+  {"name": "from the tests 8", "in": {"text":"data:1"}, "out": "data:1"},
+  {"name": "from the tests 9", "in": {"text":"file:1"}, "out": "file:1"}
+]}
+]}

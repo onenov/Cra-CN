@@ -1,0 +1,76 @@
+{"format": 1, "source": "ToastTones.swift", "functions": [
+{"id": "ToastTones.darkBelow", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.45}
+]},
+{"id": "ToastTones.fillOpacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "ToastTones.layer", "takes": [["self", "ToastTones"]], "gives": "(color: RGB, opacity: Double)", "cases": [
+  {"name": "edge 1", "in": {"self":{"colors":[" cmd+shift+t "," cmd+shift+t "," cmd+shift+t "]}}, "out": {"color":{"b":0.5348837209302325,"g":0.5348837209302325,"r":0.5348837209302325},"opacity":0.8600000000000001}},
+  {"name": "edge 2", "in": {"self":{"colors":["#3B2A7A","#F8D558","#3B2A7A","#3B2A7A"]}}, "out": {"color":{"b":0.5192385434279729,"g":0.3384625383337417,"r":0.4008243658365825},"opacity":0.8600000000000001}},
+  {"name": "edge 3", "in": {"self":{"colors":["#3B2A7A"]}}, "out": {"color":{"b":0.4794234401056899,"g":0.15154765614087476,"r":0.21160442322889916},"opacity":0.8600000000000001}},
+  {"name": "edge 4", "in": {"self":{"colors":["👩‍👩👧🇩🇰","👩‍👩👧🇩🇰","👩‍👩👧🇩🇰","#F8D558","👩‍👩👧🇩🇰","#3B2A7A"]}}, "out": {"color":{"b":0.5590536467502562,"g":0.5253774205266086,"r":0.5900443084442658},"opacity":0.8600000000000001}},
+  {"name": "edge 5", "in": {"self":{"colors":["1"]}}, "out": {"color":{"b":0.5348837209302325,"g":0.5348837209302325,"r":0.5348837209302325},"opacity":0.8600000000000001}},
+  {"name": "edge 6", "in": {"self":{"colors":["#A4F454","#ff8800"]}}, "out": {"color":{"b":0.5357490394133632,"g":0.826049887663659,"r":0.8872463539477891},"opacity":0.8600000000000001}},
+  {"name": "edge 7", "in": {"self":{"colors":["#3B2A7A#A4F454","http://localhost:3000"]}}, "out": {"color":{"b":0.5348837209302325,"g":0.5348837209302325,"r":0.5348837209302325},"opacity":0.8600000000000001}},
+  {"name": "edge 8", "in": {"self":{"colors":["#A4F454","#ff8800","*.example.com","#A4F454","A"," {\"a\":1} "]}}, "out": {"color":{"b":0.5697225872523481,"g":0.8731920029414237,"r":0.8642270345285656},"opacity":0.8600000000000001}},
+  {"name": "edge 9", "in": {"self":{"colors":["#A4F454"]}}, "out": {"color":{"b":0.6376696829303181,"g":0.9674762334969528,"r":0.8181883956901188},"opacity":0.8600000000000001}}
+]},
+{"id": "ToastTones.outlineOpacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.3}
+]},
+{"id": "ToastTones.sheen", "takes": [["self", "ToastTones"]], "gives": "RGB", "cases": [
+  {"name": "edge 1", "in": {"self":{"colors":["https://github.com/crabrowser/cra/issues/1531","#ff8800"]}}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "edge 2", "in": {"self":{"colors":["#F8D558#F8D558","#A4F454","#F8D558","#F8D558"]}}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "edge 3", "in": {"self":{"colors":[]}}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "edge 4", "in": {"self":{"colors":["#A4F454","https://github.com/crabrowser/cra/issues/1531","https://github.com/crabrowser/cra/issues/1531","#F8D558"]}}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "edge 5", "in": {"self":{"colors":["#F8D558-http://localhost:3000","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","#F8D558-http://localhost:3000"]}}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "edge 6", "in": {"self":{"colors":["https://github.com/crabrowser/cra/issues/1531"]}}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "edge 7", "in": {"self":{"colors":["https://github.com/crabrowser/cra/issues/1531","<b class=\"x\">&amp;</b>#F8D558","#3B2A7A"]}}, "out": {"b":0,"g":0,"r":0}},
+  {"name": "edge 8", "in": {"self":{"colors":["#3B2A7A"," #F8D558 ","File:///users/me/a.pdf","#3B2A7A","#3B2A7A","#F8D558"]}}, "out": {"b":1,"g":1,"r":1}}
+]},
+{"id": "ToastTones.sheenBottom", "takes": [["self", "ToastTones"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":{"colors":["../../etc#3B2A7A","chrome://settings","0","#ff8800","JAVASCRIPT:ALERT(1)","#A4F454"]}}, "out": 0.2},
+  {"name": "edge 2", "in": {"self":{"colors":["#A4F","*.example.com"]}}, "out": 0.2},
+  {"name": "edge 3", "in": {"self":{"colors":["#A4F454","#F8D558#3B2A7A","#3B2A7A","","#3B2A7A","%2F%zz#3B2A7A"]}}, "out": 0.4},
+  {"name": "edge 4", "in": {"self":{"colors":["1","007#3B2A7A","#F8D558","1#A4F454"]}}, "out": 0.2},
+  {"name": "edge 5", "in": {"self":{"colors":["#F8D558","#F8D58","#3B2A7A","#F8D58"]}}, "out": 0.2},
+  {"name": "edge 6", "in": {"self":{"colors":["sub.example.co.uk"]}}, "out": 0.2},
+  {"name": "edge 7", "in": {"self":{"colors":["#A4F454","192.168.0.1","#A4F454","<b class=\"x\">&amp;</b>","{\"A\":1}"," #A4F454 "]}}, "out": 0.2},
+  {"name": "edge 8", "in": {"self":{"colors":["#A4F454"," a/b/c.txt ","#A4F454"]}}, "out": 0.2}
+]},
+{"id": "ToastTones.sheenTop", "takes": [["self", "ToastTones"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":{"colors":["fi","1#3B2A7A","#F8D558https://github.com/crabrowser/cra/issues/1531"]}}, "out": 0.4},
+  {"name": "edge 2", "in": {"self":{"colors":["https://github.com/crabrowser/cra/issues/1531","#F8D558","#A4F454","007"]}}, "out": 0.4},
+  {"name": "edge 3", "in": {"self":{"colors":["#A4F454","a\nb\tchttps://github.com/crabrowser/cra/issues/1531"]}}, "out": 0.4},
+  {"name": "edge 4", "in": {"self":{"colors":["#3B2A7A"," #A4F454 ","","  #A4F454  "]}}, "out": 0.4},
+  {"name": "edge 5", "in": {"self":{"colors":["-1"]}}, "out": 0.4},
+  {"name": "edge 6", "in": {"self":{"colors":["#3B2A7A","#F8D558"]}}, "out": 0.4},
+  {"name": "edge 7", "in": {"self":{"colors":["#F8D558","#F8D558","#F8D558","#3B2A7A","#3B2A7A what is this?","#A4F454#3B2A7A"]}}, "out": 0.4},
+  {"name": "edge 8", "in": {"self":{"colors":["#3B2A7A","#3B2A7A"]}}, "out": 0.2}
+]},
+{"id": "ToastTones.shown(over:at:)", "takes": [["self", "ToastTones"], ["page", "RGB"], ["t", "Double"]], "gives": "RGB", "cases": [
+  {"name": "edge 1", "in": {"page":{"b":0.9338183750637654,"g":0.9338183750637654,"r":0.9338183750637654},"self":{"colors":["#C8CAFF","Arc takes 0.05 off a dark grey's lightness"]},"t":0.01}, "out": {"b":0.9694367474907304,"g":0.67695427372941,"r":0.6675197015855637}},
+  {"name": "edge 2", "in": {"page":{"b":0.4457056470969458,"g":0.44570569373106955,"r":0.4457056354384133},"self":{"colors":["github.com/a/b","{\"a\":1}","#1e3a8a","👩‍👩‍👧🇩🇰","#FFE5E5https://github.com/crabrowser/cra/issues/1531"," #1E3A8A "]},"t":0.01}, "out": {"b":0.41678020536667837,"g":0.19895717575519992,"r":0.13952593285605291}},
+  {"name": "edge 3", "in": {"page":{"b":0.3906627450980392,"g":0.30399757747184786,"r":0.26337324062790135},"self":{"colors":["Arc takes 0.05 off a dark grey's lightness","#F8D558","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","#F8D558","#F8D558","sub.example.co.uk"]},"t":799}, "out": {"b":0.6831687185866182,"g":0.8527022718965386,"r":0.8958149281881521}},
+  {"name": "edge 4", "in": {"page":{"b":0.13,"g":0.13,"r":0.15},"self":{"colors":[]},"t":202}, "out": {"b":0.58256,"g":0.58256,"r":0.5848}},
+  {"name": "edge 5", "in": {"page":{"b":0.5891243014464327,"g":13,"r":0.5891242746079141},"self":{"colors":["https://www.example.com/path/page.html?q=1&b=two#part"]},"t":13}, "out": {"b":0.6339819217620004,"g":2.0239999999999996,"r":0.6339819187560863}},
+  {"name": "edge 6", "in": {"page":{"b":0.9703135117969631,"g":4,"r":0.9186642257081847},"self":{"colors":["https://github.com/crabrowser/cra/issues/1531","#3B2A7A","a,b;c"]},"t":2.316}, "out": {"b":0.3288888300854808,"g":0.41419859056869146,"r":0.1863556773455995}},
+  {"name": "edge 7", "in": {"page":{"b":12.726,"g":12.716,"r":12.716},"self":{"colors":["#1e3a8a","#1E3A8A","#1e3a8a"]},"t":3.99}, "out": {"b":1.3449133011075243,"g":1.1802965831966652,"r":1.1356114430562956}},
+  {"name": "edge 8", "in": {"page":{"b":51,"g":0.7087547859918479,"r":0.6957860497055418},"self":{"colors":["0","#A4F454","#FFE5E5"]},"t":201}, "out": {"b":6.306660943458672,"g":0.7904619014439958,"r":0.8745859936986508}},
+  {"name": "edge 9", "in": {"page":{"b":0.25,"g":0.25,"r":1},"self":{"colors":["Https://github.com/crabrowser/cra/issues/1531","*.example.com","#ff8800"]},"t":209}, "out": {"b":0.5264739363767288,"g":0.6990209967792913,"r":0.9699373667973561}}
+]},
+{"id": "ToastTones.text", "takes": [["self", "ToastTones"]], "gives": "RGB", "cases": [
+  {"name": "edge 1", "in": {"self":{"colors":["æøå É 日本語","#C","#3B2A7A"]}}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "edge 2", "in": {"self":{"colors":[]}}, "out": {"b":0,"g":0,"r":0}},
+  {"name": "edge 3", "in": {"self":{"colors":["#ff8800","#","#1E3A8A","http://localhost:3000","#1E3A8A","https://user:pw@example.com:8443/a%20b"]}}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "edge 4", "in": {"self":{"colors":["#C8CAFF","a","#1e3a8a"]}}, "out": {"b":0,"g":0,"r":0}},
+  {"name": "edge 5", "in": {"self":{"colors":["#A4F454"]}}, "out": {"b":0,"g":0,"r":0}},
+  {"name": "edge 6", "in": {"self":{"colors":["0","https://github.com/crabrowser/cra/issues/1531"]}}, "out": {"b":0,"g":0,"r":0}},
+  {"name": "edge 7", "in": {"self":{"colors":["#1E3A8A.#C8CAFF","example.com","#3B2A7A.https://github.com/crabrowser/cra/issues/1531","#F8D558","#A4F454","#A4F454"]}}, "out": {"b":0,"g":0,"r":0}},
+  {"name": "edge 8", "in": {"self":{"colors":["#A4F454","a dark strip stays dark in any space (#1178)#A4F454","#A4F454","👩‍👩‍👧🇩🇰"]}}, "out": {"b":0,"g":0,"r":0}}
+]},
+{"id": "ToastTones.underlay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.3}
+]}
+]}

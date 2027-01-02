@@ -1,0 +1,17 @@
+# promise: #3240
+# Arc keeps ⌘L's bar open in editURL mode while "+ New Tab" is held, and switches to newTab on release, with no
+# blank frame in between (GitHub #3240). Held press through the event queue, no screen needed.
+budget rss=700 stalls50=10
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "searchSuggestions": false}
+cra://debug?windowSize=1200x760
+cra://open?url=${PAGE}?n=held-new-tab
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://action/appearanceDark
+wait 1
+cra://action/editURL
+until-log cra://debug?commandBarRows=before Cra command bar rows before: open=1 mode=editURL
+cra://debug?activate=1
+cra://debug?pressNewTabRow=held
+expect-log press new tab row held: held bar=1 mode=editURL
+expect-log press new tab row held: released bar=1 mode=newTab
+reject-log fault:

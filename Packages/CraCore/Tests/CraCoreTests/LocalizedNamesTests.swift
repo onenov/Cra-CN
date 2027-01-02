@@ -48,6 +48,24 @@ struct LocalizedNamesTests {
         }
     }
 
+    /// A pinned tab's Remove Pin archives it, as Arc's does, where Unpin Tab (⌘D) moves it to Today. In Simplified Chinese,
+    /// Turkish and Ukrainian it had Unpin's own word, so a tab somebody only wanted unpinned was gone. It says so with the
+    /// language's word for the archive, less an ending: "Arşiv" is in "Arşivle".
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3145"))
+    func removePinSaysThatItArchivesTheTab() throws {
+        let folder = URL(fileURLWithPath: #filePath).appendingPathComponent("../../../../../resources/l10n").standardized
+        let languages = L10nLaunch.shipped(in: folder, platform: "mac")
+        #expect(languages.contains("zh-Hans"))
+        for language in languages {
+            try L10n.using(try catalog(language)) {
+                let locale = Locale(identifier: language)
+                let archive = String(L10n.tr("Archive").lowercased(with: locale).prefix(5))
+                let removePin = L10n.tr("Remove Pin").lowercased(with: locale)
+                #expect(removePin.contains(archive), "\(language): \(removePin) doesn't say \(archive)")
+            }
+        }
+    }
+
     /// The iPhone's share guide draws the share sheet's Apps list, which holds the iPhone's own apps. It shared its key
     /// with the Mac's list of installed sites, « Applications web » in French.
     @Test(.bug("https://github.com/crabrowser/cra/discussions/240"))

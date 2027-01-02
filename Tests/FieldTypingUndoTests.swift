@@ -17,6 +17,7 @@ enum FieldTypingUndoTests {
         deletingIsAStepOfItsOwn()
         textTheBarPutInIsNotUndone()
         undoAfterTheBarIsGoneDoesNothing()
+        settlingCompletionUpdatesRedoAndStartsNewStep()
         print("Command bar typing undo: \(checks) checks passed")
     }
 
@@ -87,6 +88,24 @@ enum FieldTypingUndoTests {
     }
 
     @MainActor
+    private static func settlingCompletionUpdatesRedoAndStartsNewStep() {
+        let bar = Bar()
+        bar.type("git")
+        check(bar.field.stringValue == "github.com", "setup: completed to github.com (\(bar.field.stringValue))")
+        bar.settleCompletion()
+        bar.undo()
+        check(bar.field.stringValue == "", "⌘Z after settling completion clears typing (\"\(bar.field.stringValue)\")")
+        bar.redo()
+        check(bar.field.stringValue == "github.com", "⇧⌘Z after settling completion restores full completion (\"\(bar.field.stringValue)\")")
+
+        bar.type("/a")
+        bar.undo()
+        check(bar.field.stringValue == "github.com", "⌘Z after typing past settled completion restores completion (\"\(bar.field.stringValue)\")")
+        bar.undo()
+        check(bar.field.stringValue == "", "second ⌘Z clears back to empty (\"\(bar.field.stringValue)\")")
+    }
+
+    @MainActor
     private final class Bar: NSObject, NSTextFieldDelegate {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 60), styleMask: [.borderless], backing: .buffered, defer: false)
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 600, height: 30))
@@ -133,6 +152,14 @@ enum FieldTypingUndoTests {
             undoer.reset(text: text)
             write(text)
             typed = text
+        }
+
+        func settleCompletion() {
+            let text = field.stringValue
+            undoer.settled(to: text)
+            typed = text
+            editor.selectedRange = NSRange(location: (text as NSString).length, length: 0)
+            endOfEvent()
         }
 
         func controlTextDidChange(_ obj: Notification) {

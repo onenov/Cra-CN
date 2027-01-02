@@ -97,6 +97,7 @@ struct LiveFolderPluginProcessTests {
         try LiveFolderProviderTests.run(executable: executable)
         try processIsolation(executable: executable)
         try persistentWorker(executable: executable)
+        try slowStart(executable: executable)
         try sandboxed(executable: executable)
         print("Plugin transport, permissions, timeout, bundled provider checks passed")
     }
@@ -411,6 +412,43 @@ struct LiveFolderPluginProcessTests {
         }
     }
 
+    /// The first start of the helper after an update takes longer than a script may (up to 0.34 s on a quiet Mac, over 2 s
+    /// on a busy one). That time isn't the script's, or the first Quick Action becomes a web search of what was typed.
+    // promise: #2181
+    private static func slowStart(executable: URL) throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let host = directory.appendingPathComponent("host")
+        try FileManager.default.createSymbolicLink(at: directory.appendingPathComponent("host.real"), withDestinationURL: executable)
+        func starts(after seconds: Double, then command: String = "exec \"$0.real\" \"$@\"") throws {
+            LiveFolderPluginProcess.shutdownWorkers()
+            try "#!/bin/sh\nsleep \(seconds)\n\(command)\n".write(to: host, atomically: true, encoding: .utf8)
+            try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: host.path)
+        }
+        defer { LiveFolderPluginProcess.shutdownWorkers() }
+        let actions = QuickActions(scripts: ["qa": "return 'https://example.test/';", "loop": "while (true) {}"])
+        let answer = actions.invocation(for: "qa", currentURL: nil)!, loop = actions.invocation(for: "loop", currentURL: nil)!
+
+        // The limit here is under the start's 0.6 s, as the app's 0.25 s is.
+        try starts(after: 0.6)
+        precondition(answer.resolve(executable: host, timeout: 0.5) == "https://example.test/", "a slow start is not the script's time")
+
+        // The script's own limit still holds after a slow start.
+        try starts(after: 0.6)
+        var began = Date()
+        precondition(loop.resolve(executable: host, timeout: 0.2) == nil)
+        precondition(Date().timeIntervalSince(began) >= 0.8, "the script got its whole time")
+
+        // A helper that never gets ready, or ends first, still leaves the query as it was.
+        try starts(after: 0, then: "exec sleep 60")
+        began = Date()
+        precondition(answer.resolve(executable: host, timeout: 0.2, starting: 0.5) == nil)
+        precondition(Date().timeIntervalSince(began) < 30, "a helper that never starts is given up")
+        try starts(after: 0, then: "exit 1")
+        precondition(answer.resolve(executable: host, timeout: 0.2) == nil)
+    }
+
     private static func persistentWorker(executable: URL) throws {
         defer { LiveFolderPluginProcess.shutdownWorkers() }
         let origin = try LiveFolderSessionOrigin("https://example.test")
@@ -433,11 +471,13 @@ struct LiveFolderPluginProcessTests {
                 "method": "run", "input": [:]])
             try input.fileHandleForWriting.write(contentsOf: invocation + Data([10]))
             var line = Data()
-            while !line.contains(10) {
+            // "ready", then the answer.
+            while line.filter({ $0 == 10 }).count < 2 {
                 let chunk = output.fileHandleForReading.availableData
                 precondition(!chunk.isEmpty, "worker rejected session access")
                 line += chunk
             }
+            precondition(String(decoding: line.prefix { $0 != 10 }, as: UTF8.self) == #"{"type":"ready"}"#, "the worker says when it is ready")
             precondition(String(decoding: line, as: UTF8.self).contains("Quick Actions cannot fetch"), "workers never forward session requests")
             precondition(sandbox_check(worker.processIdentifier, nil, 0) != 0, "persistent worker is sandboxed")
             for operation in ["file-read-data", "file-read-metadata", "file-write-data", "network-outbound", "network-inbound",

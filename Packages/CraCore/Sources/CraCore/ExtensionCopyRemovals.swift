@@ -46,7 +46,7 @@ public struct ExtensionCopyRemovals: Sendable {
         }?.key
     }
 
-    private static func normalized(_ path: String) -> String {
+    static func normalized(_ path: String) -> String {
         var p = URL(fileURLWithPath: path).standardizedFileURL.resolvingSymlinksInPath().path
         while p.count > 1 && p.hasSuffix("/") { p.removeLast() }
         return p

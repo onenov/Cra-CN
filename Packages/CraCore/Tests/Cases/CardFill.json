@@ -1,0 +1,22 @@
+{"format": 1, "source": "CardFill.swift", "functions": [
+{"id": "CardFill.cornerRadius(edgeToEdge:roundedCorners:fullScreen:sidebarShown:radius:)", "takes": [["edgeToEdge", "Bool"], ["roundedCorners", "Bool"], ["fullScreen", "Bool"], ["sidebarShown", "Bool"], ["radius", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"edgeToEdge":false,"fullScreen":true,"radius":-1,"roundedCorners":true,"sidebarShown":true}, "out": -1},
+  {"name": "edge 2", "in": {"edgeToEdge":true,"fullScreen":false,"radius":6,"roundedCorners":true,"sidebarShown":true}, "out": 6},
+  {"name": "edge 3", "in": {"edgeToEdge":false,"fullScreen":true,"radius":-1,"roundedCorners":false,"sidebarShown":false}, "out": 0},
+  {"name": "edge 4", "in": {"edgeToEdge":true,"fullScreen":true,"radius":1234.5,"roundedCorners":false,"sidebarShown":true}, "out": 0},
+  {"name": "edge 5", "in": {"edgeToEdge":true,"fullScreen":true,"radius":800,"roundedCorners":true,"sidebarShown":false}, "out": 800},
+  {"name": "edge 6", "in": {"edgeToEdge":true,"fullScreen":false,"radius":5,"roundedCorners":true,"sidebarShown":false}, "out": 5},
+  {"name": "from the tests 1", "in": {"edgeToEdge":true,"fullScreen":true,"radius":6,"roundedCorners":false,"sidebarShown":true}, "out": 0},
+  {"name": "from the tests 2", "in": {"edgeToEdge":false,"fullScreen":false,"radius":6,"roundedCorners":true,"sidebarShown":true}, "out": 6}
+]},
+{"id": "CardFill.fillsWindow(edgeToEdge:fullScreen:sidebarShown:)", "takes": [["edgeToEdge", "Bool"], ["fullScreen", "Bool"], ["sidebarShown", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"edgeToEdge":false,"fullScreen":false,"sidebarShown":false}, "out": false},
+  {"name": "edge 2", "in": {"edgeToEdge":false,"fullScreen":true,"sidebarShown":false}, "out": true},
+  {"name": "edge 3", "in": {"edgeToEdge":false,"fullScreen":false,"sidebarShown":true}, "out": false},
+  {"name": "edge 4", "in": {"edgeToEdge":false,"fullScreen":true,"sidebarShown":true}, "out": false},
+  {"name": "edge 5", "in": {"edgeToEdge":true,"fullScreen":false,"sidebarShown":false}, "out": true},
+  {"name": "edge 6", "in": {"edgeToEdge":true,"fullScreen":false,"sidebarShown":true}, "out": true},
+  {"name": "edge 7", "in": {"edgeToEdge":true,"fullScreen":true,"sidebarShown":false}, "out": true},
+  {"name": "edge 8", "in": {"edgeToEdge":true,"fullScreen":true,"sidebarShown":true}, "out": true}
+]}
+]}

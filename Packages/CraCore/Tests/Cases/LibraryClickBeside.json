@@ -1,0 +1,18 @@
+{"format": 1, "source": "LibraryClickBeside.swift", "functions": [
+{"id": "LibraryClickBeside.leaves(setting:libraryOpen:button:control:place:sheetOrMenuOpen:commandBarOpen:broughtCraForward:)", "takes": [["setting", "Bool"], ["libraryOpen", "Bool"], ["button", "LibraryClickBeside.Button"], ["control", "Bool"], ["place", "LibraryClickBeside.Place"], ["sheetOrMenuOpen", "Bool"], ["commandBarOpen", "Bool"], ["broughtCraForward", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"broughtCraForward":false,"button":"right","commandBarOpen":false,"control":true,"libraryOpen":false,"place":"library","setting":false,"sheetOrMenuOpen":true}, "out": false},
+  {"name": "edge 2", "in": {"broughtCraForward":false,"button":"left","commandBarOpen":true,"control":true,"libraryOpen":true,"place":"page","setting":true,"sheetOrMenuOpen":true}, "out": false},
+  {"name": "edge 3", "in": {"broughtCraForward":true,"button":"left","commandBarOpen":false,"control":false,"libraryOpen":true,"place":"page","setting":true,"sheetOrMenuOpen":true}, "out": false},
+  {"name": "edge 4", "in": {"broughtCraForward":true,"button":"other","commandBarOpen":true,"control":true,"libraryOpen":false,"place":"page","setting":false,"sheetOrMenuOpen":true}, "out": false},
+  {"name": "edge 5", "in": {"broughtCraForward":true,"button":"left","commandBarOpen":true,"control":false,"libraryOpen":true,"place":"page","setting":true,"sheetOrMenuOpen":false}, "out": false},
+  {"name": "edge 6", "in": {"broughtCraForward":false,"button":"left","commandBarOpen":false,"control":false,"libraryOpen":true,"place":"page","setting":true,"sheetOrMenuOpen":false}, "out": true},
+  {"name": "edge 7", "in": {"broughtCraForward":false,"button":"other","commandBarOpen":false,"control":false,"libraryOpen":true,"place":"elsewhere","setting":false,"sheetOrMenuOpen":true}, "out": false},
+  {"name": "from the tests 1", "in": {"broughtCraForward":true,"button":"left","commandBarOpen":false,"control":false,"libraryOpen":true,"place":"page","setting":true,"sheetOrMenuOpen":false}, "out": false},
+  {"name": "from the tests 2", "in": {"broughtCraForward":false,"button":"left","commandBarOpen":false,"control":false,"libraryOpen":false,"place":"page","setting":true,"sheetOrMenuOpen":false}, "out": false},
+  {"name": "from the tests 3", "in": {"broughtCraForward":false,"button":"left","commandBarOpen":false,"control":false,"libraryOpen":true,"place":"page","setting":false,"sheetOrMenuOpen":false}, "out": false},
+  {"name": "from the tests 4", "in": {"broughtCraForward":false,"button":"other","commandBarOpen":false,"control":false,"libraryOpen":true,"place":"page","setting":true,"sheetOrMenuOpen":false}, "out": false},
+  {"name": "from the tests 5", "in": {"broughtCraForward":false,"button":"right","commandBarOpen":false,"control":false,"libraryOpen":true,"place":"page","setting":true,"sheetOrMenuOpen":false}, "out": false},
+  {"name": "from the tests 6", "in": {"broughtCraForward":false,"button":"left","commandBarOpen":false,"control":false,"libraryOpen":true,"place":"library","setting":true,"sheetOrMenuOpen":false}, "out": false},
+  {"name": "from the tests 7", "in": {"broughtCraForward":false,"button":"left","commandBarOpen":false,"control":false,"libraryOpen":true,"place":"elsewhere","setting":true,"sheetOrMenuOpen":false}, "out": false}
+]}
+]}

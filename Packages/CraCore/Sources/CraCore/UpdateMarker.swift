@@ -23,4 +23,11 @@ public enum UpdateMarker {
         guard let noted, !noted.isEmpty else { return false }
         return noted == running
     }
+
+    /// Whether the build the note names is still to take this one's place: Cra was opened again before the update that
+    /// was waiting for it to quit had installed (#3313). An older one than this is never coming.
+    public static func isStillComing(noted: String?, running: String?) -> Bool {
+        guard let noted, !noted.isEmpty, let running, !running.isEmpty else { return false }
+        return running.compare(noted, options: .numeric) == .orderedAscending
+    }
 }

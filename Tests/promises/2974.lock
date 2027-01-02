@@ -1,1 +1,4 @@
+#2974  Packages/CraCore/Tests/CraCoreTests/TidyTabsTests.swift::theModelSortsByTitlesWithoutTheSitesWords  ad18b09c7786
+#2974  Packages/CraCore/Tests/CraCoreTests/TidyTitlesTests.swift::aTabShowsItsTidiedTitleOrItsOwnName  e47b041fb7a8
 #2974  Tests/StoreTests.swift::tidyTabs  ed7b1b56bbba
+#2974  Tests/TidyTabsServiceTests.swift::theModelReadsTheTitlesTheSidebarShows  73a88886fd8f

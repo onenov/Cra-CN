@@ -1,0 +1,5 @@
+{"format": 1, "source": "DateComparison.swift", "functions": [
+{"id": "DateComparison.foundationOperatorSymbols", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["$s10Foundation4DateV2geoiySbAC_ACtFZ","$s10Foundation4DateV2leoiySbAC_ACtFZ"]}
+]}
+]}

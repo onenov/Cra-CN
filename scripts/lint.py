@@ -15,6 +15,9 @@ gains a finding fails, one that loses one is reported so the baseline can come d
       injectable clock (Scheduler), or no test can reach them. UI animation timers are exempt.
   wall-clock-in-decision
       Date() in a file whose decisions run on the clock (store, tab sleep, live folders).
+  log-full-address
+      A CraLog.note that writes a page's or a link's address whole. cra.log is made to be sent, so it names a site by its
+      host (CraLog.host), or "(incognito)". The cra://debug readouts (AppDelegate+DebugURL*) only run in a test.
   wait-until-exit
       Process.waitUntilExit() in the app or CraCore: it looks for the child's end on a run-loop timer and returned about
       70 ms after it, every call, which a live folder's plugin paid on each refresh (7 Dec 2026). Use CraCore's
@@ -122,6 +125,9 @@ gains a finding fails, one that loses one is reported so the baseline can come d
       macOS' Reduce motion read straight from NSWorkspace or SwiftUI's accessibilityReduceMotion instead of
       ReduceMotion.isOn. Those miss cra://debug?reduceMotion and CRA_TEST_REDUCE, so no scenario can see what the view
       does with the switch on or off (GitHub's virtual Mac has it on).
+  swiftui-animation-direct
+      `withAnimation` or `.animation(_:value:)`: withMotion and .motion(_:value:) (UI/Design/Motion.swift) do the same and
+      tell MotionLog, so a recorded scenario notices when its time or curve changes.
   wait-before-readout
       A scenario's fixed `wait` right before one of READOUTS and its expect-log. It is too short on a busy Mac, which
       reads the state before it settled, and too long on any other: 223 minutes of waits in a full run, 22 Dec 2026. Write
@@ -185,6 +191,7 @@ DESIGN_RAW = {
                                  + r"|withAlphaComponent\(\s*" + _NUM + r"|\b(?:NS)?Color\(white:\s*" + _NUM + r",\s*(?:alpha|opacity):\s*" + _NUM + r")"),
 }
 CIRCULAR_SHAPE = re.compile(r"\bNSBezierPath\(roundedRect:|\bCGPath\(roundedRect:|\bCGMutablePath\(\)\.addRoundedRect|\.addRoundedRect\(in:")
+SWIFTUI_ANIMATION = re.compile(r"\bwithAnimation\b|\.animation\((?![\"]|paused|forKey|minimumInterval)")
 REDUCE_MOTION_DIRECT = re.compile(r"accessibilityDisplayShouldReduceMotion|\\\.accessibilityReduceMotion\b")
 FOOTNOTE_COLOUR = re.compile(r"\bSettingsFootnote\(.*\)\.foreground(?:Style|Color)\(")
 LAYER_RADIUS = re.compile(r"\b(\w+(?:\.layer)?\??)\.cornerRadius\s*=\s*([^\n;]+)")
@@ -198,6 +205,8 @@ def design_findings(rel, line, text=""):
     rules = [rule for rule, pattern in DESIGN_RAW.items() if pattern.search(line)]
     if rel != "UI/ReduceMotion.swift" and REDUCE_MOTION_DIRECT.search(line):
         rules.append("reduce-motion-direct-read")
+    if rel != "UI/Design/Motion.swift" and SWIFTUI_ANIMATION.search(line):
+        rules.append("swiftui-animation-direct")
     if FOOTNOTE_COLOUR.search(line):
         rules.append("settings-footnote-colour")
     if CIRCULAR_SHAPE.search(line):
@@ -309,6 +318,14 @@ def waits_before_readouts(lines):
 def waits_until_exit(line):
     """Process.waitUntilExit() called on this line, outside a comment (wait-until-exit)."""
     return ".waitUntilExit()" in code(line)
+
+
+LOGGED_ADDRESS = re.compile(r"""\\\((?:[\w?!]+\.)*(?:url|currentURL|savedURL|address|link|scope|href)(?:\s*\?\?\s*"[^"]*")?\)|\["(?:url|scope|startURL)"\] as\? String \?\?""")
+
+
+def logs_full_address(raw):
+    """A CraLog.note on this line that puts an address in the log as it is (log-full-address)."""
+    return "CraLog.note(" in raw and not raw.lstrip().startswith("//") and bool(LOGGED_ADDRESS.search(raw))
 
 
 NOESCAPE_BLOCK = re.compile(r"@convention\(c\).*?(?<!@escaping )@convention\(block\)")
@@ -550,6 +567,8 @@ def findings():
         text = "".join(lines)
         for i, raw in enumerate(lines, 1):
             line = code(raw)
+            if "DebugURL" not in rel and logs_full_address(raw):
+                hit("log-full-address", rel, i)
             for rule in design_findings(rel, line, text):
                 hit(rule, rel, i)
             m = FUNC_START.match(line)

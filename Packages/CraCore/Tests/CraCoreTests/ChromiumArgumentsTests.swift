@@ -21,6 +21,27 @@ struct ChromiumArgumentsTests {
         #expect(result.kept == given && result.leftOut.isEmpty)
     }
 
+    /// The flags page's Relaunch starts Cra with every switch the last one ran with. The test key among them had Chromium
+    /// open a profile that has moved to Cra's Keychain key with the wrong one, and it deletes each cookie it can't read.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3313"))
+    func theEverydayProfileNeverOpensWithTheTestKey() {
+        let given = ["/Cra", "--lang=da", "--use-mock-keychain", "--restart"]
+        let result = ChromiumArguments.forChromium(given, everydayProfile: true)
+        #expect(result.kept == ["/Cra", "--lang=da", "--restart"])
+        #expect(result.leftOut == ["--use-mock-keychain"])
+        #expect(ChromiumArguments.forChromium(given, everydayProfile: false).kept == given)
+        // Cra keeps to the test key too where the switch reaches Chromium, and only there.
+        #expect(ChromiumArguments.asksForControl(given))
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3313"))
+    func chromiumsOwnRestartIsTold() {
+        #expect(ChromiumArguments.restartedByChromium(["/Cra", "--lang=da", "--restart"]))
+        for given in [["/Cra"], [], ["--restart"], ["/Cra", "--restart-later"], ["/Cra", "restart"], ["/Cra", "--", "--restart"]] {
+            #expect(!ChromiumArguments.restartedByChromium(given), "\(given)")
+        }
+    }
+
     /// What isn't a switch to Chromium stays: another switch, a page's address, everything after "--".
     @Test(.bug("https://github.com/crabrowser/cra/issues/2658"))
     func everythingElseStays() {

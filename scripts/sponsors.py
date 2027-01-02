@@ -16,8 +16,8 @@ one-time), and a custom amount gets the highest tier at or below it, as GitHub d
     raise their monthly amount: only releases from the day of the raise on count as
     thanking them for it.
   - "logo": companies whose logo belongs on crabrowser.app/support.
-  - "readme" / "home page": company tiers from $250 a month whose logo also belongs in the
-    GitHub README / on the crabrowser.app home page while they sponsor.
+  - "readme" / "home page": company tiers whose logo also belongs in the GitHub README
+    (from $500 a month) / on the crabrowser.app home page (from $1,000) while they sponsor.
   - "welcome": public company sponsors who joined (or moved up) since the tag and get a
     welcome post from @crabrowser.
 

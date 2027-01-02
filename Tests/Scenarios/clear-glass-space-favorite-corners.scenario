@@ -1,0 +1,24 @@
+# promise: #3126
+# Glass style ▸ Clear: a favorite that opens by itself on the first switch to a space is as round as its tile (brady-sewall,
+# #3126). Cra is quit on Home with nothing open; after the relaunch Acme, on a profile of its own, opens the favorite it had,
+# whose glass went in before the tile had a size and kept a corner of 0 (fixed in PR #3125).
+env CRA_TEST_REDUCE=off
+budget rss=900 stalls50=40
+budget perfcpu=0.2   # the relaunched Cra's recorder, a few seconds old: mostly its start
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"showToolbar":false,"liquidGlassSidebarControls":true,"glassStyle":"clear"}
+seed sidebar.json {"version":1,"spaceOrder":["A0000000-0000-0000-0000-000000000001","A0000000-0000-0000-0000-000000000002"],"spaces":[{"id":"A0000000-0000-0000-0000-000000000001","title":"Home","emoji":"🏠","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]},"favoritesContainerID":"C0000000-0000-0000-0000-000000000011","pinnedContainerID":"C0000000-0000-0000-0000-000000000012","todayContainerID":"C0000000-0000-0000-0000-000000000013","createdAt":"2026-11-06T08:00:00Z"},{"id":"A0000000-0000-0000-0000-000000000002","title":"Acme","emoji":"💼","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]},"favoritesContainerID":"C0000000-0000-0000-0000-000000000021","pinnedContainerID":"C0000000-0000-0000-0000-000000000022","todayContainerID":"C0000000-0000-0000-0000-000000000023","createdAt":"2026-11-06T08:00:00Z","profileID":"B0000000-0000-0000-0000-000000000001"}],"profiles":[{"id":"B0000000-0000-0000-0000-000000000001","name":"Acme"}],"items":[{"id":"C0000000-0000-0000-0000-000000000011","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000012","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000021","children":["B1000000-0000-0000-0000-000000000001","B1000000-0000-0000-0000-000000000002"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000002"}}}}},{"id":"C0000000-0000-0000-0000-000000000022","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000002"}}}}},{"id":"C0000000-0000-0000-0000-000000000023","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000002"}}}}},{"id":"B1000000-0000-0000-0000-000000000001","parentID":"C0000000-0000-0000-0000-000000000021","children":[],"isUnread":false,"createdAt":"2026-12-05T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=one","savedTitle":"One"}}}},{"id":"B1000000-0000-0000-0000-000000000002","parentID":"C0000000-0000-0000-0000-000000000021","children":[],"isUnread":false,"createdAt":"2026-12-05T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=two","savedTitle":"Two"}}}}]}
+pace 0.5
+wait 2
+cra://action/space2
+wait 1
+cra://debug?selectTab=n=one
+until-log cra://debug?selectedTab=before selected tab before: \S+n=one$
+cra://action/space1
+until-log cra://debug?selectedTab=home selected tab home: none$
+relaunch
+until-log cra://debug?selectedTab=relaunched selected tab relaunched: none$
+cra://action/space2
+until-log cra://debug?selectedTab=acme selected tab acme: \S+n=one$
+cra://debug?favoriteLayers=opened
+expect-log Cra favorite layers opened: tile1 [0-9]+x[0-9]+ ok, tile2 [0-9]+x[0-9]+ ok$
+reject-log fault:

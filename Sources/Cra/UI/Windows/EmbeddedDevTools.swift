@@ -63,14 +63,30 @@ enum EmbeddedDevTools {
     }
 
     /// Out of the card it was in: the frontend's views back in their window (to undock, or for a tab no card shows).
-    static func restore(_ w: NSWindow) {
-        guard let holder = holders.object(forKey: w), let cv = w.contentView else { return }
+    /// Returns whether they were out of it: false for DevTools undocked before.
+    @discardableResult
+    static func restore(_ w: NSWindow) -> Bool {
+        guard let holder = holders.object(forKey: w), let cv = w.contentView else { return false }
+        let wasDocked = !holder.subviews.isEmpty
         removeHandle(beside: holder)
         holder.removeFromSuperview()
         for v in holder.subviews {
             cv.addSubview(v)
             v.frame = cv.bounds
             v.autoresizingMask = [.width, .height]
+        }
+        return wasDocked
+    }
+
+    /// The restored window on screen as one of its own. Undocked just now it takes the keys, every time: undocked, docked
+    /// and undocked again it came up without them, and ⌘W closed the tab instead. Back after a tab switch it doesn't.
+    static func showUndocked(_ w: NSWindow, wasDocked: Bool, over window: NSWindow, pageURL: String?) {
+        let titled = w.styleMask.contains(.titled)
+        if !titled { DevToolsWindowChrome.undock(w, over: window, pageURL: pageURL) }
+        if wasDocked || !titled {
+            w.makeKeyAndOrderFront(nil)
+        } else if !w.isVisible {
+            w.orderFront(nil)
         }
     }
 

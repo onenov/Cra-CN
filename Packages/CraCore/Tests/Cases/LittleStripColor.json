@@ -1,0 +1,27 @@
+{"format": 1, "source": "LittleStripColor.swift", "functions": [
+{"id": "LittleStripColor.background(_:)", "takes": [["self", "LittleStripColor"], ["hex", "String"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"hex":"","self":{"hex":""}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"hex":"#D32F2F","self":{"hex":""}}, "out": {"self":{"changed":{"hex":"#D32F2F"}}}},
+  {"name": "from the tests 3", "in": {"hex":"#FFFFFF","self":{"hex":"#1A73E8"}}, "out": {"self":{"changed":{"hex":"#FFFFFF"}}}},
+  {"name": "edge 1", "in": {"hex":"#1A73E8","self":{"hex":"#D32F2F"}}, "out": {"self":{"changed":{"hex":"#1A73E8"}}}},
+  {"name": "edge 2", "in": {"hex":" #1A73E8 ","self":{"hex":"#1A73E8"}}, "out": {"self":{"changed":{"hex":" #1A73E8 "}}}},
+  {"name": "edge 3", "in": {"hex":"#1a73e8","self":{"hex":"#1A73E8"}}, "out": {"self":{"changed":{"hex":"#1a73e8"}}}}
+]},
+{"id": "LittleStripColor.committed()", "takes": [["self", "LittleStripColor"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"hex":""}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "LittleStripColor.isRead", "takes": [["self", "LittleStripColor"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"hex":"#FFFFFF"}}, "out": false}
+]},
+{"id": "LittleStripColor.page", "takes": [["self", "LittleStripColor"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{"hex":""}}, "out": 0}
+]},
+{"id": "LittleStripColor.sampled(_:page:)", "takes": [["self", "LittleStripColor"], ["hex", "String"], ["page", "Int?"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"hex":"#1A73E8","page":2,"self":{"hex":""}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"hex":"#1A73E8","page":null,"self":{"hex":""}}, "out": {"self":{"changed":{"hex":"#1A73E8"}}}},
+  {"name": "edge 1", "in": {"hex":"||ads.example.com^","page":null,"self":{"hex":"||ads.example.com^"}}, "out": {"self":{"changed":{"hex":"||ads.example.com^"}}}},
+  {"name": "edge 2", "in": {"hex":"#D32F2F","page":null,"self":{"hex":"https://github.com/crabrowser/cra/issues/1366"}}, "out": {"self":{"changed":{"hex":"#D32F2F"}}}},
+  {"name": "edge 3", "in": {"hex":"#1A73E8.null","page":null,"self":{"hex":"  "}}, "out": {"self":{"changed":{"hex":"#1A73E8.null"}}}},
+  {"name": "edge 4", "in": {"hex":"chrome://settings","page":0,"self":{}}, "out": {"self":{"changed":{"hex":"chrome://settings"}}}}
+]}
+]}

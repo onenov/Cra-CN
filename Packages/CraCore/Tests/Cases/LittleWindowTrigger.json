@@ -1,0 +1,13 @@
+{"format": 1, "source": "LittleWindowTrigger.swift", "functions": [
+{"id": "LittleWindowTrigger.opens(_:clickModifiers:clickAge:enabled:)", "takes": [["url", "String"], ["clickModifiers", "UInt"], ["clickAge", "Double"], ["enabled", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"clickAge":0.05,"clickModifiers":1572864,"enabled":true,"url":""}, "out": false},
+  {"name": "from the tests 2", "in": {"clickAge":0.05,"clickModifiers":1572864,"enabled":true,"url":"cra://settings"}, "out": false},
+  {"name": "from the tests 3", "in": {"clickAge":2,"clickModifiers":1572864,"enabled":true,"url":"https://example.com/a"}, "out": true},
+  {"name": "from the tests 4", "in": {"clickAge":0.05,"clickModifiers":0,"enabled":true,"url":"https://example.com/a"}, "out": false},
+  {"name": "from the tests 5", "in": {"clickAge":-1,"clickModifiers":1572864,"enabled":true,"url":"https://example.com/a"}, "out": false},
+  {"name": "from the tests 6", "in": {"clickAge":0.05,"clickModifiers":1572864,"enabled":true,"url":"https://example.com/a"}, "out": true},
+  {"name": "from the tests 7", "in": {"clickAge":2.01,"clickModifiers":1572864,"enabled":true,"url":"https://example.com/a"}, "out": false},
+  {"name": "from the tests 8", "in": {"clickAge":0.05,"clickModifiers":1572864,"enabled":false,"url":"https://example.com/a"}, "out": false},
+  {"name": "from the tests 9", "in": {"clickAge":0,"clickModifiers":1572864,"enabled":true,"url":"http://127.0.0.1:8765/lab.html"}, "out": true}
+]}
+]}

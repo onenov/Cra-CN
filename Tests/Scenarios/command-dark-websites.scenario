@@ -1,0 +1,28 @@
+# View ▸ Appearance ▸ Dark Websites and Dark Website for This Site, by their commands: the first draws every light page
+# dark and back, the second only the site shown, with Dark Websites off, and takes it back.
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "websiteAppearance": "dark"}
+cra://open?url=${ORIGIN}/dark-websites-light.html
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 2
+cra://debug?pagePixel=before&x=20&y=20
+expect-log Cra page pixel before: 255/255/255$
+cra://action/toggleDarkWebsites
+wait 2
+cra://debug?darkWebsites=state
+expect-log dark websites setting: on pref=true$
+cra://debug?pagePixel=all-on&x=20&y=20
+expect-log Cra page pixel all-on: [0-4]?[0-9]/[0-4]?[0-9]/[0-4]?[0-9]$
+cra://action/toggleDarkWebsites
+wait 2
+cra://debug?pagePixel=all-off&x=20&y=20
+expect-log Cra page pixel all-off: 255/255/255$
+cra://action/toggleDarkWebsiteForSite
+wait 2
+cra://debug?pagePixel=site-on&x=20&y=20
+expect-log Cra page pixel site-on: [0-4]?[0-9]/[0-4]?[0-9]/[0-4]?[0-9]$
+cra://action/toggleDarkWebsiteForSite
+wait 2
+cra://debug?pagePixel=site-off&x=20&y=20
+expect-log Cra page pixel site-off: 255/255/255$
+reject-log fault:

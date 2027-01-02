@@ -1,0 +1,8 @@
+{"format": 1, "source": "SidebarHover.swift", "functions": [
+{"id": "SidebarHover.controlsShown(pointerInSidebar:floating:)", "takes": [["pointerInSidebar", "Bool"], ["floating", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"floating":false,"pointerInSidebar":false}, "out": false},
+  {"name": "edge 2", "in": {"floating":true,"pointerInSidebar":false}, "out": true},
+  {"name": "edge 3", "in": {"floating":false,"pointerInSidebar":true}, "out": true},
+  {"name": "edge 4", "in": {"floating":true,"pointerInSidebar":true}, "out": true}
+]}
+]}

@@ -1,0 +1,24 @@
+# promise: #3240
+# The dark bar's light line runs 0.1 pt on under the black one. The black one is the layer's own border, which eases into a
+# corner on a slightly different curve: lines that only touch left a sliver of the bar between them where the sides turn
+# into the corners (ikoshura, #3293). The light bar has one line.
+budget rss=900 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+cra://open?url=${PAGE}?n=line-joins
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://action/appearanceDark
+wait 1
+cra://debug?commandBarOpen=centred
+wait 0.5
+cra://debug?commandBarLineOverlap=dark
+expect-log command bar line overlap dark: 0\.1$
+cra://dismiss
+wait 1
+cra://action/appearanceLight
+wait 1
+cra://debug?commandBarOpen=centred
+wait 0.5
+cra://debug?commandBarLineOverlap=light
+expect-log command bar line overlap light: none$
+cra://dismiss
+reject-log fault:

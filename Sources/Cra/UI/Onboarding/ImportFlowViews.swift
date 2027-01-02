@@ -234,7 +234,7 @@ private struct SpacesStep: View {
                         if !plan.archive.isEmpty {
                             SelectableRow(c: c, checked: model.includeArchive, toggle: { model.includeArchive.toggle() }) {
                                 RowSymbol(name: "archivebox.fill", c: c)
-                                RowTitle(title: L10n.tr("Archived Tabs"), caption: L10n.tr("\(plan.archive.count) tabs"), c: c)
+                                RowTitle(title: L10n.tr("Archived Tabs"), caption: L10n.plural("%lld tabs", plan.archive.count, otherwise: L10n.tr("\(plan.archive.count) tabs")), c: c)
                             }
                         }
                         if !plan.settings.isEmpty {
@@ -402,11 +402,11 @@ private struct BrowserCard: View {
         .frame(width: ImportMetrics.card.width, height: ImportMetrics.card.height)
         .contentShape(shape)
         .onHover { hover = $0 }
-        .onTapGesture { withAnimation(.easeOut(duration: 0.18)) { model.select(source) } }
+        .onTapGesture { withMotion(.easeOut(duration: 0.18)) { model.select(source) } }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(available ? source.rawValue : L10n.tr("\(source.rawValue), \(source.isInstalled ? L10n.tr("Nothing to import") : L10n.tr("Not on this Mac"))"))
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
-        .accessibilityAction { withAnimation(.easeOut(duration: 0.18)) { model.select(source) } }
+        .accessibilityAction { withMotion(.easeOut(duration: 0.18)) { model.select(source) } }
     }
 }
 
@@ -466,10 +466,10 @@ struct SelectableRow<Content: View>: View {
         .overlay(shape.strokeBorder(c.rowBorder, lineWidth: 0.5))
         .contentShape(shape)
         .onHover { hover = $0; onHover($0) }
-        .onTapGesture { if !disabled { withAnimation(.easeOut(duration: 0.15)) { toggle() } } }
+        .onTapGesture { if !disabled { withMotion(.easeOut(duration: 0.15)) { toggle() } } }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(checked ? [.isButton, .isSelected] : .isButton)
-        .accessibilityAction { if !disabled { withAnimation(.easeOut(duration: 0.15)) { toggle() } } }
+        .accessibilityAction { if !disabled { withMotion(.easeOut(duration: 0.15)) { toggle() } } }
     }
 }
 
@@ -536,20 +536,20 @@ struct CategoryTile: View {
             Spacer(minLength: 4)
             Group {
                 switch category.state {
-                case .waiting: Circle().strokeBorder(c.radioRing, lineWidth: 1.5).frame(width: 18, height: 18)
-                case .working: ProgressView().controlSize(.small)
-                case .done: Image(systemName: "checkmark.circle.fill").font(.system(size: 18)).foregroundStyle(c.ink.opacity(0.9))
-                case .failed: Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 15)).foregroundStyle(.orange)
+                case .waiting: Circle().strokeBorder(c.radioRing, lineWidth: 1.5).frame(width: 18, height: 18).transition(.scale.combined(with: .opacity))
+                // Only faded: AppKit draws its spinner, and grown from nothing it was drawn across the whole window first.
+                case .working: ProgressView().controlSize(.small).transition(.opacity)
+                case .done: Image(systemName: "checkmark.circle.fill").font(.system(size: 18)).foregroundStyle(c.ink.opacity(0.9)).transition(.scale.combined(with: .opacity))
+                case .failed: Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 15)).foregroundStyle(.orange).transition(.scale.combined(with: .opacity))
                 }
             }
             .frame(width: 22, height: 22)
-            .transition(.scale.combined(with: .opacity))
         }
         .padding(.horizontal, 14)
         .frame(width: ImportMetrics.card.width, height: height)
         .background(shape.fill(hover && report != nil ? c.cardHover : .clear))
         .overlay(shape.strokeBorder(c.tileBorder, lineWidth: 1))
-        .animation(.easeOut(duration: 0.2), value: category.state)
+        .motion(.easeOut(duration: 0.2), value: category.state)
         .contentShape(shape)
         .onHover { hover = $0 }
         .onTapGesture { if report != nil { showsSkipped = true } }

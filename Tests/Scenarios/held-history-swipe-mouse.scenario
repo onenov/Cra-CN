@@ -1,0 +1,70 @@
+# promise: #3109
+# A swipe held with a Magic Mouse opens the tab's history as two fingers on a trackpad do. That mouse gives Chromium no
+# touches: its swipe goes to AppKit's own tracker, and Cra counted the hold from touches only, so however long it was held
+# nothing opened. The tracker is played by the debug hook (DebugHistorySwipe.mouse); a real mouse: docs/release-checklist.md.
+budget rss=900 stalls50=40
+pace 0.2
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "hapticFeedbackOnSpaceSwipe": false}
+cra://open?url=${PAGE}?n=one
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"location.href='${PAGE}?n=two'","userGesture":true}
+wait 1.5
+cra://debug?cdp=Runtime.evaluate&params={"expression":"location.href='${PAGE}?n=three'","userGesture":true}
+wait 1.5
+
+# Held: the list opens on the nearest page. The finger slides down a row, and lifting goes there.
+cra://debug?holdSwipe=mouseBack
+expect-log held swipe mouseBack: tracking$
+wait 1
+cra://debug?historyMenu=near
+expect-log history menu near: rows=2 .* selected=1$
+# The first event after the list opened stops AppKit's tracker; the next ones are the list's.
+cra://debug?holdSwipe=mouse0,4
+expect-log held swipe mouse0,4: stopped$
+cra://debug?holdSwipe=mouse0,30
+cra://debug?holdSwipe=mouse2,20
+wait 0.3
+cra://debug?historyMenu=far
+expect-log history menu far: rows=2 .* selected=0$
+cra://debug?holdSwipe=mouseLift
+wait 1
+cra://debug?historyMenu=gone
+expect-log history menu gone: closed$
+cra://debug?back=jump
+expect-log back jump: selected=\S+n=one back=0 today=1$
+
+# Forward, lifted without another move: the page highlighted as the list opened, and only that one.
+cra://debug?holdSwipe=mouseForward
+wait 1
+cra://debug?historyMenu=forward
+expect-log history menu forward: rows=2 .* selected=0$
+cra://debug?holdSwipe=mouseLift
+wait 1
+cra://debug?back=forward
+expect-log back forward: selected=\S+n=two back=1 today=1$
+
+# A quick swipe goes one page through Chromium, and its list never comes.
+cra://debug?holdSwipe=mouseForward
+cra://debug?holdSwipe=mouseLift
+expect-log held swipe mouseLift: tracked$
+wait 1
+cra://debug?historyMenu=short
+expect-log history menu short: closed$
+cra://debug?back=short
+expect-log back short: selected=\S+n=three back=1 today=1$
+
+# Pulled back to the side, the list goes and lifting opens nothing.
+cra://debug?holdSwipe=mouseBack
+wait 1
+cra://debug?historyMenu=held
+expect-log history menu held: rows=2 .* selected=1$
+cra://debug?holdSwipe=mouse0,0
+cra://debug?holdSwipe=mouse-60,0
+wait 0.3
+cra://debug?historyMenu=pulled
+expect-log history menu pulled: closed$
+cra://debug?holdSwipe=mouseLift
+wait 1
+cra://debug?back=stayed
+expect-log back stayed: selected=\S+n=three back=1 today=1$

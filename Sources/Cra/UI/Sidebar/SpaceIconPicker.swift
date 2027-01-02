@@ -290,7 +290,7 @@ private struct IconPickerTabBar: View {
                         if ReduceMotion.isOn {
                             tab = id
                         } else {
-                            withAnimation(.spring(response: 0.24, dampingFraction: 0.82)) { tab = id }
+                            withMotion(.spring(response: 0.24, dampingFraction: 0.82)) { tab = id }
                         }
                     }
                     .editorPointer(.link)
@@ -304,7 +304,7 @@ private struct IconPickerTabBar: View {
         .frame(height: 28)
         .background(Capsule().fill(ink.opacity(0.07)))
         .background(IconPickerTabsMarker(count: tabs.count, stage: stage) { tab = $0 })
-        .animation(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: hovered)
+        .motion(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: hovered)
     }
 }
 
@@ -372,7 +372,7 @@ private struct IconPickerRemoveButton: View {
                     .fill(ink.opacity(enabled ? (hot ? 0.14 : 0.07) : 0.04))
             )
             .contentShape(RoundedRectangle(cornerRadius: Design.Radius.dialogButton, style: .continuous))
-            .animation(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: hot)
+            .motion(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: hot)
             .onHover { hovered = $0 }
             .onTapGesture { if enabled { action() } }
             .editorPointer(enabled ? .link : nil)
@@ -466,7 +466,7 @@ private struct EmojiCategoryBar: View {
         }
         .padding(.horizontal, inset - 2)
         .padding(.vertical, 4)
-        .animation(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: hovered)
+        .motion(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: hovered)
     }
 
     private func categoryTitle(_ id: String) -> String {
@@ -578,6 +578,14 @@ final class IconPickerEscapeView: NSView {
         return "popover=\(size(content)) picker=\(size(open)) tabs=\(Int(across.minX.rounded()))-\(Int(across.maxX.rounded()))"
     }
 
+    /// `cra://debug?iconPickerArrow=`: how far its arrow's tip is from the nearest side of its popover, and how far across the
+    /// screen the popover starts (#3114).
+    static var arrowReadout: String {
+        guard let window = shownWindow, let place = NSPopover.lastArrowPlace else { return "closed" }
+        let near = min(place.anchor - place.body.lowerBound, place.body.upperBound - place.anchor)
+        return "corner=\(Int(near.rounded())) left=\(Int((place.body.lowerBound - (window.screen?.frame.minX ?? 0)).rounded()))"
+    }
+
     /// `cra://debug?iconPickerKeys=`: whether the open picker's search field has the keyboard, so letters land in it (#3049).
     static var searchHasKeys: Bool { ((shownWindow?.firstResponder as? NSTextView)?.isFieldEditor) == true }
 
@@ -639,7 +647,7 @@ struct IconPickerSearchField: View {
             RoundedRectangle(cornerRadius: 9, style: .continuous)
                 .strokeBorder(ink.opacity(active ? 0.26 : 0.07), lineWidth: 1)
         )
-        .animation(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: active)
+        .motion(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: active)
     }
 }
 
@@ -1015,7 +1023,7 @@ struct SpaceImageTab: View {
         .padding(.top, compact ? 12 : 14)
         .padding(.bottom, compact ? 12 : 14)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .animation(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: current != nil)
+        .motion(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: current != nil)
     }
 
     /// Closed / Open dock preview on the window's currently active theme.
@@ -1059,8 +1067,8 @@ struct SpaceImageTab: View {
         )
         .scaleEffect(targeted ? 1.015 : 1)
         .contentShape(RoundedRectangle(cornerRadius: Design.Radius.tile, style: .continuous))
-        .animation(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: stageHovered)
-        .animation(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: targeted)
+        .motion(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: stageHovered)
+        .motion(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: targeted)
         .onHover { stageHovered = $0 }
         .onTapGesture(perform: chooseImage)
         .onDrop(of: [.fileURL], isTargeted: $targeted, perform: handleDrop)
@@ -1108,7 +1116,7 @@ struct SpaceImageTab: View {
                 .overlay(Capsule().strokeBorder(Color.primary.opacity(buttonHovered ? 0.14 : 0.07), lineWidth: 0.5))
         )
         .contentShape(Capsule())
-        .animation(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: buttonHovered)
+        .motion(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: buttonHovered)
         .onHover { buttonHovered = $0 }
         .onTapGesture(perform: chooseImage)
         .editorPointer(.link)
@@ -1149,8 +1157,8 @@ struct SpaceImageTab: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .scaleEffect(targeted ? 1.015 : 1)
         .contentShape(RoundedRectangle(cornerRadius: Design.Radius.tile, style: .continuous))
-        .animation(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: stageHovered)
-        .animation(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: targeted)
+        .motion(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: stageHovered)
+        .motion(ReduceMotion.isOn ? nil : .easeOut(duration: Design.Motion.hover), value: targeted)
         .onHover { stageHovered = $0 }
         .onTapGesture(perform: chooseImage)
         .onDrop(of: [.fileURL], isTargeted: $targeted, perform: handleDrop)

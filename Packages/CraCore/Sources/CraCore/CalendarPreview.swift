@@ -130,10 +130,16 @@ public enum CalendarPreview {
         if let meet = item["hangoutLink"] as? String { return meet }
         if let points = (item["conferenceData"] as? [String: Any])?["entryPoints"] as? [[String: Any]],
            let video = points.first(where: { $0["entryPointType"] as? String == "video" })?["uri"] as? String { return video }
-        for text in [item["location"], item["description"]].compactMap({ $0 as? String }) {
-            if let url = meetingAddress(in: text) { return url }
-        }
-        return nil
+        if let location = item["location"] as? String, let url = meetingAddress(in: location) { return url }
+        guard let notes = item["description"] as? String else { return nil }
+        // An address or email in angle brackets alone is still plain text. Look for a link, break or closing tag.
+        let tag = #"<(?:a\s[^<>]*|br\s*/?|/[a-z][a-z0-9-]*\s*)>"#
+        guard notes.contains("<"), notes.range(of: tag, options: [.regularExpression, .caseInsensitive]) != nil
+        else { return meetingAddress(in: notes) }
+        // Keep the detector from including a closing tag in the address. Decode query separators once (#3291).
+        let text = notes.replacingOccurrences(of: #"[<>]"#, with: " ", options: .regularExpression)
+            .replacingOccurrences(of: #"&(?:amp|AMP|#0*38|#[xX]0*26);"#, with: "&", options: .regularExpression)
+        return meetingAddress(in: text)
     }
 
     private static let meetingHosts = ["meet.google.com", "zoom.us", "teams.microsoft.com", "teams.live.com", "whereby.com", "webex.com", "around.co"]
@@ -161,6 +167,16 @@ public enum CalendarPreview {
         return max(0, CGFloat(hour) * hourHeight - 13)
     }
 
+    /// How far down `day`'s timeline `date` is, in hour rows: by the clock, so an event stays at its label on the days the
+    /// clocks change, which last 23 or 25 hours under the same 24 rows (GitHub #3231). 0 before the day, 24 after it.
+    public static func rows(to date: Date, day: Date, calendar: Calendar = .current) -> CGFloat {
+        let start = calendar.startOfDay(for: day)
+        guard date > start else { return 0 }
+        guard let end = calendar.date(byAdding: .day, value: 1, to: start), date < end else { return 24 }
+        let clock = calendar.dateComponents([.hour, .minute, .second], from: date)
+        return CGFloat(clock.hour ?? 0) + CGFloat((clock.minute ?? 0) * 60 + (clock.second ?? 0)) / 3600
+    }
+
     /// A timed event on the day's timeline: points from the top of midnight, its width share and
     /// column (Arc's CalendarLayout: events that overlap share the row side by side).
     public struct Placement: Equatable, Sendable {
@@ -176,7 +192,7 @@ public enum CalendarPreview {
         guard let dayEnd = calendar.date(byAdding: .day, value: 1, to: dayStart) else { return [] }
         let timed = events.filter { !$0.allDay && $0.end > dayStart && $0.start < dayEnd }
             .sorted { ($0.start, $1.end) < ($1.start, $0.end) }
-        func y(_ d: Date) -> CGFloat { CGFloat(min(max(d, dayStart), dayEnd).timeIntervalSince(dayStart) / 3600) * hourHeight }
+        func y(_ d: Date) -> CGFloat { rows(to: d, day: day, calendar: calendar) * hourHeight }
 
         var out: [Placement] = []
         var group: [Placement] = []
@@ -249,18 +265,60 @@ public enum CalendarPreview {
         return calls.filter { calendar.isDate($0.start, inSameDayAs: now) }.min { $0.start < $1.start }
     }
 
-    /// Show Time to Next Meeting: the tile's countdown to the next timed event within the hour
-    /// ("12m", "Now" while it runs), nil when none is near.
+    /// Show Time to Next Meeting, as Arc wrote it under the tile's icon ("in 2m", then "6m ago" while the call runs: The
+    /// Verge's captures of Arc 1.47, 14 June 2024, #3093): the next timed event within the hour, nil when none is near.
+    /// Arc's captures show no call older than minutes: from an hour on it reads in hours.
     public static func timeToNext(in events: [Event], now: Date) -> String? {
         let timed = events.filter { !$0.runsAllDay && $0.end > now }
-        if timed.contains(where: { $0.start.isAtOrBefore(now) && $0.meetingURL != nil }) { return L10n.tr("Now") }
+        if let on = timed.filter({ $0.start.isAtOrBefore(now) && $0.meetingURL != nil }).max(by: { $0.start < $1.start }) {
+            let minutes = Int(now.timeIntervalSince(on.start) / 60)
+            if minutes < 1 { return L10n.tr("Now") }
+            return minutes < 60 ? L10n.tr("\(minutes)m ago") : L10n.tr("\(minutes / 60)h ago")
+        }
         guard let next = timed.filter({ $0.start > now }).min(by: { $0.start < $1.start }) else { return nil }
         let minutes = Int(ceil(next.start.timeIntervalSince(now) / 60))
-        return minutes <= 60 ? "\(minutes)m" : nil
+        return minutes <= 60 ? L10n.tr("in \(minutes)m") : nil
     }
 
-    /// Identifies an event for dismissal (title and start).
-    public static func key(_ e: Event) -> String { "\(e.title)|\(e.start.timeIntervalSince1970)" }
+    /// Where the countdown and the icon go on a favorite's tile. Arc's 47 pt tile (same captures) lifts the icon's middle
+    /// to 15.5 pt and centres the words 35.5 pt down, in a pill 15.5 pt tall. Nil on a tile too small for both, which
+    /// keeps the icon where it is and shows no countdown.
+    public struct TileCountdown: Equatable, Sendable {
+    /// The pill's fill: the sidebar's ink at this strength (measured on Arc's "in 2m").
+    public static let fill: CGFloat = 0.08
+        /// The icon's middle and the pill, from the tile's top.
+        public var iconMidY: CGFloat
+        public var pill: CGRect
+
+        public init?(tile: CGSize, icon: CGFloat, text: CGSize) {
+            let pillHeight = max(15.5, text.height + 3)
+            let width = min(text.width + 10, tile.width - 4)
+            // Icon, 4 pt, pill, with at least 2 pt over and under them.
+            guard text.width <= width, icon + 4 + pillHeight + 4 <= tile.height else { return nil }
+            // Arc leaves twice as much over the icon as under the words.
+            let top = (tile.height - (icon + 4 + pillHeight)) * 2 / 3
+            iconMidY = top + icon / 2
+            pill = CGRect(x: (tile.width - width) / 2, y: top + icon + 4, width: width, height: pillHeight)
+        }
+    }
+
+    /// The meeting's row under the favorites (Arc's LiveCalendarItemView): an emoji the title begins with takes the icon's
+    /// place and leaves the title, as Arc's "🎙️ Podcast recording" did; any other meeting gets a camera (nil).
+    public static func rowTitle(_ event: Event) -> (emoji: String?, title: String) {
+        let title = event.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let first = title.first, let scalar = first.unicodeScalars.first else { return (nil, title) }
+        // A pictograph often comes without its variation selector ("\u{1F399}"), and is drawn as an emoji all the same;
+        // a digit or © is one only with it.
+        let kind = scalar.properties
+        guard kind.isEmojiPresentation || (kind.isEmoji && (scalar.value >= 0x1F000 || first.unicodeScalars.count > 1))
+        else { return (nil, title) }
+        let rest = title.dropFirst().trimmingCharacters(in: .whitespaces)
+        return rest.isEmpty ? (nil, title) : (String(first), rest)
+    }
+
+    /// Identifies a call for dismissal: where it is held, and its start, as a repeated call keeps its address. Two calls can
+    /// share a title and start (#3290). Not the event's link: one call on two accounts' calendars has a link on each.
+    public static func key(_ e: Event) -> String { "\(e.meetingURL ?? e.title)|\(e.start.timeIntervalSince1970)" }
 
     /// "9:10 – 9:30" on the Mac's own 12- or 24-hour clock.
     public static func timeRange(_ e: Event, locale: Locale = L10n.dateLocale()) -> String {

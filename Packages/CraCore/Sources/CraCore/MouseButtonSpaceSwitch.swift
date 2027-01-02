@@ -2,7 +2,8 @@
 /// `SidebarView.otherMouseUp:` sends its spaces reducer `focusPreviousSpace` for button 3 (back)
 /// and `focusNextSpace` for button 4 (forward), the actions behind Spaces ▸ Previous/Next Space
 /// (docs/arc-reverse-engineering.md, "Mouse back and forward buttons"). Over a page the buttons
-/// stay Chromium's history back and forward.
+/// stay Chromium's history back and forward; WebKit has none, so its page view and the reader's go through the history
+/// themselves (`NSEvent.sideButtonStep`, #3122).
 ///
 /// An MX Master with Logi Options+ never emits those buttons. Options+ takes the HID report and,
 /// when Back is assigned the keystroke ⌥←, types it (and ⌥→ for Forward). That is not a mouse

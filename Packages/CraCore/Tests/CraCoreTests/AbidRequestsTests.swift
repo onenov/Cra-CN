@@ -66,6 +66,15 @@ struct DarkWebsitesKeptLightTests {
 
 /// The theme editor's hex field (#1454, Discussion #1308).
 struct SpaceThemeHexTests {
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3284"))
+    func fullWidthHexGivesThePadTheSameColours() {
+        let key = ["#F1E58A", "#FBC67D"]
+        #expect(SpaceThemeHex.entered("ＦＦ３３５５", key: key, wheel: .analogous)
+            == SpaceThemeHex.entered("#FF3355", key: key, wheel: .analogous))
+        #expect(SpaceThemeHex.parse("#１２ｆ, AＢc #００００００") == ["#1122FF", "#AABBCC", "#000000"])
+        #expect(SpaceThemeHex.parse("ＦＧ３") == nil)
+    }
+
     @Test(.bug("https://github.com/crabrowser/cra/issues/1454"))
     func readsOneToThreeCodes() {
         #expect(SpaceThemeHex.parse("#3b5ba5") == ["#3B5BA5"])

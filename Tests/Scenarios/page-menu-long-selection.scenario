@@ -1,0 +1,19 @@
+# promise: crash-page-menu-long-selection
+# A right-click with a very long text selected that starts like an address. Chrome read the whole selection as if typed in
+# its address bar and matched every word of it against that address for its suggestion scores, which Cra doesn't show:
+# seconds for a long article, and out of memory, which ended Cra, for a longer one. The menu comes at once.
+budget rss=900 stalls50=40 maxstall=900
+cra://open?url=${PAGE}?n=long
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"document.body.innerHTML='<div id=long></div>';document.getElementById('long').textContent='example.com/'+'a '.repeat(40000);getSelection().selectAllChildren(document.getElementById('long'));'selected '+String(getSelection()).length"}
+expect-log "value":"selected [0-9]{5}
+cra://debug?nextPageMenuCommand=IDC_RELOAD
+expect-log Cra next page menu command IDC_RELOAD: set
+cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mousePressed","x":60,"y":30,"button":"right","buttons":2,"clickCount":1}
+cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mouseReleased","x":60,"y":30,"button":"right","buttons":0,"clickCount":1}
+expect-log Cra page menu runs command [0-9]+
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"'still:'+document.title"}
+expect-log "value":"still:
+reject-log fault:

@@ -5,6 +5,22 @@ import CraEngine
 /// typing to the new bar's field editor before AppKit can discard it on the way to the key window (#1318).
 @objc(CraBrowserApplication)
 final class CraBrowserApplication: CraApplication {
+    /// The action of the Writing Tools rows macOS puts in text menus.
+    static let writingTools = Selector(("showWritingTools:"))
+
+    /// Writing Tools raises when the text it was opened for has gone by the time its row is picked. Nothing opens then,
+    /// and Cra goes on (crash-writing-tools-no-view). Every other action goes its usual way. AppKit's own sendAction, not
+    /// Chrome's, which ends the app on any exception that passes through it, before a catch outside it is reached.
+    override func sendAction(_ action: Selector, to target: Any?, from sender: Any?) -> Bool {
+        guard action == Self.writingTools else { return super.sendAction(action, to: target, from: sender) }
+        var sent: ObjCBool = false
+        if let thrown = craSendActionCatching(self, NSApplication.self, action, target, sender, &sent) {
+            CraLog.note("Cra Writing Tools didn't open: \(thrown)")
+            return true
+        }
+        return sent.boolValue
+    }
+
     override func sendEvent(_ event: NSEvent) {
         if event.type == .keyDown { ArcTooltipController.shared.keyDown(event) }
         // The bar drawn in its browser window (#1927) has the keys there: the event is the browser window's.
@@ -93,6 +109,8 @@ for name in TestHooks.variablesLeftOut(ProcessInfo.processInfo.environment.keys,
 }
 
 MainActor.assumeIsolated {
+    let automaticUpdate = SoftwareUpdater.waitToOpenProfileAfterAutomaticUpdate()
+
     // Start-up phases count from here, before AppDelegate decodes the data folder's files.
     AutoFillHeuristics.install()
     Perf.launch()
@@ -140,10 +158,29 @@ MainActor.assumeIsolated {
     let host = gethostname(&hostBytes, hostBytes.count) == 0 ? String(cString: hostBytes) : ""
     let profileIsFree = DataFolderOwner.isFree(lockTarget: lockTarget, host: host, me: me) { kill($0, 0) == 0 }
     CraLog.startSession(owner: profileIsFree)
+    // Cra.app replaced since this Cra started: macOS refuses it the Keychain item everything below needs (#3313).
+    ReplacedAtLaunch.check()
     // Cookies and passwords move from the mock keychain to Cra's Keychain item first,
     // staged imports included, so everything below writes with the key Chromium reads.
     // A Cra something outside may drive never uses that item (LaunchControl).
     SafeStorage.prepare(profileIsFree: profileIsFree && noOtherCra && !isHeadless, mayUseKeychainKey: LaunchControl.mayUseKeychainKey)
+    let restartedByChromium = ChromiumArguments.restartedByChromium(ProcessInfo.processInfo.arguments)
+    if restartedByChromium { CraLog.note("launch: Chromium started Cra again (its flags page)") }
+    let updateIsComing = SoftwareUpdater.updateIsComing()
+    if updateIsComing { CraLog.note("launch: an update has yet to install") }
+    if profileIsFree, !isHeadless, !SafeStorage.canStartChromium(automaticUpdate: automaticUpdate, restartedByChromium: restartedByChromium,
+                                                                 updateIsComing: updateIsComing) {
+        // Refused because the app was replaced just now: the new copy opens, and nobody has to do anything.
+        ReplacedAtLaunch.check()
+        CraLog.note("launch: the \(automaticUpdate ? "updated" : "restarted") Cra could not read its existing Keychain item, leaving Chromium closed")
+        CraLog.flush()
+        // Opening Cra again is the person's own launch, where macOS can ask for the Keychain's password.
+        SoftwareUpdater.forgetAutomaticRestart()
+        let alert = AppDialog(title: L10n.tr("Cra couldn’t access your Keychain"),
+                              message: L10n.tr("Cra stopped before opening your profile to protect your saved sign-ins. Unlock your login Keychain and reopen Cra."))
+        alert.runModal()
+        exit(1)
+    }
     if profileIsFree {
         let profile = AppPaths.chromiumCache.appendingPathComponent("Default", isDirectory: true)
         if CredentialImport.hasPending { CredentialImport.applyPending(root: AppPaths.chromiumCache) }
@@ -168,7 +205,7 @@ MainActor.assumeIsolated {
     NativeMessagingHosts.setProfileAccess(MCPServer.shared.profileAccess)
     NativeMessagingHosts.link(into: AppPaths.chromiumCache)
 
-    let extensions = ExtensionStore.loadList(profileIsFree: profileIsFree)
+    let extensions = ExtensionStore.loadList(profileIsFree: profileIsFree, knownProfiles: Set(["Default"] + delegate.store.chromiumFolders))
     var paths = extensions.paths
     var scopes = extensions.profiles
     if profileIsFree {
@@ -199,9 +236,8 @@ MainActor.assumeIsolated {
     ReplacedAtLaunch.check()
     // The everyday profile takes no --remote-debugging switch (ChromiumArguments), nor does a copy of it (OutsideControl).
     let chromiumArguments = ChromiumArguments.forChromium(ProcessInfo.processInfo.arguments, everydayProfile: !LaunchControl.current.switches)
+    CraEngineRuntime.setArguments(ChromiumStartFeatures.arguments(chromiumArguments.kept))
     if !chromiumArguments.leftOut.isEmpty {
-        // Engine -28 and later.
-        if CraEngineRuntime.responds(to: #selector(CraEngineRuntime.setArguments(_:))) { CraEngineRuntime.setArguments(chromiumArguments.kept) }
         let folder = LaunchControl.profileIsEveryday ? "the everyday profile" : "a profile with Cra's Keychain key"
         CraLog.note("launch: left out on \(folder): \(chromiumArguments.leftOut.joined(separator: " "))")
     }
@@ -268,6 +304,7 @@ MainActor.assumeIsolated {
         // applicationDidFinishLaunching, but bootstrapping is idempotent either way.
         DispatchQueue.main.async { delegate.bootstrapIfNeeded() }
         HitchMonitor.startIfRequested()
+        MotionLog.startIfAsked()
     }
     // Chromium features for this macOS (ChromiumStartFeatures): no occlusion checker on 27 (#848), macOS's share
     // picker from 15 (#1194), installed sites' notifications under their own icons (#2071),

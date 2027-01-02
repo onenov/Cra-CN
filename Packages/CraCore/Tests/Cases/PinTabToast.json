@@ -1,0 +1,21 @@
+{"format": 1, "source": "PinTabToast.swift", "functions": [
+{"id": "PinTabToast.text(folderTitle:)", "takes": [["folderTitle", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"folderTitle":"https://github.com/crabrowser/cra/issues/1503"}, "out": "Pinned to https://github.com/crabrowser/cra/issues/1503"},
+  {"name": "edge 2", "in": {"folderTitle":""}, "out": "Pinned to Folder"},
+  {"name": "edge 3", "in": {"folderTitle":"Un-Pinned Tab from Work/Folder"}, "out": "Pinned to Un-Pinned Tab from Work/Folder"},
+  {"name": "edge 4", "in": {"folderTitle":"HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/1503"}, "out": "Pinned to HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/1503"},
+  {"name": "edge 5", "in": {"folderTitle":"Spacehttps://github.com/crabrowser/cra/issues/1503"}, "out": "Pinned to Spacehttps://github.com/crabrowser/cra/issues/1503"},
+  {"name": "edge 6", "in": {"folderTitle":"Pinned to release"}, "out": "Pinned to Pinned to release"},
+  {"name": "from the tests 1", "in": {"folderTitle":"Release"}, "out": "Pinned to Release"}
+]},
+{"id": "PinTabToast.text(pinned:spaceTitle:)", "takes": [["pinned", "Bool"], ["spaceTitle", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"pinned":true,"spaceTitle":"PINNED TAB TO "}, "out": "Pinned Tab to PINNED TAB TO "},
+  {"name": "edge 2", "in": {"pinned":true,"spaceTitle":""}, "out": "Pinned Tab to Space"},
+  {"name": "edge 3", "in": {"pinned":true,"spaceTitle":"Folder"}, "out": "Pinned Tab to Folder"},
+  {"name": "edge 4", "in": {"pinned":false,"spaceTitle":"Pinned Tab to Work"}, "out": "Un-Pinned Tab from Pinned Tab to Work"},
+  {"name": "edge 5", "in": {"pinned":true,"spaceTitle":"Wor"}, "out": "Pinned Tab to Wor"},
+  {"name": "edge 6", "in": {"pinned":true,"spaceTitle":"Un-Pinned Tab from "}, "out": "Pinned Tab to Un-Pinned Tab from "},
+  {"name": "from the tests 1", "in": {"pinned":true,"spaceTitle":"Work"}, "out": "Pinned Tab to Work"},
+  {"name": "from the tests 2", "in": {"pinned":false,"spaceTitle":"Work"}, "out": "Un-Pinned Tab from Work"}
+]}
+]}

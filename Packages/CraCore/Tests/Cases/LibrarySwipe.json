@@ -1,0 +1,267 @@
+{"format": 1, "source": "LibrarySwipe.swift", "functions": [
+{"id": "LibrarySwipe.PinStart.remaining(at:)", "takes": [["self", "LibrarySwipe.PinStart"], ["current", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"current":0.001,"self":{"base":4.01,"drawnWidth":-0.1,"library":1.05,"reveal":0.1}}, "out": 0.01},
+  {"name": "edge 2", "in": {"current":329,"self":{"base":1.04,"drawnWidth":100,"library":99.99,"reveal":-0.05}}, "out": 0},
+  {"name": "edge 3", "in": {"current":0.35,"self":{"base":999,"drawnWidth":2,"library":2,"reveal":0}}, "out": 0.65},
+  {"name": "edge 4", "in": {"current":0.75,"self":{"base":208.5,"drawnWidth":999,"library":100,"reveal":100}}, "out": 0.0075},
+  {"name": "edge 5", "in": {"current":-0.8,"self":{"base":0.8,"drawnWidth":-0.65,"library":16,"reveal":-0.65}}, "out": 0},
+  {"name": "edge 6", "in": {"current":0.08,"self":{"base":-20,"drawnWidth":328,"library":0,"reveal":1440}}, "out": 5.555555555555556e-05}
+]},
+{"id": "LibrarySwipe.buttonMotion(opening:sidebar:swiping:)", "takes": [["opening", "Bool"], ["sidebar", "LibrarySwipe.ButtonSidebar"], ["swiping", "Bool"]], "gives": "LibrarySwipe.ButtonMotion", "cases": [
+  {"name": "from the tests 1", "in": {"opening":true,"sidebar":"none","swiping":false}, "out": "show"},
+  {"name": "from the tests 2", "in": {"opening":true,"sidebar":"docked","swiping":false}, "out": {"slide":{"to":1}}},
+  {"name": "from the tests 3", "in": {"opening":true,"sidebar":"hidden","swiping":false}, "out": "slideFromHidden"},
+  {"name": "from the tests 4", "in": {"opening":true,"sidebar":"docked","swiping":true}, "out": "show"},
+  {"name": "from the tests 5", "in": {"opening":false,"sidebar":"none","swiping":false}, "out": "close"},
+  {"name": "from the tests 6", "in": {"opening":false,"sidebar":"docked","swiping":false}, "out": {"slide":{"to":0}}},
+  {"name": "from the tests 7", "in": {"opening":false,"sidebar":"docked","swiping":true}, "out": "close"},
+  {"name": "edge 1", "in": {"opening":false,"sidebar":"hidden","swiping":false}, "out": "close"},
+  {"name": "edge 2", "in": {"opening":false,"sidebar":"hidden","swiping":true}, "out": "close"},
+  {"name": "edge 3", "in": {"opening":false,"sidebar":"none","swiping":true}, "out": "close"},
+  {"name": "edge 4", "in": {"opening":true,"sidebar":"hidden","swiping":true}, "out": "show"},
+  {"name": "edge 5", "in": {"opening":true,"sidebar":"none","swiping":true}, "out": "show"}
+]},
+{"id": "LibrarySwipe.contentAlpha(reveal:fade:)", "takes": [["r", "CGFloat"], ["fade", "LibrarySwipe.ContentFade"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"fade":"swipe","r":0}, "out": 1},
+  {"name": "from the tests 2", "in": {"fade":"button","r":0}, "out": 1},
+  {"name": "from the tests 3", "in": {"fade":"swipe","r":0.5}, "out": 0},
+  {"name": "from the tests 4", "in": {"fade":"swipe","r":0.12}, "out": 0.8666666666666667},
+  {"name": "from the tests 5", "in": {"fade":"swipe","r":0.35}, "out": 0.42857142857142855},
+  {"name": "from the tests 6", "in": {"fade":"swipe","r":0.45}, "out": 0.14285714285714282},
+  {"name": "from the tests 7", "in": {"fade":"swipe","r":1}, "out": 0},
+  {"name": "from the tests 8", "in": {"fade":"button","r":0.5}, "out": 0},
+  {"name": "from the tests 9", "in": {"fade":"swipe","r":0.05}, "out": 1},
+  {"name": "from the tests 10", "in": {"fade":"button","r":0.25}, "out": 0.5}
+]},
+{"id": "LibrarySwipe.contentAnchor(library:height:)", "takes": [["library", "CGFloat"], ["height", "CGFloat"]], "gives": "CGPoint", "cases": [
+  {"name": "edge 1", "in": {"height":100,"library":4.99}, "out": {"x":4.99,"y":50}},
+  {"name": "edge 2", "in": {"height":0,"library":0}, "out": {"x":0,"y":0}},
+  {"name": "edge 3", "in": {"height":999.99,"library":0}, "out": {"x":0,"y":499.995}},
+  {"name": "edge 4", "in": {"height":0.01,"library":0.006}, "out": {"x":0.006,"y":0.005}},
+  {"name": "edge 5", "in": {"height":65.433333,"library":1}, "out": {"x":1,"y":32.7166665}},
+  {"name": "edge 6", "in": {"height":49,"library":-1440}, "out": {"x":-1440,"y":24.5}}
+]},
+{"id": "LibrarySwipe.contentPoint(_:reveal:anchor:)", "takes": [["p", "CGPoint"], ["r", "CGFloat"], ["anchor", "CGPoint"]], "gives": "CGPoint", "cases": [
+  {"name": "edge 1", "in": {"anchor":{"x":25.99,"y":-2},"p":{"x":-1,"y":-1},"r":-2}, "out": {"x":-1,"y":-1}},
+  {"name": "edge 2", "in": {"anchor":{"x":-0.349,"y":139},"p":{"x":-0.349,"y":416},"r":64.1}, "out": {"x":-0.349,"y":388.3}},
+  {"name": "edge 3", "in": {"anchor":{"x":0.1,"y":-0.5},"p":{"x":-0.5,"y":0},"r":-0.01}, "out": {"x":-0.5,"y":0}},
+  {"name": "edge 4", "in": {"anchor":{"x":103,"y":-0.01},"p":{"x":102,"y":0.01},"r":202}, "out": {"x":102.1,"y":0.008000000000000002}},
+  {"name": "edge 5", "in": {"anchor":{"x":255,"y":5},"p":{"x":64,"y":1439},"r":0.01}, "out": {"x":64.191,"y":1437.566}},
+  {"name": "edge 6", "in": {"anchor":{"x":139,"y":139.99},"p":{"x":32.01,"y":1235.5},"r":1.333333}, "out": {"x":42.70899999999999,"y":1125.949}},
+  {"name": "from the tests 1", "in": {"anchor":{"x":417,"y":500},"p":{"x":26,"y":100},"r":1}, "out": {"x":65.09999999999997,"y":140}}
+]},
+{"id": "LibrarySwipe.contentScale(reveal:)", "takes": [["r", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"r":100}, "out": 0.9},
+  {"name": "edge 2", "in": {"r":0.1}, "out": 0.99},
+  {"name": "edge 3", "in": {"r":0.515}, "out": 0.9485},
+  {"name": "edge 4", "in": {"r":-50}, "out": 1},
+  {"name": "edge 5", "in": {"r":0.51}, "out": 0.949},
+  {"name": "edge 6", "in": {"r":0.01}, "out": 0.999},
+  {"name": "from the tests 1", "in": {"r":-0.1}, "out": 1}
+]},
+{"id": "LibrarySwipe.detentPage(reveal:)", "takes": [["r", "CGFloat"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"r":2.5}, "out": 0},
+  {"name": "edge 2", "in": {"r":1}, "out": 0}
+]},
+{"id": "LibrarySwipe.dockedWindowControls(reveal:base:library:side:windowWidth:detached:fade:)", "takes": [["r", "CGFloat"], ["base", "CGFloat"], ["library", "CGFloat"], ["side", "SidebarSide"], ["windowWidth", "CGFloat"], ["detached", "Bool"], ["fade", "LibrarySwipe.ContentFade"]], "gives": "(offset: CGFloat, opacity: CGFloat)", "cases": [
+  {"name": "from the tests 1", "in": {"base":0,"detached":false,"fade":"swipe","library":400,"r":0,"side":"left","windowWidth":1280}, "out": {"offset":-400,"opacity":0}},
+  {"name": "from the tests 2", "in": {"base":328,"detached":false,"fade":"button","library":417,"r":0.25,"side":"left","windowWidth":1280}, "out": {"offset":0,"opacity":0.5}},
+  {"name": "from the tests 3", "in": {"base":0,"detached":true,"fade":"swipe","library":417,"r":0,"side":"right","windowWidth":1280}, "out": {"offset":1280,"opacity":0}},
+  {"name": "from the tests 4", "in": {"base":328,"detached":false,"fade":"swipe","library":417,"r":1.05,"side":"left","windowWidth":1280}, "out": {"offset":20.850000000000023,"opacity":1}},
+  {"name": "from the tests 5", "in": {"base":0,"detached":true,"fade":"swipe","library":417,"r":1,"side":"right","windowWidth":1280}, "out": {"offset":863,"opacity":1}},
+  {"name": "from the tests 6", "in": {"base":0,"detached":true,"fade":"swipe","library":417,"r":1.07,"side":"right","windowWidth":1280}, "out": {"offset":833.81,"opacity":1}},
+  {"name": "edge 1", "in": {"base":1,"detached":false,"fade":"swipe","library":0.99,"r":101,"side":"left","windowWidth":101.01}, "out": {"offset":99,"opacity":1}},
+  {"name": "edge 2", "in": {"base":400.01,"detached":true,"fade":"swipe","library":1234.5,"r":400,"side":"right","windowWidth":399.99}, "out": {"offset":-493400.01,"opacity":1}},
+  {"name": "edge 3", "in": {"base":327.5,"detached":true,"fade":"swipe","library":417,"r":0,"side":"right","windowWidth":0}, "out": {"offset":0,"opacity":0}},
+  {"name": "edge 4", "in": {"base":881,"detached":true,"fade":"swipe","library":879,"r":200,"side":"left","windowWidth":1e-06}, "out": {"offset":174921,"opacity":1}},
+  {"name": "from the tests 7", "in": {"base":0,"detached":false,"fade":"swipe","library":400,"r":1,"side":"left","windowWidth":1280}, "out": {"offset":0,"opacity":1}},
+  {"name": "from the tests 8", "in": {"base":0,"detached":false,"fade":"swipe","library":400,"r":1,"side":"right","windowWidth":1280}, "out": {"offset":880,"opacity":1}},
+  {"name": "from the tests 9", "in": {"base":0,"detached":false,"fade":"swipe","library":400,"r":0.5,"side":"left","windowWidth":1280}, "out": {"offset":-200,"opacity":1}},
+  {"name": "from the tests 10", "in": {"base":0,"detached":true,"fade":"swipe","library":417,"r":0.5,"side":"right","windowWidth":1280}, "out": {"offset":1071.5,"opacity":1}},
+  {"name": "from the tests 11", "in": {"base":328,"detached":false,"fade":"swipe","library":417,"r":1,"side":"left","windowWidth":1280}, "out": {"offset":0,"opacity":1}},
+  {"name": "from the tests 12", "in": {"base":0,"detached":false,"fade":"swipe","library":400,"r":0.5,"side":"right","windowWidth":1280}, "out": {"offset":880,"opacity":0}},
+  {"name": "from the tests 13", "in": {"base":328,"detached":false,"fade":"swipe","library":417,"r":0.5,"side":"left","windowWidth":1280}, "out": {"offset":-208.5,"opacity":1}}
+]},
+{"id": "LibrarySwipe.flickSpeed", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "LibrarySwipe.floatingRetreat(reveal:library:hideTravel:)", "takes": [["r", "CGFloat"], ["library", "CGFloat"], ["hideTravel", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"hideTravel":256,"library":405,"r":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"hideTravel":256,"library":405,"r":0.4}, "out": 108},
+  {"name": "edge 1", "in": {"hideTravel":1.178,"library":1,"r":1.5}, "out": 1.767},
+  {"name": "edge 2", "in": {"hideTravel":1235.5,"library":1.99,"r":1.99}, "out": 2458.645},
+  {"name": "from the tests 3", "in": {"hideTravel":256,"library":405,"r":1}, "out": 270},
+  {"name": "from the tests 4", "in": {"hideTravel":349,"library":417,"r":1}, "out": 349},
+  {"name": "from the tests 5", "in": {"hideTravel":256,"library":405,"r":-0.1}, "out": 0}
+]},
+{"id": "LibrarySwipe.isSettled(from:velocity:to:at:width:)", "takes": [["r", "CGFloat"], ["velocity", "CGFloat"], ["target", "CGFloat"], ["t", "CGFloat"], ["width", "CGFloat"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"r":0,"t":0,"target":1,"velocity":0,"width":417}, "out": false},
+  {"name": "from the tests 2", "in": {"r":0,"t":0.1,"target":1,"velocity":0,"width":417}, "out": false},
+  {"name": "from the tests 3", "in": {"r":0.6,"t":1,"target":1,"velocity":0,"width":347}, "out": true},
+  {"name": "from the tests 4", "in": {"r":0.6,"t":0.05,"target":1,"velocity":0,"width":347}, "out": false},
+  {"name": "edge 1", "in": {"r":283.647,"t":284.647,"target":7,"velocity":99.436,"width":49.718}, "out": true},
+  {"name": "edge 2", "in": {"r":1.6,"t":0.15,"target":0,"velocity":2.6,"width":7}, "out": false}
+]},
+{"id": "LibrarySwipe.libraryX(reveal:base:library:)", "takes": [["r", "CGFloat"], ["base", "CGFloat"], ["library", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"base":0,"library":400,"r":0}, "out": -400},
+  {"name": "from the tests 2", "in": {"base":0,"library":400,"r":0.5}, "out": -200},
+  {"name": "from the tests 3", "in": {"base":0,"library":417,"r":1.07}, "out": 29.189999999999998},
+  {"name": "from the tests 4", "in": {"base":0,"library":400,"r":1}, "out": 0},
+  {"name": "edge 1", "in": {"base":0.25,"library":0,"r":208.5}, "out": 0},
+  {"name": "edge 2", "in": {"base":0.09,"library":0.024,"r":0.09}, "out": -0.021840000000000002},
+  {"name": "from the tests 5", "in": {"base":0,"library":417,"r":0.5}, "out": -208.5}
+]},
+{"id": "LibrarySwipe.omega", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 30.649684425266276}
+]},
+{"id": "LibrarySwipe.overshoot(travel:)", "takes": [["travel", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"travel":24}, "out": 1.9002781938797404},
+  {"name": "from the tests 2", "in": {"travel":205.00000000000009}, "out": 15.06454816285997},
+  {"name": "edge 1", "in": {"travel":-20.5}, "out": 0},
+  {"name": "from the tests 3", "in": {"travel":120}, "out": 9.126413155190127},
+  {"name": "from the tests 4", "in": {"travel":300}, "out": 21.244019138755988},
+  {"name": "from the tests 5", "in": {"travel":480}, "out": 31.799462846911393}
+]},
+{"id": "LibrarySwipe.pageEdgeFromHidden(reveal:library:inset:)", "takes": [["r", "CGFloat"], ["library", "CGFloat"], ["inset", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"inset":10,"library":417,"r":0}, "out": 10},
+  {"name": "from the tests 2", "in": {"inset":0,"library":405,"r":0.4}, "out": 162},
+  {"name": "edge 1", "in": {"inset":0.01,"library":2,"r":1.5}, "out": 3},
+  {"name": "edge 2", "in": {"inset":-1,"library":-1440,"r":0}, "out": 0},
+  {"name": "edge 3", "in": {"inset":0.085,"library":0.1,"r":472.945}, "out": 47.2945},
+  {"name": "from the tests 3", "in": {"inset":10,"library":417,"r":1}, "out": 417},
+  {"name": "from the tests 4", "in": {"inset":10,"library":417,"r":0.5}, "out": 208.5}
+]},
+{"id": "LibrarySwipe.pages(incognito:blank:swipeOff:)", "takes": [["incognito", "Bool"], ["blank", "Bool"], ["swipeOff", "Bool"]], "gives": "LibrarySwipe.Pages", "cases": [
+  {"name": "edge 1", "in": {"blank":false,"incognito":false,"swipeOff":false}, "out": "spacesAndLibrary"},
+  {"name": "edge 2", "in": {"blank":false,"incognito":false,"swipeOff":true}, "out": "none"},
+  {"name": "edge 3", "in": {"blank":false,"incognito":true,"swipeOff":false}, "out": "libraryOnly"},
+  {"name": "edge 4", "in": {"blank":true,"incognito":false,"swipeOff":false}, "out": "none"},
+  {"name": "edge 5", "in": {"blank":true,"incognito":false,"swipeOff":true}, "out": "none"},
+  {"name": "edge 6", "in": {"blank":false,"incognito":true,"swipeOff":true}, "out": "none"},
+  {"name": "edge 7", "in": {"blank":true,"incognito":true,"swipeOff":false}, "out": "none"},
+  {"name": "edge 8", "in": {"blank":true,"incognito":true,"swipeOff":true}, "out": "none"}
+]},
+{"id": "LibrarySwipe.railStretch(reveal:base:library:)", "takes": [["r", "CGFloat"], ["base", "CGFloat"], ["library", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"base":0.99,"library":0.5,"r":0.51}, "out": 0},
+  {"name": "edge 2", "in": {"base":-1,"library":0.333333,"r":14.844}, "out": 4.614662052},
+  {"name": "edge 3", "in": {"base":1,"library":999,"r":0.5}, "out": 0},
+  {"name": "edge 4", "in": {"base":0,"library":417,"r":1}, "out": 0},
+  {"name": "edge 5", "in": {"base":0.25,"library":0.25,"r":101}, "out": 25},
+  {"name": "edge 6", "in": {"base":97.99,"library":184,"r":98.99}, "out": 18030.16}
+]},
+{"id": "LibrarySwipe.releaseSamples(_:liftedAt:)", "takes": [["samples", "[(time: Double, dx: CGFloat)]"], ["lift", "Double"]], "gives": "[(time: Double, dx: CGFloat)]", "cases": [
+  {"name": "from the tests 1", "in": {"lift":1.08,"samples":[{"dx":4,"time":1},{"dx":4,"time":1.008},{"dx":4,"time":1.016},{"dx":4,"time":1.024},{"dx":4,"time":1.032},{"dx":4,"time":1.04},{"dx":4,"time":1.048},{"dx":4,"time":1.056},{"dx":4,"time":1.064},{"dx":4,"time":1.072}]}, "out": [{"dx":4,"time":1.008},{"dx":4,"time":1.016},{"dx":4,"time":1.024},{"dx":4,"time":1.032},{"dx":4,"time":1.04},{"dx":4,"time":1.048},{"dx":4,"time":1.056},{"dx":4,"time":1.064},{"dx":4,"time":1.072},{"dx":0,"time":1.08}]},
+  {"name": "from the tests 2", "in": {"lift":1.222,"samples":[{"dx":4,"time":1},{"dx":4,"time":1.008},{"dx":4,"time":1.016},{"dx":4,"time":1.024},{"dx":4,"time":1.032},{"dx":4,"time":1.04},{"dx":4,"time":1.048},{"dx":4,"time":1.056},{"dx":4,"time":1.064},{"dx":4,"time":1.072}]}, "out": [{"dx":0,"time":1.222}]},
+  {"name": "from the tests 3", "in": {"lift":1.1320000000000001,"samples":[{"dx":4,"time":1},{"dx":4,"time":1.008},{"dx":4,"time":1.016},{"dx":4,"time":1.024},{"dx":4,"time":1.032},{"dx":4,"time":1.04},{"dx":4,"time":1.048},{"dx":4,"time":1.056},{"dx":4,"time":1.064},{"dx":4,"time":1.072}]}, "out": [{"dx":4,"time":1.056},{"dx":4,"time":1.064},{"dx":4,"time":1.072},{"dx":0,"time":1.1320000000000001}]},
+  {"name": "edge 1", "in": {"lift":10000,"samples":[{"dx":1.3,"time":417},{"dx":9.99,"time":0.05}]}, "out": [{"dx":0,"time":10000}]},
+  {"name": "edge 2", "in": {"lift":1.000001,"samples":[{"dx":0.15,"time":0.14},{"dx":21,"time":10},{"dx":-0.7,"time":0.05},{"dx":10.06,"time":0},{"dx":60,"time":959.228},{"dx":0.5,"time":0.14}]}, "out": [{"dx":21,"time":10},{"dx":60,"time":959.228},{"dx":0,"time":1.000001}]},
+  {"name": "edge 3", "in": {"lift":6,"samples":[{"dx":0,"time":-1}]}, "out": [{"dx":0,"time":6}]},
+  {"name": "edge 4", "in": {"lift":24.856,"samples":[{"dx":64,"time":0.08},{"dx":-0.92,"time":418}]}, "out": [{"dx":-0.92,"time":418},{"dx":0,"time":24.856}]},
+  {"name": "edge 5", "in": {"lift":0.219,"samples":[]}, "out": [{"dx":0,"time":0.219}]},
+  {"name": "edge 6", "in": {"lift":213.787,"samples":[{"dx":396.937,"time":500}]}, "out": [{"dx":396.937,"time":500},{"dx":0,"time":213.787}]}
+]},
+{"id": "LibrarySwipe.response", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.205}
+]},
+{"id": "LibrarySwipe.reveal(from:travel:width:toward:)", "takes": [["start", "CGFloat"], ["travel", "CGFloat"], ["width", "CGFloat"], ["toward", "CGFloat?"]], "gives": "CGFloat?", "cases": [
+  {"name": "from the tests 1", "in": {"start":0,"toward":null,"travel":-10,"width":347}, "out": null},
+  {"name": "from the tests 2", "in": {"start":0,"toward":null,"travel":418,"width":417}, "out": 0.5},
+  {"name": "from the tests 3", "in": {"start":0.2,"toward":0,"travel":-200,"width":400}, "out": null},
+  {"name": "from the tests 4", "in": {"start":1,"toward":null,"travel":300,"width":417}, "out": 1.0509448900209977},
+  {"name": "from the tests 5", "in": {"start":0.2,"toward":0,"travel":-83.6,"width":400}, "out": 0.10000000000000002},
+  {"name": "from the tests 6", "in": {"start":0.8,"toward":1,"travel":-800,"width":400}, "out": -0.039728682170542595},
+  {"name": "edge 1", "in": {"start":0,"toward":-0.49,"travel":0,"width":0.01}, "out": 0},
+  {"name": "edge 2", "in": {"start":9999,"toward":null,"travel":1440.01,"width":0.15}, "out": 185.94883898815752},
+  {"name": "edge 3", "in": {"start":0.06,"toward":-0.5,"travel":0.333333,"width":0.06}, "out": 0.06039872368421052},
+  {"name": "from the tests 7", "in": {"start":0,"toward":null,"travel":416.4,"width":347}, "out": 0.49808612440191385},
+  {"name": "from the tests 8", "in": {"start":1,"toward":null,"travel":-1000,"width":400}, "out": -0.04869358669833729}
+]},
+{"id": "LibrarySwipe.settle(from:velocity:to:at:)", "takes": [["r", "CGFloat"], ["velocity", "CGFloat"], ["target", "CGFloat"], ["t", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"r":0,"t":0,"target":1,"velocity":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"r":0.6,"t":0.1,"target":1,"velocity":0}, "out": 0.924139048097122},
+  {"name": "from the tests 3", "in": {"r":0,"t":0.1,"target":1,"velocity":0}, "out": 0.810347620242805},
+  {"name": "edge 1", "in": {"r":1,"t":0.333333,"target":1440.3,"velocity":2.5}, "out": 1439.7098037893697},
+  {"name": "edge 2", "in": {"r":0.5,"t":-400,"target":100,"velocity":-0.5}, "out": "Infinity"},
+  {"name": "from the tests 4", "in": {"r":0,"t":0.2,"target":1,"velocity":0}, "out": 0.9844801356203898}
+]},
+{"id": "LibrarySwipe.settleVelocity(from:velocity:to:at:)", "takes": [["r", "CGFloat"], ["velocity", "CGFloat"], ["target", "CGFloat"], ["t", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"r":0,"t":0,"target":1,"velocity":2}, "out": 2},
+  {"name": "from the tests 2", "in": {"r":0,"t":0.1,"target":1,"velocity":0}, "out": 4.382814934137584},
+  {"name": "edge 1", "in": {"r":2,"t":-1.08,"target":-0.08,"velocity":1}, "out": 5.095291619732119e+17},
+  {"name": "edge 2", "in": {"r":278.381,"t":0.01,"target":2,"velocity":279.381}, "out": -1768.349120912473},
+  {"name": "edge 3", "in": {"r":12,"t":-29,"target":29,"velocity":0}, "out": "-Infinity"},
+  {"name": "edge 4", "in": {"r":1.3,"t":49,"target":1173.273,"velocity":-0.45}, "out": 0},
+  {"name": "edge 5", "in": {"r":12,"t":-29,"target":-0.9995,"velocity":199.99}, "out": "Infinity"}
+]},
+{"id": "LibrarySwipe.sidebarWidth(reveal:base:library:)", "takes": [["r", "CGFloat"], ["base", "CGFloat"], ["library", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"base":0,"library":400,"r":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"base":0,"library":400,"r":0.5}, "out": 200},
+  {"name": "from the tests 3", "in": {"base":0,"library":417,"r":1.07}, "out": 446.19},
+  {"name": "edge 1", "in": {"base":417,"library":0.001,"r":-0.005}, "out": 417},
+  {"name": "edge 2", "in": {"base":1235.5,"library":330.01,"r":0.1}, "out": 1144.951},
+  {"name": "from the tests 4", "in": {"base":0,"library":400,"r":1}, "out": 400},
+  {"name": "from the tests 5", "in": {"base":0,"library":417,"r":0.5}, "out": 208.5}
+]},
+{"id": "LibrarySwipe.spaceTitleOpacity(reveal:base:fade:)", "takes": [["r", "CGFloat"], ["base", "CGFloat"], ["fade", "LibrarySwipe.ContentFade"]], "gives": "CGFloat?", "cases": [
+  {"name": "from the tests 1", "in": {"base":0,"fade":"swipe","r":0}, "out": null},
+  {"name": "from the tests 2", "in": {"base":328,"fade":"swipe","r":0}, "out": 1},
+  {"name": "from the tests 3", "in": {"base":0,"fade":"swipe","r":0.5}, "out": null},
+  {"name": "from the tests 4", "in": {"base":328,"fade":"button","r":0.5}, "out": null},
+  {"name": "from the tests 5", "in": {"base":328,"fade":"button","r":0.25}, "out": 0.5},
+  {"name": "edge 1", "in": {"base":0.88,"fade":"swipe","r":1.45}, "out": null},
+  {"name": "from the tests 6", "in": {"base":328,"fade":"swipe","r":1}, "out": null},
+  {"name": "from the tests 7", "in": {"base":328,"fade":"swipe","r":0.5}, "out": null},
+  {"name": "from the tests 8", "in": {"base":328,"fade":"swipe","r":0.12}, "out": 0.8666666666666667}
+]},
+{"id": "LibrarySwipe.startsFromHiddenSidebar(floatingShown:onFirstSpace:)", "takes": [["floatingShown", "Bool"], ["onFirstSpace", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"floatingShown":true,"onFirstSpace":true}, "out": true},
+  {"name": "from the tests 2", "in": {"floatingShown":false,"onFirstSpace":true}, "out": false},
+  {"name": "from the tests 3", "in": {"floatingShown":true,"onFirstSpace":false}, "out": false},
+  {"name": "edge 1", "in": {"floatingShown":false,"onFirstSpace":false}, "out": false}
+]},
+{"id": "LibrarySwipe.target(reveal:velocity:)", "takes": [["r", "CGFloat"], ["velocity", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"r":0.2,"velocity":1}, "out": 1},
+  {"name": "from the tests 2", "in": {"r":0.3,"velocity":0}, "out": 0},
+  {"name": "from the tests 3", "in": {"r":0.6,"velocity":0}, "out": 1},
+  {"name": "from the tests 4", "in": {"r":0.4,"velocity":0.1}, "out": 0},
+  {"name": "edge 1", "in": {"r":-5,"velocity":200}, "out": 1},
+  {"name": "from the tests 5", "in": {"r":0.8,"velocity":-1}, "out": 0},
+  {"name": "from the tests 6", "in": {"r":0.1,"velocity":0.24}, "out": 1},
+  {"name": "from the tests 7", "in": {"r":0.9,"velocity":-0.24}, "out": 0}
+]},
+{"id": "LibrarySwipe.travelPastSpace(from:travel:width:)", "takes": [["start", "CGFloat"], ["travel", "CGFloat"], ["width", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"start":0.2,"travel":-200,"width":400}, "out": -32.79999999999998},
+  {"name": "edge 1", "in": {"start":999.5,"travel":200,"width":0.99}, "out": 835782},
+  {"name": "edge 2", "in": {"start":0,"travel":0,"width":1.99}, "out": 0},
+  {"name": "edge 3", "in": {"start":-2,"travel":1001,"width":1}, "out": -671},
+  {"name": "edge 4", "in": {"start":0.91,"travel":552.144,"width":28.959}, "out": 1312.904},
+  {"name": "edge 5", "in": {"start":400,"travel":400.01,"width":0}, "out": 334800.01}
+]},
+{"id": "LibrarySwipe.travelPerReveal", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 836}
+]},
+{"id": "LibrarySwipe.velocity(samples:width:)", "takes": [["samples", "[(time: Double, dx: CGFloat)]"], ["width", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"samples":[{"dx":5,"time":1}],"width":375}, "out": 0},
+  {"name": "from the tests 2", "in": {"samples":[{"dx":10,"time":1},{"dx":10,"time":1.02},{"dx":10,"time":1.04}],"width":375}, "out": 0.89712918660287},
+  {"name": "from the tests 3", "in": {"samples":[{"dx":4,"time":1.008},{"dx":4,"time":1.016},{"dx":4,"time":1.024},{"dx":4,"time":1.032},{"dx":4,"time":1.04},{"dx":4,"time":1.048},{"dx":4,"time":1.056},{"dx":4,"time":1.064},{"dx":4,"time":1.072},{"dx":0,"time":1.08}],"width":417}, "out": 0.5980861244019133},
+  {"name": "from the tests 4", "in": {"samples":[{"dx":0,"time":1.222}],"width":417}, "out": 0},
+  {"name": "from the tests 5", "in": {"samples":[{"dx":4,"time":1.056},{"dx":4,"time":1.064},{"dx":4,"time":1.072},{"dx":0,"time":1.1320000000000001}],"width":417}, "out": 0.18886930244270947},
+  {"name": "edge 1", "in": {"samples":[],"width":0.8}, "out": 0},
+  {"name": "edge 2", "in": {"samples":[{"dx":347,"time":0},{"dx":8,"time":347}],"width":348}, "out": 0.0012237497069895068},
+  {"name": "edge 3", "in": {"samples":[{"dx":2.02,"time":3.668}],"width":5}, "out": 0}
+]},
+{"id": "SettleClock.elapsed(atFrame:interval:)", "takes": [["self", "SettleClock"], ["frame", "Double"], ["interval", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"frame":0,"interval":0.016666666666666666,"self":{"origin":null,"started":0}}, "out": {"result":0,"self":{"changed":{"origin":0}}}},
+  {"name": "from the tests 2", "in": {"frame":0.05,"interval":0.016666666666666666,"self":{"origin":0,"started":0}}, "out": {"result":0.016666666666666663,"self":{"changed":{"origin":0.03333333333333334}}}},
+  {"name": "from the tests 3", "in": {"frame":10,"interval":0.016666666666666666,"self":{"origin":null,"started":10}}, "out": {"result":0,"self":{"changed":{"origin":10}}}},
+  {"name": "edge 1", "in": {"frame":0,"interval":24,"self":{"origin":null,"started":100}}, "out": {"result":0,"self":{"changed":{"origin":0}}}},
+  {"name": "edge 2", "in": {"frame":0.11,"interval":0.25,"self":{"origin":null,"started":0.25}}, "out": {"result":0,"self":{"changed":{"origin":0.11}}}},
+  {"name": "from the tests 4", "in": {"frame":5,"interval":0.016666666666666666,"self":{"origin":null,"started":0}}, "out": {"result":0.016666666666666607,"self":{"changed":{"origin":4.983333333333333}}}},
+  {"name": "from the tests 5", "in": {"frame":10.3,"interval":0.008333333333333333,"self":{"origin":null,"started":10}}, "out": {"result":0.00833333333333286,"self":{"changed":{"origin":10.291666666666668}}}}
+]},
+{"id": "SettleClock.elapsed(now:)", "takes": [["self", "SettleClock"], ["now", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"now":10.2,"self":{"origin":null,"started":10}}, "out": 0},
+  {"name": "edge 1", "in": {"now":1.15,"self":{"started":1.05}}, "out": 0},
+  {"name": "edge 2", "in": {"now":-1,"self":{"origin":0,"started":0}}, "out": 0}
+]}
+]}

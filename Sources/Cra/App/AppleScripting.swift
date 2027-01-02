@@ -282,7 +282,10 @@ final class AppleScriptTabWrapper: NSObject {
             case nil: text = error ?? ""
             case let v?: text = (try? JSONSerialization.data(withJSONObject: v, options: [.fragmentsAllowed])).flatMap { String(data: $0, encoding: .utf8) } ?? "\(v)"
             }
-            command.resumeExecution(withResult: text)
+            // Never inside this call: a page that has ended or never started answers before sendDevToolsMethod returns, and
+            // resuming there ran the script's next step on top of this one, until the stack was full and Cra quit
+            // (crash-applescript-javascript-recursion).
+            DispatchQueue.main.async { command.resumeExecution(withResult: text) }
         }
         return nil
     }
@@ -290,6 +293,17 @@ final class AppleScriptTabWrapper: NSObject {
     override var objectSpecifier: NSScriptObjectSpecifier? {
         guard let window, let container = window.objectSpecifier, let desc = container.keyClassDescription else { return nil }
         return NSUniqueIDSpecifier(containerClassDescription: desc, containerSpecifier: container, key: "appleScriptTabs", uniqueID: id)
+    }
+}
+
+/// `execute every tab … javascript "…"` answers with a list, one text a tab. The dictionary gives `execute` a text, as Arc's
+/// does, and macOS asks the result for this: an array has none of its own, so it raised and Cra quit
+/// (crash-applescript-javascript-recursion).
+extension NSArray {
+    @objc func scriptingTextDescriptor() -> NSAppleEventDescriptor {
+        let list = NSAppleEventDescriptor.list()
+        for (index, value) in enumerated() { list.insert(NSAppleEventDescriptor(string: value as? String ?? "\(value)"), at: index + 1) }
+        return list
     }
 }
 

@@ -66,7 +66,7 @@ final class GroupAutoColorService {
     func sidebarChanged(store: SidebarStore, favicons: FaviconCache, runtime: @escaping @MainActor (UUID) -> TabRuntime?) {
         let s = store.settings, available = modelAvailable()
         let on = s.folderCards && s.groupAutoColor && available
-        let groups = on ? store.items.values.filter { $0.isFolder && !store.isIncognito(item: $0.id) } : []
+        let groups = on ? store.items.values.filter { $0.isFolder && !store.isIncognito(item: $0.id) && store.cards(for: $0.id) } : []
         let look = watch.groupsToLook(groups, item: store.item, cards: s.folderCards, enabled: s.groupAutoColor,
                                       available: available)
         guard on else { cancelAll(); return }
@@ -136,7 +136,7 @@ final class GroupAutoColorService {
 
     private func writes(_ group: SidebarItem, store: SidebarStore) -> Bool {
         !store.isIncognito(item: group.id)
-            && GroupAutoColor.writes(group, item: store.item, cards: store.settings.folderCards, enabled: store.settings.groupAutoColor,
+            && GroupAutoColor.writes(group, item: store.item, cards: store.cards(for: group.id), enabled: store.settings.groupAutoColor,
                                      shared: EngineTabGroups.shared.sharesColor(of: group.id))
     }
 

@@ -1,0 +1,25 @@
+{"format": 1, "source": "BackgroundTabToast.swift", "functions": [
+{"id": "BackgroundTabToast.clickOpens(announced:isOpen:)", "takes": [["announced", "[UUID]"], ["isOpen", "(UUID) -> Bool"]], "gives": "UUID?", "cases": [
+  {"name": "from the tests 1", "in": {"announced":["00000001-0000-4000-8000-000000000001"],"isOpen":{"else":true,"table":[[["00000001-0000-4000-8000-000000000001"],true]]}}, "out": "00000001-0000-4000-8000-000000000001"},
+  {"name": "from the tests 2", "in": {"announced":[],"isOpen":{"else":false,"table":[]}}, "out": null},
+  {"name": "from the tests 3", "in": {"announced":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002"],"isOpen":{"else":true,"table":[[["00000002-0000-4000-8000-000000000002"],true]]}}, "out": "00000002-0000-4000-8000-000000000002"},
+  {"name": "from the tests 4", "in": {"announced":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002"],"isOpen":{"else":false,"table":[[["00000002-0000-4000-8000-000000000002"],false]]}}, "out": null},
+  {"name": "edge 1", "in": {"announced":["00000008-0000-4000-8000-000000000008","00000006-0000-4000-8000-000000000006"],"isOpen":{"else":true,"table":[[["00000008-0000-4000-8000-000000000008"],true],[["00000006-0000-4000-8000-000000000006"],false]]}}, "out": null},
+  {"name": "edge 2", "in": {"announced":["00000007-0000-4000-8000-000000000007","00000008-0000-4000-8000-000000000008"],"isOpen":{"else":true,"table":[]}}, "out": "00000008-0000-4000-8000-000000000008"},
+  {"name": "edge 3", "in": {"announced":["00000007-0000-4000-8000-000000000007","00000001-0000-4000-8000-000000000001","00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008","00000003-0000-4000-8000-000000000003","00000007-0000-4000-8000-000000000007"],"isOpen":{"else":true,"table":[[["00000003-0000-4000-8000-000000000003"],false]]}}, "out": "00000007-0000-4000-8000-000000000007"},
+  {"name": "edge 4", "in": {"announced":["00000004-0000-4000-8000-000000000004"],"isOpen":{"else":true,"table":[[["00000005-0000-4000-8000-000000000005"],false],[["00000006-0000-4000-8000-000000000006"],true],[["00000004-0000-4000-8000-000000000004"],true],[["00000008-0000-4000-8000-000000000008"],false],[["00000002-0000-4000-8000-000000000002"],false],[["00000001-0000-4000-8000-000000000001"],false],[["00000003-0000-4000-8000-000000000003"],true]]}}, "out": "00000004-0000-4000-8000-000000000004"}
+]},
+{"id": "BackgroundTabToast.text(sidebarVisible:tabSpace:shownSpace:tabSpaceTitle:)", "takes": [["sidebarVisible", "Bool"], ["tabSpace", "UUID?"], ["shownSpace", "UUID"], ["tabSpaceTitle", "String?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"shownSpace":"00000001-0000-4000-8000-000000000001","sidebarVisible":false,"tabSpace":"00000001-0000-4000-8000-000000000001","tabSpaceTitle":null}, "out": "New Tab Created"},
+  {"name": "edge 2", "in": {"shownSpace":"00000003-0000-4000-8000-000000000003","sidebarVisible":false,"tabSpace":"00000002-0000-4000-8000-000000000002","tabSpaceTitle":"New Tab Created in "}, "out": "New Tab Created in New Tab Created in "},
+  {"name": "edge 3", "in": {"shownSpace":"00000007-0000-4000-8000-000000000007","sidebarVisible":true,"tabSpace":"00000007-0000-4000-8000-000000000007","tabSpaceTitle":"Home"}, "out": null},
+  {"name": "edge 4", "in": {"shownSpace":"00000003-0000-4000-8000-000000000003","sidebarVisible":false,"tabSpace":null,"tabSpaceTitle":null}, "out": "New Tab Created"},
+  {"name": "edge 5", "in": {"shownSpace":"00000005-0000-4000-8000-000000000005","sidebarVisible":false,"tabSpace":"00000004-0000-4000-8000-000000000004","tabSpaceTitle":"New"}, "out": "New Tab Created in New"},
+  {"name": "edge 6", "in": {"shownSpace":"00000007-0000-4000-8000-000000000007","sidebarVisible":false,"tabSpace":"00000003-0000-4000-8000-000000000003","tabSpaceTitle":"chrome://settings"}, "out": "New Tab Created in chrome://settings"},
+  {"name": "from the tests 1", "in": {"shownSpace":"00000001-0000-4000-8000-000000000001","sidebarVisible":true,"tabSpace":null,"tabSpaceTitle":null}, "out": null},
+  {"name": "from the tests 2", "in": {"shownSpace":"00000001-0000-4000-8000-000000000001","sidebarVisible":true,"tabSpace":"00000002-0000-4000-8000-000000000002","tabSpaceTitle":""}, "out": "New Tab Created"},
+  {"name": "from the tests 3", "in": {"shownSpace":"00000001-0000-4000-8000-000000000001","sidebarVisible":false,"tabSpace":"00000002-0000-4000-8000-000000000002","tabSpaceTitle":""}, "out": "New Tab Created"},
+  {"name": "from the tests 4", "in": {"shownSpace":"00000001-0000-4000-8000-000000000001","sidebarVisible":true,"tabSpace":"00000002-0000-4000-8000-000000000002","tabSpaceTitle":null}, "out": "New Tab Created"},
+  {"name": "from the tests 5", "in": {"shownSpace":"00000001-0000-4000-8000-000000000001","sidebarVisible":false,"tabSpace":"00000002-0000-4000-8000-000000000002","tabSpaceTitle":"Home"}, "out": "New Tab Created in Home"}
+]}
+]}

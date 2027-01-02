@@ -1,0 +1,25 @@
+{"format": 1, "source": "SidebarMotion.swift", "functions": [
+{"id": "SidebarMotion.Slide.progress(atFrame:interval:)", "takes": [["self", "SidebarMotion.Slide"], ["frame", "Double"], ["interval", "Double"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"frame":10001,"interval":11.3,"self":{"duration":10.01,"started":10}}, "out": {"result":null,"self":{"changed":{"clock":{"origin":9989.7,"started":10}}}}},
+  {"name": "edge 2", "in": {"frame":-0.5,"interval":0.1,"self":{"duration":7,"started":0.18}}, "out": {"result":9.59232693276135e-16,"self":{"changed":{"clock":{"origin":-0.5,"started":0.18}}}}},
+  {"name": "edge 3", "in": {"frame":7,"interval":5,"self":{"duration":-0.73,"started":-0.73}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"frame":0,"interval":0,"self":{"duration":0,"started":2}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"frame":32,"interval":0,"self":{"duration":0.2,"started":1439}}, "out": {"result":9.59232693276135e-16,"self":{"changed":{"clock":{"origin":32,"started":1439}}}}},
+  {"name": "edge 6", "in": {"frame":0,"interval":0.32,"self":{"duration":10.01,"started":10}}, "out": {"result":9.59232693276135e-16,"self":{"changed":{"clock":{"origin":0,"started":10}}}}},
+  {"name": "edge 7", "in": {"frame":3,"interval":50,"self":{"duration":2.629,"started":2.619}}, "out": {"result":0.4364411058417109,"self":{"changed":{"clock":{"origin":2.619,"started":2.619}}}}}
+]},
+{"id": "SidebarMotion.curve", "takes": [], "gives": "(Double, Double, Double, Double)", "cases": [
+  {"name": "value", "out": [0.32,0.72,0,1]}
+]},
+{"id": "SidebarMotion.duration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.26}
+]},
+{"id": "SidebarMotion.progress(at:curve:duration:)", "takes": [["t", "Double"], ["c", "(Double, Double, Double, Double)"], ["duration", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"c":[0,0,0.58,1],"duration":0.2,"t":0}, "out": 5.916456789157587e-31},
+  {"name": "from the tests 2", "in": {"c":[0,0,0.58,1],"duration":0.2,"t":0.05}, "out": 0.3781381308251094},
+  {"name": "from the tests 3", "in": {"c":[0.32,0.72,0,1],"duration":0.26,"t":0.1}, "out": 0.9105541208086176},
+  {"name": "from the tests 4", "in": {"c":[0.3,0.7,0.5,1],"duration":0.085,"t":0.1}, "out": 1},
+  {"name": "edge 1", "in": {"c":[1001,-1,1001,19],"duration":31.01,"t":256}, "out": -0.0009923453916482834},
+  {"name": "from the tests 5", "in": {"c":[0.32,0.72,0,1],"duration":0.26,"t":0}, "out": 9.59232693276135e-16}
+]}
+]}

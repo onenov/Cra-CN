@@ -1,0 +1,21 @@
+{"format": 1, "source": "CopyURL.swift", "functions": [
+{"id": "CopyURL.source(commandBarOpen:rowURL:rowIsPage:)", "takes": [["commandBarOpen", "Bool"], ["rowURL", "String?"], ["rowIsPage", "Bool"]], "gives": "CopyURL.Source", "cases": [
+  {"name": "edge 1", "in": {"commandBarOpen":false,"rowIsPage":true,"rowURL":"http"}, "out": "tabs"},
+  {"name": "edge 2", "in": {"commandBarOpen":true,"rowIsPage":true,"rowURL":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": {"commandBarRow":["https://www.example.com/path/page.html?q=1&b=two#part"]}},
+  {"name": "edge 3", "in": {"commandBarOpen":true,"rowIsPage":false,"rowURL":null}, "out": "tabs"},
+  {"name": "edge 4", "in": {"commandBarOpen":true,"rowIsPage":true,"rowURL":"https://github.com/crabrowser/cra/issues/1758chrome://settings"}, "out": {"commandBarRow":["https://github.com/crabrowser/cra/issues/1758chrome://settings"]}},
+  {"name": "edge 5", "in": {"commandBarOpen":true,"rowIsPage":true,"rowURL":"a"}, "out": {"commandBarRow":["a"]}},
+  {"name": "edge 6", "in": {"commandBarOpen":true,"rowIsPage":true,"rowURL":"https://youtube.com/"}, "out": {"commandBarRow":["https://youtube.com/"]}}
+]},
+{"id": "CopyURL.webAddress(_:)", "takes": [["text", "String"]], "gives": "URL?", "cases": [
+  {"name": "edge 1", "in": {"text":"https://example.com/a%20b?id=7#section"}, "out": "https://example.com/a%20b?id=7#section"},
+  {"name": "edge 2", "in": {"text":"http"}, "out": null},
+  {"name": "edge 3", "in": {"text":""}, "out": null},
+  {"name": "edge 4", "in": {"text":" "}, "out": null},
+  {"name": "edge 5", "in": {"text":"👩‍👩‍👧🇩🇰"}, "out": null},
+  {"name": "edge 6", "in": {"text":"file:///tmp/example"}, "out": null},
+  {"name": "from the tests 1", "in": {"text":"http://example.com"}, "out": "http://example.com"},
+  {"name": "from the tests 2", "in": {"text":"https://example.com/?tag=[Draft]%20Notes"}, "out": "https://example.com/?tag=%5BDraft%5D%20Notes"},
+  {"name": "from the tests 3", "in": {"text":"https://example.com/a%20b?id=7#section\nhttps://example.com/a%20b?id=7#section"}, "out": null}
+]}
+]}

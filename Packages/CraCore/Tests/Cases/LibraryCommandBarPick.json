@@ -1,0 +1,11 @@
+{"format": 1, "source": "LibraryCommandBarPick.swift", "functions": [
+{"id": "LibraryCommandBarPick.closesLibrary(shownBefore:now:picked:)", "takes": [["before", "CommandBarClosing.Shown"], ["now", "CommandBarClosing.Shown"], ["picked", "UUID?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":null},"now":{"space":"00000001-0000-4000-8000-000000000001","tab":null},"picked":null}, "out": false},
+  {"name": "from the tests 2", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"now":{"space":"00000001-0000-4000-8000-000000000001","tab":null},"picked":null}, "out": false},
+  {"name": "from the tests 3", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"now":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"picked":null}, "out": false},
+  {"name": "from the tests 4", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"now":{"space":"00000003-0000-4000-8000-000000000003","tab":null},"picked":null}, "out": true},
+  {"name": "from the tests 5", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"now":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"picked":"00000002-0000-4000-8000-000000000002"}, "out": true},
+  {"name": "from the tests 6", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":null},"now":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"picked":null}, "out": true},
+  {"name": "from the tests 7", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"now":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"picked":"00000003-0000-4000-8000-000000000003"}, "out": false}
+]}
+]}

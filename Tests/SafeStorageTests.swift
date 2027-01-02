@@ -1,5 +1,6 @@
 import CraCore
 import Foundation
+import Security
 import SQLite3
 
 /// Minimal stand-in for `AppPaths` so the harness compiles `SafeStorage.swift`
@@ -58,6 +59,10 @@ struct SafeStorageTests {
     private static var passed = 0
 
     static func main() {
+        run("automaticRelaunchNeedsTheExistingItem", automaticRelaunchNeedsTheExistingItem)
+        run("automaticRelaunchStartsWithoutAnItem", automaticRelaunchStartsWithoutAnItem)
+        run("aLaunchWithAnUpdateComingReadsTheKeyFirst") { try aLaunchWithAnUpdateComingReadsTheKeyFirst() }
+        run("onlyAnAbsentItemIsMissing", onlyAnAbsentItemIsMissing)
         run("markerWriteFailureStillSetsUsesKeychain", markerWriteFailureStillSetsUsesKeychain)
         run("prepareWithAndWithoutMarkerWhenProfileBusy", prepareWithAndWithoutMarkerWhenProfileBusy)
         run("prepareWithoutTheKeychainKeyNeverTouchesIt", prepareWithoutTheKeychainKeyNeverTouchesIt)
@@ -166,6 +171,81 @@ struct SafeStorageTests {
         let encrypted = ChromiumCrypto.encrypt(Data(plaintext.utf8), key: mockKey)
         expect(insertBlob(db, sql: "INSERT INTO cookies (name, encrypted_value) VALUES ('sid', ?)", blob: encrypted), "insert cookie")
         return url
+    }
+
+    private static func automaticRelaunchNeedsTheExistingItem() throws {
+        try withTempDir { root in
+            let db = try createCookiesDB(at: root.appendingPathComponent("Default"), plaintext: "session")
+            SafeStorage.prepare(profileIsFree: true, root: root, canMigrate: { true }, readSecret: { testSecret })
+            let saved = try Data(contentsOf: db)
+            var reads = 0
+            func open(_ available: SafeStorage.StoredSecret, automatic: Bool = true, allowed: Bool = true) -> Bool {
+                SafeStorage.prepare(profileIsFree: true, mayUseKeychainKey: allowed, root: root,
+                                    canMigrate: { false }, readSecret: { fatalError("unexpected migration") })
+                return SafeStorage.canStartChromium(automaticUpdate: automatic) {
+                    reads += 1
+                    return available
+                }
+            }
+            expect(open(.refused, automatic: false), "a normal launch keeps the lazy lookup")
+            expect(open(.refused, allowed: false), "a test launch stays on its mock key")
+            expect(reads == 0, "neither launch probes the Keychain")
+            expect(!open(.refused), "a denied Keychain read stops Chromium before it loads the cookies")
+            expect(!open(.found("")), "an empty item cannot open the profile")
+            let preserved = try Data(contentsOf: db)
+            expect(saved == preserved, "failed attempts left the cookie database untouched")
+            expect(open(.found(testSecret)), "the same profile opens on the next launch after unlock")
+            expect(reads == 3, "each automatic launch checks the item once")
+        }
+    }
+
+    // A reset login Keychain, or a data folder brought from another Mac: the profile's marker is there and the item is not.
+    // Stopping would leave Cra closed for good, since nothing can be unlocked.
+    private static func automaticRelaunchStartsWithoutAnItem() throws {
+        try withTempDir { root in
+            SafeStorage.prepare(profileIsFree: true, root: root, canMigrate: { true }, readSecret: { testSecret })
+            SafeStorage.prepare(profileIsFree: true, root: root, canMigrate: { false }, readSecret: { fatalError("unexpected migration") })
+            expect(SafeStorage.usesKeychain, "the profile is the Keychain's")
+            expect(SafeStorage.canStartChromium(automaticUpdate: true) { .missing }, "a missing item doesn't keep Cra closed")
+            expect(!SafeStorage.canStartChromium(automaticUpdate: true) { .refused }, "one that is there and refused does")
+            // The flags page's Relaunch (#3313): Chromium starts Cra again by itself, and deletes what it can't decrypt.
+            expect(!SafeStorage.canStartChromium(automaticUpdate: false, restartedByChromium: true) { .refused }, "a refused item stops Chromium's own restart")
+            expect(SafeStorage.canStartChromium(automaticUpdate: false, restartedByChromium: true) { .found(testSecret) }, "a readable one lets it start")
+        }
+    }
+
+    // promise: #3313
+    // An update has yet to install under this Cra: its key is read before Chromium starts, not when Chromium first needs it.
+    private static func aLaunchWithAnUpdateComingReadsTheKeyFirst() throws {
+        try withTempDir { root in
+            SafeStorage.prepare(profileIsFree: true, root: root, canMigrate: { true }, readSecret: { testSecret })
+            SafeStorage.prepare(profileIsFree: true, root: root, canMigrate: { false }, readSecret: { fatalError("unexpected migration") })
+            var reads = 0
+            func opens(_ secret: SafeStorage.StoredSecret, coming: Bool) -> Bool {
+                SafeStorage.canStartChromium(automaticUpdate: false, updateIsComing: coming) { reads += 1; return secret }
+            }
+            expect(opens(.found(testSecret), coming: true) && reads == 1, "the key is read while this Cra is still the one on disk")
+            expect(!opens(.refused, coming: true), "a refused one keeps Chromium from dropping what it can't decrypt")
+            expect(opens(.refused, coming: false) && reads == 2, "with no update coming Chromium asks for it itself")
+        }
+    }
+
+    // What macOS answers for the item, as Cra tells it apart: a refusal read as "none" would start Chromium without the key.
+    private static func onlyAnAbsentItemIsMissing() throws {
+        func answer(_ status: OSStatus, _ item: AnyObject? = nil) -> String {
+            switch SafeStorage.storedSecret(status: status, item: item) {
+            case .found(let secret): return "found \(secret)"
+            case .missing: return "missing"
+            case .refused: return "refused"
+            }
+        }
+        expect(answer(errSecSuccess, Data("key".utf8) as NSData) == "found key", "the item's own secret")
+        expect(answer(errSecItemNotFound) == "missing", "no item")
+        let errSecInDarkWake: OSStatus = -25320
+        for status in [errSecInteractionNotAllowed, errSecAuthFailed, errSecUserCanceled, errSecInDarkWake, errSecNoSuchKeychain] {
+            expect(answer(status) == "refused", "status \(status) is no missing item")
+        }
+        expect(answer(errSecSuccess, Data([0xff, 0xfe]) as NSData) == "refused", "an item that isn't text can't be used")
     }
 
     // A Cra something outside drives (LaunchControl): the mock key, whether the folder has the marker or could be migrated.

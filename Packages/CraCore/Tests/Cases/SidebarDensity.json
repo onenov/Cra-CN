@@ -1,0 +1,172 @@
+{"format": 1, "source": "SidebarDensity.swift", "functions": [
+{"id": "SidebarDensity read and written", "takes": [["json", "SidebarDensity"]], "gives": "SidebarDensity", "cases": [
+  {"name": "edge 1", "in": {"json":"arc"}, "out": "arc"},
+  {"name": "edge 2", "in": {"json":"compact"}, "out": "compact"}
+]},
+{"id": "SidebarDensity.height(rows:)", "takes": [["self", "SidebarDensity"], ["rows", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"rows":8,"self":"arc"}, "out": 327},
+  {"name": "edge 2", "in": {"rows":-38,"self":"compact"}, "out": 0},
+  {"name": "edge 3", "in": {"rows":102,"self":"compact"}, "out": 3365},
+  {"name": "edge 4", "in": {"rows":19,"self":"arc"}, "out": 778},
+  {"name": "edge 5", "in": {"rows":6,"self":"arc"}, "out": 245},
+  {"name": "edge 6", "in": {"rows":43,"self":"compact"}, "out": 1418}
+]},
+{"id": "SidebarDensity.rowCorner", "takes": [["self", "SidebarDensity"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":"arc"}, "out": 10},
+  {"name": "edge 2", "in": {"self":"compact"}, "out": 8}
+]},
+{"id": "SidebarDensity.rowHeight", "takes": [["self", "SidebarDensity"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":"arc"}, "out": 40},
+  {"name": "edge 2", "in": {"self":"compact"}, "out": 32}
+]},
+{"id": "SidebarDensity.rowSpacing", "takes": [["self", "SidebarDensity"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":"arc"}, "out": 1},
+  {"name": "edge 2", "in": {"self":"compact"}, "out": 1}
+]},
+{"id": "SidebarDensity.tabHeight", "takes": [["self", "SidebarDensity"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":"arc"}, "out": 40},
+  {"name": "edge 2", "in": {"self":"compact"}, "out": 32}
+]},
+{"id": "TabSize.arc", "takes": [], "gives": "TabSize", "cases": [
+  {"name": "value", "out": {"favoritesPerRow":4,"narrow":false,"roundness":{"factor":1},"rowHeight":40,"stretchLastFavoritesRow":false,"textSize":14}}
+]},
+{"id": "TabSize.arcHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "TabSize.arcText", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "TabSize.arcTileCorner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "TabSize.boxCorner(level:height:)", "takes": [["self", "TabSize"], ["level", "Int"], ["height", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"height":28,"level":1,"self":{"favoritesPerRow":328,"height":1,"narrow":true,"roundness":{"factor":329,"percent":7},"stretchLastFavoritesRow":false,"text":42.21}}, "out": 0},
+  {"name": "edge 2", "in": {"height":100,"level":200,"self":{"favoritesPerRow":30,"height":99,"narrow":true,"roundness":{"percent":11.99},"stretchLastFavoritesRow":true,"text":14.01}}, "out": 0},
+  {"name": "edge 3", "in": {"height":6.841,"level":99,"self":{"favoritesPerRow":8,"height":8,"narrow":false,"roundness":{"percent":9999.99},"stretchLastFavoritesRow":false,"text":4.852}}, "out": 3},
+  {"name": "edge 4", "in": {"height":29,"level":0,"self":{"favoritesPerRow":1,"height":100,"narrow":false,"roundness":{"percent":7},"stretchLastFavoritesRow":false,"text":101}}, "out": 1},
+  {"name": "edge 5", "in": {"height":26.122,"level":-2,"self":{"favoritesPerRow":0,"height":-2,"narrow":true,"roundness":{"percent":2},"stretchLastFavoritesRow":true,"text":0.02}}, "out": 8},
+  {"name": "edge 6", "in": {"height":600,"level":-1,"self":{"favoritesPerRow":2,"height":2,"narrow":true,"roundness":{"percent":0.762},"stretchLastFavoritesRow":false,"text":2.5}}, "out": 4}
+]},
+{"id": "TabSize.cardCorner(level:)", "takes": [["self", "TabSize"], ["level", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"level":1,"self":{"favoritesPerRow":100,"height":1234.5,"narrow":true,"roundness":{"percent":12},"stretchLastFavoritesRow":false,"text":1}}, "out": 0},
+  {"name": "edge 2", "in": {"level":-2,"self":{"favoritesPerRow":24,"height":5,"narrow":false,"roundness":{"percent":4.99},"stretchLastFavoritesRow":false,"text":2.5}}, "out": 8},
+  {"name": "edge 3", "in": {"level":2,"self":{"favoritesPerRow":4,"height":3,"narrow":false,"roundness":{"percent":90},"stretchLastFavoritesRow":true,"text":3}}, "out": 4},
+  {"name": "edge 4", "in": {"level":33,"self":{"favoritesPerRow":0,"height":0.9,"narrow":true,"roundness":{"percent":3.5},"stretchLastFavoritesRow":true,"text":9999.99}}, "out": 0},
+  {"name": "edge 5", "in": {"level":-200,"self":{"favoritesPerRow":36,"height":27.99,"narrow":false,"roundness":{"percent":12},"stretchLastFavoritesRow":false,"text":-3}}, "out": 18},
+  {"name": "edge 6", "in": {"level":0,"self":{"favoritesPerRow":23,"height":0,"narrow":true,"roundness":{"percent":47},"stretchLastFavoritesRow":true,"text":46}}, "out": 5}
+]},
+{"id": "TabSize.clampedHeight(_:)", "takes": [["height", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"height":-5}, "out": 28},
+  {"name": "from the tests 2", "in": {"height":"NaN"}, "out": 40},
+  {"name": "from the tests 3", "in": {"height":27.4}, "out": 28},
+  {"name": "from the tests 4", "in": {"height":"Infinity"}, "out": 40},
+  {"name": "from the tests 5", "in": {"height":29}, "out": 29},
+  {"name": "from the tests 6", "in": {"height":30}, "out": 30}
+]},
+{"id": "TabSize.clampedText(_:)", "takes": [["size", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"size":0}, "out": 11},
+  {"name": "from the tests 2", "in": {"size":"NaN"}, "out": 14},
+  {"name": "from the tests 3", "in": {"size":10.6}, "out": 11},
+  {"name": "from the tests 4", "in": {"size":12}, "out": 12},
+  {"name": "from the tests 5", "in": {"size":13}, "out": 13},
+  {"name": "from the tests 6", "in": {"size":15}, "out": 15}
+]},
+{"id": "TabSize.fillInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "TabSize.fitsSubtitle(rowHeight:titleLine:subtitleLine:)", "takes": [["rowHeight", "CGFloat"], ["titleLine", "CGFloat"], ["subtitleLine", "CGFloat"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"rowHeight":28,"subtitleLine":14,"titleLine":14}, "out": false},
+  {"name": "edge 1", "in": {"rowHeight":7,"subtitleLine":-0.5,"titleLine":28}, "out": false},
+  {"name": "edge 2", "in": {"rowHeight":17,"subtitleLine":26.611,"titleLine":8.247}, "out": false},
+  {"name": "edge 3", "in": {"rowHeight":0.567,"subtitleLine":36.01,"titleLine":0.577}, "out": false},
+  {"name": "from the tests 2", "in": {"rowHeight":33,"subtitleLine":14,"titleLine":14}, "out": true}
+]},
+{"id": "TabSize.height(rows:)", "takes": [["self", "TabSize"], ["rows", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"rows":33,"self":{"favoritesPerRow":0,"height":701,"narrow":true,"roundness":{"percent":100},"stretchLastFavoritesRow":false,"text":-701}}, "out": 1484},
+  {"name": "edge 2", "in": {"rows":5000,"self":{"favoritesPerRow":23,"height":1229,"narrow":true,"roundness":{"percent":15.59},"stretchLastFavoritesRow":false,"text":1.01}}, "out": 224999},
+  {"name": "edge 3", "in": {"rows":6,"self":{"favoritesPerRow":50,"height":2,"narrow":true,"roundness":{"factor":161.5,"percent":7},"stretchLastFavoritesRow":true,"text":161.5}}, "out": 173},
+  {"name": "edge 4", "in": {"rows":-2000,"self":{"favoritesPerRow":5,"height":1441,"narrow":true,"roundness":{"factor":5.99,"percent":65},"stretchLastFavoritesRow":false,"text":-1}}, "out": 0},
+  {"name": "edge 5", "in": {"rows":21,"self":{"favoritesPerRow":899,"height":1.333333,"narrow":true,"roundness":{"factor":284,"percent":9999.99},"stretchLastFavoritesRow":false,"text":31.99}}, "out": 608},
+  {"name": "edge 6", "in": {"rows":332,"self":{"favoritesPerRow":-989,"height":14,"narrow":true,"roundness":{"percent":0},"stretchLastFavoritesRow":true,"text":312}}, "out": 9627}
+]},
+{"id": "TabSize.heightRange", "takes": [], "gives": "ClosedRange<Double>", "cases": [
+  {"name": "value", "out": [28,44]}
+]},
+{"id": "TabSize.rowCorner", "takes": [["self", "TabSize"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"favoritesPerRow":8,"height":102,"narrow":true,"roundness":{"factor":-8,"percent":65},"stretchLastFavoritesRow":true,"text":200}}, "out": 8},
+  {"name": "edge 2", "in": {"self":{"favoritesPerRow":51,"height":0.125,"narrow":false,"roundness":{"percent":12},"stretchLastFavoritesRow":false,"text":7}}, "out": 1},
+  {"name": "edge 3", "in": {"self":{"favoritesPerRow":19,"height":-0.1,"narrow":true,"roundness":{"percent":83.913},"stretchLastFavoritesRow":true,"text":255}}, "out": 6},
+  {"name": "edge 4", "in": {"self":{"favoritesPerRow":1,"height":1,"narrow":false,"roundness":{"percent":2},"stretchLastFavoritesRow":true,"text":0.99}}, "out": 0},
+  {"name": "edge 5", "in": {"self":{"favoritesPerRow":0,"height":14.9,"narrow":false,"roundness":{"percent":9999.99},"stretchLastFavoritesRow":true,"text":1.5}}, "out": 14},
+  {"name": "edge 6", "in": {"self":{"favoritesPerRow":8,"height":5.223,"narrow":true,"roundness":{"factor":4.99,"percent":100},"stretchLastFavoritesRow":false,"text":100}}, "out": 7}
+]},
+{"id": "TabSize.rowFillCorner", "takes": [["self", "TabSize"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"favoritesPerRow":2,"height":41,"narrow":false,"roundness":{"factor":0.333333,"percent":12},"stretchLastFavoritesRow":true,"text":0}}, "out": 1},
+  {"name": "edge 2", "in": {"self":{"favoritesPerRow":60,"height":47,"narrow":false,"roundness":{"percent":1233.5},"stretchLastFavoritesRow":true,"text":1234.5}}, "out": 20},
+  {"name": "edge 3", "in": {"self":{"favoritesPerRow":45,"height":45,"narrow":true,"roundness":{"factor":3,"percent":100},"stretchLastFavoritesRow":true,"text":20.882}}, "out": 11},
+  {"name": "edge 4", "in": {"self":{"favoritesPerRow":1,"height":528,"narrow":true,"roundness":{"percent":0.09},"stretchLastFavoritesRow":true,"text":528}}, "out": 0},
+  {"name": "edge 5", "in": {"self":{"favoritesPerRow":45,"height":0.1,"narrow":false,"roundness":{"percent":3.5},"stretchLastFavoritesRow":false,"text":1.1}}, "out": 0},
+  {"name": "edge 6", "in": {"self":{"favoritesPerRow":45,"height":28.01,"narrow":false,"roundness":{"factor":-0.01,"percent":65},"stretchLastFavoritesRow":true,"text":0}}, "out": 5}
+]},
+{"id": "TabSize.rowSpacing", "takes": [["self", "TabSize"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"favoritesPerRow":59,"height":200,"narrow":true,"roundness":{"factor":59.01,"percent":83.913},"stretchLastFavoritesRow":false,"text":59}}, "out": 1},
+  {"name": "edge 2", "in": {"self":{"favoritesPerRow":4,"height":-2.5,"narrow":true,"roundness":{"percent":11.99},"stretchLastFavoritesRow":false,"text":2}}, "out": 1},
+  {"name": "edge 3", "in": {"self":{"favoritesPerRow":10,"height":29,"narrow":false,"roundness":{"percent":29},"stretchLastFavoritesRow":true,"text":15}}, "out": 1},
+  {"name": "edge 4", "in": {"self":{"favoritesPerRow":1441,"height":-0.9,"narrow":true,"roundness":{"percent":9999.99},"stretchLastFavoritesRow":false,"text":-0.9}}, "out": 1}
+]},
+{"id": "TabSize.spaceNameSize", "takes": [["self", "TabSize"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"favoritesPerRow":15,"height":13,"narrow":false,"roundness":{"factor":399,"percent":10000},"stretchLastFavoritesRow":true,"text":10.612}}, "out": 13},
+  {"name": "edge 2", "in": {"self":{"favoritesPerRow":32,"height":-50,"narrow":false,"roundness":{"percent":9999.99},"stretchLastFavoritesRow":true,"text":-0.01}}, "out": 13},
+  {"name": "edge 3", "in": {"self":{"favoritesPerRow":4,"height":50,"narrow":true,"roundness":{"percent":15},"stretchLastFavoritesRow":false,"text":99}}, "out": 15},
+  {"name": "edge 4", "in": {"self":{"favoritesPerRow":23,"height":30.01,"narrow":true,"roundness":{"percent":9999.99},"stretchLastFavoritesRow":true,"text":29.01}}, "out": 15},
+  {"name": "edge 5", "in": {"self":{"favoritesPerRow":41,"height":0,"narrow":false,"roundness":{"factor":0.087,"percent":100},"stretchLastFavoritesRow":false,"text":15.01}}, "out": 14}
+]},
+{"id": "TabSize.tabFillCorner", "takes": [["self", "TabSize"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"favoritesPerRow":51,"height":36.01,"narrow":false,"roundness":{"percent":65},"stretchLastFavoritesRow":false,"text":400}}, "out": 7},
+  {"name": "edge 2", "in": {"self":{"favoritesPerRow":16,"height":27,"narrow":false,"roundness":{"factor":40,"percent":0.09},"stretchLastFavoritesRow":false,"text":1234.5}}, "out": 0},
+  {"name": "edge 3", "in": {"self":{"favoritesPerRow":16,"height":4,"narrow":true,"roundness":{"percent":4},"stretchLastFavoritesRow":true,"text":313}}, "out": 0},
+  {"name": "edge 4", "in": {"self":{"favoritesPerRow":16,"height":1.25,"narrow":false,"roundness":{"percent":32.01},"stretchLastFavoritesRow":false,"text":1.25}}, "out": 2},
+  {"name": "edge 5", "in": {"self":{"favoritesPerRow":4,"height":32,"narrow":true,"roundness":{"percent":100},"stretchLastFavoritesRow":false,"text":4}}, "out": 9},
+  {"name": "edge 6", "in": {"self":{"favoritesPerRow":-16,"height":66,"narrow":true,"roundness":{"percent":7},"stretchLastFavoritesRow":false,"text":0.01}}, "out": 1}
+]},
+{"id": "TabSize.textRange", "takes": [], "gives": "ClosedRange<Double>", "cases": [
+  {"name": "value", "out": [11,16]}
+]},
+{"id": "TabSize.textScale", "takes": [["self", "TabSize"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"favoritesPerRow":8,"height":0.99,"narrow":true,"roundness":{"factor":0.178,"percent":100},"stretchLastFavoritesRow":true,"text":0.25}}, "out": 1},
+  {"name": "edge 2", "in": {"self":{"favoritesPerRow":0,"height":0,"narrow":true,"roundness":{"factor":4,"percent":100},"stretchLastFavoritesRow":false,"text":3.99}}, "out": 1},
+  {"name": "edge 3", "in": {"self":{"favoritesPerRow":15,"height":1,"narrow":true,"roundness":{"factor":48,"percent":10000},"stretchLastFavoritesRow":true,"text":-1}}, "out": 1},
+  {"name": "edge 4", "in": {"self":{"favoritesPerRow":0,"height":0.49,"narrow":false,"roundness":{"factor":2,"percent":0.09},"stretchLastFavoritesRow":true,"text":0.99}}, "out": 1},
+  {"name": "edge 5", "in": {"self":{"favoritesPerRow":0,"height":63,"narrow":false,"roundness":{"percent":100},"stretchLastFavoritesRow":true,"text":1000}}, "out": 1.1428571428571428}
+]},
+{"id": "TabSize.tileCorner", "takes": [["self", "TabSize"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"favoritesPerRow":100,"height":49,"narrow":false,"roundness":{"percent":18.01},"stretchLastFavoritesRow":false,"text":98.99}}, "out": 2},
+  {"name": "edge 2", "in": {"self":{"favoritesPerRow":13,"height":27,"narrow":false,"roundness":{"percent":4},"stretchLastFavoritesRow":false,"text":1.99}}, "out": 0},
+  {"name": "edge 3", "in": {"self":{"favoritesPerRow":101,"height":44.806,"narrow":false,"roundness":{"percent":83.913},"stretchLastFavoritesRow":false,"text":9.249}}, "out": 10},
+  {"name": "edge 4", "in": {"self":{"favoritesPerRow":12,"height":199,"narrow":false,"roundness":{"factor":46,"percent":10000},"stretchLastFavoritesRow":true,"text":28}}, "out": 24},
+  {"name": "edge 5", "in": {"self":{"favoritesPerRow":45,"height":1,"narrow":false,"roundness":{"percent":10000},"stretchLastFavoritesRow":true,"text":36}}, "out": 17},
+  {"name": "edge 6", "in": {"self":{"favoritesPerRow":26,"height":44,"narrow":true,"roundness":{"factor":4,"percent":7},"stretchLastFavoritesRow":true,"text":1.5}}, "out": 1}
+]},
+{"id": "TabSize.tileCorner(on:)", "takes": [["self", "TabSize"], ["size", "CGSize"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"favoritesPerRow":13,"height":90,"narrow":false,"roundness":{"percent":50},"stretchLastFavoritesRow":true,"text":-0.5},"size":{"height":64,"width":16}}, "out": 6},
+  {"name": "edge 2", "in": {"self":{"favoritesPerRow":7,"height":47,"narrow":false,"roundness":{"percent":10000},"stretchLastFavoritesRow":true,"text":47.01},"size":{"height":0.5,"width":1234.5}}, "out": 0},
+  {"name": "edge 3", "in": {"self":{"favoritesPerRow":3,"height":4,"narrow":true,"roundness":{"percent":36.01},"stretchLastFavoritesRow":false,"text":6},"size":{"height":36,"width":18.005}}, "out": 5},
+  {"name": "edge 4", "in": {"self":{"favoritesPerRow":16,"height":255,"narrow":false,"roundness":{"factor":7.255,"percent":83.913},"stretchLastFavoritesRow":true,"text":7.255},"size":{"height":7.255,"width":8.255}}, "out": 3},
+  {"name": "edge 5", "in": {"self":{"favoritesPerRow":45,"height":13.906,"narrow":true,"roundness":{"factor":100,"percent":100},"stretchLastFavoritesRow":true,"text":13},"size":{"height":2,"width":35}}, "out": 1},
+  {"name": "edge 6", "in": {"self":{"favoritesPerRow":18,"height":8,"narrow":false,"roundness":{"factor":1,"percent":100},"stretchLastFavoritesRow":false,"text":-0.5},"size":{"height":24,"width":201}}, "out": 12}
+]},
+{"id": "TabSize.tileFavicon", "takes": [["self", "TabSize"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"favoritesPerRow":55,"height":4,"narrow":false,"roundness":{"percent":65},"stretchLastFavoritesRow":false,"text":4}}, "out": 16},
+  {"name": "edge 2", "in": {"self":{"favoritesPerRow":17,"height":157.887,"narrow":false,"roundness":{"percent":0.09},"stretchLastFavoritesRow":true,"text":48}}, "out": 18},
+  {"name": "edge 3", "in": {"self":{"favoritesPerRow":10,"height":10,"narrow":true,"roundness":{"factor":10,"percent":83.913},"stretchLastFavoritesRow":false,"text":14}}, "out": 16},
+  {"name": "edge 4", "in": {"self":{"favoritesPerRow":7,"height":17,"narrow":false,"roundness":{"factor":11,"percent":12},"stretchLastFavoritesRow":false,"text":15}}, "out": 17}
+]},
+{"id": "TabSize.tileHeight", "takes": [["self", "TabSize"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"favoritesPerRow":32,"height":32.01,"narrow":false,"roundness":{"percent":7},"stretchLastFavoritesRow":true,"text":0}}, "out": 36},
+  {"name": "edge 2", "in": {"self":{"favoritesPerRow":1234,"height":1234.5,"narrow":false,"roundness":{"percent":10000},"stretchLastFavoritesRow":false,"text":1234.51}}, "out": 60},
+  {"name": "edge 3", "in": {"self":{"favoritesPerRow":0,"height":1,"narrow":true,"roundness":{"percent":7},"stretchLastFavoritesRow":true,"text":1}}, "out": 31},
+  {"name": "edge 4", "in": {"self":{"favoritesPerRow":256,"height":38.01,"narrow":true,"roundness":{"percent":39.01},"stretchLastFavoritesRow":false,"text":2.5}}, "out": 44},
+  {"name": "edge 5", "in": {"self":{"favoritesPerRow":-6,"height":24.01,"narrow":false,"roundness":{"factor":0,"percent":9999.99},"stretchLastFavoritesRow":true,"text":24.01}}, "out": 35},
+  {"name": "edge 6", "in": {"self":{"favoritesPerRow":128,"height":39.99,"narrow":false,"roundness":{"percent":7},"stretchLastFavoritesRow":false,"text":39.99}}, "out": 54}
+]}
+]}

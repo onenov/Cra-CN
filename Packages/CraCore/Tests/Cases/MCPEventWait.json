@@ -1,0 +1,117 @@
+{"format": 1, "source": "MCPEventWait.swift", "functions": [
+{"id": "MCPEventWait.Window.excluded(_:)", "takes": [["self", "MCPEventWait.Window"], ["kind", "MCPEventWait.Kind"]], "gives": "Set<Int>", "cases": [
+  {"name": "edge 1", "in": {"kind":"console","self":{"since":"2026-01-22T12:00:00Z"}}, "out": []},
+  {"name": "edge 2", "in": {"kind":"closed","self":{"since":"2026-01-15T12:00:00Z"}}, "out": []},
+  {"name": "edge 3", "in": {"kind":"dialog","self":{"since":"2026-01-14T12:00:00Z"}}, "out": []},
+  {"name": "edge 4", "in": {"kind":"download","self":{"since":"2026-01-16T12:00:00Z"}}, "out": []},
+  {"name": "edge 5", "in": {"kind":"response","self":{"since":"2025-12-16T12:00:00Z"}}, "out": []},
+  {"name": "edge 6", "in": {"kind":"console","self":{"since":"2026-01-15T12:00:00.500Z"}}, "out": []}
+]},
+{"id": "MCPEventWait.Window.report(_:id:)", "takes": [["self", "MCPEventWait.Window"], ["kind", "MCPEventWait.Kind"], ["id", "Int"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"id":1,"kind":"closed","self":{"since":"2026-01-15T12:00:00Z"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"id":0,"kind":"dialog","self":{"since":"2026-01-15T12:00:59Z"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"id":0,"kind":"response","self":{"since":"1970-01-01T00:00:00Z"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"id":512,"kind":"console","self":{"since":"2026-01-16T12:00:00Z"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"id":1000,"kind":"download","self":{"since":"2026-01-15T12:01:00Z"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"id":999,"kind":"console","self":{"since":"2026-01-15T12:00:00.500Z"}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPEventWait.kind(_:)", "takes": [["arguments", "[String: Any]"]], "gives": "MCPEventWait.Kind?", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":{"tabId":"id","timeoutMs":0}}, "out": null},
+  {"name": "from the tests 2", "in": {"arguments":{"selector":"#go","state":"actionable","tabId":"id"}}, "out": null},
+  {"name": "from the tests 3", "in": {"arguments":{"event":"console","match":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","tabId":"id"}}, "out": "console"},
+  {"name": "from the tests 4", "in": {"arguments":{"tabId":"00000001-0000-4000-8000-000000000001"}}, "out": null},
+  {"name": "from the tests 5", "in": {"arguments":{"state":"actionable","tabId":"id"}}, "out": null},
+  {"name": "edge 1", "in": {"arguments":{"WAIT":"#FFF","banana no download ended":-2,"no download ended":[{"console":["text","<b class=\"x\">&amp;</b>","sta"]}]}}, "out": null},
+  {"name": "edge 2", "in": {"arguments":{"Event doesn't go with":[],"Tabid":{"id":{},"x":null},"sub.example.co.uk":512}}, "out": null},
+  {"name": "edge 3", "in": {"arguments":{" page_dialog ":{"boom":"  page_dialog  ","event":"what is this?","match":true,"text":"Wait timed out; "},"page_dialog":[[0,"A",["match"," 1 ","👩‍👩‍👧🇩🇰"]],["page_download","A"],[]],"👩‍👩‍👧🇩🇰":0}}, "out": null},
+  {"name": "from the tests 6", "in": {"arguments":{"event":"closed","match":"x","tabId":"id"}}, "out": "closed"},
+  {"name": "from the tests 7", "in": {"arguments":{"event":"closed","tabId":"id","timeoutMs":0}}, "out": "closed"},
+  {"name": "from the tests 8", "in": {"arguments":{"event":"dialog","tabId":"id","timeoutMs":0}}, "out": "dialog"},
+  {"name": "from the tests 9", "in": {"arguments":{"event":"console","tabId":"id","timeoutMs":0}}, "out": "console"},
+  {"name": "from the tests 10", "in": {"arguments":{"event":"download","tabId":"id","timeoutMs":0}}, "out": "download"},
+  {"name": "from the tests 11", "in": {"arguments":{"event":"response","tabId":"id","timeoutMs":0}}, "out": "response"},
+  {"name": "from the tests 12", "in": {"arguments":{"event":"response","level":"error","tabId":"id"}}, "out": "response"},
+  {"name": "from the tests 13", "in": {"arguments":{"event":"download","match":"report","tabId":"id"}}, "out": "download"}
+]},
+{"id": "MCPEventWait.matchLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 512}
+]},
+{"id": "MCPEventWait.matches(dialog:match:)", "takes": [["dialog", "[String: Any]"], ["match", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"dialog":{"#FFF":[],"message":1},"match":"page_type"}, "out": false},
+  {"name": "edge 2", "in": {"dialog":{"Key=value":true,"cofirm":[{"alert":-30,"message":["ti"],"page_click":7}]},"match":"page_click"}, "out": false},
+  {"name": "edge 3", "in": {"dialog":{"[1,2]":["",[{"alert":"page_read"},"Wait timed out; ",["#FFF"]],-1]},"match":"event"}, "out": false},
+  {"name": "edge 4", "in": {"dialog":{"github.com/a/bpage_history":{"confirm":false,"delete":"æøå É 日本語","page_navigate":true,"tab_show":3},"unmet":{"delete":"","message":{"completed":256,"page_dialog":{"alert":"type"},"page_evaluate":[],"page_snapshot":3}}},"match":"page_type.selector"}, "out": false},
+  {"name": "edge 5", "in": {"dialog":{"confirm":100},"match":"Delete it?-no matching response arrived"}, "out": false},
+  {"name": "edge 6", "in": {"dialog":{"page_snapshot":"","type/http://localhost:3000":"Delete it?"},"match":null}, "out": true},
+  {"name": "edge 7", "in": {"dialog":{"<b class=\"x\">&amp;</b>":[],"page_history":3,"selec":2},"match":null}, "out": true},
+  {"name": "edge 8", "in": {"dialog":{"confirm":{"page_evaluate":[true,"page_navigate.the tab is still open",null],"page_type":3},"message":["page_navigate"],"w":3},"match":null}, "out": true},
+  {"name": "from the tests 1", "in": {"dialog":{"message":"","type":"alert"},"match":null}, "out": true},
+  {"name": "from the tests 2", "in": {"dialog":{"message":"Delete it?","type":"confirm"},"match":"save"}, "out": false},
+  {"name": "from the tests 3", "in": {"dialog":{"message":"Delete it?","type":"confirm"},"match":"delete"}, "out": true}
+]},
+{"id": "MCPEventWait.problem(arguments:)", "takes": [["arguments", "[String: Any]"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":{"tabId":"id","timeoutMs":0}}, "out": null},
+  {"name": "from the tests 2", "in": {"arguments":{"selector":"#go","state":"actionable","tabId":"id"}}, "out": null},
+  {"name": "from the tests 3", "in": {"arguments":{"tabId":"00000001-0000-4000-8000-000000000001"}}, "out": null},
+  {"name": "from the tests 4", "in": {"arguments":{"event":"console","match":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","tabId":"id"}}, "out": null},
+  {"name": "from the tests 5", "in": {"arguments":{"event":"console","match":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","tabId":"id"}}, "out": "match must be at most 512 bytes."},
+  {"name": "from the tests 6", "in": {"arguments":{"state":"actionable","tabId":"id"}}, "out": null},
+  {"name": "edge 1", "in": {"arguments":{"Nottext":{"a":[3],"id":0},"level":"match"}}, "out": "level needs event=console."},
+  {"name": "edge 2", "in": {"arguments":{"Done":["level needs event=console.",[255,"event/event",[]],5],"tabIderror":{"boom":"urlPrefix","console":"Done","error":{"closed":{"text":"ÆØÅ É 日本語"},"event":256,"text":"chrome://settings"},"match":"page_navigate"},"urlPrefix":{}}}, "out": null},
+  {"name": "edge 3", "in": {"arguments":{"a,b;cevent":{"match":{},"url":[["  ","http://localhost:3000","x"]]}}}, "out": null},
+  {"name": "edge 4", "in": {"arguments":{"HTTPS://USER:PW@EXAMPLE.COM:8443/A%20B":{"match":"text"},"console":".","match":"event doesn't go with"}}, "out": "match needs event."},
+  {"name": "edge 5", "in": {"arguments":{"page_navigateisError":false}}, "out": null},
+  {"name": "edge 6", "in": {"arguments":{"unmet":[true,800],"url":"match needs event."}}, "out": null},
+  {"name": "edge 7", "in": {"arguments":{"<b class=\"x\">&amp;</b>":51.68,"banana":"event","event":false}}, "out": null},
+  {"name": "edge 8", "in": {"arguments":{"download":"#FF8800","level":{"event":20,"text":{"closed":8,"event":0}},"null":[]}}, "out": "level needs event=console."},
+  {"name": "from the tests 7", "in": {"arguments":{"match":"x","tabId":"id"}}, "out": "match needs event."},
+  {"name": "from the tests 8", "in": {"arguments":{"level":"error","tabId":"id"}}, "out": "level needs event=console."},
+  {"name": "from the tests 9", "in": {"arguments":{"event":"closed","match":"x","tabId":"id"}}, "out": "match goes with event=console, response or dialog."},
+  {"name": "from the tests 10", "in": {"arguments":{"event":"closed","tabId":"id","timeoutMs":0}}, "out": null},
+  {"name": "from the tests 11", "in": {"arguments":{"event":"console","match":"  ","tabId":"id"}}, "out": "match must not be empty."},
+  {"name": "from the tests 12", "in": {"arguments":{"event":"console","tabId":"id","text":"Done"}}, "out": "event doesn't go with selector, state, text, notText, title, url or urlPrefix."},
+  {"name": "from the tests 13", "in": {"arguments":{"event":"response","level":"error","tabId":"id"}}, "out": "level needs event=console."},
+  {"name": "from the tests 14", "in": {"arguments":{"event":"response","match":"/api/orders","tabId":"00000001-0000-4000-8000-000000000001"}}, "out": null}
+]},
+{"id": "MCPEventWait.startsWindow(_:)", "takes": [["tool", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"tool":"page_downloadpage_dialog"}, "out": false},
+  {"name": "edge 2", "in": {"tool":"page_evaluate"}, "out": true},
+  {"name": "from the tests 1", "in": {"tool":"page_type"}, "out": true},
+  {"name": "word page_history", "in": {"tool":"page_history"}, "out": true},
+  {"name": "word page_navigate", "in": {"tool":"page_navigate"}, "out": true}
+]},
+{"id": "MCPEventWait.timedOut(_:captureStarted:)", "takes": [["kind", "MCPEventWait.Kind"], ["captureStarted", "Bool"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"captureStarted":false,"kind":"console"}, "out": {"content":[{"text":"Wait timed out; no matching console message came.","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"event"}}}},
+  {"name": "edge 2", "in": {"captureStarted":false,"kind":"dialog"}, "out": {"content":[{"text":"Wait timed out; no matching dialog opened.","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"event"}}}},
+  {"name": "edge 3", "in": {"captureStarted":false,"kind":"closed"}, "out": {"content":[{"text":"Wait timed out; the tab is still open.","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"event"}}}},
+  {"name": "edge 4", "in": {"captureStarted":false,"kind":"response"}, "out": {"content":[{"text":"Wait timed out; no matching response arrived.","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"event"}}}},
+  {"name": "edge 5", "in": {"captureStarted":false,"kind":"download"}, "out": {"content":[{"text":"Wait timed out; no download ended.","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"event"}}}},
+  {"name": "edge 6", "in": {"captureStarted":true,"kind":"response"}, "out": {"content":[{"text":"Wait timed out; no matching response arrived. Capture started with this wait, so an earlier response wasn't seen. It is on now. Check the page before repeating an action.","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"event"}}}},
+  {"name": "edge 7", "in": {"captureStarted":true,"kind":"console"}, "out": {"content":[{"text":"Wait timed out; no matching console message came.","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"event"}}}},
+  {"name": "edge 8", "in": {"captureStarted":true,"kind":"dialog"}, "out": {"content":[{"text":"Wait timed out; no matching dialog opened.","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"event"}}}},
+  {"name": "edge 9", "in": {"captureStarted":true,"kind":"download"}, "out": {"content":[{"text":"Wait timed out; no download ended.","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"event"}}}},
+  {"name": "edge 10", "in": {"captureStarted":true,"kind":"closed"}, "out": {"content":[{"text":"Wait timed out; the tab is still open.","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"event"}}}}
+]},
+{"id": "MCPEventWait.timedOut(_:unmet:)", "takes": [["message", "String"], ["unmet", "String"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"message":" Hello World ","unmet":" Hello World "}, "out": {"content":[{"text":" Hello World ","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":" Hello World "}}}},
+  {"name": "edge 2", "in": {"message":"github.com/a/b","unmet":"page_history"}, "out": {"content":[{"text":"github.com/a/b","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"page_history"}}}},
+  {"name": "edge 3", "in": {"message":"error.match must be at most ","unmet":"error.match must be at most "}, "out": {"content":[{"text":"error.match must be at most ","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"error.match must be at most "}}}},
+  {"name": "edge 4", "in": {"message":"event","unmet":"wait"}, "out": {"content":[{"text":"event","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"wait"}}}},
+  {"name": "edge 5", "in": {"message":"0unmet","unmet":"wait 0unmet"}, "out": {"content":[{"text":"0unmet","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"wait 0unmet"}}}},
+  {"name": "edge 6", "in": {"message":"error","unmet":"event/error"}, "out": {"content":[{"text":"error","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"event/error"}}}},
+  {"name": "word structuredContent", "in": {"message":"structuredContent","unmet":"wait"}, "out": {"content":[{"text":"structuredContent","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"wait"}}}},
+  {"name": "word text", "in": {"message":"text","unmet":"wait"}, "out": {"content":[{"text":"text","type":"text"}],"isError":true,"structuredContent":{"error":{"code":"timed_out"},"wait":{"unmet":"wait"}}}}
+]},
+{"id": "MCPEventWait.timeoutMessage(_:captureStarted:)", "takes": [["kind", "MCPEventWait.Kind"], ["captureStarted", "Bool"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"captureStarted":false,"kind":"console"}, "out": "Wait timed out; no matching console message came."},
+  {"name": "edge 2", "in": {"captureStarted":false,"kind":"dialog"}, "out": "Wait timed out; no matching dialog opened."},
+  {"name": "edge 3", "in": {"captureStarted":false,"kind":"closed"}, "out": "Wait timed out; the tab is still open."},
+  {"name": "edge 4", "in": {"captureStarted":false,"kind":"response"}, "out": "Wait timed out; no matching response arrived."},
+  {"name": "edge 5", "in": {"captureStarted":false,"kind":"download"}, "out": "Wait timed out; no download ended."},
+  {"name": "edge 6", "in": {"captureStarted":true,"kind":"response"}, "out": "Wait timed out; no matching response arrived. Capture started with this wait, so an earlier response wasn't seen. It is on now. Check the page before repeating an action."},
+  {"name": "edge 7", "in": {"captureStarted":true,"kind":"console"}, "out": "Wait timed out; no matching console message came."},
+  {"name": "edge 8", "in": {"captureStarted":true,"kind":"dialog"}, "out": "Wait timed out; no matching dialog opened."},
+  {"name": "edge 9", "in": {"captureStarted":true,"kind":"download"}, "out": "Wait timed out; no download ended."},
+  {"name": "edge 10", "in": {"captureStarted":true,"kind":"closed"}, "out": "Wait timed out; the tab is still open."}
+]}
+]}

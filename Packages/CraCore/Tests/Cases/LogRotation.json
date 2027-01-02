@@ -1,0 +1,23 @@
+{"format": 1, "source": "LogRotation.swift", "functions": [
+{"id": "LogRotation.kept(_:now:)", "takes": [["sessions", "[LogRotation.Session]"], ["now", "Date"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"now":"2026-01-15T12:00:10Z","sessions":[{"bytes":10,"ended":"2026-01-07T12:00:00Z"},{"bytes":86410,"ended":"2026-01-15T11:00:00Z"},{"bytes":12,"ended":"2025-01-15T12:00:00Z"}]}, "out": 2},
+  {"name": "edge 2", "in": {"now":"2026-01-15T12:00:00Z","sessions":[{"bytes":255,"ended":"2026-01-15T12:00:00Z"}]}, "out": 1},
+  {"name": "edge 3", "in": {"now":"2026-01-15T10:58:30Z","sessions":[{"bytes":500,"ended":"2026-01-15T11:00:00Z"},{"bytes":10,"ended":"2026-01-15T12:13:00Z"}]}, "out": 2},
+  {"name": "edge 4", "in": {"now":"2026-01-15T11:59:57Z","sessions":[]}, "out": 0},
+  {"name": "edge 5", "in": {"now":"2026-01-15T11:59:55Z","sessions":[{"bytes":1000,"ended":"2026-01-15T12:00:00.500Z"},{"bytes":1003,"ended":"2026-01-15T11:58:59Z"}]}, "out": 2},
+  {"name": "edge 6", "in": {"now":"2026-01-15T12:00:00Z","sessions":[{"bytes":86400,"ended":"2026-01-15T12:00:00Z"},{"bytes":128,"ended":"2026-01-15T12:00:00Z"},{"bytes":3,"ended":"2026-01-15T12:00:02Z"},{"bytes":101,"ended":"2026-04-15T12:00:00Z"}]}, "out": 4},
+  {"name": "edge 7", "in": {"now":"2026-01-15T12:05:00Z","sessions":[{"bytes":1,"ended":"2026-01-15T12:00:00.500Z"},{"bytes":24,"ended":"2026-01-15T12:00:00.500Z"}]}, "out": 2},
+  {"name": "edge 8", "in": {"now":"2026-01-15T11:59:54.500Z","sessions":[{"bytes":10,"ended":"2025-12-16T12:00:00Z"},{"bytes":1800,"ended":"2026-01-15T12:00:00.500Z"},{"bytes":6,"ended":"2026-01-16T04:00:00.500Z"},{"bytes":11,"ended":"2026-01-15T12:00:00Z"}]}, "out": 4}
+]},
+{"id": "LogRotation.most", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "LogRotation.previousNames(of:)", "takes": [["name", "String"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"name":".."}, "out": ["...previous.log","...previous-2.log","...previous-3.log","...previous-4.log","...previous-5.log"]},
+  {"name": "edge 2", "in": {"name":"cra.previous.logcra"}, "out": ["cra.previous.logcra.previous.log","cra.previous.logcra.previous-2.log","cra.previous.logcra.previous-3.log","cra.previous.logcra.previous-4.log","cra.previous.logcra.previous-5.log"]},
+  {"name": "edge 3", "in": {"name":" :"}, "out": [" :.previous.log"," :.previous-2.log"," :.previous-3.log"," :.previous-4.log"," :.previous-5.log"]},
+  {"name": "edge 4", "in": {"name":"../../etc"}, "out": ["../../etc.previous.log","../../etc.previous-2.log","../../etc.previous-3.log","../../etc.previous-4.log","../../etc.previous-5.log"]},
+  {"name": "edge 5", "in": {"name":").log"}, "out": [").log.previous.log",").log.previous-2.log",").log.previous-3.log",").log.previous-4.log",").log.previous-5.log"]},
+  {"name": "edge 6", "in": {"name":"cra.previous-4.log"}, "out": ["cra.previous-4.log.previous.log","cra.previous-4.log.previous-2.log","cra.previous-4.log.previous-3.log","cra.previous-4.log.previous-4.log","cra.previous-4.log.previous-5.log"]}
+]}
+]}

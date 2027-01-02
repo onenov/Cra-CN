@@ -1,0 +1,110 @@
+{"format": 1, "source": "EaselToolbar.swift", "functions": [
+{"id": "Easel.Tool.key", "takes": [["self", "Easel.Tool"]], "gives": "Character", "cases": [
+  {"name": "edge 1", "in": {"self":"pointer"}, "out": "v"},
+  {"name": "edge 2", "in": {"self":"text"}, "out": "t"},
+  {"name": "edge 3", "in": {"self":"image"}, "out": "i"},
+  {"name": "edge 4", "in": {"self":"arrow"}, "out": "a"},
+  {"name": "edge 5", "in": {"self":"ellipse"}, "out": "o"},
+  {"name": "edge 6", "in": {"self":"freehand"}, "out": "p"},
+  {"name": "edge 7", "in": {"self":"rectangle"}, "out": "r"}
+]},
+{"id": "Easel.Tool.keyHint", "takes": [["self", "Easel.Tool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":"pointer"}, "out": null},
+  {"name": "edge 2", "in": {"self":"image"}, "out": "i"},
+  {"name": "edge 3", "in": {"self":"text"}, "out": "t"},
+  {"name": "edge 4", "in": {"self":"arrow"}, "out": "a"},
+  {"name": "edge 5", "in": {"self":"ellipse"}, "out": "o"},
+  {"name": "edge 6", "in": {"self":"freehand"}, "out": "p"},
+  {"name": "edge 7", "in": {"self":"rectangle"}, "out": "r"}
+]},
+{"id": "Easel.Tool.picked(byKey:command:control:option:)", "takes": [["characters", "String"], ["command", "Bool"], ["control", "Bool"], ["option", "Bool"]], "gives": "Easel.Tool?", "cases": [
+  {"name": "edge 1", "in": {"characters":"","command":false,"control":true,"option":false}, "out": null},
+  {"name": "edge 2", "in": {"characters":"t","command":false,"control":false,"option":false}, "out": "text"},
+  {"name": "edge 3", "in": {"characters":"v","command":false,"control":false,"option":false}, "out": "pointer"},
+  {"name": "edge 4", "in": {"characters":"r","command":false,"control":false,"option":false}, "out": "rectangle"},
+  {"name": "edge 5", "in": {"characters":"i","command":false,"control":false,"option":false}, "out": "image"},
+  {"name": "edge 6", "in": {"characters":"A","command":false,"control":false,"option":false}, "out": "arrow"},
+  {"name": "edge 7", "in": {"characters":" ","command":false,"control":false,"option":false}, "out": null},
+  {"name": "edge 8", "in": {"characters":"o","command":false,"control":false,"option":false}, "out": "ellipse"},
+  {"name": "edge 9", "in": {"characters":"P","command":false,"control":false,"option":false}, "out": "freehand"}
+]},
+{"id": "EaselToolbarLayout.button", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 36}
+]},
+{"id": "EaselToolbarLayout.divider", "takes": [], "gives": "CGRect", "cases": [
+  {"name": "value", "out": {"height":36,"width":1,"x":270,"y":4}}
+]},
+{"id": "EaselToolbarLayout.dividerGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "EaselToolbarLayout.height", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 44}
+]},
+{"id": "EaselToolbarLayout.hintBaseline", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4.2}
+]},
+{"id": "EaselToolbarLayout.hintSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "EaselToolbarLayout.hintTrailing", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5.5}
+]},
+{"id": "EaselToolbarLayout.inset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "EaselToolbarLayout.item(at:)", "takes": [["point", "CGPoint"]], "gives": "EaselToolbarLayout.Item?", "cases": [
+  {"name": "edge 1", "in": {"point":{"x":314,"y":313}}, "out": null},
+  {"name": "edge 2", "in": {"point":{"x":27.933,"y":26.933}}, "out": {"tool":["pointer"]}},
+  {"name": "edge 3", "in": {"point":{"x":43,"y":20.01}}, "out": {"tool":["image"]}},
+  {"name": "edge 4", "in": {"point":{"x":201,"y":15}}, "out": {"tool":["arrow"]}},
+  {"name": "edge 5", "in": {"point":{"x":254,"y":4}}, "out": {"tool":["freehand"]}},
+  {"name": "edge 6", "in": {"point":{"x":274,"y":36}}, "out": "duplicate"},
+  {"name": "edge 7", "in": {"point":{"x":156.5,"y":20}}, "out": {"tool":["rectangle"]}},
+  {"name": "edge 8", "in": {"point":{"x":131.462,"y":4}}, "out": {"tool":["ellipse"]}},
+  {"name": "from the tests 1", "in": {"point":{"x":20,"y":20}}, "out": {"tool":["pointer"]}},
+  {"name": "from the tests 2", "in": {"point":{"x":270.5,"y":20}}, "out": null}
+]},
+{"id": "EaselToolbarLayout.items", "takes": [], "gives": "[EaselToolbarLayout.Item]", "cases": [
+  {"name": "value", "out": [{"tool":["pointer"]},{"tool":["image"]},{"tool":["text"]},{"tool":["ellipse"]},{"tool":["rectangle"]},{"tool":["arrow"]},{"tool":["freehand"]},"duplicate"]}
+]},
+{"id": "EaselToolbarLayout.look(of:picked:hovered:)", "takes": [["item", "EaselToolbarLayout.Item"], ["picked", "Easel.Tool"], ["hovered", "EaselToolbarLayout.Item?"]], "gives": "EaselToolbarLayout.Look", "cases": [
+  {"name": "edge 1", "in": {"hovered":{"tool":["pointer"]},"item":"duplicate","picked":"image"}, "out": {"fill":"none","hint":null}},
+  {"name": "edge 2", "in": {"hovered":"duplicate","item":{"tool":["freehand"]},"picked":"freehand"}, "out": {"fill":"picked","hint":"p"}},
+  {"name": "edge 3", "in": {"hovered":null,"item":"duplicate","picked":"text"}, "out": {"fill":"none","hint":null}},
+  {"name": "edge 4", "in": {"hovered":"duplicate","item":"duplicate","picked":"freehand"}, "out": {"fill":"hovered","hint":null}},
+  {"name": "edge 5", "in": {"hovered":{"tool":["freehand"]},"item":{"tool":["ellipse"]},"picked":"image"}, "out": {"fill":"none","hint":null}},
+  {"name": "edge 6", "in": {"hovered":"duplicate","item":{"tool":["pointer"]},"picked":"pointer"}, "out": {"fill":"picked","hint":null}},
+  {"name": "edge 7", "in": {"hovered":{"tool":["image"]},"item":{"tool":["image"]},"picked":"image"}, "out": {"fill":"picked","hint":"i"}},
+  {"name": "edge 8", "in": {"hovered":{"tool":["text"]},"item":{"tool":["text"]},"picked":"rectangle"}, "out": {"fill":"hovered","hint":"t"}},
+  {"name": "edge 9", "in": {"hovered":{"tool":["ellipse"]},"item":{"tool":["ellipse"]},"picked":"ellipse"}, "out": {"fill":"picked","hint":"o"}},
+  {"name": "edge 10", "in": {"hovered":"duplicate","item":"duplicate","picked":"arrow"}, "out": {"fill":"hovered","hint":null}},
+  {"name": "edge 11", "in": {"hovered":null,"item":{"tool":["arrow"]},"picked":"arrow"}, "out": {"fill":"picked","hint":"a"}},
+  {"name": "from the tests 1", "in": {"hovered":null,"item":"duplicate","picked":"pointer"}, "out": {"fill":"none","hint":null}},
+  {"name": "from the tests 2", "in": {"hovered":"duplicate","item":"duplicate","picked":"pointer"}, "out": {"fill":"hovered","hint":null}},
+  {"name": "from the tests 3", "in": {"hovered":null,"item":{"tool":["pointer"]},"picked":"pointer"}, "out": {"fill":"picked","hint":null}},
+  {"name": "from the tests 4", "in": {"hovered":null,"item":{"tool":["rectangle"]},"picked":"rectangle"}, "out": {"fill":"picked","hint":"r"}},
+  {"name": "from the tests 5", "in": {"hovered":{"tool":["freehand"]},"item":{"tool":["arrow"]},"picked":"pointer"}, "out": {"fill":"none","hint":null}},
+  {"name": "from the tests 6", "in": {"hovered":{"tool":["freehand"]},"item":{"tool":["freehand"]},"picked":"pointer"}, "out": {"fill":"hovered","hint":"p"}},
+  {"name": "from the tests 7", "in": {"hovered":{"tool":["pointer"]},"item":{"tool":["pointer"]},"picked":"rectangle"}, "out": {"fill":"hovered","hint":null}},
+  {"name": "from the tests 8", "in": {"hovered":{"tool":["rectangle"]},"item":{"tool":["rectangle"]},"picked":"rectangle"}, "out": {"fill":"picked","hint":"r"}}
+]},
+{"id": "EaselToolbarLayout.pitch", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 38}
+]},
+{"id": "EaselToolbarLayout.rect(of:)", "takes": [["item", "EaselToolbarLayout.Item"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"item":{"tool":["pointer"]}}, "out": {"height":36,"width":36,"x":4,"y":4}},
+  {"name": "edge 2", "in": {"item":"duplicate"}, "out": {"height":36,"width":36,"x":273,"y":4}},
+  {"name": "edge 3", "in": {"item":{"tool":["text"]}}, "out": {"height":36,"width":36,"x":80,"y":4}},
+  {"name": "edge 4", "in": {"item":{"tool":["image"]}}, "out": {"height":36,"width":36,"x":42,"y":4}},
+  {"name": "edge 5", "in": {"item":{"tool":["arrow"]}}, "out": {"height":36,"width":36,"x":194,"y":4}},
+  {"name": "edge 6", "in": {"item":{"tool":["ellipse"]}}, "out": {"height":36,"width":36,"x":118,"y":4}},
+  {"name": "edge 7", "in": {"item":{"tool":["freehand"]}}, "out": {"height":36,"width":36,"x":232,"y":4}},
+  {"name": "edge 8", "in": {"item":{"tool":["rectangle"]}}, "out": {"height":36,"width":36,"x":156,"y":4}}
+]},
+{"id": "EaselToolbarLayout.toolsWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 272}
+]},
+{"id": "EaselToolbarLayout.width", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 313}
+]}
+]}

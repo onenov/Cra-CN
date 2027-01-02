@@ -1,0 +1,32 @@
+# With Settings ▸ Tabs & Links ▸ Views ▸ "Force Touch to Peek" off, a force click on a link is a plain click, which loads the
+# link in the tab, and a Shift-click still peeks (its own switch, on by default). peek-force-click-shift-off is the
+# other way round.
+budget rss=1200 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "peekOnForceClick": false}
+# macOS's own force click setting on, whatever this Mac's is.
+arg -com.apple.trackpad.forceClick
+arg YES
+
+cra://debug?windowSize=1200x800
+cra://open?url=${PAGE}?n=top
+expect-log GET /page\.html\?n=top
+wait 2
+cra://debug?cdp=Runtime.evaluate&params={"expression":"(a=>{a.href='${PAGE}?n=linked';a.textContent='link';a.style.cssText='position:fixed;left:0;top:0;width:100vw;height:50vh;z-index:9;background:pink';document.body.append(a);window.k=[];addEventListener('click',e=>k.push((e.isTrusted?'trusted':'script')+(e.shiftKey?'-shift':'')+(e.target===a?'-link':'-page')),true);return 'placed link'})(document.createElement('a'))"}
+expect-log Cra cdp Runtime.evaluate .*"value":"placed link"
+cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mouseMoved","x":400,"y":100}
+until-log cra://debug?linkPreview=over Cra link preview over: shown=yes text=127\.0\.0\.1\S*n=linked
+cra://debug?clickAt=760,150&mods=131072
+expect-log peek: from
+until-log cra://debug?peeks=shift Cra peeks shift: shown \S+n=linked$
+cra://debug?peekClose=shift&attempt=closeButton
+expect-log peek close shift: open=0
+wait 1
+cra://debug?forceClickAt=760,150
+wait 2
+cra://debug?cdp=Runtime.evaluate&params={"expression":"'pressed at '+location.search"}
+expect-log Cra cdp Runtime.evaluate .*"value":"pressed at \?n=linked"
+cra://debug?peeks=pressed
+expect-log Cra peeks pressed: none$
+reject-log force click on a link
+reject-log fault:

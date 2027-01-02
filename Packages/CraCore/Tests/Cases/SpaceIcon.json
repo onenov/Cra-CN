@@ -1,0 +1,84 @@
+{"format": 1, "source": "SpaceIcon.swift", "functions": [
+{"id": "Space.icon", "takes": [["self", "Space"]], "gives": "SpaceIcon", "cases": [
+  {"name": "edge 1", "in": {"self":{"createdAt":"2026-12-29T21:23:14.867Z","emoji":"🌱","favoritesContainerID":"00000002-0000-4000-8000-000000000002","id":"00000001-0000-4000-8000-000000000001","locked":true,"pinnedContainerID":"00000005-0000-4000-8000-000000000005","theme":{"appearance":"auto","colors":["#DCEBFF","#F2F7FF"],"dark":{"colors":["#1E1F24","#2C2E36"],"intensity":0.9,"noise":0.14,"solid":false,"vibrant":false},"intensity":0.55,"noise":0.1,"solid":false,"vibrant":false},"title":"Secret","todayContainerID":"00000007-0000-4000-8000-000000000007"}}, "out": {"emoji":["🌱"]}},
+  {"name": "edge 2", "in": {"self":{"createdAt":"2026-12-29T21:23:20.376Z","emoji":"🌱","id":"00000001-0000-4000-8000-000000000001","pinnedContainerID":"00000007-0000-4000-8000-000000000007","theme":{},"title":"Personal","todayContainerID":"00000008-0000-4000-8000-000000000008"}}, "out": {"emoji":["🌱"]}},
+  {"name": "edge 3", "in": {"self":{"createdAt":"2026-12-29T21:23:17.190Z","emoji":"🌱","favoritesContainerID":"00000002-0000-4000-8000-000000000002","id":"00000001-0000-4000-8000-000000000001","pinnedContainerID":"00000003-0000-4000-8000-000000000003","theme":{"accent":"#000000","appearance":"light","colors":["#604D4D","#C43333"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"title":"Personal","todayContainerID":"00000004-0000-4000-8000-000000000004"}}, "out": {"emoji":["🌱"]}},
+  {"name": "edge 4", "in": {"self":{"createdAt":"1970-01-01T00:00:00Z","emoji":"","favoritesContainerID":"00000002-0000-4000-8000-000000000002","id":"00000001-0000-4000-8000-000000000001","pinnedContainerID":"00000004-0000-4000-8000-000000000004","theme":{"appearance":"dark","colors":["#0E0F13","#0E0F13"],"intensity":1,"noise":0,"solid":false,"vibrant":false},"title":"Incognito","todayContainerID":"00000006-0000-4000-8000-000000000006"}}, "out": "none"},
+  {"name": "edge 5", "in": {"self":{"createdAt":"2027-01-15T08:00:00Z","emoji":"","id":"00000001-0000-4000-8000-000000000001","pinnedContainerID":"00000005-0000-4000-8000-000000000005","theme":{},"title":"This Window","todayContainerID":"00000007-0000-4000-8000-000000000007"}}, "out": "none"},
+  {"name": "edge 6", "in": {"self":{"createdAt":"2026-12-29T21:23:15.476Z","emoji":"🌱","favoritesContainerID":"00000001-0000-4000-8000-000000000001","id":"00000002-0000-4000-8000-000000000002","locked":true,"pinnedContainerID":"00000003-0000-4000-8000-000000000003","theme":{"accent":"Tap ","appearance":"%","extendedColors":[[1]],"intensity":0,"key":["%2$@ %1$@."],"lightTranslucency":true,"noise":1,"overlay":"grain","solid":false,"vibrant":false},"title":"Personal","todayContainerID":"00000004-0000-4000-8000-000000000004"}}, "out": {"emoji":["🌱"]}},
+  {"name": "edge 7", "in": {"self":{"createdAt":"2026-12-29T21:23:17.651Z","emoji":"🌱","favoritesContainerID":"0000000A-0000-4000-8000-00000000000A","iconImage":"LQ==","id":"0000000B-0000-4000-8000-00000000000B","pinnedContainerID":"0000000C-0000-4000-8000-00000000000C","searchEngine":"BING.com","theme":{"appearance":"auto","colors":["#DCEBFF","#F2F7FF"],"dark":{"colors":["#1E1F24","#2C2E36"],"intensity":0.9,"noise":0.14,"solid":false,"vibrant":false},"intensity":0.55,"noise":0.1,"solid":false,"vibrant":false},"title":"Own","todayContainerID":"0000000D-0000-4000-8000-00000000000D"}}, "out": {"image":["LQ=="]}},
+  {"name": "edge 8", "in": {"self":{"createdAt":"2026-12-29T21:23:14.898Z","emoji":"🌱","favoritesContainerID":"00000002-0000-4000-8000-000000000002","id":"00000001-0000-4000-8000-000000000001","locked":true,"pinnedContainerID":"00000003-0000-4000-8000-000000000003","theme":{"accent":"#000054","appearance":"light","colors":["#4D4D88","#39397D"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"title":"Secret","todayContainerID":"00000004-0000-4000-8000-000000000004"}}, "out": {"emoji":["🌱"]}},
+  {"name": "edge 9", "in": {"self":{"createdAt":"2026-12-29T21:23:17.190Z","emoji":"🌱","favoritesContainerID":"00000002-0000-4000-8000-000000000002","id":"00000001-0000-4000-8000-000000000001","pinnedContainerID":"00000003-0000-4000-8000-000000000003","symbol":" Edit and select ","theme":{"accent":"#000000","appearance":"light","colors":["#604D4D","#C43333"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"title":"Personal","todayContainerID":"00000004-0000-4000-8000-000000000004"}}, "out": {"symbol":[" Edit and select "]}},
+  {"name": "edge 10", "in": {"self":{"createdAt":"1970-01-01T00:00:00Z","emoji":"","favoritesContainerID":"0000000B-0000-4000-8000-00000000000B","id":"0000000A-0000-4000-8000-00000000000A","pinnedContainerID":"0000000D-0000-4000-8000-00000000000D","theme":{"accent":"#005454","appearance":"light","colors":["#4D9191","#33C4C4"],"intensity":0.8,"lightTranslucency":null,"noise":0,"solid":false,"vibrant":true},"title":"Incognito","todayContainerID":"0000000E-0000-4000-8000-00000000000E"}}, "out": "none"}
+]},
+{"id": "Space.labeled", "takes": [["self", "Space"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"createdAt":"2026-12-29T21:23:14.935Z","emoji":"🌱","favoritesContainerID":"00000002-0000-4000-8000-000000000002","id":"00000001-0000-4000-8000-000000000001","locked":true,"pinnedContainerID":"00000005-0000-4000-8000-000000000005","theme":{"appearance":"auto","colors":["#DCEBFF","#F2F7FF"],"dark":{"colors":["#1E1F24","#2C2E36"],"intensity":0.9,"noise":0.14,"solid":false,"vibrant":false},"intensity":0.55,"noise":0.1,"solid":false,"vibrant":false},"title":"Secret","todayContainerID":"00000007-0000-4000-8000-000000000007"}}, "out": "🌱 Secret"},
+  {"name": "edge 2", "in": {"self":{"createdAt":"2026-12-29T21:23:17.294Z","emoji":"","id":"00000005-0000-4000-8000-000000000005","pinnedContainerID":"00000006-0000-4000-8000-000000000006","theme":{},"title":"Work","todayContainerID":"00000007-0000-4000-8000-000000000007"}}, "out": "Work"},
+  {"name": "edge 3", "in": {"self":{"createdAt":"2027-01-15T08:00:00Z","emoji":"","favoritesContainerID":"00000003-0000-4000-8000-000000000003","id":"00000001-0000-4000-8000-000000000001","pinnedContainerID":"00000005-0000-4000-8000-000000000005","theme":{"accent":"#0000FF","appearance":"light","colors":["#6760F7","#FFC4C4"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"title":"This Window","todayContainerID":"00000007-0000-4000-8000-000000000007"}}, "out": "This Window"},
+  {"name": "edge 4", "in": {"self":{"createdAt":"1970-01-01T00:00:00Z","emoji":"","favoritesContainerID":"00000008-0000-4000-8000-000000000008","id":"00000007-0000-4000-8000-000000000007","pinnedContainerID":"0000000A-0000-4000-8000-00000000000A","theme":{"appearance":"dark","colors":["#1C242B","#3A3660"],"intensity":0.85,"noise":0.18,"solid":false,"vibrant":false},"title":"","todayContainerID":"00000005-0000-4000-8000-000000000005"}}, "out": ""},
+  {"name": "edge 5", "in": {"self":{"createdAt":"1970-01-01T00:00:00Z","emoji":"💼","id":"00000005-0000-4000-8000-000000000005","pinnedContainerID":"00000009-0000-4000-8000-000000000009","theme":{},"title":"Work","todayContainerID":"0000000B-0000-4000-8000-00000000000B"}}, "out": "💼 Work"},
+  {"name": "edge 6", "in": {"self":{"createdAt":"2026-12-29T21:23:15.484Z","emoji":"🌱","favoritesContainerID":"00000001-0000-4000-8000-000000000001","iconImage":"8J+MsQ==","id":"00000002-0000-4000-8000-000000000002","pinnedContainerID":"00000003-0000-4000-8000-000000000003","theme":{"appearance":"auto","colors":["#DCEBFF","#F2F7FF"],"dark":{"colors":["#1E1F24","#2C2E36"],"intensity":0.9,"noise":0.14,"solid":false,"vibrant":false},"intensity":0.55,"noise":0.1,"solid":false,"vibrant":false},"title":"Personal","todayContainerID":"00000004-0000-4000-8000-000000000004"}}, "out": "Personal"},
+  {"name": "edge 7", "in": {"self":{"createdAt":"2026-12-29T21:23:17.295Z","emoji":"","id":"00000007-0000-4000-8000-000000000007","pinnedContainerID":"00000008-0000-4000-8000-000000000008","theme":{},"title":"Work","todayContainerID":"00000009-0000-4000-8000-000000000009"}}, "out": "Work"},
+  {"name": "edge 8", "in": {"self":{"createdAt":"2026-12-29T21:23:17.295Z","emoji":"","favoritesContainerID":"00000006-0000-4000-8000-000000000006","id":"00000007-0000-4000-8000-000000000007","pinnedContainerID":"00000008-0000-4000-8000-000000000008","searchEngine":null,"theme":{"appearance":"auto","colors":["#DCEBFF","#F2F7FF"],"dark":{"colors":["#1E1F24","#2C2E36"],"intensity":0.9,"noise":0.14,"solid":false,"vibrant":false},"intensity":0.55,"noise":0.1,"solid":false,"vibrant":false},"title":"Home","todayContainerID":"00000009-0000-4000-8000-000000000009"}}, "out": "Home"}
+]},
+{"id": "SpaceIcon.emoji", "takes": [["self", "SpaceIcon"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"emoji":["🍕"]}}, "out": "🍕"},
+  {"name": "edge 2", "in": {"self":"none"}, "out": ""},
+  {"name": "edge 3", "in": {"self":{"image":[""]}}, "out": ""},
+  {"name": "edge 4", "in": {"self":{"symbol":["🧑‍💻🌱"]}}, "out": ""},
+  {"name": "edge 5", "in": {"self":{"emoji":["star.fill"]}}, "out": "star.fill"},
+  {"name": "edge 6", "in": {"self":{"emoji":["🧪"]}}, "out": "🧪"}
+]},
+{"id": "SpaceIcon.image", "takes": [["self", "SpaceIcon"]], "gives": "Data?", "cases": [
+  {"name": "edge 1", "in": {"self":{"image":["8J+MsQ=="]}}, "out": "8J+MsQ=="},
+  {"name": "edge 2", "in": {"self":"none"}, "out": null},
+  {"name": "edge 3", "in": {"self":{"symbol":["🌱"]}}, "out": null},
+  {"name": "edge 4", "in": {"self":{"emoji":["-🌱"]}}, "out": null},
+  {"name": "edge 5", "in": {"self":{"image":["I2Y4ODAw"]}}, "out": "I2Y4ODAw"},
+  {"name": "edge 6", "in": {"self":{"image":["LQ=="]}}, "out": "LQ=="}
+]},
+{"id": "SpaceIcon.newSpace", "takes": [], "gives": "SpaceIcon", "cases": [
+  {"name": "value", "out": {"emoji":["🌱"]}}
+]},
+{"id": "SpaceIcon.symbol", "takes": [["self", "SpaceIcon"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":"none"}, "out": null},
+  {"name": "edge 2", "in": {"self":{"symbol":[""]}}, "out": ""},
+  {"name": "edge 3", "in": {"self":{"image":["8J+Xgu+4jw=="]}}, "out": null},
+  {"name": "edge 4", "in": {"self":{"emoji":["🏠"]}}, "out": null},
+  {"name": "edge 5", "in": {"self":{"symbol":[" https://github.com/crabrowser/cra/issues/205 "]}}, "out": " https://github.com/crabrowser/cra/issues/205 "},
+  {"name": "edge 6", "in": {"self":{"symbol":["icon"]}}, "out": "icon"}
+]},
+{"id": "TabCustomIcon.copyKey(of:)", "takes": [["key", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"key":"cutom-emoji-"}, "out": "custom-<a new id>"},
+  {"name": "edge 2", "in": {"key":"custom-emoji-trip/copied from the group's"}, "out": "custom-emoji-<a new id>"},
+  {"name": "edge 3", "in": {"key":"-"}, "out": "custom-<a new id>"},
+  {"name": "edge 4", "in": {"key":"-copied from the group's"}, "out": "custom-<a new id>"},
+  {"name": "edge 5", "in": {"key":"Custom-1"}, "out": "custom-<a new id>"},
+  {"name": "edge 6", "in": {"key":"custom-symbol-1"}, "out": "custom-symbol-<a new id>"},
+  {"name": "from the tests 1", "in": {"key":"custom-emoji-🍕-00000001-0000-4000-8000-000000000001"}, "out": "custom-emoji-🍕-<a new id>"},
+  {"name": "from the tests 2", "in": {"key":"custom-symbol-envelope.open.fill-00000001-0000-4000-8000-000000000001"}, "out": "custom-symbol-envelope.open.fill-<a new id>"}
+]},
+{"id": "TabCustomIcon.keyPrefix(for:)", "takes": [["icon", "SpaceIcon"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"icon":{"image":[""]}}, "out": "custom-"},
+  {"name": "edge 2", "in": {"icon":"none"}, "out": null},
+  {"name": "edge 3", "in": {"icon":{"emoji":["🧑‍💻"]}}, "out": "custom-emoji-"},
+  {"name": "edge 4", "in": {"icon":{"symbol":["star.fill"]}}, "out": "custom-symbol-"}
+]},
+{"id": "TabCustomIcon.keyStart(for:)", "takes": [["icon", "SpaceIcon"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"icon":{"emoji":["key=value"]}}, "out": "custom-emoji-key=value-"},
+  {"name": "edge 2", "in": {"icon":{"image":["AQ=="]}}, "out": "custom-"},
+  {"name": "edge 3", "in": {"icon":"none"}, "out": null},
+  {"name": "edge 4", "in": {"icon":{"symbol":["https://user:pw@example.com:8443/a%20b"]}}, "out": "custom-symbol-https://user:pw@example.com:8443/a%20b-"},
+  {"name": "edge 5", "in": {"icon":{"emoji":["custom-"]}}, "out": "custom-emoji-custom--"},
+  {"name": "edge 6", "in": {"icon":{"symbol":["-"]}}, "out": "custom-symbol---"},
+  {"name": "from the tests 1", "in": {"icon":{"emoji":["🍕"]}}, "out": "custom-emoji-🍕-"},
+  {"name": "from the tests 2", "in": {"icon":{"emoji":["👩‍👩‍👧‍👦"]}}, "out": "custom-emoji-👩‍👩‍👧‍👦-"}
+]},
+{"id": "TabCustomIcon.pick(of:)", "takes": [["key", "String"]], "gives": "SpaceIcon", "cases": [
+  {"name": "edge 1", "in": {"key":"example.com New Group"}, "out": "none"},
+  {"name": "edge 2", "in": {"key":"custom-emoji-tripGroup 1"}, "out": "none"},
+  {"name": "from the tests 1", "in": {"key":"custom-emoji-00000001-0000-4000-8000-000000000001"}, "out": "none"},
+  {"name": "from the tests 2", "in": {"key":"custom-emoji-🍕-00000001-0000-4000-8000-000000000001"}, "out": {"emoji":["🍕"]}},
+  {"name": "from the tests 3", "in": {"key":"custom-symbol-envelope.open.fill-00000001-0000-4000-8000-000000000001"}, "out": {"symbol":["envelope.open.fill"]}}
+]}
+]}

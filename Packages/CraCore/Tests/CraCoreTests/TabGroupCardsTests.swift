@@ -86,4 +86,38 @@ struct TabGroupCardsTests {
         #expect(try JSONDecoder().decode(FolderState.self, from: Data("{}".utf8)).collapsedTabGroups.isEmpty)
         #expect(try JSONDecoder().decode(WindowPrefs.self, from: Data("{}".utf8)).collapsedTabGroups.isEmpty)
     }
+
+    /// Open folders on cards, Cards in Today only, whether the row is in Today; whether it is on cards. Cards in Today only takes the cards
+    /// off everything above the line and never puts one in Today. Discussion #2536, tagged as issues/2536, which GitHub
+    /// sends on to it, so scripts/promises.py locks it.
+    static let todayOnlyCases: [(Bool, Bool, Bool, Bool)] = [
+        (false, false, true, false),
+        (false, false, false, false),
+        (false, true, true, false),
+        (false, true, false, false),
+        (true, false, true, true),
+        (true, false, false, true),
+        (true, true, true, true),
+        (true, true, false, false),
+    ]
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2536"), arguments: todayOnlyCases)
+    func todayOnlyKeepsCardsBelowTheLine(folderCards: Bool, todayOnly: Bool, inToday: Bool, cards: Bool) {
+        var settings = AppSettings()
+        settings.folderCards = folderCards
+        settings.folderCardsTodayOnly = todayOnly
+        #expect(settings.cards(inToday: inToday) == cards)
+    }
+
+    /// Off for everyone who has cards on already, also for a settings.json from before the switch, and kept once on.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2536"))
+    func todayOnlyIsOffUntilTurnedOn() throws {
+        #expect(!AppSettings().folderCardsTodayOnly)
+        let old = try JSONDecoder().decode(AppSettings.self, from: Data(#"{"folderCards": true}"#.utf8))
+        #expect(!old.folderCardsTodayOnly && old.cards(inToday: false))
+        var on = old
+        on.folderCardsTodayOnly = true
+        #expect(try JSONDecoder().decode(AppSettings.self, from: JSONEncoder().encode(on)).folderCardsTodayOnly)
+        #expect(UsageStats.reportedSettings.contains("folderCardsTodayOnly"))
+    }
 }

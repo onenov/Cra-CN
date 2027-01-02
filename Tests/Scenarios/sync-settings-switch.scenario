@@ -1,0 +1,44 @@
+# Settings ▸ Sync ▸ Sync settings (golfettina, #3310): off keeps this Mac's settings its own, and on again asks first, as
+# it replaces them with the synced ones. What each does to the shared files is StoreTests'. iCloud stands in as a folder.
+env CRA_SYNC_ICLOUD_DIR=/private/tmp/cra-scenario-3310-icloud
+budget rss=700 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+seed sync.json {"location": {"iCloud": {}}, "devices": []}
+cra://open?url=${PAGE}?n=settings
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?sync=start
+expect-log sync start: .* writes=\d+$
+cra://action/settings
+wait 1
+cra://debug?settingsPane=sync
+wait 1
+cra://debug?settingsRows=sync&find=Sync settings|Sync with iCloud
+expect-log settings rows sync: Sync settings=shown, Sync with iCloud=shown$
+cra://debug?settingsLayout=sync
+expect-log settings layout sync:
+reject-log settings layout sync: .*Sync settings:
+
+# Off: at once.
+cra://debug?settingsClick=Sync%20settings
+expect-log settings click Sync settings: clicked
+wait 1
+cra://debug?sync=off
+expect-log sync off: .* error=- .* settings=own$
+
+# On: Cancel leaves it off.
+cra://debug?clickNextDialog=Cancel
+cra://debug?settingsClick=Sync%20settings
+wait 4
+expect-log next dialog Use your synced settings on this Mac\?: Cancel answered
+cra://debug?sync=cancelled
+expect-log sync cancelled: .* settings=own$
+
+# On, and yes.
+cra://debug?clickNextDialog=Use%20Synced%20Settings
+cra://debug?settingsClick=Sync%20settings
+wait 4
+expect-log next dialog Use your synced settings on this Mac\?: Use Synced Settings answered
+cra://debug?sync=on
+expect-log sync on: .* error=- .* writes=\d+$
+reject-log fault:

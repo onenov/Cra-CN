@@ -150,14 +150,15 @@ extension FaviconCache {
     /// For a one-color gray glyph on a transparent background (GitHub's
     /// octocat, black or white depending on the page's color scheme): true when
     /// it is dark, false when light, nil for any other icon. Such glyphs vanish
-    /// on a tile of their own tone. Custom icons are left as picked, but for a picked symbol (#640),
-    /// drawn in black so that it turns light on a dark space as a site's glyph does.
+    /// on a tile of their own tone. Of the custom icons, a picked symbol (#640), drawn in black, turns light on a dark
+    /// space as a site's glyph does, and so does a black picture of one colour (TabCustomIcon.followsTheme).
     func glyphIsDark(forKey key: String?) -> Bool? {
-        guard let key, !Self.isCustom(key) || TabCustomIcon.followsTheme(key: key) else { return nil }
+        guard let key else { return nil }
         if let v = glyphTone[key] { return v }
         guard let img = image(forKey: key), let cg = img.cgImage(forProposedRect: nil, context: nil, hints: nil),
               let buf = Self.render32RGBA(cg) else { return nil }
-        let v = Self.glyphIsDark(from32RGBA: buf)
+        let turns = !Self.isCustom(key) || TabCustomIcon.followsTheme(key: key, isOneColor: SpaceIconTint.colors(rgba: buf) != .several)
+        let v = turns ? Self.glyphIsDark(from32RGBA: buf) : nil
         glyphTone[key] = .some(v)
         return v
     }

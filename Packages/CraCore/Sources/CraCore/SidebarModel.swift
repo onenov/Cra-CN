@@ -441,7 +441,7 @@ public struct Space: Identifiable, Codable, Equatable {
     /// A picture the user gave as the space's icon (PNG bytes, already scaled small), shown instead
     /// of `emoji` and `symbol` (then empty). Not in Arc.
     public var iconImage: Data? = nil
-    /// `iconImage` is of one colour, which the iPhone draws in its sheet's ink; the Mac sees that from the picture itself
+    /// `iconImage` is black, white or grey, which the iPhone draws in its sheet's ink; the Mac sees that from the picture itself
     /// (SpaceIconTint). Kept beside the picture, so changing the picture (`icon`) clears it.
     public var iconImageTinted: Bool? = nil
     /// The largest `iconImage` a sidebar.json may carry. The app stores a 96 px PNG, at most ~37 KB.
@@ -756,6 +756,8 @@ public struct AppSettings: Codable, Equatable {
     /// Arc's "Open a Peek window when clicking on links with Shift held"
     /// (shiftClickModalEntryPointEnabled).
     public var peekOnShiftClick: Bool = true
+    /// Cra's own, not in Arc: a force click on a link opens a Peek (ForceClickPeek), whatever the Shift-click switch says.
+    public var peekOnForceClick: Bool = true
     /// Arc's "Open Little Arc when I press ⌥⌘N" (globalLittleBrowserHotkeyEnabled, on by default):
     /// New Little Window's shortcut works from every app, full-screen ones too (GitHub #195).
     public var littleWindowShortcutEverywhere: Bool = true
@@ -803,6 +805,10 @@ public struct AppSettings: Codable, Equatable {
     /// Cra's own, not in Arc (GitHub #971, after Dia), off by default: an open folder and its rows sit on a rounded
     /// card, Dia's tab group card (`SidebarFolderCards`).
     public var folderCards: Bool = false
+    /// Settings ▸ Design ▸ Sidebar ▸ Folders ▸ "Cards in Today only", off by default, read only on Open folders on cards
+    /// (discussion #2536): only the groups in Today sit on cards, and pinned folders look and behave as with cards off.
+    /// Read it through `cards(inToday:)`.
+    public var folderCardsTodayOnly: Bool = false
     /// Turning off row colors hides the palette and tints without discarding saved choices.
     public var tabColors: Bool = false
     /// GitHub #2180: manually name Today headers without Tidy Tabs or Apple Intelligence, off by default.
@@ -822,6 +828,10 @@ public struct AppSettings: Codable, Equatable {
     /// click on a sidebar row that brings Cra forward from behind another app opens the row too
     /// (`PageFirstClick.sidebarRowTakesClick`). Arc's only brings it forward.
     public var switchTabsFromBehind: Bool = false
+    /// Settings ▸ Tabs & Links ▸ Behavior ▸ "Drag a tab onto another to split them", on by default, as Arc always does it
+    /// (`SidebarSplitHold`). Off (GitHub #3099, Ideas #3092), a tab dragged in the sidebar only takes a new place, on a
+    /// row's middle too; one dragged onto the page still opens beside it.
+    public var sidebarDragMakesSplits: Bool = true
     /// Settings ▸ Tabs & Links ▸ Behavior ▸ "⌃Tab stays in the current Space" (GitHub #1526), off by default:
     /// ⌃Tab lists only the space on screen's recent tabs. Off, as in Arc 1.177, it lists every space's
     /// (`TabSwitcherScope`). Before #1526 this was Cra's only ⌃Tab.
@@ -861,6 +871,7 @@ public struct AppSettings: Codable, Equatable {
     /// The Site Control Center's Automatic Picture-In-Picture switch, per site like Arc's (#326):
     /// a site's own choice, which outlasts a change to `autoPictureInPicture`.
     public var autoPictureInPictureSites: [String: Bool] = [:]
+    private var autoPictureInPicturePausedUntil: [String: Date] = [:]
     /// Dia's onboarding privacy choice "Block third-party ads and trackers": requests
     /// to listed ad and tracker domains are cancelled unless they are first-party.
     public var adAwayEnabled = true
@@ -987,6 +998,9 @@ public struct AppSettings: Codable, Equatable {
     public var mediaFolders: [MediaLibrary.Folder] = MediaLibrary.Folder.allCases
     /// Files taken off Library ▸ Media with Arc's "Hide from Arc" (the file stays on disk).
     public var mediaHidden: [String] = []
+    /// When Clear Downloads last emptied the downloads (#652): the Library button's list leaves out what was in the
+    /// Downloads folder by then. A time and not the files' names, and Library ▸ Media keeps showing them.
+    public var downloadsClearedAt: Date?
     /// Arc's Settings ▸ Links ▸ "Archive Little Arcs after:".
     public var littleWindowArchiveAfter: LittleWindowArchive = .sixHours
     /// Arc's Settings ▸ Advanced "When opening Arc, restore windows from previous session", on by default.
@@ -1290,6 +1304,9 @@ public struct AppSettings: Codable, Equatable {
     /// Arc Max's Tidy Tabs (tidyTabsEnabled), done by the Mac's Apple Intelligence model: the Today
     /// divider's Tidy button. On by default; the button only shows while Apple Intelligence is on.
     public var tidyTabs: Bool = true
+    /// Max ▸ "Tidy new tabs automatically", Cra's own, not in Arc or Dia (#3250): with Tidy Tabs on, new Today tabs are
+    /// sorted into groups without the button (`TidyTabs.Automatic`). Off by default: it moves tabs nobody asked to move.
+    public var autoTidyTabs: Bool = false
     /// Arc Max's Tidy Tab Titles (renamePinnedTabsEnabled): a tab you pin gets a shorter name from the
     /// Mac's Apple Intelligence model. Off by default: it renames, where Tidy waits for a click.
     public var tidyTabTitles: Bool = false
@@ -1415,20 +1432,35 @@ public struct AppSettings: Codable, Equatable {
         if on { ignoreCacheHosts.insert(k) } else { ignoreCacheHosts.remove(k) }
     }
     /// Whether leaving a video tab on this page's site opens Picture in Picture.
-    public func allowsAutoPictureInPicture(url: String) -> Bool {
-        AppSettings.siteKey(for: url).flatMap { autoPictureInPictureSites[$0] } ?? autoPictureInPicture
+    public func allowsAutoPictureInPicture(url: String, now: Date = Date()) -> Bool {
+        guard let k = AppSettings.siteKey(for: url) else { return autoPictureInPicture }
+        if let deadline = autoPictureInPicturePausedUntil[k], deadline > now { return false }
+        return autoPictureInPictureSites[k] ?? autoPictureInPicture
+    }
+
+    /// Keep the site's usual choice for when the pause ends (#3043).
+    public mutating func pauseAutoPictureInPictureToday(url: String, now: Date = Date(), calendar: Calendar = .current) {
+        guard let k = AppSettings.siteKey(for: url), let day = calendar.dateInterval(of: .day, for: now) else { return }
+        autoPictureInPicturePausedUntil = autoPictureInPicturePausedUntil.filter { $0.value > now }
+        autoPictureInPicturePausedUntil[k] = day.end
     }
     /// Whether the Site Control Center has the switch on this page: Arc's is only on https pages (#2320). A site with a
     /// choice of its own has it on http too, since the switch is what takes that choice back.
-    public func showsAutoPictureInPicture(url: String) -> Bool {
+    public func showsAutoPictureInPicture(url: String, now: Date = Date()) -> Bool {
         guard let k = AppSettings.siteKey(for: url) else { return false }
         return URL(string: url)?.scheme?.lowercased() == "https" || autoPictureInPictureSites[k] != nil
+            || (autoPictureInPicturePausedUntil[k] ?? .distantPast) > now
     }
     /// The Site Control Center's switch: flips this site only. A site switched back to the setting
     /// for every site follows that setting again.
-    public mutating func toggleAutoPictureInPicture(url: String) {
+    public mutating func toggleAutoPictureInPicture(url: String, now: Date = Date()) {
         guard let k = AppSettings.siteKey(for: url) else { return }
-        let on = !allowsAutoPictureInPicture(url: url)
+        let on = !allowsAutoPictureInPicture(url: url, now: now)
+        setAutoPictureInPicture(on, site: k)
+    }
+
+    public mutating func setAutoPictureInPicture(_ on: Bool, site k: String) {
+        autoPictureInPicturePausedUntil[k] = nil
         autoPictureInPictureSites[k] = on == autoPictureInPicture ? nil : on
     }
     /// Settings saved without `toolbarDefaultMigrated` take the toolbar from Arc's View ▸
@@ -1486,10 +1518,20 @@ public struct WindowPrefs: Codable, Equatable {
     /// Open browser windows, restored at launch. Never empty.
     public var windows: [WindowSession] = [WindowSession()]
 
-    /// What is written to windows.json: incognito windows are never restored.
+    /// The normal window in use last when Cra quit, saved only with several windows open: the one that comes back with
+    /// "Restore windows from the last session" off (#3106). Read at launch; which window is in use is the store's.
+    public var lastUsedWindow: UUID?
+
+    /// Incognito windows are never restored.
     public var withoutIncognito: WindowPrefs {
         var p = self
         p.windows.removeAll { $0.isIncognito }
+        return p
+    }
+    /// What is written to windows.json. `lastUsed`: the normal window in use last.
+    public func saved(lastUsed: UUID?) -> WindowPrefs {
+        var p = withoutIncognito
+        p.lastUsedWindow = p.windows.count > 1 && p.windows.contains { $0.id == lastUsed } ? lastUsed : nil
         return p
     }
     /// Last Little Window size (Arc: LittleBrowserWindow_size).
@@ -1600,6 +1642,7 @@ extension AppSettings {
         autoPictureInPictureOnMinimize = try c.decodeIfPresent(Bool.self, forKey: .autoPictureInPictureOnMinimize) ?? true
         pictureInPictureTucksAway = try c.decodeIfPresent(Bool.self, forKey: .pictureInPictureTucksAway) ?? false
         fullscreenVideosOwnSpace = try c.decodeIfPresent(Bool.self, forKey: .fullscreenVideosOwnSpace) ?? false
+        autoPictureInPicturePausedUntil = (try? c.decode([String: Date].self, forKey: .autoPictureInPicturePausedUntil)) ?? [:]
         autoPictureInPictureSites = (try? c.decodeIfPresent([String: Bool].self, forKey: .autoPictureInPictureSites)) ?? [:]
         let old = try decoder.container(keyedBy: LegacyKeys.self)
         let oldMaster = try old.decodeIfPresent(Bool.self, forKey: .blockAdsAndTrackers) ?? true
@@ -1632,6 +1675,7 @@ extension AppSettings {
         peekInEveryTab = try c.decodeIfPresent(Bool.self, forKey: .peekInEveryTab) ?? false
         peekExpandInSourceTab = try c.decodeIfPresent(Bool.self, forKey: .peekExpandInSourceTab) ?? false
         peekOnShiftClick = try c.decodeIfPresent(Bool.self, forKey: .peekOnShiftClick) ?? true
+        peekOnForceClick = try c.decodeIfPresent(Bool.self, forKey: .peekOnForceClick) ?? true
         littleWindowShortcutEverywhere = try c.decodeIfPresent(Bool.self, forKey: .littleWindowShortcutEverywhere) ?? true
         if try c.decodeIfPresent(Bool.self, forKey: .littleWindowOnOptionCommandClickDefaultMigrated) == true {
             littleWindowOnOptionCommandClick = try c.decodeIfPresent(Bool.self, forKey: .littleWindowOnOptionCommandClick) ?? true
@@ -1648,6 +1692,7 @@ extension AppSettings {
         linksStayInPinnedFolders = try c.decodeIfPresent(Bool.self, forKey: .linksStayInPinnedFolders) ?? false
         openPinnedTabsInToday = try c.decodeIfPresent(Bool.self, forKey: .openPinnedTabsInToday) ?? false
         folderCards = try c.decodeIfPresent(Bool.self, forKey: .folderCards) ?? false
+        folderCardsTodayOnly = try c.decodeIfPresent(Bool.self, forKey: .folderCardsTodayOnly) ?? false
         tabColors = try c.decodeIfPresent(Bool.self, forKey: .tabColors) ?? false
         manualTabHeaders = try c.decodeIfPresent(Bool.self, forKey: .manualTabHeaders) ?? false
         moreFolderIcons = try c.decodeIfPresent(Bool.self, forKey: .moreFolderIcons) ?? false
@@ -1656,6 +1701,7 @@ extension AppSettings {
         recentGroupColors = (try? c.decodeIfPresent([String].self, forKey: .recentGroupColors))?
             .compactMap(GroupColor.init(rawValue:)) ?? []
         switchTabsFromBehind = try c.decodeIfPresent(Bool.self, forKey: .switchTabsFromBehind) ?? false
+        sidebarDragMakesSplits = try c.decodeIfPresent(Bool.self, forKey: .sidebarDragMakesSplits) ?? true
         recentTabsInCurrentSpace = try c.decodeIfPresent(Bool.self, forKey: .recentTabsInCurrentSpace) ?? false
         tabSwitcherRingsAcrossSpaces = try c.decodeIfPresent(Bool.self, forKey: .tabSwitcherRingsAcrossSpaces) ?? false
         tabHoverCard = try c.decodeIfPresent(Bool.self, forKey: .tabHoverCard) ?? false
@@ -1692,6 +1738,7 @@ extension AppSettings {
         tabContainersEnabled = (try? c.decodeIfPresent(Bool.self, forKey: .tabContainersEnabled)) ?? true
         mediaFolders = (try? c.decodeIfPresent([MediaLibrary.Folder].self, forKey: .mediaFolders)) ?? MediaLibrary.Folder.allCases
         mediaHidden = (try? c.decodeIfPresent([String].self, forKey: .mediaHidden)) ?? []
+        downloadsClearedAt = (try? c.decodeIfPresent(Date.self, forKey: .downloadsClearedAt)) ?? nil
         littleWindowArchiveAfter = (try? c.decodeIfPresent(LittleWindowArchive.self, forKey: .littleWindowArchiveAfter)) ?? .sixHours
         restoreWindows = try c.decodeIfPresent(Bool.self, forKey: .restoreWindows) ?? true
         startOnNewTab = try c.decodeIfPresent(Bool.self, forKey: .startOnNewTab) ?? false
@@ -1790,6 +1837,7 @@ extension AppSettings {
         perfRecording = try c.decodeIfPresent(Bool.self, forKey: .perfRecording) ?? Self.perfRecordingDefault
         perfHidesSiteNames = try c.decodeIfPresent(Bool.self, forKey: .perfHidesSiteNames) ?? false
         tidyTabs = try c.decodeIfPresent(Bool.self, forKey: .tidyTabs) ?? true
+        autoTidyTabs = try c.decodeIfPresent(Bool.self, forKey: .autoTidyTabs) ?? false
         tidyTabTitles = try c.decodeIfPresent(Bool.self, forKey: .tidyTabTitles) ?? false
         responsiveTabTitles = try c.decodeIfPresent(Bool.self, forKey: .responsiveTabTitles) ?? false
         tidyDownloads = try c.decodeIfPresent(Bool.self, forKey: .tidyDownloads) ?? false
@@ -1851,6 +1899,7 @@ extension WindowPrefs {
         sidebarVisibleInNewWindows = try c.decodeIfPresent(Bool.self, forKey: .sidebarVisibleInNewWindows)
             ?? windows.first?.sidebarVisible ?? true
         siteProfiles = (try? c.decodeIfPresent(SiteProfiles.self, forKey: .siteProfiles)) ?? SiteProfiles()
+        lastUsedWindow = try? c.decodeIfPresent(UUID.self, forKey: .lastUsedWindow)
     }
 }
 

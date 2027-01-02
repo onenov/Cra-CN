@@ -1,0 +1,19 @@
+{"format": 1, "source": "LabelPixels.swift", "functions": [
+{"id": "LabelPixels.applies(scale:macOSMajor:)", "takes": [["scale", "Double"], ["macOSMajor", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"macOSMajor":14,"scale":3.293}, "out": false},
+  {"name": "edge 2", "in": {"macOSMajor":11,"scale":5}, "out": false},
+  {"name": "edge 3", "in": {"macOSMajor":0,"scale":1}, "out": true},
+  {"name": "from the tests 1", "in": {"macOSMajor":15,"scale":0}, "out": false},
+  {"name": "from the tests 2", "in": {"macOSMajor":26,"scale":1}, "out": false}
+]},
+{"id": "LabelPixels.whole(bottom:scale:)", "takes": [["bottom", "Double"], ["scale", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"bottom":11,"scale":10.75}, "out": 10.976744186046512},
+  {"name": "edge 2", "in": {"bottom":0.353,"scale":-0.647}, "out": 0.353},
+  {"name": "edge 3", "in": {"bottom":0.5,"scale":0.5}, "out": 0},
+  {"name": "edge 4", "in": {"bottom":10000,"scale":201}, "out": 10000},
+  {"name": "edge 5", "in": {"bottom":14,"scale":1.1}, "out": 13.636363636363635},
+  {"name": "edge 6", "in": {"bottom":12.5,"scale":2}, "out": 12.5},
+  {"name": "from the tests 1", "in": {"bottom":-0.5,"scale":1}, "out": -1},
+  {"name": "from the tests 2", "in": {"bottom":11.5,"scale":0}, "out": 11.5}
+]}
+]}

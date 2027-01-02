@@ -35,3 +35,16 @@ NSString *CraAttachChildWindow(NSWindow *parent, NSWindow *child, NSWindowOrderi
     return [NSString stringWithFormat:@"%@: %@", exception.name, exception.reason];
   }
 }
+
+typedef BOOL (*CraSendActionIMP)(id, SEL, SEL, id _Nullable, id _Nullable);
+
+NSString *CraSendActionCatching(NSApplication *app, Class superclass, SEL action, id target, id sender, BOOL *sent) {
+  *sent = NO;
+  @try {
+    CraSendActionIMP send = (CraSendActionIMP)[superclass instanceMethodForSelector:@selector(sendAction:to:from:)];
+    *sent = send(app, @selector(sendAction:to:from:), action, target, sender);
+    return nil;
+  } @catch (NSException *exception) {
+    return [NSString stringWithFormat:@"%@: %@", exception.name, exception.reason];
+  }
+}

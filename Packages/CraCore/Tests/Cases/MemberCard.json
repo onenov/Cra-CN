@@ -1,0 +1,64 @@
+{"format": 1, "source": "MemberCard.swift", "functions": [
+{"id": "AppSettings.memberFullName(macName:)", "takes": [["self", "AppSettings"], ["macName", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"macName":"Hermit","self":{}}, "out": "Hermit"},
+  {"name": "edge 2", "in": {"macName":"|","self":{"memberName":"https://example.com/"}}, "out": "https://example.com/"},
+  {"name": "edge 3", "in": {"macName":"Pioneer","self":{}}, "out": "Pioneer"},
+  {"name": "edge 4", "in": {"macName":"Cosy","self":{}}, "out": "Cosy"},
+  {"name": "edge 5", "in": {"macName":"Navigator","self":{"mediaFolders":[],"mediaHidden":[],"mediaLibraryEnabled":true,"memberName":"BOLD","moreFolderIcons":false,"narrowSidebar":false,"newDocumentApps":{},"newFoldersAtTop":false,"newTabButtonAtTop":false,"newTabButtonDefaultMigrated":true}}, "out": "BOLD"},
+  {"name": "edge 6", "in": {"macName":"Nimble*.example.com","self":{"mediaFolders":[],"mediaHidden":[],"mediaLibraryEnabled":false,"memberName":"https://example.com/","moreFolderIcons":false,"narrowSidebar":true,"newDocumentApps":{},"newFoldersAtTop":true,"newTabButtonAtTop":true,"newTabButtonDefaultMigrated":false}}, "out": "https://example.com/"},
+  {"name": "edge 7", "in": {"macName":"http://localhost:3000","self":{"memberName":"<b class=\"x\">&amp;</b>/Diver"}}, "out": "<b class=\"x\">&amp;</b>/Diver"},
+  {"name": "edge 8", "in": {"macName":"key=value","self":{"memberName":"Navigator"}}, "out": "Navigator"},
+  {"name": "edge 9", "in": {"macName":"Lookout","self":{"loadPinnedTabsOnLaunch":false,"manualTabHeaders":false,"mediaFolders":[],"mediaHidden":[],"mediaLibraryEnabled":true,"memberName":"Snappy","moreFolderIcons":false,"narrowSidebar":false,"newDocumentApps":{},"newFoldersAtTop":true,"newTabButtonAtTop":true}}, "out": "Snappy"}
+]},
+{"id": "MemberCard.displayName(_:)", "takes": [["fullName", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"fullName":""}, "out": "Cra Member"},
+  {"name": "from the tests 2", "in": {"fullName":"   "}, "out": "Cra Member"},
+  {"name": "from the tests 3", "in": {"fullName":"Victor Kildahl"}, "out": "Victor Kildahl"},
+  {"name": "edge 1", "in": {"fullName":" "}, "out": "Cra Member"},
+  {"name": "edge 2", "in": {"fullName":"-1"}, "out": "-1"},
+  {"name": "from the tests 4", "in": {"fullName":"Ada"}, "out": "Ada"}
+]},
+{"id": "MemberCard.earlyUntilYear", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 2026}
+]},
+{"id": "MemberCard.monthMilestones", "takes": [], "gives": "[Int]", "cases": [
+  {"name": "value", "out": [1,3,6]}
+]},
+{"id": "MemberCard.nickname(seed:)", "takes": [["seed", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"seed":""}, "out": "Quiet Drifter"},
+  {"name": "from the tests 2", "in": {"seed":"member 0"}, "out": "Snappy Beachcomber"},
+  {"name": "edge 1", "in": {"seed":"1"}, "out": "Swift Wanderer"},
+  {"name": "edge 2", "in": {"seed":"Me"}, "out": "Wild Navigator"},
+  {"name": "edge 3", "in": {"seed":"Cosy"}, "out": "Wild Explorer"},
+  {"name": "from the tests 3", "in": {"seed":"member 1"}, "out": "Cosy Skipper"},
+  {"name": "from the tests 4", "in": {"seed":"member 2"}, "out": "Bold Pioneer"},
+  {"name": "from the tests 5", "in": {"seed":"member 3"}, "out": "Mellow Tabkeeper"},
+  {"name": "from the tests 6", "in": {"seed":"member 4"}, "out": "Wild Ranger"},
+  {"name": "from the tests 7", "in": {"seed":"member 5"}, "out": "Swift Voyager"},
+  {"name": "from the tests 8", "in": {"seed":"member 6"}, "out": "Breezy Captain"},
+  {"name": "from the tests 9", "in": {"seed":"member 7"}, "out": "Jolly Wanderer"},
+  {"name": "from the tests 10", "in": {"seed":"member 8"}, "out": "Witty Hermit"},
+  {"name": "from the tests 11", "in": {"seed":"member 9"}, "out": "Dapper Diver"}
+]},
+{"id": "MemberCard.theme(seed:)", "takes": [["seed", "String"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"seed":"member 0"}, "out": 1},
+  {"name": "edge 1", "in": {"seed":" "}, "out": 2},
+  {"name": "edge 2", "in": {"seed":"3."}, "out": 3},
+  {"name": "edge 3", "in": {"seed":"Ranger"}, "out": 0}
+]},
+{"id": "MemberCard.themeCount", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "ShareCra.link", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "https://crabrowser.app/move-from-arc?utm_source=cra-app&utm_campaign=share"}
+]},
+{"id": "ShareCra.menuTitle", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Share Cra"}
+]},
+{"id": "ShareCra.message", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Here’s a link to download Cra, the browser I was telling you about!"}
+]},
+{"id": "ShareCra.text", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Here’s a link to download Cra, the browser I was telling you about!\n\nhttps://crabrowser.app/move-from-arc?utm_source=cra-app&utm_campaign=share"}
+]}
+]}

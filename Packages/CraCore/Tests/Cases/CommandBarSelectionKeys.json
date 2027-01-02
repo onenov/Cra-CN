@@ -1,0 +1,10 @@
+{"format": 1, "source": "CommandBarSelectionKeys.swift", "functions": [
+{"id": "CommandBarSelectionKeys.step(character:controlOnly:)", "takes": [["character", "String?"], ["controlOnly", "Bool"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"character":null,"controlOnly":true}, "out": null},
+  {"name": "edge 2", "in": {"character":"j","controlOnly":true}, "out": 1},
+  {"name": "edge 3", "in": {"character":"k","controlOnly":true}, "out": -1},
+  {"name": "edge 4", "in": {"character":null,"controlOnly":false}, "out": null},
+  {"name": "from the tests 1", "in": {"character":"a","controlOnly":true}, "out": null},
+  {"name": "from the tests 2", "in": {"character":"j","controlOnly":false}, "out": null}
+]}
+]}

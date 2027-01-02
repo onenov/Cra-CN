@@ -21,6 +21,8 @@ final class ReaderOverlayView: NSView, WKNavigationDelegate, WKUIDelegate {
     /// A link was clicked: where, and whether in a new tab (⌘ or the middle button).
     var onLink: (URL, Bool) -> Void = { _, _ in }
     var onClose: () -> Void = {}
+    /// A mouse's back (−1) or forward (1) button over the article.
+    var onHistory: (Int) -> Void = { _ in }
     /// The Aa menu changed a setting.
     var onSettings: (ReaderSettings) -> Void = { _ in }
     private var appearanceObservation: NSKeyValueObservation?
@@ -46,6 +48,7 @@ final class ReaderOverlayView: NSView, WKNavigationDelegate, WKUIDelegate {
         web.setValue(false, forKey: "drawsBackground")
         web.setAccessibilityIdentifier("reader")
         web.onEscape = { [weak self] in self?.onClose() }
+        web.onHistory = { [weak self] in self?.onHistory($0) }
         addSubview(web)
         buttons.wantsLayer = true
         buttons.addSubview(aa)
@@ -165,9 +168,20 @@ final class ReaderOverlayView: NSView, WKNavigationDelegate, WKUIDelegate {
     }
 }
 
-/// The reader's web view: Escape leaves Reader, as it leaves full screen.
+/// The reader's web view: Escape leaves Reader, as it leaves full screen, and a mouse's back and forward buttons are the
+/// tab's, as over the page it covers (#3122).
 final class ReaderWebView: WKWebView {
     var onEscape: () -> Void = {}
+    /// −1 for back, 1 for forward.
+    var onHistory: (Int) -> Void = { _ in }
+
+    override func otherMouseDown(with event: NSEvent) {
+        if event.sideButtonStep == nil { super.otherMouseDown(with: event) }
+    }
+
+    override func otherMouseUp(with event: NSEvent) {
+        if let step = event.sideButtonStep { onHistory(step) } else { super.otherMouseUp(with: event) }
+    }
 
     override func cancelOperation(_ sender: Any?) { onEscape() }
 

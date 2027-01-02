@@ -1,0 +1,146 @@
+{"format": 1, "source": "HomeBackground.swift", "functions": [
+{"id": "HomeBackground read and written", "takes": [["json", "HomeBackground"]], "gives": "HomeBackground", "cases": [
+  {"name": "edge 1", "in": {"json":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"none"}}, "out": {"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"none"}},
+  {"name": "edge 2", "in": {"json":{"kind":"ribbons"}}, "out": {"kind":"ribbons"}},
+  {"name": "edge 3", "in": {"json":{"kind":"0"}}, "out": {"kind":"0"}},
+  {"name": "edge 4", "in": {"json":{"file":"a\nb\tc","kind":"sand"}}, "out": {"file":"a\nb\tc","kind":"sand"}},
+  {"name": "edge 5", "in": {"json":{"file":null,"kind":"ribbons"}}, "out": {"kind":"ribbons"}},
+  {"name": "edge 6", "in": {"json":{"file":"<b class=\"x\">&amp;</b> HomeBackgrounds","kind":"sand"}}, "out": {"file":"<b class=\"x\">&amp;</b> HomeBackgrounds","kind":"sand"}},
+  {"name": "edge 7", "in": {"json":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"Sand"}}, "out": {"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"Sand"}},
+  {"name": "edge 8", "in": {"json":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"Space colors"}}, "out": {"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"Space colors"}},
+  {"name": "edge 9", "in": {"json":{"file":".jpg","kind":"picture"}}, "out": {"file":".jpg","kind":"picture"}},
+  {"name": "edge 10", "in": {"json":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"sand"}}, "out": {"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"sand"}}
+]},
+{"id": "HomeBackground.Kind.isDrawn", "takes": [["self", "HomeBackground.Kind"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"none"}, "out": false},
+  {"name": "edge 2", "in": {"self":"sand"}, "out": true},
+  {"name": "edge 3", "in": {"self":"dusk"}, "out": true},
+  {"name": "edge 4", "in": {"self":"ribbons"}, "out": true},
+  {"name": "edge 5", "in": {"self":"picture"}, "out": false},
+  {"name": "edge 6", "in": {"self":"wallpaper"}, "out": false},
+  {"name": "edge 7", "in": {"self":"spaceColors"}, "out": true}
+]},
+{"id": "HomeBackground.Kind.title", "takes": [["self", "HomeBackground.Kind"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"none"}, "out": "None"},
+  {"name": "edge 2", "in": {"self":"spaceColors"}, "out": "Space Colors"},
+  {"name": "edge 3", "in": {"self":"sand"}, "out": "Sand"},
+  {"name": "edge 4", "in": {"self":"dusk"}, "out": "Dusk"},
+  {"name": "edge 5", "in": {"self":"ribbons"}, "out": "Ribbons"},
+  {"name": "edge 6", "in": {"self":"picture"}, "out": "Your Picture"},
+  {"name": "edge 7", "in": {"self":"wallpaper"}, "out": "Desktop Wallpaper"}
+]},
+{"id": "HomeBackground.choosing(_:over:)", "takes": [["kind", "HomeBackground.Kind"], ["current", "HomeBackground?"]], "gives": "HomeBackground?", "cases": [
+  {"name": "from the tests 1", "in": {"current":null,"kind":"none"}, "out": null},
+  {"name": "from the tests 2", "in": {"current":{"kind":"sand"},"kind":"none"}, "out": null},
+  {"name": "from the tests 3", "in": {"current":null,"kind":"ribbons"}, "out": {"kind":"ribbons"}},
+  {"name": "from the tests 4", "in": {"current":{"file":"../x.jpg","kind":"picture"},"kind":"sand"}, "out": {"kind":"sand"}},
+  {"name": "from the tests 5", "in": {"current":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"dusk"},"kind":"picture"}, "out": {"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"picture"}},
+  {"name": "from the tests 6", "in": {"current":{"kind":"sand"},"kind":"picture"}, "out": {"kind":"sand"}},
+  {"name": "edge 1", "in": {"current":{"kind":"0"},"kind":"ribbons"}, "out": {"kind":"ribbons"}},
+  {"name": "edge 2", "in": {"current":null,"kind":"dusk"}, "out": {"kind":"dusk"}},
+  {"name": "edge 3", "in": {"current":{"file":null,"kind":"dusk"},"kind":"none"}, "out": null},
+  {"name": "from the tests 7", "in": {"current":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"picture"},"kind":"none"}, "out": {"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"none"}},
+  {"name": "from the tests 8", "in": {"current":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"picture"},"kind":"sand"}, "out": {"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"sand"}}
+]},
+{"id": "HomeBackground.choosingPicture(_:over:)", "takes": [["file", "String"], ["current", "HomeBackground?"]], "gives": "(background: HomeBackground, replaced: String?)", "cases": [
+  {"name": "from the tests 1", "in": {"current":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"sand"},"file":"00000002-0000-4000-8000-000000000002.jpg"}, "out": {"background":{"file":"00000002-0000-4000-8000-000000000002.jpg","kind":"picture"},"replaced":"00000001-0000-4000-8000-000000000001.jpg"}},
+  {"name": "from the tests 2", "in": {"current":null,"file":"00000001-0000-4000-8000-000000000001.jpg"}, "out": {"background":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"picture"},"replaced":null}},
+  {"name": "edge 1", "in": {"current":{"kind":".jp"},"file":"  spaced  out "}, "out": {"background":{"file":"  spaced  out ","kind":"picture"},"replaced":null}},
+  {"name": "edge 2", "in": {"current":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"https://github.com/crabrowser/cra/issues/1684/a\nb\tc"},"file":"http://localhost:3000https://github.com/crabrowser/cra/issues/1684"}, "out": {"background":{"file":"http://localhost:3000https://github.com/crabrowser/cra/issues/1684","kind":"picture"},"replaced":"00000001-0000-4000-8000-000000000001.jpg"}},
+  {"name": "edge 3", "in": {"current":{"file":null,"kind":"none"},"file":"https://github.com/crabrowser/cra/issues/1684"}, "out": {"background":{"file":"https://github.com/crabrowser/cra/issues/1684","kind":"picture"},"replaced":null}},
+  {"name": "edge 4", "in": {"current":{"file":"https://github.com/crabrowser/cra/issues/1684","kind":"https://github.com/crabrowser/cra/issues/1684"},"file":"None"}, "out": {"background":{"file":"None","kind":"picture"},"replaced":null}},
+  {"name": "edge 5", "in": {"current":{"file":"{\"a\":1}","kind":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},"file":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "out": {"background":{"file":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","kind":"picture"},"replaced":null}},
+  {"name": "from the tests 3", "in": {"current":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"picture"},"file":"00000001-0000-4000-8000-000000000001.jpg"}, "out": {"background":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"picture"},"replaced":null}}
+]},
+{"id": "HomeBackground.folder", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "HomeBackgrounds"}
+]},
+{"id": "HomeBackground.hasPicture", "takes": [["self", "HomeBackground"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"none"}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"kind":""}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"file":"a\nb\tc","kind":".jpg"}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"file":null,"kind":"ribbons"}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"file":"{\"a\":1}","kind":"aurora"}}, "out": false}
+]},
+{"id": "HomeBackground.isStoredName(_:)", "takes": [["name", "String?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"name":""}, "out": false},
+  {"name": "from the tests 2", "in": {"name":null}, "out": false},
+  {"name": "from the tests 3", "in": {"name":"00000001-0000-4000-8000-000000000001.jpg"}, "out": true},
+  {"name": "from the tests 4", "in": {"name":"../x.jpg"}, "out": false}
+]},
+{"id": "HomeBackground.longestSide", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 6016}
+]},
+{"id": "HomeBackground.look(mean:)", "takes": [["mean", "(r: Double, g: Double, b: Double)"]], "gives": "HomeBackground.Look", "cases": [
+  {"name": "from the tests 1", "in": {"mean":{"b":0,"g":0,"r":0}}, "out": {"ground":{"b":0,"g":0,"r":0},"light":false,"veilAlpha":0.15,"veilWhite":false}},
+  {"name": "from the tests 2", "in": {"mean":{"b":1,"g":1,"r":1}}, "out": {"ground":{"b":1,"g":1,"r":1},"light":true,"veilAlpha":0.15,"veilWhite":true}},
+  {"name": "from the tests 3", "in": {"mean":{"b":0.5,"g":0.5,"r":0.5}}, "out": {"ground":{"b":0.585,"g":0.585,"r":0.585},"light":true,"veilAlpha":0.17,"veilWhite":true}},
+  {"name": "from the tests 4", "in": {"mean":{"b":0.45,"g":0.45,"r":0.45}}, "out": {"ground":{"b":0.34650000000000003,"g":0.34650000000000003,"r":0.34650000000000003},"light":false,"veilAlpha":0.23,"veilWhite":false}},
+  {"name": "edge 1", "in": {"mean":{"b":-0.009999,"g":0,"r":0.05}}, "out": {"ground":{"b":-0.008499149999999999,"g":0,"r":0.0425},"light":false,"veilAlpha":0.15,"veilWhite":false}},
+  {"name": "edge 2", "in": {"mean":{"b":999,"g":0.66,"r":3600}}, "out": {"ground":{"b":849.3,"g":0.7110000000000001,"r":3060.15},"light":true,"veilAlpha":0.15,"veilWhite":true}},
+  {"name": "edge 3", "in": {"mean":{"b":0,"g":0.1,"r":0}}, "out": {"ground":{"b":0,"g":0.085,"r":0},"light":false,"veilAlpha":0.15,"veilWhite":false}},
+  {"name": "edge 4", "in": {"mean":{"b":1,"g":0.45,"r":0.45}}, "out": {"ground":{"b":1,"g":0.538,"r":0.538},"light":true,"veilAlpha":0.16,"veilWhite":true}},
+  {"name": "edge 5", "in": {"mean":{"b":0.102,"g":0.45,"r":0.45}}, "out": {"ground":{"b":0.0816,"g":0.36000000000000004,"r":0.36000000000000004},"light":false,"veilAlpha":0.2,"veilWhite":false}},
+  {"name": "from the tests 5", "in": {"mean":{"b":0.1,"g":0.1,"r":0.1}}, "out": {"ground":{"b":0.085,"g":0.085,"r":0.085},"light":false,"veilAlpha":0.15,"veilWhite":false}},
+  {"name": "from the tests 6", "in": {"mean":{"b":0.8,"g":0.8,"r":0.8}}, "out": {"ground":{"b":0.8300000000000001,"g":0.8300000000000001,"r":0.8300000000000001},"light":true,"veilAlpha":0.15,"veilWhite":true}}
+]},
+{"id": "HomeBackground.maximumVeil", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.7}
+]},
+{"id": "HomeBackground.meanContrast", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 7}
+]},
+{"id": "HomeBackground.menuKinds", "takes": [], "gives": "[HomeBackground.Kind]", "cases": [
+  {"name": "value", "out": ["none","sand","ribbons","dusk","spaceColors","wallpaper"]}
+]},
+{"id": "HomeBackground.minimumVeil", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "HomeBackground.newFileName(_:)", "takes": [["id", "UUID"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"id":"00000001-0000-4000-8000-000000000001"}, "out": "00000001-0000-4000-8000-000000000001.jpg"},
+  {"name": "edge 1", "in": {"id":"00000008-0000-4000-8000-000000000008"}, "out": "00000008-0000-4000-8000-000000000008.jpg"},
+  {"name": "edge 2", "in": {"id":"00000006-0000-4000-8000-000000000006"}, "out": "00000006-0000-4000-8000-000000000006.jpg"},
+  {"name": "edge 3", "in": {"id":"00000002-0000-4000-8000-000000000002"}, "out": "00000002-0000-4000-8000-000000000002.jpg"},
+  {"name": "edge 4", "in": {"id":"00000007-0000-4000-8000-000000000007"}, "out": "00000007-0000-4000-8000-000000000007.jpg"},
+  {"name": "edge 5", "in": {"id":"00000004-0000-4000-8000-000000000004"}, "out": "00000004-0000-4000-8000-000000000004.jpg"}
+]},
+{"id": "HomeBackground.shown", "takes": [["self", "HomeBackground"]], "gives": "HomeBackground.Kind?", "cases": [
+  {"name": "edge 1", "in": {"self":{"kind":"SPACE COLORS"}}, "out": null},
+  {"name": "edge 2", "in": {"self":{"file":"../x.jpg","kind":"picture"}}, "out": null},
+  {"name": "edge 3", "in": {"self":{"kind":"../"}}, "out": null},
+  {"name": "edge 4", "in": {"self":{"kind":"sand"}}, "out": "sand"},
+  {"name": "edge 5", "in": {"self":{"file":null,"kind":"ribbons"}}, "out": "ribbons"},
+  {"name": "edge 6", "in": {"self":{"file":"..","kind":"A\nB\tC"}}, "out": null},
+  {"name": "edge 7", "in": {"self":{"file":"..","kind":"dusk"}}, "out": "dusk"},
+  {"name": "edge 8", "in": {"self":{"file":"{\"a\":1}","kind":"../"}}, "out": null},
+  {"name": "edge 9", "in": {"self":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"picture"}}, "out": "picture"}
+]},
+{"id": "HomeBackground.storedSize(width:height:)", "takes": [["width", "Double"], ["height", "Double"]], "gives": "(width: Double, height: Double)", "cases": [
+  {"name": "from the tests 1", "in": {"height":10,"width":0}, "out": {"height":1,"width":1}},
+  {"name": "edge 1", "in": {"height":4,"width":70.642}, "out": {"height":4,"width":71}},
+  {"name": "edge 2", "in": {"height":9.99,"width":0.7}, "out": {"height":10,"width":1}},
+  {"name": "from the tests 2", "in": {"height":1080,"width":1920}, "out": {"height":1080,"width":1920}},
+  {"name": "from the tests 3", "in": {"height":8000,"width":4000}, "out": {"height":6016,"width":3008}},
+  {"name": "from the tests 4", "in": {"height":6768,"width":12032}, "out": {"height":3384,"width":6016}}
+]},
+{"id": "HomeBackground.ticked", "takes": [["self", "HomeBackground"]], "gives": "HomeBackground.Kind", "cases": [
+  {"name": "edge 1", "in": {"self":{"file":"aurora-Ribbons","kind":"0"}}, "out": "none"},
+  {"name": "edge 2", "in": {"self":{"kind":"-1"}}, "out": "none"},
+  {"name": "edge 3", "in": {"self":{"file":"aurora","kind":"picture"}}, "out": "none"},
+  {"name": "edge 4", "in": {"self":{"file":"a\nb\tc","kind":"AURORA"}}, "out": "none"},
+  {"name": "edge 5", "in": {"self":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"picture"}}, "out": "picture"},
+  {"name": "edge 6", "in": {"self":{"kind":"ribbons"}}, "out": "ribbons"},
+  {"name": "edge 7", "in": {"self":{"file":null,"kind":"dusk"}}, "out": "dusk"},
+  {"name": "edge 8", "in": {"self":{"file":"<b class=\"x\">&amp;</b>","kind":"aurora"}}, "out": "none"}
+]},
+{"id": "HomeBackground.unusedFiles(_:spaces:)", "takes": [["names", "[String]"], ["spaces", "[Space]"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"names":["00000002-0000-4000-8000-000000000002.jpg"],"spaces":[]}, "out": ["00000002-0000-4000-8000-000000000002.jpg"]},
+  {"name": "from the tests 2", "in": {"names":["00000001-0000-4000-8000-000000000001.jpg"],"spaces":[]}, "out": ["00000001-0000-4000-8000-000000000001.jpg"]},
+  {"name": "edge 1", "in": {"names":[".jpg"],"spaces":[{"createdAt":"2026-12-29T21:23:15.460Z","emoji":"🌱","favoritesContainerID":"00000001-0000-4000-8000-000000000001","id":"00000002-0000-4000-8000-000000000002","pinnedContainerID":"00000003-0000-4000-8000-000000000003","theme":{"appearance":"auto","colors":["#DCEBFF","#F2F7FF"],"dark":{"colors":["#1E1F24","#2C2E36"],"intensity":0.9,"noise":0.14,"solid":false,"vibrant":false},"intensity":0.55,"noise":0.1,"solid":false,"vibrant":false},"title":"Personal","todayContainerID":"00000004-0000-4000-8000-000000000004"},{"createdAt":"2026-12-29T21:23:17.294Z","emoji":".jpg","id":"00000005-0000-4000-8000-000000000005","pinnedContainerID":"00000006-0000-4000-8000-000000000006","theme":{},"title":"Work","todayContainerID":"00000007-0000-4000-8000-000000000007"},{"createdAt":"2026-12-29T21:23:20Z","emoji":"","favoritesContainerID":"00000002-0000-4000-8000-000000000002","iconImage":"iVBORw==","iconImageTinted":true,"id":"00000001-0000-4000-8000-000000000001","pinnedContainerID":"00000003-0000-4000-8000-000000000003","symbol":"[1,2]","theme":{"appearance":"auto","colors":["#DCEBFF","#F2F7FF"],"dark":{"colors":["#1E1F24","#2C2E36"],"intensity":0.9,"noise":0.14,"solid":false,"vibrant":false},"intensity":0.55,"noise":0.1,"solid":false,"vibrant":false},"title":"Personal","todayContainerID":"00000004-0000-4000-8000-000000000004"}]}, "out": []},
+  {"name": "edge 2", "in": {"names":["https://github.com/crabrowser/cra/issues/1684 .DS_Store"," https://github.com/crabrowser/cra/issues/1684 .DS_Store "," https://github.com/crabrowser/cra/issues/1684 .DS_Store ","Space Colors"],"spaces":[{"createdAt":"2026-12-29T21:23:15.483Z","emoji":"🌱","favoritesContainerID":"00000002-0000-4000-8000-000000000002","id":"00000003-0000-4000-8000-000000000003","locked":true,"pinnedContainerID":"00000004-0000-4000-8000-000000000004","theme":{"appearance":"auto","colors":["#DCEBFF","#F2F7FF"],"dark":{"colors":["#1E1F24","#2C2E36"],"intensity":0.9,"noise":0.14,"solid":false,"vibrant":false},"intensity":0.55,"noise":0.1,"solid":false,"vibrant":false},"title":"Personal","todayContainerID":"00000005-0000-4000-8000-000000000005"},{"createdAt":"1970-01-01T00:00:00Z","emoji":"","favoritesContainerID":"0000000A-0000-4000-8000-00000000000A","id":"0000000B-0000-4000-8000-00000000000B","pinnedContainerID":"0000000C-0000-4000-8000-00000000000C","theme":{"appearance":"dark","colors":["#0E0F13","#0E0F13"],"intensity":1,"noise":0,"solid":false,"vibrant":false},"title":"S3","todayContainerID":"0000000D-0000-4000-8000-00000000000D"}]}, "out": []},
+  {"name": "edge 3", "in": {"names":["notes.txt"],"spaces":[{"createdAt":"1970-01-01T00:00:00Z","emoji":"","favoritesContainerID":"00000006-0000-4000-8000-000000000006","id":"00000007-0000-4000-8000-000000000007","pinnedContainerID":"00000008-0000-4000-8000-000000000008","theme":{"appearance":"dark","colors":["#0E0F13","#0E0F13"],"intensity":1,"noise":0,"solid":false,"vibrant":false},"title":"S2","todayContainerID":"00000009-0000-4000-8000-000000000009"}]}, "out": []},
+  {"name": "edge 4", "in": {"names":[],"spaces":[{"createdAt":"2026-12-29T21:23:17.294Z","emoji":"","id":"00000005-0000-4000-8000-000000000005","pinnedContainerID":"00000006-0000-4000-8000-000000000006","theme":{},"title":"Work","todayContainerID":"00000007-0000-4000-8000-000000000007"}]}, "out": []},
+  {"name": "edge 5", "in": {"names":["B0000000-0000-0000-0000-000000000001.jpg","B0000000-0000-0000-0000-000000000001.jpg"],"spaces":[]}, "out": ["B0000000-0000-0000-0000-000000000001.jpg","B0000000-0000-0000-0000-000000000001.jpg"]},
+  {"name": "from the tests 3", "in": {"names":["00000001-0000-4000-8000-000000000001.jpg","00000002-0000-4000-8000-000000000002.jpg",".DS_Store","notes.txt"],"spaces":[{"createdAt":"2026-12-30T01:05:09.112Z","emoji":"🌱","favoritesContainerID":"00000003-0000-4000-8000-000000000003","homeBackground":{"file":"00000001-0000-4000-8000-000000000001.jpg","kind":"dusk"},"id":"00000004-0000-4000-8000-000000000004","pinnedContainerID":"00000005-0000-4000-8000-000000000005","theme":{"appearance":"auto","colors":["#DCEBFF","#F2F7FF"],"dark":{"colors":["#1E1F24","#2C2E36"],"intensity":0.9,"noise":0.14,"solid":false,"vibrant":false},"intensity":0.55,"noise":0.1,"solid":false,"vibrant":false},"title":"Personal","todayContainerID":"00000006-0000-4000-8000-000000000006"}]}, "out": ["00000002-0000-4000-8000-000000000002.jpg"]}
+]}
+]}

@@ -1,0 +1,23 @@
+{"format": 1, "source": "AddressFieldNavigation.swift", "functions": [
+{"id": "AddressFieldNavigation.completionCommand(selector:)", "takes": [["selector", "String"]], "gives": "AddressFieldNavigation.CompletionCommand?", "cases": [
+  {"name": "edge 1", "in": {"selector":"scrollToBeginningOfDocument:moveToLeftEndOfLine:"}, "out": null},
+  {"name": "edge 2", "in": {"selector":"scrollToEndOfDocument:"}, "out": "acceptToEnd"},
+  {"name": "edge 3", "in": {"selector":"moveToBeginningOfLine:"}, "out": "collapseToStart"},
+  {"name": "word moveToBeginningOfDocument:", "in": {"selector":"moveToBeginningOfDocument:"}, "out": "collapseToStart"},
+  {"name": "word moveToBeginningOfParagraph:", "in": {"selector":"moveToBeginningOfParagraph:"}, "out": "collapseToStart"},
+  {"name": "word moveToEndOfDocument:", "in": {"selector":"moveToEndOfDocument:"}, "out": "acceptToEnd"},
+  {"name": "word moveToEndOfLine:", "in": {"selector":"moveToEndOfLine:"}, "out": "acceptToEnd"},
+  {"name": "word moveToEndOfParagraph:", "in": {"selector":"moveToEndOfParagraph:"}, "out": "acceptToEnd"},
+  {"name": "word moveToRightEndOfLine:", "in": {"selector":"moveToRightEndOfLine:"}, "out": "acceptToEnd"}
+]},
+{"id": "AddressFieldNavigation.isNavigationKeyEquivalent(keyCode:characters:modifiers:hasText:)", "takes": [["keyCode", "UInt16"], ["characters", "String?"], ["modifiers", "UInt"], ["hasText", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"characters":"ean empty field keeps no browser shortcut","hasText":false,"keyCode":63,"modifiers":64}, "out": false},
+  {"name": "edge 2", "in": {"characters":null,"hasText":true,"keyCode":500,"modifiers":61}, "out": false}
+]},
+{"id": "AddressFieldNavigation.remappedCommand(selector:hasMarkedText:)", "takes": [["selector", "String"], ["hasMarkedText", "Bool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"hasMarkedText":true,"selector":"deleteBackward:"}, "out": null},
+  {"name": "edge 2", "in": {"hasMarkedText":false,"selector":"scrollToEndOfDocument:"}, "out": "moveToEndOfLine:"},
+  {"name": "edge 3", "in": {"hasMarkedText":false,"selector":"  spaced  out "}, "out": null},
+  {"name": "edge 4", "in": {"hasMarkedText":false,"selector":"scrollToBeginningOfDocument:"}, "out": "moveToBeginningOfLine:"}
+]}
+]}

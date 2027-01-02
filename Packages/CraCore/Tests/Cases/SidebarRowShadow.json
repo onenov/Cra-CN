@@ -1,0 +1,35 @@
+{"format": 1, "source": "SidebarRowShadow.swift", "functions": [
+{"id": "SidebarRowShadow.darkness(outside:edge:)", "takes": [["d", "Double"], ["edge", "SidebarRowShadow.Edge"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"d":2.7,"edge":"below"}, "out": 0.0026869290317518106},
+  {"name": "from the tests 2", "in": {"d":0.25,"edge":"above"}, "out": 0.009453619669226811},
+  {"name": "from the tests 3", "in": {"d":0.25,"edge":"beside"}, "out": 0.06037284504477487},
+  {"name": "edge 1", "in": {"d":2,"edge":"beside"}, "out": 0.000993546452124183},
+  {"name": "edge 2", "in": {"d":255,"edge":"beside"}, "out": 0},
+  {"name": "from the tests 4", "in": {"d":4.2,"edge":"below"}, "out": 5.067398693299193e-06}
+]},
+{"id": "SidebarRowShadow.drop", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "SidebarRowShadow.layerDrop", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "SidebarRowShadow.layerOffsetHeight(contentsFlipped:)", "takes": [["contentsFlipped", "Bool"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"contentsFlipped":true}, "out": 1},
+  {"name": "from the tests 2", "in": {"contentsFlipped":false}, "out": -1}
+]},
+{"id": "SidebarRowShadow.layerOpacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "SidebarRowShadow.layerRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "SidebarRowShadow.opacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.16}
+]},
+{"id": "SidebarRowShadow.reach", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4.2}
+]},
+{"id": "SidebarRowShadow.sigma", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.8}
+]}
+]}

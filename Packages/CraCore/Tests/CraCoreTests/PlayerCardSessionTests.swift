@@ -76,4 +76,23 @@ struct PlayerCardSessionTests {
         _ = s.update(.inactive, controllable: false)
         #expect(!s.keepsCard(atNewAddressWhileAudible: false), "ended")
     }
+
+    /// What a page takes along to the tab it becomes: its card plays on through a session that turns uncontrollable,
+    /// as a stream's did 1 ms after it began, and through a ding in a paused page it stays paused.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3323")) func aCardPlaysOnThroughAnUncontrollableSession() {
+        var s = PlayerCardSession()
+        #expect(!s.cardPlays)
+        _ = s.update(.inactive, controllable: false)
+        #expect(!s.cardPlays)
+        _ = s.update(.active, controllable: true)
+        _ = s.update(.active, controllable: false)
+        #expect(s.cardPlays && !s.playing)
+        _ = s.update(.suspended, controllable: true)
+        #expect(!s.cardPlays)
+        _ = s.update(.active, controllable: false)
+        #expect(!s.cardPlays, "a ding plays no paused card")
+        _ = s.update(.active, controllable: true)
+        _ = s.update(.inactive, controllable: false)
+        #expect(!s.cardPlays, "ended")
+    }
 }

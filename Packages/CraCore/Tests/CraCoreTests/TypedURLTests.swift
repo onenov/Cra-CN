@@ -137,6 +137,26 @@ struct TypedURLTests {
         #expect(TypedURL.pinnedDestination(input) == url)
     }
 
+    /// A script is searched for, however its address is written: "//" makes the rest of the line a comment, and the text
+    /// can come from another app's link (cra://commandbar?query=…).
+    @Test(arguments: [
+        "javascript:alert(1)", "javascript://example.com/%0Aalert(1)", "JavaScript://example.com/%0Aalert(1)", "  javascript://%0Aalert(1)",
+        "javascript://example.com/%0Aalert(1) //", "view-source:javascript://example.com/%0Aalert(1)", "view-source:javascript:alert(1)",
+    ])
+    func aScriptIsNeverAnAddress(input: String) {
+        #expect(!TypedURL.looksLikeURL(input))
+        #expect(!TypedURL.looksLikeURL(input, filePaths: false))
+        #expect(TypedURL.pinnedDestination(input) == nil)
+        #expect(TypedURL.navigation(typed: input, rowURL: nil, rowIsForTyped: false) == nil)
+        #expect(TypedURL.navigation(typed: input, rowURL: nil, rowIsForTyped: true) == nil)
+        #expect(MobileSuggestions.destination(forTyped: input, engine: .google).hasPrefix("https://www.google.com/search"))
+    }
+
+    @Test(arguments: ["https://example.com/?q=javascript://x", "javascript.info", "https://javascript.info/", "view-source:https://example.com/"])
+    func anAddressThatNamesJavaScriptStillOpens(input: String) {
+        #expect(TypedURL.looksLikeURL(input))
+    }
+
     @Test(.bug("https://github.com/crabrowser/cra/issues/512"))
     func textTypedPastAGoToRowIsSearchedUnlessItIsAnAddress() {
         // Still the row's text: the row's address.
@@ -246,6 +266,58 @@ struct TypedURLTests {
     ] as [(String, String?)])
     func bracketedIPv6(input: String, url: String?) {
         #expect(TypedURL.navigation(typed: input, rowURL: nil, rowIsForTyped: false) == url)
+    }
+
+    /// As in Chromium's omnibox (autocomplete_input_unittest.cc, "http://foo/bar baz"): once a scheme names the kind of
+    /// address, a space after the host is part of it. A space in the host makes it a search.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3091"), arguments: [
+        ("https://en.wikipedia.org/w/index.php?search=hello world", "https://en.wikipedia.org/w/index.php?search=hello%20world"),
+        ("  https://example.com/my page?q=a  b#the end ", "https://example.com/my%20page?q=a%20%20b#the%20end"),
+        ("https://example.com?q=a b", "https://example.com?q=a%20b"),
+        ("https://example.com/a%20b c", "https://example.com/a%20b%20c"),
+        ("HTTP://localhost:3000/a b", "HTTP://localhost:3000/a%20b"),
+        ("obsidian://open?vault=My Notes", "obsidian://open?vault=My%20Notes"),
+        ("file:///Users/me/My File.pdf", "file:///Users/me/My%20File.pdf"),
+        ("https://example.com is down", nil), ("https://example.com ?q=a", nil), ("https:// example.com/a", nil),
+        ("https:///a b", nil), ("https://", "https://"), ("what is https://example.com/a b", nil),
+        ("example.com?q=a b", nil), ("example.com/a b", nil), ("cra browser", nil),
+    ] as [(String, String?)])
+    func aSpaceAfterTheHostOfAFullAddressIsPartOfIt(input: String, url: String?) {
+        #expect(TypedURL.navigation(typed: input, rowURL: nil, rowIsForTyped: false) == url)
+        if let url { #expect(TypedURL.fromInput(input) == url) }
+    }
+
+    /// The iPhone's bar, a pinned tab's address and the sidebar's address field read it the same way.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3091"))
+    func aFullAddressWithASpaceOpensFromEveryField() {
+        let typed = "https://example.com/find?q=hello world", url = "https://example.com/find?q=hello%20world"
+        #expect(MobileSuggestions.destination(forTyped: typed, engine: .google) == url)
+        #expect(TypedURL.pinnedDestination(typed) == url)
+        // The iPhone opens no files, so a file's address with a space stays a search there.
+        #expect(!TypedURL.looksLikeURL("file:///a b", filePaths: false))
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3160"), arguments: [
+        ("file:/tmp/Project notes.pdf", "file:/tmp/Project%20notes.pdf"),
+        ("FILE://localhost/tmp/My%20File 2", "file://localhost/tmp/My%20File%202"),
+        ("View-Source:https://example.com/a b?q=x y#z", "view-source:https://example.com/a%20b?q=x%20y#z"),
+        ("view-source:http://[::1]:8080/?q=two words", "view-source:http://[::1]:8080/?q=two%20words"),
+        ("file:some words", nil), ("file://server/share notes", nil),
+        ("view-source:https://example.com is down", nil), ("view-source:https:///a b", nil),
+        ("view-source:two words", nil), ("view-source:view-source:https://example.com/a b", nil),
+    ] as [(String, String?)])
+    func spacesInLocalFileAndSourceAddresses(input: String, url: String?) {
+        #expect(TypedURL.navigation(typed: input, rowURL: nil, rowIsForTyped: false) == url)
+        #expect(TypedURL.pinnedDestination(input) == url)
+        if input.lowercased().hasPrefix("file:") { #expect(!TypedURL.looksLikeURL(input, filePaths: false)) }
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3130"), arguments: [
+        ("ABOUT:blank", "about:blank"), ("View-Source:https://example.com/Ab", "view-source:https://example.com/Ab"),
+        ("DATA:text/plain,Hello", "data:text/plain,Hello"), ("File:/tmp/Test", "file:/tmp/Test"), ("FILE:///tmp/Test", "file:///tmp/Test"),
+    ])
+    func schemeCasePreservesTheAddress(input: String, opens: String) {
+        #expect(TypedURL.navigation(typed: input, rowURL: nil, rowIsForTyped: false) == opens)
     }
 
     @Test(.bug("https://github.com/crabrowser/cra/issues/3082"), arguments: ["LOCALHOST", "LocalHost/Admin?Key=Value"])

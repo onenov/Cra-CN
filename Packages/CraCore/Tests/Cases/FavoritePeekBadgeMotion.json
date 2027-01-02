@@ -1,0 +1,48 @@
+{"format": 1, "source": "FavoritePeekBadgeMotion.swift", "functions": [
+{"id": "FavoritePeekBadgeMotion.inDamping", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 18.84955592153876}
+]},
+{"id": "FavoritePeekBadgeMotion.inDampingRatio", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.6}
+]},
+{"id": "FavoritePeekBadgeMotion.inResponse", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.4}
+]},
+{"id": "FavoritePeekBadgeMotion.inStiffness", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 246.74011002723395}
+]},
+{"id": "FavoritePeekBadgeMotion.offset(badge:tile:)", "takes": [["badge", "CGRect"], ["tile", "CGRect"]], "gives": "CGVector", "cases": [
+  {"name": "from the tests 1", "in": {"badge":{"height":20,"width":20,"x":40,"y":-4},"tile":{"height":47,"width":56,"x":0,"y":0}}, "out": {"dx":-22,"dy":17.5}},
+  {"name": "edge 1", "in": {"badge":{"height":7,"width":20,"x":800,"y":3601},"tile":{"height":399,"width":10,"x":17.5,"y":21}}, "out": {"dx":-787.5,"dy":-3384}},
+  {"name": "edge 2", "in": {"badge":{"height":0.41,"width":3.809,"x":0.4,"y":1.4},"tile":{"height":0,"width":1,"x":0.004,"y":3.809}}, "out": {"dx":-1.8005,"dy":2.204}},
+  {"name": "edge 3", "in": {"badge":{"height":0,"width":0.6,"x":254,"y":274},"tile":{"height":3,"width":400,"x":56,"y":500.01}}, "out": {"dx":1.6999999999999886,"dy":227.51}},
+  {"name": "edge 4", "in": {"badge":{"height":17.5,"width":47,"x":4,"y":1.095},"tile":{"height":19.5,"width":18.5,"x":1000,"y":0.095}}, "out": {"dx":981.75,"dy":0}},
+  {"name": "edge 5", "in": {"badge":{"height":1.5,"width":47,"x":5.163,"y":30.426},"tile":{"height":5.163,"width":1234.5,"x":0.5,"y":3.5}}, "out": {"dx":589.087,"dy":-25.094499999999996}},
+  {"name": "edge 6", "in": {"badge":{"height":0.013,"width":0.013,"x":0.013,"y":0.013},"tile":{"height":0.4,"width":0.28,"x":0.013,"y":0.4}}, "out": {"dx":0.13350000000000004,"dy":0.5805000000000001}}
+]},
+{"id": "FavoritePeekBadgeMotion.outDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "FavoritePeekBadgeMotion.placeholderCorner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "FavoritePeekBadgeMotion.placeholderOpacity", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.13}
+]},
+{"id": "FavoritePeekBadgeMotion.placeholderSide", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "FavoritePeekBadgeMotion.smallScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "PeekBadgeIcon.key(afterGoingTo:current:)", "takes": [["url", "String"], ["current", "String?"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"current":"github.com/VictorKildahl","url":""}, "out": "github.com/VictorKildahl"},
+  {"name": "from the tests 2", "in": {"current":"github.com/VictorKildahl","url":"about:blank"}, "out": "github.com/VictorKildahl"},
+  {"name": "from the tests 3", "in": {"current":"github.com/VictorKildahl","url":"https://news.ycombinator.com/item?id=1"}, "out": "news.ycombinator.com/item"},
+  {"name": "edge 1", "in": {"current":null,"url":"about:blank"}, "out": null},
+  {"name": "edge 2", "in": {"current":"0","url":"file:///Users/me/a.pdf"}, "out": "file+9a073723e0509191"},
+  {"name": "edge 3", "in": {"current":"Https://example.com/","url":"https://example.com/"}, "out": "example.com"},
+  {"name": "edge 4", "in": {"current":"https://github.com/VictorKildahl","url":"https://github.com/VictorKildahl"}, "out": "github.com/VictorKildahl"},
+  {"name": "edge 5", "in": {"current":"nullhttps://news.ycombinator.com/item?id=1","url":"http://localhost:3000"}, "out": "localhost:3000"}
+]}
+]}

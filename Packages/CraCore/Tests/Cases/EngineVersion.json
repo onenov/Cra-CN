@@ -1,0 +1,18 @@
+{"format": 1, "source": "EngineVersion.swift", "functions": [
+{"id": "CraVersion.line(short:build:engine:)", "takes": [["short", "String"], ["build", "String"], ["engine", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"build":"1","engine":"","short":"dev"}, "out": "Cra dev (1)"},
+  {"name": "from the tests 2", "in": {"build":"","engine":"Chromium 158.0.8127.37","short":"0.1.45"}, "out": "Cra 0.1.45 · Chromium 158.0.8127.37"},
+  {"name": "from the tests 3", "in": {"build":"202611161908","engine":"Chromium 158.0.8127.37","short":"0.1.45"}, "out": "Cra 0.1.45 (202611161908) · Chromium 158.0.8127.37"},
+  {"name": "edge 1", "in": {"build":" (-chrome://settings","engine":"a","short":"ra 0.1.45 (202611161908) · Chromium 158.0.8127.37"}, "out": "Cra ra 0.1.45 (202611161908) · Chromium 158.0.8127.37 ( (-chrome://settings) · a"},
+  {"name": "edge 2", "in": {"build":" ","engine":"chrome://settingsCra dev (1)","short":"chrome://settingsCra dev (1)"}, "out": "Cra chrome://settingsCra dev (1) ( ) · chrome://settingsCra dev (1)"},
+  {"name": "edge 3", "in": {"build":"CHROMIUM 158.0.8127.37","engine":")","short":"http://localhost:3000"}, "out": "Cra http://localhost:3000 (CHROMIUM 158.0.8127.37) · )"}
+]},
+{"id": "EngineVersion.label(chromium:)", "takes": [["chromium", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"chromium":"22611161908"}, "out": "Chromium 22611161908"},
+  {"name": "edge 2", "in": {"chromium":"Chromium 158.0.8127.37"}, "out": "Chromium Chromium 158.0.8127.37"},
+  {"name": "edge 3", "in": {"chromium":"158.0.8127.37"}, "out": "Chromium 158.0.8127.37"},
+  {"name": "edge 4", "in": {"chromium":"Chromium "}, "out": "Chromium Chromium "},
+  {"name": "edge 5", "in": {"chromium":"CRA 0.1.45 (202611161908) · CHROMIUM 158.0.8127.37"}, "out": "Chromium CRA 0.1.45 (202611161908) · CHROMIUM 158.0.8127.37"},
+  {"name": "edge 6", "in": {"chromium":"a"}, "out": "Chromium a"}
+]}
+]}

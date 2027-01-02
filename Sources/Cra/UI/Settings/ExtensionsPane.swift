@@ -71,8 +71,12 @@ struct ExtensionsPane: View {
         .sheet(isPresented: Binding(get: { sharing != nil }, set: { if !$0 { sharing = nil } })) {
             if let sharing {
                 ShareAcrossProfilesSheet(entry: sharing.entry, home: sharing.home, profiles: profiles) { picked in
+                    let window = NSApp.keyWindow?.sheetParent ?? AppDialog.parentWindow
                     self.sharing = nil
-                    if let picked { confirmShare(sharing.entry, home: sharing.home, profiles: picked) }
+                    guard let picked else { return }
+                    guard let window else { return confirmShare(sharing.entry, home: sharing.home, profiles: picked, over: nil) }
+                    // The checklist is still on its way out, and the window takes no question before it's gone (#3220).
+                    AppDialog.afterSheet(over: window) { confirmShare(sharing.entry, home: sharing.home, profiles: picked, over: window) }
                 }
             }
         }
@@ -131,6 +135,7 @@ struct ExtensionsPane: View {
                     Button(ExtensionStore.canShareData ? L10n.tr("Share across Profiles…") : L10n.tr("Share…")) {
                         if ExtensionStore.canShareData { sharing = (e, folder) } else { confirmShare(e) }
                     }
+                    .clickTarget("Share across Profiles…")
                 }
                 if Self.showsHotReload(e) {
                     HotReloadToggle(entry: e)
@@ -299,9 +304,9 @@ struct ExtensionsPane: View {
 
     /// "Share across Profiles…" picked `picked`: a profile that has its own install already is asked about first,
     /// because it uses `home`'s settings and sign-in for it from now on.
-    private func confirmShare(_ e: ExtensionStore.Entry, home: String, profiles picked: [String]) {
+    private func confirmShare(_ e: ExtensionStore.Entry, home: String, profiles picked: [String], over window: NSWindow?) {
         let replaced = SharedExtensions.replacedInstalls(home: home, profiles: picked, installedIn: e.profiles ?? [])
-        guard !replaced.isEmpty, let window = AppDialog.parentWindow else {
+        guard !replaced.isEmpty, let window else {
             extensions.share(e, from: home, with: picked)
             return
         }

@@ -1,0 +1,17 @@
+# promise: #3111
+# The sidebar's toggle stands in the traffic lights' place in full screen, 13 pt in. Leaving, macOS animates a picture of the
+# window it takes at once, and the toggle still stood there, under the lights, until the window had landed (killswitch09,
+# macOS 27.3). It is back beside the lights, 77 pt in, before macOS goes on.
+requires screen
+budget rss=600 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+cra://open?url=${PAGE}?n=main
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?fullscreen=1
+expect-log full screen: in, window
+until-log cra://debug?windowState=full window.state.full:.main0.fullscreen=1.*layout=1.sidebarUI=1
+cra://debug?fullscreen=0
+expect-log full screen: leaving, sidebar toggle at 77$
+expect-log full screen: left
+until-log cra://debug?windowState=back window.state.back:.main0.fullscreen=0.*layout=0.sidebarUI=0
+reject-log fault:

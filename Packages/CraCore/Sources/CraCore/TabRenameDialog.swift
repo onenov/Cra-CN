@@ -20,10 +20,19 @@ public enum TabRenameDialog {
     }
 
     /// What Rename does with the field's `input`, which opened on `shown`, the name the tab showed then: the same name
-    /// changes nothing (so a page title isn't made the tab's own), an empty field goes back to the page's title.
+    /// changes nothing (so a page title isn't made the tab's own), an empty field goes back to the page's title. The rows'
+    /// fields and the iPhone's box ask it too: there an untouched name froze a title that keeps moving, as a price (#3127).
     public static func outcome(_ input: String, shown: String, hasOwnName: Bool) -> Outcome {
         let name = input.trimmingCharacters(in: .whitespacesAndNewlines)
         if name.isEmpty { return hasOwnName ? .rename(nil) : .keep }
-        return name == shown ? .keep : .rename(name)
+        return name == shown.trimmingCharacters(in: .whitespacesAndNewlines) ? .keep : .rename(name)
+    }
+
+    /// What Rename does for a folder or link group: leaving the field as it opened changes nothing (so a link group stays
+    /// one and an unnamed folder stays unnamed); clearing a name falls back to `fallback` (Folder, Group on cards).
+    public static func folderOutcome(_ input: String, shown: String, fallback: String) -> Outcome {
+        let name = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        if name == shown.trimmingCharacters(in: .whitespacesAndNewlines) { return .keep }
+        return .rename(name.isEmpty ? fallback : name)
     }
 }

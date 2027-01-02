@@ -148,4 +148,33 @@ what was drawn, for the fingerprinting-protection scenarios.</p>
         ' gl2=' + webgl2Determinism() + ' audio=' + aud;
     });
   }
+  // What a page can catch the noise at (#3227): the same pixels read whole and one by one, a square of one colour, pixels
+  // written back and read again, and the cores a shared worker sees against the page's.
+  function sharedCores() {
+    return new Promise(function (resolve) {
+      var src = 'onconnect=function(e){e.ports[0].postMessage(navigator.hardwareConcurrency)}';
+      var w = new SharedWorker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+      w.port.onmessage = function (e) { resolve(e.data); };
+      w.onerror = function () { resolve('error'); };
+      w.port.start();
+    });
+  }
+  function fingerprintConsistency() {
+    var canvas = document.createElement('canvas'); canvas.width = 64; canvas.height = 4;
+    var ctx = draw2d(canvas), whole = ctx.getImageData(0, 0, 64, 4).data, apart = 0;
+    for (var x = 0; x < 64; x++) {
+      var one = ctx.getImageData(x, 0, 1, 1).data;
+      if (!sameBytes(one, whole.slice(x * 4, x * 4 + 4))) apart++;
+    }
+    var solid = document.createElement('canvas'); solid.width = 16; solid.height = 16;
+    var sctx = solid.getContext('2d'); sctx.fillStyle = 'rgb(200,100,50)'; sctx.fillRect(0, 0, 16, 16);
+    var fill = compare(sctx.getImageData(0, 0, 16, 16).data, 16, 16, function () { return [200, 100, 50, 255]; });
+    ctx.putImageData(ctx.getImageData(0, 0, 64, 4), 0, 0);
+    var again = ctx.getImageData(0, 0, 64, 4).data;
+    var trip = compare(again, 64, 4, function (x, y) { return whole.slice((y * 64 + x) * 4, (y * 64 + x) * 4 + 4); });
+    return sharedCores().then(function (shared) {
+      return 'con:apart=' + apart + '/64 solid=' + fill + ' trip=' + trip +
+        ' cores=' + navigator.hardwareConcurrency + ' shared=' + shared;
+    });
+  }
 </script>

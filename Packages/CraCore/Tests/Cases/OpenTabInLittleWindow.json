@@ -1,0 +1,14 @@
+{"format": 1, "source": "OpenTabInLittleWindow.swift", "functions": [
+{"id": "OpenTabInLittleWindow.action", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "openTabInLittleWindow"}
+]},
+{"id": "OpenTabInLittleWindow.name", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Open Tab in Little Window"}
+]},
+{"id": "OpenTabInLittleWindow.opens(tabHasPage:littleWindowInFront:)", "takes": [["tabHasPage", "Bool"], ["littleWindowInFront", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"littleWindowInFront":false,"tabHasPage":false}, "out": false},
+  {"name": "edge 2", "in": {"littleWindowInFront":false,"tabHasPage":true}, "out": true},
+  {"name": "edge 3", "in": {"littleWindowInFront":true,"tabHasPage":false}, "out": false},
+  {"name": "edge 4", "in": {"littleWindowInFront":true,"tabHasPage":true}, "out": false}
+]}
+]}

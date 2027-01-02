@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Text and drawings a page keeps out of sight</title>
+<!-- A dark page with a see-through frame. In the frame: a dark box with a line in the box's own colour and one in a
+     light colour, a light card with dark text, and dark text faint but readable on a dark box. Under them a dark box with
+     two drawings behind its content, as in Cloudflare's check: one of dots a shade off the box, one of dots that
+     show, and an icon in the box's colour. Last a spoiler whose box turns light after 1.5 s: only its background changes. Each line is 40px. -->
+<style>
+  html, body { margin: 0; background: #000; color: #eee; }
+  iframe { position: absolute; left: 0; top: 0; width: 300px; height: 360px; border: 0; }
+</style>
+<iframe srcdoc='<style>body{margin:0;font:16px/40px Menlo}p{margin:0;height:40px}.box{background:rgb(35,35,35);color:rgb(230,230,230)}.hidden{color:rgb(35,35,35)}.card{background:rgb(250,250,250);color:rgb(35,35,35)}.faint{color:rgb(75,75,75)}.check{position:relative;z-index:0;width:300px;height:160px;background:#313131}.check svg{position:absolute;left:0;z-index:-1}.a{fill:#303030}.b{fill:#323232}.c{fill:#606060}</style><div class="box"><p class="hidden">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</p><p>&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</p></div><p class="card">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</p><div class="box"><p class="faint">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</p></div><div class="check"><svg style="top:0" width="300" height="60"><circle class="a" cx="20" cy="20" r="8"/><circle class="b" cx="60" cy="20" r="8"/></svg><svg style="top:60px" width="300" height="50"><circle class="c" cx="20" cy="20" r="8"/><circle class="b" cx="60" cy="20" r="8"/></svg><svg style="top:110px" width="40" height="40"><circle class="a" cx="20" cy="20" r="8"/></svg></div><p id="spoiler" style="background:#232323;color:#232323;width:300px">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</p><script>setTimeout(function(){document.getElementById("spoiler").style.background="#fafafa"},1500)</script>'></iframe>

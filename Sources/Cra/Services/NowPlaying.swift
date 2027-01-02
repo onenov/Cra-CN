@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 import Observation
 
 /// Arc's "now playing" player at the bottom of the sidebar (issue #33): every tab of the
@@ -47,6 +47,10 @@ final class NowPlaying {
     /// The tabs out of sight that earned a card (SidebarPlayerCards.carded, #1818): left while playing, or playing
     /// since. A tab left paused has none, as in Arc.
     private(set) var carded: Set<UUID> = []
+    /// Peeks in sight, by page id: one left playing with its tab earns a card as a tab does (#3323).
+    var peeksOnScreen: Set<UUID> = [] { didSet { settleCards() } }
+    /// What a Peek's card says: its page's title and icon, which no tab holds (nil: the id is a tab's).
+    @ObservationIgnored var peekFace: (UUID) -> (title: String, icon: NSImage?)? = { _ in nil }
     var pictureInPicture: Set<UUID> = []
     /// Tabs of a locked space (#929): no card.
     var locked: Set<UUID> = []
@@ -62,7 +66,7 @@ final class NowPlaying {
 
     /// Oldest first, as Arc stacks them (the newest is the front card).
     var shown: [Entry] {
-        let ids = Set(SidebarPlayerCards.shown(entries.map(\.id), onScreen: onScreen, pictureInPicture: pictureInPicture, playerOn: playerOn,
+        let ids = Set(SidebarPlayerCards.shown(entries.map(\.id), onScreen: onScreen.union(peeksOnScreen), pictureInPicture: pictureInPicture, playerOn: playerOn,
                                                carded: carded, awaitingPictureInPicture: awaitingPictureInPicture))
         return entries.filter { ids.contains($0.id) && !locked.contains($0.id) }
     }
@@ -76,7 +80,7 @@ final class NowPlaying {
 
     private func settleCards() {
         let next = SidebarPlayerCards.carded(carded, listed: entries.map(\.id), playing: Set(entries.filter(\.playing).map(\.id)),
-                                             onScreen: onScreen)
+                                             onScreen: onScreen.union(peeksOnScreen))
         if next != carded { carded = next }
     }
 

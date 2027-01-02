@@ -271,8 +271,16 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
     /// The page's sound as it starts or stops (the speaker's audible state holds 2 s), for Pause
     /// All Media's check that the page went quiet.
     var soundPlaying = false
+    /// The page's media session, for the sidebar player's card of the tab it becomes (#3323).
+    var playerCard = PlayerCardSession()
     /// Another tab is on screen: the Peek is out of sight, its page alive, until its tab is back.
-    var isParked = false { didSet { if isParked != oldValue { peekParent?.syncPeekAddress() } } }
+    var isParked = false {
+        didSet {
+            guard isParked != oldValue else { return }
+            peekParent?.syncPeekAddress()
+            peekParent?.browsers.setPeek(pageID, onScreen: !isParked)
+        }
+    }
     var dim: PeekDimPanel?
     /// The Peek's Close is the red Confirm pill, waiting for a second close (#425).
     var closeHold: PeekCloseHold?
@@ -792,7 +800,7 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
         }
         if !(b is WebKitBrowser) { heldFocus.focused(loading: b.isLoading, committed: b.hasCommittedLoad) }
         b.setFocused(true)
-        browsersBehind.putBack(clickedIfKey: true)
+        browsersBehind.putBack(clickedIfKey: true, littleWindow: window)
         // Focusing the page moves Chrome's hidden window over to this one (FollowWindow in the
         // engine's bridge.mm), and AppKit rebuilds the ordering group of the browser window it left:
         // the browser window rose over this one as it finished growing in (#500). It comes back on
@@ -822,9 +830,9 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
     /// Chrome's hidden window out of it (#500): the browser window goes back as the window shows, as the page takes
     /// focus, once it has grown in and 300 ms later, then this window forgets it.
     func putBrowserWindowsBackOnceShown() {
-        browsersBehind.putBack(clickedIfKey: true)
+        browsersBehind.putBack(clickedIfKey: true, littleWindow: window)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
-            self?.browsersBehind.putBack(clickedIfKey: true)
+            self?.browsersBehind.putBack(clickedIfKey: true, littleWindow: self?.window)
             self?.browsersBehind = .none
             self?.app.putWindowsBackInStrip()
             self?.app.linkHandled()
@@ -1257,9 +1265,12 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
         page.handToUser()
         let asked = takePermissionRequests()
         browser = nil
+        peekParent?.browsers.forgetPeek(pageID)
         let fullscreen = pageFullscreen
         // The page arrives styled: the tab keeps what was put on it rather than running its boost's script again.
-        destination.browsers.adopt(page, for: tab, style: pageStyle)
+        destination.browsers.adopt(page, for: tab, style: pageStyle,
+                                   toolbarColor: stripColor.isRead ? stripColor.hex : nil,
+                                   backgroundColor: pageBackground, playerCard: playerCard)
         // What it asked for and nobody answered, its tab asks, once the move is done (as BrowserManager.handOffPermissions).
         if !asked.isEmpty {
             DispatchQueue.main.async {
@@ -1437,6 +1448,12 @@ final class LittleWindowController: NSWindowController, NSWindowDelegate, @preco
               let toast = exclusiveAccessNotices.update(notice, force: force, inLittleWindow: true) else { return }
         CraLog.note("page notice: \(toast.text)")
         showToast(toast.text)
+    }
+
+    /// Copy Link Address in this window's page menu (#3156).
+    func browserCopiedLink(_ browser: CraBrowser) {
+        guard browser === self.browser else { return }
+        showToast(L10n.tr("Copied Link"))
     }
 
     /// A target=_blank link in a Little Window loads in it, rather than one more Little Window each time

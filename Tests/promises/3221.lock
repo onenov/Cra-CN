@@ -1,0 +1,6 @@
+#3221  Packages/CraCore/Tests/CraCoreTests/MCPInitScriptTests.swift::aScriptClearedBeforeChromiumAnsweredIsNotKept  fabec9bef07d
+#3221  Packages/CraCore/Tests/CraCoreTests/MCPInitScriptTests.swift::aScriptIsKeptWithItsOwnerAndOnlyTheOwnerRemovesIt  fa18e971f8f1
+#3221  Packages/CraCore/Tests/CraCoreTests/MCPInitScriptTests.swift::itIsOffWithTheJavaScriptSwitch  d8a49cb38d62
+#3221  Packages/CraCore/Tests/CraCoreTests/MCPInitScriptTests.swift::onlyLocalPagesAndEightScriptsATab  eea3be54e6c4
+#3221  Packages/CraCore/Tests/CraCoreTests/MCPInitScriptTests.swift::scriptsGoWhenTheTabLeavesTheAddress  cae03c72db0f
+#3221  Packages/CraCore/Tests/CraCoreTests/MCPInitScriptTests.swift::theScriptChecksItsAddressAndKeepsItsOwnScope  a3a0b8cef880

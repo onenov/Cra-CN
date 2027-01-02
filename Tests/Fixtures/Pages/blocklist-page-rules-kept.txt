@@ -1,0 +1,5 @@
+! Title: Page rules kept over a relaunch fixture
+! On the address itself: a relaunched copy has no resolver rule for a made-up name.
+127.0.0.1##+js(set, ytInitialPlayerResponse.adPlacements, undefined)
+127.0.0.1##+js(json-prune, playerResponse.adPlacements playerResponse.playerAds adPlacements adSlots)
+127.0.0.1##+js(json-prune-fetch-response, adPlacements adSlots, , propsToMatch, /player-response/)

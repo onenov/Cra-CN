@@ -1,0 +1,22 @@
+# The find bar goes along with its page's card when two panes of a split trade places, in the cards' own time and curve
+# (MainWindowController.animatePageWindows), and ends at the top right of the card it is on.
+budget rss=900 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+cra://debug?windowSize=1200x800
+cra://open?url=${PAGE}?n=left
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://action/addSplitView
+cra://navigate?url=${PAGE}?n=right
+wait 2
+cra://action/find
+wait 1
+cra://debug?findBar=right
+expect-log findBar right: visible=1
+cra://debug?paneSplitMenu=two&pane=n=right&run=Swap Panes
+expect-log pane order two: n=right,n=left focused=n=right$
+wait 1
+cra://debug?findBar=left
+expect-log findBar left: visible=1
+reject-log fault:

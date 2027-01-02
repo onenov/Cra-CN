@@ -1,0 +1,72 @@
+{"format": 1, "source": "MenuBarMode.swift", "functions": [
+{"id": "MenuBarMode.appleEventSource(senderBundleID:hasQuitReason:)", "takes": [["senderBundleID", "String?"], ["hasQuitReason", "Bool"]], "gives": "MenuBarMode.QuitSource", "cases": [
+  {"name": "edge 1", "in": {"hasQuitReason":true,"senderBundleID":"com.apple.dock"}, "out": "appleEvent"},
+  {"name": "edge 2", "in": {"hasQuitReason":false,"senderBundleID":"com.apple.dock"}, "out": "dock"},
+  {"name": "edge 3", "in": {"hasQuitReason":false,"senderBundleID":null}, "out": "appleEvent"},
+  {"name": "from the tests 1", "in": {"hasQuitReason":false,"senderBundleID":"dk.kildahl.cra"}, "out": "appleEvent"}
+]},
+{"id": "MenuBarMode.outcome(enabled:source:appsOpen:)", "takes": [["enabled", "Bool"], ["source", "MenuBarMode.QuitSource"], ["appsOpen", "Bool"]], "gives": "MenuBarMode.QuitOutcome", "cases": [
+  {"name": "edge 1", "in": {"appsOpen":false,"enabled":false,"source":"appMenu"}, "out": "quit"},
+  {"name": "edge 2", "in": {"appsOpen":false,"enabled":true,"source":"appMenu"}, "out": "stayInMenuBar"},
+  {"name": "edge 3", "in": {"appsOpen":true,"enabled":false,"source":"appMenu"}, "out": "stayForApps"},
+  {"name": "edge 4", "in": {"appsOpen":false,"enabled":false,"source":"menuBarItem"}, "out": "quit"},
+  {"name": "edge 5", "in": {"appsOpen":false,"enabled":false,"source":"dock"}, "out": "quit"},
+  {"name": "edge 6", "in": {"appsOpen":false,"enabled":false,"source":"relaunch"}, "out": "quit"},
+  {"name": "edge 7", "in": {"appsOpen":false,"enabled":false,"source":"appleEvent"}, "out": "quit"},
+  {"name": "edge 8", "in": {"appsOpen":false,"enabled":false,"source":"appsClosed"}, "out": "quit"},
+  {"name": "edge 9", "in": {"appsOpen":false,"enabled":false,"source":"agentsDone"}, "out": "quit"},
+  {"name": "edge 10", "in": {"appsOpen":true,"enabled":false,"source":"menuBarItem"}, "out": "quit"},
+  {"name": "edge 11", "in": {"appsOpen":true,"enabled":false,"source":"appleEvent"}, "out": "quit"},
+  {"name": "edge 12", "in": {"appsOpen":true,"enabled":false,"source":"dock"}, "out": "stayForApps"},
+  {"name": "edge 13", "in": {"appsOpen":true,"enabled":false,"source":"appsClosed"}, "out": "quit"},
+  {"name": "edge 14", "in": {"appsOpen":true,"enabled":false,"source":"relaunch"}, "out": "quit"},
+  {"name": "edge 15", "in": {"appsOpen":true,"enabled":false,"source":"agentsDone"}, "out": "stayForApps"},
+  {"name": "edge 16", "in": {"appsOpen":true,"enabled":true,"source":"appMenu"}, "out": "stayInMenuBar"},
+  {"name": "edge 17", "in": {"appsOpen":false,"enabled":true,"source":"menuBarItem"}, "out": "quit"},
+  {"name": "edge 18", "in": {"appsOpen":true,"enabled":true,"source":"menuBarItem"}, "out": "quit"},
+  {"name": "edge 19", "in": {"appsOpen":false,"enabled":true,"source":"appleEvent"}, "out": "quit"},
+  {"name": "edge 20", "in": {"appsOpen":true,"enabled":true,"source":"appleEvent"}, "out": "quit"},
+  {"name": "edge 21", "in": {"appsOpen":false,"enabled":true,"source":"dock"}, "out": "quit"},
+  {"name": "edge 22", "in": {"appsOpen":true,"enabled":true,"source":"dock"}, "out": "stayForApps"},
+  {"name": "edge 23", "in": {"appsOpen":false,"enabled":true,"source":"appsClosed"}, "out": "quit"},
+  {"name": "edge 24", "in": {"appsOpen":true,"enabled":true,"source":"appsClosed"}, "out": "quit"},
+  {"name": "edge 25", "in": {"appsOpen":false,"enabled":true,"source":"relaunch"}, "out": "quit"},
+  {"name": "edge 26", "in": {"appsOpen":true,"enabled":true,"source":"relaunch"}, "out": "quit"},
+  {"name": "edge 27", "in": {"appsOpen":false,"enabled":true,"source":"agentsDone"}, "out": "quit"},
+  {"name": "edge 28", "in": {"appsOpen":true,"enabled":true,"source":"agentsDone"}, "out": "stayForApps"}
+]},
+{"id": "MenuBarMode.quitsWhenAppsClose(appsOpen:stayingForApps:heldBackForApp:windowsOpen:keepInMenuBar:)", "takes": [["appsOpen", "Int"], ["stayingForApps", "Bool"], ["heldBackForApp", "Bool"], ["windowsOpen", "Bool"], ["keepInMenuBar", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"appsOpen":1,"heldBackForApp":true,"keepInMenuBar":false,"stayingForApps":true,"windowsOpen":false}, "out": false},
+  {"name": "edge 2", "in": {"appsOpen":0,"heldBackForApp":false,"keepInMenuBar":false,"stayingForApps":false,"windowsOpen":false}, "out": false},
+  {"name": "edge 3", "in": {"appsOpen":0,"heldBackForApp":false,"keepInMenuBar":false,"stayingForApps":true,"windowsOpen":true}, "out": false},
+  {"name": "edge 4", "in": {"appsOpen":0,"heldBackForApp":true,"keepInMenuBar":false,"stayingForApps":false,"windowsOpen":false}, "out": true},
+  {"name": "from the tests 1", "in": {"appsOpen":0,"heldBackForApp":false,"keepInMenuBar":true,"stayingForApps":true,"windowsOpen":false}, "out": true},
+  {"name": "from the tests 2", "in": {"appsOpen":0,"heldBackForApp":true,"keepInMenuBar":false,"stayingForApps":false,"windowsOpen":true}, "out": false},
+  {"name": "from the tests 3", "in": {"appsOpen":0,"heldBackForApp":true,"keepInMenuBar":true,"stayingForApps":false,"windowsOpen":false}, "out": false}
+]},
+{"id": "MenuBarMode.showsInDock(inMenuBar:windowsOpen:)", "takes": [["inMenuBar", "Bool"], ["windowsOpen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"inMenuBar":false,"windowsOpen":false}, "out": true},
+  {"name": "edge 2", "in": {"inMenuBar":true,"windowsOpen":false}, "out": false},
+  {"name": "edge 3", "in": {"inMenuBar":false,"windowsOpen":true}, "out": true},
+  {"name": "edge 4", "in": {"inMenuBar":true,"windowsOpen":true}, "out": true}
+]},
+{"id": "MenuBarMode.showsInDockAtLaunch(startedByAppLauncher:)", "takes": [["startedByAppLauncher", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"startedByAppLauncher":true}, "out": false},
+  {"name": "from the tests 2", "in": {"startedByAppLauncher":false}, "out": true}
+]},
+{"id": "MenuBarMode.windowsOnQuit(_:active:restoreWindows:)", "takes": [["windows", "[MenuBarMode.Window]"], ["active", "UUID?"], ["restoreWindows", "Bool"]], "gives": "(keep: [UUID], close: [UUID])", "cases": [
+  {"name": "edge 1", "in": {"active":"00000006-0000-4000-8000-000000000006","restoreWindows":false,"windows":[{"id":"00000005-0000-4000-8000-000000000005","kind":"incognito"},{"id":"00000007-0000-4000-8000-000000000007","kind":"incognito"}]}, "out": {"close":["00000005-0000-4000-8000-000000000005","00000007-0000-4000-8000-000000000007"],"keep":[]}},
+  {"name": "edge 2", "in": {"active":null,"restoreWindows":false,"windows":[{"id":"00000001-0000-4000-8000-000000000001","kind":"blank"},{"id":"00000001-0000-4000-8000-000000000001","kind":"incognito"},{"id":"00000002-0000-4000-8000-000000000002","kind":"blank"}]}, "out": {"close":["00000002-0000-4000-8000-000000000002"],"keep":["00000001-0000-4000-8000-000000000001"]}},
+  {"name": "edge 3", "in": {"active":"00000008-0000-4000-8000-000000000008","restoreWindows":false,"windows":[{"id":"00000005-0000-4000-8000-000000000005","kind":"normal"}]}, "out": {"close":[],"keep":["00000005-0000-4000-8000-000000000005"]}},
+  {"name": "edge 4", "in": {"active":"00000003-0000-4000-8000-000000000003","restoreWindows":false,"windows":[{"id":"00000008-0000-4000-8000-000000000008","kind":"normal"},{"id":"00000006-0000-4000-8000-000000000006","kind":"blank"},{"id":"00000007-0000-4000-8000-000000000007","kind":"normal"},{"id":"00000003-0000-4000-8000-000000000003","kind":"blank"},{"id":"00000005-0000-4000-8000-000000000005","kind":"normal"},{"id":"00000001-0000-4000-8000-000000000001","kind":"incognito"},{"id":"00000005-0000-4000-8000-000000000005","kind":"normal"},{"id":"00000001-0000-4000-8000-000000000001","kind":"blank"}]}, "out": {"close":["00000006-0000-4000-8000-000000000006","00000007-0000-4000-8000-000000000007","00000003-0000-4000-8000-000000000003","00000005-0000-4000-8000-000000000005","00000001-0000-4000-8000-000000000001","00000005-0000-4000-8000-000000000005","00000001-0000-4000-8000-000000000001"],"keep":["00000008-0000-4000-8000-000000000008"]}},
+  {"name": "edge 5", "in": {"active":"00000003-0000-4000-8000-000000000003","restoreWindows":true,"windows":[{"id":"00000007-0000-4000-8000-000000000007","kind":"normal"},{"id":"00000007-0000-4000-8000-000000000007","kind":"incognito"},{"id":"00000003-0000-4000-8000-000000000003","kind":"normal"},{"id":"00000007-0000-4000-8000-000000000007","kind":"normal"}]}, "out": {"close":[],"keep":["00000007-0000-4000-8000-000000000007","00000003-0000-4000-8000-000000000003","00000007-0000-4000-8000-000000000007"]}},
+  {"name": "edge 6", "in": {"active":"00000006-0000-4000-8000-000000000006","restoreWindows":true,"windows":[{"id":"00000003-0000-4000-8000-000000000003","kind":"blank"},{"id":"00000006-0000-4000-8000-000000000006","kind":"incognito"},{"id":"00000008-0000-4000-8000-000000000008","kind":"normal"}]}, "out": {"close":["00000006-0000-4000-8000-000000000006"],"keep":["00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008"]}},
+  {"name": "edge 7", "in": {"active":"00000006-0000-4000-8000-000000000006","restoreWindows":false,"windows":[]}, "out": {"close":[],"keep":[]}},
+  {"name": "edge 8", "in": {"active":"00000007-0000-4000-8000-000000000007","restoreWindows":false,"windows":[{"id":"00000007-0000-4000-8000-000000000007","kind":"incognito"},{"id":"00000007-0000-4000-8000-000000000007","kind":"incognito"},{"id":"00000006-0000-4000-8000-000000000006","kind":"blank"}]}, "out": {"close":["00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007"],"keep":["00000006-0000-4000-8000-000000000006"]}},
+  {"name": "edge 9", "in": {"active":"00000006-0000-4000-8000-000000000006","restoreWindows":true,"windows":[{"id":"00000004-0000-4000-8000-000000000004","kind":"normal"}]}, "out": {"close":[],"keep":["00000004-0000-4000-8000-000000000004"]}},
+  {"name": "edge 10", "in": {"active":"00000001-0000-4000-8000-000000000001","restoreWindows":true,"windows":[{"id":"00000001-0000-4000-8000-000000000001","kind":"incognito"},{"id":"00000001-0000-4000-8000-000000000001","kind":"incognito"}]}, "out": {"close":["00000001-0000-4000-8000-000000000001","00000001-0000-4000-8000-000000000001"],"keep":[]}},
+  {"name": "edge 11", "in": {"active":"00000007-0000-4000-8000-000000000007","restoreWindows":false,"windows":[{"id":"00000007-0000-4000-8000-000000000007","kind":"blank"},{"id":"00000007-0000-4000-8000-000000000007","kind":"blank"},{"id":"00000007-0000-4000-8000-000000000007","kind":"incognito"}]}, "out": {"close":[],"keep":["00000007-0000-4000-8000-000000000007"]}},
+  {"name": "from the tests 1", "in": {"active":"00000001-0000-4000-8000-000000000001","restoreWindows":false,"windows":[{"id":"00000001-0000-4000-8000-000000000001","kind":"blank"}]}, "out": {"close":[],"keep":["00000001-0000-4000-8000-000000000001"]}},
+  {"name": "from the tests 2", "in": {"active":"00000001-0000-4000-8000-000000000001","restoreWindows":false,"windows":[{"id":"00000002-0000-4000-8000-000000000002","kind":"normal"},{"id":"00000003-0000-4000-8000-000000000003","kind":"incognito"},{"id":"00000004-0000-4000-8000-000000000004","kind":"blank"},{"id":"00000001-0000-4000-8000-000000000001","kind":"normal"}]}, "out": {"close":["00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003","00000004-0000-4000-8000-000000000004"],"keep":["00000001-0000-4000-8000-000000000001"]}}
+]}
+]}

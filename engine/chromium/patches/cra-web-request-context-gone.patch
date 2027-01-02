@@ -1,0 +1,51 @@
+diff --git a/extensions/browser/api/web_request/extension_web_request_event_router.cc b/extensions/browser/api/web_request/extension_web_request_event_router.cc
+--- a/extensions/browser/api/web_request/extension_web_request_event_router.cc
++++ b/extensions/browser/api/web_request/extension_web_request_event_router.cc
+@@ -3451,7 +3451,10 @@
+     rules_registry->ready().Post(
+         FROM_HERE, base::BindOnce(&WebRequestEventRouter::OnRulesRegistryReady,
+                                   weak_ptr_factory_.GetWeakPtr(),
+-                                  static_cast<void*>(browser_context),
++                                  // Cra: a private window's profile can close before the rules of the profile under
++                                  // it have been read. OnRulesRegistryReady() asks for that itself, so a pointer that is
++                                  // gone by then isn't an error (crash-web-request-profile-closed).
++                                  base::UnsafeDangling(static_cast<void*>(browser_context)),
+                                   event_name, request->id, request_stage));
+     BlockedRequest& blocked_request =
+         GetOrAddBlockedRequest(browser_context, request->id);
+@@ -3483,7 +3486,7 @@
+   return deltas_created;
+ }
+ 
+-void WebRequestEventRouter::OnRulesRegistryReady(void* browser_context_id,
++void WebRequestEventRouter::OnRulesRegistryReady(MayBeDangling<void> browser_context_id,
+                                                  const std::string& event_name,
+                                                  uint64_t request_id,
+                                                  RequestStage request_stage) {
+@@ -3492,12 +3495,12 @@
+   // to the callback will be invalidated when the BrowserContext shuts down.
+   // Some additional special handling will be needed since this might be a
+   // pointer to an off-the-record instance.
+-  if (!ExtensionsBrowserClient::Get()->IsValidContext(browser_context_id)) {
++  if (!ExtensionsBrowserClient::Get()->IsValidContext(browser_context_id.get())) {
+     return;
+   }
+ 
+   content::BrowserContext* browser_context =
+-      reinterpret_cast<content::BrowserContext*>(browser_context_id);
++      reinterpret_cast<content::BrowserContext*>(browser_context_id.get());
+ 
+   // It's possible that this request was deleted, or cancelled by a previous
+   // event handler. If so, ignore this response.
+diff --git a/extensions/browser/api/web_request/extension_web_request_event_router.h b/extensions/browser/api/web_request/extension_web_request_event_router.h
+--- a/extensions/browser/api/web_request/extension_web_request_event_router.h
++++ b/extensions/browser/api/web_request/extension_web_request_event_router.h
+@@ -934,7 +934,7 @@
+ 
+   // Called when the RulesRegistry is ready to unblock a request that was
+   // waiting for said event.
+-  void OnRulesRegistryReady(void* browser_context_id,
++  void OnRulesRegistryReady(MayBeDangling<void> browser_context_id,
+                             const std::string& event_name,
+                             uint64_t request_id,
+                             RequestStage request_stage);

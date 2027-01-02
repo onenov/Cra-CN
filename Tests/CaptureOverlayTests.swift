@@ -25,6 +25,7 @@ enum CaptureOverlayTests {
         checkOptionPicksDeeper()
         checkFieldKeepsEditingKeys()
         checkCopySaveAndMessageKeepTheCapture()
+        checkSaveFolderReadout()
         checkSaveToLibrary()
         checkArcsColours()
         checkEditRow()
@@ -423,6 +424,19 @@ enum CaptureOverlayTests {
         spin { finished != nil }
         expect(finished == .some(.retake), "Retake still ends the capture")
         expect(fixture.main.debugCaptureState == "open=0 away=0", "the readout says it has ended: \(fixture.main.debugCaptureState)")
+    }
+
+    // promise: #3259
+    @MainActor
+    private static func checkSaveFolderReadout() {
+        // What the capture-save-folder scenario reads tells a folder Cra chose from the one macOS gives. Never shown.
+        let chosen = NSSavePanel()
+        chosen.directoryURL = URL(fileURLWithPath: NSTemporaryDirectory())
+        expect(MainWindowController.saveFolder(of: NSSavePanel()) == "system" && MainWindowController.saveFolder(of: chosen) == "own",
+               "the save folder readout knows macOS's folder from one Cra chose")
+        let fixture = Fixture()
+        defer { fixture.close() }
+        expect(fixture.main.debugCaptureSaveFolder == "no panel", "and says when no panel is open")
     }
 
     @MainActor

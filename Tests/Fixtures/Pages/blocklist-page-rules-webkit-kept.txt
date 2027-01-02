@@ -1,0 +1,4 @@
+! Title: Page rules kept for WebKit pages over a relaunch fixture
+localhost##+js(set, ytInitialPlayerResponse.adPlacements, undefined)
+localhost##+js(json-prune, playerResponse.adPlacements playerResponse.playerAds adPlacements adSlots)
+localhost##+js(json-prune-fetch-response, adPlacements adSlots, , propsToMatch, /player-response/)

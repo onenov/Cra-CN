@@ -1,8 +1,47 @@
 import CraCore
+import Foundation
 import Testing
 
 /// ⌥⌘V opens the clipboard as a new tab, or pastes while you type (#610).
 struct PasteAndGoTests {
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3287"))
+    func pastingAPathKeepsTheSpaceBeforeAM() {
+        let path = "/tmp/Screenshot 2027-01-01 at 10.08.33\u{202F}AM.png"
+        #expect(PasteAndGo.outcome(typing: false, clipboard: " \(path)\n") == .open(path))
+        #expect(PasteAndGo.line("https://example.org/A\u{A0}B") == "https://example.org/A\u{A0}B")
+        #expect(PasteAndGo.line("best\u{A0}pizza") == "best pizza")
+        #expect(PasteAndGo.line("/tmp/A\u{202F}\nB") == "/tmp/A B")
+        #expect(PasteAndGo.line("/tmp/A\tB") == "/tmp/A B")
+    }
+
+    /// Text copied off a page often has nonbreaking spaces. It was searched for, and still is (#3287).
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3287"), arguments: ["https://example.com is down", "about: us", "view-source: of a page"])
+    func aSentenceWithNonbreakingSpacesIsStillSearchedFor(_ sentence: String) throws {
+        for space in ["\u{A0}", "\u{202F}", "\u{3000}"] {
+            let line = try #require(PasteAndGo.line(sentence.replacingOccurrences(of: " ", with: space)))
+            #expect(line == sentence && !TypedURL.looksLikeURL(line))
+        }
+    }
+
+    @Test(arguments: ["/tmp/A  B.pdf", "file:///tmp/A  B.pdf", "https://example.org/a  b?q=c  d"])
+    func keepsSpacesInAnAddress(_ address: String) {
+        let clipboard = "  \(address)\r\n"
+        #expect(PasteAndGo.line(clipboard) == address)
+        #expect(PasteAndGo.outcome(typing: false, clipboard: clipboard) == .open(address))
+    }
+
+    @Test func stillFoldsWhitespaceInSearchesAndMultilineText() {
+        #expect(PasteAndGo.line("best  pizza") == "best pizza")
+        #expect(PasteAndGo.line("/tmp/A\n  B.pdf") == "/tmp/A B.pdf")
+        #expect(PasteAndGo.line("/tmp/A\t  B.pdf") == "/tmp/A B.pdf")
+    }
+
+    @Test func preservedSpacesCountTowardsTheLimit() {
+        let path = "/A  " + String(repeating: "b", count: 2044)
+        #expect(PasteAndGo.line(path) == path)
+        #expect(PasteAndGo.line(path + "b") == nil)
+    }
+
     @Test(.bug("https://github.com/crabrowser/cra/issues/610"))
     func opensTheClipboardUnlessTyping() {
         #expect(PasteAndGo.outcome(typing: false, clipboard: "https://example.com/a") == .open("https://example.com/a"))

@@ -2,13 +2,16 @@ import CraCore
 import UIKit
 
 /// The mark on the empty home screen. Arc Search's spins like a fidget spinner when flicked;
-/// so does this one (`MobileFidget` has the physics).
-final class FidgetLogoView: UIImageView {
+/// so does this one (`MobileFidget` has the physics). Pulled by its centre it comes off its place and springs back.
+final class FidgetLogoView: UIImageView, UIGestureRecognizerDelegate {
     private var angle = 0.0
     private var link: CADisplayLink?
     private var lastTick: CFTimeInterval = 0
     /// While it turns by itself.
     private var spin: MobileFidget.Spin?
+    private var pull = MobileFidget.Pull()
+    /// Where the finger pulling it landed, in the superview.
+    private var grip = CGPoint.zero
     /// Nil while the finger is at the centre, where it has no angle.
     private var lastTouchAngle: Double?
     private var lastTouchTime: CFTimeInterval = 0
@@ -19,12 +22,22 @@ final class FidgetLogoView: UIImageView {
         super.init(image: image)
         isUserInteractionEnabled = true
         contentMode = .scaleAspectFit
-        addGestureRecognizer(UIPanGestureRecognizer(target: self, action: #selector(dragged(_:))))
+        // Where a finger lands decides which of the two gets it. The pull starts at once: the logo grows under a finger
+        // that hasn't moved.
+        let hold = UILongPressGestureRecognizer(target: self, action: #selector(pulled(_:)))
+        hold.minimumPressDuration = 0
+        for gesture in [UIPanGestureRecognizer(target: self, action: #selector(dragged(_:))), hold] {
+            gesture.delegate = self
+            addGestureRecognizer(gesture)
+        }
         accessibilityIdentifier = "logo"
         isAccessibilityElement = true
         accessibilityLabel = "Cra"
         if LaunchOptions.value("CraTraceLogo") == "YES" {
             CADisplayLink(target: self, selector: #selector(trace)).add(to: .main, forMode: .common)
+        }
+        if LaunchOptions.value("CraTraceLogoPull") == "YES" {
+            CADisplayLink(target: self, selector: #selector(tracePull)).add(to: .main, forMode: .common)
         }
     }
 
@@ -33,6 +46,7 @@ final class FidgetLogoView: UIImageView {
     /// How far the logo has been turned, in whole and part turns (for tests and VoiceOver).
     override var accessibilityValue: String? {
         get {
+            if let places { return places.map { String(format: "%.1f,%.1f,%.3f,%.3f", $0.tx, $0.ty, hypot($0.a, $0.b), atan2($0.b, $0.a)) }.joined(separator: " ") }
             if let drawn { return drawn.map { String(format: "%.3f", $0) }.joined(separator: " ") }
             return L10n.tr("\(String(format: "%.1f", abs(angle) / (2 * .pi))) turns")
         }
@@ -50,10 +64,40 @@ final class FidgetLogoView: UIImageView {
         if abs(moved) > 1e-4 { drawn?.append(last + moved) }
     }
 
+    /// For `-CraTraceLogoPull`: how the logo was drawn in every frame that changed it; nil without the option.
+    private var places: [CGAffineTransform]?
+
+    @objc private func tracePull() {
+        let shown = (layer.presentation() ?? layer).affineTransform()
+        if shown != places?.last { places = (places ?? []) + [shown] }
+    }
+
+    func gestureRecognizer(_ gesture: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        let point = touch.location(in: self)
+        return MobileFidget.pulls(x: point.x - bounds.midX, y: point.y - bounds.midY) == (gesture is UILongPressGestureRecognizer)
+    }
+
+    @objc private func pulled(_ hold: UILongPressGestureRecognizer) {
+        let now = CACurrentMediaTime(), point = hold.location(in: superview)
+        switch hold.state {
+        case .began:
+            grip = point
+            pull.hold(at: now)
+            run()
+        case .changed:
+            pull.drag(x: point.x - grip.x, y: point.y - grip.y, at: now)
+            draw()
+        case .ended, .cancelled:
+            pull.release(at: now)
+            run()
+        default: break
+        }
+    }
+
     private func touchAngle(_ pan: UIPanGestureRecognizer) -> Double? {
         guard let superview else { return nil }
         let point = pan.location(in: superview)
-        return MobileFidget.fingerAngle(x: point.x - center.x, y: point.y - center.y)
+        return MobileFidget.fingerAngle(x: point.x - center.x - pull.offset.dx, y: point.y - center.y - pull.offset.dy)
     }
 
     private func turn(to newAngle: Double) {
@@ -64,14 +108,15 @@ final class FidgetLogoView: UIImageView {
     }
 
     private func draw() {
-        layer.setAffineTransform(CGAffineTransform(rotationAngle: CGFloat(angle)))
+        layer.setAffineTransform(CGAffineTransform(translationX: pull.offset.dx, y: pull.offset.dy)
+            .scaledBy(x: pull.scale, y: pull.scale).rotated(by: angle))
     }
 
     @objc private func dragged(_ pan: UIPanGestureRecognizer) {
         let now = CACurrentMediaTime()
         switch pan.state {
         case .began:
-            stop()
+            spin = nil
             lastTouchAngle = touchAngle(pan)
             lastTouchTime = now
             fingerSpeed = 0
@@ -92,10 +137,7 @@ final class FidgetLogoView: UIImageView {
         case .ended, .cancelled:
             spin = MobileFidget.Spin(angle: angle, speed: MobileFidget.launchSpeed(
                 angularVelocity: now - lastTouchTime < 0.1 ? fingerSpeed : 0))
-            lastTick = now
-            let link = CADisplayLink(target: self, selector: #selector(advance(_:)))
-            link.add(to: .main, forMode: .common)
-            self.link = link
+            run()
         default: break
         }
     }
@@ -103,28 +145,30 @@ final class FidgetLogoView: UIImageView {
     /// Not a Core Animation spring at the end: a finger catching the logo needs the angle it is drawn at, and in the first
     /// frame the layer could give the one it rests at (#3015).
     @objc private func advance(_ link: CADisplayLink) {
-        guard var spin else { return }
         let elapsed = min(0.05, link.timestamp - lastTick)
         lastTick = link.timestamp
-        let ticks = !spin.isSettling
-        spin.advance(elapsed: elapsed)
-        if spin.isSettled {
-            angle = spin.rest
-            stop()
-        } else if ticks {
-            self.spin = spin
-            return turn(to: spin.angle)
-        } else {
-            self.spin = spin
-            angle = spin.angle
+        pull.advance(elapsed: elapsed)
+        if var spin {
+            let ticks = !spin.isSettling
+            spin.advance(elapsed: elapsed)
+            let next = spin.isSettled ? spin.rest : spin.angle
+            if ticks, MobileFidget.quarterTurns(from: angle, to: next) > 0 { tick.selectionChanged() }
+            angle = next
+            self.spin = spin.isSettled ? nil : spin
         }
         draw()
+        if spin == nil, pull.isStill {
+            link.invalidate()
+            self.link = nil
+        }
     }
 
-    private func stop() {
-        link?.invalidate()
-        link = nil
-        spin = nil
+    private func run() {
+        guard link == nil else { return }
+        lastTick = CACurrentMediaTime()
+        let link = CADisplayLink(target: self, selector: #selector(advance(_:)))
+        link.add(to: .main, forMode: .common)
+        self.link = link
     }
 }
 

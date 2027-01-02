@@ -1,0 +1,27 @@
+{"format": 1, "source": "ExtensionPopupFrame.swift", "functions": [
+{"id": "ExtensionPopupFrame.border", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "ExtensionPopupFrame.lightCentre(_:)", "takes": [["index", "Int"]], "gives": "CGPoint", "cases": [
+  {"name": "edge 1", "in": {"index":17}, "out": {"x":409,"y":17}},
+  {"name": "edge 2", "in": {"index":9}, "out": {"x":225,"y":17}},
+  {"name": "edge 3", "in": {"index":50}, "out": {"x":1168,"y":17}},
+  {"name": "edge 4", "in": {"index":14}, "out": {"x":340,"y":17}},
+  {"name": "edge 5", "in": {"index":401}, "out": {"x":9241,"y":17}},
+  {"name": "edge 6", "in": {"index":16}, "out": {"x":386,"y":17}}
+]},
+{"id": "ExtensionPopupFrame.lightDiameter", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "ExtensionPopupFrame.pageCornerRadius(windowRadius:)", "takes": [["windowRadius", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"windowRadius":3.683}, "out": 2.683},
+  {"name": "edge 2", "in": {"windowRadius":0}, "out": 0},
+  {"name": "edge 3", "in": {"windowRadius":35}, "out": 34},
+  {"name": "edge 4", "in": {"windowRadius":15}, "out": 14},
+  {"name": "edge 5", "in": {"windowRadius":3}, "out": 2},
+  {"name": "edge 6", "in": {"windowRadius":3600}, "out": 3599}
+]},
+{"id": "ExtensionPopupFrame.titleBarHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 34}
+]}
+]}

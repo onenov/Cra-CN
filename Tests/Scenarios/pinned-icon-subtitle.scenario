@@ -1,0 +1,20 @@
+# The pointer on the icon of a pinned tab that is away from its page: "Back to Pinned URL" comes in under the title,
+# the title moves up for it, and both go back when the pointer leaves the icon (#189).
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+cra://open?url=${PAGE}?n=pinned
+expect-log n=pinned HTTP
+cra://action/pinTab
+wait 1
+cra://debug?rowTitle=at-home&row=page.html&icon=1
+expect-log row title at-home: '[^']*' away=0 under='-'$
+cra://debug?cdp=Runtime.evaluate&params={"expression":"(location.href='/find.html','going')"}
+expect-log GET /find\.html
+wait 2
+cra://debug?rowTitle=icon&row=${ORIGIN}&icon=1
+expect-log row title icon: '[^']*' away=1 under='Back to Pinned URL'$
+wait 1
+cra://debug?rowTitle=middle&row=${ORIGIN}&icon=0
+expect-log row title middle: '[^']*' away=1 under='-'$
+wait 1
+reject-log fault:

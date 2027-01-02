@@ -11,3 +11,12 @@ seed sidebar.json {"version":1,"spaceOrder":["A0000000-0000-0000-0000-0000000000
 wait 2
 cra://debug?favoriteShadows=launch
 expect-log Cra favorite shadows launch: tile1 opacity=[0-9.]+ radius=[0-9.]+ down=[0-9.]+ clipped=0 under=0, tile2 opacity=[0-9.]+ radius=[0-9.]+ down=[0-9.]+ clipped=0 under=0$
+# The glass has the tile's corner too. It took it before the tile had a size, when the corner is 0, and kept it: a favorite
+# not hovered or opened since launch had a square glass beside rounded ones.
+cra://debug?favoriteLayers=launch
+expect-log Cra favorite layers launch: tile1 [0-9]+x[0-9]+ ok, tile2 [0-9]+x[0-9]+ ok$
+# And it follows the Corners slider.
+cra://debug?cornerRoundness=0
+wait 1
+cra://debug?favoriteLayers=square
+expect-log Cra favorite layers square: tile1 [0-9]+x[0-9]+ ok, tile2 [0-9]+x[0-9]+ ok$

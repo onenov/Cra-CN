@@ -3,6 +3,7 @@
 # them, so a paused video tab never resumes playing audio while Cra is in the background. Activating Cra alone disarms
 # the guard for future pages without unsuspending already-restored tabs.
 requires screen
+requires real-mac on GitHub's virtual Mac the page's drawn video never gets a frame, also without an update restart (1 Jan 2027)
 env CRA_TEST_AUTO_UPDATE_LAUNCH=1
 budget rss=900 stalls50=40
 pace 0.5

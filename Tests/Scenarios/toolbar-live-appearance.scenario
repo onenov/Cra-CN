@@ -1,5 +1,5 @@
 # The visible address bar follows the page's actual top edge across live appearance changes.
-seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"showToolbar":true}
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"showToolbar":true,"darkenWebsites":false}
 cra://action/appearanceLight
 cra://open?url=${ORIGIN}/toolbar-live-appearance.html
 until-log cra://debug?toolbarColor=initial-light toolbar colour initial-light: bar=F6F8FA$
@@ -9,5 +9,26 @@ cra://action/appearanceDark
 until-log cra://debug?toolbarColor=live-dark toolbar colour live-dark: bar=161B22$
 cra://action/appearanceLight
 until-log cra://debug?toolbarColor=live-light toolbar colour live-light: bar=F6F8FA$
+cra://debug?cdp=Runtime.evaluate&params={"expression":"window.toolbarDocumentToken"}
+expect-log Cra cdp Runtime.evaluate .*"value":"kept"
+# Dark Website in Site Control Center and Dark websites in Settings repaint even when appearance stays Dark.
+cra://action/appearanceDark
+cra://open?url=${ORIGIN}/dark-websites-light.html
+until-log cra://debug?toolbarColor=adaptive-off toolbar colour adaptive-off: bar=FFFFFF$
+cra://debug?cdp=Runtime.evaluate&params={"expression":"window.toolbarDocumentToken='kept'"}
+expect-log Cra cdp Runtime.evaluate .*"value":"kept"
+cra://action/toggleDarkWebsites
+until-log cra://debug?toolbarColor=adaptive-global-on toolbar colour adaptive-global-on: bar=([0-3][0-9A-F]){3}$
+cra://action/toggleDarkWebsiteForSite
+until-log cra://debug?toolbarColor=adaptive-site-off toolbar colour adaptive-site-off: bar=FFFFFF$
+cra://action/toggleDarkWebsiteForSite
+until-log cra://debug?toolbarColor=adaptive-site-on toolbar colour adaptive-site-on: bar=([0-3][0-9A-F]){3}$
+cra://action/toggleDarkWebsites
+until-log cra://debug?toolbarColor=adaptive-global-off toolbar colour adaptive-global-off: bar=FFFFFF$
+# Per-site opt-in alone while the global switch is off, and then off again.
+cra://action/toggleDarkWebsiteForSite
+until-log cra://debug?toolbarColor=adaptive-site-opt-in toolbar colour adaptive-site-opt-in: bar=([0-3][0-9A-F]){3}$
+cra://action/toggleDarkWebsiteForSite
+until-log cra://debug?toolbarColor=adaptive-site-opt-out toolbar colour adaptive-site-opt-out: bar=FFFFFF$
 cra://debug?cdp=Runtime.evaluate&params={"expression":"window.toolbarDocumentToken"}
 expect-log Cra cdp Runtime.evaluate .*"value":"kept"

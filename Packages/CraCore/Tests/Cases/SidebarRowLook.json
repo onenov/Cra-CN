@@ -1,0 +1,28 @@
+{"format": 1, "source": "SidebarRowLook.swift", "functions": [
+{"id": "SidebarRowLook.BlankFavicon.corner", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "SidebarRowLook.BlankFavicon.inkOpacity(dark:)", "takes": [["dark", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": 0.18},
+  {"name": "edge 2", "in": {"dark":true}, "out": 0.28}
+]},
+{"id": "SidebarRowLook.BlankFavicon.side", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "SidebarRowLook.newTabTitleGap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "SidebarRowLook.tabTitleGap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "SidebarRowLook.titleTop(_:scale:)", "takes": [["y", "Double"], ["scale", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"scale":24,"y":1440}, "out": 1440},
+  {"name": "edge 2", "in": {"scale":10.5,"y":-1}, "out": -1},
+  {"name": "edge 3", "in": {"scale":1,"y":1}, "out": 0},
+  {"name": "edge 4", "in": {"scale":11.5,"y":11.5}, "out": 11.5},
+  {"name": "edge 5", "in": {"scale":2.51,"y":2.5}, "out": 2.5},
+  {"name": "edge 6", "in": {"scale":3.25,"y":2}, "out": 2},
+  {"name": "from the tests 1", "in": {"scale":1,"y":7.5}, "out": 6.5},
+  {"name": "from the tests 2", "in": {"scale":0,"y":11.5}, "out": 11.5}
+]}
+]}

@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 /// What a double click on a window's title bar does: System Settings ▸ Desktop & Dock "Double-click a window's title
@@ -18,6 +19,13 @@ public enum TitleBarDoubleClick: Equatable, Sendable {
     /// Whether a press on a title-bar stand-in runs the action: the second click of a double click that stayed a
     /// click (a drag moves the window instead, #685).
     public static func runs(clickCount: Int, dragged: Bool) -> Bool { clickCount == 2 && !dragged }
+
+    /// Whether macOS ran the action itself during this double click: the window isn't where it was at the first click.
+    /// macOS 27 zooms for a double click anywhere in the hidden title bar's band, on a button-free view of Cra's too, and
+    /// Cra's own zoom after it put the window straight back (GitHub's macOS 27 Macs, 2 Jan 2027).
+    public static func macOSRanIt(frameAtFirstClick: CGRect?, frame: CGRect) -> Bool {
+        frameAtFirstClick.map { $0 != frame } ?? false
+    }
 }
 
 /// A press the window takes for the strip above the card (a drag of the window, or the double click that zooms it) keeps

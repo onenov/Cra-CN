@@ -1,0 +1,16 @@
+{"format": 1, "source": "TabTooltip.swift", "functions": [
+{"id": "TabTooltip.delay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.5}
+]},
+{"id": "TabTooltip.renameHint(for:renamed:windowHintItem:)", "takes": [["item", "UUID"], ["renamed", "Bool"], ["windowHintItem", "UUID?"]], "gives": "(shows: Bool, hintItem: UUID?)", "cases": [
+  {"name": "edge 1", "in": {"item":"00000003-0000-4000-8000-000000000003","renamed":true,"windowHintItem":null}, "out": {"hintItem":null,"shows":false}},
+  {"name": "edge 2", "in": {"item":"00000008-0000-4000-8000-000000000008","renamed":true,"windowHintItem":"00000004-0000-4000-8000-000000000004"}, "out": {"hintItem":"00000004-0000-4000-8000-000000000004","shows":false}},
+  {"name": "edge 3", "in": {"item":"00000001-0000-4000-8000-000000000001","renamed":false,"windowHintItem":null}, "out": {"hintItem":"00000001-0000-4000-8000-000000000001","shows":true}},
+  {"name": "edge 4", "in": {"item":"00000001-0000-4000-8000-000000000001","renamed":true,"windowHintItem":"00000001-0000-4000-8000-000000000001"}, "out": {"hintItem":null,"shows":false}},
+  {"name": "edge 5", "in": {"item":"00000003-0000-4000-8000-000000000003","renamed":false,"windowHintItem":"00000003-0000-4000-8000-000000000003"}, "out": {"hintItem":"00000003-0000-4000-8000-000000000003","shows":true}},
+  {"name": "edge 6", "in": {"item":"00000006-0000-4000-8000-000000000006","renamed":false,"windowHintItem":"00000003-0000-4000-8000-000000000003"}, "out": {"hintItem":"00000003-0000-4000-8000-000000000003","shows":false}}
+]},
+{"id": "TabTooltip.renameHintText", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Double-click to rename"}
+]}
+]}

@@ -6,7 +6,7 @@ behind-window-blur	UI/Sidebar/NowPlayingFill.swift	1
 behind-window-blur	UI/Windows/ExtensionPopupWindow.swift	1
 behind-window-blur	UI/Windows/FloatingSidebarGround.swift	1
 behind-window-blur	UI/Windows/MainWindowController+SpaceMenu.swift	1
-cdp-page-enable	Services/MCPPage.swift	1
+cdp-page-enable	Services/MCPPage.swift	2
 cdp-page-enable	Services/PageCloseAsk.swift	1
 cdp-page-enable	Services/PageWatchPage.swift	1
 cdp-page-enable	engine/chromium/cra/page_protocol.mm	1
@@ -14,7 +14,7 @@ design-circular-corner	UI/AppKitControls.swift	1
 design-circular-corner	UI/ArcTooltip.swift	1
 design-circular-corner	UI/BackForwardMenuView.swift	2
 design-circular-corner	UI/Boosts/BoostEditor.swift	1
-design-circular-corner	UI/CommandBar/CommandBarView.swift	2
+design-circular-corner	UI/CommandBar/CommandBarView.swift	1
 design-circular-corner	UI/Easel/EaselCanvasView.swift	9
 design-circular-corner	UI/Easel/EaselCards.swift	6
 design-circular-corner	UI/Home/HomeKit.swift	2
@@ -167,7 +167,7 @@ design-raw-font-size	UI/Settings/SystemPages.swift	5
 design-raw-font-size	UI/Settings/TabsLinksPages.swift	3
 design-raw-font-size	UI/Sidebar/AgentSidebarMarks.swift	1
 design-raw-font-size	UI/Sidebar/DownloadRenameCard.swift	2
-design-raw-font-size	UI/Sidebar/FavoritePreviewCard.swift	30
+design-raw-font-size	UI/Sidebar/FavoritePreviewCard.swift	26
 design-raw-font-size	UI/Sidebar/FolderIconPickImages.swift	1
 design-raw-font-size	UI/Sidebar/FolderIconPicker.swift	1
 design-raw-font-size	UI/Sidebar/FolderPreview.swift	3
@@ -177,7 +177,7 @@ design-raw-font-size	UI/Sidebar/LibraryView.swift	2
 design-raw-font-size	UI/Sidebar/List/GroupColorPicker.swift	3
 design-raw-font-size	UI/Sidebar/List/SidebarRowViews.swift	2
 design-raw-font-size	UI/Sidebar/List/SidebarView.swift	6
-design-raw-font-size	UI/Sidebar/List/SpaceColumnView.swift	4
+design-raw-font-size	UI/Sidebar/List/SpaceColumnView.swift	2
 design-raw-font-size	UI/Sidebar/List/SpaceListView.swift	1
 design-raw-font-size	UI/Sidebar/List/TidyTitleLayout.swift	2
 design-raw-font-size	UI/Sidebar/MediaPreviewWindow.swift	3
@@ -251,7 +251,7 @@ design-raw-ink	UI/ShellView.swift	3
 design-raw-ink	UI/Sidebar/AgentSidebarMarks.swift	2
 design-raw-ink	UI/Sidebar/DownloadRenameCard.swift	1
 design-raw-ink	UI/Sidebar/DownloadsTray.swift	5
-design-raw-ink	UI/Sidebar/FavoritePreviewCard.swift	2
+design-raw-ink	UI/Sidebar/FavoritePreviewCard.swift	1
 design-raw-ink	UI/Sidebar/FolderPreviewColors.swift	4
 design-raw-ink	UI/Sidebar/LibraryBoostRow.swift	7
 design-raw-ink	UI/Sidebar/LibraryEaselGrid.swift	3
@@ -381,6 +381,13 @@ design-raw-radius	UI/Windows/SpaceStyleEditor.swift	5
 importer-without-fixture	Services/Import/FirefoxImporter.swift:Firefox	1
 lazy-view-is-hidden	UI/Sidebar/List/SidebarRowViews.swift	3
 lazy-view-is-hidden	UI/Sidebar/List/SpaceColumnView.swift	1
+log-full-address	App/AppDelegate.swift	1
+log-full-address	Services/SoftwareUpdater.swift	1
+log-full-address	UI/NotifyMeDebug.swift	1
+log-full-address	UI/SplitView/PageSplitDrop.swift	2
+log-full-address	UI/Windows/LittleWindowController+Profile.swift	1
+log-full-address	UI/Windows/LittleWindowController+Toolbar.swift	2
+log-full-address	UI/Windows/MainWindowController+Observation.swift	3
 mouse-moved-monitor	App/AppDelegate.swift	1
 mouse-moved-monitor	UI/PictureInPicture/PictureInPictureChrome.swift	2
 mouse-moved-monitor	UI/PointerHover.swift	1
@@ -400,15 +407,6 @@ raw-observation-tracking	UI/Windows/LittleToolbarView.swift	1
 raw-observation-tracking	UI/Windows/LittleWindowController+Toolbar.swift	1
 raw-observation-tracking	UI/Windows/MainWindowController+CommandBar.swift	1
 raw-observation-tracking	UI/Windows/MainWindowController+Observation.swift	1
-reduce-motion-direct-read	UI/AskOnPageCard.swift	4
-reduce-motion-direct-read	UI/Boosts/BoostEditor.swift	1
-reduce-motion-direct-read	UI/Home/HomeKit.swift	1
-reduce-motion-direct-read	UI/PictureInPicture/PictureInPictureChrome.swift	1
-reduce-motion-direct-read	UI/Settings/MemberCardView.swift	1
-reduce-motion-direct-read	UI/Sidebar/List/SidebarRowViews.swift	1
-reduce-motion-direct-read	UI/Sidebar/List/SidebarView.swift	1
-reduce-motion-direct-read	UI/Windows/ExtensionPopupWindow.swift	1
-reduce-motion-direct-read	UI/Windows/SpaceStyleEditor.swift	6
 sidebar-responsive-scrolling	UI/Sidebar/FolderPreview.swift	1
 wait-before-readout	Tests/Scenarios/agent-card-sidebar.scenario	1
 wait-before-readout	Tests/Scenarios/agent-page-glow.scenario	1

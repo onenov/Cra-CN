@@ -1,0 +1,12 @@
+{"format": 1, "source": "PinnedNavigation.swift", "functions": [
+{"id": "PinnedNavigation.linkLeavesHost(_:from:)", "takes": [["link", "String"], ["page", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"link":"http://127.0.0.1:8765/same.html","page":"http://127.0.0.1:8765/lab.html"}, "out": false},
+  {"name": "edge 1", "in": {"link":"  ","page":"a,b;c"}, "out": false},
+  {"name": "from the tests 2", "in": {"link":"http://localhost:8765/other.html","page":"http://127.0.0.1:8765/lab.html"}, "out": true}
+]},
+{"id": "PinnedNavigation.typedURLOpensNewTab(_:from:)", "takes": [["typed", "String"], ["current", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"current":"https://xn--90afbaegsvtbbvj3lm.xn--p1ai/catalog","typed":"https://мысдобройодежды.рф/catalog"}, "out": false},
+  {"name": "edge 1", "in": {"current":"https://github.com/.a","typed":"*.example.com"}, "out": false},
+  {"name": "edge 2", "in": {"current":"A","typed":"https://www.google.com/search?q=x"}, "out": true}
+]}
+]}

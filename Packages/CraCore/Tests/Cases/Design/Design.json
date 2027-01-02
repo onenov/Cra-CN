@@ -1,0 +1,123 @@
+{"format": 1, "source": "Design/Design.swift", "functions": [
+{"id": "Design.Ink.glyphHover(light:)", "takes": [["light", "Bool"]], "gives": "ToolbarColor.Fill", "cases": [
+  {"name": "edge 1", "in": {"light":false}, "out": {"alpha":0.1,"white":1}},
+  {"name": "edge 2", "in": {"light":true}, "out": {"alpha":0.05,"white":0}}
+]},
+{"id": "Design.Ink.rowHover(light:)", "takes": [["light", "Bool"]], "gives": "ToolbarColor.Fill", "cases": [
+  {"name": "from the tests 1", "in": {"light":true}, "out": {"alpha":0.045,"white":0}},
+  {"name": "from the tests 2", "in": {"light":false}, "out": {"alpha":0.07,"white":1}}
+]},
+{"id": "Design.Ink.separator(light:)", "takes": [["light", "Bool"]], "gives": "ToolbarColor.Fill", "cases": [
+  {"name": "edge 1", "in": {"light":false}, "out": {"alpha":0.12,"white":1}},
+  {"name": "edge 2", "in": {"light":true}, "out": {"alpha":0.09,"white":0}}
+]},
+{"id": "Design.Ink.text(_:light:)", "takes": [["level", "Design.Ink.TextLevel"], ["light", "Bool"]], "gives": "ToolbarColor.Fill", "cases": [
+  {"name": "edge 1", "in": {"level":"primary","light":false}, "out": {"alpha":0.92,"white":1}},
+  {"name": "edge 2", "in": {"level":"primary","light":true}, "out": {"alpha":0.85,"white":0}},
+  {"name": "edge 3", "in": {"level":"tertiary","light":false}, "out": {"alpha":0.38,"white":1}},
+  {"name": "edge 4", "in": {"level":"secondary","light":false}, "out": {"alpha":0.6,"white":1}},
+  {"name": "edge 5", "in": {"level":"tertiary","light":true}, "out": {"alpha":0.38,"white":0}},
+  {"name": "edge 6", "in": {"level":"secondary","light":true}, "out": {"alpha":0.5,"white":0}}
+]},
+{"id": "Design.Motion.fade", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "Design.Motion.hover", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "Design.Motion.moving(_:reduceMotion:)", "takes": [["duration", "Double"], ["reduceMotion", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"duration":-0.5,"reduceMotion":false}, "out": -0.5},
+  {"name": "edge 2", "in": {"duration":100,"reduceMotion":true}, "out": 0},
+  {"name": "edge 3", "in": {"duration":17.5,"reduceMotion":false}, "out": 17.5},
+  {"name": "edge 4", "in": {"duration":0.25,"reduceMotion":false}, "out": 0.25},
+  {"name": "edge 5", "in": {"duration":32,"reduceMotion":false}, "out": 32},
+  {"name": "edge 6", "in": {"duration":1.5,"reduceMotion":false}, "out": 1.5},
+  {"name": "from the tests 1", "in": {"duration":0.25,"reduceMotion":true}, "out": 0}
+]},
+{"id": "Design.Motion.pinReorder", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.16}
+]},
+{"id": "Design.Motion.press", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "Design.Motion.rowButtonHover", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "Design.Motion.sidebarSlide", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.26}
+]},
+{"id": "Design.Radius.badge", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "Design.Radius.concentric(outer:inset:)", "takes": [["outer", "CGFloat"], ["inset", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"inset":9,"outer":0}, "out": 0},
+  {"name": "edge 2", "in": {"inset":-12,"outer":0.16}, "out": 12.16},
+  {"name": "edge 3", "in": {"inset":0.9,"outer":0.9}, "out": 0},
+  {"name": "edge 4", "in": {"inset":4,"outer":6.01}, "out": 2.01},
+  {"name": "edge 5", "in": {"inset":4,"outer":10}, "out": 6},
+  {"name": "edge 6", "in": {"inset":-2,"outer":6}, "out": 8}
+]},
+{"id": "Design.Radius.dialogButton", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "Design.Radius.dialogField", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5.5}
+]},
+{"id": "Design.Radius.glyphButton", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 7}
+]},
+{"id": "Design.Radius.hoverCard", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "Design.Radius.menu", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "Design.Radius.menuRow", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 7}
+]},
+{"id": "Design.Radius.pageCard", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "Design.Radius.popover", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "Design.Radius.settingsCard", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5.5}
+]},
+{"id": "Design.Radius.tile", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "Design.Radius.toast", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "Design.Shadow.card", "takes": [], "gives": "Design.Shadow", "cases": [
+  {"name": "value", "out": {"opacity":0.25,"radius":6,"y":-2}}
+]},
+{"id": "Design.Shadow.hoverCard", "takes": [], "gives": "Design.Shadow", "cases": [
+  {"name": "value", "out": {"opacity":0.35,"radius":10,"y":-4}}
+]},
+{"id": "Design.Shadow.popover", "takes": [], "gives": "Design.Shadow", "cases": [
+  {"name": "value", "out": {"opacity":0.25,"radius":8,"y":-3}}
+]},
+{"id": "Design.TypeSize.badge", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "Design.TypeSize.body", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "Design.TypeSize.caption", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "Design.TypeSize.dialogTitle", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 17.5}
+]},
+{"id": "Design.TypeSize.rowTitle", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "Design.TypeSize.toast", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "Design.TypeSize.tooltip", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]}
+]}

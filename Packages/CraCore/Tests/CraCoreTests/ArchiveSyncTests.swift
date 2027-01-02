@@ -86,3 +86,30 @@ extension ArchiveSyncTests {
         #expect(ArchiveSync.gone(seen: read.seen, after: [], known: read.goneByID, now: now).keys.sorted() == [a.id])
     }
 }
+
+extension ArchiveSyncTests {
+    /// asahasrabuddhe's case (#3230): Remove from Archive on the oldest tab, in an archive far below its limit, is a removal
+    /// the other Mac follows, and the tab doesn't come back from iCloud. What the limit drops still stays there.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3230"))
+    func removingTheOldestTabIsARemoval() {
+        let newest = entry("https://n.example", hoursAgo: 1), mid = entry("https://m.example", hoursAgo: 2)
+        let oldest = entry("https://o.example", hoursAgo: 3), added = entry("https://a.example", hoursAgo: 0)
+        let all = [newest, mid, oldest]
+        let seen = all.map { ArchiveSync.Seen(id: $0.id, at: $0.archivedAt) }
+        func gone(_ after: [ArchivedItem], limit: Int) -> Set<UUID> {
+            Set(ArchiveSync.gone(seen: seen, after: after, limit: limit, known: [:], now: now).keys)
+        }
+        #expect(gone([newest, mid], limit: ArchiveLimit.kept) == [oldest.id])
+        let removed = ArchiveSync.gone(seen: seen, after: [newest, mid], limit: ArchiveLimit.kept, known: [:], now: now)
+        let merged = ArchiveSync.merge(local: [newest, mid], gone: removed, remote: .init(entries: all, gone: [:]), inSidebar: [], now: now)
+        #expect(merged.archive.map(\.id) == [newest.id, mid.id])
+        #expect(merged.added == 0)
+        // A full archive nothing was added to: still the person's.
+        #expect(gone([newest, mid], limit: 3) == [oldest.id])
+        // One more archived in a full one: the limit dropped the oldest, also when the person took out a newer one since.
+        #expect(gone([added, newest, mid], limit: 3).isEmpty)
+        #expect(gone([added, mid], limit: 3) == [newest.id])
+        // Which of the two oldest the limit dropped can't be told: neither is taken out of the other Mac's Archive.
+        #expect(gone([added, newest], limit: 3).isEmpty)
+    }
+}

@@ -524,6 +524,7 @@ final class PaneToolbarView: NSView {
     /// Where the bar's button for `key` is on screen (its centre, top-left points), for scenario.sh's `click toolbar-button`;
     /// nil when the bar doesn't show it.
     func debugButtonPoint(_ key: String) -> NSPoint? {
+        if key == "address" { return urlButton.debugWordPoint }
         guard let b = buttons[key], !b.isHidden, b.superview === self, let w = window,
               let top = NSScreen.screens.first?.frame.maxY else { return nil }
         let p = w.convertPoint(toScreen: b.convert(NSPoint(x: b.bounds.midX, y: b.bounds.midY), to: nil))
@@ -2193,6 +2194,12 @@ final class ToolbarURLButton: NSView, NSTextFieldDelegate {
         }
     }
     override func menu(for event: NSEvent) -> NSMenu? { field == nil ? menuProvider?() : nil }
+    /// Where the host's first word is drawn on screen (top-left points), for `click toolbar-button address`.
+    var debugWordPoint: NSPoint? {
+        guard field == nil, !isHidden, let w = window, let top = NSScreen.screens.first?.frame.maxY else { return nil }
+        let p = w.convertPoint(toScreen: label.convert(NSPoint(x: SidebarText.inset + 8, y: label.bounds.midY), to: nil))
+        return NSPoint(x: p.x, y: top - p.y)
+    }
 
     /// A click on the link glyph: Copy Current URL, and Arc's link → checkmark → link in its place.
     /// ⇧⌘C and the address menu's Copy URL only show the toast, as in Arc (#361).

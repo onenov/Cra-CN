@@ -48,10 +48,13 @@ public struct CustomSearchEngine: Codable, Equatable, Identifiable, Sendable {
     public static func parse(_ text: String, existing: [CustomSearchEngine], others: [ChromiumSearchEngine] = [])
         -> Result<CustomSearchEngine, Problem> {
         var address = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !address.contains("://") { address = "https://" + address }
+        if address.range(of: #"^[a-zA-Z][a-zA-Z0-9+.\-]*://"#, options: .regularExpression) == nil {
+            address = "https://" + address
+        }
         guard let host = host(of: address) else { return .failure(.notAnAddress) }
         guard address.contains("%s") else { return .failure(.noQuery) }
-        if let same = existing.first(where: { $0.address.lowercased() == address.lowercased() }) {
+        let key = addressKey(address)
+        if let same = existing.first(where: { addressKey($0.address) == key }) {
             return .failure(.alreadyAdded(same.name))
         }
         let taken = Set(existing.map { $0.keyword.lowercased() } + usableKeywords(others))
@@ -62,6 +65,15 @@ public struct CustomSearchEngine: Codable, Equatable, Identifiable, Sendable {
             n += 1
         }
         return .success(CustomSearchEngine(name: name(forHost: host), keyword: keyword, address: address))
+    }
+
+    /// Only the scheme and host ignore case. Keep the template verbatim elsewhere, including %s.
+    private static func addressKey(_ address: String) -> String {
+        guard let scheme = address.range(of: "://") else { return address }
+        let authority = address[scheme.upperBound...].prefix { !"/?#".contains($0) }
+        let host = authority.lastIndex(of: "@").map { authority.index(after: $0) } ?? authority.startIndex
+        let prefix = address[..<scheme.upperBound].lowercased() + authority[..<host]
+        return prefix + authority[host...].lowercased() + address[authority.endIndex...]
     }
 
     /// Whether the field's Add button is on: only once the text holds `%s`, as an address without it searches nothing.

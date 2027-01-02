@@ -1,0 +1,143 @@
+{"format": 1, "source": "OldTabsCard.swift", "functions": [
+{"id": "AppSettings.answerOldTabsCard(_:spaceID:profileID:otherProfiles:spaces:now:)", "takes": [["self", "AppSettings"], ["answer", "OldTabsCard.Answer"], ["spaceID", "UUID"], ["profileID", "UUID?"], ["otherProfiles", "[UUID]"], ["spaces", "Set<UUID>"], ["now", "Date"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"answer":"notNow","now":"2001-01-12T13:46:40Z","otherProfiles":[],"profileID":null,"self":{},"spaceID":"00000002-0000-4000-8000-000000000002","spaces":["00000002-0000-4000-8000-000000000002"]}, "out": {"self":{"changed":{"oldTabsCardAnswers":{"00000002-0000-4000-8000-000000000002":{"at":"2001-01-12T13:46:40Z","declined":true}}}}}},
+  {"name": "from the tests 2", "in": {"answer":"cleanUpDaily","now":"2001-01-12T13:46:40Z","otherProfiles":["00000001-0000-4000-8000-000000000001"],"profileID":null,"self":{"autoArchiveEnabled":false},"spaceID":"00000003-0000-4000-8000-000000000003","spaces":[]}, "out": {"self":{"changed":{"autoArchive":"twentyFourHours","autoArchiveEnabled":true,"profileAutoArchive":{"00000001-0000-4000-8000-000000000001":"never"}}}}},
+  {"name": "from the tests 3", "in": {"answer":"notNow","now":"2001-01-12T13:46:40Z","otherProfiles":[],"profileID":null,"self":{"websiteAppearance":"automatic"},"spaceID":"00000003-0000-4000-8000-000000000003","spaces":["00000003-0000-4000-8000-000000000003"]}, "out": {"self":{"changed":{"oldTabsCardAnswers":{"00000003-0000-4000-8000-000000000003":{"at":"2001-01-12T13:46:40Z","declined":true}}}}}},
+  {"name": "from the tests 4", "in": {"answer":"cleanUpOnce","now":"2001-01-12T13:46:40Z","otherProfiles":[],"profileID":null,"self":{"websiteAppearance":"automatic"},"spaceID":"00000002-0000-4000-8000-000000000002","spaces":["00000002-0000-4000-8000-000000000002"]}, "out": {"self":{"changed":{"oldTabsCardAnswers":{"00000002-0000-4000-8000-000000000002":{"at":"2001-01-12T13:46:40Z","declined":false}}}}}},
+  {"name": "from the tests 5", "in": {"answer":"cleanUpDaily","now":"2001-01-12T13:46:40Z","otherProfiles":[],"profileID":"00000001-0000-4000-8000-000000000001","self":{},"spaceID":"00000003-0000-4000-8000-000000000003","spaces":[]}, "out": {"self":{"changed":{"profileAutoArchive":{"00000001-0000-4000-8000-000000000001":"twentyFourHours"}}}}},
+  {"name": "from the tests 6", "in": {"answer":"dontAskAgain","now":"2001-01-12T13:46:40Z","otherProfiles":[],"profileID":"00000001-0000-4000-8000-000000000001","self":{"askToCleanUpTabs":{"Default":"onceADay"}},"spaceID":"00000003-0000-4000-8000-000000000003","spaces":[]}, "out": {"self":{"changed":{"askToCleanUpTabs":{"00000001-0000-4000-8000-000000000001":"never","Default":"onceADay"}}}}},
+  {"name": "from the tests 7", "in": {"answer":"notNow","now":"2001-01-12T13:46:40Z","otherProfiles":[],"profileID":null,"self":{"websiteAppearance":"automatic"},"spaceID":"00000002-0000-4000-8000-000000000002","spaces":["00000003-0000-4000-8000-000000000003","00000002-0000-4000-8000-000000000002"]}, "out": {"self":{"changed":{"oldTabsCardAnswers":{"00000002-0000-4000-8000-000000000002":{"at":"2001-01-12T13:46:40Z","declined":true}}}}}},
+  {"name": "edge 1", "in": {"answer":"notNow","now":"2026-01-15T11:00:00Z","otherProfiles":[],"profileID":"00000005-0000-4000-8000-000000000005","self":{"oldTabsCardAnswers":{"file:///Users/me/a.pdf":{"at":"2026-01-13T12:00:00Z","declined":true}}},"spaceID":"00000003-0000-4000-8000-000000000003","spaces":[]}, "out": {"self":{"changed":{"oldTabsCardAnswers":{}}}}},
+  {"name": "edge 2", "in": {"answer":"cleanUpDaily","now":"2026-01-15T12:00:00Z","otherProfiles":["00000006-0000-4000-8000-000000000006","00000004-0000-4000-8000-000000000004"],"profileID":null,"self":{"autoArchiveDays":127,"autoArchiveEnabled":false,"oldTabsCardAnswers":{"Once a week":{"at":"2026-01-15T12:00:00Z","declined":true}}},"spaceID":"00000007-0000-4000-8000-000000000007","spaces":[]}, "out": {"self":{"changed":{"autoArchive":"twentyFourHours","autoArchiveDays":null,"autoArchiveEnabled":true,"oldTabsCardAnswers":{},"profileAutoArchive":{"00000004-0000-4000-8000-000000000004":"never","00000006-0000-4000-8000-000000000006":"never"}}}}},
+  {"name": "edge 3", "in": {"answer":"dontAskAgain","now":"2026-01-15T12:00:00Z","otherProfiles":[],"profileID":"00000006-0000-4000-8000-000000000006","self":{"askToCleanUpTabs":{"https://www.example.com/path/page.html?q=1&b=two#part.Once a day":"Once a week"},"oldTabsCardAnswers":{"http://localhost:3000":{"at":"2026-01-22T12:00:00Z","declined":true}}},"spaceID":"00000002-0000-4000-8000-000000000002","spaces":[]}, "out": {"self":{"changed":{"askToCleanUpTabs":{"00000006-0000-4000-8000-000000000006":"never","https://www.example.com/path/page.html?q=1&b=two#part.Once a day":"Once a week"},"oldTabsCardAnswers":{}}}}},
+  {"name": "edge 4", "in": {"answer":"dontAskAgain","now":"2026-01-15T11:59:59Z","otherProfiles":[],"profileID":null,"self":{"askToCleanUpTabs":{"%lld tabs haven’t been touched in a whilea/b/c.txt":"Once a week","Https://eample.com/":"%lld tab hasn’t been touched in a while"}},"spaceID":"00000003-0000-4000-8000-000000000003","spaces":[]}, "out": {"self":{"changed":{"askToCleanUpTabs":{"%lld tabs haven’t been touched in a whilea/b/c.txt":"Once a week","Default":"never","Https://eample.com/":"%lld tab hasn’t been touched in a while"}}}}},
+  {"name": "edge 5", "in": {"answer":"cleanUpDaily","now":"2026-01-15T11:58:59Z","otherProfiles":[],"profileID":"00000004-0000-4000-8000-000000000004","self":{"oldTabsCardAnswers":{"NeverA":{"at":"2001-01-12T13:46:40Z","declined":true}},"profileAutoArchive":{"Never":"Once a day"}},"spaceID":"00000002-0000-4000-8000-000000000002","spaces":[]}, "out": {"self":{"changed":{"oldTabsCardAnswers":{},"profileAutoArchive":{"00000004-0000-4000-8000-000000000004":"twentyFourHours","Never":"Once a day"}}}}}
+]},
+{"id": "AppSettings.askToCleanUpTabs(profileID:)", "takes": [["self", "AppSettings"], ["profileID", "UUID?"]], "gives": "CleanUpTabsAsk", "cases": [
+  {"name": "from the tests 1", "in": {"profileID":null,"self":{"askToCleanUpTabs":{"00000001-0000-4000-8000-000000000001":"never","Default":"onceADay"},"askedToShare":false}}, "out": "onceADay"},
+  {"name": "from the tests 2", "in": {"profileID":"00000001-0000-4000-8000-000000000001","self":{}}, "out": "never"},
+  {"name": "from the tests 3", "in": {"profileID":null,"self":{"askToCleanUpTabs":{"Default":"onceAWeek"},"askedToShare":false}}, "out": "onceAWeek"},
+  {"name": "edge 1", "in": {"profileID":null,"self":{}}, "out": "never"},
+  {"name": "edge 2", "in": {"profileID":"00000005-0000-4000-8000-000000000005","self":{}}, "out": "never"},
+  {"name": "edge 3", "in": {"profileID":"00000002-0000-4000-8000-000000000002","self":{}}, "out": "never"},
+  {"name": "edge 4", "in": {"profileID":"00000004-0000-4000-8000-000000000004","self":{}}, "out": "never"},
+  {"name": "edge 5", "in": {"profileID":"00000008-0000-4000-8000-000000000008","self":{}}, "out": "never"}
+]},
+{"id": "AppSettings.asksToCleanUpAnyTabs", "takes": [["self", "AppSettings"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": false}
+]},
+{"id": "AppSettings.setAskToCleanUpTabs(_:profileID:)", "takes": [["self", "AppSettings"], ["ask", "CleanUpTabsAsk"], ["profileID", "UUID?"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"ask":"never","profileID":null,"self":{}}, "out": {"self":{"changed":{"askToCleanUpTabs":{"Default":"never"}}}}},
+  {"name": "from the tests 2", "in": {"ask":"onceADay","profileID":"00000001-0000-4000-8000-000000000001","self":{}}, "out": {"self":{"changed":{"askToCleanUpTabs":{"00000001-0000-4000-8000-000000000001":"onceADay"}}}}},
+  {"name": "from the tests 3", "in": {"ask":"onceAWeek","profileID":null,"self":{}}, "out": {"self":{"changed":{"askToCleanUpTabs":{"Default":"onceAWeek"}}}}},
+  {"name": "edge 1", "in": {"ask":"never","profileID":"00000002-0000-4000-8000-000000000002","self":{}}, "out": {"self":{"changed":{"askToCleanUpTabs":{"00000002-0000-4000-8000-000000000002":"never"}}}}},
+  {"name": "edge 2", "in": {"ask":"onceAWeek","profileID":"00000005-0000-4000-8000-000000000005","self":{"askOnPage":true,"askToCleanUpTabs":{"Never":"%lld tabs haven’t been touched in a while007"},"askedToShare":false}}, "out": {"self":{"changed":{"askToCleanUpTabs":{"00000005-0000-4000-8000-000000000005":"onceAWeek","Never":"%lld tabs haven’t been touched in a while007"}}}}},
+  {"name": "edge 3", "in": {"ask":"onceADay","profileID":"00000008-0000-4000-8000-000000000008","self":{"askToCleanUpTabs":{"  spaced  out  Cra can archive them for you. You can always reopen them from the Archive menu.":"NEVR","%2%zz":"a/b/c.txt/%lld tabs haven’t been touched in a while"}}}, "out": {"self":{"changed":{"askToCleanUpTabs":{"  spaced  out  Cra can archive them for you. You can always reopen them from the Archive menu.":"NEVR","%2%zz":"a/b/c.txt/%lld tabs haven’t been touched in a while","00000008-0000-4000-8000-000000000008":"onceADay"}}}}},
+  {"name": "edge 4", "in": {"ask":"onceADay","profileID":null,"self":{"askOnPage":true,"askToCleanUpTabs":{"chrome://settings.about:blank":"||ads.ex"},"askedToShare":false}}, "out": {"self":{"changed":{"askToCleanUpTabs":{"Default":"onceADay","chrome://settings.about:blank":"||ads.ex"}}}}},
+  {"name": "edge 5", "in": {"ask":"onceADay","profileID":null,"self":{"askToCleanUpTabs":{"Cra can archive them for you. You can always reopen them from the Archive menu.":"%lld tabs haven’t been touched in a while","Never":"Oncea week"}}}, "out": {"self":{"changed":{"askToCleanUpTabs":{"Cra can archive them for you. You can always reopen them from the Archive menu.":"%lld tabs haven’t been touched in a while","Default":"onceADay","Never":"Oncea week"}}}}}
+]},
+{"id": "CleanUpTabsAsk.id", "takes": [["self", "CleanUpTabsAsk"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"onceADay"}, "out": "onceADay"},
+  {"name": "edge 2", "in": {"self":"never"}, "out": "never"},
+  {"name": "edge 3", "in": {"self":"onceAWeek"}, "out": "onceAWeek"}
+]},
+{"id": "CleanUpTabsAsk.label", "takes": [["self", "CleanUpTabsAsk"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"onceADay"}, "out": "Once a day"},
+  {"name": "edge 2", "in": {"self":"never"}, "out": "Never"},
+  {"name": "edge 3", "in": {"self":"onceAWeek"}, "out": "Once a week"}
+]},
+{"id": "CleanUpTabsAsk.standard", "takes": [], "gives": "CleanUpTabsAsk", "cases": [
+  {"name": "value", "out": "never"}
+]},
+{"id": "CleanUpTabsAsk.wait", "takes": [["self", "CleanUpTabsAsk"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"self":"onceADay"}, "out": 86400},
+  {"name": "edge 2", "in": {"self":"never"}, "out": null},
+  {"name": "edge 3", "in": {"self":"onceAWeek"}, "out": 604800}
+]},
+{"id": "OldTabsCard.Answer.archives", "takes": [["self", "OldTabsCard.Answer"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"notNow"}, "out": false},
+  {"name": "edge 2", "in": {"self":"cleanUpOnce"}, "out": true},
+  {"name": "edge 3", "in": {"self":"cleanUpDaily"}, "out": true},
+  {"name": "edge 4", "in": {"self":"dontAskAgain"}, "out": false}
+]},
+{"id": "OldTabsCard.Answered read and written", "takes": [["json", "OldTabsCard.Answered"]], "gives": "OldTabsCard.Answered", "cases": [
+  {"name": "edge 1", "in": {"json":{"at":"2001-01-12T13:46:40Z","declined":false}}, "out": {"at":"2001-01-12T13:46:40Z","declined":false}},
+  {"name": "edge 2", "in": {"json":{"at":"2026-01-15T12:00:01Z","declined":true}}, "out": {"at":"2026-01-15T12:00:01Z","declined":true}},
+  {"name": "edge 3", "in": {"json":{"at":"2026-01-15T12:00:00.500Z","declined":false}}, "out": {"at":"2026-01-15T12:00:00.500Z","declined":false}},
+  {"name": "edge 4", "in": {"json":{"at":"2025-12-16T12:00:00Z","declined":true}}, "out": {"at":"2025-12-16T12:00:00Z","declined":true}},
+  {"name": "edge 5", "in": {"json":{"at":"2001-01-21T13:46:40Z","declined":true}}, "out": {"at":"2001-01-21T13:46:40Z","declined":true}},
+  {"name": "edge 6", "in": {"json":{"at":"2001-01-12T13:46:40Z","declined":true}}, "out": {"at":"2001-01-12T13:46:40Z","declined":true}},
+  {"name": "edge 7", "in": {"json":{"at":"2026-01-15T11:59:59Z","declined":true}}, "out": {"at":"2026-01-15T11:59:59Z","declined":true}},
+  {"name": "edge 8", "in": {"json":{"at":"2026-01-15T12:00:00Z","declined":true}}, "out": {"at":"2026-01-15T12:00:00Z","declined":true}},
+  {"name": "edge 9", "in": {"json":{"at":"2001-01-13T13:46:40Z","declined":true}}, "out": {"at":"2001-01-13T13:46:40Z","declined":true}},
+  {"name": "edge 10", "in": {"json":{"at":"2026-01-15T12:00:00.500Z","declined":true}}, "out": {"at":"2026-01-15T12:00:00.500Z","declined":true}}
+]},
+{"id": "OldTabsCard.Card.message", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Cra can archive them for you. You can always reopen them from the Archive menu."}
+]},
+{"id": "OldTabsCard.Card.title", "takes": [["self", "OldTabsCard.Card"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"due":[],"offersDontAskAgain":false,"spaceID":"00000007-0000-4000-8000-000000000007","tabs":["00000007-0000-4000-8000-000000000007","00000006-0000-4000-8000-000000000006","00000006-0000-4000-8000-000000000006"]}}, "out": "3 tabs haven’t been touched in a while"},
+  {"name": "edge 2", "in": {"self":{"due":["00000007-0000-4000-8000-000000000007","00000002-0000-4000-8000-000000000002"],"offersDontAskAgain":true,"spaceID":"00000007-0000-4000-8000-000000000007","tabs":["00000008-0000-4000-8000-000000000008"]}}, "out": "1 tab hasn’t been touched in a while"},
+  {"name": "edge 3", "in": {"self":{"due":["00000001-0000-4000-8000-000000000001","00000007-0000-4000-8000-000000000007","00000001-0000-4000-8000-000000000001","00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007","00000004-0000-4000-8000-000000000004"],"offersDontAskAgain":false,"spaceID":"00000007-0000-4000-8000-000000000007","tabs":["00000005-0000-4000-8000-000000000005","00000007-0000-4000-8000-000000000007","00000001-0000-4000-8000-000000000001"]}}, "out": "3 tabs haven’t been touched in a while"},
+  {"name": "edge 4", "in": {"self":{"due":[],"offersDontAskAgain":false,"spaceID":"00000003-0000-4000-8000-000000000003","tabs":[]}}, "out": "0 tabs haven’t been touched in a while"},
+  {"name": "edge 5", "in": {"self":{"due":["00000005-0000-4000-8000-000000000005"],"offersDontAskAgain":false,"spaceID":"00000004-0000-4000-8000-000000000004","tabs":[]}}, "out": "0 tabs haven’t been touched in a while"},
+  {"name": "edge 6", "in": {"self":{"due":[],"offersDontAskAgain":false,"spaceID":"00000001-0000-4000-8000-000000000001","tabs":["00000007-0000-4000-8000-000000000007","00000003-0000-4000-8000-000000000003"]}}, "out": "2 tabs haven’t been touched in a while"}
+]},
+{"id": "OldTabsCard.applies(to:)", "takes": [["archive", "AutoArchiveChoice"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"archive":"never"}, "out": true},
+  {"name": "from the tests 2", "in": {"archive":"sevenDays"}, "out": true},
+  {"name": "from the tests 3", "in": {"archive":"ninetyDays"}, "out": true},
+  {"name": "from the tests 4", "in": {"archive":"thirtyDays"}, "out": true},
+  {"name": "from the tests 5", "in": {"archive":"twelveHours"}, "out": false},
+  {"name": "from the tests 6", "in": {"archive":"twentyFourHours"}, "out": false},
+  {"name": "from the tests 7", "in": {"archive":"oneHundredEightyDays"}, "out": true}
+]},
+{"id": "OldTabsCard.buttonCorner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 7}
+]},
+{"id": "OldTabsCard.card(spaceID:today:isEmpty:selected:archive:ask:answered:now:)", "takes": [["spaceID", "UUID"], ["today", "[AutoArchive.Tab]"], ["isEmpty", "(UUID) -> Bool"], ["selected", "Set<UUID>"], ["archive", "AutoArchiveChoice"], ["ask", "CleanUpTabsAsk"], ["answered", "OldTabsCard.Answered?"], ["now", "Date"]], "gives": "OldTabsCard.Card?", "cases": [
+  {"name": "edge 1", "in": {"answered":{"at":"2026-01-15T12:00:01Z","declined":false},"archive":"never","ask":"never","isEmpty":{"else":true,"table":[]},"now":"2026-01-15T11:59:59Z","selected":[],"spaceID":"00000004-0000-4000-8000-000000000004","today":[]}, "out": null},
+  {"name": "edge 2", "in": {"answered":{"at":"2001-01-12T13:46:40Z","declined":false},"archive":"never","ask":"onceAWeek","isEmpty":{"else":true,"table":[]},"now":"2026-01-15T12:00:00Z","selected":[],"spaceID":"00000002-0000-4000-8000-000000000002","today":[{"id":"00000004-0000-4000-8000-000000000004","lastActive":"2027-01-12T15:00:00Z"},{"id":"00000006-0000-4000-8000-000000000006","lastActive":"2026-01-15T12:59:59Z"},{"id":"00000006-0000-4000-8000-000000000006","lastActive":"2026-01-22T12:59:59Z"}]}, "out": null},
+  {"name": "edge 3", "in": {"answered":null,"archive":"never","ask":"onceAWeek","isEmpty":{"else":false,"table":[[["00000005-0000-4000-8000-000000000005"],true]]},"now":"2026-01-15T13:00:00Z","selected":["00000002-0000-4000-8000-000000000002","00000004-0000-4000-8000-000000000004"],"spaceID":"00000008-0000-4000-8000-000000000008","today":[{"id":"00000005-0000-4000-8000-000000000005","lastActive":"2026-01-15T12:00:00Z"},{"id":"00000007-0000-4000-8000-000000000007","lastActive":"2001-01-10T13:46:40Z"},{"id":"00000005-0000-4000-8000-000000000005","lastActive":"2026-01-13T12:00:00Z"}]}, "out": null},
+  {"name": "edge 4", "in": {"answered":{"at":"2001-01-12T13:46:40Z","declined":true},"archive":"never","ask":"onceADay","isEmpty":{"else":false,"table":[]},"now":"2026-01-15T12:00:00Z","selected":[],"spaceID":"00000007-0000-4000-8000-000000000007","today":[]}, "out": null},
+  {"name": "edge 5", "in": {"answered":null,"archive":"never","ask":"never","isEmpty":{"else":false,"table":[]},"now":"2026-01-15T12:00:01Z","selected":[],"spaceID":"00000004-0000-4000-8000-000000000004","today":[{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2026-01-15T12:00:00Z"},{"id":"0000000C-0000-4000-8000-00000000000C","lastActive":"2025-01-15T12:00:00Z"},{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2026-01-13T12:00:00Z"}]}, "out": null},
+  {"name": "edge 6", "in": {"answered":{"at":"2001-01-12T13:46:40Z","declined":true},"archive":"never","ask":"onceADay","isEmpty":{"else":false,"table":[[["00000001-0000-4000-8000-000000000001"],false]]},"now":"2026-01-15T12:01:00Z","selected":[],"spaceID":"00000001-0000-4000-8000-000000000001","today":[{"id":"0000000A-0000-4000-8000-00000000000A","lastActive":"2000-12-03T13:46:40Z"}]}, "out": null},
+  {"name": "edge 7", "in": {"answered":{"at":"2001-01-13T13:46:40Z","declined":true},"archive":"never","ask":"onceAWeek","isEmpty":{"else":false,"table":[[["00000004-0000-4000-8000-000000000004"],false]]},"now":"2026-01-15T11:00:00Z","selected":["00000004-0000-4000-8000-000000000004","00000003-0000-4000-8000-000000000003"],"spaceID":"00000004-0000-4000-8000-000000000004","today":[{"id":"00000004-0000-4000-8000-000000000004","lastActive":"2026-01-15T12:00:00.500Z"},{"id":"00000009-0000-4000-8000-000000000009","lastActive":"2001-01-11T13:46:39Z"}]}, "out": null},
+  {"name": "edge 8", "in": {"answered":{"at":"2026-01-15T12:00:00Z","declined":true},"archive":"twentyFourHours","ask":"onceADay","isEmpty":{"else":true,"table":[[["00000002-0000-4000-8000-000000000002"],false],[["00000005-0000-4000-8000-000000000005"],false]]},"now":"2026-01-15T12:00:00Z","selected":[],"spaceID":"00000005-0000-4000-8000-000000000005","today":[]}, "out": null},
+  {"name": "edge 9", "in": {"answered":{"at":"2026-01-15T12:00:59Z","declined":true},"archive":"oneHundredEightyDays","ask":"onceADay","isEmpty":{"else":false,"table":[]},"now":"2026-01-22T12:00:59Z","selected":["00000004-0000-4000-8000-000000000004","00000008-0000-4000-8000-000000000008"],"spaceID":"00000002-0000-4000-8000-000000000002","today":[{"id":"00000002-0000-4000-8000-000000000002","lastActive":"2027-01-12T00:00:00Z"},{"id":"0000000A-0000-4000-8000-00000000000A","lastActive":"2025-01-15T12:00:00Z"},{"id":"00000002-0000-4000-8000-000000000002","lastActive":"2024-11-16T12:00:00Z"},{"id":"00000008-0000-4000-8000-000000000008","lastActive":"2000-12-03T13:46:40Z"}]}, "out": null},
+  {"name": "edge 10", "in": {"answered":{"at":"2026-01-15T12:00:00Z","declined":true},"archive":"never","ask":"onceADay","isEmpty":{"else":true,"table":[]},"now":"2026-01-15T12:12:00Z","selected":[],"spaceID":"00000005-0000-4000-8000-000000000005","today":[]}, "out": null},
+  {"name": "edge 11", "in": {"answered":{"at":"1970-01-01T00:00:00Z","declined":false},"archive":"never","ask":"never","isEmpty":{"else":true,"table":[[["00000008-0000-4000-8000-000000000008"],true]]},"now":"2026-01-15T11:59:59Z","selected":["00000007-0000-4000-8000-000000000007"],"spaceID":"00000008-0000-4000-8000-000000000008","today":[]}, "out": null}
+]},
+{"id": "OldTabsCard.iconsShown(of:width:step:gap:moreWidth:)", "takes": [["count", "Int"], ["width", "Double"], ["step", "Double"], ["gap", "Double"], ["moreWidth", "Double"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"count":24,"gap":5,"moreWidth":25,"step":21,"width":20}, "out": 0},
+  {"name": "from the tests 2", "in": {"count":10,"gap":5,"moreWidth":25,"step":21,"width":254}, "out": 10},
+  {"name": "edge 1", "in": {"count":20,"gap":4,"moreWidth":10.01,"step":9,"width":4.563}, "out": 0},
+  {"name": "edge 2", "in": {"count":400,"gap":200.01,"moreWidth":0.2,"step":129.093,"width":200}, "out": 1},
+  {"name": "edge 3", "in": {"count":-2,"gap":99,"moreWidth":21,"step":10.5,"width":120}, "out": 0},
+  {"name": "from the tests 3", "in": {"count":12,"gap":5,"moreWidth":25,"step":21,"width":247}, "out": 12}
+]},
+{"id": "OldTabsCard.idle", "takes": [], "gives": "AutoArchiveThreshold", "cases": [
+  {"name": "value", "out": "twentyFourHours"}
+]},
+{"id": "OldTabsCard.minimumTabs", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "OldTabsCard.plainButtonFill(dark:hovering:)", "takes": [["dark", "Bool"], ["hovering", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"dark":false,"hovering":false}, "out": 0.08},
+  {"name": "edge 2", "in": {"dark":true,"hovering":true}, "out": 0.19},
+  {"name": "edge 3", "in": {"dark":false,"hovering":true}, "out": 0.13},
+  {"name": "edge 4", "in": {"dark":true,"hovering":false}, "out": 0.13}
+]},
+{"id": "OldTabsCard.stacks(needs:width:gap:even:)", "takes": [["needs", "[Double]"], ["width", "Double"], ["gap", "Double"], ["even", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"even":false,"gap":8,"needs":[],"width":20}, "out": false},
+  {"name": "from the tests 2", "in": {"even":false,"gap":8,"needs":[60],"width":20}, "out": false},
+  {"name": "from the tests 3", "in": {"even":true,"gap":6,"needs":[60,60],"width":126}, "out": false},
+  {"name": "from the tests 4", "in": {"even":false,"gap":8,"needs":[60,101],"width":148}, "out": true},
+  {"name": "edge 1", "in": {"even":true,"gap":399.5,"needs":[799],"width":15}, "out": false},
+  {"name": "edge 2", "in": {"even":true,"gap":8.99,"needs":[9,6.569,5],"width":9}, "out": true},
+  {"name": "edge 3", "in": {"even":true,"gap":234.949,"needs":[107],"width":63.659}, "out": false},
+  {"name": "edge 4", "in": {"even":false,"gap":-107,"needs":[64.01,-107,24],"width":-107}, "out": false},
+  {"name": "edge 5", "in": {"even":true,"gap":291,"needs":[59,58,58,65,65,58],"width":129}, "out": true},
+  {"name": "from the tests 5", "in": {"even":false,"gap":8,"needs":[60,101],"width":169}, "out": false}
+]}
+]}

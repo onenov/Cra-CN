@@ -1,0 +1,21 @@
+{"format": 1, "source": "ExtensionIncognito.swift", "functions": [
+{"id": "ExtensionIncognito.allowedIDs(settings:)", "takes": [["settings", "[String: Any]"]], "gives": "Set<String>", "cases": [
+  {"name": "edge 1", "in": {"settings":{"file:///Users/me/a.pdfbroken":1,"protonpass":"not a dictionary/||ads.example.com^"}}, "out": []},
+  {"name": "edge 2", "in": {"settings":{"incognito":{"broken":400,"incognito":102,"numeric":"numeric","state":3}}}, "out": ["incognito"]},
+  {"name": "edge 3", "in": {"settings":{"1":"0","a,b;c":"incognito","incognito":"http://localhost:3000state"}}, "out": []},
+  {"name": "edge 4", "in": {"settings":{"numericincognito":true}}, "out": []},
+  {"name": "edge 5", "in": {"settings":{"numeric":{"state":-1,"title":"state-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","url":false}}}, "out": []},
+  {"name": "edge 6", "in": {"settings":{"  spaced  out ":[-1,-1],"bro":false,"incognito":1}}, "out": []},
+  {"name": "edge 7", "in": {"settings":{"[1,2]":["[1,2]",[null]],"incognito":"  spaced  out ","ubloc":"-1"}}, "out": []},
+  {"name": "edge 8", "in": {"settings":{"Numeric":1.01,"numeric":"incognito","sta":{"broken":0,"id":{},"incognito":{"broken":false,"numeric":"state","state":" Numeric "},"numeric":"incognito"}}}, "out": []},
+  {"name": "edge 9", "in": {"settings":{"incognito":[true,"incognito",{"broken":["broken","https://github.com/crabrowser/cra/issues/620-incognito","incognito"],"incognito":0,"state":"incognito"}],"numericincognito":[{"id":["incognito","broken","a,b;c"],"incognito":"state","type":1},"state","incognito"]}}, "out": []},
+  {"name": "from the tests 1", "in": {"settings":{}}, "out": []},
+  {"name": "from the tests 2", "in": {"settings":{"broken":"not a dictionary","darkreader":{"incognito":false,"state":1},"numeric":{"incognito":1,"state":1},"protonpass":{"state":1},"ublock":{"incognito":true,"state":1}}}, "out": ["numeric","ublock"]}
+]},
+{"id": "ExtensionIncognito.lists(allowedInIncognito:incognito:)", "takes": [["allowedInIncognito", "Bool"], ["incognito", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"allowedInIncognito":false,"incognito":false}, "out": true},
+  {"name": "edge 2", "in": {"allowedInIncognito":false,"incognito":true}, "out": false},
+  {"name": "edge 3", "in": {"allowedInIncognito":true,"incognito":false}, "out": true},
+  {"name": "edge 4", "in": {"allowedInIncognito":true,"incognito":true}, "out": true}
+]}
+]}

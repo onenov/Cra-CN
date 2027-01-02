@@ -41,6 +41,8 @@ public struct HomeSpaceSites: Codable, Equatable, Sendable {
     /// Add Website…: the site goes last among those added, once by host; nothing when the row is full.
     public mutating func add(_ site: FrequentSites.Site) {
         guard canAdd(site) else { return }
+        // A removed tile can still have a place in the last drag order (#3283).
+        order.removeAll { $0 == site.host }
         pinned = pinned.filter { $0.host != site.host } + [site]
     }
 

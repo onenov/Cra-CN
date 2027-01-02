@@ -1,0 +1,12 @@
+{"format": 1, "source": "PeekDownload.swift", "functions": [
+{"id": "PeekDownload.closesPeek(isPeek:closing:pageCommitted:)", "takes": [["isPeek", "Bool"], ["closing", "Bool"], ["pageCommitted", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"closing":false,"isPeek":false,"pageCommitted":false}, "out": false},
+  {"name": "edge 2", "in": {"closing":false,"isPeek":true,"pageCommitted":false}, "out": true},
+  {"name": "edge 3", "in": {"closing":false,"isPeek":false,"pageCommitted":true}, "out": false},
+  {"name": "edge 4", "in": {"closing":true,"isPeek":false,"pageCommitted":false}, "out": false},
+  {"name": "edge 5", "in": {"closing":true,"isPeek":false,"pageCommitted":true}, "out": false},
+  {"name": "edge 6", "in": {"closing":false,"isPeek":true,"pageCommitted":true}, "out": false},
+  {"name": "edge 7", "in": {"closing":true,"isPeek":true,"pageCommitted":false}, "out": false},
+  {"name": "edge 8", "in": {"closing":true,"isPeek":true,"pageCommitted":true}, "out": false}
+]}
+]}

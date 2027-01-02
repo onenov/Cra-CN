@@ -1,0 +1,46 @@
+{"format": 1, "source": "MCPIsolatedWorldCache.swift", "functions": [
+{"id": "MCPIsolatedWorldCache.contextID(frameID:loaderID:)", "takes": [["self", "MCPIsolatedWorldCache"], ["frameID", "String"], ["loaderID", "String"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"frameID":"about:blankF1","loaderID":"F1F1","self":{"current":{"contextID":10,"frameID":"L1","loaderID":"F"}}}, "out": null},
+  {"name": "edge 2", "in": {"frameID":" Execution context was destroyed ","loaderID":"github.com/a/b","self":{"current":null}}, "out": null},
+  {"name": "edge 3", "in": {"frameID":"F1","loaderID":"L1","self":{"current":{"contextID":6,"frameID":"F1","loaderID":"L1"}}}, "out": 6},
+  {"name": "edge 4", "in": {"frameID":"Execution context was destroyed","loaderID":"192.168.0.1","self":{"current":{"contextID":128,"frameID":"Execution context was destroyed","loaderID":"192.168.0.1"}}}, "out": 128},
+  {"name": "edge 5", "in": {"frameID":"F1","loaderID":"L1","self":{"current":{"contextID":2,"frameID":"F1","loaderID":"L1"}}}, "out": 2}
+]},
+{"id": "MCPIsolatedWorldCache.didClearExecutionContexts()", "takes": [["self", "MCPIsolatedWorldCache"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"current":{"contextID":201,"frameID":"L2","loaderID":"example.com"}}}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "edge 2", "in": {"self":{"current":null}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPIsolatedWorldCache.didDestroyExecutionContext(_:)", "takes": [["self", "MCPIsolatedWorldCache"], ["contextID", "Int"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"contextID":11,"self":{"current":{"contextID":120,"frameID":"Execution context was destroyed","loaderID":" Execution context was destroyed "}}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"contextID":2,"self":{"current":{"contextID":2,"frameID":"<b cl","loaderID":"<b cl"}}}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "edge 3", "in": {"contextID":5,"self":{"current":null}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPIsolatedWorldCache.didNavigateFrame(isMainFrame:)", "takes": [["self", "MCPIsolatedWorldCache"], ["isMainFrame", "Bool"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"isMainFrame":true,"self":{"current":{"contextID":-200,"frameID":"L1","loaderID":"file:///Users/me/a.pdfL1"}}}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "edge 2", "in": {"isMainFrame":false,"self":{"current":{"contextID":200,"frameID":"Cannot find context","loaderID":"F1"}}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"isMainFrame":false,"self":{"current":null}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPIsolatedWorldCache.invalidate()", "takes": [["self", "MCPIsolatedWorldCache"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"current":{"contextID":400,"frameID":"sub.example.co.uk","loaderID":"Execution context was destroyedL1"}}}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "edge 2", "in": {"self":{"current":null}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPIsolatedWorldCache.invalidateIfStaleContextError(_:)", "takes": [["self", "MCPIsolatedWorldCache"], ["message", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"message":" L1 ","self":{"current":{"contextID":3600,"frameID":"a","loaderID":"F1"}}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"message":"Cannot find contextF1","self":{"current":{"contextID":6,"frameID":"key=value","loaderID":"L1"}}}, "out": {"result":true,"self":{"changed":{"current":null}}}},
+  {"name": "edge 3", "in": {"message":"Execution context was destroyed","self":{"current":null}}, "out": {"result":true,"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"message":"Execution context was destroyed.","self":{"current":{"contextID":6,"frameID":"F1","loaderID":"L1"}}}, "out": {"result":true,"self":{"changed":{"current":null}}}}
+]},
+{"id": "MCPIsolatedWorldCache.isNetworkQuiet(hasEventsAfterBaseline:quietMilliseconds:)", "takes": [["hasEventsAfterBaseline", "Bool"], ["quietMilliseconds", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"hasEventsAfterBaseline":false,"quietMilliseconds":-7}, "out": true},
+  {"name": "edge 2", "in": {"hasEventsAfterBaseline":true,"quietMilliseconds":25}, "out": false},
+  {"name": "from the tests 1", "in": {"hasEventsAfterBaseline":true,"quietMilliseconds":121}, "out": true}
+]},
+{"id": "MCPIsolatedWorldCache.store(frameID:loaderID:contextID:)", "takes": [["self", "MCPIsolatedWorldCache"], ["frameID", "String"], ["loaderID", "String"], ["contextID", "Int"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"contextID":11,"frameID":"chrome://settings","loaderID":"Execution context was destroyed","self":{"current":{"contextID":11,"frameID":"http://localhost:3000","loaderID":"Cannot find contex"}}}, "out": {"self":{"changed":{"current":{"contextID":11,"frameID":"chrome://settings","loaderID":"Execution context was destroyed"}}}}},
+  {"name": "edge 2", "in": {"contextID":10012,"frameID":"L","loaderID":"","self":{"current":null}}, "out": {"self":{"changed":{"current":{"contextID":10012,"frameID":"L","loaderID":""}}}}},
+  {"name": "edge 3", "in": {"contextID":99,"frameID":"Cannot find context with specified id","loaderID":"Cannot find contextL1","self":{"current":{"contextID":60,"frameID":"F1","loaderID":"F1"}}}, "out": {"self":{"changed":{"current":{"contextID":99,"frameID":"Cannot find context with specified id","loaderID":"Cannot find contextL1"}}}}},
+  {"name": "edge 4", "in": {"contextID":119,"frameID":"F1","loaderID":"Execution context was destroyedF1","self":{"current":{"contextID":16,"frameID":"Execution context was destroyed","loaderID":"F1   spaced  out "}}}, "out": {"self":{"changed":{"current":{"contextID":119,"frameID":"F1","loaderID":"Execution context was destroyedF1"}}}}},
+  {"name": "edge 5", "in": {"contextID":-1,"frameID":"L1F1","loaderID":"a/b/c.txt","self":{"current":null}}, "out": {"self":{"changed":{"current":{"contextID":-1,"frameID":"L1F1","loaderID":"a/b/c.txt"}}}}},
+  {"name": "edge 6", "in": {"contextID":1,"frameID":"Execution context was destroyed.","loaderID":"F1","self":{"current":{"contextID":1,"frameID":"0","loaderID":"0"}}}, "out": {"self":{"changed":{"current":{"contextID":1,"frameID":"Execution context was destroyed.","loaderID":"F1"}}}}}
+]}
+]}

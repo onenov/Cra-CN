@@ -1,0 +1,12 @@
+{"format": 1, "source": "SpaceSettleFavorites.swift", "functions": [
+{"id": "SpaceSettleFavorites.held(from:to:lists:)", "takes": [["shown", "Double"], ["landing", "Int"], ["lists", "[String?]"]], "gives": "ClosedRange<Int>?", "cases": [
+  {"name": "edge 1", "in": {"landing":49,"lists":[],"shown":800}, "out": null},
+  {"name": "edge 2", "in": {"landing":1,"lists":["  spaced  out a",null],"shown":1}, "out": null},
+  {"name": "edge 3", "in": {"landing":800,"lists":["#ff8800a",null,"a"],"shown":1}, "out": null},
+  {"name": "edge 4", "in": {"landing":2,"lists":["cmd+shift+t","https://github.com/crabrowser/cra/issues/1488a","https://github.com/crabrowser/cra/issues/1488a"," ",null,null],"shown":1.7}, "out": [1,2]},
+  {"name": "edge 5", "in": {"landing":250,"lists":[" no move "],"shown":0.01}, "out": null},
+  {"name": "edge 6", "in": {"landing":1,"lists":[null,"[1,2]","[1,2]",null],"shown":3}, "out": null},
+  {"name": "edge 7", "in": {"landing":1,"lists":[null,"[1,2]","[1,2]",null],"shown":0.4}, "out": null},
+  {"name": "edge 8", "in": {"landing":0,"lists":[null,null,"a.b",null,"a",null],"shown":1}, "out": null}
+]}
+]}

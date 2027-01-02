@@ -400,7 +400,7 @@ private struct PinCard: View {
         }
         .contentShape(shape)
         .onHover { hover = $0 }
-        .onTapGesture { withAnimation(.easeOut(duration: 0.12)) { toggle() } }
+        .onTapGesture { withMotion(.easeOut(duration: 0.12)) { toggle() } }
     }
 }
 
@@ -463,7 +463,7 @@ private struct LayoutTile: View {
                 .foregroundStyle(c.dark ? Color.white.opacity(0.6) : Color.black.opacity(0.53))
         }
         .contentShape(Rectangle())
-        .onTapGesture { withAnimation(.easeOut(duration: 0.15)) { model.classicLayout = toolbar } }
+        .onTapGesture { withMotion(.easeOut(duration: 0.15)) { model.classicLayout = toolbar } }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(L10n.tr("\(placement.title): the address bar \(L10n.lowercased(placement.detail))"))
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
@@ -535,7 +535,7 @@ private struct ThemeSwatch: View {
             .overlay(Circle().strokeBorder(c.ink.opacity(on ? 0.95 : 0), lineWidth: 2).padding(-3))
             .overlay(on ? Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundStyle(.white).shadow(radius: 1) : nil)
             .contentShape(Circle())
-            .onTapGesture { withAnimation(.easeOut(duration: 0.12)) { tap() } }
+            .onTapGesture { withMotion(.easeOut(duration: 0.12)) { tap() } }
     }
 }
 
@@ -564,6 +564,6 @@ struct OutroStep: View {
                 .padding(.top, 8)
         }
         .frame(width: ImportWindowController.size.width, height: ImportWindowController.size.height)
-        .onAppear { withAnimation(.spring(response: 0.6, dampingFraction: 0.7).delay(0.15)) { shown = true } }
+        .onAppear { withMotion(.spring(response: 0.6, dampingFraction: 0.7).delay(0.15)) { shown = true } }
     }
 }

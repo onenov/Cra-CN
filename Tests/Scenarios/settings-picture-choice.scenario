@@ -1,0 +1,14 @@
+# A tap on one of General's pictures picks it, and the ring goes there in 0.15 s (Tests/Motions). SwiftUI takes taps only
+# in the app in front, so the scenario runs what the tap runs.
+env CRA_TEST_REDUCE=off
+budget rss=700 stalls50=40
+# The bar that asks to make Cra the default browser would take the tip's place on a Mac where it isn't, so it is put away.
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "homePage": {"defaultBrowserSnoozedUntil": "2099-01-01T00:00:00Z"}}
+cra://open?url=${PAGE}
+wait 1
+cra://debug?settingsPane=general
+until-log cra://debug?settingsPick=New%20tab%20opens%20▸%20Home%20Page settings pick New tab opens ▸ Home Page: picked$
+wait 0.5
+cra://action/newTab
+until-log cra://debug?homePage=picked home page picked: shown=1
+reject-log fault:

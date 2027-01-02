@@ -5,10 +5,10 @@ import Foundation
 /// binary on 9 Nov 2026): Open %@, Copy %@, Show in Finder, a separator, Cancel Download, a
 /// separator, Hide from Arc, Move to Trash. %@ is the file's kind (`Kind`), or else its extension
 /// as it is ("Open txt"). Pause Download and Resume Download are Cra's: Arc has a paused row
-/// ("Paused") but no item that pauses one.
+/// ("Paused") but no item that pauses one. Copy Download Link is Cra's too, as Safari's Copy Address (#3133).
 public enum DownloadMenu {
     public enum Action: Equatable, Sendable {
-        case open, copy, showInFinder, pause, resume, cancel, keep, discard, hide, moveToTrash
+        case open, copy, copyLink, showInFinder, pause, resume, cancel, keep, discard, hide, moveToTrash
     }
 
     /// The kinds Arc names a file by (ARCFoundationBase's URL+DownloadDestination), tested in
@@ -34,7 +34,10 @@ public enum DownloadMenu {
 
     /// The menu's groups, a separator between two. A finished file can be opened, copied, shown,
     /// hidden from the list or trashed; a running or paused one shown (once its file exists),
-    /// paused or resumed and cancelled; a held one kept or discarded (#3051); a failed or cancelled one only hidden.
+    /// cancelled and, where supported, paused or resumed. A held one can be kept or discarded (#3051),
+    /// a failed or cancelled one hidden.
+    /// One without its file yet has its address to copy, for a download manager, when that is a web address: a blob: or
+    /// data: one opens nowhere else (#3133).
     public static func sections(for row: DownloadList.Listed, fileExists: (String) -> Bool) -> [[Action]] {
         switch row {
         case .finished(let e):
@@ -43,9 +46,11 @@ public enum DownloadMenu {
         case .live(let l):
             // Never Show in Finder: a file at its path is another one, its own still has a temporary name.
             if case .held(let hold) = l.row { return [hold.menuAnswers.map(\.menuAction)] }
-            guard l.running else { return [[.hide]] }
-            let show: [[Action]] = !l.path.isEmpty && fileExists(l.path) ? [[.showInFinder]] : []
-            return show + [[l.paused ? .resume : .pause, .cancel]]
+            let link: [Action] = CopyURL.webAddress(l.url) == nil ? [] : [.copyLink]
+            // WebKit can't pause, and a file at the chosen path isn't its own until it finishes (#3137).
+            if l.isWebKit && l.running { return [link, [.cancel]].filter { !$0.isEmpty } }
+            let show: [Action] = l.running && !l.path.isEmpty && fileExists(l.path) ? [.showInFinder] : []
+            return [link + show, l.running ? [l.paused ? .resume : .pause, .cancel] : [.hide]].filter { !$0.isEmpty }
         }
     }
 
@@ -54,6 +59,7 @@ public enum DownloadMenu {
         switch action {
         case .open: return L10n.tr("Open \(noun)")
         case .copy: return L10n.tr("Copy \(noun)")
+        case .copyLink: return L10n.tr("Copy Download Link")
         case .showInFinder: return L10n.tr("Show in Finder")
         case .pause: return L10n.tr("Pause Download")
         case .resume: return L10n.tr("Resume Download")

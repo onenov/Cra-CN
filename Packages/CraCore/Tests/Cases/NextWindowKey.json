@@ -1,0 +1,24 @@
+{"format": 1, "source": "NextWindowKey.swift", "functions": [
+{"id": "NextWindowKey.matches(keyCode:modifiers:stored:)", "takes": [["keyCode", "UInt16"], ["modifiers", "UInt"], ["stored", "[String: Any]?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"keyCode":0,"modifiers":0,"stored":{"27":{"enabled":{},"type":47}}}, "out": false},
+  {"name": "edge 2", "in": {"keyCode":43,"modifiers":43,"stored":{"https://github.com/crabrowser/cra/issues/2530":3601,"value":{"27":"https://www.example.com/path/page.html?q=1&b=two#part"},"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx":[2,{"27":true,"enabled":null,"parameters":"æøå É 日本語","value":20},true]}}, "out": false},
+  {"name": "edge 3", "in": {"keyCode":65534,"modifiers":0,"stored":{"2":true,"27":-1}}, "out": false},
+  {"name": "edge 4", "in": {"keyCode":47,"modifiers":47,"stored":{"a\nb\tc":{},"enabled":[true,{},true],"parameters":{"url":[]}}}, "out": false},
+  {"name": "edge 5", "in": {"keyCode":2,"modifiers":60,"stored":{"enabled27":"true"}}, "out": false},
+  {"name": "edge 6", "in": {"keyCode":50,"modifiers":10,"stored":{"cmd+shift+t":"parameters.enabled","enabled":true,"parameters.enabled":"enabled"}}, "out": false},
+  {"name": "edge 7", "in": {"keyCode":10,"modifiers":21,"stored":{"27":{"27":21,"enabled":127,"value":{"enabled":[],"title":"gith","value":{"27":"enabled","enabled":"gith","parameters":"parameters"}}}}}, "out": false},
+  {"name": "edge 8", "in": {"keyCode":61,"modifiers":47,"stored":null}, "out": false},
+  {"name": "edge 9", "in": {"keyCode":48,"modifiers":0,"stored":{"parameters":[{"27":{"27":"2727"}},101]}}, "out": false},
+  {"name": "edge 10", "in": {"keyCode":8,"modifiers":799,"stored":{"27":{},"enabled":"ENABLED","value":500}}, "out": false},
+  {"name": "edge 11", "in": {"keyCode":97,"modifiers":97,"stored":{"<b class=\"x\">&amp;</b>":0.323333,"parameters":"27"}}, "out": false},
+  {"name": "edge 12", "in": {"keyCode":52,"modifiers":48,"stored":{"CMD+SHIFT+T":399,"Enabled":"Enable","cmd+shift+t":[{"27":"cmd+shift+t"}]}}, "out": false},
+  {"name": "from the tests 1", "in": {"keyCode":50,"modifiers":0,"stored":{}}, "out": false},
+  {"name": "from the tests 2", "in": {"keyCode":50,"modifiers":0,"stored":null}, "out": false},
+  {"name": "from the tests 3", "in": {"keyCode":50,"modifiers":1048576,"stored":{}}, "out": true},
+  {"name": "from the tests 4", "in": {"keyCode":50,"modifiers":1048576,"stored":null}, "out": true},
+  {"name": "from the tests 5", "in": {"keyCode":50,"modifiers":0,"stored":{"27":{"enabled":true}}}, "out": false},
+  {"name": "from the tests 6", "in": {"keyCode":50,"modifiers":1048576,"stored":{"27":{"enabled":true}}}, "out": true},
+  {"name": "from the tests 7", "in": {"keyCode":50,"modifiers":1048576,"stored":{"27":{"enabled":true,"value":{"parameters":[1]}}}}, "out": false},
+  {"name": "from the tests 8", "in": {"keyCode":43,"modifiers":1048576,"stored":{"27":{"enabled":true,"value":{"parameters":[60,50,1048576],"type":"standard"}}}}, "out": false}
+]}
+]}

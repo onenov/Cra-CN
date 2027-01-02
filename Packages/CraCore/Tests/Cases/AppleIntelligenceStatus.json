@@ -1,0 +1,22 @@
+{"format": 1, "source": "AppleIntelligenceStatus.swift", "functions": [
+{"id": "AppleIntelligenceStatus.canOpenSettings", "takes": [["self", "AppleIntelligenceStatus"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"available"}, "out": false},
+  {"name": "edge 2", "in": {"self":"off"}, "out": true},
+  {"name": "edge 3", "in": {"self":"preparing"}, "out": true},
+  {"name": "edge 4", "in": {"self":"unavailable"}, "out": true},
+  {"name": "edge 5", "in": {"self":"needsNewerMacOS"}, "out": false},
+  {"name": "edge 6", "in": {"self":"notOfferedToApps"}, "out": false},
+  {"name": "edge 7", "in": {"self":"needsAppleSilicon"}, "out": false},
+  {"name": "edge 8", "in": {"self":"needsAppleSiliconCopy"}, "out": false}
+]},
+{"id": "AppleIntelligenceStatus.explanation", "takes": [["self", "AppleIntelligenceStatus"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"available"}, "out": "Runs on Apple Intelligence on this Mac. Nothing leaves it."},
+  {"name": "edge 2", "in": {"self":"off"}, "out": "Apple Intelligence is off on this Mac."},
+  {"name": "edge 3", "in": {"self":"preparing"}, "out": "Apple Intelligence is still downloading."},
+  {"name": "edge 4", "in": {"self":"unavailable"}, "out": "Apple Intelligence isn’t available right now."},
+  {"name": "edge 5", "in": {"self":"needsNewerMacOS"}, "out": "Apple Intelligence needs macOS 26 or later."},
+  {"name": "edge 6", "in": {"self":"notOfferedToApps"}, "out": "Apple doesn’t offer its model to apps on this Mac yet."},
+  {"name": "edge 7", "in": {"self":"needsAppleSilicon"}, "out": "Apple Intelligence needs a Mac with Apple silicon."},
+  {"name": "edge 8", "in": {"self":"needsAppleSiliconCopy"}, "out": "This Intel copy of Cra can’t use it. Get Cra for Apple silicon."}
+]}
+]}

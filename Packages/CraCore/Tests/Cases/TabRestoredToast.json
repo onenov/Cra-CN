@@ -1,0 +1,10 @@
+{"format": 1, "source": "TabRestoredToast.swift", "functions": [
+{"id": "TabRestoredToast.text(spaceTitle:)", "takes": [["spaceTitle", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"spaceTitle":""}, "out": "Tab restored to Space. Click to view."},
+  {"name": "from the tests 2", "in": {"spaceTitle":"Work"}, "out": "Tab restored to Work. Click to view."},
+  {"name": "from the tests 3", "in": {"spaceTitle":"new name"}, "out": "Tab restored to new name. Click to view."},
+  {"name": "edge 1", "in": {"spaceTitle":"0"}, "out": "Tab restored to 0. Click to view."},
+  {"name": "edge 2", "in": {"spaceTitle":"Tab restored to Work. Click to view."}, "out": "Tab restored to Tab restored to Work. Click to view.. Click to view."},
+  {"name": "edge 3", "in": {"spaceTitle":"👩‍👩‍👧🇩🇰"}, "out": "Tab restored to 👩‍👩‍👧🇩🇰. Click to view."}
+]}
+]}

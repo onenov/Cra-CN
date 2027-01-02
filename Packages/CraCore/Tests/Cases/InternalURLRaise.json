@@ -1,0 +1,12 @@
+{"format": 1, "source": "InternalURLRaise.swift", "functions": [
+{"id": "InternalURLRaise.raises(host:little:background:littleWindowIsKey:)", "takes": [["host", "String?"], ["little", "Bool"], ["background", "Bool"], ["littleWindowIsKey", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"background":true,"host":null,"little":true,"littleWindowIsKey":true}, "out": true},
+  {"name": "edge 2", "in": {"background":true,"host":"a,b;c","little":false,"littleWindowIsKey":true}, "out": true},
+  {"name": "edge 3", "in": {"background":false,"host":"open","little":true,"littleWindowIsKey":true}, "out": false},
+  {"name": "edge 4", "in": {"background":true,"host":"action","little":false,"littleWindowIsKey":true}, "out": false},
+  {"name": "edge 5", "in": {"background":false,"host":"open","little":false,"littleWindowIsKey":false}, "out": true},
+  {"name": "edge 6", "in": {"background":false,"host":"debug","little":false,"littleWindowIsKey":false}, "out": false},
+  {"name": "from the tests 1", "in": {"background":true,"host":"open","little":false,"littleWindowIsKey":true}, "out": false},
+  {"name": "from the tests 2", "in": {"background":false,"host":"action","little":false,"littleWindowIsKey":false}, "out": true}
+]}
+]}

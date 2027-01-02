@@ -1,0 +1,40 @@
+{"format": 1, "source": "AppearanceGlyphMotion.swift", "functions": [
+{"id": "AppearanceGlyphMotion.firstStart", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.08}
+]},
+{"id": "AppearanceGlyphMotion.grow", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.4}
+]},
+{"id": "AppearanceGlyphMotion.hold", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.05}
+]},
+{"id": "AppearanceGlyphMotion.mirrored(_:)", "takes": [["appearance", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"appearance":"https://github.com/crabrowser/cra/issues/1220"}, "out": false},
+  {"name": "edge 2", "in": {"appearance":"auto"}, "out": true}
+]},
+{"id": "AppearanceGlyphMotion.overshoot", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.2}
+]},
+{"id": "AppearanceGlyphMotion.period", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.5}
+]},
+{"id": "AppearanceGlyphMotion.shrink", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]},
+{"id": "AppearanceGlyphMotion.stars(_:)", "takes": [["appearance", "String"]], "gives": "[AppearanceGlyphMotion.Star]", "cases": [
+  {"name": "edge 1", "in": {"appearance":"https://github.com/crabrowser/cra/issues/1220"}, "out": []},
+  {"name": "edge 2", "in": {"appearance":"auto"}, "out": [{"centreX":0.434,"centreY":0.639,"halfHeight":0.308,"halfWidth":0.372,"smallest":0.55,"start":0},{"centreX":0.756,"centreY":0.366,"halfHeight":0.154,"halfWidth":0.182,"smallest":0.45,"start":0.16},{"centreX":0.531,"centreY":0.152,"halfHeight":0.096,"halfWidth":0.116,"smallest":0.45,"start":0.33}]},
+  {"name": "edge 3", "in": {"appearance":"dark"}, "out": [{"centreX":0.83,"centreY":0.385,"halfHeight":0.161,"halfWidth":0.17,"smallest":0.2,"start":0},{"centreX":0.622,"centreY":0.161,"halfHeight":0.102,"halfWidth":0.108,"smallest":0.05,"start":0.15}]}
+]},
+{"id": "AppearanceGlyphMotion.sunAngle(at:)", "takes": [["t", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"t":7}, "out": 315},
+  {"name": "edge 2", "in": {"t":1.5}, "out": 67.5},
+  {"name": "edge 3", "in": {"t":1440}, "out": 0},
+  {"name": "edge 4", "in": {"t":4}, "out": 180},
+  {"name": "edge 5", "in": {"t":112.5}, "out": 22.5},
+  {"name": "edge 6", "in": {"t":1}, "out": 45}
+]},
+{"id": "AppearanceGlyphMotion.sunDegreesPerSecond", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 45}
+]}
+]}

@@ -1,0 +1,32 @@
+{"format": 1, "source": "ShownColours.swift", "functions": [
+{"id": "ShownColours.add(_:)", "takes": [["self", "ShownColours"], ["colour", "String"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"colour":"000000","self":{"runs":[]}}, "out": {"self":{"changed":{"runs":[{"colour":"000000","count":1}]}}}},
+  {"name": "edge 1", "in": {"colour":"000000","self":{"awaiting":"000000.about:blank"}}, "out": {"self":{"changed":{"runs":[{"colour":"000000","count":1}]}}}},
+  {"name": "edge 2", "in": {"colour":"000000","self":{"awaiting":"000000"}}, "out": {"self":{"changed":{"runs":[{"colour":"000000","count":1}]}}}},
+  {"name": "edge 3", "in": {"colour":"x","self":{"awaiting":"a,b;c0D1117"}}, "out": {"self":{"changed":{"runs":[{"colour":"x","count":1}]}}}},
+  {"name": "from the tests 2", "in": {"colour":"0D1117","self":{"runs":[]}}, "out": {"self":{"changed":{"runs":[{"colour":"0D1117","count":1}]}}}},
+  {"name": "from the tests 3", "in": {"colour":"FFFFFF","self":{"runs":[{"colour":"000000","count":3}]}}, "out": {"self":{"changed":{"runs":[{"colour":"FFFFFF","count":1}]}}}}
+]},
+{"id": "ShownColours.channelDistance(_:_:)", "takes": [["a", "String"], ["b", "String"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"a":"000000","b":"000000"}, "out": 0},
+  {"name": "edge 1", "in": {"a":"3.5","b":" - "}, "out": 255},
+  {"name": "from the tests 2", "in": {"a":"000000","b":"0D1117"}, "out": 23},
+  {"name": "from the tests 3", "in": {"a":"0F1218","b":"0D1117"}, "out": 2},
+  {"name": "from the tests 4", "in": {"a":"101319","b":"0D1117"}, "out": 3},
+  {"name": "from the tests 5", "in": {"a":"171B21","b":"0D1117"}, "out": 10}
+]},
+{"id": "ShownColours.isSettled", "takes": [["self", "ShownColours"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"runs":[]}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"awaiting":"000000"}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"awaiting":"a,b;cFFFFFF"}}, "out": false}
+]},
+{"id": "ShownColours.settledFrames", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "ShownColours.text", "takes": [["self", "ShownColours"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"awaiting":null}}, "out": "none"},
+  {"name": "edge 2", "in": {"self":{"awaiting":"nonenone"}}, "out": "none"},
+  {"name": "edge 3", "in": {"self":{"awaiting":"A,B;C"}}, "out": "none"},
+  {"name": "edge 4", "in": {"self":{"runs":[{"colour":"0D1117","count":138},{"colour":"no","count":3}]}}, "out": "none"}
+]}
+]}

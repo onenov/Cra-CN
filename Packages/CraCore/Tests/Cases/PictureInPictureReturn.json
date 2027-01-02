@@ -1,0 +1,16 @@
+{"format": 1, "source": "PictureInPictureReturn.swift", "functions": [
+{"id": "PictureInPictureReturn.longest", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "PictureInPictureReturn.sidebarLevel(returning:sidebarOut:appActive:normal:)", "takes": [["returning", "Bool"], ["sidebarOut", "Bool"], ["appActive", "Bool"], ["normal", "Int"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"appActive":true,"normal":0,"returning":true,"sidebarOut":true}, "out": 20},
+  {"name": "from the tests 2", "in": {"appActive":false,"normal":0,"returning":true,"sidebarOut":true}, "out": 0},
+  {"name": "edge 1", "in": {"appActive":true,"normal":3,"returning":false,"sidebarOut":false}, "out": 3},
+  {"name": "edge 2", "in": {"appActive":false,"normal":32,"returning":true,"sidebarOut":false}, "out": 32},
+  {"name": "edge 3", "in": {"appActive":true,"normal":-1,"returning":true,"sidebarOut":false}, "out": -1},
+  {"name": "edge 4", "in": {"appActive":false,"normal":8,"returning":true,"sidebarOut":true}, "out": 8}
+]},
+{"id": "PictureInPictureReturn.systemWindowLevel", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 19}
+]}
+]}

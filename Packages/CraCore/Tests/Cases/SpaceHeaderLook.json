@@ -1,0 +1,16 @@
+{"format": 1, "source": "SpaceHeaderLook.swift", "functions": [
+{"id": "SpaceHeaderLook.showsChevron", "takes": [["self", "SpaceHeaderLook"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"collapsed":false,"hasIcon":true,"hasPinned":true,"lit":true}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"collapsed":true,"hasIcon":false,"hasPinned":true,"lit":false}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"collapsed":false,"hasIcon":false,"hasPinned":false,"lit":true}}, "out": false}
+]},
+{"id": "SpaceHeaderLook.showsFill", "takes": [["self", "SpaceHeaderLook"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"collapsed":true,"hasIcon":false,"hasPinned":true,"lit":true}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"collapsed":false,"hasIcon":false,"hasPinned":false,"lit":true}}, "out": false}
+]},
+{"id": "SpaceHeaderLook.showsIconBox", "takes": [["self", "SpaceHeaderLook"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"collapsed":false,"hasIcon":true,"hasPinned":false,"lit":true}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"collapsed":true,"hasIcon":false,"hasPinned":true,"lit":false}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"collapsed":true,"hasIcon":false,"hasPinned":false,"lit":true}}, "out": false}
+]}
+]}

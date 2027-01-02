@@ -16,6 +16,16 @@ struct WindowShadowTests {
         #expect(WindowShadow.casts(seeThrough: false, powerSaving: false))
         #expect(WindowShadow.casts(seeThrough: false, powerSaving: true))
     }
+
+    @Test func aTestNamesAMacOSByItsMajorAndMinorVersion() throws {
+        for (text, major, minor) in [("26", 26, 0), ("27", 27, 0), ("27.3", 27, 3), ("27.10", 27, 10), ("0", 0, 0)] {
+            let version = try #require(WindowShadow.macOS(from: text), "\(text)")
+            #expect(version.major == major && version.minor == minor, "\(text)")
+        }
+        for text in ["", "27.", ".3", "27.0.1", "Tahoe", "-1", "27.-1"] {
+            #expect(WindowShadow.macOS(from: text) == nil, "\(text)")
+        }
+    }
 }
 
 /// A window is opaque from what it draws, not from its theme (#1068).

@@ -1,0 +1,14 @@
+{"format": 1, "source": "LinkDropActivation.swift", "functions": [
+{"id": "LinkDropActivation.bringsCraForward(_:craIsActive:)", "takes": [["target", "LinkDropActivation.Target"], ["craIsActive", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"craIsActive":true,"target":"page"}, "out": true},
+  {"name": "from the tests 2", "in": {"craIsActive":true,"target":"split"}, "out": true},
+  {"name": "from the tests 3", "in": {"craIsActive":true,"target":"emptyWindow"}, "out": true},
+  {"name": "from the tests 4", "in": {"craIsActive":false,"target":"page"}, "out": false},
+  {"name": "from the tests 5", "in": {"craIsActive":false,"target":"split"}, "out": false},
+  {"name": "from the tests 6", "in": {"craIsActive":false,"target":"emptyWindow"}, "out": true}
+]},
+{"id": "LinkDropActivation.refusesActivationWhilePageTakesIt(craIsActive:)", "takes": [["craIsActive", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"craIsActive":true}, "out": false},
+  {"name": "from the tests 2", "in": {"craIsActive":false}, "out": true}
+]}
+]}

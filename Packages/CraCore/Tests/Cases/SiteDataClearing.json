@@ -1,0 +1,32 @@
+{"format": 1, "source": "SiteDataClearing.swift", "functions": [
+{"id": "SiteDataClearing.everything", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "all"}
+]},
+{"id": "SiteDataClearing.origin(of:)", "takes": [["address", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"address":" } ?? "}, "out": null},
+  {"name": "edge 2", "in": {"address":"HTTP://127.0.0.1:8080"}, "out": "http://127.0.0.1:8080"},
+  {"name": "edge 3", "in": {"address":"HTTPS://[2001:DB8::1]/PATH"}, "out": "https://[2001:db8::1]"},
+  {"name": "edge 4", "in": {"address":"cookieshttps://[::1]"}, "out": "cookieshttps://[::1]"},
+  {"name": "edge 5", "in": {"address":"https://App.Example.com:8443/inbox?x=1#top"}, "out": "https://app.example.com:8443"},
+  {"name": "edge 6", "in": {"address":"https://github.com/crabrowser/cra/issues/853-Network.clearBrowserCache"}, "out": "https://github.com"},
+  {"name": "from the tests 1", "in": {"address":"https://[::1]/a"}, "out": "https://[::1]"},
+  {"name": "from the tests 2", "in": {"address":"http://[::1]:8080/a"}, "out": "http://[::1]:8080"},
+  {"name": "from the tests 3", "in": {"address":"https://example.com/"}, "out": "https://example.com"},
+  {"name": "from the tests 4", "in": {"address":"https://www.example.com/"}, "out": "https://www.example.com"},
+  {"name": "from the tests 5", "in": {"address":"https://[2001:DB8::1]:8443/path"}, "out": "https://[2001:db8::1]:8443"}
+]},
+{"id": "SiteDataClearing.plan(_:address:)", "takes": [["kind", "SiteDataClearing.Kind"], ["address", "String"]], "gives": "SiteDataClearing.Plan?", "cases": [
+  {"name": "edge 1", "in": {"address":"cookiesorigin","kind":"cookies"}, "out": null},
+  {"name": "edge 2", "in": {"address":"https://github.com/crabrowser/cra/issues/853http://[::1]:8080/a","kind":"siteData"}, "out": {"call":{"method":"Storage.clearDataForOrigin","params":{"origin":"https://github.com","storageTypes":"all"}},"reload":"ignoringCache"}},
+  {"name": "edge 3", "in": {"address":"https://[2001:db8::1]","kind":"cache"}, "out": {"call":{"method":"Network.clearBrowserCache","params":{}},"reload":"normal"}},
+  {"name": "edge 4", "in": {"address":"https://[2001:DB8::1]:8443/path","kind":"siteData"}, "out": {"call":{"method":"Storage.clearDataForOrigin","params":{"origin":"https://[2001:db8::1]:8443","storageTypes":"all"}},"reload":"ignoringCache"}},
+  {"name": "edge 5", "in": {"address":"https://app.example.com:8443/","kind":"cookies"}, "out": {"call":{"method":"Storage.clearDataForOrigin","params":{"origin":"https://app.example.com:8443","storageTypes":"cookies"}},"reload":"normal"}},
+  {"name": "edge 6", "in": {"address":"storageTypes.https://[2001:db8::1]","kind":"cookies"}, "out": {"call":{"method":"Storage.clearDataForOrigin","params":{"origin":"storagetypes.https://[2001:db8::1]","storageTypes":"cookies"}},"reload":"normal"}},
+  {"name": "from the tests 1", "in": {"address":"","kind":"cache"}, "out": null},
+  {"name": "from the tests 2", "in": {"address":"","kind":"siteData"}, "out": null},
+  {"name": "from the tests 3", "in": {"address":"http://[::1]:8080/a","kind":"cache"}, "out": {"call":{"method":"Network.clearBrowserCache","params":{}},"reload":"normal"}},
+  {"name": "from the tests 4", "in": {"address":"https://example.com/","kind":"cache"}, "out": {"call":{"method":"Network.clearBrowserCache","params":{}},"reload":"normal"}},
+  {"name": "from the tests 5", "in": {"address":"http://[::1]:8080/a","kind":"cookies"}, "out": {"call":{"method":"Storage.clearDataForOrigin","params":{"origin":"http://[::1]:8080","storageTypes":"cookies"}},"reload":"normal"}},
+  {"name": "from the tests 6", "in": {"address":"https://App.Example.com:8443/inbox?x=1#top","kind":"siteData"}, "out": {"call":{"method":"Storage.clearDataForOrigin","params":{"origin":"https://app.example.com:8443","storageTypes":"all"}},"reload":"ignoringCache"}}
+]}
+]}

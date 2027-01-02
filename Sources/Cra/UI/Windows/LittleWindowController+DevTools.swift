@@ -107,14 +107,9 @@ extension LittleWindowController {
             if devToolsDocked {
                 layoutPageWindows()
             } else {
-                EmbeddedDevTools.restore(dev)
+                let wasDocked = EmbeddedDevTools.restore(dev)
                 layoutPageWindows()
-                if !dev.styleMask.contains(.titled) {
-                    DevToolsWindowChrome.undock(dev, over: window, pageURL: currentURL)
-                    dev.makeKeyAndOrderFront(nil)
-                } else if !dev.isVisible {
-                    dev.orderFront(nil)
-                }
+                EmbeddedDevTools.showUndocked(dev, wasDocked: wasDocked, over: window, pageURL: currentURL)
             }
             return
         }

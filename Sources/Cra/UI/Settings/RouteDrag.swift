@@ -122,7 +122,7 @@ final class RouteDrag {
     private func shift(_ to: Int) {
         guard let held else { return }
         self.held?.to = to
-        withAnimation(motion) {
+        withMotion(motion) {
             for (index, id) in held.ids.enumerated() where index != held.from {
                 let offset = LinkRouteList.shift(of: index, from: held.from, to: to, heights: held.pitches)
                 if place(id).offset != offset { place(id).offset = offset }
@@ -156,7 +156,7 @@ final class RouteDrag {
 
     /// Slides every row but `id` back to its own place.
     private func slideBack(except id: UUID?) {
-        withAnimation(motion) { for (other, place) in places where other != id && place.offset != 0 { place.offset = 0 } }
+        withMotion(motion) { for (other, place) in places where other != id && place.offset != 0 { place.offset = 0 } }
     }
 
     private func release() {
@@ -172,7 +172,7 @@ final class RouteDrag {
         // Once the row is drawn where it was let go: it slides from there.
         DispatchQueue.main.async {
             guard !place.isHeld else { return }
-            withAnimation(motion) { place.offset = 0 } completion: {
+            withMotion(motion) { place.offset = 0 } completion: {
                 if !place.isHeld { place.isRaised = false }
             }
         }

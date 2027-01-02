@@ -16,7 +16,7 @@ expect-log back start: selected=\S+n=one back=0 today=1$
 # ⌘-click the sidebar's ↻: a copy after the tab, in the background.
 cra://debug?clickAt=306,23&mods=1048576
 wait 2
-expect-log reload: duplicated \S+n=one in the background$
+expect-log reload: duplicated 127\.0\.0\.1 in the background$
 cra://debug?back=copied
 expect-log back copied: selected=\S+n=one back=0 today=2$
 cra://debug?todayOrder=copied

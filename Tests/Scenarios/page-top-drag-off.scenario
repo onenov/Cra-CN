@@ -1,0 +1,16 @@
+# The window dragged by the top of a page off ("pageTopWindowDrag"): no page takes the drag, so a page that has its own
+# there keeps it. page-top-drag is the same with it on.
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "pageTopWindowDrag": false}
+cra://open?url=${PAGE}?n=one
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?pageTopDrag=one
+expect-log page top drag one: 0$
+cra://action/addRightSplit
+wait 1
+cra://debug?externalURL=${PAGE}?n=two
+wait 2
+cra://debug?pageTopDrag=two
+expect-log page top drag two: 0(,0)?$
+reject-log fault:

@@ -1,0 +1,18 @@
+{"format": 1, "source": "PictureInPictureCaptionScript.swift", "functions": [
+{"id": "PictureInPictureCaptionScript.source(channel:)", "takes": [["channel", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"channel":"A/B/C.TXT"}, "out": {"characters":3532,"sha256":"dbde328afe2dfd56c1e4a5eba6240b517e7acbc8758d3c26325fed47a47caeab"}},
+  {"name": "edge 2", "in": {"channel":""}, "out": {"characters":3514,"sha256":"b4c6201a168bcfa5efae207b98321f1fc7a46e07ac0e5088e20739d9b588565f"}},
+  {"name": "edge 3", "in": {"channel":"the page never hears the channel's name"}, "out": {"characters":3592,"sha256":"c93057a1b32eb2679131a22d47c2653a99a370ccef18531816b9a563743a13e1"}},
+  {"name": "edge 4", "in": {"channel":".ytp-caption-window-container .caption-visual-line"}, "out": {"characters":3614,"sha256":"3f2489640fe3c10f615d2d2a83241be455e14f1016231baa546b50ce59a094e9"}},
+  {"name": "edge 5", "in": {"channel":".atvwebplayer"}, "out": {"characters":3540,"sha256":"17ae0c9823925de1f74e38d5262b83e8c9d715f1bd75081e044d768f6c5bc960"}},
+  {"name": "edge 6", "in": {"channel":"{\"a\":1}"}, "out": {"characters":3528,"sha256":"251a00123f7ebcfacfd75cf1c31593c2e730bfe827f1d5f25e8ccafcd7b48e69"}},
+  {"name": "edge 7", "in": {"channel":"0"}, "out": {"characters":3516,"sha256":"ad6ea3e9603865e2ef43125f5beb003363fd3fa3fc5bffdd6b4143b45847bb29"}},
+  {"name": "edge 8", "in": {"channel":"),"}, "out": {"characters":3518,"sha256":"dda33f63cda0dd37f38f614ebdb61c51ff064446c1603cd820d9e629b1d34301"}},
+  {"name": "edge 9", "in": {"channel":","}, "out": {"characters":3516,"sha256":"11f40acb54534ba40ed89dd551d81caa14d5a52a2fc21da450142d43e2ee9fc3"}},
+  {"name": "edge 10", "in": {"channel":" answers "}, "out": {"characters":3532,"sha256":"8cdbf18aa1bc7bb5d9124dfc27faad802502e74f0647facd7ed21164823053d5"}},
+  {"name": "edge 11", "in": {"channel":".ytp-caption-window-container .caption-visual-linethe page never hears the channel's name"}, "out": {"characters":3692,"sha256":"cb6c4dd3cdba10c6261846f7cb20fd737e55886e43a2a8f32254c7e29145daa2"}},
+  {"name": "edge 12", "in": {"channel":")c"}, "out": {"characters":3518,"sha256":"ccf4f9a76ed905701a726a15af717d72c345a64fbfbdf6d4113aa6e9d182f363"}},
+  {"name": "edge 13", "in": {"channel":"  "}, "out": {"characters":3518,"sha256":"ea56ae22ed3483711501652d861aa6b8459efc8e49676b0a4601de7de374b06a"}},
+  {"name": "edge 14", "in": {"channel":"the page never hears the channel's name-kept.length === "}, "out": {"characters":3626,"sha256":"7e8b6969747064245f8a6072c5cb078257f5c41a904c91da3b1fc2b941e48220"}}
+]}
+]}

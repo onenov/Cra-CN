@@ -1,0 +1,25 @@
+# promise: #2150
+# As devtools-undock-again, in a Little Window: its DevTools undocked, docked and undocked again take the keyboard the
+# second time too. Only the first undocking gave their window the keys.
+requires screen
+env CRA_TEST_BACKGROUND=0
+budget rss=900 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "defaultLinkDestination": {"littleWindow": {}}}
+cra://open?url=${PAGE}?n=main
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?externalURL=${PAGE}?n=little
+expect-log GET /page\.html\?n=little
+wait 3
+cra://debug?target=little&inspectAt=40,40
+wait 5
+cra://debug?devToolsShown=little
+expect-log little devtools little: little0 peek=0 parked=0 open=1 docked=1 shown=1
+cra://debug?target=little&devtoolsjs=import('./ui/legacy/legacy.js').then(function(m){m.DockController.DockController.instance().setDockSide('undocked')})
+until-log cra://debug?keyWindow=undocked key window undocked: CraDevToolsHostWindow active=1
+cra://debug?target=little&devtoolsjs=import('./ui/legacy/legacy.js').then(function(m){m.DockController.DockController.instance().setDockSide('right')})
+until-log cra://debug?devToolsShown=docked little devtools docked: little0 peek=0 parked=0 open=1 docked=1 shown=1
+cra://debug?target=little&devtoolsjs=import('./ui/legacy/legacy.js').then(function(m){m.DockController.DockController.instance().setDockSide('undocked')})
+until-log cra://debug?devToolsShown=again little devtools again: little0 peek=0 parked=0 open=1 docked=0 shown=1
+cra://debug?keyWindow=again
+expect-log key window again: CraDevToolsHostWindow active=1

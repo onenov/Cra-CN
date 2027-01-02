@@ -1,0 +1,119 @@
+{"format": 1, "source": "LinkPreview.swift", "functions": [
+{"id": "LinkPreview.Text.string", "takes": [["self", "LinkPreview.Text"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"emphasis":"https://fast.com","lead":"Open ","trail":" in a new tab"}}, "out": "Open https://fast.com in a new tab"},
+  {"name": "edge 2", "in": {"self":{"emphasis":"https://fast.com","lead":"://","trail":" in Split View"}}, "out": "://https://fast.com in Split View"},
+  {"name": "edge 3", "in": {"self":{"emphasis":"https://fast.com","lead":"Open ","trail":" in a Little Window"}}, "out": "Open https://fast.com in a Little Window"},
+  {"name": "edge 4", "in": {"self":{"emphasis":"https://fast.com","lead":"","trail":" in a new tab"}}, "out": "https://fast.com in a new tab"},
+  {"name": "edge 5", "in": {"self":{"emphasis":"https://fast.com/?q=1","lead":"Open ","trail":" in a new tab"}}, "out": "Open https://fast.com/?q=1 in a new tab"},
+  {"name": "edge 6", "in": {"self":{"emphasis":"https://fast.com/?q=1","lead":"","trail":" in a new tab"}}, "out": "https://fast.com/?q=1 in a new tab"},
+  {"name": "word /", "in": {"self":{"emphasis":"//?q=1","lead":"","trail":" in a new tab"}}, "out": "//?q=1 in a new tab"}
+]},
+{"id": "LinkPreview.click(_:modifiers:surface:peekOnShiftClick:optionShiftOpensTab:optionCommandOpensLittleWindow:)", "takes": [["status", "String"], ["modifiers", "UInt"], ["surface", "LinkPreview.Surface"], ["peekOnShiftClick", "Bool"], ["optionShiftOpensTab", "Bool"], ["optionCommandOpensLittleWindow", "Bool"]], "gives": "LinkPreview.Click?", "cases": [
+  {"name": "from the tests 1", "in": {"modifiers":1572864,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"mailto:a@b.c","surface":"tab"}, "out": null},
+  {"name": "from the tests 2", "in": {"modifiers":524288,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"tab"}, "out": "splitView"},
+  {"name": "from the tests 3", "in": {"modifiers":1572864,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"tab"}, "out": "littleWindow"},
+  {"name": "from the tests 4", "in": {"modifiers":655360,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://fast.com/a","surface":"tab"}, "out": "newTab"},
+  {"name": "from the tests 5", "in": {"modifiers":1048576,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"tab"}, "out": "newTab"},
+  {"name": "from the tests 6", "in": {"modifiers":1179648,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"tab"}, "out": "newTab"},
+  {"name": "edge 1", "in": {"modifiers":1,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":true,"peekOnShiftClick":false,"status":"http://localhost:3000","surface":"peek"}, "out": null},
+  {"name": "edge 2", "in": {"modifiers":1572864,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"littleWindow"}, "out": "littleWindow"},
+  {"name": "edge 3", "in": {"modifiers":1,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":" ⇧ ","surface":"webKitFrame"}, "out": null},
+  {"name": "edge 4", "in": {"modifiers":1048576,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"peek"}, "out": "newTab"},
+  {"name": "edge 5", "in": {"modifiers":1,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://example.com/hovered","surface":"tab"}, "out": null},
+  {"name": "edge 6", "in": {"modifiers":524288,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"webKitFrame"}, "out": "splitView"},
+  {"name": "edge 7", "in": {"modifiers":1048576,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"webKitFrame"}, "out": "newTab"},
+  {"name": "edge 8", "in": {"modifiers":524288,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"littleWindow"}, "out": null},
+  {"name": "edge 9", "in": {"modifiers":0,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/689","surface":"littleWindow"}, "out": null},
+  {"name": "edge 10", "in": {"modifiers":0,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://github.com/crabrowser/cra/issues/1771","surface":"webKitFrame"}, "out": null},
+  {"name": "from the tests 7", "in": {"modifiers":1572864,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"tab"}, "out": "splitView"},
+  {"name": "from the tests 8", "in": {"modifiers":1179648,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"javascript:void(0)","surface":"peek"}, "out": null},
+  {"name": "from the tests 9", "in": {"modifiers":0,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://example.com/hovered","surface":"peek"}, "out": null},
+  {"name": "from the tests 10", "in": {"modifiers":131072,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://example.com/hovered","surface":"tab"}, "out": "peek"},
+  {"name": "from the tests 11", "in": {"modifiers":262144,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://example.com/hovered","surface":"tab"}, "out": null},
+  {"name": "from the tests 12", "in": {"modifiers":131072,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://example.com/hovered","surface":"peek"}, "out": "newWindow"},
+  {"name": "from the tests 13", "in": {"modifiers":1703936,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://example.com/hovered","surface":"tab"}, "out": "splitView"},
+  {"name": "from the tests 14", "in": {"modifiers":262144,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://example.com/hovered","surface":"peek"}, "out": null}
+]},
+{"id": "LinkPreview.expandDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "LinkPreview.fill(themeColor:)", "takes": [["hex", "String?"]], "gives": "RGB", "cases": [
+  {"name": "from the tests 1", "in": {"hex":null}, "out": {"b":0.07058823529411765,"g":0.07058823529411765,"r":0.07058823529411765}},
+  {"name": "from the tests 2", "in": {"hex":"#2F6BFF"}, "out": {"b":0.13,"g":0.037499999999999985,"r":0}},
+  {"name": "from the tests 3", "in": {"hex":"#808080"}, "out": {"b":0.07058823529411765,"g":0.07058823529411765,"r":0.07058823529411765}},
+  {"name": "from the tests 4", "in": {"hex":"#F7D459"}, "out": {"b":0.005977011494252865,"g":0.0978735632183908,"r":0.12402298850574714}},
+  {"name": "edge 1", "in": {"hex":"#ff8800"}, "out": {"b":0,"g":0.06933333333333333,"r":0.13}}
+]},
+{"id": "LinkPreview.fullAddress(_:)", "takes": [["status", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"status":"https://fast.com/"}, "out": "https://fast.com"},
+  {"name": "from the tests 2", "in": {"status":"https://fast.com/a"}, "out": "https://fast.com/a"},
+  {"name": "edge 1", "in": {"status":""}, "out": ""},
+  {"name": "from the tests 3", "in": {"status":"https://fast.com/a/"}, "out": "https://fast.com/a/"},
+  {"name": "from the tests 4", "in": {"status":"https://fast.com/?q=1"}, "out": "https://fast.com/?q=1"},
+  {"name": "edge 2", "in": {"status":" "}, "out": " "},
+  {"name": "from the tests 5", "in": {"status":"https://example.com/hovered"}, "out": "https://example.com/hovered"},
+  {"name": "word /", "in": {"status":"//"}, "out": "//"}
+]},
+{"id": "LinkPreview.shortAddress(_:)", "takes": [["status", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"status":""}, "out": ""},
+  {"name": "edge 2", "in": {"status":"http://example.com/"}, "out": "example.com"},
+  {"name": "edge 3", "in": {"status":"HTTPS://EXAMPLE.COM/SEARCH?Q=A/"}, "out": "EXAMPLE.COM/SEARCH?Q=A/"},
+  {"name": "edge 4", "in": {"status":"/"}, "out": "/"},
+  {"name": "edge 5", "in": {"status":"http"}, "out": "http"},
+  {"name": "edge 6", "in": {"status":"what is this?"}, "out": "what is this?"},
+  {"name": "from the tests 1", "in": {"status":"Loading…"}, "out": "Loading…"},
+  {"name": "from the tests 2", "in": {"status":"javascript:void(0)"}, "out": "javascript:void(0)"},
+  {"name": "from the tests 3", "in": {"status":"https://example.com"}, "out": "example.com"},
+  {"name": "from the tests 4", "in": {"status":"file:///Users/me/a.html"}, "out": "file:///Users/me/a.html"},
+  {"name": "from the tests 5", "in": {"status":"mailto:someone@example.com"}, "out": "mailto:someone@example.com"},
+  {"name": "from the tests 6", "in": {"status":"https://example.com/hovered"}, "out": "example.com/hovered"},
+  {"name": "from the tests 7", "in": {"status":"https://example.com/search?q=a/"}, "out": "example.com/search?q=a/"},
+  {"name": "from the tests 8", "in": {"status":"https://www.example.com/a/b?q=1#top"}, "out": "www.example.com/a/b?q=1#top"},
+  {"name": "word https://fast.com", "in": {"status":"https://fast.com"}, "out": "fast.com"}
+]},
+{"id": "LinkPreview.surface(webKit:inFrame:)", "takes": [["webKit", "Bool"], ["inFrame", "Bool"]], "gives": "LinkPreview.Surface", "cases": [
+  {"name": "edge 1", "in": {"inFrame":false,"webKit":false}, "out": "tab"},
+  {"name": "edge 2", "in": {"inFrame":true,"webKit":true}, "out": "webKitFrame"},
+  {"name": "edge 3", "in": {"inFrame":true,"webKit":false}, "out": "tab"},
+  {"name": "edge 4", "in": {"inFrame":false,"webKit":true}, "out": "tab"}
+]},
+{"id": "LinkPreview.text(_:modifiers:surface:peekOnShiftClick:optionShiftOpensTab:optionCommandOpensLittleWindow:)", "takes": [["status", "String"], ["modifiers", "UInt"], ["surface", "LinkPreview.Surface"], ["peekOnShiftClick", "Bool"], ["optionShiftOpensTab", "Bool"], ["optionCommandOpensLittleWindow", "Bool"]], "gives": "LinkPreview.Text", "cases": [
+  {"name": "from the tests 1", "in": {"modifiers":524288,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"tab"}, "out": {"emphasis":"https://fast.com","lead":"Open ","trail":" in Split View"}},
+  {"name": "from the tests 2", "in": {"modifiers":655360,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://fast.com/a","surface":"tab"}, "out": {"emphasis":"https://fast.com/a","lead":"Open ","trail":" in a new tab"}},
+  {"name": "from the tests 3", "in": {"modifiers":1572864,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"tab"}, "out": {"emphasis":"https://fast.com","lead":"Open ","trail":" in a Little Window"}},
+  {"name": "from the tests 4", "in": {"modifiers":1179648,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"tab"}, "out": {"emphasis":"https://fast.com","lead":"Open ","trail":" in a new tab and focus it"}},
+  {"name": "from the tests 5", "in": {"modifiers":1048576,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"tab"}, "out": {"emphasis":"https://fast.com","lead":"Open ","trail":" in a new tab"}},
+  {"name": "edge 1", "in": {"modifiers":1,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":true,"peekOnShiftClick":false,"status":"192.168.0.1","surface":"tab"}, "out": {"emphasis":"","lead":"","trail":"192.168.0.1"}},
+  {"name": "edge 2", "in": {"modifiers":2,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":true,"peekOnShiftClick":false,"status":"https://fast.com/","surface":"peek"}, "out": {"emphasis":"","lead":"","trail":"fast.com"}},
+  {"name": "edge 3", "in": {"modifiers":256,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":false,"status":"https://user:pw@example.com:8443/a%20b","surface":"webKitFrame"}, "out": {"emphasis":"","lead":"","trail":"user:pw@example.com:8443/a%20b"}},
+  {"name": "edge 4", "in": {"modifiers":655360,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://fast.com/a","surface":"peek"}, "out": {"emphasis":"https://fast.com/a","lead":"Open ","trail":" in a new window"}},
+  {"name": "edge 5", "in": {"modifiers":1572864,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":false,"status":"https://fast.com/","surface":"peek"}, "out": {"emphasis":"https://fast.com","lead":"Open ","trail":" in a Little Window"}},
+  {"name": "edge 6", "in": {"modifiers":655360,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/a","surface":"tab"}, "out": {"emphasis":"https://fast.com/a","lead":"Open ","trail":" in Peek"}},
+  {"name": "edge 7", "in": {"modifiers":0,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":false,"status":" in a new window","surface":"littleWindow"}, "out": {"emphasis":"","lead":"","trail":" in a new window"}},
+  {"name": "edge 8", "in": {"modifiers":1048576,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"peek"}, "out": {"emphasis":"https://fast.com","lead":"Open ","trail":" in a new tab"}},
+  {"name": "edge 9", "in": {"modifiers":524288,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"HTTPS://FAST.COM/A/","surface":"littleWindow"}, "out": {"emphasis":"","lead":"","trail":"FAST.COM/A"}},
+  {"name": "from the tests 6", "in": {"modifiers":1572864,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/","surface":"tab"}, "out": {"emphasis":"https://fast.com","lead":"Open ","trail":" in Split View"}},
+  {"name": "from the tests 7", "in": {"modifiers":0,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://example.com/hovered","surface":"tab"}, "out": {"emphasis":"","lead":"","trail":"example.com/hovered"}},
+  {"name": "from the tests 8", "in": {"modifiers":1048576,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"https://fast.com/a/","surface":"tab"}, "out": {"emphasis":"https://fast.com/a/","lead":"Open ","trail":" in a new tab"}},
+  {"name": "from the tests 9", "in": {"modifiers":1179648,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":false,"peekOnShiftClick":true,"status":"javascript:void(0)","surface":"peek"}, "out": {"emphasis":"","lead":"","trail":"javascript:void(0)"}},
+  {"name": "from the tests 10", "in": {"modifiers":0,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://example.com/hovered","surface":"peek"}, "out": {"emphasis":"","lead":"","trail":"example.com/hovered"}},
+  {"name": "from the tests 11", "in": {"modifiers":131072,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://example.com/hovered","surface":"tab"}, "out": {"emphasis":"https://example.com/hovered","lead":"Open ","trail":" in Peek"}},
+  {"name": "from the tests 12", "in": {"modifiers":262144,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://example.com/hovered","surface":"tab"}, "out": {"emphasis":"","lead":"","trail":"example.com/hovered"}},
+  {"name": "from the tests 13", "in": {"modifiers":524288,"optionCommandOpensLittleWindow":true,"optionShiftOpensTab":true,"peekOnShiftClick":true,"status":"https://example.com/hovered","surface":"tab"}, "out": {"emphasis":"https://example.com/hovered","lead":"Open ","trail":" in Split View"}},
+  {"name": "word /", "in": {"modifiers":2,"optionCommandOpensLittleWindow":false,"optionShiftOpensTab":true,"peekOnShiftClick":false,"status":"//","surface":"peek"}, "out": {"emphasis":"","lead":"","trail":"//"}}
+]},
+{"id": "LinkPreviewExpansion.gone()", "takes": [["self", "LinkPreviewExpansion"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"expanded":true,"link":"https://example.com/a","waiting":false}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "LinkPreviewExpansion.linkChanged(to:)", "takes": [["self", "LinkPreviewExpansion"], ["new", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"new":"","self":{"expanded":false,"link":"https://example.com/a","waiting":true}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"new":"https://example.com/a","self":{"expanded":false,"link":"","waiting":false}}, "out": {"result":true,"self":{"changed":{"link":"https://example.com/a","waiting":true}}}},
+  {"name": "from the tests 3", "in": {"new":"https://example.com/short","self":{"expanded":false,"link":"","waiting":false}}, "out": {"result":true,"self":{"changed":{"link":"https://example.com/short","waiting":true}}}},
+  {"name": "from the tests 4", "in": {"new":"https://example.com/b","self":{"expanded":true,"link":"https://example.com/a","waiting":false}}, "out": {"result":true,"self":{"changed":{"link":"https://example.com/b","waiting":true}}}},
+  {"name": "from the tests 5", "in": {"new":"https://download.example.com/stable/release/26.08.2/macos/exampleapp.dmg","self":{"expanded":false,"link":"","waiting":false}}, "out": {"result":true,"self":{"changed":{"link":"https://download.example.com/stable/release/26.08.2/macos/exampleapp.dmg","waiting":true}}}},
+  {"name": "edge 1", "in": {"new":"Open ","self":{"expanded":false,"link":"https://example.com/a","waiting":true}}, "out": {"result":true,"self":{"changed":{"link":"Open ","waiting":true}}}}
+]},
+{"id": "LinkPreviewExpansion.waitEnded(for:cut:)", "takes": [["self", "LinkPreviewExpansion"], ["waited", "String"], ["cut", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"cut":true,"self":{"expanded":false,"link":"https://example.com/a","waiting":true},"waited":"https://example.com/a"}, "out": {"result":false,"self":{"changed":{}}}}
+]}
+]}

@@ -57,8 +57,8 @@ struct KeyAction: Identifiable, Hashable {
     var shortcuts: [Shortcut]
     var triggers: [String] = []
     var inCommandBar: Bool = true
-    /// The command bar row's glyph, where Arc gives the command its own (else ⌘).
-    var symbol: String? = nil
+    /// The command bar row's glyph.
+    var symbol: String { ActionSymbols.name(for: id) }
 
     var primary: Shortcut? { shortcuts.first }
 }
@@ -281,8 +281,7 @@ extension KeyBindingRegistry {
             // Arc: File ▸ New Profile, the dialog Set Profile ▸ New Profile… opens (#279).
             KeyAction(id: "newProfile", name: L10n.key("New Profile"), section: .file, shortcuts: [], triggers: ["profile"]),
             // Arc's command bar: New Boost, the open site's boost.
-            KeyAction(id: "newBoost", name: L10n.key("New Boost"), section: .none, shortcuts: [], triggers: ["boost", "restyle", "zap"],
-                      symbol: "paintbrush.pointed"),
+            KeyAction(id: "newBoost", name: L10n.key("New Boost"), section: .none, shortcuts: [], triggers: ["boost", "restyle", "zap"]),
             // Arc: File ▸ New Easel ⌃⇧E.
             KeyAction(id: "newEasel", name: L10n.key("New Easel"), section: .file, shortcuts: [Shortcut("e", [.control, .shift])],
                       triggers: ["easel", "whiteboard", "canvas", "draw"]),
@@ -308,7 +307,7 @@ extension KeyBindingRegistry {
             // shows up. No menu item (Arc's File menu is pinned, #279): the command bar and a tab's menu offer it, only
             // while that setting is on and the page can be watched (PageWatchCommand).
             KeyAction(id: "notifyMe", name: L10n.key("Notify Me When This Page Changes…"), section: .none, shortcuts: [],
-                      triggers: ["notify", "watch", "monitor", "alert", "track page"], symbol: "bell.badge"),
+                      triggers: ["notify", "watch", "monitor", "alert", "track page"]),
             KeyAction(id: "print", name: L10n.key("Print"), section: .file, shortcuts: [Shortcut("p", cmd)]),
             // Edit
             KeyAction(id: "copyURL", name: L10n.key("Copy URL"), section: .edit, shortcuts: [Shortcut("c", cmdShift)], triggers: ["copy link"]),
@@ -330,22 +329,22 @@ extension KeyBindingRegistry {
             // Arc: View ▸ Appearance ("Websites, Easels, and Notes will use:"), which turns Arc itself too.
             // Names, aliases and symbols are Arc's command bar entries for those items (#362).
             KeyAction(id: "appearanceAutomatic", name: L10n.key("Switch to Automatic Appearance"), section: .none, shortcuts: [],
-                      triggers: ["switch automatic mode", "automatic mode", "system appearance", "website appearance"], symbol: "sparkles"),
+                      triggers: ["switch automatic mode", "automatic mode", "system appearance", "website appearance"]),
             KeyAction(id: "appearanceLight", name: L10n.key("Switch to Light Mode"), section: .none, shortcuts: [],
-                      triggers: ["switch light mode", "light mode", "light websites"], symbol: "sun.max"),
+                      triggers: ["switch light mode", "light mode", "light websites"]),
             KeyAction(id: "appearanceDark", name: L10n.key("Switch to Dark Mode"), section: .none, shortcuts: [],
-                      triggers: ["switch dark mode", "dark mode", "night mode", "dark websites"], symbol: "moon.stars.fill"),
+                      triggers: ["switch dark mode", "dark mode", "night mode", "dark websites"]),
             // Settings ▸ General ▸ Pages ▸ Dark websites and the Site Control Center's Dark Website row (#1529), by their names.
             KeyAction(id: "toggleDarkWebsites", name: L10n.key("Dark Websites"), section: .view, shortcuts: [],
-                      triggers: ["dark websites", "adaptive dark mode", "darken websites", "force dark"], symbol: "moon.fill"),
+                      triggers: ["dark websites", "adaptive dark mode", "darken websites", "force dark"]),
             KeyAction(id: "toggleDarkWebsiteForSite", name: L10n.key("Dark Website for This Site"), section: .view, shortcuts: [],
-                      triggers: ["dark website for this site", "adaptive dark mode for this site", "keep site light"], symbol: "moon.circle"),
+                      triggers: ["dark website for this site", "adaptive dark mode for this site", "keep site light"]),
             // Arc: View ▸ Collapse Pinned Tabs / Expand Pinned Tabs.
             KeyAction(id: "collapsePinned", name: L10n.key("Collapse Pinned Tabs"), section: .view, shortcuts: [], triggers: ["collapse pinned", "expand pinned"]),
             // Not in Arc (#1202, Victor's call; Arc Search's Reader on the iPhone): the page's article alone, over the page.
             // ⌥⌘R, R for Reader: free in Cra and in Arc; ⇧⌘R is Force Refresh, as in Arc.
             KeyAction(id: "readerMode", name: L10n.key("Show Reader"), section: .view, shortcuts: [Shortcut("r", cmdOpt)],
-                      triggers: ["reader", "reader mode", "reading mode", "reader view", "article", "read"], symbol: "doc.plaintext"),
+                      triggers: ["reader", "reader mode", "reading mode", "reader view", "article", "read"]),
             KeyAction(id: "stop", name: L10n.key("Stop Loading"), section: .view, shortcuts: [Shortcut(".", cmd)], inCommandBar: false),
             // Arc's View ▸ Exit (#1512): no menu row here, whose ⎋ would come before the page's; a Peek and the window's
             // full screen read its keys (ExitShortcut).
@@ -354,18 +353,17 @@ extension KeyBindingRegistry {
             KeyAction(id: "reload", name: L10n.key("Refresh the Page"), section: .view, shortcuts: [Shortcut("r", cmd)], triggers: ["refresh", "reload"]),
             KeyAction(id: "hardReload", name: L10n.key("Force Refresh the Page"), section: .view, shortcuts: [Shortcut("r", cmdShift)]),
             // Arc's command bar (1.171): "clear" lists both, cache first, with a trash glyph.
-            KeyAction(id: "clearCache", name: L10n.key("Clear Cache and Refresh"), section: .view, shortcuts: [], symbol: "trash"),
-            KeyAction(id: "clearCookies", name: L10n.key("Clear Cookies and Refresh"), section: .view, shortcuts: [], symbol: "trash"),
+            KeyAction(id: "clearCache", name: L10n.key("Clear Cache and Refresh"), section: .view, shortcuts: []),
+            KeyAction(id: "clearCookies", name: L10n.key("Clear Cookies and Refresh"), section: .view, shortcuts: []),
             // Cra's (#853): everything this site keeps (storage, IndexedDB, service workers, cookies), then a reload
             // past the cache. After Arc's two, so "clear" still lists Clear Cache first.
             KeyAction(id: "clearSiteData", name: L10n.key("Clear Site Data and Refresh"), section: .view, shortcuts: [],
-                      triggers: ["clear storage", "clear local storage", "reset site", "site data"], symbol: "trash"),
+                      triggers: ["clear storage", "clear local storage", "reset site", "site data"]),
             // The profile's saved passwords, on the site the window shows (#905): ⌥⌘P, P for Passwords (free in Cra and
             // in Chrome; Victor chose a key of its own, 28 Nov).
             // Arc 1.177 calls it Manage Passwords and finds it by "manage passwords" (#1543).
             KeyAction(id: "openPasswords", name: L10n.key("Open Passwords"), section: .none, shortcuts: [Shortcut("p", cmdOpt)],
-                      triggers: ["passwords", "manage passwords", "password manager", "saved passwords", "logins", "keychain"],
-                      symbol: "key.fill"),
+                      triggers: ["passwords", "manage passwords", "password manager", "saved passwords", "logins", "keychain"]),
             // Arc: View ▸ Developer ▸ "Turn on/off Developer Mode for this site" (⌃D).
             KeyAction(id: "toggleDeveloperMode", name: L10n.key("Toggle Developer Mode for this Site"), section: .view, shortcuts: [Shortcut("d", .control)], triggers: ["developer mode", "dev mode"]),
             KeyAction(id: "resetZoom", name: L10n.key("Zoom to Actual Size"), section: .view, shortcuts: [Shortcut("0", cmd)], triggers: ["reset zoom"]),
@@ -413,15 +411,18 @@ extension KeyBindingRegistry {
             KeyAction(id: "deleteSpace", name: L10n.key("Delete Space…"), section: .spaces, shortcuts: [], triggers: ["delete space", "remove space"]),
             // Not in Arc (Discussion #929). ⌃⌘L, L for Lock: free in Cra, and one key locks the space in front and opens it.
             KeyAction(id: SpaceLockCommand.toggle, name: L10n.key("Lock Space…"), section: .spaces, shortcuts: [Shortcut("l", [.control, .command])],
-                      triggers: ["lock", "unlock", "hide space", "private space", "touch id"], symbol: "lock"),
+                      triggers: ["lock", "unlock", "hide space", "private space", "touch id"]),
             KeyAction(id: SpaceLockCommand.remove, name: L10n.key("Remove Space Lock"), section: .spaces, shortcuts: [],
-                      triggers: ["remove lock", "lock", "unlock"], symbol: "lock.open"),
+                      triggers: ["remove lock", "lock", "unlock"]),
             KeyAction(id: "manageSpaces", name: L10n.key("Manage Spaces…"), section: .spaces, shortcuts: [], triggers: ["manage spaces", "reorder spaces"]),
             // Tabs
             KeyAction(id: "pinTab", name: L10n.key("Pin/Unpin Tab"), section: .tabs, shortcuts: [Shortcut("d", cmd)], triggers: ["pin", "unpin"]),
             // Arc: Next Tab ⌥⌘↓ and ⌘}, Previous Tab ⌥⌘↑ and ⌘{ (Settings ▸ Shortcuts).
             KeyAction(id: "nextTab", name: L10n.key("Next Tab"), section: .tabs, shortcuts: [Shortcut(Shortcut.down, cmdOpt), Shortcut("]", cmdShift)], inCommandBar: false),
             KeyAction(id: "previousTab", name: L10n.key("Previous Tab"), section: .tabs, shortcuts: [Shortcut(Shortcut.up, cmdOpt), Shortcut("[", cmdShift)], inCommandBar: false),
+            // Not in Arc (#3087): Next and Previous Tab's keys with ⇧. ⇧⌘↑ and ⇧⌘↓ add a split.
+            KeyAction(id: TabReorder.up, name: L10n.key("Move Tab Up"), section: .tabs, shortcuts: [Shortcut(Shortcut.up, cmdOptShift)], inCommandBar: false),
+            KeyAction(id: TabReorder.down, name: L10n.key("Move Tab Down"), section: .tabs, shortcuts: [Shortcut(Shortcut.down, cmdOptShift)], inCommandBar: false),
             // Arc: Tabs ▸ Reveal Tab in Sidebar; Reveal Current Tab ⌃Space.
             KeyAction(id: "revealTab", name: L10n.key("Reveal Tab in Sidebar"), section: .tabs, shortcuts: [Shortcut(Shortcut.space, .control)], triggers: ["reveal", "find tab"]),
             KeyAction(id: "recentTab", name: L10n.key("Next Recent Tab"), section: .tabs, shortcuts: [Shortcut(Shortcut.tab, .control)], inCommandBar: false),
@@ -452,15 +453,17 @@ extension KeyBindingRegistry {
             KeyAction(id: "muteTab", name: L10n.key("Mute / Unmute Tab"), section: .tabs, shortcuts: [], triggers: ["mute"]),
             // Not in Arc (Zen's Unload Tab; asked on X, Victor 5 Dec 2026): the open tab's page closes now (TabUnload).
             KeyAction(id: "unloadTab", name: L10n.key("Unload Tab"), section: .none, shortcuts: [],
-                      triggers: ["unload", "sleep", "free memory", "discard"], symbol: "moon.zzz"),
+                      triggers: ["unload", "sleep", "free memory", "discard"]),
             // Not in Arc (#438): pauses what plays in every loaded page; also AppleScript's `pause media`.
+            KeyAction(id: "unloadOtherTabs", name: L10n.key("Unload Other Tabs"), section: .none, shortcuts: [],
+                      triggers: ["unload all", "sleep", "free memory", "discard"]),
             KeyAction(id: "pauseAllMedia", name: L10n.key("Pause All Media"), section: .none, shortcuts: [],
-                      triggers: ["pause", "pause all", "stop music", "stop video", "media", "silence"], symbol: "pause.fill"),
+                      triggers: ["pause", "pause all", "stop music", "stop video", "media", "silence"]),
             KeyAction(id: "resetSpaceTabs", name: L10n.key("Reset all tabs in this Space"), section: .tabs, shortcuts: [], triggers: ["reset all", "reset pinned"]),
             // Arc lists these in Settings ▸ Shortcuts and the command bar only.
             KeyAction(id: "collapseAllFolders", name: L10n.key("Collapse All Folders"), section: .none, shortcuts: [], triggers: ["collapse folders", "close folders"]),
             KeyAction(id: "expandAllFolders", name: L10n.key("Expand All Folders"), section: .none, shortcuts: [], triggers: ["expand folders", "open folders"]),
-            KeyAction(id: "manageExtensions", name: L10n.key("Manage Extensions…"), section: .none, shortcuts: [], triggers: ["manage extensions", "chrome extensions"], symbol: "puzzlepiece.extension"),
+            KeyAction(id: "manageExtensions", name: L10n.key("Manage Extensions…"), section: .none, shortcuts: [], triggers: ["manage extensions", "chrome extensions"]),
             KeyAction(id: "openExtensions", name: L10n.key("Open Extensions"), section: .none, shortcuts: [Shortcut("e", cmd)], triggers: ["extensions", "site controls"]),
             // Archive
             KeyAction(id: "goBack", name: L10n.key("Go Back"), section: .archive, shortcuts: [Shortcut("[", cmd), Shortcut(Shortcut.left, cmd)]),
@@ -469,7 +472,7 @@ extension KeyBindingRegistry {
             KeyAction(id: HistoryPage.action, name: L10n.key("View History"), section: .archive, shortcuts: [Shortcut("y", cmd)], triggers: HistoryPage.triggers),
             // Arc: Archive ▸ View Archive…, Clear Archive.
             KeyAction(id: "showArchive", name: L10n.key("View Archive…"), section: .archive, shortcuts: [], triggers: ["archive", "archived tabs", "closed tabs"]),
-            KeyAction(id: "clearArchive", name: L10n.key("Clear Archive"), section: .archive, shortcuts: [], triggers: ["clear archive"], symbol: "trash"),
+            KeyAction(id: "clearArchive", name: L10n.key("Clear Archive"), section: .archive, shortcuts: [], triggers: ["clear archive"]),
             // Window
             KeyAction(id: "openLibrary", name: L10n.key("Open Library…"), section: .window, shortcuts: [Shortcut("l", cmdShift)], triggers: ["library"]),
             KeyAction(id: "viewDownloads", name: L10n.key("View Downloads…"), section: .window, shortcuts: [Shortcut("j", cmdShift)], triggers: ["downloads"]),
@@ -491,33 +494,32 @@ extension KeyBindingRegistry {
             // App
             KeyAction(id: "settings", name: L10n.key("Settings…"), section: .app, shortcuts: [Shortcut(",", cmd)], triggers: ["preferences", "settings"]),
             KeyAction(id: "quickActions", name: L10n.key("Quick Actions…"), section: .none, shortcuts: [],
-                      triggers: ["manage quick actions", "aliases", "url aliases"], symbol: "bolt.fill"),
+                      triggers: ["manage quick actions", "aliases", "url aliases"]),
             // Not in Arc (Duro on Discord, 23 Dec 2026): one's own ad block filters, ready to type in (AdBlockFilters).
             KeyAction(id: "editAdBlockFilters", name: L10n.key("Edit Ad Block Filters…"), section: .none, shortcuts: [],
                       triggers: ["adblock", "ad block", "adblocker", "block ads", "block list", "blocklist", "filter list", "my filters",
-                                 "custom filters"], symbol: "hand.raised"),
+                                 "custom filters"]),
             // Arc's app menu shows ⌘♡ beside it, a glyph no key types (see buildMenus).
             KeyAction(id: "setDefaultBrowser", name: L10n.key("Set as Default Browser"), section: .app, shortcuts: [], triggers: ["default browser"]),
             KeyAction(id: "importData", name: L10n.key("Import from Arc or Dia…"), section: .app, shortcuts: [], triggers: ["import", "arc", "dia"]),
             // Not in Arc: Settings ▸ AI ▸ Agents, where Claude, Codex, Cursor and the others get Cra with one click (1 Dec 2026).
             KeyAction(id: "connectAgent", name: L10n.key("Connect an Agent…"), section: .app, shortcuts: [],
-                      triggers: ["agent", "agents", "mcp", "claude", "claude code", "codex", "cursor", "ai agent"],
-                      symbol: "cursorarrow.motionlines"),
+                      triggers: ["agent", "agents", "mcp", "claude", "claude code", "codex", "cursor", "ai agent"]),
             KeyAction(id: "rebuildArcProfiles", name: L10n.key("Rebuild Profiles from Arc…"), section: .app, shortcuts: [], triggers: ["profiles", "arc profiles"]),
             // Chrome's app menu item and key; Arc has neither, only Settings ▸ Profiles ▸ Clear Browsing Data.
             KeyAction(id: "clearBrowsingData", name: L10n.key("Clear Browsing Data…"), section: .app, shortcuts: [Shortcut(Shortcut.delete, cmdShift)],
-                      triggers: ["clear history", "delete history", "clear browsing data", "delete browsing data"], symbol: "trash"),
+                      triggers: ["clear history", "delete history", "clear browsing data", "delete browsing data"]),
             // Arc's Translate bubble item "Language Settings": Chromium's page, in the space's profile (#209).
             KeyAction(id: "languageSettings", name: L10n.key("Language Settings"), section: .app, shortcuts: [],
-                      triggers: ["language", "languages", "preferred language", "accept language"], symbol: "globe"),
+                      triggers: ["language", "languages", "preferred language", "accept language"]),
             KeyAction(id: "checkForUpdates", name: L10n.key("Check for Updates…"), section: .app, shortcuts: [],
-                      triggers: ["update", "upgrade", "new version"], symbol: "arrow.down.circle"),
+                      triggers: ["update", "upgrade", "new version"]),
             // Arc: Help ▸ Essential Keyboard Shortcuts.
             KeyAction(id: "essentialShortcuts", name: L10n.key("Essential Keyboard Shortcuts"), section: .help, shortcuts: [],
-                      triggers: ["shortcuts", "keyboard shortcuts", "hotkeys"], symbol: "keyboard"),
+                      triggers: ["shortcuts", "keyboard shortcuts", "hotkeys"]),
             // Arc's Release Notes row and its command-bar keywords (MainMenu.nib, resourcesReleaseNotes, #1025).
             KeyAction(id: "releaseNotes", name: L10n.key("Release Notes"), section: .help, shortcuts: [],
-                      triggers: ["release notes", "changelog", "whats new", "what's new", "cra updates"], symbol: "clock"),
+                      triggers: ["release notes", "changelog", "whats new", "what's new", "cra updates"]),
             // Arc: Help ▸ Troubleshooting ▸ Reveal Arc Data, Copy Arc Info.
             KeyAction(id: "revealData", name: L10n.key("Reveal Cra Data"), section: .help, shortcuts: [], triggers: ["data folder", "reveal data"]),
             KeyAction(id: "copyAppInfo", name: L10n.key("Copy Cra Info"), section: .help, shortcuts: [], triggers: ["version", "copy info"]),

@@ -1,0 +1,10 @@
+# promise: #3112
+# The middle route's first two addresses have scrolled out of sight. Its + still adds to that route.
+arg -AppleShowScrollBars
+arg Always
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"linkRoutes":[{"id":"E0000000-0000-0000-0000-000000000001","match":"contains","text":"first.test","destination":{"mostRecentSpace":{}}},{"id":"E0000000-0000-0000-0000-000000000002","match":"contains","text":"a.test","additionalTexts":["b.test","c.test","d.test","e.test","f.test","g.test","h.test","i.test","j.test","k.test","l.test"],"destination":{"mostRecentSpace":{}}},{"id":"E0000000-0000-0000-0000-000000000003","match":"contains","text":"last.test","destination":{"mostRecentSpace":{}}}]}
+cra://open?url=${PAGE}
+expect-log loaded 127\.0\.0\.1
+cra://debug?airTrafficControl=/dev/null&airTrafficControlScroll=156&airTrafficControlClick=478:97
+expect-log air traffic control addresses: first\.test ; a\.test \| .* \| l\.test \|[[:space:]]{2}; last\.test$
+expect-log air traffic control editor visible: true

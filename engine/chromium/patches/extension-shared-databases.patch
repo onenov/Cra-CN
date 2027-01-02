@@ -1,0 +1,44 @@
+diff --git a/content/browser/renderer_host/render_process_host_impl.cc b/content/browser/renderer_host/render_process_host_impl.cc
+--- a/content/browser/renderer_host/render_process_host_impl.cc
++++ b/content/browser/renderer_host/render_process_host_impl.cc
+@@ -86,6 +86,7 @@
+ #include "components/services/storage/public/cpp/quota_error_or.h"
+ #include "components/services/storage/public/mojom/cache_storage_control.mojom.h"
+ #include "components/tracing/common/tracing_switches.h"
++#include "chrome/browser/cra_engine_hooks.h"  // nogncheck: Cra's layer (engine/chromium)
+ #include "components/viz/common/switches.h"
+ #include "components/viz/host/gpu_client.h"
+ #include "components/viz/host/host_frame_sink_manager.h"
+@@ -2418,6 +2419,32 @@
+     return;
+   }
+ 
++  // Cra: an extension in a tab container opens its databases in the profile its
++  // chrome.storage comes from (cra_engine_hooks.h).
++  if (cra::g_extension_databases &&
++      storage_key.origin().scheme() == "chrome-extension" &&
++      storage_partition_impl_ ==
++          GetBrowserContext()->GetDefaultStoragePartition()) {
++    cra::g_extension_databases(
++        GetBrowserContext(), storage_key.origin().host(),
++        base::BindOnce(
++            [](const blink::StorageKey& key,
++               const storage::BucketClientInfo& client,
++               mojo::PendingReceiver<blink::mojom::IDBFactory> receiver,
++               BrowserContext* home) {
++              if (home) {
++                static_cast<StoragePartitionImpl*>(
++                    home->GetDefaultStoragePartition())
++                    ->BindIndexedDB(
++                        storage::BucketLocator::ForDefaultBucket(key), client,
++                        std::move(receiver));
++              }
++            },
++            storage_key, bucket_context.GetBucketClientInfo(),
++            std::move(receiver)));
++    return;
++  }
++
+   storage_partition_impl_->BindIndexedDB(
+       storage::BucketLocator::ForDefaultBucket(storage_key),
+       bucket_context.GetBucketClientInfo(), std::move(receiver));

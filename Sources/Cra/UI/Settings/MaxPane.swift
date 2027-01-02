@@ -84,6 +84,16 @@ struct MaxPane: View {
                                   isOn: $store.settings.tidyTabs, enabled: available) {
                     TidyTabsPicture()
                 }
+                // Cra's own (#3250), on what Tidy Tabs does, so only under it. Not one of Max's features: Turn On Max leaves
+                // it alone, because it moves tabs without a press.
+                if SettingsGate.autoTidyTabs.isOpen(.init(settings: store.settings)) {
+                    SettingsCardDivider()
+                    SettingsSwitchRow("Tidy new tabs automatically",
+                                      detail: "New tabs are grouped by topic while you browse.",
+                                      isOn: $store.settings.autoTidyTabs, enabled: available) {
+                        SettingsArt.autoTidyTabs
+                    }
+                }
                 SettingsCardDivider()
                 // Arc 1.172's order: Instant Links comes right after Tidy Tabs.
                 SettingsSwitchRow(InstantLinks.settingsTitle, detail: InstantLinks.settingsDetail,

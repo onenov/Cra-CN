@@ -1,0 +1,20 @@
+{"format": 1, "source": "ReopenWindow.swift", "functions": [
+{"id": "ReopenWindow.countsOnScreen(visible:minimized:alpha:)", "takes": [["visible", "Bool"], ["minimized", "Bool"], ["alpha", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"alpha":0,"minimized":true,"visible":true}, "out": false},
+  {"name": "edge 2", "in": {"alpha":1e-06,"minimized":true,"visible":true}, "out": false},
+  {"name": "edge 3", "in": {"alpha":0.333333,"minimized":false,"visible":true}, "out": true},
+  {"name": "from the tests 1", "in": {"alpha":0,"minimized":false,"visible":true}, "out": false},
+  {"name": "from the tests 2", "in": {"alpha":1,"minimized":false,"visible":true}, "out": true},
+  {"name": "from the tests 3", "in": {"alpha":1,"minimized":true,"visible":false}, "out": false}
+]},
+{"id": "ReopenWindow.on(craWindowOnScreen:craWindowHasKeyboard:craWindowMinimized:)", "takes": [["craWindowOnScreen", "Bool"], ["craWindowHasKeyboard", "Bool"], ["craWindowMinimized", "Bool"]], "gives": "ReopenWindow", "cases": [
+  {"name": "edge 1", "in": {"craWindowHasKeyboard":false,"craWindowMinimized":false,"craWindowOnScreen":false}, "out": "browserWindow"},
+  {"name": "edge 2", "in": {"craWindowHasKeyboard":true,"craWindowMinimized":false,"craWindowOnScreen":true}, "out": "keyWindow"},
+  {"name": "edge 3", "in": {"craWindowHasKeyboard":false,"craWindowMinimized":true,"craWindowOnScreen":false}, "out": "minimizedWindow"},
+  {"name": "edge 4", "in": {"craWindowHasKeyboard":false,"craWindowMinimized":false,"craWindowOnScreen":true}, "out": "frontWindow"},
+  {"name": "edge 5", "in": {"craWindowHasKeyboard":true,"craWindowMinimized":false,"craWindowOnScreen":false}, "out": "browserWindow"},
+  {"name": "edge 6", "in": {"craWindowHasKeyboard":true,"craWindowMinimized":true,"craWindowOnScreen":false}, "out": "minimizedWindow"},
+  {"name": "edge 7", "in": {"craWindowHasKeyboard":false,"craWindowMinimized":true,"craWindowOnScreen":true}, "out": "frontWindow"},
+  {"name": "edge 8", "in": {"craWindowHasKeyboard":true,"craWindowMinimized":true,"craWindowOnScreen":true}, "out": "keyWindow"}
+]}
+]}

@@ -1,0 +1,37 @@
+{"format": 1, "source": "HistoryTitle.swift", "functions": [
+{"id": "HistoryTitle.finished(at:visit:)", "takes": [["self", "HistoryTitle"], ["now", "Date"], ["visit", "String"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"now":"2026-11-12T16:13:20Z","self":{"visit":null},"visit":"https://www.reddit.com/"}, "out": {"self":{"changed":{"visit":"https://www.reddit.com/"}}}},
+  {"name": "edge 1", "in": {"now":"2026-01-15T12:00:00.300Z","self":{"visit":null},"visit":"Https://www.reddit.com/r/swift/comments/abc/a_post/"}, "out": {"self":{"changed":{"visit":"Https://www.reddit.com/r/swift/comments/abc/a_post/"}}}},
+  {"name": "from the tests 2", "in": {"now":"2026-11-12T16:13:20Z","self":{"visit":null},"visit":"https://linear.app/cra/issue/CRA-1"}, "out": {"self":{"changed":{"visit":"https://linear.app/cra/issue/CRA-1"}}}},
+  {"name": "from the tests 3", "in": {"now":"2026-11-12T16:13:20Z","self":{"visit":null},"visit":"https://linear.app/cra/issue/CRA-12"}, "out": {"self":{"changed":{"visit":"https://linear.app/cra/issue/CRA-12"}}}},
+  {"name": "from the tests 4", "in": {"now":"2026-11-12T16:13:20Z","self":{"visit":null},"visit":"https://linear.app/cra/issue/CRA-12/command-bar-jumps"}, "out": {"self":{"changed":{"visit":"https://linear.app/cra/issue/CRA-12/command-bar-jumps"}}}},
+  {"name": "edge 2", "in": {"now":"2025-12-16T12:00:00Z","self":{},"visit":"CRA-12 Command bar jumps"}, "out": {"self":{"changed":{"visit":"CRA-12 Command bar jumps"}}}}
+]},
+{"id": "HistoryTitle.leaves()", "takes": [["self", "HistoryTitle"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"visit":null}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "HistoryTitle.maxChanges", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "HistoryTitle.movedWithinPage(to:replaced:at:)", "takes": [["self", "HistoryTitle"], ["url", "String"], ["replaced", "Bool"], ["now", "Date"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"now":"2026-11-12T16:14:20Z","replaced":false,"self":{"visit":"https://www.reddit.com/"},"url":"https://www.reddit.com/r/swift/comments/abc/a_post/"}, "out": {"result":true,"self":{"changed":{"visit":"https://www.reddit.com/r/swift/comments/abc/a_post/"}}}},
+  {"name": "from the tests 2", "in": {"now":"2026-11-12T16:13:20Z","replaced":true,"self":{"visit":"https://linear.app/cra/issue/CRA-1"},"url":"https://linear.app/cra/issue/CRA-1/a-named-issue"}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 1", "in": {"now":"2026-01-15T12:00:00.500Z","replaced":true,"self":{"visit":"https://www.reddit.com/r/swift/comments/abc/a_post/"},"url":"#"}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"now":"2026-11-12T16:13:20Z","replaced":false,"self":{"visit":"https://linear.app/cra/issue/CRA-1"},"url":"https://linear.app/cra/issue/CRA-1/a-named-issue#comments"}, "out": {"result":true,"self":{"changed":{"visit":"https://linear.app/cra/issue/CRA-1/a-named-issue#comments"}}}},
+  {"name": "from the tests 4", "in": {"now":"2026-11-12T16:14:20Z","replaced":false,"self":{"visit":"https://www.reddit.com/r/swift/comments/abc/a_post/"},"url":"https://www.reddit.com/r/swift/comments/abc/a_post/?sort=new#comments"}, "out": {"result":true,"self":{"changed":{"visit":"https://www.reddit.com/r/swift/comments/abc/a_post/?sort=new#comments"}}}},
+  {"name": "edge 2", "in": {"now":"2026-01-15T11:59:59Z","replaced":false,"self":{"visit":"https://linear.app/cra/issue/CRA-12"},"url":"a\nb\tc"}, "out": {"result":true,"self":{"changed":{"visit":"a\nb\tc"}}}}
+]},
+{"id": "HistoryTitle.started()", "takes": [["self", "HistoryTitle"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"visit":null}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "HistoryTitle.stopped()", "takes": [["self", "HistoryTitle"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"visit":"https://www.reddit.com/"}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "HistoryTitle.takes(at:)", "takes": [["self", "HistoryTitle"], ["now", "Date"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"now":"2026-11-12T16:12:50Z","self":{"visit":null}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"now":"2026-11-12T16:13:20.300Z","self":{"visit":"https://linear.app/cra/issue/CRA-12"}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "HistoryTitle.window", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 5}
+]}
+]}

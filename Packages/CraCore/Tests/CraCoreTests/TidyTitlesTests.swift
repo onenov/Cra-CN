@@ -37,6 +37,16 @@ struct TidyTitleRulesTests {
         #expect(rules.tidy("", url: "https://en.wikipedia.org/wiki/X") == "")
     }
 
+    /// What a tab's row shows, and what Tidy Tabs sorts by: the tidied title, but a name you gave stays as it is.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2974"))
+    func aTabShowsItsTidiedTitleOrItsOwnName() {
+        var tab = SidebarItem.tab("https://www.youtube.com/watch?v=a", title: "How to True a Wheel - YouTube", parent: nil)
+        #expect(rules.shown(tab) == "How to True a Wheel")
+        tab.title = "Wheels - YouTube"
+        #expect(rules.shown(tab) == "Wheels - YouTube")
+        #expect(rules.shown(SidebarItem.folder("Trip - YouTube", parent: nil)) == "Trip - YouTube")
+    }
+
     @Test func aRuleLeavingNothingKeepsTheTitle() throws {
         let json = #"{"a.com": {"siteName": "A", "rules": [{"title": {"removingPattern": ".*"}}]}}"#
         let r = TidyTitleRules(sites: try JSONDecoder().decode([String: TidyTitleRules.Site].self, from: Data(json.utf8)))

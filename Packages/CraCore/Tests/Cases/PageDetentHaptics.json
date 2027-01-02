@@ -1,0 +1,75 @@
+{"format": 1, "source": "PageDetentHaptics.swift", "functions": [
+{"id": "PageDetentHaptics.land(on:)", "takes": [["self", "PageDetentHaptics"], ["target", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"page":1},"target":0}, "out": {"result":true,"self":{"changed":{"page":0}}}},
+  {"name": "edge 2", "in": {"self":{"page":0},"target":0}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"self":{"page":201},"target":-1}, "out": {"result":true,"self":{"changed":{"page":-1}}}},
+  {"name": "edge 4", "in": {"self":{"page":1},"target":5}, "out": {"result":true,"self":{"changed":{"page":5}}}},
+  {"name": "edge 5", "in": {"self":{"page":5},"target":2}, "out": {"result":true,"self":{"changed":{"page":2}}}},
+  {"name": "edge 6", "in": {"self":{"page":0},"target":30}, "out": {"result":true,"self":{"changed":{"page":30}}}}
+]},
+{"id": "PageDetentHaptics.setOffDistance", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.01}
+]},
+{"id": "PageDetentHaptics.track(position:pages:)", "takes": [["self", "PageDetentHaptics"], ["position", "CGFloat"], ["pages", "ClosedRange<Int>"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"pages":[0,347],"position":0,"self":{"page":0}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"pages":[10,17],"position":17,"self":{"page":-2}}, "out": {"result":true,"self":{"changed":{"page":17}}}},
+  {"name": "edge 3", "in": {"pages":[0,301],"position":1440.5,"self":{"page":128}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"pages":[3,173],"position":12,"self":{"page":0}}, "out": {"result":true,"self":{"changed":{"page":12}}}},
+  {"name": "edge 5", "in": {"pages":[0,49],"position":0.15,"self":{"page":99}}, "out": {"result":true,"self":{"changed":{"page":0}}}},
+  {"name": "edge 6", "in": {"pages":[0,299],"position":2,"self":{"page":348}}, "out": {"result":true,"self":{"changed":{"page":2}}}},
+  {"name": "from the tests 1", "in": {"pages":[-1,1],"position":"NaN","self":{"page":0,"start":0}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"pages":[-1,1],"position":"Infinity","self":{"page":0,"start":0}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "PageDetentHaptics.trackSpaceSwipe(position:pages:)", "takes": [["self", "PageDetentHaptics"], ["position", "CGFloat"], ["pages", "ClosedRange<Int>"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"pages":[7,101],"position":0,"self":{"page":1}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"pages":[0,2],"position":1,"self":{"page":2}}, "out": {"result":true,"self":{"changed":{"page":1}}}},
+  {"name": "edge 3", "in": {"pages":[-7,-1],"position":0.054,"self":{"page":0}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"pages":[-2,1000],"position":-1,"self":{"page":800}}, "out": {"result":true,"self":{"changed":{"page":799}}}},
+  {"name": "edge 5", "in": {"pages":[63,128],"position":-127,"self":{"page":127}}, "out": {"result":true,"self":{"changed":{"page":126}}}},
+  {"name": "edge 6", "in": {"pages":[0,4],"position":3,"self":{"page":4}}, "out": {"result":true,"self":{"changed":{"page":3}}}},
+  {"name": "edge 7", "in": {"pages":[0,0],"position":0.02,"self":{"page":3}}, "out": {"result":true,"self":{"changed":{"page":0}}}},
+  {"name": "from the tests 1", "in": {"pages":[-1,1],"position":0.1,"self":{"page":0,"start":0}}, "out": {"result":true,"self":{"changed":{"page":1}}}},
+  {"name": "from the tests 2", "in": {"pages":[-1,1],"position":0.2,"self":{"page":1,"start":0}}, "out": {"result":true,"self":{"changed":{"page":0}}}},
+  {"name": "from the tests 3", "in": {"pages":[-1,1],"position":"NaN","self":{"page":0,"start":0}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 4", "in": {"pages":[-1,1],"position":0.004,"self":{"page":0,"start":0}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "SpaceSwipeLanding.flickSpeed", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "SpaceSwipeLanding.pages(travel:width:)", "takes": [["travel", "CGFloat"], ["width", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"travel":256,"width":1.9}, "out": -67.36842105263158},
+  {"name": "edge 2", "in": {"travel":0,"width":0}, "out": 0},
+  {"name": "edge 3", "in": {"travel":0.13,"width":0.5}, "out": -0.065},
+  {"name": "edge 4", "in": {"travel":0.6,"width":0}, "out": -0.3},
+  {"name": "edge 5", "in": {"travel":0.02,"width":0.02}, "out": -0.01},
+  {"name": "edge 6", "in": {"travel":-0.2,"width":0.2}, "out": 0.1},
+  {"name": "from the tests 1", "in": {"travel":300,"width":347}, "out": -0.4322766570605187}
+]},
+{"id": "SpaceSwipeLanding.step(position:velocity:pages:)", "takes": [["position", "CGFloat"], ["velocity", "CGFloat"], ["pages", "ClosedRange<Int>"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"pages":[0,2],"position":-0.8,"velocity":2.529}, "out": 1},
+  {"name": "edge 2", "in": {"pages":[0,99],"position":2.5,"velocity":-1}, "out": 0},
+  {"name": "edge 3", "in": {"pages":[0,19],"position":19,"velocity":0.04}, "out": 1},
+  {"name": "edge 4", "in": {"pages":[0,127],"position":330,"velocity":-300}, "out": 0},
+  {"name": "edge 5", "in": {"pages":[-1,4],"position":-1,"velocity":-2}, "out": -1},
+  {"name": "from the tests 1", "in": {"pages":[-1,0],"position":0.4,"velocity":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"pages":[0,2],"position":-0.7,"velocity":0}, "out": 0},
+  {"name": "from the tests 3", "in": {"pages":[-1,0],"position":-0.6,"velocity":0}, "out": -1},
+  {"name": "from the tests 4", "in": {"pages":[-1,1],"position":0.088,"velocity":7}, "out": 1},
+  {"name": "from the tests 5", "in": {"pages":[-1,1],"position":0.7,"velocity":0.3}, "out": 1},
+  {"name": "from the tests 6", "in": {"pages":[-1,1],"position":-0.05,"velocity":-2}, "out": -1},
+  {"name": "from the tests 7", "in": {"pages":[-1,1],"position":0.6,"velocity":-0.9}, "out": -1},
+  {"name": "from the tests 8", "in": {"pages":[-1,1],"position":-0.9,"velocity":-0.2}, "out": -1}
+]},
+{"id": "SpaceSwipeLanding.tracking", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "SpaceSwipeLanding.velocity(moved:span:width:)", "takes": [["moved", "CGFloat"], ["span", "Double"], ["width", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"moved":2,"span":400,"width":401}, "out": -6.234413965087281e-06},
+  {"name": "edge 2", "in": {"moved":0.4,"span":23,"width":0.5}, "out": -0.008695652173913044},
+  {"name": "edge 3", "in": {"moved":-0.97,"span":2,"width":60}, "out": 0.0040416666666666665},
+  {"name": "edge 4", "in": {"moved":0.2,"span":0.5,"width":3.99}, "out": -0.05012531328320802},
+  {"name": "edge 5", "in": {"moved":1216.484,"span":0.004,"width":6}, "out": 0},
+  {"name": "edge 6", "in": {"moved":945.793,"span":945.793,"width":1.000001}, "out": -0.49999950000050003},
+  {"name": "from the tests 1", "in": {"moved":-300,"span":0,"width":347}, "out": 0}
+]}
+]}

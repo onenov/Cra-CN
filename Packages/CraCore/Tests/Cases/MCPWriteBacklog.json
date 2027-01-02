@@ -1,0 +1,33 @@
+{"format": 1, "source": "MCPWriteBacklog.swift", "functions": [
+{"id": "MCPWriteBacklog.clear()", "takes": [["self", "MCPWriteBacklog"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPWriteBacklog.mayResume", "takes": [["self", "MCPWriteBacklog"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": true}
+]},
+{"id": "MCPWriteBacklog.pauseAbove", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 1048576}
+]},
+{"id": "MCPWriteBacklog.queued(_:)", "takes": [["self", "MCPWriteBacklog"], ["count", "Int"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"count":1,"self":{}}, "out": {"self":{"changed":{"bytes":1}}}},
+  {"name": "edge 2", "in": {"count":0,"self":{}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"count":2,"self":{}}, "out": {"self":{"changed":{"bytes":2}}}},
+  {"name": "edge 4", "in": {"count":12,"self":{}}, "out": {"self":{"changed":{"bytes":12}}}},
+  {"name": "edge 5", "in": {"count":61,"self":{}}, "out": {"self":{"changed":{"bytes":61}}}},
+  {"name": "edge 6", "in": {"count":400,"self":{}}, "out": {"self":{"changed":{"bytes":400}}}}
+]},
+{"id": "MCPWriteBacklog.resumeAt", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 262144}
+]},
+{"id": "MCPWriteBacklog.shouldPause", "takes": [["self", "MCPWriteBacklog"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": false}
+]},
+{"id": "MCPWriteBacklog.wrote(_:)", "takes": [["self", "MCPWriteBacklog"], ["count", "Int"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"count":5,"self":{}}, "out": {"self":{"changed":{"bytes":-5}}}},
+  {"name": "edge 2", "in": {"count":1,"self":{}}, "out": {"self":{"changed":{"bytes":-1}}}},
+  {"name": "edge 3", "in": {"count":0,"self":{}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"count":6,"self":{}}, "out": {"self":{"changed":{"bytes":-6}}}},
+  {"name": "edge 5", "in": {"count":11,"self":{}}, "out": {"self":{"changed":{"bytes":-11}}}},
+  {"name": "edge 6", "in": {"count":129,"self":{}}, "out": {"self":{"changed":{"bytes":-129}}}}
+]}
+]}

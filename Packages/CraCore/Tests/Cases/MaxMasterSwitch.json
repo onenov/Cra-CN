@@ -1,0 +1,44 @@
+{"format": 1, "source": "MaxMasterSwitch.swift", "functions": [
+{"id": "MaxMasterSwitch.footnote(_:)", "takes": [["status", "AppleIntelligenceStatus"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"status":"available"}, "out": "Runs on Apple Intelligence on this Mac. Nothing leaves it."},
+  {"name": "edge 2", "in": {"status":"off"}, "out": null},
+  {"name": "edge 3", "in": {"status":"preparing"}, "out": null},
+  {"name": "edge 4", "in": {"status":"unavailable"}, "out": null},
+  {"name": "edge 5", "in": {"status":"needsNewerMacOS"}, "out": null},
+  {"name": "edge 6", "in": {"status":"notOfferedToApps"}, "out": null},
+  {"name": "edge 7", "in": {"status":"needsAppleSilicon"}, "out": null},
+  {"name": "edge 8", "in": {"status":"needsAppleSiliconCopy"}, "out": null}
+]},
+{"id": "MaxMasterSwitch.isEmphasised(_:)", "takes": [["features", "[Bool]"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"features":[true,true]}, "out": false},
+  {"name": "from the tests 2", "in": {"features":[false,true]}, "out": true},
+  {"name": "edge 1", "in": {"features":[true]}, "out": false},
+  {"name": "edge 2", "in": {"features":[false,false,false,true,true,false]}, "out": true},
+  {"name": "edge 3", "in": {"features":[true,true,false]}, "out": true}
+]},
+{"id": "MaxMasterSwitch.pressTurnsOn(_:)", "takes": [["features", "[Bool]"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"features":[]}, "out": true},
+  {"name": "from the tests 2", "in": {"features":[true,true]}, "out": false},
+  {"name": "from the tests 3", "in": {"features":[false,true]}, "out": true},
+  {"name": "edge 1", "in": {"features":[true,true,true]}, "out": false},
+  {"name": "edge 2", "in": {"features":[false]}, "out": true}
+]},
+{"id": "MaxMasterSwitch.reason(_:)", "takes": [["status", "AppleIntelligenceStatus"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"status":"off"}, "out": "Apple Intelligence is off on this Mac."},
+  {"name": "edge 2", "in": {"status":"available"}, "out": null},
+  {"name": "edge 3", "in": {"status":"preparing"}, "out": "Apple Intelligence is still downloading."},
+  {"name": "edge 4", "in": {"status":"unavailable"}, "out": "Apple Intelligence isn’t available right now."},
+  {"name": "edge 5", "in": {"status":"needsNewerMacOS"}, "out": "Apple Intelligence needs macOS 26 or later."},
+  {"name": "edge 6", "in": {"status":"notOfferedToApps"}, "out": "Apple doesn’t offer its model to apps on this Mac yet."},
+  {"name": "edge 7", "in": {"status":"needsAppleSilicon"}, "out": "Apple Intelligence needs a Mac with Apple silicon."},
+  {"name": "edge 8", "in": {"status":"needsAppleSiliconCopy"}, "out": "This Intel copy of Cra can’t use it. Get Cra for Apple silicon."}
+]},
+{"id": "MaxMasterSwitch.title(_:)", "takes": [["features", "[Bool]"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"features":[]}, "out": "Turn On Max"},
+  {"name": "from the tests 2", "in": {"features":[true,true,true,true]}, "out": "Turn Off Max"},
+  {"name": "from the tests 3", "in": {"features":[true,false,true,false]}, "out": "Turn On All"},
+  {"name": "from the tests 4", "in": {"features":[false,false,false,false]}, "out": "Turn On Max"},
+  {"name": "edge 1", "in": {"features":[false]}, "out": "Turn On Max"},
+  {"name": "edge 2", "in": {"features":[true,true]}, "out": "Turn Off Max"}
+]}
+]}

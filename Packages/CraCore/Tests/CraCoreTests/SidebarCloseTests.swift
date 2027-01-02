@@ -29,6 +29,20 @@ struct SidebarCloseTests {
         #expect(SidebarClose.tab(pinned: true, current: false, navigatedAway: true, peeked: false).minus, "away from its page")
     }
 
+    /// Holding ⌘ turns a pinned tab's minus into an ✕ that archives it, wherever the minus shows; every other row's
+    /// button is the same with ⌘ as without.
+    @Test func commandArchivesPinnedTab() {
+        for (current, away, peeked) in [(true, false, false), (false, true, false), (false, false, true), (true, true, true)] {
+            #expect(SidebarClose.tab(pinned: true, current: current, navigatedAway: away, peeked: peeked).minus)
+            let held = SidebarClose.tab(pinned: true, current: current, navigatedAway: away, peeked: peeked, command: true)
+            #expect(held == .init(action: .archive, help: "Archive this tab"), "⌘W keeps the tab, so the tip doesn't name it")
+        }
+        for (pinned, current) in [(true, false), (false, true), (false, false)] {
+            #expect(SidebarClose.tab(pinned: pinned, current: current, navigatedAway: false, peeked: false, command: true)
+                == SidebarClose.tab(pinned: pinned, current: current, navigatedAway: false, peeked: false))
+        }
+    }
+
     @Test(.bug("https://github.com/crabrowser/cra/issues/139"))
     func splitRows() {
         #expect(SidebarClose.split(pinned: true, current: true) == .row(.init(action: .keep, help: "Close this item (⌘W)")))

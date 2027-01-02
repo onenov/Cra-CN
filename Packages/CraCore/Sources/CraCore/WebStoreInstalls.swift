@@ -87,6 +87,17 @@ extension ExtensionProfiles {
         folders[folder] = remaining.sorted()
         return false
     }
+
+    /// `folder` stops waiting for profiles that are gone, those not among `existing`: a profile deleted before the store
+    /// had its install kept the copy for good (#3172). True when no profile is left: the folder can go.
+    @discardableResult
+    public mutating func dropGoneProfiles(folder: String, existing: Set<String>) -> Bool {
+        guard let list = folders[folder] else { return false }
+        let left = list.filter(existing.contains)
+        guard left != list else { return false }
+        folders[folder] = left.isEmpty ? nil : left
+        return left.isEmpty
+    }
 }
 
 /// The Web Store copies the store refused to install, by profile (web-store-refused.json, #491):

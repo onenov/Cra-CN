@@ -7,6 +7,7 @@
 # user activation, so Chromium holds nothing) showed Arc's canvas, white while websites are light (FFFFFFx60). Colours
 # are sampled at the page's centre every frame from just before each link is followed (cra://debug?pageColours=).
 # nas.local is the fixture server under another name: another site, so another renderer.
+requires real-mac a picture of Cra's window on GitHub's virtual Mac leaves out the page, only the canvas behind it shows
 budget rss=900 stalls50=40
 pace 0.5
 arg --host-resolver-rules=MAP nas.local 127.0.0.1

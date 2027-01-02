@@ -1,0 +1,8 @@
+{"format": 1, "source": "ExtensionPopupPage.swift", "functions": [
+{"id": "ExtensionPopupPage.isPopup(address:extensionID:popupPath:)", "takes": [["address", "String"], ["extensionID", "String"], ["popupPath", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"address":"POPUP/INDEX.HTML","extensionID":"?","popupPath":"a\nb\tc"}, "out": false},
+  {"name": "from the tests 1", "in": {"address":"chrome-extension://nngceckbapebfimnlniiiahkandclblb/","extensionID":"nngceckbapebfimnlniiiahkandclblb","popupPath":"#/"}, "out": false},
+  {"name": "from the tests 2", "in": {"address":"chrome-extension://nngceckbapebfimnlniiiahkandclblb/options.html","extensionID":"nngceckbapebfimnlniiiahkandclblb","popupPath":"popup/index.html"}, "out": false},
+  {"name": "from the tests 3", "in": {"address":"chrome-extension://abcdefghijklmnopabcdefghijklmnop/popup.html?slow=1#/","extensionID":"abcdefghijklmnopabcdefghijklmnop","popupPath":"/popup.html"}, "out": true}
+]}
+]}

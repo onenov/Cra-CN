@@ -1,0 +1,72 @@
+{"format": 1, "source": "PageWatchPolicy.swift", "functions": [
+{"id": "PageWatchPolicy.Refusal.message", "takes": [["self", "PageWatchPolicy.Refusal"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"notAWebPage"}, "out": "Only web pages can be watched."},
+  {"name": "edge 2", "in": {"self":"incognito"}, "out": "Pages in an Incognito window can't be watched."},
+  {"name": "edge 3", "in": {"self":"localNetwork"}, "out": "Pages on this Mac or your local network can't be watched."}
+]},
+{"id": "PageWatchPolicy.canWatch(url:incognito:)", "takes": [["url", "String"], ["incognito", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"incognito":false,"url":"http://169.254.1.1/"}, "out": false},
+  {"name": "edge 2", "in": {"incognito":false,"url":"saml"}, "out": false},
+  {"name": "edge 3", "in": {"incognito":false,"url":"Http://0x7f.1/"}, "out": false},
+  {"name": "edge 4", "in": {"incognito":false,"url":"HTTP://LOCALHOST:3000/"}, "out": false},
+  {"name": "edge 5", "in": {"incognito":false,"url":"https://93.184.215.14/.http://0x7f.1/"}, "out": true},
+  {"name": "edge 6", "in": {"incognito":false,"url":"https://shop.example.com/kettlehttp://10.0.0.2/admin"}, "out": true},
+  {"name": "edge 7", "in": {"incognito":false,"url":"http://172.20.0.1/"}, "out": false},
+  {"name": "edge 8", "in": {"incognito":false,"url":"http://16.254.1.1/"}, "out": true},
+  {"name": "from the tests 1", "in": {"incognito":false,"url":"http://news.ycombinator.com/"}, "out": true},
+  {"name": "from the tests 2", "in": {"incognito":true,"url":"https://shop.example.com/kettle"}, "out": false}
+]},
+{"id": "PageWatchPolicy.loadRefusal(watchedURL:finalURL:status:)", "takes": [["watchedURL", "String"], ["finalURL", "String"], ["status", "Int"]], "gives": "PageWatchPolicy.LoadRefusal?", "cases": [
+  {"name": "edge 1", "in": {"finalURL":"http://192.168.1.1/","status":907,"watchedURL":"http://192.168.1.1/"}, "out": {"notAllowed":["localNetwork"]}},
+  {"name": "edge 2", "in": {"finalURL":"sign_in","status":0,"watchedURL":"192.168.0.1"}, "out": {"notAllowed":["notAWebPage"]}},
+  {"name": "edge 3", "in": {"finalURL":"https://www.amazon.com/ap/signin","status":503,"watchedURL":"idp"}, "out": {"errorStatus":[503]}},
+  {"name": "edge 4", "in": {"finalURL":"Https://example.com/oauth/authorize?client_id=1","status":2,"watchedURL":"."}, "out": "signIn"},
+  {"name": "edge 5", "in": {"finalURL":"https://www.example.com/moved-here","status":50,"watchedURL":" https://www.amazon.com/ap/signin "}, "out": null},
+  {"name": "edge 6", "in": {"finalURL":"http://192.","status":503,"watchedURL":"HTTP://192.168.1.1/"}, "out": {"notAllowed":["localNetwork"]}},
+  {"name": "edge 7", "in": {"finalURL":"https://shop.example.com/kettle","status":2,"watchedURL":"  "}, "out": null},
+  {"name": "edge 8", "in": {"finalURL":"https://shop.exampl","status":65,"watchedURL":"https://shop.example.com/account/orders"}, "out": null},
+  {"name": "edge 9", "in": {"finalURL":"https://status.example.com/login","status":301,"watchedURL":"https://shop.example.com/kettle-logon"}, "out": "signIn"},
+  {"name": "edge 10", "in": {"finalURL":"https://example.com/oauth/authorize?client_id=1.auth","status":200,"watchedURL":"file:///Users/me/a.pdf"}, "out": "signIn"},
+  {"name": "from the tests 1", "in": {"finalURL":"chrome-error://chromewebdata/","status":0,"watchedURL":"https://shop.example.com/kettle"}, "out": {"notAllowed":["notAWebPage"]}},
+  {"name": "from the tests 2", "in": {"finalURL":"https://shop.example.com/kettle","status":200,"watchedURL":"https://shop.example.com/kettle"}, "out": null},
+  {"name": "from the tests 3", "in": {"finalURL":"https://accounts.example.com/sso","status":200,"watchedURL":"https://status.example.com/login"}, "out": null},
+  {"name": "from the tests 4", "in": {"finalURL":"https://www.example.com/moved-here","status":301,"watchedURL":"https://shop.example.com/kettle"}, "out": null},
+  {"name": "from the tests 5", "in": {"finalURL":"https://login.microsoftonline.com/common/oauth2/authorize","status":200,"watchedURL":"https://shop.example.com/account/orders"}, "out": "signIn"},
+  {"name": "word log-in", "in": {"finalURL":"https://accounts.example.com/sso","status":200,"watchedURL":"https://status.example.com/log-in"}, "out": null},
+  {"name": "word saml", "in": {"finalURL":"https://accounts.example.com/sso","status":200,"watchedURL":"https://status.example.com/saml"}, "out": null},
+  {"name": "word sign-in", "in": {"finalURL":"https://accounts.example.com/sso","status":200,"watchedURL":"https://status.example.com/sign-in"}, "out": null},
+  {"name": "word sso", "in": {"finalURL":"https://accounts.example.com/sso","status":200,"watchedURL":"https://status.example.com/sso"}, "out": null}
+]},
+{"id": "PageWatchPolicy.pausedRequest(_:)", "takes": [["params", "String"]], "gives": "PageWatchPolicy.PausedRequest?", "cases": [
+  {"name": "edge 1", "in": {"params":":"}, "out": null},
+  {"name": "from the tests 1", "in": {"params":"{}"}, "out": null},
+  {"name": "from the tests 2", "in": {"params":"{\"requestId\":\"7\"}"}, "out": {"frameID":"","id":"7","isAllowed":false,"url":""}},
+  {"name": "from the tests 3", "in": {"params":"{\"requestId\":\"interception-1\",\"frameId\":\"F1\",\"resourceType\":\"Document\",\"request\":{\"url\":\"about:blank\",\"method\":\"GET\"}}"}, "out": {"frameID":"F1","id":"interception-1","isAllowed":true,"url":"about:blank"}},
+  {"name": "from the tests 4", "in": {"params":"{\"requestId\":\"interception-1\",\"frameId\":\"F1\",\"resourceType\":\"Document\",\"request\":{\"url\":\"http://0x7f.1/\",\"method\":\"GET\"}}"}, "out": {"frameID":"F1","id":"interception-1","isAllowed":false,"url":"http://0x7f.1/"}},
+  {"name": "from the tests 5", "in": {"params":"{\"requestId\":\"interception-1\",\"frameId\":\"F1\",\"resourceType\":\"Document\",\"request\":{\"url\":\"http://127.0.0.1/\",\"method\":\"GET\"}}"}, "out": {"frameID":"F1","id":"interception-1","isAllowed":false,"url":"http://127.0.0.1/"}},
+  {"name": "from the tests 6", "in": {"params":"{\"requestId\":\"interception-1\",\"frameId\":\"F1\",\"resourceType\":\"Document\",\"request\":{\"url\":\"http://localhost:8080/\",\"method\":\"GET\"}}"}, "out": {"frameID":"F1","id":"interception-1","isAllowed":false,"url":"http://localhost:8080/"}},
+  {"name": "from the tests 7", "in": {"params":"{\"requestId\":\"interception-1\",\"frameId\":\"F1\",\"resourceType\":\"Document\",\"request\":{\"url\":\"http://nas.local/status\",\"method\":\"GET\"}}"}, "out": {"frameID":"F1","id":"interception-1","isAllowed":false,"url":"http://nas.local/status"}},
+  {"name": "from the tests 8", "in": {"params":"{\"requestId\":\"interception-1\",\"frameId\":\"F1\",\"resourceType\":\"Document\",\"request\":{\"url\":\"http://192.168.1.1/admin\",\"method\":\"GET\"}}"}, "out": {"frameID":"F1","id":"interception-1","isAllowed":false,"url":"http://192.168.1.1/admin"}},
+  {"name": "word url", "in": {"params":"{\"requestId\":\"interception-1\",\"url\":\"F1\",\"resourceType\":\"Document\",\"request\":{\"url\":\"about:blank\",\"method\":\"GET\"}}"}, "out": {"frameID":"","id":"interception-1","isAllowed":true,"url":"about:blank"}}
+]},
+{"id": "PageWatchPolicy.refusal(url:incognito:)", "takes": [["url", "String"], ["incognito", "Bool"]], "gives": "PageWatchPolicy.Refusal?", "cases": [
+  {"name": "edge 1", "in": {"incognito":false,"url":"HTTP://127.0.0.1/"}, "out": "localNetwork"},
+  {"name": "edge 2", "in": {"incognito":false,"url":"https://shop.example.com/kettle-accounts"}, "out": null},
+  {"name": "edge 3", "in": {"incognito":false,"url":"http://0177.0.0.1/"}, "out": "localNetwork"},
+  {"name": "edge 4", "in": {"incognito":false,"url":"http://192.168.1.1/"}, "out": "localNetwork"},
+  {"name": "edge 5", "in": {"incognito":false,"url":"https://93.184.215.14/http://192.168.1.1/"}, "out": null},
+  {"name": "edge 6", "in": {"incognito":false,"url":"aut"}, "out": "notAWebPage"},
+  {"name": "edge 7", "in": {"incognito":false,"url":"http://192168.1.1/"}, "out": "localNetwork"},
+  {"name": "edge 8", "in": {"incognito":false,"url":"http://172.20.0.1/"}, "out": "localNetwork"},
+  {"name": "edge 9", "in": {"incognito":false,"url":"HTTP://169.254.1.1/"}, "out": "localNetwork"},
+  {"name": "edge 10", "in": {"incognito":true,"url":"https://shop.example.com/kettle?ref=1"}, "out": "incognito"},
+  {"name": "from the tests 1", "in": {"incognito":false,"url":"about:blank"}, "out": "notAWebPage"},
+  {"name": "from the tests 2", "in": {"incognito":false,"url":"http://[::1]/"}, "out": "localNetwork"},
+  {"name": "from the tests 3", "in": {"incognito":false,"url":"http://0x7f.1/"}, "out": "localNetwork"},
+  {"name": "from the tests 4", "in": {"incognito":false,"url":"http://router/"}, "out": "localNetwork"},
+  {"name": "from the tests 5", "in": {"incognito":false,"url":"http://10.0.0.2/admin"}, "out": "localNetwork"},
+  {"name": "from the tests 6", "in": {"incognito":false,"url":"http://nas.home.arpa/"}, "out": "localNetwork"},
+  {"name": "from the tests 7", "in": {"incognito":false,"url":"http://news.ycombinator.com/"}, "out": null},
+  {"name": "from the tests 8", "in": {"incognito":false,"url":"https://user:secret@shop.example.com/"}, "out": "localNetwork"}
+]}
+]}

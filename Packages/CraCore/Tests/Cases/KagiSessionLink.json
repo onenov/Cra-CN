@@ -1,0 +1,88 @@
+{"format": 1, "source": "KagiSessionLink.swift", "functions": [
+{"id": "KagiSessionLink.address(_:token:)", "takes": [["searchURL", "String"], ["token", "String?"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"searchURL":"about:blank","token":"&"}, "out": "about:blank"},
+  {"name": "edge 2", "in": {"searchURL":"Suggestions need no session","token":"https://example.com/search?q=a"}, "out": "Suggestions need no session"},
+  {"name": "edge 3", "in": {"searchURL":"HTTP","token":null}, "out": "HTTP"},
+  {"name": "edge 4", "in": {"searchURL":"Cra Kagi Session Link","token":"www.kagi.com"}, "out": "Cra Kagi Session Link"},
+  {"name": "edge 5", "in": {"searchURL":"q={searchTerms}","token":"q={searchTerms}"}, "out": "q={searchTerms}"},
+  {"name": "edge 6", "in": {"searchURL":"pizza ovens","token":"192.168.0.1"}, "out": "pizza ovens"},
+  {"name": "edge 7", "in": {"searchURL":"https://kagi.com/search?token=AbC123.xyz-_9&q=a%20b token","token":"no token: Kagi's own addressa b"}, "out": "https://kagi.com/search?token=AbC123.xyz-_9&q=a%20b token"},
+  {"name": "edge 8", "in": {"searchURL":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","token":" xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "}, "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},
+  {"name": "from the tests 1", "in": {"searchURL":"https://kagi.com/search?q=a%20b","token":null}, "out": "https://kagi.com/search?q=a%20b"},
+  {"name": "from the tests 2", "in": {"searchURL":"https://kagi.com/search?q=a%20b","token":"AbC123.xyz-_9"}, "out": "https://kagi.com/search?token=AbC123.xyz-_9&q=a%20b"}
+]},
+{"id": "KagiSessionLink.engine(_:token:)", "takes": [["engine", "ChromiumSearchEngine"], ["token", "String?"]], "gives": "ChromiumSearchEngine", "cases": [
+  {"name": "from the tests 1", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?q={searchTerms}"},"token":"OwnToken1297"}, "out": {"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?token=OwnToken1297&q={searchTerms}"}},
+  {"name": "from the tests 2", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"kagi.com","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?token=AbC123.xyz-_9&q={searchTerms}"},"token":null}, "out": {"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"kagi.com","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?q={searchTerms}"}},
+  {"name": "from the tests 3", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?q={searchTerms}"},"token":"CraTest1297abc"}, "out": {"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?token=CraTest1297abc&q={searchTerms}"}},
+  {"name": "from the tests 4", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"kagi.com","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?q={searchTerms}"},"token":"abcdefgh1234"}, "out": {"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"kagi.com","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?token=abcdefgh1234&q={searchTerms}"}},
+  {"name": "from the tests 5", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"kagi.com","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?q={searchTerms}"},"token":"AbC123.xyz-_9"}, "out": {"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"kagi.com","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?token=AbC123.xyz-_9&q={searchTerms}"}},
+  {"name": "edge 1", "in": {"engine":{"faviconURL":"","id":4,"isActive":0,"keyword":"example.com","name":"example.com","prepopulateID":0,"safeForAutoreplace":true,"starterPackID":0,"suggestURL":"","syncGUID":"","url":"https://example.com/?s={searchTerms}"},"token":null}, "out": {"faviconURL":"","id":4,"isActive":0,"keyword":"example.com","name":"example.com","prepopulateID":0,"safeForAutoreplace":true,"starterPackID":0,"suggestURL":"","syncGUID":"","url":"https://kagi.com/search?q={searchTerms}"}}
+]},
+{"id": "KagiSessionLink.fileContents(_:)", "takes": [["token", "String"]], "gives": "Data", "cases": [
+  {"name": "from the tests 1", "in": {"token":"CraTest1297abc"}, "out": "Q3JhVGVzdDEyOTdhYmM="},
+  {"name": "edge 1", "in": {"token":"Craest1297abc"}, "out": "Q3JhZXN0MTI5N2FiYw=="},
+  {"name": "edge 2", "in": {"token":"github.com/a/b"}, "out": "Z2l0aHViLmNvbS9hL2I="},
+  {"name": "edge 3", "in": {"token":"not a token!not a token!"}, "out": "bm90IGEgdG9rZW4hbm90IGEgdG9rZW4h"},
+  {"name": "edge 4", "in": {"token":"not a token!"}, "out": "bm90IGEgdG9rZW4h"},
+  {"name": "edge 5", "in": {"token":"Cratest1297abc"}, "out": "Q3JhdGVzdDEyOTdhYmM="},
+  {"name": "from the tests 2", "in": {"token":"AbC123.xyz-_9"}, "out": "QWJDMTIzLnh5ei1fOQ=="}
+]},
+{"id": "KagiSessionLink.fileName", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Cra Kagi Session Link"}
+]},
+{"id": "KagiSessionLink.masked(_:)", "takes": [["token", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"token":"abcdefgh1234"}, "out": "••••1234"},
+  {"name": "edge 1", "in": {"token":"Kagi"}, "out": "••••Kagi"},
+  {"name": "edge 2", "in": {"token":"••••1234 mailto:a@example.com"}, "out": "••••.com"},
+  {"name": "edge 3", "in": {"token":"/"}, "out": "••••/"},
+  {"name": "edge 4", "in": {"token":"kagi"}, "out": "••••kagi"},
+  {"name": "edge 5", "in": {"token":"&"}, "out": "••••&"}
+]},
+{"id": "KagiSessionLink.offers(_:)", "takes": [["engine", "ChromiumSearchEngine"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"engine":{"faviconURL":"","id":0,"isActive":1,"keyword":"kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"","syncGUID":"","url":"https://evil.example/?q={searchTerms}"}}, "out": false},
+  {"name": "from the tests 2", "in": {"engine":{"faviconURL":"https://www.google.com/favicon.ico","id":0,"isActive":0,"keyword":"google.com","name":"Google","prepopulateID":1,"safeForAutoreplace":true,"starterPackID":0,"suggestURL":"https://www.google.com/complete/search?client=chrome&ie=utf-8&oe=utf-8&q={searchTerms}","syncGUID":"","url":"{google:baseURL}search?q={searchTerms}&ie={inputEncoding}"}}, "out": false},
+  {"name": "from the tests 3", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?q={searchTerms}"}}, "out": true}
+]},
+{"id": "KagiSessionLink.saved(fromFile:)", "takes": [["data", "Data?"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"data":""}, "out": null},
+  {"name": "from the tests 2", "in": {"data":"bm90IGEgdG9rZW4h"}, "out": null},
+  {"name": "from the tests 3", "in": {"data":"Q3JhVGVzdDEyOTdhYmMK"}, "out": "CraTest1297abc"},
+  {"name": "from the tests 4", "in": {"data":null}, "out": null},
+  {"name": "edge 1", "in": {"data":"QS9CL0MuVFhU"}, "out": null},
+  {"name": "edge 2", "in": {"data":"d3d3LmthZ2ku"}, "out": "www.kagi."},
+  {"name": "edge 3", "in": {"data":"MTkyLjE2OC4wLjE="}, "out": "192.168.0.1"},
+  {"name": "edge 4", "in": {"data":"fHxhZHMuZXhhbXBsZS5jb21e"}, "out": null},
+  {"name": "from the tests 5", "in": {"data":"QWJDMTIzLnh5ei1fOQ=="}, "out": "AbC123.xyz-_9"}
+]},
+{"id": "KagiSessionLink.searching(_:saved:)", "takes": [["engine", "ChromiumSearchEngine"], ["saved", "String?"]], "gives": "ChromiumSearchEngine", "cases": [
+  {"name": "from the tests 1", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?q={searchTerms}"},"saved":null}, "out": {"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?q={searchTerms}"}},
+  {"name": "from the tests 2", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?token=OwnToken1297&q={searchTerms}"},"saved":"CraTest1297abc"}, "out": {"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?token=OwnToken1297&q={searchTerms}"}},
+  {"name": "from the tests 3", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?q={searchTerms}"},"saved":"CraTest1297abc"}, "out": {"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?token=CraTest1297abc&q={searchTerms}"}},
+  {"name": "from the tests 4", "in": {"engine":{"faviconURL":"https://www.google.com/favicon.ico","id":0,"isActive":0,"keyword":"google.com","name":"Google","prepopulateID":1,"safeForAutoreplace":true,"starterPackID":0,"suggestURL":"https://www.google.com/complete/search?client=chrome&ie=utf-8&oe=utf-8&q={searchTerms}","syncGUID":"","url":"{google:baseURL}search?q={searchTerms}&ie={inputEncoding}"},"saved":"CraTest1297abc"}, "out": {"faviconURL":"https://www.google.com/favicon.ico","id":0,"isActive":0,"keyword":"google.com","name":"Google","prepopulateID":1,"safeForAutoreplace":true,"starterPackID":0,"suggestURL":"https://www.google.com/complete/search?client=chrome&ie=utf-8&oe=utf-8&q={searchTerms}","syncGUID":"","url":"{google:baseURL}search?q={searchTerms}&ie={inputEncoding}"}},
+  {"name": "edge 1", "in": {"engine":{"faviconURL":"","id":16,"isActive":1,"keyword":"yt","name":"YouTube","prepopulateID":0,"safeForAutoreplace":true,"starterPackID":0,"suggestURL":"","syncGUID":"","url":"https://www.youtube.com/results?search_query={searchTerms}&page={startPage?}&utm_source=opensearch"},"saved":"CraTest1297abc"}, "out": {"faviconURL":"","id":16,"isActive":1,"keyword":"yt","name":"YouTube","prepopulateID":0,"safeForAutoreplace":true,"starterPackID":0,"suggestURL":"","syncGUID":"","url":"https://www.youtube.com/results?search_query={searchTerms}&page={startPage?}&utm_source=opensearch"}},
+  {"name": "edge 2", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"kagi.com","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?token=AbC123.xyz-_9&q={searchTerms}"},"saved":"A"}, "out": {"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"kagi.com","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?token=AbC123.xyz-_9&q={searchTerms}"}}
+]},
+{"id": "KagiSessionLink.token(in:)", "takes": [["pasted", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"pasted":""}, "out": null},
+  {"name": "from the tests 2", "in": {"pasted":"abcd efgh 1234"}, "out": null},
+  {"name": "from the tests 3", "in": {"pasted":"https://kagi.com/search?q=cats"}, "out": null},
+  {"name": "from the tests 4", "in": {"pasted":"abcdefgh1234.QRS"}, "out": "abcdefgh1234.QRS"},
+  {"name": "from the tests 5", "in": {"pasted":"  kagi.com/search?token=abcdefgh1234\n"}, "out": "abcdefgh1234"},
+  {"name": "from the tests 6", "in": {"pasted":"https://evil.example/search?token=abcdefgh1234"}, "out": null},
+  {"name": "from the tests 7", "in": {"pasted":"https://kagi.com/search?token=AbC123.xyz-_9&q=%s"}, "out": "AbC123.xyz-_9"},
+  {"name": "from the tests 8", "in": {"pasted":"https://www.kagi.com/search?q=x&token=abcdefgh1234"}, "out": "abcdefgh1234"},
+  {"name": "edge 1", "in": {"pasted":"q={searchTerms}"}, "out": null},
+  {"name": "edge 2", "in": {"pasted":"æøå É 日本語"}, "out": null},
+  {"name": "edge 3", "in": {"pasted":"www.kagi.com"}, "out": "www.kagi.com"},
+  {"name": "from the tests 9", "in": {"pasted":"https://kagi.com/search?token=abcdefgh1234"}, "out": "abcdefgh1234"}
+]},
+{"id": "KagiSessionLink.token(of:)", "takes": [["engine", "ChromiumSearchEngine"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?q={searchTerms}"}}, "out": null},
+  {"name": "from the tests 2", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"@kagi","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?token=OwnToken1297&q={searchTerms}"}}, "out": "OwnToken1297"},
+  {"name": "from the tests 3", "in": {"engine":{"faviconURL":"https://kagi.com/favicon.ico","id":0,"isActive":1,"keyword":"kagi.com","name":"Kagi","prepopulateID":0,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"https://kagi.com/api/autosuggest?q={searchTerms}","syncGUID":"","url":"https://kagi.com/search?token=AbC123.xyz-_9&q={searchTerms}"}}, "out": "AbC123.xyz-_9"},
+  {"name": "edge 1", "in": {"engine":{"faviconURL":"","id":7,"isActive":-256,"keyword":"bing.com","name":"Microsoft Bing","prepopulateID":3,"safeForAutoreplace":true,"starterPackID":0,"suggestURL":"","syncGUID":"","url":"https://www.bing.com/search?q={searchTerms}"}}, "out": null},
+  {"name": "edge 2", "in": {"engine":{"faviconURL":"kagi.com-Cra Kagi Session Link","id":0,"isActive":-3600,"keyword":"<B CLASS=\"X\">&AMP;</B>","name":"","prepopulateID":0,"safeForAutoreplace":true,"starterPackID":-60,"suggestURL":" ","syncGUID":"","url":"kagi.com."}}, "out": null},
+  {"name": "edge 3", "in": {"engine":{"faviconURL":"HTTPS://KAGI.COM/SEARCH?TOKEN=ABC123.XYZ-_9&Q=A%20B","id":0,"isActive":1,"keyword":"HTTPS://KAGI.COM/SEARCH?TOKEN=ABC123.XYZ-_9&Q=A%20B","name":"HTTPS://KAGI.COM/SEARCH?TOKEN=ABC123.XYZ-_9&Q=A%20B","prepopulateID":0,"safeForAutoreplace":true,"starterPackID":25,"suggestURL":"007","syncGUID":"3.5","url":"HTTPS://KAGI.COM/SEARCH?TOKEN=ABC123.XYZ-_9&Q=A%20B"}}, "out": null}
+]}
+]}

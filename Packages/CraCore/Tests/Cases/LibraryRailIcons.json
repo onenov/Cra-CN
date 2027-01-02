@@ -1,0 +1,242 @@
+{"format": 1, "source": "LibraryRailIcons.swift", "functions": [
+{"id": "LibraryRailIcon.selectionEnd", "takes": [["self", "LibraryRailIcon"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":"media"}, "out": 35},
+  {"name": "edge 2", "in": {"self":"boosts"}, "out": 45},
+  {"name": "edge 3", "in": {"self":"easels"}, "out": 35},
+  {"name": "edge 4", "in": {"self":"spaces"}, "out": 35},
+  {"name": "edge 5", "in": {"self":"archive"}, "out": 35},
+  {"name": "edge 6", "in": {"self":"downloads"}, "out": 35}
+]},
+{"id": "LibraryRailIcons.Player.duration", "takes": [["self", "LibraryRailIcons.Player"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":{"icon":"boosts"}}, "out": 0.7333333333333333},
+  {"name": "edge 2", "in": {"self":{"icon":"media"}}, "out": 0.5666666666666667},
+  {"name": "edge 3", "in": {"self":{"icon":"spaces"}}, "out": 0.5666666666666667},
+  {"name": "edge 4", "in": {"self":{"icon":"easels"}}, "out": 0.5666666666666667},
+  {"name": "edge 5", "in": {"self":{"icon":"archive"}}, "out": 0.5666666666666667},
+  {"name": "edge 6", "in": {"self":{"icon":"downloads"}}, "out": 0.5666666666666667}
+]},
+{"id": "LibraryRailIcons.Player.finish()", "takes": [["self", "LibraryRailIcons.Player"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"icon":"spaces"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{"icon":"media"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"self":{"icon":"easels"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"self":{"icon":"boosts"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"self":{"icon":"archive"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"self":{"icon":"downloads"}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "LibraryRailIcons.Player.frame(at:)", "takes": [["self", "LibraryRailIcons.Player"], ["time", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":{"icon":"easels"},"time":1e-06}, "out": 1},
+  {"name": "edge 2", "in": {"self":{"icon":"media"},"time":98}, "out": 1},
+  {"name": "edge 3", "in": {"self":{"icon":"spaces"},"time":2.16}, "out": 1},
+  {"name": "edge 4", "in": {"self":{"icon":"boosts"},"time":1234.5}, "out": 1},
+  {"name": "edge 5", "in": {"self":{"icon":"archive"},"time":128.01}, "out": 1},
+  {"name": "edge 6", "in": {"self":{"icon":"downloads"},"time":0.7333}, "out": 1},
+  {"name": "from the tests 1", "in": {"self":{"icon":"boosts"},"time":0}, "out": 1},
+  {"name": "from the tests 2", "in": {"self":{"icon":"easels"},"time":0}, "out": 1},
+  {"name": "from the tests 3", "in": {"self":{"icon":"spaces"},"time":0}, "out": 1},
+  {"name": "from the tests 4", "in": {"self":{"icon":"archive"},"time":0}, "out": 1},
+  {"name": "from the tests 5", "in": {"self":{"icon":"media"},"time":0.1}, "out": 1},
+  {"name": "from the tests 6", "in": {"self":{"icon":"downloads"},"time":0}, "out": 1}
+]},
+{"id": "LibraryRailIcons.Player.isSettled(at:)", "takes": [["self", "LibraryRailIcons.Player"], ["time", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"icon":"boosts"},"time":6000}, "out": true},
+  {"name": "edge 2", "in": {"self":{"icon":"spaces"},"time":0.49}, "out": true},
+  {"name": "edge 3", "in": {"self":{"icon":"media"},"time":64}, "out": true},
+  {"name": "edge 4", "in": {"self":{"icon":"archive"},"time":100}, "out": true},
+  {"name": "edge 5", "in": {"self":{"icon":"easels"},"time":1.001}, "out": true},
+  {"name": "edge 6", "in": {"self":{"icon":"downloads"},"time":20}, "out": true},
+  {"name": "from the tests 1", "in": {"self":{"icon":"easels"},"time":0}, "out": true},
+  {"name": "from the tests 2", "in": {"self":{"icon":"spaces"},"time":0}, "out": true},
+  {"name": "from the tests 3", "in": {"self":{"icon":"media"},"time":0.1}, "out": true},
+  {"name": "from the tests 4", "in": {"self":{"icon":"boosts"},"time":0.1}, "out": true},
+  {"name": "from the tests 5", "in": {"self":{"icon":"archive"},"time":0.1}, "out": true},
+  {"name": "from the tests 6", "in": {"self":{"icon":"downloads"},"time":0.1}, "out": true}
+]},
+{"id": "LibraryRailIcons.Player.selected(at:)", "takes": [["self", "LibraryRailIcons.Player"], ["time", "Double"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"icon":"easels"},"time":0.382}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{"icon":"media"},"time":14.6}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"self":{"icon":"boosts"},"time":7.01}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"self":{"icon":"spaces"},"time":1234.5}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"self":{"icon":"archive"},"time":0.7333}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"self":{"icon":"downloads"},"time":0.032}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"self":{"icon":"easels"},"time":1440}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"self":{"icon":"media"},"time":10}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"self":{"icon":"spaces"},"time":0}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"self":{"icon":"boosts"},"time":10}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 4", "in": {"self":{"icon":"archive"},"time":10}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 5", "in": {"self":{"icon":"downloads"},"time":0}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "LibraryRailIcons.Player.settle()", "takes": [["self", "LibraryRailIcons.Player"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"icon":"boosts"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{"icon":"media"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"self":{"icon":"easels"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"self":{"icon":"spaces"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"self":{"icon":"archive"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"self":{"icon":"downloads"}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "LibraryRailIcons.Track.ease(_:_:_:)", "takes": [["t", "Double"], ["out", "CGPoint"], ["into", "CGPoint"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"into":{"x":3.7,"y":0.05},"out":{"x":2.7,"y":1.18},"t":2.7}, "out": 1},
+  {"name": "edge 2", "in": {"into":{"x":2.1,"y":1.05},"out":{"x":0.05,"y":17},"t":0.05}, "out": 3.5510488359967636},
+  {"name": "edge 3", "in": {"into":{"x":2.223,"y":4},"out":{"x":199,"y":0.1},"t":199}, "out": 1},
+  {"name": "edge 4", "in": {"into":{"x":11.99,"y":-0.8},"out":{"x":12,"y":-0.3},"t":-0.3}, "out": 0},
+  {"name": "edge 5", "in": {"into":{"x":100,"y":8},"out":{"x":30,"y":0.195},"t":0}, "out": 0},
+  {"name": "edge 6", "in": {"into":{"x":5,"y":1},"out":{"x":1.99,"y":5},"t":1e-06}, "out": 2.512206273907961e-06},
+  {"name": "edge 7", "in": {"into":{"x":9999,"y":9999},"out":{"x":50.01,"y":50.01},"t":3.9}, "out": 1},
+  {"name": "from the tests 1", "in": {"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0},"t":0.5}, "out": 0.5},
+  {"name": "from the tests 2", "in": {"into":{"x":0.7,"y":1.4},"out":{"x":0.3,"y":-0.73},"t":0.1}, "out": -0.14298590063870154},
+  {"name": "from the tests 3", "in": {"into":{"x":0.83,"y":0.83},"out":{"x":0.17,"y":0.17},"t":0.5}, "out": 0.5}
+]},
+{"id": "LibraryRailIcons.Track.value(at:)", "takes": [["self", "LibraryRailIcons.Track"], ["frame", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"frame":128,"self":{"keys":[{"frame":254,"into":{"x":24,"y":0.9},"out":{"x":0.83,"y":255},"value":254},{"frame":0.621,"into":{"x":253,"y":1.000001},"out":{"x":1e-06,"y":64.218},"value":254},{"frame":0,"into":{"x":254,"y":1.9},"out":{"x":253,"y":8.01},"value":254}]}}, "out": 254},
+  {"name": "edge 2", "in": {"frame":100.01,"self":{"keys":[{"frame":200,"into":{"x":218,"y":100},"out":{"x":128.024,"y":256},"value":-0.9}]}}, "out": -0.9},
+  {"name": "edge 3", "in": {"frame":2,"self":{"keys":[{"frame":0.5,"into":{"x":2,"y":31},"out":{"x":0.5,"y":0},"value":0},{"frame":0.85,"into":{"x":0.51,"y":13},"out":{"x":-0.999999,"y":0.85},"value":2.99},{"frame":2.621,"into":{"x":13,"y":128},"out":{"x":33.962,"y":5},"value":1.66}]}}, "out": -4.1702124296906575},
+  {"name": "edge 4", "in": {"frame":6,"self":{"keys":[]}}, "out": 0},
+  {"name": "edge 5", "in": {"frame":11,"self":{"keys":[{"frame":0.183,"into":{"x":17.09,"y":0.0915},"out":{"x":17.08,"y":11},"value":1.203},{"frame":11,"into":{"x":0,"y":11},"out":{"x":13,"y":13},"value":9}]}}, "out": 9},
+  {"name": "edge 6", "in": {"frame":0.83,"self":{"keys":[{"frame":0.81,"into":{"x":0.093,"y":0},"out":{"x":10.99,"y":60},"value":1.81},{"frame":-0.15,"into":{"x":11.99,"y":-0.85},"out":{"x":-0.5,"y":10.99},"value":0.83},{"frame":0.99,"into":{"x":31,"y":16.01},"out":{"x":100.01,"y":-1.5},"value":50},{"frame":16,"into":{"x":0.83,"y":0.5},"out":{"x":20,"y":21},"value":100}]}}, "out": 198.8960676475924},
+  {"name": "edge 7", "in": {"frame":0.83,"self":{"keys":[]}}, "out": 0},
+  {"name": "edge 8", "in": {"frame":25.99,"self":{"keys":[{"frame":100,"into":{"x":0.7,"y":127},"out":{"x":127,"y":126},"value":11}]}}, "out": 11},
+  {"name": "edge 9", "in": {"frame":-0.01,"self":{"keys":[{"frame":-0.01,"into":{"x":0.49,"y":0.9},"out":{"x":0.49,"y":0.02},"value":19}]}}, "out": 19},
+  {"name": "edge 10", "in": {"frame":25,"self":{"keys":[{"frame":3.896,"into":{"x":0.18,"y":254},"out":{"x":13,"y":6.9},"value":13},{"frame":25,"into":{"x":24,"y":254},"out":{"x":0.591,"y":25},"value":255},{"frame":1440.01,"into":{"x":-31,"y":1.25},"out":{"x":2.896,"y":10},"value":0.32}]}}, "out": 255},
+  {"name": "edge 11", "in": {"frame":0.98,"self":{"keys":[{"frame":0.02,"into":{"x":19.519,"y":90},"out":{"x":254,"y":21},"value":1441},{"frame":-0.17,"into":{"x":-2.5,"y":-1},"out":{"x":253,"y":0.98},"value":1e-06},{"frame":500.01,"into":{"x":0.98,"y":10000},"out":{"x":0.25,"y":19.519},"value":25.99}]}}, "out": 0.00023246319174562212},
+  {"name": "from the tests 1", "in": {"frame":0,"self":{"keys":[{"frame":22,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0.4},"value":0},{"frame":27,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0},"value":-10},{"frame":43,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0},"value":0}]}}, "out": 0},
+  {"name": "from the tests 2", "in": {"frame":45,"self":{"keys":[{"frame":22,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0.4},"value":0},{"frame":27,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0},"value":-10},{"frame":43,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0},"value":0}]}}, "out": 0},
+  {"name": "from the tests 3", "in": {"frame":11,"self":{"keys":[{"frame":1,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0},"value":0},{"frame":11,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0},"value":0.546875},{"frame":21,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0},"value":0}]}}, "out": 0.546875},
+  {"name": "from the tests 4", "in": {"frame":35,"self":{"keys":[{"frame":1,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0},"value":-17.5},{"frame":13,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0},"value":6},{"frame":23,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0},"value":-27.83},{"frame":35,"into":{"x":0.67,"y":1},"out":{"x":0.33,"y":0},"value":-17.5}]}}, "out": -17.5}
+]},
+{"id": "LibraryRailIcons.canvas", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 36}
+]},
+{"id": "LibraryRailIcons.frameRate", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 60}
+]},
+{"id": "LibraryRailIcons.hoverEnd", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "LibraryRailIcons.hoverStart", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "LibraryRailIcons.lineWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.75}
+]},
+{"id": "LibraryRailIcons.restBounds(_:)", "takes": [["icon", "LibraryRailIcon"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"icon":"media"}, "out": {"height":21.09192824259038,"width":26.057417220709965,"x":5.292582779290038,"y":7.358071757409622}},
+  {"name": "edge 2", "in": {"icon":"downloads"}, "out": {"height":20.85,"width":20.85,"x":7.574999999999999,"y":7.175000000000001}},
+  {"name": "edge 3", "in": {"icon":"easels"}, "out": {"height":18.900000000000002,"width":20.5,"x":7.75,"y":8.55}},
+  {"name": "edge 4", "in": {"icon":"boosts"}, "out": {"height":25.402148841489304,"width":25.00214884194343,"x":4.425000000041643,"y":5.422851158036781}},
+  {"name": "edge 5", "in": {"icon":"archive"}, "out": {"height":18.575,"width":20.6,"x":7.7,"y":8.8}},
+  {"name": "edge 6", "in": {"icon":"spaces"}, "out": {"height":24.809231420421902,"width":23.572606887685204,"x":5.277393112314799,"y":5.540768579578098}}
+]},
+{"id": "LibraryRailIcons.unit", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.21875}
+]},
+{"id": "LibraryRailTile.arcIconSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 28}
+]},
+{"id": "LibraryRailTile.backFrame(railHeight:)", "takes": [["railHeight", "CGFloat"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"railHeight":1547.381}, "out": {"height":32,"width":32,"x":8,"y":1507.381}},
+  {"name": "edge 2", "in": {"railHeight":959}, "out": {"height":32,"width":32,"x":8,"y":919}},
+  {"name": "edge 3", "in": {"railHeight":0.36}, "out": {"height":32,"width":32,"x":8,"y":-39.64}},
+  {"name": "edge 4", "in": {"railHeight":1235.5}, "out": {"height":32,"width":32,"x":8,"y":1195.5}},
+  {"name": "edge 5", "in": {"railHeight":159.668}, "out": {"height":32,"width":32,"x":8,"y":119.668}},
+  {"name": "edge 6", "in": {"railHeight":1.021}, "out": {"height":32,"width":32,"x":8,"y":-38.979}}
+]},
+{"id": "LibraryRailTile.column(count:height:)", "takes": [["count", "Int"], ["height", "CGFloat"]], "gives": "LibraryRailTile.Column", "cases": [
+  {"name": "edge 1", "in": {"count":60,"height":43}, "out": {"showsLabel":false,"slot":34,"tileHeight":32,"top":57}},
+  {"name": "edge 2", "in": {"count":200,"height":200.01}, "out": {"showsLabel":false,"slot":34,"tileHeight":32,"top":57}},
+  {"name": "edge 3", "in": {"count":1,"height":413.818}, "out": {"showsLabel":true,"slot":100,"tileHeight":80,"top":161.909}},
+  {"name": "edge 4", "in": {"count":86,"height":3600.01}, "out": {"showsLabel":false,"slot":40.65127906976745,"tileHeight":38.65127906976745,"top":57}},
+  {"name": "edge 5", "in": {"count":3,"height":645}, "out": {"showsLabel":true,"slot":100,"tileHeight":80,"top":177.5}},
+  {"name": "edge 6", "in": {"count":4,"height":10000}, "out": {"showsLabel":true,"slot":100,"tileHeight":80,"top":4805}}
+]},
+{"id": "LibraryRailTile.cornerRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "LibraryRailTile.footButton", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 32}
+]},
+{"id": "LibraryRailTile.footInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "LibraryRailTile.giftFrame(railHeight:)", "takes": [["railHeight", "CGFloat"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"railHeight":16}, "out": {"height":32,"width":32,"x":73,"y":-24}},
+  {"name": "edge 2", "in": {"railHeight":32.01}, "out": {"height":32,"width":32,"x":73,"y":-7.990000000000002}},
+  {"name": "edge 3", "in": {"railHeight":127}, "out": {"height":32,"width":32,"x":73,"y":87}},
+  {"name": "edge 4", "in": {"railHeight":73.01}, "out": {"height":32,"width":32,"x":73,"y":33.010000000000005}},
+  {"name": "edge 5", "in": {"railHeight":1000}, "out": {"height":32,"width":32,"x":73,"y":960}},
+  {"name": "edge 6", "in": {"railHeight":0.244}, "out": {"height":32,"width":32,"x":73,"y":-39.756}}
+]},
+{"id": "LibraryRailTile.iconBox", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 36}
+]},
+{"id": "LibraryRailTile.iconColors(theme:dark:)", "takes": [["theme", "SpaceTheme"], ["dark", "Bool"]], "gives": "(lines: RGB, inside: RGB)", "cases": [
+  {"name": "edge 1", "in": {"dark":false,"theme":{"accent":"dark","appearance":"dark","dark":{"accent":"#F8D558","colors":["#F8D558","#F8D558"],"intensity":0.8,"noise":0,"solid":true,"vibrant":false},"intensity":254.99,"key":["dark","dark"],"lightTranslucency":true,"noise":250,"solid":false,"vibrant":false}}, "out": {"inside":{"b":0.9338182926624564,"g":0.9338184574655191,"r":0.9338182514616848},"lines":{"b":0.3491901789456528,"g":0.3491902463106883,"r":0.3491901621043915}}},
+  {"name": "edge 2", "in": {"dark":true,"theme":{"accent":"#000054","appearance":"light","colors":["#60607E","#C4C433"],"intensity":0.8,"noise":-1,"solid":false,"vibrant":true}}, "out": {"inside":{"b":0.3294117450676701,"g":-2.775558116674404e-17,"r":-2.7755567288956233e-17},"lines":{"b":1.0067262884423642,"g":0.927824462051106,"r":0.9278242572960208}}},
+  {"name": "edge 3", "in": {"dark":false,"theme":{"accent":"#000000","appearance":"light","colors":["#4D4D4D","#393939"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}}, "out": {"inside":{"b":0.9338182926622294,"g":0.933818457465292,"r":0.9338182514614578},"lines":{"b":0,"g":0,"r":0}}},
+  {"name": "edge 4", "in": {"dark":false,"theme":{"accent":"#F29BBB","appearance":"dark","colors":["#F29BBB","#F29BBB"],"intensity":0.8,"noise":0,"solid":true,"vibrant":false,"wheel":null}}, "out": {"inside":{"b":0.941943556833958,"g":0.9149762509819281,"r":0.9912220157476094},"lines":{"b":0.33734057045893034,"g":0.09572552886425834,"r":0.6705200152300697}}},
+  {"name": "edge 5", "in": {"dark":false,"theme":{"accent":"#5b5fc7.dark","appearance":"#5B5FC7.dark","dark":{"accent":"#01021F","colors":["#2B2734","#2B2734"],"intensity":1,"noise":0,"solid":false,"vibrant":false},"extendedColors":[[-0.333333,0.587],[0.6],[256.01,800]],"intensity":0,"lightTranslucency":true,"noise":-1,"overlay":"sand","solid":false,"vibrant":true,"wheel":"complimentary"}}, "out": {"inside":{"b":0.9338182926624564,"g":0.9338184574655191,"r":0.9338182514616848},"lines":{"b":0.3491901789456528,"g":0.3491902463106883,"r":0.3491901621043915}}},
+  {"name": "edge 6", "in": {"dark":true,"theme":{"accent":"#005454","appearance":"light","colors":["#4D7E91","#3333C4"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}}, "out": {"inside":{"b":0.3294117271429833,"g":0.3294117887795045,"r":-3.06861339327974e-07},"lines":{"b":0.9519740311834378,"g":0.9524263476199383,"r":0.8603853258198417}}},
+  {"name": "edge 7", "in": {"dark":true,"theme":{"accent":"#DCF3FC","appearance":"light","colors":["#DCF3FC","#DCF3FC"],"intensity":0.8,"noise":1,"solid":true,"vibrant":false}}, "out": {"inside":{"b":0.5339421077201036,"g":0.38181056371158395,"r":-0.14603214150464994},"lines":{"b":0.9882352089507628,"g":0.9529412199033064,"r":0.8627450129161954}}},
+  {"name": "edge 8", "in": {"dark":true,"theme":{"accent":"#005400","appearance":"light","colors":["#60874D","#C47633"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}}, "out": {"inside":{"b":-1.2818426609474687e-07,"g":0.3294117887795046,"r":-3.0686133950727503e-07},"lines":{"b":0.8289789149060263,"g":0.9673790604529405,"r":0.8458246867935952}}},
+  {"name": "edge 9", "in": {"dark":false,"theme":{"accent":null,"appearance":"auto","colors":["#1A9E99"],"intensity":0.7,"noise":0,"solid":false,"vibrant":false}}, "out": {"inside":{"b":0.9452758459001077,"g":0.9492266717168679,"r":0.8750853789910249},"lines":{"b":0.37742396426149166,"g":0.38981885836431196,"r":0.07929955552166318}}},
+  {"name": "from the tests 1", "in": {"dark":true,"theme":{"appearance":"dark","colors":["#5B5FC7"],"intensity":0.6,"noise":0.2,"solid":false,"vibrant":false}}, "out": {"inside":{"b":0.7497933625355905,"g":0.29134102788019944,"r":0.27359832561424224},"lines":{"b":0.9769865533724594,"g":0.9307427731767078,"r":0.9290175127719359}}},
+  {"name": "from the tests 2", "in": {"dark":false,"theme":{"appearance":"dark","colors":["#5B5FC7"],"intensity":0.6,"noise":0.2,"solid":false,"vibrant":false}}, "out": {"inside":{"b":0.9769865533724594,"g":0.9307427731767078,"r":0.9290175127719359},"lines":{"b":0.7497933625355905,"g":0.29134102788019944,"r":0.27359832561424224}}}
+]},
+{"id": "LibraryRailTile.iconLabelGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "LibraryRailTile.iconTop(tileHeight:showsLabel:)", "takes": [["tileHeight", "CGFloat"], ["showsLabel", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"showsLabel":false,"tileHeight":0.253}, "out": -17.8735},
+  {"name": "edge 2", "in": {"showsLabel":true,"tileHeight":760}, "out": 353.5},
+  {"name": "edge 3", "in": {"showsLabel":true,"tileHeight":8}, "out": -22.5},
+  {"name": "edge 4", "in": {"showsLabel":false,"tileHeight":-1}, "out": -18.5},
+  {"name": "edge 5", "in": {"showsLabel":false,"tileHeight":9.848}, "out": -13.076},
+  {"name": "edge 6", "in": {"showsLabel":true,"tileHeight":7}, "out": -23},
+  {"name": "from the tests 1", "in": {"showsLabel":false,"tileHeight":64}, "out": 14}
+]},
+{"id": "LibraryRailTile.inkStrength", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.85}
+]},
+{"id": "LibraryRailTile.labelLine", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "LibraryRailTile.labelSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "LibraryRailTile.labelSlotFloor", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 67}
+]},
+{"id": "LibraryRailTile.labelTop(tileHeight:)", "takes": [["tileHeight", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"tileHeight":-0.82}, "out": 9.09},
+  {"name": "edge 2", "in": {"tileHeight":2}, "out": 10.5},
+  {"name": "edge 3", "in": {"tileHeight":86}, "out": 52.5},
+  {"name": "edge 4", "in": {"tileHeight":49.5}, "out": 34.25},
+  {"name": "edge 5", "in": {"tileHeight":1.5}, "out": 10.25},
+  {"name": "edge 6", "in": {"tileHeight":30}, "out": 24.5}
+]},
+{"id": "LibraryRailTile.look(selected:hovered:)", "takes": [["selected", "Bool"], ["hovered", "Bool"]], "gives": "LibraryRailTile.Look", "cases": [
+  {"name": "edge 1", "in": {"hovered":false,"selected":false}, "out": {"filled":false,"label":0.7,"lines":0.7,"wash":0}},
+  {"name": "edge 2", "in": {"hovered":true,"selected":false}, "out": {"filled":false,"label":0.7,"lines":0.7,"wash":0.05}},
+  {"name": "edge 3", "in": {"hovered":false,"selected":true}, "out": {"filled":true,"label":1,"lines":1,"wash":0.1}},
+  {"name": "edge 4", "in": {"hovered":true,"selected":true}, "out": {"filled":true,"label":1,"lines":1,"wash":0.1}}
+]},
+{"id": "LibraryRailTile.pressDamping", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "LibraryRailTile.pressResponse", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.18}
+]},
+{"id": "LibraryRailTile.pressedInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "LibraryRailTile.size", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":80,"width":97}}
+]},
+{"id": "LibraryRailTile.slotHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 100}
+]},
+{"id": "LibraryRailTile.spacing", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 20}
+]},
+{"id": "LibraryRailTile.tooltipDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.45}
+]}
+]}

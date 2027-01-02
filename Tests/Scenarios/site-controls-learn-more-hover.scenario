@@ -1,0 +1,15 @@
+# "Learn more" on the Protected Media card, in the Site Control Center of a service that plays with Safari's engine, takes
+# the text's colour under the pointer and fades there and back. ${WEBKIT} as in safari-engine-notice.
+budget rss=900 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "disabledDefaultDeveloperHosts": ["127.0.0.1", "localhost"]}
+cra://open?url=${WEBKIT}/page.html?n=learn
+expect-log loaded localhost \(HTTP 200\)
+wait 1
+cra://debug?siteControls=1
+wait 1
+cra://debug?siteControlsPress=Hover:Learn%20more
+expect-log site controls pressed Hover:Learn more
+wait 0.5
+cra://debug?siteControlsPress=Unhover:Learn%20more
+expect-log site controls pressed Unhover:Learn more
+wait 0.5

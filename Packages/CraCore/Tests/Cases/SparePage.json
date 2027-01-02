@@ -1,0 +1,23 @@
+{"format": 1, "source": "SparePage.swift", "functions": [
+{"id": "SparePage.canTake(engine:isEasel:incognito:)", "takes": [["engine", "PageEngine"], ["isEasel", "Bool"], ["incognito", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"engine":"webKit","incognito":false,"isEasel":false}, "out": false},
+  {"name": "from the tests 2", "in": {"engine":"chromium","incognito":false,"isEasel":true}, "out": false},
+  {"name": "from the tests 3", "in": {"engine":"chromium","incognito":true,"isEasel":false}, "out": false},
+  {"name": "from the tests 4", "in": {"engine":"chromium","incognito":false,"isEasel":false}, "out": true},
+  {"name": "edge 1", "in": {"engine":"chromium","incognito":true,"isEasel":true}, "out": false},
+  {"name": "edge 2", "in": {"engine":"webKit","incognito":true,"isEasel":false}, "out": false},
+  {"name": "edge 3", "in": {"engine":"webKit","incognito":false,"isEasel":true}, "out": false},
+  {"name": "edge 4", "in": {"engine":"webKit","incognito":true,"isEasel":true}, "out": false}
+]},
+{"id": "SparePage.key(profilePath:)", "takes": [["profilePath", "String?"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"profilePath":null}, "out": ""},
+  {"name": "from the tests 2", "in": {"profilePath":"/p/Work"}, "out": "/p/Work"},
+  {"name": "edge 1", "in": {"profilePath":"http://localhost:3000"}, "out": "http://localhost:3000"},
+  {"name": "edge 2", "in": {"profilePath":"A/B/C.TXT"}, "out": "A/B/C.TXT"},
+  {"name": "edge 3", "in": {"profilePath":"007"}, "out": "007"},
+  {"name": "edge 4", "in": {"profilePath":"example.com/p/Work"}, "out": "example.com/p/Work"}
+]},
+{"id": "SparePage.refillDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]}
+]}

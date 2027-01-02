@@ -1,0 +1,79 @@
+{"format": 1, "source": "EaselShareLink.swift", "functions": [
+{"id": "EaselShareLink.easel(from:)", "takes": [["link", "String"]], "gives": "EaselShareLink.Received?", "cases": [
+  {"name": "from the tests 1", "in": {"link":"https://crabrowser.app/easel#q1bKVLKKrlZKA5IGOgY6FgY6JgaxOkrZSlZKqTk5mQXFqUo6SvlKViVFpam1OhCFhgboSotSk0uUaoGcEiAnNK8ksyQnNUXBNbE4NQeovUzJyrAWAA"}, "out": {"easel":{"id":"<a new id>","items":[{"frame":{"height":40,"width":80,"x":0,"y":0},"id":"<a new id>","kind":{"ellipse":{}},"outlined":true,"z":0},{"frame":{"height":40,"width":80,"x":100,"y":0},"id":"<a new id>","kind":{"rectangle":{}},"z":1}],"title":"Untitled Easel"},"pictures":{}}},
+  {"name": "edge 1", "in": {"link":"/"}, "out": null},
+  {"name": "edge 2", "in": {"link":"capture"}, "out": null},
+  {"name": "edge 3", "in": {"link":"cra-easel"}, "out": null},
+  {"name": "edge 4", "in": {"link":"https://crabrowser.app/easel#draw"}, "out": null},
+  {"name": "edge 5", "in": {"link":"link"}, "out": null},
+  {"name": "edge 6", "in": {"link":"Hello"}, "out": null},
+  {"name": "from the tests 2", "in": {"link":"https://crabrowser.app/easel#q1YqU7Iy1FEqUbJScs0tKKlU0lHKVLKKjq0FAA"}, "out": null},
+  {"name": "from the tests 3", "in": {"link":"https://crabrowser.app/easel#q1YqU7Iy0lEqUbJS8kksSS1S0lHKVLKKrlbKBooUpSaXAAXSgAIGOgY6hjqGsbWxtQA"}, "out": null}
+]},
+{"id": "EaselShareLink.iconSide", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 64}
+]},
+{"id": "EaselShareLink.installLink(for:)", "takes": [["link", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"link":"cra-easel:.cra-easel://"}, "out": null},
+  {"name": "from the tests 1", "in": {"link":"https://crabrowser.app/easel#zVRLT-MwEP4r1XAdkWmaFhqphxapXYTQahGLtGJ7MMFNvKSJ5TiEh_rfmUldkPbMoZEn8jz8fTPjxzsYSO_fYcP_YUw4nBCOiHBCa4RNB6l3rUZ4ghS8fvGA0PD0ora6KlSuq7-VqQbX6lUcBXts62ypRfOsbeuq5vkbpHGyw8BCGMtgLhISgXY68weE0uSFXzmtK5AlGZtOlkvijyMEgJBwLCMs1mVpbKP7aCUEGHMJmPQVBD2e4ug8xCvn6g4O6YxxjAkmwffoVMc01jfBNcGz0xFOcbru4Uup6rbQg0K5h7p1IaWEhI87t68sgFmT-dZJM7aQ0oGQ8Eyix5xRLLSGK4z3C0pTPe2jh9yMli3zQd6aR4HwvE9wZxojjRJX4b1t0ih6FtupflFbbnyU2eKztAkFLur3NGSVKfuV1SgAXyv7H-xW2U9Q2K376HuIpv-iZP57ufh19DLjgvbp_lkt8qMXSdfcLX7edHS1yuuLeX75TTL76kT2Y9EdvcyAT5uVk1qYspSjL3fOGTvgm6AaMcgb1GhnNqLw65IQwjPfmt0H"}, "out": "cra-easel:zVRLT-MwEP4r1XAdkWmaFhqphxapXYTQahGLtGJ7MMFNvKSJ5TiEh_rfmUldkPbMoZEn8jz8fTPjxzsYSO_fYcP_YUw4nBCOiHBCa4RNB6l3rUZ4ghS8fvGA0PD0ora6KlSuq7-VqQbX6lUcBXts62ypRfOsbeuq5vkbpHGyw8BCGMtgLhISgXY68weE0uSFXzmtK5AlGZtOlkvijyMEgJBwLCMs1mVpbKP7aCUEGHMJmPQVBD2e4ug8xCvn6g4O6YxxjAkmwffoVMc01jfBNcGz0xFOcbru4Uup6rbQg0K5h7p1IaWEhI87t68sgFmT-dZJM7aQ0oGQ8Eyix5xRLLSGK4z3C0pTPe2jh9yMli3zQd6aR4HwvE9wZxojjRJX4b1t0ih6FtupflFbbnyU2eKztAkFLur3NGSVKfuV1SgAXyv7H-xW2U9Q2K376HuIpv-iZP57ufh19DLjgvbp_lkt8qMXSdfcLX7edHS1yuuLeX75TTL76kT2Y9EdvcyAT5uVk1qYspSjL3fOGTvgm6AaMcgb1GhnNqLw65IQwjPfmt0H"}
+]},
+{"id": "EaselShareLink.installScheme", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "cra-easel"}
+]},
+{"id": "EaselShareLink.isInstallLink(_:)", "takes": [["url", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"url":"cra-easel:abc"}, "out": true},
+  {"name": "edge 2", "in": {"url":"CRA-"}, "out": false},
+  {"name": "edge 3", "in": {"url":"capture"}, "out": false},
+  {"name": "edge 4", "in": {"url":"192.168.0.1"}, "out": false},
+  {"name": "edge 5", "in": {"url":"a,b;c"}, "out": false},
+  {"name": "edge 6", "in": {"url":"Cra-Easel:"}, "out": true},
+  {"name": "edge 7", "in": {"url":"Untitled Easel"}, "out": false},
+  {"name": "edge 8", "in": {"url":"CRA-EASEL://abc"}, "out": true},
+  {"name": "from the tests 1", "in": {"url":"cra-easel"}, "out": false},
+  {"name": "word f", "in": {"url":"f"}, "out": false},
+  {"name": "word s", "in": {"url":"s"}, "out": false}
+]},
+{"id": "EaselShareLink.link(for:picture:)", "takes": [["easel", "Easel"], ["picture", "(EaselShareLink.PictureRequest) -> Data?"]], "gives": "(link: String, fit: EaselShareLink.PictureFit)?", "cases": [
+  {"name": "from the tests 1", "in": {"easel":{"id":"00000001-0000-4000-8000-000000000001","items":[{"frame":{"height":40,"width":80,"x":0,"y":0},"id":"00000002-0000-4000-8000-000000000002","kind":{"ellipse":{}},"outlined":true,"z":0},{"frame":{"height":40,"width":80,"x":100,"y":0},"id":"00000003-0000-4000-8000-000000000003","kind":{"rectangle":{}},"z":1}],"title":"Untitled Easel"},"picture":{"else":null,"table":[]}}, "out": {"fit":"full","link":"https://crabrowser.app/easel#q1bKVLKKrlZKA5IGOgY6FgY6JgaxOkrZSlZKqTk5mQXFqUo6SvlKViVFpam1OhCFhgboSotSk0uUaoGcEiAnNK8ksyQnNUXBNbE4NQeovUzJyrAWAA"}},
+  {"name": "edge 1", "in": {"easel":{"id":"00000001-0000-4000-8000-000000000001","items":[{"frame":{"height":100,"width":100,"x":100,"y":100},"id":"00000002-0000-4000-8000-000000000002","kind":{"rectangle":{}}},{"frame":{"height":100,"width":100,"x":300,"y":100},"id":"00000003-0000-4000-8000-000000000003","kind":{"ellipse":{}}},{"frame":{"height":0,"width":100,"x":500,"y":150},"id":"00000004-0000-4000-8000-000000000004","kind":{"arrow":{"from":{"x":500,"y":150},"to":{"x":600,"y":150}}}},{"frame":{"height":27,"width":240,"x":100,"y":400},"id":"00000005-0000-4000-8000-000000000005","kind":{"text":{"_0":"Note","size":18}}}],"title":"Untitled Easel"},"picture":{"table":[]}}, "out": {"fit":"full","link":"https://crabrowser.app/easel#bYwxDsIwDEWvgjx7SKEFlJ2VjaliiMCVIiKKEgtQq9ydHwqoA8O3Lb9nj-TJtiN1qJUxPMuR6UKWopyUMk_K6q8iIfhbkrflYDWFNobXU4fVzbbl9nvpYuwfv--F1MiyRjYfReWpxJQw7nsVjAPZapuBFbvDVb0GOS92LkkAvYPmFw"}},
+  {"name": "edge 2", "in": {"easel":{"id":"00000007-0000-4000-8000-000000000007","items":[{"frame":{"height":40,"width":80,"x":0,"y":0},"id":"00000001-0000-4000-8000-000000000001","kind":{"ellipse":{}},"outlined":true,"style":"standard"}],"thumbnail":"00000003-0000-4000-8000-000000000003","title":"/","titleSize":167,"titleStyle":"mono"},"picture":{"else":"Y3JhLWVhc2Vs","table":[[[null],null]]}}, "out": {"fit":"full","link":"https://crabrowser.app/easel#q1bKVLKKrlZKA5IGOgY6FgY6JgaxOkrZSlZKqTk5mQXFqUo6SvlKViVFpam1QIkSoIQ-UKikGMjIzc_LB7GrlKwMzcx1lMqAdC0A"}},
+  {"name": "edge 3", "in": {"easel":{"id":"00000001-0000-4000-8000-000000000001","items":[],"palette":"theme","title":"HI","titleSize":71.01,"titleStyle":"standard"},"picture":{"else":null,"table":[[[null],"YS5wbmc/"]]}}, "out": null},
+  {"name": "edge 4", "in": {"easel":{"id":"00000001-0000-4000-8000-000000000001","items":[{"altText":"picture","color":"c.","fixedWidth":false,"frame":{"height":200,"width":400,"x":0.071,"y":100},"id":"00000004-0000-4000-8000-000000000004","kind":{"arrow":{"from":{"x":500,"y":150},"to":{"x":600,"y":150}}},"outlined":true,"style":"serif"},{"frame":{"height":100,"width":100,"x":100,"y":300},"id":"00000001-0000-4000-8000-000000000001","kind":{"rectangle":{}}}],"palette":"chill","title":"<link rel=/","titleSize":0.081,"titleStyle":"wide"},"picture":{"else":null,"table":[]}}, "out": {"fit":"full","link":"https://crabrowser.app/easel#LY3BCgIxDER_ReYctFXXQ9EvWTyUWrFscZfYdcHSfzdxPUzCDC-ZigTXV3iZnTFkO0OndV8JPhc4TCmUmSMId6HM1pIV4ijaG6UGYTzzuAgxwhWeY6P6gxU86LtVf5hjKGhiJjHhkXKWS2065_QcNhzzZafJS6Il3bS5fOC0GW84274"}},
+  {"name": "edge 5", "in": {"easel":{"id":"00000003-0000-4000-8000-000000000003","items":[{"frame":{"height":100,"width":100,"x":100,"y":100},"id":"00000002-0000-4000-8000-000000000002","kind":{"rectangle":{}}},{"frame":{"height":100,"width":100,"x":300,"y":100},"id":"00000001-0000-4000-8000-000000000001","kind":{"ellipse":{}}},{"frame":{"height":0,"width":100,"x":500,"y":150},"id":"00000004-0000-4000-8000-000000000004","kind":{"arrow":{"from":{"x":500,"y":150},"to":{"x":600,"y":150}}}},{"frame":{"height":27,"width":240,"x":100,"y":400},"id":"00000005-0000-4000-8000-000000000005","kind":{"text":{"_0":"Note","size":18}}}],"title":"Untitled Easel"},"picture":{"table":[]}}, "out": {"fit":"full","link":"https://crabrowser.app/easel#bYwxDsIwDEWvgjx7SKEFlJ2VjaliiMCVIiKKEgtQq9ydHwqoA8O3Lb9nj-TJtiN1qJUxPMuR6UKWopyUMk_K6q8iIfhbkrflYDWFNobXU4fVzbbl9nvpYuwfv--F1MiyRjYfReWpxJQw7nsVjAPZapuBFbvDVb0GOS92LkkAvYPmFw"}},
+  {"name": "edge 6", "in": {"easel":{"id":"00000005-0000-4000-8000-000000000005","items":[{"altText":"tet","frame":{"height":50,"width":80,"x":200,"y":150},"id":"00000005-0000-4000-8000-000000000005","kind":{"arrow":{"from":{"x":0,"y":0},"to":{"x":9,"y":9}}},"shade":"pink"},{"frame":{"height":0,"width":100,"x":80,"y":350},"id":"00000005-0000-4000-8000-000000000005","kind":{"arrow":{"from":{"x":500,"y":150},"to":{"x":600,"y":150}}}},{"altText":"#","frame":{"height":40,"width":80,"x":0,"y":0},"id":"00000001-0000-4000-8000-000000000001","kind":{"ellipse":{}},"outlined":true}],"palette":"theme","title":"text","titleSize":80,"titleStyle":"wide"},"picture":{"table":[]}}, "out": {"fit":"full","link":"https://crabrowser.app/easel#VY7NDoIwEITfZbzuYVEx0lcxHEisoaEKgSpG0nd3SvHgpT_zzc7OAgdzWdDwVFGppKoFjQ8wCDZAcCPZq0pRqpxVSiXvSJtx7GfyqeVncI8OUXJOublP-a5zBmcPFAuK_xHr2Lpwt61LRWg__nzWezdMlrSHCePTRoIhNWztPcm57TvVDRPfs7uu8geGOXjBFPEL"}},
+  {"name": "from the tests 2", "in": {"easel":{"id":"00000001-0000-4000-8000-000000000001","items":[],"title":"Untitled Easel"},"picture":{"else":null,"table":[]}}, "out": null},
+  {"name": "from the tests 3", "in": {"easel":{"id":"00000001-0000-4000-8000-000000000001","items":[{"frame":{"height":10,"width":10,"x":0,"y":0},"id":"00000002-0000-4000-8000-000000000002","kind":{"image":{"file":"gone.png"}},"z":0}],"title":"Untitled Easel"},"picture":{"else":null,"table":[[[{"file":"gone.png","isIcon":false,"side":1280}],null]]}}, "out": null},
+  {"name": "from the tests 4", "in": {"easel":{"cards":[{"frame":{"height":324,"width":459,"x":0,"y":100},"id":"00000001-0000-4000-8000-000000000001","kind":{"link":{"_0":{"title":"Example","url":"https://example.com/a"}}},"z":3}],"id":"00000002-0000-4000-8000-000000000002","items":[{"frame":{"height":30,"width":80,"x":0,"y":0},"id":"00000003-0000-4000-8000-000000000003","kind":{"text":{"_0":"Hello","size":24}},"z":0},{"frame":{"height":40,"width":30,"x":10,"y":20},"id":"00000004-0000-4000-8000-000000000004","kind":{"ellipse":{}},"shade":"purple","z":1},{"frame":{"height":48,"width":64,"x":50,"y":50},"id":"00000005-0000-4000-8000-000000000005","kind":{"image":{"file":"p.jpg"}},"z":2}],"palette":"chill","title":"Board"},"picture":{"else":null,"table":[[[{"file":"p.jpg","isIcon":false,"side":1280}],"/9j/2Q=="]]}}, "out": {"fit":"full","link":"https://crabrowser.app/easel#Nc7BCsIwEATQf5nzYrY1iga8CIJXz9JDqZFGUxvaVIrSf3ejFkKYXV6GvOFgzm9c5WZi2jAtuSDcYRDtGEHoJR6t963kF0yuJ_r5jClPnPT8QpQLvU2PahnD0AVvMfsVk5y1Jr35--CqOHTJNzA8O6aMpXS1pWWu_9K7x11YlN_iMJZN6iUMMtUxht4oZX_bRdU2qsRUfDvPUNubyk-7HWQRhFe18z41Sd63ZXeR_ITJpg8"}},
+  {"name": "from the tests 5", "in": {"easel":{"cards":[{"frame":{"height":324,"width":459,"x":0,"y":700},"id":"00000001-0000-4000-8000-000000000001","kind":{"link":{"_0":{"icon":"icon.png","image":"og.jpg","summary":"A guide","title":"Visit","url":"https://visit.example/cph"}}},"z":6},{"frame":{"height":300,"width":400,"x":600,"y":700},"id":"00000002-0000-4000-8000-000000000002","kind":{"capture":{"_0":{"area":{"height":300,"width":400,"x":0,"y":0},"image":"cap.png","live":true,"scroll":{"x":0,"y":300},"title":"Map","url":"https://map.example/","viewport":{"height":800,"width":1280}}}},"z":7}],"id":"00000003-0000-4000-8000-000000000003","items":[{"fixedWidth":true,"frame":{"height":60,"width":300,"x":120,"y":160},"id":"00000004-0000-4000-8000-000000000004","kind":{"text":{"_0":"Copenhagen\nin May","size":24}},"shade":"purple","style":"mono","z":0},{"frame":{"height":100,"width":200,"x":10.04,"y":20},"id":"00000005-0000-4000-8000-000000000005","kind":{"rectangle":{}},"shade":"lightGreen","z":1},{"color":"#ff0000","frame":{"height":50,"width":50,"x":0,"y":0},"id":"00000006-0000-4000-8000-000000000006","kind":{"ellipse":{}},"z":2},{"frame":{"height":38,"width":29,"x":1,"y":2},"id":"00000007-0000-4000-8000-000000000007","kind":{"arrow":{"from":{"x":1,"y":2},"to":{"x":30,"y":40}}},"z":3},{"frame":{"height":4,"width":4,"x":5,"y":5},"id":"00000008-0000-4000-8000-000000000008","kind":{"freehand":{"_0":[{"x":5,"y":5},{"x":6,"y":7.25},{"x":9,"y":9}]}},"z":4},{"altText":"The harbour","frame":{"height":200,"width":320,"x":400,"y":400},"id":"00000009-0000-4000-8000-000000000009","kind":{"image":{"file":"a.png"}},"z":5}],"palette":"chill","title":"Trip ideas","titleSize":40,"titleStyle":"serif"},"picture":{"else":null,"table":[[[{"file":"a.png","isIcon":false,"side":1280}],"/9j/4AUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU="],[[{"file":"og.jpg","isIcon":false,"side":1280}],"/9j/4AYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgY="],[[{"file":"icon.png","isIcon":true,"side":64}],"iVBORw0KGgoCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg=="],[[{"file":"cap.png","isIcon":false,"side":1280}],"/9j/4AcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc="]]}}, "out": {"fit":"full","link":"https://crabrowser.app/easel#zVRLT-MwEP4r1XAdkWmaFhqphxapXYTQahGLtGJ7MMFNvKSJ5TiEh_rfmUldkPbMoZEn8jz8fTPjxzsYSO_fYcP_YUw4nBCOiHBCa4RNB6l3rUZ4ghS8fvGA0PD0ora6KlSuq7-VqQbX6lUcBXts62ypRfOsbeuq5vkbpHGyw8BCGMtgLhISgXY68weE0uSFXzmtK5AlGZtOlkvijyMEgJBwLCMs1mVpbKP7aCUEGHMJmPQVBD2e4ug8xCvn6g4O6YxxjAkmwffoVMc01jfBNcGz0xFOcbru4Uup6rbQg0K5h7p1IaWEhI87t68sgFmT-dZJM7aQ0oGQ8Eyix5xRLLSGK4z3C0pTPe2jh9yMli3zQd6aR4HwvE9wZxojjRJX4b1t0ih6FtupflFbbnyU2eKztAkFLur3NGSVKfuV1SgAXyv7H-xW2U9Q2K376HuIpv-iZP57ufh19DLjgvbp_lkt8qMXSdfcLX7edHS1yuuLeX75TTL76kT2Y9EdvcyAT5uVk1qYspSjL3fOGTvgm6AaMcgb1GhnNqLw65IQwjPfmt0H"}}
+]},
+{"id": "EaselShareLink.linkLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 400000}
+]},
+{"id": "EaselShareLink.maxItems", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 2000}
+]},
+{"id": "EaselShareLink.maxJSONBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 8000000}
+]},
+{"id": "EaselShareLink.maxPayloadLength", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 16000000}
+]},
+{"id": "EaselShareLink.maxPoints", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 5000}
+]},
+{"id": "EaselShareLink.maxTextLength", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 20000}
+]},
+{"id": "EaselShareLink.pictureSteps", "takes": [], "gives": "[Int]", "cases": [
+  {"name": "value", "out": [1280,800,512,320]}
+]},
+{"id": "EaselShareLink.prefix", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "https://crabrowser.app/easel#"}
+]},
+{"id": "EaselShareLink.titleLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 200}
+]},
+{"id": "EaselShareLink.version", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 1}
+]}
+]}

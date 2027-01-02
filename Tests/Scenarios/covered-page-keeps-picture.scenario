@@ -6,6 +6,7 @@
 # they show what a covered window will show when it comes back. The page is a #0D1117 block (10151D on screen) on white:
 # behind an emptied page is its own background colour, so a page of one colour looks the same with its picture gone.
 # Needs the screen: a background test copy reports every window visible, so a cover changes nothing there.
+requires real-mac a picture of Cra's window on GitHub's virtual Mac leaves out the page, only the canvas behind it shows
 requires screen
 env CRA_TEST_BACKGROUND=0
 budget rss=900 stalls50=40 perfcpu=0.2   # as much on an engine without the fix: a short run, a colour probe each frame

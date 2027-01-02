@@ -1,0 +1,77 @@
+{"format": 1, "source": "MediaPreview.swift", "functions": [
+{"id": "DownloadPreview.pictures(in:)", "takes": [["rows", "[DownloadList.Listed]"]], "gives": "[MediaLibrary.File]", "cases": [
+  {"name": "edge 1", "in": {"rows":[{"live":[{"bytesPerSecond":null,"cancelled":false,"failed":false,"hold":"insecure","host":null,"id":1,"incognito":false,"moved":"2026-12-29T21:23:20.665Z","name":"pack.zip","path":"/tmp/pack.zip","paused":false,"percent":100,"received":5,"sampleAt":"distantPast","sampleBytes":0,"started":"2026-12-29T21:23:20.665Z","total":5,"updated":"2026-12-29T21:23:20.665Z","url":""}]},{"finished":[{"date":"2026-01-15T12:59:59Z","id":"00000005-0000-4000-8000-000000000005","incognito":true,"path":"A,B;C","profile":"en_US"}]},{"finished":[{"date":"2027-01-15T08:05:00Z","id":"00000003-0000-4000-8000-000000000003","path":"/D/384550_medium.mp4","profile":" "}]}]}, "out": []},
+  {"name": "edge 2", "in": {"rows":[{"live":[{"bytesPerSecond":null,"cancelled":false,"failed":false,"hold":null,"host":null,"id":1,"incognito":false,"moved":"2027-01-15T08:00:05Z","name":"Notes.csv","path":"","paused":false,"percent":66,"received":172200000,"sampleAt":"distantPast","sampleBytes":0,"started":"2027-01-15T08:00:05Z","total":257100000,"updated":"2027-01-15T08:00:05Z","url":""}]},{"live":[{"bytesPerSecond":null,"cancelled":true,"failed":false,"hold":null,"host":null,"id":2,"incognito":false,"moved":"2027-01-15T08:00:00Z","name":"big.dmg","path":"/Downloads/big.dmg","paused":false,"percent":25,"received":100,"sampleAt":"distantPast","sampleBytes":0,"started":"2027-01-15T08:00:00Z","total":400,"updated":"2027-01-15T08:00:00Z","url":""}]}]}, "out": []},
+  {"name": "edge 3", "in": {"rows":[{"finished":[{"date":"2027-01-15T07:59:00Z","id":"00000005-0000-4000-8000-000000000005","path":"/Users/me/Downloads/secret.pdf"}]},{"live":[{"bytesPerSecond":null,"cancelled":false,"failed":false,"hold":"dangerous","host":null,"id":1,"incognito":false,"moved":"2026-12-29T21:23:20.665Z","name":"pack.zip","path":"/tmp/pack.zip","paused":false,"percent":100,"received":5,"sampleAt":"distantPast","sampleBytes":0,"started":"2026-12-29T21:23:20.665Z","total":5,"updated":"2026-12-29T21:23:20.665Z","url":""}]},{"live":[{"bytesPerSecond":null,"cancelled":false,"failed":true,"hold":null,"host":null,"id":8,"incognito":false,"moved":"2027-01-15T08:00:05Z","name":"broken.iso","path":"","paused":false,"percent":66,"received":54,"sampleAt":"distantPast","sampleBytes":0,"started":"2027-01-15T08:00:05Z","total":257100000,"updated":"2027-01-15T08:00:05Z","url":""}]},{"live":[{"bytesPerSecond":null,"cancelled":false,"failed":false,"hold":null,"host":null,"id":55,"incognito":false,"moved":"2027-01-15T08:00:02Z","name":"invoice-april.pdf","path":"","paused":false,"percent":66,"received":172200000,"sampleAt":"distantPast","sampleBytes":0,"started":"2027-01-15T08:00:02Z","total":257100000,"updated":"2027-01-15T08:00:02Z","url":""}]}]}, "out": []},
+  {"name": "edge 4", "in": {"rows":[{"live":[{"bytesPerSecond":null,"cancelled":false,"hold":"dangerous","host":"1","id":0,"moved":"2026-01-15T11:00:00Z","name":"MAILTO:A@EXAMPLE.COM","path":"/D/TREE.3MF","paused":false,"percent":498,"received":0,"sampleAt":"2025-12-16T11:58:59Z","sampleBytes":81,"started":"2026-01-15T11:58:59Z","total":50,"updated":"1970-01-01T00:00:00Z"}]},{"finished":[{"date":"2026-01-15T11:50:00Z","id":"00000008-0000-4000-8000-000000000008","incognito":false,"path":"a,b;c"}]}]}, "out": []},
+  {"name": "edge 5", "in": {"rows":[{"finished":[{"date":"2027-01-15T08:00:00Z","id":"00000001-0000-4000-8000-000000000001","path":"/Downloads/cat.png"}]},{"finished":[{"date":"2026-01-15T11:58:30Z","id":"00000004-0000-4000-8000-000000000004","path":"/d/b.png"}]},{"finished":[{"date":"2027-01-15T07:53:00Z","id":"00000008-0000-4000-8000-000000000008","path":"/Users/me/Downloads/Screenshot.png"}]}]}, "out": [{"date":"2027-01-15T08:00:00Z","path":"/Downloads/cat.png"},{"date":"2026-01-15T11:58:30Z","path":"/d/b.png"},{"date":"2027-01-15T07:53:00Z","path":"/Users/me/Downloads/Screenshot.png"}]},
+  {"name": "edge 6", "in": {"rows":[{"finished":[{"date":"2027-01-15T08:00:23Z","id":"00000018-0000-4000-8000-000000000018","path":"/Downloads/23"}]}]}, "out": []},
+  {"name": "from the tests 1", "in": {"rows":[{"finished":[{"date":"1970-01-01T00:16:40Z","id":"00000001-0000-4000-8000-000000000001","path":"/d/b.png"}]},{"finished":[{"date":"1970-01-01T00:16:40Z","id":"00000002-0000-4000-8000-000000000002","path":"/d/notes.txt"}]},{"finished":[{"date":"1970-01-01T00:16:40Z","id":"00000003-0000-4000-8000-000000000003","path":"/d/a.jpg"}]}]}, "out": [{"date":"1970-01-01T00:16:40Z","path":"/d/b.png"},{"date":"1970-01-01T00:16:40Z","path":"/d/a.jpg"}]}
+]},
+{"id": "DownloadPreview.previews(_:)", "takes": [["path", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"path":"Just now"}, "out": false},
+  {"name": "edge 2", "in": {"path":"/d/a.JPG"}, "out": true},
+  {"name": "from the tests 1", "in": {"path":"/d/clip.mp4"}, "out": false}
+]},
+{"id": "MediaPreview.closeDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.16}
+]},
+{"id": "MediaPreview.cornerRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "MediaPreview.curve", "takes": [], "gives": "(Float, Float, Float, Float)", "cases": [
+  {"name": "value", "out": [0.2,0.75,0.25,1]}
+]},
+{"id": "MediaPreview.gap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "MediaPreview.headerHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 46}
+]},
+{"id": "MediaPreview.media(_:in:)", "takes": [["size", "CGSize"], ["panel", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"panel":{"height":31,"width":199,"x":112,"y":31},"size":{"height":1330.5,"width":23}}, "out": {"height":45,"width":1,"x":211,"y":1}},
+  {"name": "edge 2", "in": {"panel":{"height":99,"width":30,"x":1000,"y":1},"size":{"height":3,"width":203}}, "out": {"height":23,"width":0,"x":1015,"y":16}},
+  {"name": "edge 3", "in": {"panel":{"height":0.622,"width":99,"x":135,"y":999.99},"size":{"height":999.99,"width":999.99}}, "out": {"height":69,"width":69,"x":150,"y":943}},
+  {"name": "edge 4", "in": {"panel":{"height":61,"width":32,"x":0.225,"y":0.01},"size":{"height":61,"width":0.01}}, "out": {"height":15,"width":0,"x":16,"y":0}},
+  {"name": "edge 5", "in": {"panel":{"height":1023,"width":62.5,"x":128.472,"y":256},"size":{"height":11,"width":148}}, "out": {"height":2,"width":33,"x":143,"y":744}},
+  {"name": "edge 6", "in": {"panel":{"height":985.319,"width":604.5,"x":985.319,"y":840},"size":{"height":62.5,"width":0.5}}, "out": {"height":909,"width":7,"x":1284,"y":855}},
+  {"name": "from the tests 1", "in": {"panel":{"height":818,"width":1330,"x":199,"y":133},"size":{"height":1000,"width":4000}}, "out": {"height":325,"width":1300,"x":214,"y":357}}
+]},
+{"id": "MediaPreview.mediaInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 15}
+]},
+{"id": "MediaPreview.openDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.21}
+]},
+{"id": "MediaPreview.panel(in:)", "takes": [["bounds", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"bounds":{"height":1084.01,"width":742,"x":4000,"y":0}}, "out": {"height":818.01,"width":572,"x":4085,"y":133}},
+  {"name": "edge 2", "in": {"bounds":{"height":0.703,"width":0.9,"x":0.125,"y":741}}, "out": {"height":0.703,"width":0.9,"x":0.125,"y":741}},
+  {"name": "edge 3", "in": {"bounds":{"height":2000,"width":749.168,"x":1025,"y":119.217}}, "out": {"height":1510,"width":577.168,"x":1111,"y":364.217}},
+  {"name": "edge 4", "in": {"bounds":{"height":0,"width":0,"x":0,"y":1}}, "out": {"height":0,"width":0,"x":0,"y":1}},
+  {"name": "edge 5", "in": {"bounds":{"height":0,"width":0,"x":4,"y":1331}}, "out": {"height":0,"width":0,"x":4,"y":1331}},
+  {"name": "edge 6", "in": {"bounds":{"height":0,"width":1,"x":0.5,"y":0.5}}, "out": {"height":0,"width":1,"x":0.5,"y":0.5}},
+  {"name": "from the tests 1", "in": {"bounds":{"height":1084,"width":1728,"x":0,"y":0}}, "out": {"height":818,"width":1330,"x":199,"y":133}}
+]},
+{"id": "MediaPreview.sideInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.11516203703703703}
+]},
+{"id": "MediaPreview.step(_:by:count:)", "takes": [["index", "Int"], ["delta", "Int"], ["count", "Int"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"count":250,"delta":-1,"index":1}, "out": 0},
+  {"name": "edge 2", "in": {"count":50,"delta":62,"index":62}, "out": null},
+  {"name": "edge 3", "in": {"count":74,"delta":3,"index":46}, "out": 49},
+  {"name": "edge 4", "in": {"count":134,"delta":0,"index":60}, "out": 60},
+  {"name": "edge 5", "in": {"count":3599,"delta":4,"index":148}, "out": 152},
+  {"name": "edge 6", "in": {"count":4000,"delta":148,"index":0}, "out": 148}
+]},
+{"id": "MediaPreview.titleWidths(name:age:room:)", "takes": [["name", "CGFloat"], ["age", "CGFloat"], ["room", "CGFloat"]], "gives": "(name: CGFloat, age: CGFloat)", "cases": [
+  {"name": "edge 1", "in": {"age":200,"name":3,"room":-1}, "out": {"age":0,"name":0}},
+  {"name": "edge 2", "in": {"age":85.19,"name":20,"room":19.99}, "out": {"age":11.989999999999998,"name":0}},
+  {"name": "edge 3", "in": {"age":85.21,"name":46,"room":3}, "out": {"age":0,"name":0}},
+  {"name": "edge 4", "in": {"age":99.99,"name":99.99,"room":-99.99}, "out": {"age":0,"name":0}},
+  {"name": "edge 5", "in": {"age":90,"name":90,"room":10001}, "out": {"age":98,"name":98}},
+  {"name": "edge 6", "in": {"age":82,"name":85.21,"room":901}, "out": {"age":90,"name":94}}
+]},
+{"id": "MediaPreview.topInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.12269372693726938}
+]}
+]}

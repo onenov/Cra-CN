@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Plain colour</title>
+<!-- One colour (?name,2e7d32) that looks the same at any width, so a film of the window round it holds nothing the page draws late. -->
+<script>
+const [name, colour] = location.search.slice(1).split(",");
+document.documentElement.style.background = "#" + (colour || "ffffff");
+document.title = "Plain " + (name || "colour");
+</script>

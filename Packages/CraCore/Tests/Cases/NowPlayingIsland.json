@@ -1,0 +1,240 @@
+{"format": 1, "source": "NowPlayingIsland.swift", "functions": [
+{"id": "NowPlayingClock.advances(at:)", "takes": [["self", "NowPlayingClock"], ["now", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"now":-1,"self":{"duration":1,"playing":true,"position":0,"rate":1.01,"readAt":0}}, "out": true},
+  {"name": "edge 2", "in": {"now":65037,"self":{"duration":null,"playing":false,"position":-0.01,"rate":1,"readAt":65038}}, "out": false},
+  {"name": "edge 3", "in": {"now":-0.01,"self":{"duration":null,"playing":true,"position":65,"rate":0.01,"readAt":0}}, "out": false},
+  {"name": "edge 4", "in": {"now":0.539,"self":{"duration":-1,"playing":false,"position":1,"rate":-1.01,"readAt":1.669}}, "out": false},
+  {"name": "edge 5", "in": {"now":0.01,"self":{"duration":null,"playing":false,"position":22.899,"rate":3,"readAt":23.899}}, "out": false},
+  {"name": "from the tests 1", "in": {"now":0,"self":{"duration":120,"playing":true,"position":0,"rate":1,"readAt":0}}, "out": true},
+  {"name": "from the tests 2", "in": {"now":0,"self":{"duration":120,"playing":false,"position":0,"rate":1,"readAt":0}}, "out": false},
+  {"name": "from the tests 3", "in": {"now":0,"self":{"duration":null,"playing":true,"position":0,"rate":1,"readAt":0}}, "out": false},
+  {"name": "from the tests 4", "in": {"now":0,"self":{"duration":"Infinity","playing":true,"position":0,"rate":1,"readAt":0}}, "out": false}
+]},
+{"id": "NowPlayingClock.fraction(at:)", "takes": [["self", "NowPlayingClock"], ["now", "Double"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"now":253,"self":{"duration":82,"playing":true,"position":1440,"rate":252,"readAt":16}}, "out": 1},
+  {"name": "edge 2", "in": {"now":0,"self":{"duration":null,"playing":false,"position":201,"rate":7.737,"readAt":16}}, "out": null},
+  {"name": "edge 3", "in": {"now":144,"self":{"duration":250.99,"playing":true,"position":251.99,"rate":100,"readAt":2.99}}, "out": 1},
+  {"name": "edge 4", "in": {"now":-72,"self":{"duration":5.01,"playing":false,"position":5.01,"rate":2,"readAt":72}}, "out": 1},
+  {"name": "edge 5", "in": {"now":144,"self":{"duration":200,"playing":false,"position":-0.75,"rate":200,"readAt":10001}}, "out": 0},
+  {"name": "edge 6", "in": {"now":-66.271,"self":{"duration":67.271,"playing":false,"position":66.271,"rate":19.248,"readAt":59}}, "out": 0.9851347534598861},
+  {"name": "from the tests 1", "in": {"now":0,"self":{"duration":208,"playing":false,"position":83,"rate":1,"readAt":0}}, "out": 0.39903846153846156},
+  {"name": "from the tests 2", "in": {"now":3,"self":{"duration":null,"playing":true,"position":10,"rate":2,"readAt":0}}, "out": null},
+  {"name": "from the tests 3", "in": {"now":100,"self":{"duration":60,"playing":true,"position":10,"rate":1,"readAt":100}}, "out": 0.16666666666666666}
+]},
+{"id": "NowPlayingClock.position(at:)", "takes": [["self", "NowPlayingClock"], ["now", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"now":512,"self":{"duration":101,"playing":false,"position":0.25,"rate":512,"readAt":0.25}}, "out": 0.25},
+  {"name": "edge 2", "in": {"now":1235.5,"self":{"duration":null,"playing":true,"position":12.5,"rate":5,"readAt":102.51}}, "out": 5677.45},
+  {"name": "edge 3", "in": {"now":0,"self":{"duration":0,"playing":true,"position":1,"rate":15,"readAt":1.01}}, "out": 0},
+  {"name": "edge 4", "in": {"now":1235.5,"self":{"duration":101,"playing":true,"position":72.5,"rate":32.01,"readAt":81}}, "out": 101},
+  {"name": "edge 5", "in": {"now":23,"self":{"duration":1440,"playing":false,"position":1,"rate":1439,"readAt":1440}}, "out": 1},
+  {"name": "edge 6", "in": {"now":2,"self":{"duration":20,"playing":true,"position":3600,"rate":60,"readAt":22}}, "out": 20},
+  {"name": "from the tests 1", "in": {"now":0,"self":{"duration":120,"playing":true,"position":0,"rate":1,"readAt":0}}, "out": 0},
+  {"name": "from the tests 2", "in": {"now":0.5,"self":{"duration":120,"playing":true,"position":0,"rate":1,"readAt":0}}, "out": 0.5},
+  {"name": "from the tests 3", "in": {"now":3,"self":{"duration":null,"playing":true,"position":10,"rate":2,"readAt":0}}, "out": 16}
+]},
+{"id": "NowPlayingIsland.besideWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 160}
+]},
+{"id": "NowPlayingIsland.canSeek(_:)", "takes": [["media", "NowPlayingMedia?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"media":{"album":"","artist":"","artwork":[],"duration":600,"paused":false,"position":30,"rate":1,"title":"Video"}}, "out": true},
+  {"name": "edge 2", "in": {"media":{"album":"","artist":"Doja Cat","artwork":[{"sizes":"example.comcmd+shift+t","src":""},{"sizes":"true-%d:%02d:%02d","src":""},{"sizes":"","src":""}],"duration":null,"paused":true,"position":null,"rate":1,"title":"Say So"}}, "out": false},
+  {"name": "edge 3", "in": {"media":null}, "out": false},
+  {"name": "edge 4", "in": {"media":{"album":" ../../etc ","artist":"","artwork":[{"sizes":"","src":"OG:IMAGE192.168.0.1"},{"sizes":"chrome://settings-%d:%02d:%02d","src":"file:///Users/me/a.pdf"}],"duration":2.769,"paused":true,"position":0.25,"rate":0.15,"title":"OG:IMAGE"}}, "out": true},
+  {"name": "edge 5", "in": {"media":{"album":"","artist":"../.","artwork":[{"sizes":"","src":""}],"duration":15.01,"paused":true,"position":-60,"rate":1.1,"title":""}}, "out": true},
+  {"name": "edge 6", "in": {"media":{"album":"","artist":"","artwork":[],"duration":600,"paused":true,"position":30,"rate":60.01,"title":"Video"}}, "out": true},
+  {"name": "edge 7", "in": {"media":{"album":"","artist":"","artwork":[],"duration":"Infinity","paused":true,"position":30,"rate":1,"title":"Live"}}, "out": false},
+  {"name": "edge 8", "in": {"media":{"album":"rate","artist":"https://www.example.com/path/page.html?q=1&b=two#part","artwork":[],"duration":null,"paused":false,"position":3,"rate":-0.5,"title":"rate"}}, "out": false},
+  {"name": "from the tests 1", "in": {"media":{"album":"","artist":"","artwork":[],"duration":60,"paused":false,"position":null,"rate":1,"title":""}}, "out": false}
+]},
+{"id": "NowPlayingIsland.click(on:)", "takes": [["part", "NowPlayingIsland.Part"]], "gives": "NowPlayingIsland.Click", "cases": [
+  {"name": "edge 1", "in": {"part":"title"}, "out": "backToTab"},
+  {"name": "edge 2", "in": {"part":"control"}, "out": "control"},
+  {"name": "edge 3", "in": {"part":"background"}, "out": "nothing"},
+  {"name": "edge 4", "in": {"part":"line"}, "out": "backToTab"},
+  {"name": "edge 5", "in": {"part":"artist"}, "out": "backToTab"}
+]},
+{"id": "NowPlayingIsland.openLayout(width:progressRow:)", "takes": [["w", "Double"], ["progressRow", "Bool"]], "gives": "NowPlayingIsland.OpenLayout", "cases": [
+  {"name": "edge 1", "in": {"progressRow":true,"w":0.01}, "out": {"button":28,"cover":40,"height":178,"pipUnderClose":false,"pitch":34,"scrubberTop":60,"showsBack":false,"showsVolume":false,"stacked":true,"textLeading":12,"transportCentre":0.005}},
+  {"name": "edge 2", "in": {"progressRow":false,"w":388.765}, "out": {"button":36,"cover":48,"height":110,"pipUnderClose":false,"pitch":48,"scrubberTop":66,"showsBack":true,"showsVolume":true,"stacked":false,"textLeading":72,"transportCentre":194.3825}},
+  {"name": "edge 3", "in": {"progressRow":false,"w":161}, "out": {"button":28,"cover":40,"height":104,"pipUnderClose":true,"pitch":28.5,"scrubberTop":60,"showsBack":true,"showsVolume":true,"stacked":false,"textLeading":62,"transportCentre":80.5}},
+  {"name": "edge 4", "in": {"progressRow":false,"w":0}, "out": {"button":28,"cover":40,"height":144,"pipUnderClose":false,"pitch":34,"scrubberTop":60,"showsBack":false,"showsVolume":false,"stacked":true,"textLeading":12,"transportCentre":0}},
+  {"name": "edge 5", "in": {"progressRow":false,"w":0.01}, "out": {"button":28,"cover":40,"height":144,"pipUnderClose":false,"pitch":34,"scrubberTop":60,"showsBack":false,"showsVolume":false,"stacked":true,"textLeading":12,"transportCentre":0.005}},
+  {"name": "edge 6", "in": {"progressRow":true,"w":-1.5}, "out": {"button":28,"cover":40,"height":178,"pipUnderClose":false,"pitch":34,"scrubberTop":60,"showsBack":false,"showsVolume":false,"stacked":true,"textLeading":12,"transportCentre":-0.75}},
+  {"name": "edge 7", "in": {"progressRow":false,"w":12}, "out": {"button":28,"cover":40,"height":144,"pipUnderClose":false,"pitch":34,"scrubberTop":60,"showsBack":false,"showsVolume":false,"stacked":true,"textLeading":12,"transportCentre":6}},
+  {"name": "from the tests 1", "in": {"progressRow":true,"w":120}, "out": {"button":28,"cover":40,"height":178,"pipUnderClose":false,"pitch":34,"scrubberTop":60,"showsBack":false,"showsVolume":false,"stacked":true,"textLeading":12,"transportCentre":60}},
+  {"name": "from the tests 2", "in": {"progressRow":true,"w":160}, "out": {"button":28,"cover":40,"height":138,"pipUnderClose":true,"pitch":28,"scrubberTop":60,"showsBack":true,"showsVolume":true,"stacked":false,"textLeading":62,"transportCentre":80}},
+  {"name": "from the tests 3", "in": {"progressRow":true,"w":200}, "out": {"button":32,"cover":40,"height":138,"pipUnderClose":true,"pitch":40,"scrubberTop":60,"showsBack":true,"showsVolume":true,"stacked":false,"textLeading":62,"transportCentre":100}},
+  {"name": "from the tests 4", "in": {"progressRow":true,"w":220}, "out": {"button":36,"cover":48,"height":144,"pipUnderClose":false,"pitch":48,"scrubberTop":66,"showsBack":true,"showsVolume":true,"stacked":false,"textLeading":72,"transportCentre":110}},
+  {"name": "from the tests 5", "in": {"progressRow":false,"w":116}, "out": {"button":28,"cover":40,"height":144,"pipUnderClose":false,"pitch":34,"scrubberTop":60,"showsBack":false,"showsVolume":false,"stacked":true,"textLeading":12,"transportCentre":58}},
+  {"name": "from the tests 6", "in": {"progressRow":false,"w":252}, "out": {"button":36,"cover":48,"height":110,"pipUnderClose":false,"pitch":48,"scrubberTop":66,"showsBack":true,"showsVolume":true,"stacked":false,"textLeading":72,"transportCentre":126}}
+]},
+{"id": "NowPlayingIsland.progress(_:at:)", "takes": [["clock", "NowPlayingClock?"], ["now", "Double"]], "gives": "NowPlayingIsland.Progress", "cases": [
+  {"name": "edge 1", "in": {"clock":{"duration":1.1,"playing":false,"position":1.1,"rate":32.01,"readAt":1.1},"now":32.01}, "out": {"times":{"elapsed":"0:01","fraction":1,"remaining":"-0:00"}}},
+  {"name": "edge 2", "in": {"clock":null,"now":194}, "out": "hidden"},
+  {"name": "edge 3", "in": {"clock":{"duration":-83,"playing":true,"position":28,"rate":26.01,"readAt":111},"now":29}, "out": {"times":{"elapsed":"0:00","fraction":0,"remaining":"-0:00"}}},
+  {"name": "edge 4", "in": {"clock":{"duration":null,"playing":false,"position":12,"rate":60,"readAt":0.51},"now":0.51}, "out": "hidden"},
+  {"name": "edge 5", "in": {"clock":{"duration":3600,"playing":false,"position":3600,"rate":40.01,"readAt":41.01},"now":3723.01}, "out": {"times":{"elapsed":"1:00:00","fraction":1,"remaining":"-0:00"}}},
+  {"name": "edge 6", "in": {"clock":{"duration":194,"playing":true,"position":19,"rate":65039,"readAt":799},"now":3}, "out": {"times":{"elapsed":"0:19","fraction":0.0979381443298969,"remaining":"-2:55"}}},
+  {"name": "edge 7", "in": {"clock":{"duration":9205.01,"playing":false,"position":3600,"rate":40.01,"readAt":41.01},"now":3723.01}, "out": {"times":{"elapsed":"1:00:00","fraction":0.3910913730674926,"remaining":"-1:33:25"}}},
+  {"name": "from the tests 1", "in": {"clock":{"duration":208,"playing":false,"position":83,"rate":1,"readAt":0},"now":0}, "out": {"times":{"elapsed":"1:23","fraction":0.39903846153846156,"remaining":"-2:05"}}},
+  {"name": "from the tests 2", "in": {"clock":{"duration":null,"playing":true,"position":83,"rate":1,"readAt":0},"now":0}, "out": "hidden"},
+  {"name": "from the tests 3", "in": {"clock":{"duration":"Infinity","playing":true,"position":83,"rate":1,"readAt":0},"now":0}, "out": "live"}
+]},
+{"id": "NowPlayingIsland.progressRowHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 34}
+]},
+{"id": "NowPlayingIsland.restCallButton", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 22}
+]},
+{"id": "NowPlayingIsland.restCallCentres(width:)", "takes": [["w", "Double"]], "gives": "(microphone: Double, camera: Double)", "cases": [
+  {"name": "edge 1", "in": {"w":-0.1}, "out": {"camera":-17.1,"microphone":-41.1}},
+  {"name": "edge 2", "in": {"w":17}, "out": {"camera":0,"microphone":-24}},
+  {"name": "edge 3", "in": {"w":3600}, "out": {"camera":3583,"microphone":3559}},
+  {"name": "edge 4", "in": {"w":400.01}, "out": {"camera":383.01,"microphone":359.01}},
+  {"name": "edge 5", "in": {"w":236}, "out": {"camera":219,"microphone":195}},
+  {"name": "edge 6", "in": {"w":128}, "out": {"camera":111,"microphone":87}}
+]},
+{"id": "NowPlayingIsland.restCallStep", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "NowPlayingIsland.seekTarget(fraction:duration:)", "takes": [["fraction", "Double"], ["duration", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"duration":-0.75,"fraction":0.25}, "out": 0},
+  {"name": "edge 2", "in": {"duration":34.823,"fraction":61}, "out": 34.823},
+  {"name": "edge 3", "in": {"duration":8,"fraction":200}, "out": 8},
+  {"name": "edge 4", "in": {"duration":127.01,"fraction":127}, "out": 127.01},
+  {"name": "edge 5", "in": {"duration":0.24,"fraction":101}, "out": 0.24},
+  {"name": "edge 6", "in": {"duration":999,"fraction":0.1}, "out": 99.9},
+  {"name": "from the tests 1", "in": {"duration":200,"fraction":1.4}, "out": 200},
+  {"name": "from the tests 2", "in": {"duration":"Infinity","fraction":0.5}, "out": 0}
+]},
+{"id": "NowPlayingIsland.skipSeconds", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 15}
+]},
+{"id": "NowPlayingIsland.tickInterval(open:visible:clocks:at:)", "takes": [["open", "Bool"], ["visible", "Bool"], ["clocks", "[NowPlayingClock?]"], ["now", "Double"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"clocks":[{"duration":60.01,"playing":true,"position":0.24,"rate":240,"readAt":1.01},null,null],"now":0.25,"open":false,"visible":true}, "out": null},
+  {"name": "edge 2", "in": {"clocks":[null,{"duration":-0.75,"playing":true,"position":1,"rate":0,"readAt":240},{"duration":128,"playing":true,"position":-0.75,"rate":0.25,"readAt":12}],"now":0,"open":true,"visible":true}, "out": 0.25},
+  {"name": "edge 3", "in": {"clocks":[{"duration":1.01,"playing":true,"position":239,"rate":60,"readAt":0.5},{"duration":null,"playing":false,"position":1,"rate":65,"readAt":29},null,{"duration":121,"playing":false,"position":29.01,"rate":1,"readAt":0.149}],"now":19,"open":true,"visible":false}, "out": null},
+  {"name": "edge 4", "in": {"clocks":[{"duration":119,"playing":false,"position":-1,"rate":1,"readAt":120}],"now":239,"open":true,"visible":true}, "out": null},
+  {"name": "edge 5", "in": {"clocks":[{"duration":0.25,"playing":true,"position":9.99,"rate":9.99,"readAt":1.5},{"duration":0.25,"playing":true,"position":119,"rate":0.25,"readAt":0.25},{"duration":null,"playing":true,"position":4.995,"rate":0.5,"readAt":0.333333},null,null,{"duration":24,"playing":false,"position":7,"rate":0,"readAt":0.25}],"now":2,"open":true,"visible":true}, "out": null},
+  {"name": "edge 6", "in": {"clocks":[null,null,null],"now":32,"open":false,"visible":true}, "out": null},
+  {"name": "edge 7", "in": {"clocks":[{"duration":46.403,"playing":true,"position":46.403,"rate":0.99,"readAt":999.99},{"duration":-256,"playing":true,"position":0,"rate":240.99,"readAt":239.99}],"now":20,"open":false,"visible":false}, "out": null},
+  {"name": "edge 8", "in": {"clocks":[{"duration":null,"playing":false,"position":499,"rate":0.25,"readAt":499},{"duration":2,"playing":false,"position":127.99,"rate":65039,"readAt":0.25},{"duration":null,"playing":false,"position":101,"rate":1.99,"readAt":0},{"duration":67,"playing":false,"position":-0.75,"rate":1.99,"readAt":1104.779},{"duration":198.269,"playing":false,"position":0.01,"rate":0,"readAt":4},{"duration":null,"playing":false,"position":101,"rate":2.5,"readAt":-65039}],"now":0.99,"open":true,"visible":true}, "out": null},
+  {"name": "from the tests 1", "in": {"clocks":[],"now":0,"open":true,"visible":true}, "out": null},
+  {"name": "from the tests 2", "in": {"clocks":[null],"now":0,"open":true,"visible":true}, "out": null},
+  {"name": "from the tests 3", "in": {"clocks":[{"duration":120,"playing":true,"position":0,"rate":1,"readAt":0}],"now":0,"open":true,"visible":true}, "out": 0.25},
+  {"name": "from the tests 4", "in": {"clocks":[{"duration":120,"playing":true,"position":0,"rate":1,"readAt":0}],"now":0,"open":false,"visible":true}, "out": null},
+  {"name": "from the tests 5", "in": {"clocks":[{"duration":120,"playing":true,"position":0,"rate":1,"readAt":0}],"now":0,"open":true,"visible":false}, "out": null},
+  {"name": "from the tests 6", "in": {"clocks":[{"duration":null,"playing":true,"position":0,"rate":1,"readAt":0}],"now":0,"open":true,"visible":true}, "out": null},
+  {"name": "from the tests 7", "in": {"clocks":[{"duration":120,"playing":true,"position":0,"rate":1,"readAt":0}],"now":0.5,"open":true,"visible":true}, "out": 0.25},
+  {"name": "from the tests 8", "in": {"clocks":[{"duration":"Infinity","playing":true,"position":0,"rate":1,"readAt":0}],"now":0,"open":true,"visible":true}, "out": null}
+]},
+{"id": "NowPlayingIsland.timeLabel(_:)", "takes": [["seconds", "Double"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"seconds":7.93}, "out": "0:07"},
+  {"name": "edge 2", "in": {"seconds":59}, "out": "0:59"},
+  {"name": "edge 3", "in": {"seconds":3600}, "out": "1:00:00"},
+  {"name": "edge 4", "in": {"seconds":6.582}, "out": "0:06"},
+  {"name": "edge 5", "in": {"seconds":1.5}, "out": "0:01"},
+  {"name": "edge 6", "in": {"seconds":754.01}, "out": "12:34"},
+  {"name": "from the tests 1", "in": {"seconds":-4}, "out": "0:00"},
+  {"name": "from the tests 2", "in": {"seconds":83}, "out": "1:23"},
+  {"name": "from the tests 3", "in": {"seconds":125}, "out": "2:05"},
+  {"name": "from the tests 4", "in": {"seconds":754}, "out": "12:34"},
+  {"name": "from the tests 5", "in": {"seconds":3723}, "out": "1:02:03"},
+  {"name": "from the tests 6", "in": {"seconds":"NaN"}, "out": "0:00"}
+]},
+{"id": "NowPlayingIsland.title(_:tabTitle:)", "takes": [["media", "NowPlayingMedia?"], ["tabTitle", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"media":{"album":"","artist":"","artwork":[],"duration":600,"paused":true,"position":30,"rate":1,"title":"Video"},"tabTitle":"chrome://settings"}, "out": "Video"},
+  {"name": "edge 2", "in": {"media":null,"tabTitle":"width  007"}, "out": "width  007"},
+  {"name": "edge 3", "in": {"media":{"album":" ","artist":"%2F%zz","artwork":[{"sizes":"sizes","src":"https://github.com/crabrowser/cra/issues/1666 artwork"},{"sizes":" %2F%zz ","src":"A"},{"sizes":"A","src":".A"},{"sizes":"http://localhost:3000","src":"https://example.org/cover.png"},{"sizes":"","src":":1,"},{"sizes":",","src":"title"}],"duration":21.99,"paused":true,"position":null,"rate":20.99,"title":""},"tabTitle":":"}, "out": ":"},
+  {"name": "edge 4", "in": {"media":{"album":"","artist":"","artwork":[],"duration":null,"paused":true,"position":null,"rate":1,"title":"SoundCloud"},"tabTitle":"%2F%zz"}, "out": "SoundCloud"},
+  {"name": "edge 5", "in": {"media":{"album":"","artist":"","artwork":[{"sizes":"%2F%zz","src":","}],"duration":600,"paused":true,"position":30,"rate":1,"title":"Video"},"tabTitle":""}, "out": "Video"},
+  {"name": "edge 6", "in": {"media":{"album":" a live stream now: a gap again","artist":"","artwork":[{"sizes":"  ","src":"a,b;c"},{"sizes":" ","src":"https://example.org"}],"duration":390,"paused":true,"position":138,"rate":0.09,"title":" a live stream now"},"tabTitle":":234,"}, "out": " a live stream now"},
+  {"name": "edge 7", "in": {"media":null,"tabTitle":""}, "out": ""},
+  {"name": "edge 8", "in": {"media":null,"tabTitle":" http://localhost:3000 "}, "out": "http://localhost:3000 "},
+  {"name": "edge 9", "in": {"media":{"album":"","artist":"","artwork":[],"duration":"Infinity","paused":true,"position":30,"rate":1,"title":"width "},"tabTitle":"file:///Users/me/a.pdf"}, "out": "width "},
+  {"name": "from the tests 1", "in": {"media":null,"tabTitle":"▶"}, "out": "▶"},
+  {"name": "from the tests 2", "in": {"media":null,"tabTitle":"Music"}, "out": "Music"},
+  {"name": "from the tests 3", "in": {"media":null,"tabTitle":"♫ Mix"}, "out": "Mix"},
+  {"name": "from the tests 4", "in": {"media":null,"tabTitle":"▶️ Song"}, "out": "Song"},
+  {"name": "from the tests 5", "in": {"media":null,"tabTitle":"🔊 Radio"}, "out": "Radio"},
+  {"name": "from the tests 6", "in": {"media":null,"tabTitle":"Side A ▶ Side B"}, "out": "Side A ▶ Side B"},
+  {"name": "from the tests 7", "in": {"media":null,"tabTitle":"▶︎ Minecraft - Volume Alpha | C418"}, "out": "Minecraft - Volume Alpha | C418"},
+  {"name": "from the tests 8", "in": {"media":{"album":"","artist":"","artwork":[],"duration":null,"paused":false,"position":null,"rate":1,"title":""},"tabTitle":"Music"}, "out": "Music"}
+]},
+{"id": "NowPlayingIsland.transport(hasPrevious:hasNext:canSeek:)", "takes": [["hasPrevious", "Bool"], ["hasNext", "Bool"], ["canSeek", "Bool"]], "gives": "(leading: NowPlayingIsland.Transport, trailing: NowPlayingIsland.Transport)", "cases": [
+  {"name": "edge 1", "in": {"canSeek":false,"hasNext":false,"hasPrevious":false}, "out": {"leading":"previousTrack","trailing":"nextTrack"}},
+  {"name": "edge 2", "in": {"canSeek":true,"hasNext":false,"hasPrevious":false}, "out": {"leading":"skipBack","trailing":"skipAhead"}},
+  {"name": "edge 3", "in": {"canSeek":false,"hasNext":true,"hasPrevious":false}, "out": {"leading":"previousTrack","trailing":"nextTrack"}},
+  {"name": "edge 4", "in": {"canSeek":true,"hasNext":true,"hasPrevious":false}, "out": {"leading":"skipBack","trailing":"nextTrack"}},
+  {"name": "edge 5", "in": {"canSeek":false,"hasNext":false,"hasPrevious":true}, "out": {"leading":"previousTrack","trailing":"nextTrack"}},
+  {"name": "edge 6", "in": {"canSeek":true,"hasNext":false,"hasPrevious":true}, "out": {"leading":"previousTrack","trailing":"skipAhead"}},
+  {"name": "edge 7", "in": {"canSeek":false,"hasNext":true,"hasPrevious":true}, "out": {"leading":"previousTrack","trailing":"nextTrack"}},
+  {"name": "edge 8", "in": {"canSeek":true,"hasNext":true,"hasPrevious":true}, "out": {"leading":"previousTrack","trailing":"nextTrack"}}
+]},
+{"id": "NowPlayingIsland.wideWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 220}
+]},
+{"id": "NowPlayingMedia.artworkScript", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "(() => {\n  const md = navigator.mediaSession ? navigator.mediaSession.metadata : null;\n  const items = md && md.artwork || [];\n  const artwork = [];\n  for (let i = 0; i < Math.min(items.length, 16); i++) {\n    const {src, sizes} = items[i];\n    if (src && src.length <= 4096) artwork.push({src, sizes: (sizes || '').slice(0, 128)});\n  }\n  if (!items.length) {\n    const og = document.querySelector('meta[property=\"og:image\"]');\n    if (og && og.content && og.content.length <= 4096) {\n      const src = new URL(og.content, location.href).href;\n      if (src.length <= 4096) artwork.push({src, sizes: ''});\n    }\n  }\n  return JSON.stringify({artwork});\n})()"}
+]},
+{"id": "NowPlayingMedia.artworkURL(forPixels:)", "takes": [["self", "NowPlayingMedia"], ["pixels", "Int"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"pixels":1,"self":{"album":"","artist":"Doja Cat","artwork":[],"duration":null,"paused":true,"position":null,"rate":1,"title":"Say So"}}, "out": null},
+  {"name": "edge 2", "in": {"pixels":300,"self":{"album":"||ADS.EXAMPLE.COM^","artist":"rate","artwork":[{"sizes":":","src":"t120x"},{"sizes":"||ADS.EXAMPLE.COM^","src":":"},{"sizes":"","src":"what is this?"}],"duration":300,"paused":false,"position":10,"rate":10,"title":"rate"}}, "out": "t120x"},
+  {"name": "edge 3", "in": {"pixels":113,"self":{"album":"","artist":"","artwork":[{"sizes":"s96","src":"S96"}],"duration":"Infinity","paused":true,"position":30,"rate":1,"title":"Live"}}, "out": "S96"},
+  {"name": "edge 4", "in": {"pixels":2,"self":{"album":"96x96","artist":"Sub.example.co.uk","artwork":[{"sizes":"48x48 192x192:","src":""},{"sizes":"48x48 192x192:","src":"../../etc"},{"sizes":"","src":","},{"sizes":"t500x500","src":" null "}],"duration":500,"paused":false,"position":121,"rate":501,"title":"chrome://settings:"}}, "out": ""},
+  {"name": "edge 5", "in": {"pixels":4828,"self":{"album":"title","artist":"s512","artwork":[{"sizes":"Album","src":"document.querySelector = () => ({content: 'https://example.org/cover.png'})-,"},{"sizes":"Album","src":" 96x96 "}],"duration":null,"paused":false,"position":null,"rate":9656,"title":","}}, "out": "document.querySelector = () => ({content: 'https://example.org/cover.png'})-,"},
+  {"name": "edge 6", "in": {"pixels":30,"self":{"album":"","artist":"Doja Cat","artwork":[{"sizes":"about:blank","src":"3.5s256"}],"duration":7,"paused":true,"position":4,"rate":1,"title":"Say So"}}, "out": "3.5s256"},
+  {"name": "edge 7", "in": {"pixels":-99,"self":{"album":":../../etc","artist":"any","artwork":[{"sizes":"sizess96","src":"  "},{"sizes":" -1 ","src":"512x512"},{"sizes":"s256/96x96","src":"any"}],"duration":0.333333,"paused":true,"position":null,"rate":-0.237,"title":"key=value"}}, "out": "512x512"},
+  {"name": "edge 8", "in": {"pixels":9,"self":{"album":"","artist":"Doja Cat","artwork":[],"duration":166.5,"paused":false,"position":61,"rate":1,"title":"Say So"}}, "out": null},
+  {"name": "edge 9", "in": {"pixels":-2,"self":{"album":"","artist":"Doja Cat","artwork":[{"sizes":"96x96-256x256","src":"any"}],"duration":null,"paused":true,"position":null,"rate":1,"title":"Say So"}}, "out": "any"},
+  {"name": "edge 10", "in": {"pixels":100,"self":{"album":":../../etc","artist":"any","artwork":[{"sizes":"sizess96","src":"  "},{"sizes":" -1 ","src":"512x512"},{"sizes":"s256/96x96","src":"any"}],"duration":0.333333,"paused":false,"position":null,"rate":-0.237,"title":"key=value"}}, "out": "any"},
+  {"name": "from the tests 1", "in": {"pixels":112,"self":{"album":"","artist":"","artwork":[{"sizes":"","src":"https://example.org/cover.png"}],"duration":null,"paused":false,"position":null,"rate":1,"title":""}}, "out": "https://example.org/cover.png"},
+  {"name": "from the tests 2", "in": {"pixels":64,"self":{"album":"","artist":"","artwork":[{"sizes":"96x96","src":"s96"},{"sizes":"any","src":"any"}],"duration":null,"paused":false,"position":null,"rate":1,"title":""}}, "out": "s96"},
+  {"name": "from the tests 3", "in": {"pixels":112,"self":{"album":"","artist":"","artwork":[{"sizes":"96x96","src":"s96"},{"sizes":"any","src":"any"}],"duration":null,"paused":false,"position":null,"rate":1,"title":""}}, "out": "any"},
+  {"name": "from the tests 4", "in": {"pixels":64,"self":{"album":"","artist":"","artwork":[{"sizes":"96x96","src":"s96"},{"sizes":"512x512","src":"s512"},{"sizes":"256x256","src":"s256"}],"duration":null,"paused":false,"position":null,"rate":1,"title":""}}, "out": "s96"},
+  {"name": "from the tests 5", "in": {"pixels":112,"self":{"album":"","artist":"","artwork":[{"sizes":"96x96","src":"s96"},{"sizes":"512x512","src":"s512"},{"sizes":"256x256","src":"s256"}],"duration":null,"paused":false,"position":null,"rate":1,"title":""}}, "out": "s256"},
+  {"name": "from the tests 6", "in": {"pixels":1024,"self":{"album":"","artist":"","artwork":[{"sizes":"96x96","src":"s96"},{"sizes":"512x512","src":"s512"},{"sizes":"256x256","src":"s256"}],"duration":null,"paused":false,"position":null,"rate":1,"title":""}}, "out": "s512"},
+  {"name": "from the tests 7", "in": {"pixels":112,"self":{"album":"","artist":"","artwork":[{"sizes":"112x112 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","src":"cover.png"}],"duration":null,"paused":false,"position":null,"rate":1,"title":""}}, "out": "cover.png"},
+  {"name": "from the tests 8", "in": {"pixels":112,"self":{"album":"","artist":"","artwork":[{"sizes":"t500x500","src":"t500x500"},{"sizes":"t300x300","src":"t300x300"},{"sizes":"t250x250","src":"t250x250"},{"sizes":"t120x120","src":"t120x120"},{"sizes":"t80x80","src":"t80x80"}],"duration":null,"paused":false,"position":null,"rate":1,"title":""}}, "out": "t120x120"}
+]},
+{"id": "NowPlayingMedia.choose", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "(list => {\n  const playing = x => !x.paused && !x.ended, heard = x => !x.muted && x.volume > 0;\n  let i = list.findIndex(x => playing(x) && heard(x));\n  if (i < 0) i = list.findIndex(x => x.currentTime > 0 && !x.ended && heard(x));\n  if (i < 0) i = list.findIndex(playing);\n  if (i < 0) i = list.findIndex(x => x.currentTime > 0);\n  return list.length ? Math.max(0, i) : -1;\n})"}
+]},
+{"id": "NowPlayingMedia.parse(_:)", "takes": [["json", "String"]], "gives": "NowPlayingMedia?", "cases": [
+  {"name": "edge 1", "in": {"json":"{\"a\":1}"}, "out": {"album":"","artist":"","artwork":[],"duration":null,"paused":false,"position":null,"rate":1,"title":""}},
+  {"name": "edge 2", "in": {"json":" { "}, "out": null},
+  {"name": "from the tests 1", "in": {"json":"{\"artwork\":[]}"}, "out": {"album":"","artist":"","artwork":[],"duration":null,"paused":false,"position":null,"rate":1,"title":""}},
+  {"name": "from the tests 2", "in": {"json":"{\"position\":12,\"duration\":-1}"}, "out": {"album":"","artist":"","artwork":[],"duration":"Infinity","paused":false,"position":12,"rate":1,"title":""}},
+  {"name": "from the tests 3", "in": {"json":"{\"position\":0,\"duration\":null}"}, "out": {"album":"","artist":"","artwork":[],"duration":null,"paused":false,"position":0,"rate":1,"title":""}},
+  {"name": "from the tests 4", "in": {"json":"{\"artwork\":[{\"src\":\"cover.png\",\"sizes\":\"112x112\"}]}"}, "out": {"album":"","artist":"","artwork":[{"sizes":"112x112","src":"cover.png"}],"duration":null,"paused":false,"position":null,"rate":1,"title":""}},
+  {"name": "from the tests 5", "in": {"json":"{\"title\":\"Breathe\",\"artist\":\"Pink Floyd\",\"album\":\"\",\"artwork\":[],\"position\":0,\"duration\":166,\"rate\":1,\"paused\":false}"}, "out": {"album":"","artist":"Pink Floyd","artwork":[],"duration":166,"paused":false,"position":0,"rate":1,"title":"Breathe"}},
+  {"name": "from the tests 6", "in": {"json":"{\"title\":\"Breathe\",\"artist\":\"Pink Floyd\",\"album\":\"\",\"artwork\":[],\"position\":2,\"duration\":166,\"rate\":1,\"paused\":false}"}, "out": {"album":"","artist":"Pink Floyd","artwork":[],"duration":166,"paused":false,"position":2,"rate":1,"title":"Breathe"}},
+  {"name": "from the tests 7", "in": {"json":"{\"title\":\"  Slow Tides \",\"artist\":\"Harbour Lights\",\"album\":\"Low Season\",\"artwork\":[{\"src\":\"https://x.test/a96.png\",\"sizes\":\"96x96\"},{\"src\":\"https://x.test/a512.png\",\"sizes\":\"512x512\"}],\"position\":72.5,\"duration\":234,\"rate\":1,\"paused\":false}"}, "out": {"album":"Low Season","artist":"Harbour Lights","artwork":[{"sizes":"96x96","src":"https://x.test/a96.png"},{"sizes":"512x512","src":"https://x.test/a512.png"}],"duration":234,"paused":false,"position":72.5,"rate":1,"title":"Slow Tides"}},
+  {"name": "word src", "in": {"json":"{\"artwork\":[{\"src\":\"cover.png\",\"src\":\"112x112\"}]}"}, "out": {"album":"","artist":"","artwork":[{"sizes":"","src":"cover.png"}],"duration":null,"paused":false,"position":null,"rate":1,"title":""}}
+]},
+{"id": "NowPlayingMedia.script", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": {"characters":2692,"sha256":"e4a86e2eab796c86559ec8339d1192196bf141c5765fdaf13736d341471df3ed"}}
+]},
+{"id": "NowPlayingMedia.seekScript(by:to:)", "takes": [["delta", "Double"], ["target", "Double?"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"delta":3600,"target":55}, "out": {"characters":2010,"sha256":"f0870664f265c8ab242cbf24d98bdf3ece1007438472490763962f465adc9a1c"}},
+  {"name": "edge 2", "in": {"delta":10,"target":null}, "out": {"characters":2008,"sha256":"d92d949b4f4294480208577d3fa6e1a891b2392fd1875ddc78362a60d4d3ec80"}},
+  {"name": "edge 3", "in": {"delta":300,"target":0.333333}, "out": {"characters":2013,"sha256":"eaa17b3a255989a3ec8b6acd8bd99caee785c650cf072b53d1d0ed564befce5f"}},
+  {"name": "edge 4", "in": {"delta":-0.5,"target":-0.5}, "out": {"characters":2008,"sha256":"0da720a0963694af546153e601a57393525b0a84cfb7e616eb030f7ff9cda670"}},
+  {"name": "edge 5", "in": {"delta":65038,"target":1499.99}, "out": {"characters":2014,"sha256":"0055440dd066ed4912e1f05e59f852d0593ffe33fbc818111257f17b6536e7b1"}},
+  {"name": "edge 6", "in": {"delta":30,"target":80}, "out": {"characters":2008,"sha256":"8a85a310e497d0fb70236736f4583bd2c6c85d03732b79c669f0598fc42d6d4d"}}
+]},
+{"id": "NowPlayingMediaPoll.pauses(appHidden:windowOccluded:sidebarVisible:)", "takes": [["appHidden", "Bool"], ["windowOccluded", "Bool"], ["sidebarVisible", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"appHidden":false,"sidebarVisible":false,"windowOccluded":false}, "out": true},
+  {"name": "edge 2", "in": {"appHidden":false,"sidebarVisible":true,"windowOccluded":false}, "out": false},
+  {"name": "edge 3", "in": {"appHidden":false,"sidebarVisible":false,"windowOccluded":true}, "out": true},
+  {"name": "edge 4", "in": {"appHidden":false,"sidebarVisible":true,"windowOccluded":true}, "out": true},
+  {"name": "edge 5", "in": {"appHidden":true,"sidebarVisible":false,"windowOccluded":false}, "out": true},
+  {"name": "edge 6", "in": {"appHidden":true,"sidebarVisible":true,"windowOccluded":false}, "out": true},
+  {"name": "edge 7", "in": {"appHidden":true,"sidebarVisible":false,"windowOccluded":true}, "out": true},
+  {"name": "edge 8", "in": {"appHidden":true,"sidebarVisible":true,"windowOccluded":true}, "out": true}
+]},
+{"id": "NowPlayingStyle read and written", "takes": [["json", "NowPlayingStyle"]], "gives": "NowPlayingStyle", "cases": [
+  {"name": "edge 1", "in": {"json":"arc"}, "out": "arc"},
+  {"name": "edge 2", "in": {"json":"island"}, "out": "island"}
+]}
+]}

@@ -125,8 +125,8 @@ final class ShinyToast {
     private var swipe = ToastSwipe()
     private var action: Action?
     /// The whole toast is a button (Arc's "New Tab Created" opens its tab, #543): a click anywhere on it
-    /// runs this. Arc 1.173.1 (20 Nov 2026, live): the pointing hand over it and no change to its fill; after
-    /// the click the tab is in front and the toast stays, going on its time.
+    /// runs this. Arc 1.173.1 (20 Nov 2026, live): the pointing hand over it and no change to its fill. Arc's
+    /// stays up after the click. Here it stays unless this dismisses it, as "New Tab Created" does (#3308, Victor 1 Jan 2027).
     private var onTap: (() -> Void)?
     /// The toast up now opens something when clicked: a toast with nothing to open replaces it.
     var isTappable: Bool { isShown && onTap != nil }
@@ -615,7 +615,7 @@ final class ShinyToast {
             return
         }
         guard var action else {
-            // A toast that is a button: anywhere on the pill, and it stays up (Arc).
+            // A toast that is a button: anywhere on the pill. It stays up unless what it runs dismisses it.
             guard let tap = onTap, pill.bounds.contains(local) else { return }
             tap()
             return

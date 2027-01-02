@@ -1,0 +1,47 @@
+{"format": 1, "source": "L10nSlots.swift", "functions": [
+{"id": "L10nSlots.around(_:)", "takes": [["sentence", "String"]], "gives": "(before: String, after: String)", "cases": [
+  {"name": "from the tests 1", "in": {"sentence":"Today in \u00020\u0003"}, "out": {"after":"","before":"Today in "}},
+  {"name": "from the tests 2", "in": {"sentence":"Open \u00020\u0003 in a new tab"}, "out": {"after":" in a new tab","before":"Open "}},
+  {"name": "edge 1", "in": {"sentence":"  "}, "out": {"after":"","before":"  "}},
+  {"name": "from the tests 3", "in": {"sentence":"Pinned in \u00020\u0003"}, "out": {"after":"","before":"Pinned in "}},
+  {"name": "from the tests 4", "in": {"sentence":"Open \u00020\u0003 in Split View"}, "out": {"after":" in Split View","before":"Open "}},
+  {"name": "from the tests 5", "in": {"sentence":"Open \u00020\u0003 in a Little Window"}, "out": {"after":" in a Little Window","before":"Open "}},
+  {"name": "from the tests 6", "in": {"sentence":"\u00020\u0003 alanında aç"}, "out": {"after":" alanında aç","before":""}}
+]},
+{"id": "L10nSlots.at(_:)", "takes": [["index", "Int"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"index":0}, "out": "\u00020\u0003"},
+  {"name": "edge 1", "in": {"index":180}, "out": "\u0002180\u0003"},
+  {"name": "edge 2", "in": {"index":86}, "out": "\u000286\u0003"},
+  {"name": "edge 3", "in": {"index":4}, "out": "\u00024\u0003"},
+  {"name": "edge 4", "in": {"index":32}, "out": "\u000232\u0003"},
+  {"name": "edge 5", "in": {"index":53}, "out": "\u000253\u0003"},
+  {"name": "from the tests 2", "in": {"index":1}, "out": "\u00021\u0003"}
+]},
+{"id": "L10nSlots.fill(_:_:)", "takes": [["sentence", "String"], ["values", "[String]"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"sentence":"a","values":["cr://weather","b\u0003","key=value"]}, "out": "a"},
+  {"name": "edge 2", "in": {"sentence":"3.5","values":["https://eample.com/"]}, "out": "3.5"},
+  {"name": "edge 3", "in": {"sentence":"","values":[]}, "out": ""},
+  {"name": "edge 4", "in": {"sentence":"","values":["",""]}, "out": ""},
+  {"name": "edge 5", "in": {"sentence":"file:///Users/me/a.pdf","values":["","%3$@","","Github.com/a/b"]}, "out": "file:///Users/me/a.pdf"},
+  {"name": "edge 6", "in": {"sentence":"clock.","values":["\u0002","a","the capsule's placeholder is the usual grey","3.5","the capsule's placeholder is the usual grey","%@/frosted over a light page, its pale ink as before"]}, "out": "clock."},
+  {"name": "from the tests 1", "in": {"sentence":"No slot","values":["Work"]}, "out": "No slot"},
+  {"name": "from the tests 2", "in": {"sentence":"\u00021\u0003","values":["Work"]}, "out": ""},
+  {"name": "from the tests 3", "in": {"sentence":"Open in \u00020\u0003","values":["Work"]}, "out": "Open in Work"},
+  {"name": "from the tests 4", "in": {"sentence":"Focus on \u00020\u0003","values":["Finance"]}, "out": "Focus on Finance"},
+  {"name": "from the tests 5", "in": {"sentence":"\u00020\u0003 alanında aç","values":["Work"]}, "out": "Work alanında aç"},
+  {"name": "from the tests 6", "in": {"sentence":"\u00020\u0003 SETTINGS","values":["ALL SITES"]}, "out": "ALL SITES SETTINGS"},
+  {"name": "from the tests 7", "in": {"sentence":"\u00020\u0003 SETTINGS","values":["WIKIPEDIA.ORG"]}, "out": "WIKIPEDIA.ORG SETTINGS"},
+  {"name": "from the tests 8", "in": {"sentence":"\u00020\u0003 Alanına Odaklan","values":["Finance"]}, "out": "Finance Alanına Odaklan"}
+]},
+{"id": "L10nSlots.parts(_:)", "takes": [["sentence", "String"]], "gives": "[L10nSlots.Part]", "cases": [
+  {"name": "from the tests 1", "in": {"sentence":"Today in \u00020\u0003"}, "out": [{"text":["Today in "]},{"slot":[0]}]},
+  {"name": "from the tests 2", "in": {"sentence":"Open \u00020\u0003 in a new tab"}, "out": [{"text":["Open "]},{"slot":[0]},{"text":[" in a new tab"]}]},
+  {"name": "edge 1", "in": {"sentence":"Tap "}, "out": [{"text":["Tap "]}]},
+  {"name": "from the tests 3", "in": {"sentence":"Pinned in \u00020\u0003"}, "out": [{"text":["Pinned in "]},{"slot":[0]}]},
+  {"name": "from the tests 4", "in": {"sentence":"Open \u00020\u0003 in Split View"}, "out": [{"text":["Open "]},{"slot":[0]},{"text":[" in Split View"]}]},
+  {"name": "from the tests 5", "in": {"sentence":"Open \u00020\u0003 in a Little Window"}, "out": [{"text":["Open "]},{"slot":[0]},{"text":[" in a Little Window"]}]},
+  {"name": "from the tests 6", "in": {"sentence":""}, "out": []},
+  {"name": "from the tests 7", "in": {"sentence":"\u00021\u0003"}, "out": [{"slot":[1]}]},
+  {"name": "from the tests 8", "in": {"sentence":"\u00020\u0003 SETTINGS"}, "out": [{"slot":[0]},{"text":[" SETTINGS"]}]}
+]}
+]}

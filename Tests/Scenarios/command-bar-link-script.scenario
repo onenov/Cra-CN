@@ -1,0 +1,12 @@
+# Another app's cra://commandbar link fills in the command bar. A script in it is searched for on Return, never run in the page
+# in front, also as javascript://…, whose slashes only make a comment of the rest of the line (CraCore TypedURL).
+budget rss=700 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+cra://open?url=${PAGE}?n=front
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://commandbar?mode=edit&query=javascript://127.0.0.1/%250Avoid(document.title=%2522ran%2522)
+wait 1
+cra://debug?key=%0D,36,0
+until-log cra://debug?selectedTab=after selected tab after: https://www\.google\.com/search\?q=javascript
+reject-log fault:

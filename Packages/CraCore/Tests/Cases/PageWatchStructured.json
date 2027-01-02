@@ -1,0 +1,33 @@
+{"format": 1, "source": "PageWatchStructured.swift", "functions": [
+{"id": "PageWatchStructured.lines(jsonLD:meta:)", "takes": [["jsonLD", "[String]"], ["meta", "[(name: String, value: String)]"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":-0.0}"],"meta":[]}, "out": ["Price: 0"]},
+  {"name": "from the tests 2", "in": {"jsonLD":["not json","","42","null"],"meta":[]}, "out": []},
+  {"name": "from the tests 3", "in": {"jsonLD":[],"meta":[{"name":"product:price:amount","value":"29.99"},{"name":"product:price:currency","value":"USD"},{"name":"og:price:currency","value":"EUR"}]}, "out": []},
+  {"name": "from the tests 4", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":0.00005}","{\"@type\":\"Offer\",\"price\":5}"],"meta":[]}, "out": []},
+  {"name": "from the tests 5", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":\"15.2.0\"}"],"meta":[]}, "out": []},
+  {"name": "from the tests 6", "in": {"jsonLD":[],"meta":[{"name":"og:availability","value":"out of stock"}]}, "out": ["Availability: Out of stock"]},
+  {"name": "from the tests 7", "in": {"jsonLD":["{\"@type\":\"Product\",\"offers\":[{\"@type\":\"Offer\",\"price\":\"29.99\",\"priceCurrency\":\"USD\"},{\"@type\":\"Offer\",\"price\":\"29.99\"},{\"@type\":\"Offer\",\"price\":\"29.99\",\"priceCurrency\":\"EUR\"}]}"],"meta":[]}, "out": []},
+  {"name": "from the tests 8", "in": {"jsonLD":[],"meta":[{"name":"product:price:amount","value":" 95.00 "},{"name":"product:price:currency","value":"USD"},{"name":"og:availability","value":"instock"}]}, "out": ["Price: 95.00 USD","Availability: In stock"]},
+  {"name": "from the tests 9", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":true}"],"meta":[]}, "out": []},
+  {"name": "from the tests 10", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":\"1e308\"}"],"meta":[]}, "out": []},
+  {"name": "from the tests 11", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":0.00005,\"priceCurrency\":\"USD\"}"],"meta":[]}, "out": ["Price: 0.00005 USD"]},
+  {"name": "from the tests 12", "in": {"jsonLD":[],"meta":[{"name":"itemprop:price","value":"10"},{"name":"itemprop:price","value":"12"}]}, "out": []},
+  {"name": "from the tests 13", "in": {"jsonLD":["{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"@type\":\"Offer\",\"price\":\"5\"}}}}}}"],"meta":[]}, "out": ["Price: 5"]},
+  {"name": "from the tests 14", "in": {"jsonLD":["[{\"@type\":\"Product\",\"offers\":{\"@type\":\"Offer\",\"priceSpecification\":{\"price\":\"19,90\",\"priceCurrency\":\"EUR\"},\"availability\":\"PreOrder\"}}]"],"meta":[]}, "out": ["Price: 19,90 EUR","Availability: Available for pre-order"]},
+  {"name": "from the tests 15", "in": {"jsonLD":["{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"@type\":\"Offer\",\"price\":\"5\"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"],"meta":[]}, "out": []},
+  {"name": "from the tests 16", "in": {"jsonLD":["{\"@graph\":[{\"@type\":\"WebPage\"},{\"@type\":\"Product\",\"offers\":{\"@type\":\"https://schema.org/Offer\",\"price\":49.5}}]}"],"meta":[]}, "out": ["Price: 49.5"]},
+  {"name": "from the tests 17", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":-0.00005}"],"meta":[]}, "out": ["Price: -0.00005"]},
+  {"name": "from the tests 18", "in": {"jsonLD":[],"meta":[]}, "out": []},
+  {"name": "from the tests 19", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":1e308}"],"meta":[]}, "out": []},
+  {"name": "from the tests 20", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":1e-100}"],"meta":[]}, "out": []},
+  {"name": "from the tests 21", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":0.00007}"],"meta":[]}, "out": ["Price: 0.00007"]},
+  {"name": "from the tests 22", "in": {"jsonLD":["{\"@type\":\"Product\",\"price\":\"5\"}"],"meta":[]}, "out": []},
+  {"name": "from the tests 23", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":\"ask us\"}"],"meta":[]}, "out": []},
+  {"name": "from the tests 24", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":0.000000000000000123456789}"],"meta":[]}, "out": ["Price: 0.000000000000000123456789"]},
+  {"name": "from the tests 25", "in": {"jsonLD":["{\"@type\":\"Offer\",\"price\":\"5e-05\",\"priceCurrency\":\"USD\"}"],"meta":[]}, "out": ["Price: 0.00005 USD"]},
+  {"name": "word lowPrice", "in": {"jsonLD":["{\"@type\":\"Offer\",\"lowPrice\":-0.0}"],"meta":[]}, "out": ["Price: 0"]}
+]},
+{"id": "PageWatchStructured.metaNames", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["product:price:amount","product:price:currency","og:price:amount","og:price:currency","product:availability","og:availability"]}
+]}
+]}

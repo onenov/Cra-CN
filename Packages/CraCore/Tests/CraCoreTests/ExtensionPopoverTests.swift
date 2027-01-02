@@ -41,6 +41,44 @@ struct ExtensionPopoverTests {
         #expect(l.body == CGRect(x: 0, y: 0, width: 360, height: 500))
     }
 
+    /// Picked in the menu bar's Extensions menu with the toolbar hidden, a popover points at that menu's title. The
+    /// shortcut and the command bar still have nothing to point at, and with the setting off it stays Arc's window.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2434"))
+    func aPickInTheExtensionsMenuPointsAtItsTitle() {
+        #expect(ExtensionPopupStyle.popover.shown(pressedButton: false, toolbarShown: false, underMenuTitle: true) == .popover)
+        #expect(ExtensionPopupStyle.popover.shown(pressedButton: false, toolbarShown: false, underMenuTitle: false) == .window)
+        #expect(ExtensionPopupStyle.window.shown(pressedButton: false, toolbarShown: false, underMenuTitle: true) == .window)
+
+        let screen = CGRect(x: 0, y: 0, width: 1728, height: 1117), visible = CGRect(x: 0, y: 0, width: 1728, height: 1084)
+        let title = CGRect(x: 420, y: 1084, width: 90, height: 33)
+        let anchor = ExtensionPopover.anchor(underMenuTitle: title, screen: screen, visible: visible, barHides: false)
+        let l = anchor.map { ExtensionPopover.layout(page: CGSize(width: 360, height: 500), anchor: $0, visible: visible) }
+        // The tip under the middle of the word, at the menu bar's bottom, the body centred under it.
+        #expect(l?.tip == CGPoint(x: 465, y: 1084))
+        #expect(l?.frame == CGRect(x: 465 - 180, y: 1084 - 510, width: 360, height: 510))
+        #expect(l?.arrowX == 180)
+        // The same on a second screen, left of the first and higher.
+        let left = CGRect(x: -1920, y: 200, width: 1920, height: 1080)
+        #expect(ExtensionPopover.anchor(underMenuTitle: CGRect(x: -1500, y: 1256, width: 80, height: 24), screen: left,
+                                        visible: CGRect(x: -1920, y: 200, width: 1920, height: 1056), barHides: false)
+                == CGPoint(x: -1460 + ExtensionPopover.buttonHalfWidth, y: 1256))
+    }
+
+    /// No title on screen to point at: macOS gives an app that isn't in front no size for it, and in full screen or with the
+    /// menu bar hidden the bar is gone once the pick is made.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2434"))
+    func withNoMenuBarOnScreenThereIsNoTitleToPointAt() {
+        let screen = CGRect(x: 0, y: 0, width: 1728, height: 1117), visible = CGRect(x: 0, y: 0, width: 1728, height: 1084)
+        let title = CGRect(x: 420, y: 1084, width: 90, height: 33)
+        #expect(ExtensionPopover.anchor(underMenuTitle: CGRect(x: 0, y: 1084, width: 0, height: 0), screen: screen, visible: visible,
+                                        barHides: false) == nil)
+        #expect(ExtensionPopover.anchor(underMenuTitle: title, screen: screen, visible: visible, barHides: true) == nil)
+        // A menu bar that takes no room: the page goes up to the screen's top.
+        #expect(ExtensionPopover.anchor(underMenuTitle: title, screen: screen, visible: screen, barHides: false) == nil)
+        // A frame outside the menu bar isn't its title's.
+        #expect(ExtensionPopover.anchor(underMenuTitle: title.offsetBy(dx: 0, dy: -100), screen: screen, visible: visible, barHides: false) == nil)
+    }
+
     /// By a screen's edge the body moves inward and keeps 4 pt from it, and the arrow stays on the button, clear of
     /// the rounded corners.
     @Test(.bug("https://github.com/crabrowser/cra/issues/1379"))

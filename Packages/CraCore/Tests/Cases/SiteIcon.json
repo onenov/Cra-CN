@@ -1,0 +1,86 @@
+{"format": 1, "source": "SiteIcon.swift", "functions": [
+{"id": "SiteIcon.candidates(html:base:)", "takes": [["html", "String"], ["base", "URL"]], "gives": "[URL]", "cases": [
+  {"name": "from the tests 1", "in": {"base":"https://github.com/a/","html":"<link rel=\"shortcut icon\" href=\"static/fav.ico\"><link rel=\"icon\" href=\"javascript:alert(1)\">"}, "out": ["https://github.com/a/static/fav.ico","https://github.com/favicon.ico"]},
+  {"name": "from the tests 2", "in": {"base":"https://arc.net/","html":"<head><link rel=\"icon\" href=\"/icon.svg\" type=\"image/svg+xml\"><link rel='icon' sizes='32x32' href='/i32.png'>\n<LINK REL=\"apple-touch-icon\" sizes=\"180x180\" href=\"https://cdn.arc.net/touch.png?v=1&amp;x=2\"><link rel=stylesheet href=/a.css></head>"}, "out": ["https://cdn.arc.net/touch.png?v=1&x=2","https://arc.net/i32.png","https://arc.net/icon.svg","https://arc.net/favicon.ico"]},
+  {"name": "from the tests 3", "in": {"base":"https://arc.net/","html":"<html></html>"}, "out": ["https://arc.net/favicon.ico"]},
+  {"name": "edge 1", "in": {"base":"../../etc","html":"<head><link rel=\"icon\" href=\"/icon.svg\" type=\"image/svg+xml\"><link rel='icon' sizes='32x32' href='/i32.png'>\n<LINK REL=\"apple-touch-icon\" sizes=\"180x180\" href=\"https://cdn.arc.net/touch.png?v=1&amp;x=2\"><link rel=stylesheet href=/a.css></head>"}, "out": ["https://cdn.arc.net/touch.png?v=1&x=2","/favicon.ico"]},
+  {"name": "edge 2", "in": {"base":"https://cdn.arc.net/touch.png?v=1&x=2","html":"<link rel="}, "out": ["https://cdn.arc.net/favicon.ico"]},
+  {"name": "edge 3", "in": {"base":"||ads.example.com^","html":"<link rel=\"shortcut icon\" href=\"static/fav.ico\"><link rel=\"icon\" href=\"javascript:alert(1)\">"}, "out": ["/favicon.ico"]},
+  {"name": "edge 4", "in": {"base":"https://github.com/favicon.ico","html":"0"}, "out": ["https://github.com/favicon.ico"]}
+]},
+{"id": "SiteIcon.imageTypes", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["com.compuserve.gif","com.microsoft.bmp","com.microsoft.ico","org.webmproject.webp","public.jpeg","public.png"]}
+]},
+{"id": "SiteIcon.isIcon(imageType:data:)", "takes": [["imageType", "String?"], ["data", "Data"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"data":"aHR0cA==","imageType":"COM.ADOBE.PDF"}, "out": false},
+  {"name": "edge 2", "in": {"data":"Q29tLmFwcGxlLnBpY3Q=","imageType":null}, "out": false},
+  {"name": "edge 3", "in": {"data":"PHN2ZyB4bWxucz0=","imageType":null}, "out": true},
+  {"name": "edge 4", "in": {"data":"PHN2Zy8+","imageType":null}, "out": true},
+  {"name": "edge 5", "in": {"data":"77u/ICAKPHN2ZyB2aWV3Qm94PScwIDAgMSAxJz48L3N2Zz4=","imageType":null}, "out": true},
+  {"name": "edge 6", "in": {"data":"ICA=","imageType":null}, "out": false},
+  {"name": "edge 7", "in": {"data":"PHN2Zw==","imageType":null}, "out": false},
+  {"name": "from the tests 1", "in": {"data":"","imageType":"public.png"}, "out": true},
+  {"name": "word com.compuserve.gif", "in": {"data":"","imageType":"com.compuserve.gif"}, "out": true},
+  {"name": "word com.microsoft.bmp", "in": {"data":"","imageType":"com.microsoft.bmp"}, "out": true},
+  {"name": "word com.microsoft.ico", "in": {"data":"","imageType":"com.microsoft.ico"}, "out": true},
+  {"name": "word org.webmproject.webp", "in": {"data":"","imageType":"org.webmproject.webp"}, "out": true},
+  {"name": "word public.jpeg", "in": {"data":"","imageType":"public.jpeg"}, "out": true}
+]},
+{"id": "SiteIcon.isLocal(host:)", "takes": [["host", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"host":"::"}, "out": true},
+  {"name": "from the tests 2", "in": {"host":"127.1"}, "out": true},
+  {"name": "from the tests 3", "in": {"host":"router"}, "out": true},
+  {"name": "from the tests 4", "in": {"host":"fc00::1"}, "out": true},
+  {"name": "from the tests 5", "in": {"host":"fe80::1"}, "out": true},
+  {"name": "from the tests 6", "in": {"host":"::ffff:7f00:1"}, "out": true},
+  {"name": "from the tests 7", "in": {"host":"[::1]"}, "out": true},
+  {"name": "from the tests 8", "in": {"host":"0.0.0.0"}, "out": true},
+  {"name": "from the tests 9", "in": {"host":"10.0.0.1"}, "out": true},
+  {"name": "from the tests 10", "in": {"host":"LOCALHOST."}, "out": true},
+  {"name": "from the tests 11", "in": {"host":"fe80::1%en0"}, "out": true},
+  {"name": "edge 1", "in": {"host":"%2F%zzfe80::1"}, "out": false},
+  {"name": "from the tests 12", "in": {"host":"8.8.8.8"}, "out": false},
+  {"name": "from the tests 13", "in": {"host":"localhost"}, "out": true},
+  {"name": "from the tests 14", "in": {"host":"nas.local"}, "out": true},
+  {"name": "from the tests 15", "in": {"host":"github.com"}, "out": false},
+  {"name": "from the tests 16", "in": {"host":"dev.localhost"}, "out": true},
+  {"name": "from the tests 17", "in": {"host":"::ffff:8.8.8.8"}, "out": false},
+  {"name": "from the tests 18", "in": {"host":"2606:4700::1111"}, "out": false}
+]},
+{"id": "SiteIcon.isSVG(_:)", "takes": [["data", "Data"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"data":""}, "out": false},
+  {"name": "from the tests 2", "in": {"data":"PHN2Z3gvPg=="}, "out": false},
+  {"name": "from the tests 3", "in": {"data":"PD94bWwgdmVyc2lvbj0iMS4wIj8+PCFET0NUWVBFIHN2Zz48IS0tIGxvZ28gLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4="}, "out": true},
+  {"name": "from the tests 4", "in": {"data":"77u/ICAKPHN2ZyB2aWV3Qm94PScwIDAgMSAxJz48L3N2Zz4="}, "out": true},
+  {"name": "edge 1", "in": {"data":"PHN2Zw=="}, "out": false},
+  {"name": "edge 2", "in": {"data":"ICVQREYtMS43CiA="}, "out": false},
+  {"name": "from the tests 5", "in": {"data":"ICAg"}, "out": false},
+  {"name": "from the tests 6", "in": {"data":"PHN2Zy8+"}, "out": true},
+  {"name": "from the tests 7", "in": {"data":"PD94bWwgdmVyc2lvbj0iMS4wIj8+PHJzcy8+"}, "out": false},
+  {"name": "from the tests 8", "in": {"data":"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4="}, "out": true}
+]},
+{"id": "SiteIcon.mayConnect(to:for:)", "takes": [["addresses", "[String]"], ["origin", "URL"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"addresses":[],"origin":"https://example.com/"}, "out": true},
+  {"name": "from the tests 2", "in": {"addresses":["::1"],"origin":"https://example.com/"}, "out": false},
+  {"name": "from the tests 3", "in": {"addresses":["fe80::1%en0"],"origin":"https://example.com/"}, "out": false},
+  {"name": "from the tests 4", "in": {"addresses":["93.184.215.14","10.0.0.1"],"origin":"https://example.com/"}, "out": false},
+  {"name": "from the tests 5", "in": {"addresses":["127.0.0.1"],"origin":"https://example.com/"}, "out": false},
+  {"name": "edge 1", "in": {"addresses":["\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'>]+))","",""," \\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'>]+)) ","<?xml",""],"origin":"https://cdn.xample.net/i.png"}, "out": false},
+  {"name": "edge 2", "in": {"addresses":["]","127.0.0.1","169.254.169.254"," "],"origin":"]127.0.0.1"}, "out": true},
+  {"name": "edge 3", "in": {"addresses":["http://localhost:3000/","http://localhost:3000"],"origin":"https://example.com/"}, "out": true},
+  {"name": "from the tests 6", "in": {"addresses":["127.0.0.1","::1"],"origin":"http://localhost:3000/"}, "out": true},
+  {"name": "from the tests 7", "in": {"addresses":["93.184.215.14","2606:2800:21f:cb07:6820:80da:af6b:8b2c"],"origin":"https://example.com/"}, "out": true}
+]},
+{"id": "SiteIcon.mayFetch(_:for:)", "takes": [["url", "URL"], ["origin", "URL"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"origin":"https://example.com/","url":"http://[::1]/"}, "out": false},
+  {"name": "from the tests 2", "in": {"origin":"https://example.com/","url":"http://intranet/"}, "out": false},
+  {"name": "from the tests 3", "in": {"origin":"https://example.com/","url":"http://127.0.0.1:8080/"}, "out": false},
+  {"name": "from the tests 4", "in": {"origin":"https://example.com/","url":"file:///etc/passwd"}, "out": false},
+  {"name": "from the tests 5", "in": {"origin":"https://example.com/","url":"https://cdn.example.net/i.png"}, "out": true},
+  {"name": "edge 1", "in": {"origin":"http://[::1]/https://example.com/","url":"http://[::1]/"}, "out": true},
+  {"name": "edge 2", "in": {"origin":"http://127.0.0.1:8080/https://cdn.example.net/i.png","url":"http://169.254.169.254/latest/meta-data/"}, "out": true},
+  {"name": "edge 3", "in": {"origin":"com.microsoft.ico","url":"http://192.168.1.1/apply.cgi?x=1"}, "out": true},
+  {"name": "edge 4", "in": {"origin":"https://www.example.com/path/page.html?q=1&b=two#part","url":"../../etc"}, "out": false},
+  {"name": "from the tests 6", "in": {"origin":"http://localhost:3000/","url":"http://localhost:3000/favicon.ico"}, "out": true}
+]}
+]}

@@ -1,0 +1,45 @@
+{"format": 1, "source": "PageMenuLabels.swift", "functions": [
+{"id": "PageMenuLabels.captureImage", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Capture Image…"}
+]},
+{"id": "PageMenuLabels.imageSearch(lensLabel:lensTemplate:webTemplate:)", "takes": [["lensLabel", "String"], ["lensTemplate", "String"], ["webTemplate", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"lensLabel":"&","lensTemplate":"&","webTemplate":"https://ex"}, "out": null},
+  {"name": "edge 2", "in": {"lensLabel":"&Найти картинку ($1)","lensTemplate":"  ","webTemplate":"Search Image with $1"}, "out": null},
+  {"name": "edge 3", "in": {"lensLabel":"Search Image with $1","lensTemplate":"Search Image with $1","webTemplate":"Search image with $1"}, "out": "Search image with $1"},
+  {"name": "edge 4", "in": {"lensLabel":"&","lensTemplate":"Tom && Jerry","webTemplate":"$1 で画像を検索"}, "out": null},
+  {"name": "edge 5", "in": {"lensLabel":"-1","lensTemplate":"&","webTemplate":"&Search $1 for Image"}, "out": null},
+  {"name": "edge 6", "in": {"lensLabel":"$1 で画像を検索(&S))","lensTemplate":"Bing で画像を検索(&S)","webTemplate":"$1 で画像を検索"}, "out": null},
+  {"name": "edge 7", "in": {"lensLabel":"A","lensTemplate":"","webTemplate":"Bild an $1 senden/Bild an Google senden"}, "out": null},
+  {"name": "edge 8", "in": {"lensLabel":"A","lensTemplate":"A","webTemplate":"Bild an $1 senden/Bild an Google senden"}, "out": null},
+  {"name": "edge 9", "in": {"lensLabel":"Найти через $1Bing で画像を検索(&S)","lensTemplate":"Search Image with $1","webTemplate":"&Search $1 for Image"}, "out": null},
+  {"name": "from the tests 1", "in": {"lensLabel":"Bing で画像を検索","lensTemplate":"$1 で画像を検索","webTemplate":"$1 で画像を検索(&S)"}, "out": "Bing で画像を検索(&S)"},
+  {"name": "from the tests 2", "in": {"lensLabel":"Найти через Google","lensTemplate":"Найти через $1","webTemplate":"&Найти картинку ($1)"}, "out": "&Найти картинку (Google)"},
+  {"name": "from the tests 3", "in": {"lensLabel":"Search Image with ","lensTemplate":"Search Image with $1","webTemplate":"&Search $1 for Image"}, "out": null},
+  {"name": "from the tests 4", "in": {"lensLabel":"Search Image with &Bing","lensTemplate":"Search Image with $1","webTemplate":"&Search $1 for Image"}, "out": "&Search Bing for Image"},
+  {"name": "word $1", "in": {"lensLabel":"Bing で画像を検索","lensTemplate":"$1 で画像を検索","webTemplate":"$1 で画像を検索(&S)"}, "out": "Bing で画像を検索(&S)"}
+]},
+{"id": "PageMenuLabels.littleWindow", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Open Link in Little Window"}
+]},
+{"id": "PageMenuLabels.splitView", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Open Link in Split View"}
+]},
+{"id": "PageMenuLabels.withoutMnemonics(_:)", "takes": [["label", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"label":"*.example.com"}, "out": "*.example.com"},
+  {"name": "edge 2", "in": {"label":"("}, "out": "("},
+  {"name": "edge 3", "in": {"label":"$1"}, "out": "$1"},
+  {"name": "edge 4", "in": {"label":"true"}, "out": "true"},
+  {"name": "edge 5", "in": {"label":"Tom && Jerry"}, "out": "Tom & Jerry"},
+  {"name": "edge 6", "in": {"label":"新しいタブで開く(&T)"}, "out": "新しいタブで開く"},
+  {"name": "edge 7", "in": {"label":"&Search $1 for ImageTom & Jerry"}, "out": "Search $1 for ImageTom  Jerry"},
+  {"name": "from the tests 1", "in": {"label":""}, "out": ""},
+  {"name": "from the tests 2", "in": {"label":"$1 で画像を検索"}, "out": "$1 で画像を検索"},
+  {"name": "from the tests 3", "in": {"label":"Bing で画像を検索"}, "out": "Bing で画像を検索"},
+  {"name": "from the tests 4", "in": {"label":"Найти через $1"}, "out": "Найти через $1"},
+  {"name": "from the tests 5", "in": {"label":"Bild an $1 senden"}, "out": "Bild an $1 senden"},
+  {"name": "from the tests 6", "in": {"label":"Search Image with "}, "out": "Search Image with "},
+  {"name": "from the tests 7", "in": {"label":"Найти через Google"}, "out": "Найти через Google"},
+  {"name": "from the tests 8", "in": {"label":"Search Image with $1"}, "out": "Search Image with $1"},
+  {"name": "word &", "in": {"label":"&"}, "out": ""}
+]}
+]}

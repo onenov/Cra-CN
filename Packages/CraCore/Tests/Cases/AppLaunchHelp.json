@@ -1,0 +1,12 @@
+{"format": 1, "source": "AppLaunchHelp.swift", "functions": [
+{"id": "AppLaunchHelp.response(for:)", "takes": [["arguments", "[String]"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"arguments":["","","Cra --mcp"]}, "out": null},
+  {"name": "edge 2", "in": {"arguments":["👩‍👩‍👧🇩🇰","007"]}, "out": null},
+  {"name": "edge 3", "in": {"arguments":["a\nb\tc","-h"]}, "out": "Usage: Cra --cli help                         run browser tools from a shell\n       Cra --mcp [--repl-only] <socket-path>  run the stdio MCP bridge\n"},
+  {"name": "edge 4", "in": {"arguments":["https://example.com/"]}, "out": null},
+  {"name": "from the tests 1", "in": {"arguments":[]}, "out": null}
+]},
+{"id": "AppLaunchHelp.usageText", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Usage: Cra --cli help                         run browser tools from a shell\n       Cra --mcp [--repl-only] <socket-path>  run the stdio MCP bridge\n"}
+]}
+]}

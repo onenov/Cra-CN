@@ -1,0 +1,14 @@
+# promise: #3123
+# With force clicks off in macOS (System Settings ▸ Trackpad ▸ Look up & data detectors), "Force Touch to Peek" does
+# nothing. Its row says so in place of what it does (shiroemons), and still fits as the others do.
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+arg -com.apple.trackpad.forceClick
+arg NO
+cra://open?url=${PAGE}?n=force-touch
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?settingsPane=tabs/views
+until-log cra://debug?maxReason=off max.reason.off:.*,.Set.Look.up.to.Force.Click.in.macOS
+cra://debug?settingsLayout=tabs/views
+expect-log settings layout tabs/views: ok
+reject-log fault:

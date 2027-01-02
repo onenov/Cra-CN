@@ -19,8 +19,10 @@ public enum TabRowTrailing {
     /// air from the label's box, as in Arc (GitHub #243). It was 26, a gap kept from when a 22 pt
     /// "back to pinned page" button also sat before the close button.
     public static let nameGap: CGFloat = 15
-    /// The name's box to the row's end with no control shown.
-    public static let restingTail: CGFloat = 21
+    /// The name's box to the row's end with no control shown: what the icon has before it. In two 2x pictures of Arc
+    /// (1.177 and December's) a cut name ends 14.6 and 11.6 pt from the row's end and one letter more, 5 and 7.9 pt, had
+    /// no room, so the box ends 9.6 to 11.6 pt from it. It was 21, which cut a letter or two sooner (#3116).
+    public static let restingTail: CGFloat = 10
 
     public struct Control: Equatable, Sendable {
         /// The control's own width.

@@ -1,0 +1,52 @@
+{"format": 1, "source": "ExtensionPicker.swift", "functions": [
+{"id": "ExtensionPicker.picked(among:)", "takes": [["self", "ExtensionPicker"], ["count", "Int"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"count":-3,"self":{}}, "out": null},
+  {"name": "edge 2", "in": {"count":11,"self":{}}, "out": 0}
+]},
+{"id": "ExtensionPicker.press()", "takes": [["self", "ExtensionPicker"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{"presses":2}}}}
+]},
+{"id": "ExtensionPicker.press(commandHeld:picking:)", "takes": [["commandHeld", "Bool"], ["picking", "Bool"]], "gives": "ExtensionPicker.Press", "cases": [
+  {"name": "edge 1", "in": {"commandHeld":false,"picking":false}, "out": "toggle"},
+  {"name": "edge 2", "in": {"commandHeld":false,"picking":true}, "out": "step"},
+  {"name": "edge 3", "in": {"commandHeld":true,"picking":false}, "out": "openPicking"},
+  {"name": "edge 4", "in": {"commandHeld":true,"picking":true}, "out": "step"}
+]},
+{"id": "ExtensionPicker.revealsSidebar(press:open:toolbarSliders:sidebarShown:contentFullscreen:)", "takes": [["press", "ExtensionPicker.Press"], ["open", "Bool"], ["toolbarSliders", "Bool"], ["sidebarShown", "Bool"], ["contentFullscreen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"contentFullscreen":false,"open":false,"press":"openPicking","sidebarShown":false,"toolbarSliders":false}, "out": true},
+  {"name": "edge 2", "in": {"contentFullscreen":false,"open":false,"press":"step","sidebarShown":false,"toolbarSliders":false}, "out": false},
+  {"name": "edge 3", "in": {"contentFullscreen":false,"open":false,"press":"toggle","sidebarShown":false,"toolbarSliders":false}, "out": true},
+  {"name": "edge 4", "in": {"contentFullscreen":true,"open":false,"press":"openPicking","sidebarShown":false,"toolbarSliders":false}, "out": false},
+  {"name": "edge 5", "in": {"contentFullscreen":false,"open":false,"press":"openPicking","sidebarShown":true,"toolbarSliders":false}, "out": false},
+  {"name": "edge 6", "in": {"contentFullscreen":true,"open":false,"press":"openPicking","sidebarShown":true,"toolbarSliders":false}, "out": false},
+  {"name": "edge 7", "in": {"contentFullscreen":false,"open":false,"press":"openPicking","sidebarShown":false,"toolbarSliders":true}, "out": false},
+  {"name": "edge 8", "in": {"contentFullscreen":true,"open":false,"press":"openPicking","sidebarShown":false,"toolbarSliders":true}, "out": false},
+  {"name": "edge 9", "in": {"contentFullscreen":false,"open":false,"press":"openPicking","sidebarShown":true,"toolbarSliders":true}, "out": false},
+  {"name": "edge 10", "in": {"contentFullscreen":true,"open":false,"press":"openPicking","sidebarShown":true,"toolbarSliders":true}, "out": false},
+  {"name": "edge 11", "in": {"contentFullscreen":false,"open":true,"press":"openPicking","sidebarShown":false,"toolbarSliders":false}, "out": false},
+  {"name": "edge 12", "in": {"contentFullscreen":true,"open":true,"press":"openPicking","sidebarShown":false,"toolbarSliders":false}, "out": false},
+  {"name": "edge 13", "in": {"contentFullscreen":false,"open":true,"press":"openPicking","sidebarShown":true,"toolbarSliders":false}, "out": false},
+  {"name": "edge 14", "in": {"contentFullscreen":true,"open":true,"press":"openPicking","sidebarShown":true,"toolbarSliders":false}, "out": false},
+  {"name": "edge 15", "in": {"contentFullscreen":false,"open":true,"press":"openPicking","sidebarShown":false,"toolbarSliders":true}, "out": false},
+  {"name": "edge 16", "in": {"contentFullscreen":true,"open":true,"press":"openPicking","sidebarShown":false,"toolbarSliders":true}, "out": false},
+  {"name": "edge 17", "in": {"contentFullscreen":false,"open":true,"press":"openPicking","sidebarShown":true,"toolbarSliders":true}, "out": false},
+  {"name": "edge 18", "in": {"contentFullscreen":true,"open":true,"press":"openPicking","sidebarShown":true,"toolbarSliders":true}, "out": false},
+  {"name": "edge 19", "in": {"contentFullscreen":true,"open":false,"press":"step","sidebarShown":false,"toolbarSliders":false}, "out": false},
+  {"name": "edge 20", "in": {"contentFullscreen":false,"open":false,"press":"step","sidebarShown":true,"toolbarSliders":false}, "out": false},
+  {"name": "edge 21", "in": {"contentFullscreen":true,"open":false,"press":"step","sidebarShown":true,"toolbarSliders":false}, "out": false},
+  {"name": "edge 22", "in": {"contentFullscreen":false,"open":false,"press":"step","sidebarShown":false,"toolbarSliders":true}, "out": false},
+  {"name": "edge 23", "in": {"contentFullscreen":true,"open":false,"press":"step","sidebarShown":false,"toolbarSliders":true}, "out": false},
+  {"name": "edge 24", "in": {"contentFullscreen":false,"open":false,"press":"step","sidebarShown":true,"toolbarSliders":true}, "out": false},
+  {"name": "edge 25", "in": {"contentFullscreen":true,"open":false,"press":"step","sidebarShown":true,"toolbarSliders":true}, "out": false},
+  {"name": "edge 26", "in": {"contentFullscreen":false,"open":true,"press":"step","sidebarShown":false,"toolbarSliders":false}, "out": false},
+  {"name": "edge 27", "in": {"contentFullscreen":true,"open":true,"press":"step","sidebarShown":false,"toolbarSliders":false}, "out": false},
+  {"name": "edge 28", "in": {"contentFullscreen":false,"open":true,"press":"step","sidebarShown":true,"toolbarSliders":false}, "out": false},
+  {"name": "edge 29", "in": {"contentFullscreen":true,"open":true,"press":"step","sidebarShown":true,"toolbarSliders":false}, "out": false},
+  {"name": "edge 30", "in": {"contentFullscreen":false,"open":true,"press":"step","sidebarShown":false,"toolbarSliders":true}, "out": false},
+  {"name": "edge 31", "in": {"contentFullscreen":true,"open":true,"press":"step","sidebarShown":false,"toolbarSliders":true}, "out": false},
+  {"name": "edge 32", "in": {"contentFullscreen":false,"open":true,"press":"step","sidebarShown":true,"toolbarSliders":true}, "out": false},
+  {"name": "from the tests 1", "in": {"contentFullscreen":false,"open":false,"press":"toggle","sidebarShown":false,"toolbarSliders":true}, "out": false},
+  {"name": "from the tests 2", "in": {"contentFullscreen":false,"open":false,"press":"toggle","sidebarShown":true,"toolbarSliders":false}, "out": false},
+  {"name": "from the tests 3", "in": {"contentFullscreen":false,"open":true,"press":"toggle","sidebarShown":false,"toolbarSliders":false}, "out": false}
+]}
+]}

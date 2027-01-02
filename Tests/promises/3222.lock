@@ -1,0 +1,7 @@
+#3222  Packages/CraCore/Tests/CraCoreTests/MCPAgentPresenceTests.swift::stoppingAReplayIsNotEndingARecording  2e182536a912
+#3222  Packages/CraCore/Tests/CraCoreTests/MCPRecordingTests.swift::aRecordingHoldsNoPayloadsUnlessAsked  c71cbd8e0a68
+#3222  Packages/CraCore/Tests/CraCoreTests/MCPRecordingTests.swift::aStrictReplayAnswersWhatWasRecordedAndFailsTheRest  9c69702221f3
+#3222  Packages/CraCore/Tests/CraCoreTests/MCPRecordingTests.swift::itFollowsTheJavaScriptSwitch  570a41d2a391
+#3222  Packages/CraCore/Tests/CraCoreTests/MCPRecordingTests.swift::onlyThePagesOwnAddressAndLocalSocketsAreRecorded  81c18021503e
+#3222  Packages/CraCore/Tests/CraCoreTests/MCPRecordingTests.swift::secretsAreTakenOutBeforeAnythingIsKept  3c6ca2eeeaea
+#3222  Packages/CraCore/Tests/CraCoreTests/MCPRecordingTests.swift::theFilesReadBackAsTheSameRecording  4905a79c9a69

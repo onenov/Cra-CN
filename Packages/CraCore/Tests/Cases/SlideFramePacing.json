@@ -1,0 +1,10 @@
+{"format": 1, "source": "SlideFramePacing.swift", "functions": [
+{"id": "SlideFramePacing.record(frame:interval:step:)", "takes": [["self", "SlideFramePacing"], ["frame", "Double"], ["interval", "Double"], ["step", "Double"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"frame":1,"interval":0.008333333333333333,"self":{"frames":0,"late":0,"worstGap":0,"worstStep":0},"step":0.002}, "out": {"self":{"changed":{"frames":1,"worstStep":0.002}}}},
+  {"name": "from the tests 2", "in": {"frame":1.0083333333333333,"interval":0.008333333333333333,"self":{"frames":1,"late":0,"worstGap":0,"worstStep":0.002},"step":0.002}, "out": {"self":{"changed":{"frames":1,"worstStep":0.002}}}},
+  {"name": "edge 1", "in": {"frame":0,"interval":100,"self":{"frames":99,"late":0,"worstGap":0.008333333333333304,"worstStep":0.002},"step":0}, "out": {"self":{"changed":{"frames":1}}}},
+  {"name": "edge 2", "in": {"frame":1,"interval":0,"self":{},"step":1.5}, "out": {"self":{"changed":{"frames":1,"worstStep":1.5}}}},
+  {"name": "from the tests 3", "in": {"frame":1,"interval":0.016666666666666666,"self":{"frames":0,"late":0,"worstGap":0,"worstStep":0},"step":0.003}, "out": {"self":{"changed":{"frames":1,"worstStep":0.003}}}},
+  {"name": "from the tests 4", "in": {"frame":1.0166666666666666,"interval":0.016666666666666666,"self":{"frames":1,"late":0,"worstGap":0,"worstStep":0.003},"step":0.025}, "out": {"self":{"changed":{"frames":1,"worstStep":0.025}}}}
+]}
+]}

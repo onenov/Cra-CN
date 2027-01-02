@@ -1,0 +1,27 @@
+{"format": 1, "source": "SidebarListHeight.swift", "functions": [
+{"id": "SidebarListHeight.document(contentBottom:visible:shownTop:current:)", "takes": [["contentBottom", "CGFloat"], ["visible", "CGFloat"], ["shownTop", "CGFloat"], ["current", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"contentBottom":1001,"current":-2,"shownTop":-0.068,"visible":140.91}, "out": 1122},
+  {"name": "edge 2", "in": {"contentBottom":0.11,"current":100,"shownTop":0.5,"visible":102.725}, "out": 121.11},
+  {"name": "edge 3", "in": {"contentBottom":999,"current":-1,"shownTop":200,"visible":450}, "out": 1120},
+  {"name": "edge 4", "in": {"contentBottom":1000,"current":801,"shownTop":800,"visible":91.165}, "out": 1121},
+  {"name": "edge 5", "in": {"contentBottom":120,"current":60,"shownTop":120,"visible":260}, "out": 260},
+  {"name": "edge 6", "in": {"contentBottom":-1,"current":5000,"shownTop":1,"visible":180}, "out": 180}
+]},
+{"id": "SidebarListHeight.hidesRows(contentBottom:visible:shownTop:)", "takes": [["contentBottom", "CGFloat"], ["visible", "CGFloat"], ["shownTop", "CGFloat"]], "gives": "(above: Bool, below: Bool)", "cases": [
+  {"name": "edge 1", "in": {"contentBottom":1,"shownTop":300,"visible":201}, "out": {"above":true,"below":false}},
+  {"name": "edge 2", "in": {"contentBottom":400,"shownTop":0,"visible":0.125}, "out": {"above":false,"below":true}},
+  {"name": "edge 3", "in": {"contentBottom":0.333333,"shownTop":0,"visible":0.121}, "out": {"above":false,"below":false}},
+  {"name": "edge 4", "in": {"contentBottom":0.133,"shownTop":1.5,"visible":2.99}, "out": {"above":true,"below":false}},
+  {"name": "edge 5", "in": {"contentBottom":900,"shownTop":399,"visible":0.5}, "out": {"above":true,"below":true}}
+]},
+{"id": "SidebarListHeight.overflows(contentBottom:visible:)", "takes": [["contentBottom", "CGFloat"], ["visible", "CGFloat"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"contentBottom":600,"visible":1}, "out": true},
+  {"name": "edge 2", "in": {"contentBottom":1000,"visible":1000.99}, "out": true},
+  {"name": "edge 3", "in": {"contentBottom":-2,"visible":10000}, "out": false},
+  {"name": "edge 4", "in": {"contentBottom":539.26,"visible":540.26}, "out": true},
+  {"name": "from the tests 1", "in": {"contentBottom":120,"visible":600}, "out": false}
+]},
+{"id": "SidebarListHeight.spaceAfterLastRow", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 121}
+]}
+]}

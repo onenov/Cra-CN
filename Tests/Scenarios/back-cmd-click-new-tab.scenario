@@ -20,7 +20,7 @@ expect-log back start: selected=\S+n=three back=1 today=1$
 # ⌘-click the sidebar's ←: n=two in a new tab above, in front; the first tab stays on n=three.
 cra://debug?clickAt=238,23&mods=1048576
 wait 2
-expect-log history new tab: back \S+n=two$
+expect-log history new tab: back 127\.0\.0\.1$
 cra://debug?back=opened
 expect-log back opened: selected=\S+n=two back=1 today=2$
 cra://debug?todayOrder=opened
@@ -39,6 +39,6 @@ expect-log back plain: selected=\S+n=two back=1 today=1$
 # ⌘-click → from there: n=three in a new tab, in front.
 cra://debug?clickAt=272,23&mods=1048576
 wait 2
-expect-log history new tab: forward \S+n=three$
+expect-log history new tab: forward 127\.0\.0\.1$
 cra://debug?back=ahead
 expect-log back ahead: selected=\S+n=three back=1 today=2$

@@ -295,7 +295,7 @@ struct MCPProtocolTests {
         #expect((networkTool["description"] as? String)?.contains("tab_open") == true && (networkTool["description"] as? String)?.contains("page_navigate") == true)
         #expect(MCPProtocol.validate(name: "tab_show", arguments: ["tabId": "id", "activate": true]))
         #expect(MCPProtocol.readTools.contains("page_console") && MCPProtocol.readTools.contains("page_styles") && MCPProtocol.readTools.contains("tabs_search") && !MCPProtocol.readTools.contains("page_dialog") && !MCPProtocol.readTools.contains("page_mock"))
-        #expect(MCPProtocol.tools.count == 42)
+        #expect(MCPProtocol.tools.count == 44)
         let searchTool = try #require(MCPProtocol.tools.first { $0["name"] as? String == "tabs_search" })
         let annotations = try #require(searchTool["annotations"] as? [String: Bool])
         #expect(annotations["readOnlyHint"] == true && annotations["destructiveHint"] == false)
@@ -741,6 +741,10 @@ struct MCPProtocolTests {
                 return ["tabId": "id", "action": action]
             case "browser_headers":
                 return ["action": "set", "domains": ["example.com"], "requestHeaders": ["X-Test": "1"]]
+            case "page_init_script":
+                return ["tabId": "id", "action": key == "script" ? "add" : key == "id" ? "remove" : "list"]
+            case "page_recording":
+                return ["tabId": "id", "action": "replay", "recording": "recording-20261231-151200-1a2b3c4d"]
             case "browser_repl":
                 return ["code": "return 1;"]
             case "page_wait" where key == "match":
@@ -750,7 +754,7 @@ struct MCPProtocolTests {
             }
         }
 
-        let syntaxOnlyKeys: Set<String> = ["key", "modifiers"]
+        let syntaxOnlyKeys: Set<String> = ["key", "modifiers", "recording"]
         var checkedStringProperties = 0
         var checkedItemMaxLengths = 0
 
@@ -920,9 +924,10 @@ struct MCPProtocolTests {
         let defaultResponse = MCPProtocol.result(id: 1, value: ["tools": defaultTools])
         let defaultData = try MCPProtocol.encodeReply(defaultResponse)
 
-        #expect(MCPProtocol.tools.count == 42)
+        #expect(MCPProtocol.tools.count == 44)
         #expect(defaultTools.count == 37)
-        #expect(fullData.count <= 34_000, "tools/list full wire size \(fullData.count) B exceeds 34,000 B budget")
+        // 34,000 until page_init_script and page_recording (#3221, #3222), which only agents whose user turned the JavaScript switch on are sent.
+        #expect(fullData.count <= 36_500, "tools/list full wire size \(fullData.count) B exceeds 36,500 B budget")
         #expect(defaultData.count <= 30_000, "tools/list default wire size \(defaultData.count) B exceeds 30,000 B budget")
 
         let compactTools = MCPProtocol.tools.filter { $0["name"] as? String == "browser_repl" }
@@ -1145,6 +1150,17 @@ struct MCPProtocolTests {
                 }
             }
         }
+    }
+
+    /// The reporter's page_read, and a list as tabs_search answers it: every level has its keys in order.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3324")) func aToolsJSONHasItsKeysInOrder() throws {
+        let page: [String: Any] = ["text": "Example", "title": "Example Domain", "url": "https://example.com/", "links": [Any](),
+                                   "contentTrust": "untrusted", "nextOffset": NSNull()]
+        let result = try MCPProtocol.content(json: ["tabs": [page, ["url": "a", "title": "b", "id": 1, "active": true]]])
+        let block = try #require((result["content"] as? [[String: Any]])?.first)
+        #expect(block["text"] as? String == #"{"tabs":[{"contentTrust":"untrusted","links":[],"nextOffset":null,"text":"Example","#
+            + #""title":"Example Domain","url":"https://example.com/"},{"active":true,"id":1,"title":"b","url":"a"}]}"#)
+        #expect(result["isError"] as? Bool == false)
     }
 
     @Test func browserReplArgumentsSchemaAndResponseTimeout() throws {

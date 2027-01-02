@@ -1,0 +1,199 @@
+{"format": 1, "source": "WindowShadow.swift", "functions": [
+{"id": "AppSettings.powerSaving", "takes": [["self", "AppSettings"]], "gives": "PowerSaving", "cases": [
+  {"name": "edge 1", "in": {"self":{"powerSavingLowBatteryOnly":true,"powerSavingMode":true,"powerSavingOnBatteryOnly":true}}, "out": "lowBattery"},
+  {"name": "edge 2", "in": {"self":{}}, "out": "off"},
+  {"name": "edge 3", "in": {"self":{"powerSavingMode":true}}, "out": "always"},
+  {"name": "edge 4", "in": {"self":{"powerSavingMode":true,"powerSavingOnBatteryOnly":false,"profileAutoArchive":{},"pullRequestPreviews":false,"readerFont":"serif","readerTextSize":-0.5,"readerTheme":"automatic","readerWidth":"wide","recentGroupColors":[],"recentPagesPreviews":false}}, "out": "always"},
+  {"name": "edge 5", "in": {"self":{"peekOnShiftClick":false,"perfHidesSiteNames":false,"perfRecording":false,"personalBlockFilters":"007A","personalFiltersEnabled":false,"pictureInPictureTucksAway":false,"powerSavingLowBatteryOnly":true,"powerSavingMode":true,"powerSavingOnBatteryOnly":true,"profileAutoArchive":{}}}, "out": "lowBattery"},
+  {"name": "edge 6", "in": {"self":{"peekInEveryTab":true,"peekLinksToOtherSites":true,"peekOnShiftClick":false,"perfHidesSiteNames":false,"perfRecording":false,"personalFiltersEnabled":true,"pictureInPictureTucksAway":false,"powerSavingLowBatteryOnly":true,"powerSavingMode":true,"powerSavingOnBatteryOnly":true}}, "out": "lowBattery"},
+  {"name": "edge 7", "in": {"self":{"powerSavingLowBatteryOnly":true,"powerSavingMode":true,"powerSavingOnBatteryOnly":false,"profileAutoArchive":{},"pullRequestPreviews":false}}, "out": "always"},
+  {"name": "edge 8", "in": {"self":{"perfHidesSiteNames":true,"perfRecording":true,"personalBlockFilters":"Off","personalFiltersEnabled":false,"pictureInPictureTucksAway":true,"powerSavingLowBatteryOnly":true,"powerSavingMode":true,"powerSavingOnBatteryOnly":false,"profileAutoArchive":{},"pullRequestPreviews":true}}, "out": "always"},
+  {"name": "edge 9", "in": {"self":{"peekInEveryTab":true,"peekLinksToOtherSites":true,"peekOnShiftClick":true,"perfHidesSiteNames":false,"perfRecording":true,"personalFiltersEnabled":true,"pictureInPictureTucksAway":false,"powerSavingLowBatteryOnly":false,"powerSavingMode":true,"powerSavingOnBatteryOnly":true}}, "out": "onBattery"},
+  {"name": "edge 10", "in": {"self":{"powerSavingMode":true,"powerSavingOnBatteryOnly":true}}, "out": "onBattery"}
+]},
+{"id": "DrawnShadowLook.active", "takes": [], "gives": "DrawnShadowLook", "cases": [
+  {"name": "value", "out": {"blur":43,"bottom":74,"corner":"blended","drop":18,"feather":0,"left":56,"opacity":0.71,"right":56,"ringOpacity":0.93,"top":38}}
+]},
+{"id": "DrawnShadowLook.cornerBlend", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.65}
+]},
+{"id": "DrawnShadowLook.frame(around:)", "takes": [["self", "DrawnShadowLook"], ["window", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"blur":26,"bottom":42,"corner":"blended","drop":8,"feather":0,"left":34,"opacity":0.45,"right":34,"ringOpacity":0.83,"top":26},"window":{"height":0,"width":0,"x":0,"y":0}}, "out": {"height":68,"width":68,"x":-34,"y":-42}},
+  {"name": "from the tests 2", "in": {"self":{"blur":26,"bottom":42,"corner":"plain","drop":8,"feather":0.025,"left":34,"opacity":0.22,"right":34,"ringOpacity":0.2,"top":26},"window":{"height":0,"width":0,"x":0,"y":0}}, "out": {"height":68,"width":68,"x":-34,"y":-42}},
+  {"name": "edge 1", "in": {"self":{"blur":199,"bottom":1512,"corner":"solid","drop":38,"left":198,"opacity":865,"right":1001,"ringOpacity":2.5,"top":454},"window":{"height":90,"width":99,"x":49,"y":256}}, "out": {"height":2056,"width":1298,"x":-149,"y":-1256}},
+  {"name": "edge 2", "in": {"self":{"blur":56.025,"bottom":735,"drop":56.025,"left":944.01,"opacity":943.01,"right":-0.01,"ringOpacity":0,"top":95},"window":{"height":419.697,"width":50,"x":836.5,"y":56.025}}, "out": {"height":1249.6970000000001,"width":994,"x":-107.50999999999999,"y":-678.975}},
+  {"name": "edge 3", "in": {"self":{"blur":43,"bottom":943,"corner":"plain","drop":18,"feather":0.025,"left":56,"opacity":0.4,"right":56,"ringOpacity":0.2,"top":38},"window":{"height":91,"width":1,"x":943,"y":943}}, "out": {"height":1072,"width":113,"x":887,"y":0}},
+  {"name": "from the tests 3", "in": {"self":{"blur":43,"bottom":74,"corner":"plain","drop":18,"feather":0.025,"left":56,"opacity":0.4,"right":56,"ringOpacity":0.2,"top":38},"window":{"height":0,"width":0,"x":0,"y":0}}, "out": {"height":112,"width":112,"x":-56,"y":-74}}
+]},
+{"id": "DrawnShadowLook.frame(around:under:)", "takes": [["self", "DrawnShadowLook"], ["window", "CGRect"], ["ceiling", "Double"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"ceiling":1084,"self":{"blur":26,"bottom":42,"corner":"blended","drop":8,"feather":0,"left":34,"opacity":0.45,"right":34,"ringOpacity":0.83,"top":26},"window":{"height":900,"width":1400,"x":100,"y":170}}, "out": {"height":956,"width":1468,"x":66,"y":128}},
+  {"name": "edge 1", "in": {"ceiling":8,"self":{"blur":43,"bottom":74,"corner":"plain","drop":18,"feather":0,"left":56,"opacity":0.4,"right":56,"ringOpacity":0.15294117647058825,"top":38},"window":{"height":9999,"width":180.99,"x":3681,"y":181}}, "out": {"height":10073,"width":292.99,"x":3625,"y":107}},
+  {"name": "edge 2", "in": {"ceiling":181,"self":{"blur":834,"bottom":55.99,"drop":834.01,"left":-0.5,"opacity":833.01,"right":834,"ringOpacity":1399,"top":1713},"window":{"height":1713.01,"width":0.99,"x":56.99,"y":108}}, "out": {"height":1769,"width":834.49,"x":57.49,"y":52.01}},
+  {"name": "edge 3", "in": {"ceiling":438,"self":{"blur":101,"bottom":109,"corner":"solid","drop":97,"feather":450,"left":47.668,"opacity":437,"right":102,"ringOpacity":1123,"top":437},"window":{"height":20,"width":109,"x":31,"y":437}}, "out": {"height":129,"width":258.668,"x":-16.668,"y":328}},
+  {"name": "edge 4", "in": {"ceiling":400.01,"self":{"blur":74,"bottom":1711.99,"corner":"plain","drop":37,"left":11.472,"opacity":75,"right":200,"ringOpacity":76,"top":1711.99},"window":{"height":25,"width":0.25,"x":11.472,"y":11.482}}, "out": {"height":2100.518,"width":211.722,"x":0,"y":-1700.508}},
+  {"name": "edge 5", "in": {"ceiling":129,"self":{"blur":1235.226,"bottom":237,"corner":"plain","drop":617.613,"feather":30.02,"left":55.99,"opacity":0.89,"right":1236.226,"ringOpacity":55.99,"top":30.01},"window":{"height":836.5,"width":1.89,"x":64.61,"y":56.99}}, "out": {"height":1073.5,"width":1294.1060000000002,"x":8.619999999999997,"y":-180.01}},
+  {"name": "edge 6", "in": {"ceiling":65.61,"self":{"blur":1235.226,"bottom":237,"corner":"plain","drop":617.613,"feather":30.02,"left":55.99,"opacity":0.89,"right":1236.226,"ringOpacity":55.99,"top":30.01},"window":{"height":836.5,"width":1.89,"x":64.61,"y":56.99}}, "out": {"height":1073.5,"width":1294.1060000000002,"x":8.619999999999997,"y":-180.01}}
+]},
+{"id": "DrawnShadowLook.inactive", "takes": [], "gives": "DrawnShadowLook", "cases": [
+  {"name": "value", "out": {"blur":26,"bottom":42,"corner":"blended","drop":8,"feather":0,"left":34,"opacity":0.45,"right":34,"ringOpacity":0.83,"top":26}}
+]},
+{"id": "DrawnShadowLook.look(active:dark:scale:)", "takes": [["active", "Bool"], ["dark", "Bool"], ["scale", "Double"]], "gives": "DrawnShadowLook", "cases": [
+  {"name": "from the tests 1", "in": {"active":true,"dark":true,"scale":1}, "out": {"blur":43,"bottom":74,"corner":"solid","drop":18,"feather":0,"left":56,"opacity":0.71,"right":56,"ringOpacity":0.93,"top":38}},
+  {"name": "from the tests 2", "in": {"active":true,"dark":true,"scale":2}, "out": {"blur":43,"bottom":74,"corner":"blended","drop":18,"feather":0.02,"left":56,"opacity":0.71,"right":56,"ringOpacity":0.9254901960784314,"top":38}},
+  {"name": "from the tests 3", "in": {"active":true,"dark":false,"scale":1}, "out": {"blur":43,"bottom":74,"corner":"plain","drop":18,"feather":0,"left":56,"opacity":0.4,"right":56,"ringOpacity":0.15294117647058825,"top":38}},
+  {"name": "from the tests 4", "in": {"active":true,"dark":false,"scale":2}, "out": {"blur":43,"bottom":74,"corner":"plain","drop":18,"feather":0.025,"left":56,"opacity":0.4,"right":56,"ringOpacity":0.2,"top":38}},
+  {"name": "edge 1", "in": {"active":false,"dark":false,"scale":0.05}, "out": {"blur":26,"bottom":42,"corner":"plain","drop":8,"feather":0,"left":34,"opacity":0.22,"right":34,"ringOpacity":0.15,"top":26}},
+  {"name": "from the tests 5", "in": {"active":false,"dark":true,"scale":1}, "out": {"blur":26,"bottom":42,"corner":"blended","drop":8,"feather":0,"left":34,"opacity":0.45,"right":34,"ringOpacity":0.83,"top":26}},
+  {"name": "from the tests 6", "in": {"active":false,"dark":true,"scale":2}, "out": {"blur":26,"bottom":42,"corner":"blended","drop":8,"feather":0.02,"left":34,"opacity":0.45,"right":34,"ringOpacity":0.83,"top":26}},
+  {"name": "from the tests 7", "in": {"active":false,"dark":false,"scale":1}, "out": {"blur":26,"bottom":42,"corner":"plain","drop":8,"feather":0,"left":34,"opacity":0.22,"right":34,"ringOpacity":0.15,"top":26}},
+  {"name": "from the tests 8", "in": {"active":false,"dark":false,"scale":2}, "out": {"blur":26,"bottom":42,"corner":"plain","drop":8,"feather":0.025,"left":34,"opacity":0.22,"right":34,"ringOpacity":0.2,"top":26}}
+]},
+{"id": "DrawnShadowLook.menuBarBottom(screenTop:visibleTop:menuBarHeight:)", "takes": [["screenTop", "Double"], ["visibleTop", "Double"], ["menuBarHeight", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"menuBarHeight":0,"screenTop":1117,"visibleTop":1117}, "out": 1117},
+  {"name": "edge 1", "in": {"menuBarHeight":15,"screenTop":74,"visibleTop":0.015}, "out": 0.015000000000000568},
+  {"name": "edge 2", "in": {"menuBarHeight":-30,"screenTop":24.701,"visibleTop":8.269}, "out": 8.268999999999998},
+  {"name": "edge 3", "in": {"menuBarHeight":0.09,"screenTop":-0.1,"visibleTop":-0.5}, "out": -0.5},
+  {"name": "edge 4", "in": {"menuBarHeight":0.25,"screenTop":0.25,"visibleTop":1.25}, "out": 0},
+  {"name": "from the tests 2", "in": {"menuBarHeight":33,"screenTop":1117,"visibleTop":1084}, "out": 1084}
+]},
+{"id": "DrawnShadowLook.shapeSize(cornerRadius:)", "takes": [["self", "DrawnShadowLook"], ["cornerRadius", "Double"]], "gives": "CGSize", "cases": [
+  {"name": "from the tests 1", "in": {"cornerRadius":16,"self":{"blur":43,"bottom":74,"corner":"blended","drop":18,"feather":0,"left":56,"opacity":0.71,"right":56,"ringOpacity":0.93,"top":38}}, "out": {"height":268,"width":268}},
+  {"name": "edge 1", "in": {"cornerRadius":1e-06,"self":{"blur":-0.99,"bottom":1.9,"drop":-0.052,"feather":0,"left":1.9,"opacity":1.9,"right":8.01,"ringOpacity":-1,"top":-0.99}}, "out": {"height":16.040001999999998,"width":16.040001999999998}},
+  {"name": "edge 2", "in": {"cornerRadius":-1,"self":{"blur":74,"bottom":74,"corner":"plain","drop":18,"feather":0.025,"left":56,"opacity":0.4,"right":56,"ringOpacity":0.2,"top":38}}, "out": {"height":296,"width":296}},
+  {"name": "edge 3", "in": {"cornerRadius":2234,"self":{"blur":0,"bottom":1117,"corner":"plain","drop":49.356,"feather":74,"left":0,"opacity":-1,"right":1117,"ringOpacity":17,"top":41}}, "out": {"height":6704,"width":6704}},
+  {"name": "edge 4", "in": {"cornerRadius":0.274,"self":{"blur":-0.99,"bottom":1.9,"drop":-0.052,"feather":-0.666667,"left":1.9,"opacity":1.9,"right":8.01,"ringOpacity":-1,"top":-0.99}}, "out": {"height":16.587999999999997,"width":16.587999999999997}},
+  {"name": "edge 5", "in": {"cornerRadius":0.01,"self":{"blur":2,"bottom":0,"corner":"solid","drop":10,"feather":-0.9,"left":1117,"opacity":1.25,"right":2.01,"ringOpacity":2,"top":-1.5}}, "out": {"height":2240.02,"width":2240.02}}
+]},
+{"id": "DrawnShadowLook.stretchableCenter(cornerRadius:)", "takes": [["self", "DrawnShadowLook"], ["cornerRadius", "Double"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"cornerRadius":16,"self":{"blur":43,"bottom":74,"corner":"blended","drop":18,"feather":0,"left":56,"opacity":0.71,"right":56,"ringOpacity":0.93,"top":38}}, "out": {"height":0.002631578947368421,"width":0.002631578947368421,"x":0.4986842105263158,"y":0.5460526315789473}},
+  {"name": "edge 1", "in": {"cornerRadius":0.02,"self":{"blur":43,"bottom":0.49,"corner":"plain","drop":18,"feather":0.025,"left":56,"opacity":0.4,"right":56,"ringOpacity":0.2,"top":38}}, "out": {"height":0.004192344778434578,"width":0.003204717343930265,"x":0.4983976413280349,"y":0.41927640129124216}},
+  {"name": "edge 2", "in": {"cornerRadius":1.343333,"self":{"blur":10000,"bottom":1.333333,"drop":55.528,"feather":-0.99,"left":73,"opacity":-0.01,"right":0.98,"ringOpacity":0.98,"top":0.09}}, "out": {"height":4.9622595353519935e-05,"width":4.9444572635707044e-05,"x":0.501755776774294,"y":0.5000060374074976}},
+  {"name": "edge 3", "in": {"cornerRadius":76,"self":{"blur":43,"bottom":74,"corner":"solid","drop":18,"feather":0,"left":56,"opacity":0.71,"right":56,"ringOpacity":0.93,"top":76}}, "out": {"height":0.0018450184501845018,"width":0.001984126984126984,"x":0.4990079365079365,"y":0.49723247232472323}},
+  {"name": "edge 4", "in": {"cornerRadius":44,"self":{"blur":0,"bottom":16,"corner":"blended","drop":801,"feather":19,"left":43.62,"opacity":16,"right":0,"ringOpacity":20,"top":15}}, "out": {"height":0.004802151363810987,"width":0.004527755139002083,"x":0.5964864620121344,"y":0.5}},
+  {"name": "edge 5", "in": {"cornerRadius":1.01,"self":{"blur":2,"bottom":2.01,"corner":"plain","drop":2,"feather":0.389,"left":1,"opacity":-0.17,"right":10000,"ringOpacity":75,"top":7.01}}, "out": {"height":4.9957436264302823e-05,"width":3.3323314123553516e-05,"x":0.3333834293822324,"y":0.4998501276912072}}
+]},
+{"id": "FlatLook.Reason.note", "takes": [["self", "FlatLook.Reason"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"powerSaving"}, "out": "Glass is off while Power saving mode saves power (System ▸ Environment)."},
+  {"name": "edge 2", "in": {"self":"reduceTransparency"}, "out": "Glass is off while Reduce transparency is on in macOS’ Accessibility settings."}
+]},
+{"id": "FlatLook.draws(reduceTransparency:powerSaving:)", "takes": [["reduceTransparency", "Bool"], ["powerSaving", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"powerSaving":false,"reduceTransparency":true}, "out": true},
+  {"name": "from the tests 2", "in": {"powerSaving":true,"reduceTransparency":false}, "out": true},
+  {"name": "from the tests 3", "in": {"powerSaving":false,"reduceTransparency":false}, "out": false},
+  {"name": "edge 1", "in": {"powerSaving":true,"reduceTransparency":true}, "out": true}
+]},
+{"id": "FlatLook.reason(reduceTransparency:powerSaving:)", "takes": [["reduceTransparency", "Bool"], ["powerSaving", "Bool"]], "gives": "FlatLook.Reason?", "cases": [
+  {"name": "edge 1", "in": {"powerSaving":false,"reduceTransparency":false}, "out": null},
+  {"name": "edge 2", "in": {"powerSaving":true,"reduceTransparency":false}, "out": "powerSaving"},
+  {"name": "edge 3", "in": {"powerSaving":false,"reduceTransparency":true}, "out": "reduceTransparency"},
+  {"name": "edge 4", "in": {"powerSaving":true,"reduceTransparency":true}, "out": "powerSaving"}
+]},
+{"id": "PowerSaving.isActive(onBattery:batteryLevel:)", "takes": [["self", "PowerSaving"], ["onBattery", "Bool"], ["batteryLevel", "Int?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"batteryLevel":3,"onBattery":true,"self":"off"}, "out": false},
+  {"name": "from the tests 2", "in": {"batteryLevel":5,"onBattery":true,"self":"lowBattery"}, "out": true},
+  {"name": "from the tests 3", "in": {"batteryLevel":null,"onBattery":true,"self":"always"}, "out": true},
+  {"name": "from the tests 4", "in": {"batteryLevel":90,"onBattery":true,"self":"onBattery"}, "out": true},
+  {"name": "from the tests 5", "in": {"batteryLevel":null,"onBattery":true,"self":"off"}, "out": false},
+  {"name": "from the tests 6", "in": {"batteryLevel":21,"onBattery":true,"self":"lowBattery"}, "out": false},
+  {"name": "from the tests 7", "in": {"batteryLevel":10,"onBattery":false,"self":"lowBattery"}, "out": false},
+  {"name": "from the tests 8", "in": {"batteryLevel":null,"onBattery":true,"self":"onBattery"}, "out": true},
+  {"name": "from the tests 9", "in": {"batteryLevel":null,"onBattery":false,"self":"onBattery"}, "out": false},
+  {"name": "from the tests 10", "in": {"batteryLevel":null,"onBattery":true,"self":"lowBattery"}, "out": false}
+]},
+{"id": "PowerSaving.lowBatteryLevel", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 20}
+]},
+{"id": "PowerSaving.title", "takes": [["self", "PowerSaving"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"off"}, "out": "Off"},
+  {"name": "edge 2", "in": {"self":"lowBattery"}, "out": "At 20% battery"},
+  {"name": "edge 3", "in": {"self":"always"}, "out": "Always"},
+  {"name": "edge 4", "in": {"self":"onBattery"}, "out": "On battery"}
+]},
+{"id": "WindowDockTrip.inDock(at:)", "takes": [["self", "WindowDockTrip"], ["now", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"now":-74,"self":{}}, "out": false},
+  {"name": "edge 2", "in": {"now":97.061,"self":{}}, "out": false}
+]},
+{"id": "WindowDockTrip.settle", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "WindowOpacity.opaque(backdrop:swiping:hasSolidBackground:fullScreen:)", "takes": [["backdrop", "SidebarBackdrop?"], ["swiping", "Bool"], ["hasSolidBackground", "Bool"], ["fullScreen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"backdrop":{"dim":1,"liftBottom":0.9,"liftTop":0.9,"source":"none"},"fullScreen":false,"hasSolidBackground":false,"swiping":false}, "out": true},
+  {"name": "edge 1", "in": {"backdrop":{"dim":64,"liftBottom":0.99,"liftTop":2,"source":"blur"},"fullScreen":true,"hasSolidBackground":false,"swiping":false}, "out": true},
+  {"name": "edge 2", "in": {"backdrop":null,"fullScreen":false,"hasSolidBackground":true,"swiping":true}, "out": false},
+  {"name": "edge 3", "in": {"backdrop":{"dim":0.64,"liftBottom":2.5,"liftTop":24,"source":"desktopTint"},"fullScreen":true,"hasSolidBackground":false,"swiping":true}, "out": false},
+  {"name": "edge 4", "in": {"backdrop":null,"fullScreen":false,"hasSolidBackground":false,"swiping":false}, "out": false},
+  {"name": "edge 5", "in": {"backdrop":{"dim":0.63,"liftBottom":0.9,"liftTop":0.9,"source":"none"},"fullScreen":false,"hasSolidBackground":false,"swiping":true}, "out": false},
+  {"name": "edge 6", "in": {"backdrop":{"dim":10109726,"liftBottom":6824263,"liftTop":10109726,"source":"blur"},"fullScreen":false,"hasSolidBackground":false,"swiping":false}, "out": false},
+  {"name": "from the tests 2", "in": {"backdrop":null,"fullScreen":false,"hasSolidBackground":true,"swiping":false}, "out": true},
+  {"name": "from the tests 3", "in": {"backdrop":null,"fullScreen":true,"hasSolidBackground":false,"swiping":false}, "out": true},
+  {"name": "from the tests 4", "in": {"backdrop":{"dim":0.9,"liftBottom":0,"liftTop":0,"source":"none"},"fullScreen":false,"hasSolidBackground":false,"swiping":false}, "out": false},
+  {"name": "from the tests 5", "in": {"backdrop":{"dim":1,"liftBottom":0.83,"liftTop":0.83,"source":"none"},"fullScreen":false,"hasSolidBackground":true,"swiping":true}, "out": false},
+  {"name": "from the tests 6", "in": {"backdrop":{"dim":1,"liftBottom":0,"liftTop":0,"source":"desktopTint"},"fullScreen":false,"hasSolidBackground":false,"swiping":false}, "out": false},
+  {"name": "from the tests 7", "in": {"backdrop":{"dim":0.3,"liftBottom":0.26,"liftTop":0.26,"source":"blur"},"fullScreen":false,"hasSolidBackground":false,"swiping":false}, "out": false},
+  {"name": "from the tests 8", "in": {"backdrop":{"dim":0.3,"liftBottom":0.26,"liftTop":0.26,"source":"desktopTint"},"fullScreen":true,"hasSolidBackground":false,"swiping":false}, "out": true}
+]},
+{"id": "WindowRim.drawn(kind:fullScreen:)", "takes": [["kind", "WindowShadow.Kind"], ["fullScreen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"fullScreen":false,"kind":"none"}, "out": true},
+  {"name": "edge 2", "in": {"fullScreen":false,"kind":"drawn"}, "out": true},
+  {"name": "edge 3", "in": {"fullScreen":false,"kind":"system"}, "out": false},
+  {"name": "edge 4", "in": {"fullScreen":true,"kind":"none"}, "out": false},
+  {"name": "edge 5", "in": {"fullScreen":true,"kind":"system"}, "out": false},
+  {"name": "edge 6", "in": {"fullScreen":true,"kind":"drawn"}, "out": false}
+]},
+{"id": "WindowRim.look(dark:active:macOSMajor:)", "takes": [["dark", "Bool"], ["active", "Bool"], ["macOSMajor", "Int"]], "gives": "WindowRim", "cases": [
+  {"name": "edge 1", "in": {"active":false,"dark":true,"macOSMajor":-1}, "out": {"white":0.18,"width":1}},
+  {"name": "edge 2", "in": {"active":true,"dark":true,"macOSMajor":35}, "out": {"white":0.1,"width":1}},
+  {"name": "edge 3", "in": {"active":true,"dark":true,"macOSMajor":0}, "out": {"white":0.2,"width":1}},
+  {"name": "edge 4", "in": {"active":false,"dark":false,"macOSMajor":0}, "out": {"white":0.1,"width":0.5}},
+  {"name": "edge 5", "in": {"active":false,"dark":true,"macOSMajor":500}, "out": {"white":0.08,"width":1}}
+]},
+{"id": "WindowShadow.casts(seeThrough:powerSaving:)", "takes": [["seeThrough", "Bool"], ["powerSaving", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"powerSaving":true,"seeThrough":true}, "out": false},
+  {"name": "from the tests 2", "in": {"powerSaving":false,"seeThrough":true}, "out": true},
+  {"name": "from the tests 3", "in": {"powerSaving":true,"seeThrough":false}, "out": true},
+  {"name": "from the tests 4", "in": {"powerSaving":false,"seeThrough":false}, "out": true}
+]},
+{"id": "WindowShadow.drawsShadow(macOSMajor:macOSMinor:)", "takes": [["macOSMajor", "Int"], ["macOSMinor", "Int"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"macOSMajor":26,"macOSMinor":0}, "out": true},
+  {"name": "from the tests 2", "in": {"macOSMajor":27,"macOSMinor":0}, "out": false},
+  {"name": "from the tests 3", "in": {"macOSMajor":27,"macOSMinor":3}, "out": true}
+]},
+{"id": "WindowShadow.kind(seeThrough:powerSaving:fullScreen:liveResize:inDock:macOSMajor:macOSMinor:)", "takes": [["seeThrough", "Bool"], ["powerSaving", "Bool"], ["fullScreen", "Bool"], ["liveResize", "Bool"], ["inDock", "Bool"], ["macOSMajor", "Int"], ["macOSMinor", "Int"]], "gives": "WindowShadow.Kind", "cases": [
+  {"name": "from the tests 1", "in": {"fullScreen":false,"inDock":false,"liveResize":true,"macOSMajor":26,"macOSMinor":0,"powerSaving":true,"seeThrough":true}, "out": "none"},
+  {"name": "from the tests 2", "in": {"fullScreen":false,"inDock":false,"liveResize":false,"macOSMajor":26,"macOSMinor":0,"powerSaving":false,"seeThrough":true}, "out": "drawn"},
+  {"name": "from the tests 3", "in": {"fullScreen":false,"inDock":false,"liveResize":true,"macOSMajor":26,"macOSMinor":0,"powerSaving":false,"seeThrough":true}, "out": "system"},
+  {"name": "from the tests 4", "in": {"fullScreen":false,"inDock":false,"liveResize":false,"macOSMajor":27,"macOSMinor":0,"powerSaving":false,"seeThrough":true}, "out": "system"},
+  {"name": "from the tests 5", "in": {"fullScreen":false,"inDock":true,"liveResize":false,"macOSMajor":26,"macOSMinor":0,"powerSaving":false,"seeThrough":true}, "out": "system"},
+  {"name": "from the tests 6", "in": {"fullScreen":true,"inDock":false,"liveResize":false,"macOSMajor":26,"macOSMinor":0,"powerSaving":false,"seeThrough":true}, "out": "system"},
+  {"name": "from the tests 7", "in": {"fullScreen":false,"inDock":false,"liveResize":false,"macOSMajor":26,"macOSMinor":0,"powerSaving":true,"seeThrough":false}, "out": "system"},
+  {"name": "from the tests 8", "in": {"fullScreen":false,"inDock":false,"liveResize":false,"macOSMajor":27,"macOSMinor":3,"powerSaving":false,"seeThrough":true}, "out": "drawn"}
+]},
+{"id": "WindowShadow.macOS(from:)", "takes": [["text", "String"]], "gives": "(major: Int, minor: Int)?", "cases": [
+  {"name": "edge 1", "in": {"text":"On battery"}, "out": null},
+  {"name": "edge 2", "in": {"text":"0"}, "out": {"major":0,"minor":0}},
+  {"name": "edge 3", "in": {"text":"27."}, "out": null},
+  {"name": "edge 4", "in": {"text":".27.0.1"}, "out": null},
+  {"name": "edge 5", "in": {"text":"007"}, "out": {"major":7,"minor":0}},
+  {"name": "edge 6", "in": {"text":"27.10"}, "out": {"major":27,"minor":10}}
+]},
+{"id": "WindowStageTrip.comingOut(at:)", "takes": [["self", "WindowStageTrip"], ["now", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"now":5001,"self":{}}, "out": false},
+  {"name": "edge 2", "in": {"now":0.5,"self":{}}, "out": false}
+]},
+{"id": "WindowStageTrip.inStrip(frame:listed:stageManagerOn:missionControl:)", "takes": [["frame", "CGSize"], ["listed", "CGSize?"], ["stageManagerOn", "Bool"], ["missionControl", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"frame":{"height":1439.99,"width":1439.99},"listed":null,"missionControl":false,"stageManagerOn":false}, "out": false},
+  {"name": "edge 2", "in": {"frame":{"height":81,"width":301},"listed":{"height":4.348,"width":0.65},"missionControl":true,"stageManagerOn":false}, "out": true},
+  {"name": "edge 3", "in": {"frame":{"height":2.01,"width":2.01},"listed":{"height":0.8,"width":94},"missionControl":false,"stageManagerOn":true}, "out": false},
+  {"name": "edge 4", "in": {"frame":{"height":236,"width":236},"listed":{"height":1,"width":29},"missionControl":false,"stageManagerOn":true}, "out": true},
+  {"name": "edge 5", "in": {"frame":{"height":0.5,"width":56},"listed":null,"missionControl":true,"stageManagerOn":true}, "out": false}
+]},
+{"id": "WindowStageTrip.isInStrip", "takes": [["self", "WindowStageTrip"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": false}
+]},
+{"id": "WindowStageTrip.looks", "takes": [], "gives": "[Double]", "cases": [
+  {"name": "value", "out": [0.15,0.5,1.5]}
+]},
+{"id": "WindowStageTrip.settle", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]}
+]}

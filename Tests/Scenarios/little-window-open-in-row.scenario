@@ -1,6 +1,7 @@
 # Arc 1.172.2's ⌘O row (read 11 Nov 2026): Tabs ▸ "Open in <space>" after Pin Tab, there only while
 # a Little Window or Peek is in front, and not in the Window menu. ⌘O moves the page into that
 # space straight away, from a Little Window and from a Peek alike (TabsMenu in CraCore).
+requires keyboard a Little Window
 budget rss=900 stalls50=30
 pace 0.5
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "peekInEveryTab": true, "defaultLinkDestination": {"littleWindow": {}}}

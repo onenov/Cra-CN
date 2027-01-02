@@ -7,6 +7,28 @@ import Foundation
 struct SidebarBundle {
     let folder: URL
     let zone: SidebarZone
+    private let uploads = PinUploads()
+
+    /// Refresh and edits share one phone record. Finish saving its hash before reading the next version,
+    /// and keep callers (including the background task) waiting until the last change has gone up.
+    private actor PinUploads {
+        private var running: Task<Void, Never>?
+        private var pending: (() async -> Void)?
+
+        func send(_ upload: @escaping () async -> Void) async {
+            pending = upload
+            if let running { return await running.value }
+            let task = Task {
+                while let next = pending {
+                    pending = nil
+                    await next()
+                }
+                running = nil
+            }
+            running = task
+            await task.value
+        }
+    }
 
     /// What a look at the zone changed here.
     enum Outcome: Equatable { case changed, same, nothing, noAccount, failed }
@@ -52,6 +74,10 @@ struct SidebarBundle {
 
     /// Sends this phone's pins when the zone hasn't had them. One that fails goes with the next look.
     func sendPins(_ name: String) async {
+        await uploads.send { await uploadPins(name) }
+    }
+
+    private func uploadPins(_ name: String) async {
         guard let data = try? Data(contentsOf: folder.appendingPathComponent(name)), let pins = PhonePins.read(data) else { return }
         let hash = Self.hash(data)
         guard MobileCloudSidebar.sendsPins(pins, hash: hash, sent: try? String(contentsOf: sent, encoding: .utf8), zoneInUse: isThere) else { return }

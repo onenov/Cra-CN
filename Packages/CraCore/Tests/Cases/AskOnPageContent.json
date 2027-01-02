@@ -1,0 +1,58 @@
+{"format": 1, "source": "AskOnPageContent.swift", "functions": [
+{"id": "AskOnPageContent.page(evaluation:expectedURL:)", "takes": [["evaluation", "String?"], ["expectedURL", "String"]], "gives": "AskOnPagePrompt.Page?", "cases": [
+  {"name": "from the tests 1", "in": {"evaluation":"{}","expectedURL":"https://example.com/article"}, "out": null},
+  {"name": "from the tests 2", "in": {"evaluation":"{\"result\":{\"value\":{\"title\":\"Article\",\"url\":\"https:\\/\\/example.com\\/article\",\"text\":\"The source article contains a complete sentence that the model can quote directly.\",\"contentType\":\"text\\/html\",\"truncated\":true}}}","expectedURL":"https://example.com/article"}, "out": {"text":"The source article contains a complete sentence that the model can quote directly.","title":"Article","url":"https://example.com/article","wasTruncated":true}},
+  {"name": "from the tests 3", "in": {"evaluation":null,"expectedURL":"https://example.com/article"}, "out": null},
+  {"name": "from the tests 4", "in": {"evaluation":"{\"result\":{\"value\":{}},\"exceptionDetails\":{}}","expectedURL":"https://example.com/article"}, "out": null},
+  {"name": "from the tests 5", "in": {"evaluation":"{\"result\":{\"value\":{\"title\":\"Article\",\"url\":\"cra:\\/\\/settings\",\"contentType\":\"text\\/html\",\"text\":\"The source article contains a complete sentence that the model can quote directly.\",\"truncated\":false}}}","expectedURL":"cra://settings"}, "out": null},
+  {"name": "from the tests 6", "in": {"evaluation":"{\"result\":{\"value\":{\"title\":\"Article\",\"text\":\"The source article contains a complete sentence that the model can quote directly.\",\"url\":\"https:\\/\\/example.com\\/article\",\"contentType\":\"text\\/html\",\"truncated\":false}}}","expectedURL":"https://example.com/article"}, "out": {"text":"The source article contains a complete sentence that the model can quote directly.","title":"Article","url":"https://example.com/article","wasTruncated":false}},
+  {"name": "edge 1", "in": {"evaluation":"1","expectedURL":"https://example.com/article"}, "out": null},
+  {"name": "from the tests 7", "in": {"evaluation":"not JSON","expectedURL":"https://example.com/article"}, "out": null},
+  {"name": "from the tests 8", "in": {"evaluation":"{\"result\":{}}","expectedURL":"https://example.com/article"}, "out": null},
+  {"name": "from the tests 9", "in": {"evaluation":"{\"result\":{\"value\":{\"truncated\":false,\"url\":\"https:\\/\\/example.com\\/article\",\"title\":\"Article\",\"text\":\"Just a short heading\",\"contentType\":\"text\\/html\"}}}","expectedURL":"https://example.com/article"}, "out": null},
+  {"name": "word url", "in": {"evaluation":"{\"result\":{\"value\":{\"title\":\"Article\",\"url\":\"https:\\/\\/example.com\\/article\",\"text\":\"The source article contains a complete sentence that the model can quote directly.\",\"contentType\":\"text\\/html\",\"truncated\":true}}}","expectedURL":"https://example.com/article"}, "out": {"text":"The source article contains a complete sentence that the model can quote directly.","title":"Article","url":"https://example.com/article","wasTruncated":true}}
+]},
+{"id": "AskOnPageContent.script", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": {"characters":3616,"sha256":"d9ef66dd08ee54daefa07716b3d7cbf549798f569d72e325012f7db0c9cf5454"}}
+]},
+{"id": "AskOnPageContent.supportsURL(_:)", "takes": [["url", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"url":"cra://settings"}, "out": false},
+  {"name": "from the tests 2", "in": {"url":"https://example.com/article"}, "out": true}
+]},
+{"id": "AskOnPageQuoteDOM.Match read and written", "takes": [["json", "AskOnPageQuoteDOM.Match"]], "gives": "AskOnPageQuoteDOM.Match", "cases": [
+  {"name": "edge 1", "in": {"json":{"endNode":25,"endOffset":0,"startNode":12000,"startOffset":0}}, "out": {"endNode":25,"endOffset":0,"startNode":12000,"startOffset":0}},
+  {"name": "edge 2", "in": {"json":{"endNode":50,"endOffset":2,"startNode":12000,"startOffset":6000}}, "out": {"endNode":50,"endOffset":2,"startNode":12000,"startOffset":6000}},
+  {"name": "edge 3", "in": {"json":{"endNode":1024,"endOffset":8192,"startNode":3,"startOffset":400}}, "out": {"endNode":1024,"endOffset":8192,"startNode":3,"startOffset":400}},
+  {"name": "edge 4", "in": {"json":{"endNode":12002,"endOffset":127,"startNode":127,"startOffset":12001}}, "out": {"endNode":12002,"endOffset":127,"startNode":127,"startOffset":12001}},
+  {"name": "edge 5", "in": {"json":{"endNode":11,"endOffset":1,"startNode":1,"startOffset":8191}}, "out": {"endNode":11,"endOffset":1,"startNode":1,"startOffset":8191}},
+  {"name": "edge 6", "in": {"json":{"endNode":0,"endOffset":0,"startNode":0,"startOffset":0}}, "out": {"endNode":0,"endOffset":0,"startNode":0,"startOffset":0}},
+  {"name": "edge 7", "in": {"json":{"endNode":-8192,"endOffset":100,"startNode":2048,"startOffset":8191}}, "out": {"endNode":-8192,"endOffset":100,"startNode":2048,"startOffset":8191}},
+  {"name": "edge 8", "in": {"json":{"endNode":50,"endOffset":1,"startNode":51,"startOffset":50}}, "out": {"endNode":50,"endOffset":1,"startNode":51,"startOffset":50}},
+  {"name": "edge 9", "in": {"json":{"endNode":-13,"endOffset":6000,"startNode":1,"startOffset":-12}}, "out": {"endNode":-13,"endOffset":6000,"startNode":1,"startOffset":-12}},
+  {"name": "edge 10", "in": {"json":{"endNode":0,"endOffset":0,"startNode":65535,"startOffset":32767}}, "out": {"endNode":0,"endOffset":0,"startNode":65535,"startOffset":32767}}
+]},
+{"id": "AskOnPageQuoteDOM.effected(_:)", "takes": [["evaluation", "String?"]], "gives": "Bool?", "cases": [
+  {"name": "from the tests 1", "in": {"evaluation":"{\"result\":{\"value\":{\"count\":7}}}"}, "out": null},
+  {"name": "from the tests 2", "in": {"evaluation":"{\"result\":{\"value\":{\"found\":true}}}"}, "out": true},
+  {"name": "from the tests 3", "in": {"evaluation":"{\"result\":{\"value\":{\"found\":true}},\"exceptionDetails\":{}}"}, "out": null},
+  {"name": "edge 1", "in": {"evaluation":null}, "out": null},
+  {"name": "edge 2", "in": {"evaluation":"-1"}, "out": null}
+]},
+{"id": "AskOnPageQuoteDOM.result(_:)", "takes": [["evaluation", "String?"]], "gives": "AskOnPageQuoteDOM.Lookup?", "cases": [
+  {"name": "from the tests 1", "in": {"evaluation":"{}"}, "out": null},
+  {"name": "from the tests 2", "in": {"evaluation":"{\"result\":{\"value\":{\"found\":true,\"startNode\":0,\"startOffset\":2,\"endNode\":1,\"endOffset\":4}}}"}, "out": {"match":[{"endNode":1,"endOffset":4,"startNode":0,"startOffset":2}]}},
+  {"name": "from the tests 3", "in": {"evaluation":"{\"result\":{\"value\":{\"found\":false}}}"}, "out": "notFound"},
+  {"name": "from the tests 4", "in": {"evaluation":null}, "out": null},
+  {"name": "from the tests 5", "in": {"evaluation":"{\"result\":{\"value\":{\"found\":true}}}"}, "out": null},
+  {"name": "from the tests 6", "in": {"evaluation":"{\"result\":{\"value\":{\"found\":true}},\"exceptionDetails\":{}}"}, "out": null},
+  {"name": "edge 1", "in": {"evaluation":"0"}, "out": null}
+]},
+{"id": "AskOnPageQuoteDOM.retire(_:)", "takes": [["lease", "UUID"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"lease":"00000006-0000-4000-8000-000000000006"}, "out": "if (globalThis.__craAskQuote === '00000006-0000-4000-8000-000000000006') globalThis.__craAskQuote = null;"},
+  {"name": "edge 2", "in": {"lease":"00000004-0000-4000-8000-000000000004"}, "out": "if (globalThis.__craAskQuote === '00000004-0000-4000-8000-000000000004') globalThis.__craAskQuote = null;"},
+  {"name": "edge 3", "in": {"lease":"00000003-0000-4000-8000-000000000003"}, "out": "if (globalThis.__craAskQuote === '00000003-0000-4000-8000-000000000003') globalThis.__craAskQuote = null;"},
+  {"name": "edge 4", "in": {"lease":"00000001-0000-4000-8000-000000000001"}, "out": "if (globalThis.__craAskQuote === '00000001-0000-4000-8000-000000000001') globalThis.__craAskQuote = null;"},
+  {"name": "edge 5", "in": {"lease":"00000002-0000-4000-8000-000000000002"}, "out": "if (globalThis.__craAskQuote === '00000002-0000-4000-8000-000000000002') globalThis.__craAskQuote = null;"},
+  {"name": "edge 6", "in": {"lease":"00000007-0000-4000-8000-000000000007"}, "out": "if (globalThis.__craAskQuote === '00000007-0000-4000-8000-000000000007') globalThis.__craAskQuote = null;"}
+]}
+]}

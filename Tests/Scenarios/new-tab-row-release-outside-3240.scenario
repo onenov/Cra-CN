@@ -1,0 +1,19 @@
+# promise: #3240
+# Releasing "+ New Tab" outside the row keeps ⌘L's bar open without switching, but the panel must have the keys back
+# so a later click on the page closes it as usual (GitHub #3240). Needs the screen so Cra is active and can take the keys.
+requires screen
+budget rss=700 stalls50=10
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "searchSuggestions": false}
+cra://debug?windowSize=1200x760
+cra://open?url=${PAGE}?n=release-outside
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://action/appearanceDark
+wait 1
+cra://action/editURL
+until-log cra://debug?commandBarRows=before Cra command bar rows before: open=1 mode=editURL
+cra://debug?activate=1
+cra://debug?pressNewTabRow=outside&releaseOutside=1
+expect-log press new tab row outside: held bar=1 mode=editURL panelKey=0
+expect-log command bar: New Tab press cancelled, the bar keeps the keys$
+expect-log press new tab row outside: released bar=1 mode=editURL panelKey=1
+reject-log fault:

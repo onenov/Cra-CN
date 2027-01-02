@@ -1,0 +1,13 @@
+{"format": 1, "source": "DialogCorner.swift", "functions": [
+{"id": "DialogCorner.legacySheetRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "DialogCorner.radius(_:macOSMajor:)", "takes": [["wanted", "CGFloat"], ["macOSMajor", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"macOSMajor":10,"wanted":15}, "out": 10},
+  {"name": "edge 2", "in": {"macOSMajor":48,"wanted":38.408}, "out": 38.408},
+  {"name": "edge 3", "in": {"macOSMajor":255,"wanted":0}, "out": 0},
+  {"name": "edge 4", "in": {"macOSMajor":32,"wanted":8}, "out": 8},
+  {"name": "edge 5", "in": {"macOSMajor":27,"wanted":-0.145}, "out": -0.145},
+  {"name": "edge 6", "in": {"macOSMajor":32,"wanted":3.135}, "out": 3.135}
+]}
+]}

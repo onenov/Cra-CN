@@ -1,0 +1,16 @@
+{"format": 1, "source": "PageTitleAfterLoad.swift", "functions": [
+{"id": "PageTitleAfterLoad.asks(titleSinceDocumentStarted:errorPage:)", "takes": [["titleSinceDocumentStarted", "Bool"], ["errorPage", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"errorPage":false,"titleSinceDocumentStarted":true}, "out": false},
+  {"name": "from the tests 2", "in": {"errorPage":true,"titleSinceDocumentStarted":false}, "out": false},
+  {"name": "from the tests 3", "in": {"errorPage":false,"titleSinceDocumentStarted":false}, "out": true},
+  {"name": "edge 1", "in": {"errorPage":true,"titleSinceDocumentStarted":true}, "out": false}
+]},
+{"id": "PageTitleAfterLoad.title(document:saved:)", "takes": [["document", "String?"], ["saved", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"document":"Inbox","saved":"Inbox"}, "out": null},
+  {"name": "from the tests 2", "in": {"document":null,"saved":"Pinned home"}, "out": null},
+  {"name": "from the tests 3", "in": {"document":"","saved":"Pinned home"}, "out": ""},
+  {"name": "from the tests 4", "in": {"document":"New page","saved":"Pinned home"}, "out": "New page"},
+  {"name": "edge 1", "in": {"document":"-1","saved":"👩‍👩‍👧🇩🇰"}, "out": "-1"},
+  {"name": "edge 2", "in": {"document":"  spaced  out ","saved":"https://example.com/"}, "out": "spaced  out"}
+]}
+]}

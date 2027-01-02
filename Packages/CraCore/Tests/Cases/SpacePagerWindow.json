@@ -1,0 +1,49 @@
+{"format": 1, "source": "SpacePagerWindow.swift", "functions": [
+{"id": "SpacePagerWindow.crossedRange(count:fromPage:toIndex:)", "takes": [["count", "Int"], ["fromPage", "CGFloat"], ["toIndex", "Int"]], "gives": "ClosedRange<Int>?", "cases": [
+  {"name": "edge 1", "in": {"count":801,"fromPage":1,"toIndex":4}, "out": [1,4]},
+  {"name": "edge 2", "in": {"count":2,"fromPage":21.771,"toIndex":4}, "out": null},
+  {"name": "edge 3", "in": {"count":0,"fromPage":1,"toIndex":0}, "out": null},
+  {"name": "edge 4", "in": {"count":3,"fromPage":2.5,"toIndex":-3}, "out": [0,2]},
+  {"name": "edge 5", "in": {"count":263,"fromPage":3,"toIndex":1}, "out": [1,3]},
+  {"name": "edge 6", "in": {"count":130,"fromPage":129,"toIndex":130}, "out": [129,129]}
+]},
+{"id": "SpacePagerWindow.glassPages(index:origin:)", "takes": [["index", "Int"], ["origin", "CGFloat"]], "gives": "ClosedRange<Int>", "cases": [
+  {"name": "edge 1", "in": {"index":1,"origin":-0.01}, "out": [-1,2]},
+  {"name": "edge 2", "in": {"index":7,"origin":7}, "out": [6,8]},
+  {"name": "edge 3", "in": {"index":3,"origin":3}, "out": [2,4]},
+  {"name": "edge 4", "in": {"index":6,"origin":0.1}, "out": [0,7]},
+  {"name": "edge 5", "in": {"index":8,"origin":200}, "out": [7,200]},
+  {"name": "edge 6", "in": {"index":4,"origin":1.1}, "out": [1,5]}
+]},
+{"id": "SpacePagerWindow.laysOut(fresh:visible:from:to:)", "takes": [["fresh", "Bool"], ["visible", "Bool"], ["old", "CGRect"], ["new", "CGRect"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"fresh":true,"new":{"height":600.01,"width":6.99,"x":300,"y":600},"old":{"height":120,"width":6.99,"x":261,"y":-99},"visible":true}, "out": true},
+  {"name": "edge 2", "in": {"fresh":false,"new":{"height":1,"width":600.01,"x":0,"y":0.005},"old":{"height":3,"width":1,"x":0,"y":0.01},"visible":true}, "out": true},
+  {"name": "edge 3", "in": {"fresh":false,"new":{"height":3,"width":261,"x":260,"y":0},"old":{"height":0,"width":1,"x":260,"y":2.01},"visible":true}, "out": true},
+  {"name": "edge 4", "in": {"fresh":true,"new":{"height":240,"width":101,"x":601,"y":241},"old":{"height":1261,"width":661,"x":239,"y":660},"visible":false}, "out": true},
+  {"name": "edge 5", "in": {"fresh":true,"new":{"height":10000,"width":2.99,"x":261,"y":129},"old":{"height":129,"width":239.99,"x":4,"y":1000},"visible":true}, "out": true},
+  {"name": "edge 6", "in": {"fresh":true,"new":{"height":0,"width":206.037,"x":206.037,"y":0.99},"old":{"height":206.027,"width":499,"x":1,"y":47.112},"visible":false}, "out": false},
+  {"name": "edge 7", "in": {"fresh":true,"new":{"height":88.588,"width":600,"x":0.687,"y":31.99},"old":{"height":3.491,"width":49,"x":6.982,"y":259.99},"visible":false}, "out": true},
+  {"name": "edge 8", "in": {"fresh":false,"new":{"height":0.01,"width":0.01,"x":1.25,"y":0.5},"old":{"height":127.99,"width":120.624,"x":255.99,"y":0.5},"visible":false}, "out": false},
+  {"name": "from the tests 1", "in": {"fresh":true,"new":{"height":0,"width":0,"x":0,"y":0},"old":{"height":0,"width":0,"x":0,"y":0},"visible":true}, "out": false},
+  {"name": "from the tests 2", "in": {"fresh":false,"new":{"height":600,"width":240,"x":0,"y":0},"old":{"height":600,"width":240,"x":0,"y":0},"visible":true}, "out": false},
+  {"name": "from the tests 3", "in": {"fresh":false,"new":{"height":600,"width":260,"x":0,"y":0},"old":{"height":600,"width":240,"x":0,"y":0},"visible":true}, "out": true},
+  {"name": "from the tests 4", "in": {"fresh":false,"new":{"height":600,"width":260,"x":0,"y":0},"old":{"height":600,"width":240,"x":0,"y":0},"visible":false}, "out": false}
+]},
+{"id": "SpacePagerWindow.materializedRange(count:index:origin:)", "takes": [["count", "Int"], ["index", "Int"], ["origin", "CGFloat"]], "gives": "ClosedRange<Int>", "cases": [
+  {"name": "edge 1", "in": {"count":15,"index":3,"origin":9}, "out": [2,9]},
+  {"name": "edge 2", "in": {"count":0,"index":2,"origin":0.25}, "out": [0,0]},
+  {"name": "edge 3", "in": {"count":100,"index":0,"origin":1.9}, "out": [0,2]},
+  {"name": "edge 4", "in": {"count":4,"index":16,"origin":-0.99}, "out": [0,3]},
+  {"name": "edge 5", "in": {"count":8,"index":8,"origin":8}, "out": [5,7]},
+  {"name": "edge 6", "in": {"count":255,"index":15,"origin":14}, "out": [14,16]}
+]},
+{"id": "SpacePagerWindow.visiblePages(count:index:origin:moving:)", "takes": [["count", "Int"], ["index", "Int"], ["origin", "CGFloat"], ["moving", "Bool"]], "gives": "ClosedRange<Int>", "cases": [
+  {"name": "edge 1", "in": {"count":1,"index":98,"moving":true,"origin":97}, "out": [0,0]},
+  {"name": "edge 2", "in": {"count":0,"index":0,"moving":true,"origin":8}, "out": [0,0]},
+  {"name": "edge 3", "in": {"count":30,"index":31,"moving":false,"origin":2.5}, "out": [28,29]},
+  {"name": "edge 4", "in": {"count":2,"index":5,"moving":true,"origin":3}, "out": [0,1]},
+  {"name": "edge 5", "in": {"count":500,"index":3,"moving":true,"origin":29.99}, "out": [2,30]},
+  {"name": "edge 6", "in": {"count":5,"index":4,"moving":true,"origin":4.6}, "out": [3,4]},
+  {"name": "from the tests 1", "in": {"count":1,"index":0,"moving":false,"origin":0}, "out": [0,0]}
+]}
+]}

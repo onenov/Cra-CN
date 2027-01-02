@@ -85,7 +85,9 @@ extension TidyDownloadsService {
     typealias MoveFile = @Sendable (String, String, TidyDownloadFiles.Identity?, @escaping @MainActor @Sendable () -> Bool) async -> TidyDownloadFiles.Move?
 
     /// Called only for a running download. Terminal notifications must not recapture a source.
-    func noteSource(_ id: UInt32, window: UUID, tabID: UUID, tab: TabData, referrer: TabData?) {
+    /// An incognito download is never renamed, so its page isn't kept either.
+    func noteSource(_ id: UInt32, window: UUID, tabID: UUID, tab: TabData, referrer: TabData?, incognito: Bool = false) {
+        guard !incognito else { return }
         let key = Key(download: id, window: window)
         if sources[key] == nil, requests[key] == nil {
             sources[key] = Source(tab: tabID, snapshot: TidyDownloads.Source(tab: tab, referrer: referrer))

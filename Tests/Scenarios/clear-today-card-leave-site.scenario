@@ -1,6 +1,7 @@
 # Clear on a Spaces card (#1612) takes that space's last Today tab on its second press, the tab the space shows. A page
 # with unsaved work there asks "Leave site?" first, as the tab's close button and the front space's Clear do, though
 # another space is in front: Clear on the card skipped the question and the page's beforeunload.
+requires real-mac Chromium closes a page that takes over a second to answer beforeunload, and GitHub's takes 1.3 s
 budget rss=1000 stalls50=40
 pace 0.5
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
@@ -16,7 +17,9 @@ cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mouseReleased","x":300,
 wait 0.5
 cra://action/space2
 cra://open?url=${PAGE}?n=other
-wait 1
+expect-log GET /page\.html\?n=other
+# Chromium closes a page that hasn't answered beforeunload within a second: a slow Mac is done with the other page first.
+wait 4
 cra://debug?clearTodayIn=Dark
 expect-log clear today in Dark: pressed
 wait 1.5

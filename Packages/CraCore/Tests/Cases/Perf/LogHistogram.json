@@ -1,0 +1,86 @@
+{"format": 1, "source": "Perf/LogHistogram.swift", "functions": [
+{"id": "LogHistogram read and written", "takes": [["json", "LogHistogram"]], "gives": "LogHistogram", "cases": [
+  {"name": "edge 1", "in": {"json":{"buckets":[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":110,"totalMs":110}}, "out": {"buckets":[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":110,"totalMs":110}},
+  {"name": "edge 2", "in": {"json":{"buckets":[0],"count":199,"maxMs":256,"totalMs":-1000000000000}}, "out": {"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":199,"maxMs":256,"totalMs":-1000000000000}},
+  {"name": "edge 3", "in": {"json":{"buckets":[2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":5,"maxMs":3,"totalMs":3.6}}, "out": {"buckets":[2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":5,"maxMs":3,"totalMs":3.6}},
+  {"name": "edge 4", "in": {"json":{"buckets":[1,0,0,0,0,0,0,0,0,10001,0,0,0,0,0,0,0],"count":1,"maxMs":0.2,"totalMs":0.2}}, "out": {"buckets":[1,0,0,0,0,0,0,0,0,10001,0,0,0,0,0,0,0],"count":1,"maxMs":0.2,"totalMs":0.2}},
+  {"name": "edge 5", "in": {"json":{"buckets":[8,5,8],"count":6,"maxMs":1,"totalMs":6}}, "out": {"buckets":[8,5,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":6,"maxMs":1,"totalMs":6}},
+  {"name": "edge 6", "in": {"json":{"buckets":[9,9],"count":4,"maxMs":64,"totalMs":255}}, "out": {"buckets":[9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":4,"maxMs":64,"totalMs":255}},
+  {"name": "edge 7", "in": {"json":{"buckets":[],"count":1,"maxMs":-0.999999,"totalMs":10}}, "out": {"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":-0.999999,"totalMs":10}},
+  {"name": "edge 8", "in": {"json":{"buckets":[],"count":1,"maxMs":-0.999999,"totalMs":1.01}}, "out": {"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":-0.999999,"totalMs":1.01}},
+  {"name": "edge 9", "in": {"json":{"buckets":[1,1800,64,17],"count":-17,"maxMs":17,"totalMs":1.01}}, "out": {"buckets":[1,1800,64,17,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":-17,"maxMs":17,"totalMs":1.01}},
+  {"name": "edge 10", "in": {"json":{"buckets":[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":6,"totalMs":6}}, "out": {"buckets":[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":6,"totalMs":6}}
+]},
+{"id": "LogHistogram.add(_:)", "takes": [["self", "LogHistogram"], ["other", "LogHistogram"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"other":{"buckets":[2,0,1,0,1,0,0,0,0,1,0,1,0,0,0,0,0],"count":6,"maxMs":1200,"totalMs":1515.6},"self":{"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":0,"maxMs":0,"totalMs":0}}, "out": {"self":{"changed":{"buckets":[2,0,1,0,1,0,0,0,0,1,0,1,0,0,0,0,0],"count":6,"maxMs":1200,"totalMs":1515.6}}}},
+  {"name": "edge 1", "in": {"other":{"buckets":[0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0],"count":8,"maxMs":40,"totalMs":46},"self":{"buckets":[],"count":2147483648,"maxMs":10.01,"totalMs":1.01}}, "out": {"self":{"changed":{"buckets":[0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0],"count":2147483656,"maxMs":40,"totalMs":47.01}}}},
+  {"name": "edge 2", "in": {"other":{"buckets":[0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":60,"totalMs":3.01},"self":{"buckets":[9999,9999],"count":3600,"maxMs":2.01,"totalMs":1499.99}}, "out": {"self":{"changed":{"buckets":[9999,9999,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],"count":3601,"maxMs":60,"totalMs":1503}}}},
+  {"name": "edge 3", "in": {"other":{"buckets":[1],"count":2,"maxMs":120,"totalMs":180},"self":{"buckets":[0,300,200],"count":1,"maxMs":4.5,"totalMs":0}}, "out": {"self":{"changed":{"buckets":[1,300,200,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":3,"maxMs":120,"totalMs":180}}}},
+  {"name": "edge 4", "in": {"other":{"buckets":[0],"count":2,"maxMs":0.4,"totalMs":0.6000000000000001},"self":{"buckets":[128],"count":0,"maxMs":-30,"totalMs":720}}, "out": {"self":{"changed":{"count":2,"maxMs":0.4,"totalMs":720.6}}}},
+  {"name": "edge 5", "in": {"other":{"buckets":[90,5000,250,3,1500,200],"count":0,"maxMs":2,"totalMs":1},"self":{"buckets":[0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0],"count":3,"maxMs":90.01,"totalMs":420}}, "out": {"self":{"changed":{"buckets":[90,5000,250,3,1500,200,1,1,1,0,0,0,0,0,0,0,0],"totalMs":421}}}},
+  {"name": "edge 6", "in": {"other":{"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":0,"maxMs":3.01,"totalMs":0},"self":{"buckets":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":0.2,"totalMs":0.1}}, "out": {"self":{"changed":{"maxMs":3.01}}}},
+  {"name": "edge 7", "in": {"other":{"buckets":[3000],"count":22,"maxMs":400.01,"totalMs":51},"self":{"buckets":[],"count":101,"maxMs":50,"totalMs":50}}, "out": {"self":{"changed":{"buckets":[3000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":123,"maxMs":400.01,"totalMs":101}}}},
+  {"name": "edge 8", "in": {"other":{"buckets":[9],"count":64,"maxMs":0.5,"totalMs":2.5},"self":{"buckets":[100,55],"count":180,"maxMs":20,"totalMs":300}}, "out": {"self":{"changed":{"buckets":[109,55,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":244,"totalMs":302.5}}}},
+  {"name": "from the tests 2", "in": {"other":{"buckets":[0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0],"count":2,"maxMs":3000,"totalMs":3003},"self":{"buckets":[0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":3,"totalMs":3}}, "out": {"self":{"changed":{"buckets":[0,0,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0],"count":3,"maxMs":3000,"totalMs":3006}}}}
+]},
+{"id": "LogHistogram.bucket(ms:)", "takes": [["ms", "Double"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"ms":3}, "out": 2},
+  {"name": "from the tests 2", "in": {"ms":0.2}, "out": 0},
+  {"name": "from the tests 3", "in": {"ms":6}, "out": 3},
+  {"name": "from the tests 4", "in": {"ms":12}, "out": 4},
+  {"name": "from the tests 5", "in": {"ms":40}, "out": 6},
+  {"name": "from the tests 6", "in": {"ms":110}, "out": 7},
+  {"name": "from the tests 7", "in": {"ms":0}, "out": 0},
+  {"name": "from the tests 8", "in": {"ms":3.9}, "out": 2},
+  {"name": "from the tests 9", "in": {"ms":"Infinity"}, "out": 16}
+]},
+{"id": "LogHistogram.bucketCount", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 17}
+]},
+{"id": "LogHistogram.lowerBound(_:)", "takes": [["bucket", "Int"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"bucket":4}, "out": 8},
+  {"name": "edge 1", "in": {"bucket":-1}, "out": 0},
+  {"name": "from the tests 2", "in": {"bucket":7}, "out": 64},
+  {"name": "from the tests 3", "in": {"bucket":8}, "out": 128},
+  {"name": "from the tests 4", "in": {"bucket":12}, "out": 2048},
+  {"name": "edge 2", "in": {"bucket":1}, "out": 1}
+]},
+{"id": "LogHistogram.meanMs", "takes": [["self", "LogHistogram"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":{"buckets":[0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0],"count":2,"maxMs":40,"totalMs":46}}, "out": 23},
+  {"name": "edge 2", "in": {"self":{"buckets":[250,1,10],"count":10,"maxMs":10,"totalMs":11}}, "out": 1.1},
+  {"name": "edge 3", "in": {"self":{"buckets":[10000],"count":-1,"maxMs":20.01,"totalMs":20}}, "out": -20},
+  {"name": "edge 4", "in": {"self":{"buckets":[0,700],"count":256,"maxMs":0.99,"totalMs":-0.01}}, "out": -3.90625e-05},
+  {"name": "edge 5", "in": {"self":{"buckets":[720,2,99,0],"count":46,"maxMs":32,"totalMs":3000}}, "out": 65.21739130434783},
+  {"name": "edge 6", "in": {"self":{"buckets":[2147483648],"count":2147483648,"maxMs":1.81,"totalMs":1.82}}, "out": 8.475035429000855e-10},
+  {"name": "edge 7", "in": {"self":{"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":0,"totalMs":0}}, "out": 0},
+  {"name": "edge 8", "in": {"self":{"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":0,"maxMs":0,"totalMs":0}}, "out": 0}
+]},
+{"id": "LogHistogram.percentile(_:)", "takes": [["self", "LogHistogram"], ["fraction", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"fraction":0.5,"self":{"buckets":[0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0],"count":2,"maxMs":40,"totalMs":46}}, "out": 8},
+  {"name": "from the tests 2", "in": {"fraction":0.5,"self":{"buckets":[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":110,"totalMs":110}}, "out": 110},
+  {"name": "from the tests 3", "in": {"fraction":0.99,"self":{"buckets":[2,0,1,0,1,0,0,0,0,1,0,1,0,0,0,0,0],"count":6,"maxMs":1200,"totalMs":1515.6}}, "out": 1200},
+  {"name": "edge 1", "in": {"fraction":0.461,"self":{"buckets":[31,180],"count":0,"maxMs":3,"totalMs":21.638}}, "out": 0},
+  {"name": "edge 2", "in": {"fraction":-0.05,"self":{"buckets":[1],"count":2,"maxMs":1,"totalMs":1}}, "out": 1},
+  {"name": "edge 3", "in": {"fraction":31,"self":{"buckets":[63,1503,0,90],"count":1,"maxMs":110,"totalMs":110}}, "out": 1},
+  {"name": "edge 4", "in": {"fraction":64,"self":{"buckets":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":0.2,"totalMs":0.2}}, "out": 0.2},
+  {"name": "edge 5", "in": {"fraction":1.25,"self":{"buckets":[],"count":3,"maxMs":3,"totalMs":3.6}}, "out": 3},
+  {"name": "edge 6", "in": {"fraction":1,"self":{"buckets":[],"count":3000,"maxMs":-2.5,"totalMs":0.279}}, "out": -2.5},
+  {"name": "edge 7", "in": {"fraction":1,"self":{"buckets":[8,16,3601],"count":32,"maxMs":19,"totalMs":1.5}}, "out": 4},
+  {"name": "edge 8", "in": {"fraction":-2,"self":{"buckets":[0,10000,-1,5000,700,-1],"count":2,"maxMs":1,"totalMs":1}}, "out": 1},
+  {"name": "from the tests 4", "in": {"fraction":0.5,"self":{"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":0,"maxMs":0,"totalMs":0}}, "out": 0}
+]},
+{"id": "LogHistogram.record(_:)", "takes": [["self", "LogHistogram"], ["ms", "Double"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"ms":6,"self":{"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":0,"maxMs":0,"totalMs":0}}, "out": {"self":{"changed":{"buckets":[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":6,"totalMs":6}}}},
+  {"name": "from the tests 2", "in": {"ms":0.2,"self":{"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":0,"maxMs":0,"totalMs":0}}, "out": {"self":{"changed":{"buckets":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":0.2,"totalMs":0.2}}}},
+  {"name": "from the tests 3", "in": {"ms":0.4,"self":{"buckets":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":0.2,"totalMs":0.2}}, "out": {"self":{"changed":{"buckets":[2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":2,"maxMs":0.4,"totalMs":0.6000000000000001}}}},
+  {"name": "from the tests 4", "in": {"ms":12,"self":{"buckets":[2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":3,"maxMs":3,"totalMs":3.6}}, "out": {"self":{"changed":{"buckets":[2,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0],"count":4,"maxMs":12,"totalMs":15.6}}}},
+  {"name": "edge 1", "in": {"ms":257,"self":{"buckets":[],"count":500,"maxMs":500,"totalMs":257}}, "out": {"self":{"changed":{"buckets":[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],"count":501,"totalMs":514}}}},
+  {"name": "edge 2", "in": {"ms":64,"self":{"buckets":[12,101],"count":50,"maxMs":99,"totalMs":-1}}, "out": {"self":{"changed":{"buckets":[12,101,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],"count":51,"totalMs":63}}}},
+  {"name": "edge 3", "in": {"ms":1,"self":{"buckets":[100,100,100],"count":15,"maxMs":90,"totalMs":100.01}}, "out": {"self":{"changed":{"buckets":[100,101,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":16,"totalMs":101.01}}}},
+  {"name": "edge 4", "in": {"ms":44.99,"self":{"buckets":[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":110,"totalMs":110}}, "out": {"self":{"changed":{"buckets":[0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0],"count":2,"totalMs":154.99}}}},
+  {"name": "edge 5", "in": {"ms":-1.234,"self":{"buckets":[2,0,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0],"count":5,"maxMs":300,"totalMs":-0.234}}, "out": {"self":{"changed":{"buckets":[3,0,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0],"count":6}}}},
+  {"name": "edge 6", "in": {"ms":94.36,"self":{"buckets":[0],"count":0,"maxMs":40,"totalMs":-256}}, "out": {"self":{"changed":{"buckets":[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],"count":1,"maxMs":94.36,"totalMs":-161.64}}}},
+  {"name": "from the tests 5", "in": {"ms":"NaN","self":{"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],"count":1,"maxMs":0,"totalMs":0}}, "out": {"self":{"changed":{"buckets":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],"count":2}}}},
+  {"name": "from the tests 6", "in": {"ms":"Infinity","self":{"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"count":0,"maxMs":0,"totalMs":0}}, "out": {"self":{"changed":{"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],"count":1}}}}
+]}
+]}

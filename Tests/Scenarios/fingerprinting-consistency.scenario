@@ -1,0 +1,17 @@
+# promise: #3227
+# With Fingerprinting protection on, what a page reads back doesn't contradict itself (#3227): a pixel reads the same alone
+# as in the whole canvas, pixels written back and read again stay put, one colour is still at most 3 levels off, and a
+# shared worker sees the page's 8 cores. Cloudflare's check looped in Cra with it on. cra_noise.h has the arithmetic
+# (Tests/test_fingerprinting_noise.py); off, everything is exact.
+budget rss=900 stalls50=40
+port 48738
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+cra://open?url=${PAGE}/../fingerprint.html
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"fingerprintConsistency().then(r=>'off '+r)","awaitPromise":true}
+expect-log Cra cdp Runtime.evaluate .*"value":"off con:apart=0/64 solid=0/0 trip=0/0 cores=([0-9]+) shared=\1"
+cra://debug?fingerprinting=on
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"fingerprintConsistency().then(r=>'on '+r)","awaitPromise":true}
+expect-log Cra cdp Runtime.evaluate .*"value":"on con:apart=0/64 solid=[0-9]+/[0-3] trip=0/0 cores=8 shared=8"

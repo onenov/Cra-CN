@@ -263,6 +263,27 @@ struct PerfInsightTests {
         #expect(PerfSystemSample.pressure(level: nil) == .unknown)
     }
 
+    /// Watching a video without touching the Mac counts as idle, so the line says how long something played, and what Cra
+    /// used the rest of the time.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3157"))
+    func theIdleLineTellsAPlayingVideoFromAQuietCra() {
+        var s = PerfState(), silent = PerfState(), playing = PerfState()
+        for (sound, cpu) in [(true, 50.0), (true, 46), (false, 2), (false, 4)] {
+            s.userIdle = true
+            s.soundPlaying = sound
+            for _ in 0..<12 { s.idleSample(cpuPct: cpu) }
+        }
+        #expect(s.idle.samples == 48 && s.idle.soundSamples == 24 && s.idle.soundCpuPct == 48)
+        #expect(PerfSummary.idleLine(s.idle) == "Idle: 25.5 % CPU over 4 min, sound playing for 2 min of it; 3.0 % without")
+        silent.userIdle = true
+        for _ in 0..<12 { silent.idleSample(cpuPct: 2) }
+        #expect(PerfSummary.idleLine(silent.idle) == "Idle: 2.0 % CPU over 1 min")
+        playing.userIdle = true
+        playing.soundPlaying = true
+        for _ in 0..<12 { playing.idleSample(cpuPct: 40) }
+        #expect(PerfSummary.idleLine(playing.idle) == "Idle: 40.0 % CPU over 1 min, sound playing all the time")
+    }
+
     @Test func theSummaryNeverNamesASite() {
         var r = PerfStateTests.sampleReport()
         r.session.previous = PerfPreviousSession(id: "x", launch: 1, startedAt: PerfStateTests.start, craVersion: "0.1.26",

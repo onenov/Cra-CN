@@ -222,14 +222,35 @@ final class BoostEditorController {
         if lift != 0, let panel { panel.setFrameOrigin(NSPoint(x: panel.frame.minX, y: panel.frame.minY + lift)) }
         if dark { NSApp.appearance = NSAppearance(named: .darkAqua) }
         if model?.showingCode == true { model?.setCode(false) }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.model?.showingColors = on }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) { [weak self] in
+        // The popover closes when the editor loses the keyboard, as macOS does with every one of its kind. A scenario run
+        // beside this one takes it: then macOS says so with an event that belongs to no window here, and none here has the
+        // keyboard. Only after that is the popover opened again; one that closes for any other reason stays closed, and is told.
+        var keyboardTaken = false
+        let watch = NotificationCenter.default.addObserver(forName: NSWindow.didResignKeyNotification, object: panel, queue: nil) { _ in
+            MainActor.assumeIsolated { if NSApp.keyWindow == nil, NSApp.currentEvent?.windowNumber == 0 { keyboardTaken = true } }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            keyboardTaken = false
+            self?.model?.showingColors = on
+        }
+        func note(tries: Int) {
             let pop = NSApp.windows.first { String(describing: type(of: $0)).contains("Popover") && $0.isVisible }
+            if on, pop == nil, tries > 0 {
+                if keyboardTaken, model?.showingColors == false {
+                    CraLog.note("boost advanced: another app took the keyboard, opened again")
+                    keyboardTaken = false
+                    model?.showingColors = true
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { note(tries: tries - 1) }
+                return
+            }
+            NotificationCenter.default.removeObserver(watch)
             let look = pop?.contentView?.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua])?.rawValue ?? "none"
-            let below = pop.map { p in self?.panel.map { p.frame.maxY < $0.frame.maxY - 200 } ?? false } ?? false
-            CraLog.note("boost advanced: \(look) below=\(below)")
+            let below = pop.map { p in panel.map { p.frame.maxY < $0.frame.maxY - 200 } ?? false } ?? false
+            CraLog.note("boost advanced: \(look) below=\(below) asked=\(model?.showingColors ?? false)")
             if dark { NSApp.appearance = before }
         }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) { note(tries: 40) }
     }
 
     /// cra://debug?boostHeader=<name>: the boost renamed to <name>, then where the header's Done and Undo
@@ -861,7 +882,7 @@ private struct ColorWheel: View {
     @State private var hovered: BoostWheel.Handle?
     @State private var inside = false
     @State private var lastHandles: BoostWheel.Handles?
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ReducedMotion private var reduceMotion
 
     private func color(_ c: BoostWheel.HSB) -> Color { Color(hue: c.hue, saturation: c.saturation, brightness: c.brightness) }
 
@@ -899,8 +920,8 @@ private struct ColorWheel: View {
             .compositingGroup()
             .shadow(color: .black.opacity(0.10), radius: 3, y: 1)
             .scaleEffect(scale(id))
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: hovered == id)
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.10), value: dragging == id)
+            .motion(reduceMotion ? nil : .easeOut(duration: 0.12), value: hovered == id)
+            .motion(reduceMotion ? nil : .easeOut(duration: 0.10), value: dragging == id)
             .onHover { if $0 { hovered = id } else if hovered == id { hovered = nil } }
     }
 

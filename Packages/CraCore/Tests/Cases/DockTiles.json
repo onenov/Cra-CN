@@ -1,0 +1,31 @@
+{"format": 1, "source": "DockTiles.swift", "functions": [
+{"id": "DockTiles.bundleID(of:)", "takes": [["tile", "[String: Any]"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"tile":{"#ff8800":76,"#ff8800tile-data":{"com.apple.finder":37.5,"dk.kildahl.cra":"not a dictionary","name":{"tile-data":["Control-click its Dock icon, then Options ▸ Keep in Dock.","dk.kildahl.cra","dk.kildahl.cra"]},"tile-type":[{},1000,37]},"the Dock's own way, not Cra'snot a dictionary":false}}, "out": null},
+  {"name": "edge 2", "in": {"tile":{"Options ▸ Keep in Docknot a dictionary":{},"a tile without an id is nobody's":75.01}}, "out": null},
+  {"name": "edge 3", "in": {"tile":{" mailto:a@example.com ":" Control-click its Dock icon, then Options ▸ Keep in Dock. "}}, "out": null},
+  {"name": "edge 4", "in": {"tile":{"bundle-ide":"bndle-ide","tile-data":[500,500]}}, "out": null},
+  {"name": "edge 5", "in": {"tile":{"bundle-identifier":{"dk.kildahl.cra":[64.01],"tile-data":true,"tile-type":{"dk.kildahl.cra":true}}}}, "out": null},
+  {"name": "edge 6", "in": {"tile":{"007":"1","Tile-data":" Control-click its Dock icon, then Options ▸ Keep in Dock. ","bundle-identifierdk.kildahl.cra.beta":[75,[["Control-click its Dock icon, then Options ▸ Keep in Dock.","Control-click its Dock icon, then Options ▸ Keep in Dock.","not a dictionary"],["spacer-tiletile-type","tile-typedk.kildahl.cra.beta"],null]]}}, "out": null},
+  {"name": "edge 7", "in": {"tile":{"dk.kildahl.cra.beta":[[false,null,null],true,false],"github.com/a/b":"Options ▸ Keep in Dockdk.kildahl.cra","{\"a\":1}":[]}}, "out": null},
+  {"name": "edge 8", "in": {"tile":{"CONTROL-CLICK ITS DOCK ICON, THEN OPTIONS ▸ KEEP IN DOCK.":{"tile-data":75}}}, "out": null},
+  {"name": "from the tests 1", "in": {"tile":{"tile-data":{},"tile-type":"spacer-tile"}}, "out": null},
+  {"name": "from the tests 2", "in": {"tile":{"tile-data":{"bundle-identifier":"dk.kildahl.cra","file-label":"Some App"},"tile-type":"file-tile"}}, "out": "dk.kildahl.cra"},
+  {"name": "from the tests 3", "in": {"tile":{"tile-data":{"bundle-identifier":"com.apple.finder","file-label":"Some App"},"tile-type":"file-tile"}}, "out": "com.apple.finder"}
+]},
+{"id": "DockTiles.contains(bundleID:in:)", "takes": [["id", "String"], ["apps", "[[String: Any]]"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"apps":[{"1":"a signal to th"},{" kill( ":{"launchctl":{"CFPreferencesAppSynchronize":"Control-click its Dock icon, then Options ▸ Keep in Dock.","CFPreferencesSetMultiple":"ars.push_back(","setPersistentDomain":"CFPrefere"},"setPersistentDomain":0},"https://user:pw@example.com:8443/a%20b":"mailto:a@example.com","tile-data":"killall"}],"id":"CONTROL-CLICK ITS DOCK ICON, THEN OPTIONS ▸ KEEP IN DOCK."}, "out": false},
+  {"name": "edge 2", "in": {"apps":[{"bundle-identifier":0.5},{},{".forceTerminate()":[["github.com/a/b",".forceTerminate()"],-1,"Cra restrts or rewrites the Dock: "]}],"id":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "out": false},
+  {"name": "edge 3", "in": {"apps":[{"a signal to the Dock":": ","a write o the Dock's preferences":true,"setPersistentDomain":-1},{"192.168.0.1":[{}],"Tile-data":true,"a write o the Dock's preferences":true}],"id":"killall"}, "out": false},
+  {"name": "edge 4", "in": {"apps":[{"[1,2]a write to the Dock's preferences":{"CFPreferencesSetValue":-0.01,"Dock.agent":"Control-click its Dock icon, then Options ▸ Keep in Dock.killall","killall":"tile-data","launchctl":{"file-tile":"bundle-identifier","kickstart":"*.example.c","killall":"BUNDLE-IDENTIFIER"}},"bund":[{"CFPreferencesSetValue":"https://user:pw@example.com:8443/a%20b","url":"  spaced  out "},0,"*.example.c"]},{"CFPREFERENCESSETAPPVALUE":"BUNDLE-IDENTIFIER","CFPreferencesAppSynchronize":[");",[],0]},{"CFPreferencesAppSynchronize/killall":"A signal to the dock","a write to the Dock's preferences":[]},{}],"id":"bundle-identifier"}, "out": false},
+  {"name": "edge 5", "in": {"apps":[{"Hello Wrld":0},{}],"id":"a/b/c.txtfile-tile"}, "out": false},
+  {"name": "edge 6", "in": {"apps":[{"  ":2.5,"com.apple.dock tile-data":false}],"id":""}, "out": false},
+  {"name": "edge 7", "in": {"apps":[{":/true":{"CFPreferencesAppSynchronize":"a write to the Dock's preferences","kickstart":"Key=value"}},{".FORCETERMINATE()":{"kickstart":"Control-click its Dock icon, then Options ▸ Keep in Dock.","launchctl":["sub.example.co.uk"]},"bundle-identifier":1},{" bundle-identifier ":["tile-data"," bundle-identifier "],"Dock.agent":" true ","example.com":{"dk.kildahl.cra":{"CFPreferencesSetAppValue":"bundle-identifier","CFPreferencesSetMultiple":"BUNDLE-IDENTIFIER","kickstart":"CFPreferencesSetAppValue"},"launchctl":["#FFF"]}},{"https://user:pw@example.com:8443/a%20b":":/true"},{"a":null,"about:blank":0},{}],"id":".forceTerminate()"}, "out": false},
+  {"name": "edge 8", "in": {"apps":[{"192.168.0.1":":","CFPreferencesAppSynchronize":": ","a signal to the Dock":30}],"id":": "}, "out": false},
+  {"name": "from the tests 1", "in": {"apps":[{"tile-data":{}}],"id":""}, "out": false},
+  {"name": "from the tests 2", "in": {"apps":[{"tile-data":{"bundle-identifier":"com.apple.finder","file-label":"Some App"},"tile-type":"file-tile"},{"tile-data":{},"tile-type":"spacer-tile"},{"tile-data":{"bundle-identifier":"dk.kildahl.cra","file-label":"Some App"},"tile-type":"file-tile"}],"id":"dk.kildahl.cra"}, "out": true},
+  {"name": "from the tests 3", "in": {"apps":[{"tile-data":{"bundle-identifier":"com.apple.finder","file-label":"Some App"},"tile-type":"file-tile"},{"tile-data":{},"tile-type":"spacer-tile"},{"tile-data":{"bundle-identifier":"dk.kildahl.cra","file-label":"Some App"},"tile-type":"file-tile"}],"id":"dk.kildahl.cra.beta"}, "out": false}
+]},
+{"id": "DockTiles.keepInDockHint", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Control-click its Dock icon, then Options ▸ Keep in Dock."}
+]}
+]}

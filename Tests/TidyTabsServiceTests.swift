@@ -26,6 +26,10 @@ import Foundation
         await requestNamesTodaysGroupsFromMacOS27()
         await newGroupsAreNamedFromTheirOwnTabs()
         await aCancelledRunAsksForNoMoreNames()
+        await theModelReadsTheTitlesTheSidebarShows()
+        await newTabsAreTidiedByThemselves()
+        await anAutomaticTidyWaitsForTheSidebarAndThePage()
+        await anAutomaticTidyThatIsTurnedOffChangesNothing()
         print("Tidy Tabs lifecycle: \(checks) checks passed")
     }
 
@@ -474,7 +478,8 @@ import Foundation
 
     /// Wraps the real manual scheduler and can deliver an already-queued cancelled callback.
     @MainActor private final class Clock: Scheduler {
-        private let manual = ManualScheduler(now: Date(timeIntervalSince1970: 1_700_000_000))
+        private let manual: ManualScheduler
+        init(now: Date = Date(timeIntervalSince1970: 1_700_000_000)) { manual = ManualScheduler(now: now) }
         private var callbacks: [(ScheduledWork, @MainActor () -> Void)] = []
         var now: Date { manual.now }
         var pendingCount: Int { manual.pendingCount }
@@ -534,6 +539,25 @@ import Foundation
         expect(!f.store.tidyingSpaces.contains(f.sid), "the run ends once the names are in")
     }
 
+    /// #2974: every video's title ends in " - YouTube", and the model put seven videos about other things in one group,
+    /// "YouTube". It reads the titles as the sidebar shows them, without the site's name; a name you gave stays whole.
+    // promise: #2974
+    private static func theModelReadsTheTitlesTheSidebarShows() async {
+        let f = Fixture(count: 4)
+        let video = f.store.createTab(url: "https://www.youtube.com/watch?v=a", title: "(3) How to True a Wheel - YouTube", in: f.sid, select: false)
+        let named = f.store.createTab(url: "https://www.youtube.com/watch?v=b", title: "Kyoto in 3 Days - YouTube",
+                                      customTitle: "Japan - YouTube", in: f.sid, select: false)
+        let article = f.store.createTab(url: "https://en.wikipedia.org/wiki/Mars", title: "Mars - Wikipedia", in: f.sid, select: false)
+        let task = f.service.tidy(f.sid, store: f.store)
+        await f.generator.waitFor(1)
+        let titles = Dictionary(uniqueKeysWithValues: f.generator.requests[0].tabs.map { ($0.id, $0.title) })
+        expect(titles[video.id] == "How to True a Wheel" && titles[article.id] == "Mars", "the site's name is left out: \(titles)")
+        expect(titles[named.id] == "Japan - YouTube", "a tab you named keeps its name")
+        f.generator.success(1)
+        await task?.value
+        f.clock.advance(by: TidyTabs.minimumRun)
+    }
+
     /// Turning Tidy Tabs off while the groups are being named ends it: no further question, nothing moves.
     // promise: #2167
     private static func aCancelledRunAsksForNoMoreNames() async {
@@ -548,6 +572,137 @@ import Foundation
         expect(f.names.asked.count == 1 && f.store.tabGroups(in: f.sid).isEmpty
                && f.store.item(f.store.space(f.sid)!.todayContainerID)?.children == before && !f.store.tidyingSpaces.contains(f.sid),
                "a run cancelled while naming asks for no more names and changes nothing")
+    }
+
+    // promise: #3250
+    /// Max ▸ Tidy new tabs automatically: a new tab is sorted with the loose ones there were, without the broom; the tab
+    /// on screen stays; ⌘Z takes it back for good, and Tidy's button is still offered.
+    private static func newTabsAreTidiedByThemselves() async {
+        let f = Automatic()
+        f.clock.advance(by: 60)
+        expect(f.generator.requests.isEmpty && f.clock.pendingCount == 0, "tabs that were there when the switch came on start no run")
+        let before = f.loose
+        let new = f.store.createTab(url: "https://example.org/new", title: "New", in: f.sid, select: false).id
+        f.clock.advance(by: TidyTabs.Automatic.settle - 1)
+        expect(f.generator.requests.isEmpty, "a new tab is left alone until it has settled")
+        f.clock.advance(by: 6)
+        await asked(1, f)
+        expect(f.generator.requests[0].tabIDs == [new] + before && f.store.tidyingSpaces.isEmpty,
+               "the new tab goes first, the loose ones come along, and no broom runs")
+        f.around.shown = [before[1]]
+        f.generator.success(1, proposals: [.init(name: "Trip", tabs: [0, 1, 2]), .init(name: "Alone", tabs: [3])])
+        await settle { !f.store.tabGroups(in: f.sid).isEmpty }
+        let groups = f.store.tabGroups(in: f.sid)
+        expect(groups.map(\.title) == ["Trip"] && Set(groups[0].children) == [new, before[0]] && f.loose == Array(before.dropFirst()),
+               "one group of the two tabs that could move: the one on screen and a lone tab stay where they were")
+        f.around.shown = []
+        f.store.selectTab(new, in: f.sid)
+        f.clock.advance(by: TidyTabs.Automatic.settle)
+        await asked(2, f)
+        f.generator.success(2, proposals: [.init(name: "Trip", tabs: [0])])
+        await settle { f.store.tabGroups(in: f.sid).first?.children.count == 3 }
+        expect(f.store.item(before[1])?.parentID == groups[0].id, "the tab that was on screen joins its group once it is left")
+        expect(f.store.undoTidy() && f.loose.contains(before[1]), "⌘Z takes the last one back")
+        expect(f.store.canTidy(f.sid), "Tidy's button is still offered for the loose tabs")
+        f.store.createTab(url: "https://example.org/later", title: "Later", in: f.sid, select: false)
+        f.clock.advance(by: 11)
+        await asked(3, f)
+        expect(!f.generator.requests[2].tabIDs.contains(before[1]), "a tab taken out of a group is never sorted by itself again")
+        f.generator.resolve(3, with: .failure(CocoaError(.coderInvalidValue)))
+        await Task.yield()
+        expect(f.store.integrityProblems().isEmpty, "automatic runs keep the sidebar whole")
+    }
+
+    // promise: #3250
+    private static func anAutomaticTidyWaitsForTheSidebarAndThePage() async {
+        let f = Automatic()
+        f.around.sidebarInUse = true
+        let before = f.loose
+        let new = f.store.createTab(url: "https://example.org/new", title: "New", in: f.sid, select: false).id
+        f.clock.advance(by: 20)
+        expect(f.generator.requests.isEmpty, "nothing is asked while the sidebar is in use")
+        f.around.sidebarInUse = false
+        f.around.loading = { $0 == new }
+        f.clock.advance(by: 6)
+        expect(f.generator.requests.isEmpty, "nothing is asked while the new page loads")
+        f.around.loading = { _ in false }
+        f.clock.advance(by: 6)
+        await asked(1, f)
+        f.around.sidebarInUse = true
+        f.generator.success(1, proposals: [.init(name: "Trip", tabs: [0, 1])])
+        await settle { f.clock.pendingCount > 0 }
+        f.clock.advance(by: 10)
+        expect(f.loose == [new] + before, "an answer that comes while the sidebar is in use moves nothing")
+        f.around.sidebarInUse = false
+        f.clock.advance(by: AutomaticTidyService.retry)
+        expect(f.store.tabGroups(in: f.sid).first?.children.count == 2, "it is applied once the sidebar is free")
+    }
+
+    // promise: #3250
+    private static func anAutomaticTidyThatIsTurnedOffChangesNothing() async {
+        for kind in ["switch", "tidyTabs", "model"] {
+            let f = Automatic()
+            f.store.createTab(url: "https://example.org/new", title: "New", in: f.sid, select: false)
+            f.clock.advance(by: 11)
+            await asked(1, f)
+            let before = f.loose
+            if kind == "switch" { f.store.settings.autoTidyTabs = false }
+            if kind == "tidyTabs" { f.store.settings.tidyTabs = false }
+            if kind == "model" { f.available.value = false }
+            f.generator.success(1, proposals: [.init(name: "Late", tabs: [0, 1])])
+            for _ in 0..<20 { await Task.yield() }
+            f.clock.advance(by: 30)
+            expect(f.loose == before && f.store.tabGroups(in: f.sid).isEmpty, "an answer after the \(kind) went off changes nothing")
+        }
+        let off = Automatic(on: false)
+        off.store.createTab(url: "https://example.org/new", title: "New", in: off.sid, select: false)
+        off.clock.advance(by: 60)
+        expect(off.generator.requests.isEmpty && off.clock.pendingCount == 0, "with the switch off no run starts and no timer is set")
+        let hidden = Automatic()
+        let sid = hidden.store.addIncognitoWindow(frame: nil).focusedSpaceID!
+        hidden.onScreen = [sid]
+        populate(hidden.store, sid: sid, count: 7)
+        hidden.clock.advance(by: 60)
+        expect(hidden.generator.requests.isEmpty, "an incognito space is left alone")
+    }
+
+    /// The `n`th request came; a run that never asks fails here instead of waiting for ever.
+    private static func asked(_ n: Int, _ f: Automatic) async {
+        await settle { f.generator.requests.count >= n }
+        expect(f.generator.requests.count == n, "the model is asked \(n) times by now, not \(f.generator.requests.count)")
+        await f.generator.waitFor(n)
+    }
+
+    /// Lets the service's task take the answer it was given.
+    private static func settle(_ done: () -> Bool) async {
+        for _ in 0..<200 where !done() { await Task.yield() }
+    }
+
+    /// Six loose tabs, all with a page here, and the automatic service on every change, as AppDelegate wires it.
+    @MainActor private final class Automatic {
+        // The real time: a new tab is stamped with it, and its age counts.
+        let clock = Clock(now: Date()), generator = Generator(), available = Availability()
+        let store: SidebarStore
+        let service: AutomaticTidyService
+        let sid: UUID
+        var around = AutomaticTidyService.Surroundings(loading: { _ in false })
+        var onScreen: [UUID]
+        var loose: [UUID] { store.looseTodayTabs(sid).map(\.id) }
+        init(on: Bool = true) {
+            store = SidebarStore(clock: clock)
+            store.settings.tidyTabs = true
+            store.settings.autoTidyTabs = on
+            sid = store.createSpace(title: "Tidy by itself", emoji: "🧹").id
+            onScreen = [sid]
+            populate(store, sid: sid, count: 6)
+            let generator = self.generator, available = self.available
+            service = AutomaticTidyService(generate: { try await generator.next($0) }, name: { _ in nil }, modelAvailable: { available.value })
+            let changed = { [unowned self] in
+                self.service.sidebarChanged(store: self.store, onScreen: self.onScreen, surroundings: { [unowned self] in self.around })
+            }
+            store.onChange.append(changed)
+            changed()
+        }
     }
 
     /// Deliberately ignores cancellation until a controlled reply is released.

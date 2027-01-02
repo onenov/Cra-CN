@@ -1,0 +1,30 @@
+{"format": 1, "source": "SharedShortcut.swift", "functions": [
+{"id": "SharedShortcut.bypassesMenuBar(chosen:matching:)", "takes": [["chosen", "String"], ["matching", "[String]"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"chosen":"findNext","matching":["findNext"]}, "out": false},
+  {"name": "from the tests 2", "in": {"chosen":"pinTab","matching":["pinTab","newGroupWithTab"]}, "out": false},
+  {"name": "from the tests 3", "in": {"chosen":"recentTab","matching":["findNext","newGroupWithTab","recentTab"]}, "out": true},
+  {"name": "edge 1", "in": {"chosen":"true","matching":[]}, "out": false}
+]},
+{"id": "SharedShortcut.findStepActions", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["findNext","findPrevious"]}
+]},
+{"id": "SharedShortcut.pick(from:own:context:)", "takes": [["matching", "[String]"], ["own", "Set<String>"], ["context", "SharedShortcut.Context"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"context":{"canGroupPickedRows":true,"findOpen":false,"littleWindowInFront":false},"matching":[],"own":[]}, "out": null},
+  {"name": "from the tests 2", "in": {"context":{"canGroupPickedRows":true,"findOpen":false,"littleWindowInFront":false},"matching":["findNext"],"own":[]}, "out": "findNext"},
+  {"name": "from the tests 3", "in": {"context":{"canGroupPickedRows":true,"findOpen":false,"littleWindowInFront":false},"matching":["pinTab","newGroupWithTab"],"own":[]}, "out": "pinTab"},
+  {"name": "from the tests 4", "in": {"context":{"canGroupPickedRows":false,"findOpen":false,"littleWindowInFront":false},"matching":["addRightSplit","recentTab"],"own":["recentTab"]}, "out": "recentTab"},
+  {"name": "from the tests 5", "in": {"context":{"canGroupPickedRows":false,"findOpen":false,"littleWindowInFront":false},"matching":["findNext","newGroupWithTab","recentTab"],"own":["newGroupWithTab","recentTab"]}, "out": "recentTab"},
+  {"name": "from the tests 6", "in": {"context":{"canGroupPickedRows":true,"findOpen":false,"littleWindowInFront":false},"matching":["findNext","newGroupWithTab"],"own":[]}, "out": "newGroupWithTab"},
+  {"name": "from the tests 7", "in": {"context":{"canGroupPickedRows":false,"findOpen":false,"littleWindowInFront":false},"matching":["addRightSplit","recentTab"],"own":["addRightSplit"]}, "out": "addRightSplit"},
+  {"name": "edge 1", "in": {"context":{"canGroupPickedRows":true,"findOpen":true,"littleWindowInFront":true},"matching":["Newgroupwithtab","Findprevious","recentTab.newGroupWithTab"," Newgroupwithtab ","findNext","newGroupWithT"],"own":["findNext","RECENTTAB"," findPrevious ","newGroupWithTab"]}, "out": "findNext"},
+  {"name": "edge 2", "in": {"context":{"canGroupPickedRows":true,"findOpen":false,"littleWindowInFront":true},"matching":["newGroupWithTab","newGroupWithTab","newGroupWithTab"],"own":["newGroupWithTab"]}, "out": "newGroupWithTab"},
+  {"name": "from the tests 8", "in": {"context":{"canGroupPickedRows":true,"findOpen":true,"littleWindowInFront":false},"matching":["newGroupWithTab"],"own":[]}, "out": "newGroupWithTab"},
+  {"name": "from the tests 9", "in": {"context":{"canGroupPickedRows":true,"findOpen":false,"littleWindowInFront":true},"matching":["findNext","newGroupWithTab"],"own":[]}, "out": "findNext"},
+  {"name": "from the tests 10", "in": {"context":{"canGroupPickedRows":false,"findOpen":false,"littleWindowInFront":false},"matching":["addRightSplit","recentTab"],"own":[]}, "out": "addRightSplit"},
+  {"name": "from the tests 11", "in": {"context":{"canGroupPickedRows":true,"findOpen":false,"littleWindowInFront":false},"matching":["closeTab","newGroupWithTab"],"own":[]}, "out": "closeTab"},
+  {"name": "from the tests 12", "in": {"context":{"canGroupPickedRows":true,"findOpen":true,"littleWindowInFront":false},"matching":["findPrevious","newGroupWithTab"],"own":[]}, "out": "findPrevious"},
+  {"name": "from the tests 13", "in": {"context":{"canGroupPickedRows":true,"findOpen":false,"littleWindowInFront":false},"matching":["findNext","newGroupWithTab"],"own":["newGroupWithTab"]}, "out": "newGroupWithTab"},
+  {"name": "from the tests 14", "in": {"context":{"canGroupPickedRows":false,"findOpen":false,"littleWindowInFront":false},"matching":["closeTab","newGroupWithTab"],"own":["newGroupWithTab"]}, "out": "closeTab"},
+  {"name": "from the tests 15", "in": {"context":{"canGroupPickedRows":false,"findOpen":false,"littleWindowInFront":false},"matching":["findNext","newGroupWithTab"],"own":["newGroupWithTab"]}, "out": "findNext"}
+]}
+]}

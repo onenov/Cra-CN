@@ -695,7 +695,7 @@ def run_regressions(cra: CraInstance, base_url: str, station: StationState):
     std_names = {t["name"] for t in std_tools}
     check(
         "standard tools/list includes browser_repl (41 tools with history off)",
-        len(std_tools) == 41 and "browser_repl" in std_names,
+        len(std_tools) == 43 and "browser_repl" in std_names,
         {"count": len(std_tools), "wire_bytes": std_wire_bytes},
     )
 

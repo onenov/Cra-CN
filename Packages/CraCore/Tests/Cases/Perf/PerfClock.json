@@ -1,0 +1,10 @@
+{"format": 1, "source": "Perf/PerfClock.swift", "functions": [
+{"id": "PerfClock.elapsed(from:to:)", "takes": [["start", "UInt64"], ["end", "UInt64"]], "gives": "UInt64", "cases": [
+  {"name": "from the tests 1", "in": {"end":2000,"start":2001}, "out": 0},
+  {"name": "from the tests 2", "in": {"end":5000,"start":5000}, "out": 0},
+  {"name": "from the tests 3", "in": {"end":7500,"start":5000}, "out": 2500},
+  {"name": "edge 1", "in": {"end":7500,"start":16}, "out": 7484},
+  {"name": "edge 2", "in": {"end":5000,"start":102}, "out": 4898},
+  {"name": "edge 3", "in": {"end":7499,"start":0}, "out": 7499}
+]}
+]}

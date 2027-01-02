@@ -1,0 +1,18 @@
+{"format": 1, "source": "SerializedURL.swift", "functions": [
+{"id": "SerializedURL.parse(_:relativeTo:)", "takes": [["address", "String"], ["base", "URL?"]], "gives": "URL?", "cases": [
+  {"name": "from the tests 1", "in": {"address":"","base":null}, "out": null},
+  {"name": "from the tests 2", "in": {"address":"CAESAQ","base":null}, "out": "CAESAQ"},
+  {"name": "from the tests 3", "in": {"address":"not a url","base":null}, "out": "not%20a%20url"},
+  {"name": "edge 1", "in": {"address":"👩‍👩‍👧","base":"spotify:track:abc123"}, "out": "spotify:%F0%9F%91%A9%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7"},
+  {"name": "from the tests 4", "in": {"address":"invalid","base":null}, "out": "invalid"},
+  {"name": "from the tests 5", "in": {"address":"https://","base":null}, "out": "https://"},
+  {"name": "from the tests 6", "in": {"address":"/relative","base":null}, "out": "/relative"},
+  {"name": "from the tests 7", "in": {"address":"just text","base":null}, "out": "just%20text"},
+  {"name": "from the tests 8", "in": {"address":"about:blank","base":null}, "out": "about:blank"},
+  {"name": "from the tests 9", "in": {"address":"cra://newtab","base":null}, "out": "cra://newtab"},
+  {"name": "from the tests 10", "in": {"address":"http://[::1]/","base":null}, "out": "http://[::1]/"},
+  {"name": "from the tests 11", "in": {"address":"http://0x7f.1/","base":null}, "out": "http://0x7f.1/"},
+  {"name": "from the tests 12", "in": {"address":"http://router/","base":null}, "out": "http://router/"},
+  {"name": "from the tests 13", "in": {"address":"http://10.0.0.1/","base":null}, "out": "http://10.0.0.1/"}
+]}
+]}

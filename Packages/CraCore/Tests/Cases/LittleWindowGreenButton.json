@@ -1,0 +1,12 @@
+{"format": 1, "source": "LittleWindowGreenButton.swift", "functions": [
+{"id": "LittleWindowGreenButton.movesPage(hasPage:isPeek:browserWindowInFullScreen:)", "takes": [["hasPage", "Bool"], ["isPeek", "Bool"], ["browserWindowInFullScreen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"browserWindowInFullScreen":false,"hasPage":false,"isPeek":false}, "out": false},
+  {"name": "edge 2", "in": {"browserWindowInFullScreen":false,"hasPage":true,"isPeek":false}, "out": false},
+  {"name": "edge 3", "in": {"browserWindowInFullScreen":true,"hasPage":false,"isPeek":false}, "out": false},
+  {"name": "edge 4", "in": {"browserWindowInFullScreen":false,"hasPage":false,"isPeek":true}, "out": false},
+  {"name": "edge 5", "in": {"browserWindowInFullScreen":true,"hasPage":false,"isPeek":true}, "out": false},
+  {"name": "edge 6", "in": {"browserWindowInFullScreen":true,"hasPage":true,"isPeek":false}, "out": true},
+  {"name": "edge 7", "in": {"browserWindowInFullScreen":false,"hasPage":true,"isPeek":true}, "out": false},
+  {"name": "edge 8", "in": {"browserWindowInFullScreen":true,"hasPage":true,"isPeek":true}, "out": false}
+]}
+]}

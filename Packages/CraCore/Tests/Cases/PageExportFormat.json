@@ -1,0 +1,23 @@
+{"format": 1, "source": "PageExportFormat.swift", "functions": [
+{"id": "PageExportFormat.request", "takes": [["self", "PageExportFormat"]], "gives": "(method: String, params: String)", "cases": [
+  {"name": "edge 1", "in": {"self":"singleFile"}, "out": {"method":"Page.captureSnapshot","params":"{\"format\":\"mhtml\"}"}},
+  {"name": "edge 2", "in": {"self":"htmlOnly"}, "out": {"method":"Runtime.evaluate","params":"{\"expression\":\"'<!DOCTYPE html>\\\\n'+document.documentElement.outerHTML\",\"returnByValue\":true}"}}
+]},
+{"id": "SavePageAs.action(contentType:)", "takes": [["contentType", "String?"]], "gives": "SavePageAs.Action", "cases": [
+  {"name": "edge 1", "in": {"contentType":"Runtime.evalate"}, "out": "chooseFormat"},
+  {"name": "edge 2", "in": {"contentType":"application/pdf"}, "out": "downloadDocument"},
+  {"name": "edge 3", "in": {"contentType":null}, "out": "chooseFormat"}
+]},
+{"id": "SavePageAs.contentType(fromProbeReply:)", "takes": [["reply", "String?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"reply":"github.com/a/b"}, "out": null},
+  {"name": "edge 2", "in": {"reply":null}, "out": null},
+  {"name": "from the tests 1", "in": {"reply":"{\"exceptionDetails\":{}}"}, "out": null},
+  {"name": "from the tests 2", "in": {"reply":"{\"result\":{\"type\":\"string\",\"value\":\"application/pdf\"}}"}, "out": "application/pdf"}
+]},
+{"id": "SavePageAs.download", "takes": [], "gives": "(method: String, params: String)", "cases": [
+  {"name": "value", "out": {"method":"Runtime.evaluate","params":"{\"expression\":\"(()=>{const a=document.createElement('a');a.href=location.href;a.download='';document.documentElement.appendChild(a);a.click();a.remove();return 'downloading'})()\",\"returnByValue\":true,\"userGesture\":true}"}}
+]},
+{"id": "SavePageAs.probe", "takes": [], "gives": "(method: String, params: String)", "cases": [
+  {"name": "value", "out": {"method":"Runtime.evaluate","params":"{\"expression\":\"document.contentType\",\"returnByValue\":true}"}}
+]}
+]}

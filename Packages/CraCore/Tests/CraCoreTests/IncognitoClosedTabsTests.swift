@@ -61,4 +61,22 @@ struct IncognitoClosedTabsTests {
         #expect(tabs.reopen(in: space)?.item.tab?.url == "https://alone.example")
         #expect(tabs.remainingClearBatch(batch, in: UUID()).isEmpty, "an unknown window")
     }
+
+    /// A new tab that only downloaded a file closes by itself (DownloadTab): ⇧⌘T in its incognito window brings back the
+    /// tab closed before it, not the download.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3135"))
+    func aForgottenTabDoesNotComeBack() {
+        let space = UUID(), other = UUID()
+        let page = closed("https://page.example", in: space), file = closed("https://files.example/a.zip", in: space)
+        let alone = closed("https://files.example/b.zip", in: other)
+        var tabs = IncognitoClosedTabs()
+        tabs.closed(page)
+        tabs.closed(file)
+        tabs.closed(alone)
+        tabs.forget(tab: file.id)
+        #expect(tabs.count(in: space) == 1)
+        #expect(tabs.reopen(in: space)?.id == page.id)
+        tabs.forget(tab: alone.id)
+        #expect(tabs.isEmpty)
+    }
 }

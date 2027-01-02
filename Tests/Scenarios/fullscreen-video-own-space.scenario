@@ -12,6 +12,7 @@
 # promise: #1538
 # promise: #1518
 # promise: #1651
+requires real-mac macOS doesn't slide the title bar down for the pointer on GitHub's virtual display
 requires screen
 # Cra has to come to the front to have a key window; a page only takes focus in a key window.
 env CRA_TEST_BACKGROUND=0

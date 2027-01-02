@@ -1,0 +1,7 @@
+{"format": 1, "source": "SeparatedPinnedPage.swift", "functions": [
+{"id": "SeparatedPinnedPage.decide(pinnedPage:)", "takes": [["pinnedPage", "(live: Bool, askingBeforeClose: Bool)?"]], "gives": "SeparatedPinnedPage", "cases": [
+  {"name": "edge 1", "in": {"pinnedPage":{"askingBeforeClose":false,"live":true}}, "out": "handOver"},
+  {"name": "edge 2", "in": {"pinnedPage":null}, "out": "loadFresh"},
+  {"name": "from the tests 1", "in": {"pinnedPage":{"askingBeforeClose":true,"live":true}}, "out": "loadFresh"}
+]}
+]}

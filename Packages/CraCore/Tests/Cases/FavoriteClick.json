@@ -1,0 +1,17 @@
+{"format": 1, "source": "FavoriteClick.swift", "functions": [
+{"id": "FavoriteClick.action(clickCount:navigatedAway:modifiers:canSplit:)", "takes": [["clickCount", "Int"], ["navigatedAway", "Bool"], ["modifiers", "UInt"], ["canSplit", "Bool"]], "gives": "FavoriteClick", "cases": [
+  {"name": "from the tests 1", "in": {"canSplit":false,"clickCount":2,"modifiers":0,"navigatedAway":true}, "out": "backToPinnedPage"},
+  {"name": "edge 1", "in": {"canSplit":false,"clickCount":0,"modifiers":0,"navigatedAway":false}, "out": "select"},
+  {"name": "from the tests 2", "in": {"canSplit":false,"clickCount":2,"modifiers":0,"navigatedAway":false}, "out": "select"},
+  {"name": "from the tests 3", "in": {"canSplit":true,"clickCount":2,"modifiers":524288,"navigatedAway":true}, "out": "ignore"},
+  {"name": "from the tests 4", "in": {"canSplit":true,"clickCount":1,"modifiers":524288,"navigatedAway":false}, "out": "openInSplit"},
+  {"name": "from the tests 5", "in": {"canSplit":false,"clickCount":1,"modifiers":1048576,"navigatedAway":true}, "out": "separateFromFavorite"}
+]},
+{"id": "FavoriteClick.closesPeeks", "takes": [["self", "FavoriteClick"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"select"}, "out": false},
+  {"name": "edge 2", "in": {"self":"ignore"}, "out": false},
+  {"name": "edge 3", "in": {"self":"openInSplit"}, "out": false},
+  {"name": "edge 4", "in": {"self":"backToPinnedPage"}, "out": true},
+  {"name": "edge 5", "in": {"self":"separateFromFavorite"}, "out": false}
+]}
+]}

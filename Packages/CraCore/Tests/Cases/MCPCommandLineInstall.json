@@ -1,0 +1,102 @@
+{"format": 1, "source": "MCPCommandLineInstall.swift", "functions": [
+{"id": "MCPCommandLineInstall.binFolder", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": ".local/bin"}
+]},
+{"id": "MCPCommandLineInstall.combined(_:)", "takes": [["states", "[MCPEntryState]"]], "gives": "MCPEntryState", "cases": [
+  {"name": "edge 1", "in": {"states":["absent"]}, "out": "absent"},
+  {"name": "edge 2", "in": {"states":["current","outdated"]}, "out": "outdated"},
+  {"name": "edge 3", "in": {"states":["unreadable","unreadable","unreadable"]}, "out": "unreadable"},
+  {"name": "edge 4", "in": {"states":["absent","absent","outdated"]}, "out": "outdated"},
+  {"name": "edge 5", "in": {"states":["unreadable"]}, "out": "unreadable"},
+  {"name": "edge 6", "in": {"states":[]}, "out": "current"},
+  {"name": "edge 7", "in": {"states":["absent","outdated"]}, "out": "outdated"},
+  {"name": "edge 8", "in": {"states":["current","current"]}, "out": "current"},
+  {"name": "edge 9", "in": {"states":["current","current","outdated"]}, "out": "outdated"}
+]},
+{"id": "MCPCommandLineInstall.commandName(bundleIdentifier:)", "takes": [["bundleIdentifier", "String?"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"bundleIdentifier":"Claude Code"}, "out": "cra"},
+  {"name": "edge 2", "in": {"bundleIdentifier":null}, "out": "cra"},
+  {"name": "edge 3", "in": {"bundleIdentifier":"dk.kildahl.cra.dev"}, "out": "cra-dev"}
+]},
+{"id": "MCPCommandLineInstall.hasScriptMarker(_:)", "takes": [["text", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"text":"<b class=\"x\">&amp;</b>  --cli \"$@\""}, "out": false},
+  {"name": "edge 2", "in": {"text":"# Written by Cra (Settings ▸ Agents ▸ Command line). Cra rewrites this file.https://www.example.com/path/page.html?q=1&b=two#part"}, "out": true},
+  {"name": "from the tests 1", "in": {"text":"#!/bin/sh\n# Written by Cra (Settings ▸ AI ▸ Agents ▸ Command line). Cra rewrites this file.\nexec '/Volumes/Cra/Cra.app/Contents/MacOS/Cra' --cli \"$@\"\n"}, "out": true}
+]},
+{"id": "MCPCommandLineInstall.legacyScriptMarkers", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["# Written by Cra (Settings ▸ Agents ▸ Command line). Cra rewrites this file."]}
+]},
+{"id": "MCPCommandLineInstall.refreshesAtLaunch(testCopy:ownHome:)", "takes": [["testCopy", "Bool"], ["ownHome", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"ownHome":false,"testCopy":false}, "out": true},
+  {"name": "edge 2", "in": {"ownHome":false,"testCopy":true}, "out": false},
+  {"name": "edge 3", "in": {"ownHome":true,"testCopy":false}, "out": true},
+  {"name": "edge 4", "in": {"ownHome":true,"testCopy":true}, "out": true}
+]},
+{"id": "MCPCommandLineInstall.repoints(_:executable:exists:)", "takes": [["script", "Data?"], ["executable", "String"], ["exists", "(String) -> Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"executable":"Infinity","exists":{"else":false,"table":[[["Infinity"],false],[["# written by cra (settings ▸ ai ▸ agents ▸ command line). cra rewrites thisfile."],true]]},"script":"IyBXcml0dGVuIGJ5IENyYSAoU2V0dGluZ3Mg4pa4IEFJIOKWuCBBZ2VudHMg4pa4IENvbW1hbmQgbGluZSkuIENyYSByZXdyaXRlcyB0aGlzZmlsZS4="}, "out": false},
+  {"name": "edge 2", "in": {"executable":" --cli \"$@\"","exists":{"else":false,"table":[]},"script":null}, "out": false},
+  {"name": "edge 3", "in": {"executable":"#!/bin/sh\necho min","exists":{"else":false,"table":[[["#!/bin/sh\necho min"],false]]},"script":null}, "out": false},
+  {"name": "edge 4", "in": {"executable":"page_click","exists":{"else":false,"table":[[["page_click"],true],[["# Written by Cra (Settings ▸ Agents ▸ Command line). Cra rewrites this file."],false],[["a\nb\tc#!/bin/sh\necho mine\n"],false]]},"script":"IyBXcml0dGVuIGJ5IENyYSAoU2V0dGluZ3Mg4pa4IEFnZW50cyDilrggQ29tbWFuZCBsaW5lKS4gQ3JhIHJld3JpdGVzIHRoaXMgZmlsZS4="}, "out": false},
+  {"name": "edge 5", "in": {"executable":"","exists":{"else":false,"table":[[["'"],false]]},"script":"Jw=="}, "out": false},
+  {"name": "edge 6", "in": {"executable":"#!/bin/sh\necho mine\n-nan","exists":{"else":false,"table":[[["Ininity"],false]]},"script":"SW5pbml0eQ=="}, "out": false},
+  {"name": "edge 7", "in": {"executable":"#!/bin/sh\necho mine\n","exists":{"else":true,"table":[[["a"],true],[["👩‍👩‍👧🇩🇰"],true],[["#!/bin/sh\necho mine\n"],false],[["http://localhost:3000"],true],[["y=1"],true]]},"script":"8J+RqeKAjfCfkanigI3wn5Gn8J+HqfCfh7A="}, "out": false},
+  {"name": "edge 8", "in": {"executable":"Infinity","exists":{"else":true,"table":[[[" --cli \"$@\""],true]]},"script":null}, "out": false},
+  {"name": "edge 9", "in": {"executable":"NAN/EXAMPLE.COM","exists":{"else":false,"table":[[["'\\''"],false]]},"script":"TmFOL2V4YW1wbGUuY29t"}, "out": false},
+  {"name": "from the tests 1", "in": {"executable":"/Applications/Cra.app/Contents/MacOS/Cra","exists":{"else":false,"table":[]},"script":"IyEvYmluL3NoCmVjaG8gbWluZQo="}, "out": false},
+  {"name": "from the tests 2", "in": {"executable":"/Applications/Cra.app/Contents/MacOS/Cra","exists":{"else":false,"table":[]},"script":"IyEvYmluL3NoCiMgV3JpdHRlbiBieSBDcmEgKFNldHRpbmdzIOKWuCBBZ2VudHMg4pa4IENvbW1hbmQgbGluZSkuIENyYSByZXdyaXRlcyB0aGlzIGZpbGUuCmV4ZWMgJy9BcHBsaWNhdGlvbnMvQ3JhLmFwcC9Db250ZW50cy9NYWNPUy9DcmEnIC0tY2xpICIkQCIK"}, "out": true},
+  {"name": "from the tests 3", "in": {"executable":"/Applications/Cra.app/Contents/MacOS/Cra","exists":{"else":false,"table":[]},"script":"IyEvYmluL3NoCiMgV3JpdHRlbiBieSBDcmEgKFNldHRpbmdzIOKWuCBBSSDilrggQWdlbnRzIOKWuCBDb21tYW5kIGxpbmUpLiBDcmEgcmV3cml0ZXMgdGhpcyBmaWxlLgpleGVjICcvQXBwbGljYXRpb25zL0NyYS5hcHAvQ29udGVudHMvTWFjT1MvQ3JhJyAtLWNsaSAiJEAiCg=="}, "out": false},
+  {"name": "from the tests 4", "in": {"executable":"/Applications/Cra.app/Contents/MacOS/Cra","exists":{"else":true,"table":[[["/Volumes/Old/Cra.app/Contents/MacOS/Cra"],true]]},"script":"IyEvYmluL3NoCiMgV3JpdHRlbiBieSBDcmEgKFNldHRpbmdzIOKWuCBBZ2VudHMg4pa4IENvbW1hbmQgbGluZSkuIENyYSByZXdyaXRlcyB0aGlzIGZpbGUuCmV4ZWMgJy9Wb2x1bWVzL09sZC9DcmEuYXBwL0NvbnRlbnRzL01hY09TL0NyYScgLS1jbGkgIiRAIgo="}, "out": false},
+  {"name": "from the tests 5", "in": {"executable":"/Applications/Cra.app/Contents/MacOS/Cra","exists":{"else":false,"table":[[["/Volumes/Old/Cra.app/Contents/MacOS/Cra"],false]]},"script":"IyEvYmluL3NoCiMgV3JpdHRlbiBieSBDcmEgKFNldHRpbmdzIOKWuCBBZ2VudHMg4pa4IENvbW1hbmQgbGluZSkuIENyYSByZXdyaXRlcyB0aGlzIGZpbGUuCmV4ZWMgJy9Wb2x1bWVzL09sZC9DcmEuYXBwL0NvbnRlbnRzL01hY09TL0NyYScgLS1jbGkgIiRAIgo="}, "out": true},
+  {"name": "from the tests 6", "in": {"executable":"/Applications/Cra.app/Contents/MacOS/Cra","exists":{"else":true,"table":[[["/Volumes/Old/Cra.app/Contents/MacOS/Cra"],true]]},"script":"IyEvYmluL3NoCiMgV3JpdHRlbiBieSBDcmEgKFNldHRpbmdzIOKWuCBBSSDilrggQWdlbnRzIOKWuCBDb21tYW5kIGxpbmUpLiBDcmEgcmV3cml0ZXMgdGhpcyBmaWxlLgpleGVjICcvVm9sdW1lcy9PbGQvQ3JhLmFwcC9Db250ZW50cy9NYWNPUy9DcmEnIC0tY2xpICIkQCIK"}, "out": false},
+  {"name": "from the tests 7", "in": {"executable":"/Applications/Cra.app/Contents/MacOS/Cra","exists":{"else":false,"table":[[["/Volumes/Old/Cra.app/Contents/MacOS/Cra"],false]]},"script":"IyEvYmluL3NoCiMgV3JpdHRlbiBieSBDcmEgKFNldHRpbmdzIOKWuCBBSSDilrggQWdlbnRzIOKWuCBDb21tYW5kIGxpbmUpLiBDcmEgcmV3cml0ZXMgdGhpcyBmaWxlLgpleGVjICcvVm9sdW1lcy9PbGQvQ3JhLmFwcC9Db250ZW50cy9NYWNPUy9DcmEnIC0tY2xpICIkQCIK"}, "out": true}
+]},
+{"id": "MCPCommandLineInstall.script(executable:)", "takes": [["executable", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"executable":"'\\''"}, "out": "#!/bin/sh\n# Written by Cra (Settings ▸ AI ▸ Agents ▸ Command line). Cra rewrites this file.\nexec ''\\''\\'\\'''\\''' --cli \"$@\"\n"},
+  {"name": "edge 2", "in": {"executable":"javascript:alert(1)"}, "out": "#!/bin/sh\n# Written by Cra (Settings ▸ AI ▸ Agents ▸ Command line). Cra rewrites this file.\nexec 'javascript:alert(1)' --cli \"$@\"\n"},
+  {"name": "edge 3", "in": {"executable":"/Applications/Cra.app/Contents/MacOS/Cra.# Written by Cra (Settings ▸ Agents ▸ Command line). Cra rewrites this file."}, "out": "#!/bin/sh\n# Written by Cra (Settings ▸ AI ▸ Agents ▸ Command line). Cra rewrites this file.\nexec '/Applications/Cra.app/Contents/MacOS/Cra.# Written by Cra (Settings ▸ Agents ▸ Command line). Cra rewrites this file.' --cli \"$@\"\n"},
+  {"name": "edge 4", "in": {"executable":"%2F%zzexec '/Users/o'\\''neil/Cra.app/Contents/MacOS/Cra'"}, "out": "#!/bin/sh\n# Written by Cra (Settings ▸ AI ▸ Agents ▸ Command line). Cra rewrites this file.\nexec '%2F%zzexec '\\''/Users/o'\\''\\'\\'''\\''neil/Cra.app/Contents/MacOS/Cra'\\''' --cli \"$@\"\n"},
+  {"name": "edge 5", "in": {"executable":"# Written by Cra (Settings ▸ AI ▸ Agents ▸ Command line). Cra rewrites this file."}, "out": "#!/bin/sh\n# Written by Cra (Settings ▸ AI ▸ Agents ▸ Command line). Cra rewrites this file.\nexec '# Written by Cra (Settings ▸ AI ▸ Agents ▸ Command line). Cra rewrites this file.' --cli \"$@\"\n"},
+  {"name": "edge 6", "in": {"executable":"Node"}, "out": "#!/bin/sh\n# Written by Cra (Settings ▸ AI ▸ Agents ▸ Command line). Cra rewrites this file.\nexec 'Node' --cli \"$@\"\n"},
+  {"name": "word '", "in": {"executable":"'"}, "out": "#!/bin/sh\n# Written by Cra (Settings ▸ AI ▸ Agents ▸ Command line). Cra rewrites this file.\nexec ''\\''' --cli \"$@\"\n"}
+]},
+{"id": "MCPCommandLineInstall.scriptMarker", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "# Written by Cra (Settings ▸ AI ▸ Agents ▸ Command line). Cra rewrites this file."}
+]},
+{"id": "MCPCommandLineInstall.scriptState(_:executable:)", "takes": [["existing", "Data?"], ["executable", "String"]], "gives": "MCPEntryState", "cases": [
+  {"name": "edge 1", "in": {"executable":".cursor","existing":null}, "out": "absent"},
+  {"name": "edge 2", "in": {"executable":"192.168.0.1","existing":"SW5maW5pdHk="}, "out": "unreadable"},
+  {"name": "edge 3", "in": {"executable":"[1,2]","existing":"IyBXcml0dGVuIGJ5IENyYSAoU2V0dGluZ3Mg4pa4IEFJIOKWuCBBZ2VudHMg4pa4IENvbW1hbmQgbGluZSkuIENyYSByZXdyaXRlcyB0aGlzIGZpbGUu"}, "out": "outdated"},
+  {"name": "from the tests 1", "in": {"executable":"/Applications/Cra.app/Contents/MacOS/Cra","existing":"IyEvYmluL3NoCiMgV3JpdHRlbiBieSBDcmEgKFNldHRpbmdzIOKWuCBBZ2VudHMg4pa4IENvbW1hbmQgbGluZSkuIENyYSByZXdyaXRlcyB0aGlzIGZpbGUuCmV4ZWMgJy9BcHBsaWNhdGlvbnMvQ3JhLmFwcC9Db250ZW50cy9NYWNPUy9DcmEnIC0tY2xpICIkQCIK"}, "out": "outdated"},
+  {"name": "from the tests 2", "in": {"executable":"/Applications/Cra.app/Contents/MacOS/Cra","existing":"IyEvYmluL3NoCiMgV3JpdHRlbiBieSBDcmEgKFNldHRpbmdzIOKWuCBBSSDilrggQWdlbnRzIOKWuCBDb21tYW5kIGxpbmUpLiBDcmEgcmV3cml0ZXMgdGhpcyBmaWxlLgpleGVjICcvQXBwbGljYXRpb25zL0NyYS5hcHAvQ29udGVudHMvTWFjT1MvQ3JhJyAtLWNsaSAiJEAiCg=="}, "out": "current"}
+]},
+{"id": "MCPCommandLineInstall.skillFolders(command:present:)", "takes": [["command", "String"], ["present", "(String) -> Bool"]], "gives": "[MCPCommandLineInstall.SkillFolder]", "cases": [
+  {"name": "edge 1", "in": {"command":".codex","present":{"else":true,"table":[[[".codex"],false],[["%2F%zz.agents"],true]]}}, "out": [{"agent":"Claude Code","path":".claude/skills/.codex"},{"agent":"Cursor","path":".cursor/skills/.codex"},{"agent":"Agents","path":".agents/skills/.codex"}]},
+  {"name": "edge 2", "in": {"command":"  spaced  out ","present":{"else":true,"table":[[["  spaced  out "],false]]}}, "out": [{"agent":"Claude Code","path":".claude/skills/  spaced  out "},{"agent":"Cursor","path":".cursor/skills/  spaced  out "},{"agent":"Codex","path":".agents/skills/  spaced  out "}]},
+  {"name": "edge 3", "in": {"command":"","present":{"else":false,"table":[[["dk.kildahl.cra.dev"],true],[[".cursorClaude Code"],true],[[" --cli \"$@\""],false],[[".curso/skills/cra"],false]]}}, "out": [{"agent":"Agents","path":".agents/skills/"}]},
+  {"name": "edge 4", "in": {"command":".agents/","present":{"else":true,"table":[]}}, "out": [{"agent":"Claude Code","path":".claude/skills/.agents/"},{"agent":"Cursor","path":".cursor/skills/.agents/"},{"agent":"Codex","path":".agents/skills/.agents/"}]},
+  {"name": "edge 5", "in": {"command":".cursor","present":{"else":true,"table":[[[".cursor"],false],[[".CURSOR"],true]]}}, "out": [{"agent":"Claude Code","path":".claude/skills/.cursor"},{"agent":"Codex","path":".agents/skills/.cursor"}]},
+  {"name": "edge 6", "in": {"command":"\n","present":{"else":true,"table":[[["\n"],false]]}}, "out": [{"agent":"Claude Code","path":".claude/skills/\n"},{"agent":"Cursor","path":".cursor/skills/\n"},{"agent":"Codex","path":".agents/skills/\n"}]},
+  {"name": "edge 7", "in": {"command":"'\\''","present":{"else":true,"table":[[["'\\''"],false]]}}, "out": [{"agent":"Claude Code","path":".claude/skills/'\\''"},{"agent":"Cursor","path":".cursor/skills/'\\''"},{"agent":"Codex","path":".agents/skills/'\\''"}]},
+  {"name": "edge 8", "in": {"command":"a\nb\tc","present":{"else":false,"table":[[["a\nb\tc"],true]]}}, "out": [{"agent":"Agents","path":".agents/skills/a\nb\tc"}]},
+  {"name": "edge 9", "in": {"command":".codex","present":{"else":false,"table":[[[".codex"],false],[["cra"],false],[[".cursor"],false],[["dk.kildahl.cra.dev"],false]]}}, "out": [{"agent":"Agents","path":".agents/skills/.codex"}]},
+  {"name": "from the tests 1", "in": {"command":"cra","present":{"else":true,"table":[[[".claude"],true],[[".cursor"],true],[[".codex"],false],[[".agents"],false]]}}, "out": [{"agent":"Claude Code","path":".claude/skills/cra"},{"agent":"Cursor","path":".cursor/skills/cra"}]},
+  {"name": "from the tests 2", "in": {"command":"cra","present":{"else":false,"table":[[[".claude"],false],[[".cursor"],false],[[".codex"],true],[[".agents"],true]]}}, "out": [{"agent":"Codex","path":".agents/skills/cra"}]},
+  {"name": "from the tests 3", "in": {"command":"cra-dev","present":{"else":false,"table":[[[".claude"],false],[[".cursor"],false],[[".codex"],false],[[".agents"],false]]}}, "out": [{"agent":"Agents","path":".agents/skills/cra-dev"}]},
+  {"name": "word Codex", "in": {"command":"Codex","present":{"else":true,"table":[]}}, "out": [{"agent":"Claude Code","path":".claude/skills/Codex"},{"agent":"Cursor","path":".cursor/skills/Codex"},{"agent":"Codex","path":".agents/skills/Codex"}]},
+  {"name": "word Cursor", "in": {"command":"Cursor","present":{"else":true,"table":[]}}, "out": [{"agent":"Claude Code","path":".claude/skills/Cursor"},{"agent":"Cursor","path":".cursor/skills/Cursor"},{"agent":"Codex","path":".agents/skills/Cursor"}]}
+]},
+{"id": "MCPCommandLineInstall.skillMarker", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "<!-- Written by Cra."}
+]},
+{"id": "MCPCommandLineInstall.skillState(_:skill:)", "takes": [["existing", "Data?"], ["skill", "String"]], "gives": "MCPEntryState", "cases": [
+  {"name": "edge 1", "in": {"existing":null,"skill":"older"}, "out": "absent"},
+  {"name": "edge 2", "in": {"existing":"eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4","skill":"Older"}, "out": "unreadable"},
+  {"name": "edge 3", "in": {"existing":"YmluL3pzaA==","skill":"bin/zsh"}, "out": "current"}
+]},
+{"id": "MCPCommandLineInstall.target(of:)", "takes": [["script", "Data"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"script":"L0FwcGxpY2F0aW8="}, "out": null},
+  {"name": "edge 2", "in": {"script":"IyBXcml0dGVuIGJ5IENyYSAoU2V0dGluZ3Mg4pa4IEFJIOKWuCBBZ2VudHMg4pa4IENvbW1hbmQgbGluZSkuIENyYSByZXdyaXRlcyB0aGlzIGZpbGUu"}, "out": null},
+  {"name": "from the tests 1", "in": {"script":"IyEvYmluL3NoCiMgV3JpdHRlbiBieSBDcmEgKFNldHRpbmdzIOKWuCBBZ2VudHMg4pa4IENvbW1hbmQgbGluZSkuIENyYSByZXdyaXRlcyB0aGlzIGZpbGUuCmV4ZWMgJy9BcHBsaWNhdGlvbnMvQ3JhLmFwcC9Db250ZW50cy9NYWNPUy9DcmEnIC0tY2xpICIkQCIK"}, "out": "/Applications/Cra.app/Contents/MacOS/Cra"},
+  {"name": "from the tests 2", "in": {"script":"IyEvYmluL3NoCiMgV3JpdHRlbiBieSBDcmEgKFNldHRpbmdzIOKWuCBBSSDilrggQWdlbnRzIOKWuCBDb21tYW5kIGxpbmUpLiBDcmEgcmV3cml0ZXMgdGhpcyBmaWxlLgpleGVjICcvVm9sdW1lcy9PbGQvQ3JhLmFwcC9Db250ZW50cy9NYWNPUy9DcmEnIC0tY2xpICIkQCIK"}, "out": "/Volumes/Old/Cra.app/Contents/MacOS/Cra"}
+]}
+]}

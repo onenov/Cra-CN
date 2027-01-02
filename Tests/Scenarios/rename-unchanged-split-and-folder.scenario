@@ -1,0 +1,52 @@
+# promise: #3138
+# Follow-up to #3127: an untouched inline rename leaves a split unnamed (panes side by side) and leaves a link group
+# as a link group (keeping its close button and auto-dissolve). Typing a new name still renames the split and promotes
+# the link group to a regular folder.
+budget rss=800 stalls50=30
+seed settings.json {"language": "en", "hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "autoArchiveEnabled": false, "groupCommandClickedLinks": true}
+seed windows.json {"expandedFolders":["F0000000-0000-0000-0000-000000000001"]}
+seed sidebar.json {"version":1,"spaceOrder":["A0000000-0000-0000-0000-000000000001"],"spaces":[{"id":"A0000000-0000-0000-0000-000000000001","title":"Home","emoji":"🏠","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]},"favoritesContainerID":"C0000000-0000-0000-0000-000000000011","pinnedContainerID":"C0000000-0000-0000-0000-000000000012","todayContainerID":"C0000000-0000-0000-0000-000000000013","createdAt":"2026-12-30T08:00:00Z"}],"items":[{"id":"C0000000-0000-0000-0000-000000000011","children":[],"isUnread":false,"createdAt":"2026-12-30T08:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000012","children":["E0000000-0000-0000-0000-000000000001"],"isUnread":false,"createdAt":"2026-12-30T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000013","children":["F0000000-0000-0000-0000-000000000001"],"isUnread":false,"createdAt":"2026-12-30T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"E0000000-0000-0000-0000-000000000001","parentID":"C0000000-0000-0000-0000-000000000012","children":[],"isUnread":false,"createdAt":"2026-12-30T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=pin","savedTitle":"pin"}}}},{"id":"F0000000-0000-0000-0000-000000000001","parentID":"C0000000-0000-0000-0000-000000000013","title":"Group 1","children":["E0000000-0000-0000-0000-000000000002","E0000000-0000-0000-0000-000000000003"],"isUnread":false,"createdAt":"2026-12-30T08:00:00Z","data":{"folder":{}},"linkGroup":true,"linkGroupSource":"E0000000-0000-0000-0000-000000000001"},{"id":"E0000000-0000-0000-0000-000000000002","parentID":"F0000000-0000-0000-0000-000000000001","children":[],"isUnread":false,"createdAt":"2026-12-30T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=l1","savedTitle":"l1"}}}},{"id":"E0000000-0000-0000-0000-000000000003","parentID":"F0000000-0000-0000-0000-000000000001","children":[],"isUnread":false,"createdAt":"2026-12-30T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=l2","savedTitle":"l2"}}}}]}
+cra://debug?windowSize=1280x800
+until-log cra://debug?groupHeaders=start group headers start: .*Group 1\[arc icon=1 medium \d+ h\d+ chevron=none count=0 hover=xmark\]
+
+# Link Group: Rename… and Return untouched — stays a link group (keeps hover=xmark).
+cra://debug?folderMenu=1&label=keep&run=Rename%E2%80%A6
+until-log cra://debug?zoomLevel=1 zoom level .*keys go to NSTextView
+cra://debug?key=%0D,36,0
+expect-log folder rename: name unchanged
+until-log cra://debug?groupHeaders=kept group headers kept: .*Group 1\[arc icon=1 medium \d+ h\d+ chevron=none count=0 hover=xmark\]
+
+# Link Group: typing a new name still promotes it to a regular folder (drops hover=xmark).
+cra://debug?folderMenu=1&label=rename&run=Rename%E2%80%A6
+until-log cra://debug?zoomLevel=2 zoom level .*keys go to NSTextView
+cra://key?chars=a&cmd=1
+cra://key?chars=Reading
+cra://key?chars=%0D
+expect-log folder rename: new name, 7 characters
+until-log cra://debug?groupHeaders=named group headers named: .*Reading\[arc icon=1 medium \d+ h\d+ chevron=none count=0 hover=none\]
+
+# Unnamed 2-tab split: renameTab and Return untouched leaves panes side by side (title stays nil).
+cra://open?url=${PAGE}?n=left
+expect-log n=left HTTP
+cra://action/addSplitView
+cra://navigate?url=${PAGE}?n=right
+expect-log n=right HTTP
+until-log cra://debug?fadedSplits=start faded splits start: Fixture left 0, Fixture right 0
+# The command bar Add Split View opened goes first: still open, it takes the keys back from the name field.
+cra://dismiss
+until-log cra://debug?commandBarRows=gone Cra command bar rows gone: open=0
+cra://action/renameTab
+until-log cra://debug?zoomLevel=3 zoom level .*keys go to NSTextView
+cra://debug?key=%0D,36,0
+expect-log split rename: name unchanged
+until-log cra://debug?fadedSplits=kept faded splits kept: Fixture left 0, Fixture right 0
+
+# Typing a new name still names the split.
+cra://action/renameTab
+until-log cra://debug?zoomLevel=4 zoom level .*keys go to NSTextView
+cra://key?chars=a&cmd=1
+cra://key?chars=Pair
+cra://key?chars=%0D
+expect-log split rename: new name, 4 characters
+until-log cra://debug?fadedSplits=named faded splits named: Pair 0
+cra://debug?checkStore=1

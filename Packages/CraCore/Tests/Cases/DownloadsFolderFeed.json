@@ -1,0 +1,58 @@
+{"format": 1, "source": "DownloadsFolderFeed.swift", "functions": [
+{"id": "DownloadsFolderFeed.Newest.add(_:)", "takes": [["self", "DownloadsFolderFeed.Newest"], ["file", "DownloadsFolderFeed.File"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"file":{"date":"2026-01-15T11:00:00Z","path":"/Users/me/Downloads/movie.part"},"self":{"hidden":["older still.mov"],"limit":24}}, "out": {"self":{"changed":{"files":[{"date":"2026-01-15T11:00:00Z","path":"/Users/me/Downloads/movie.part"}]}}}},
+  {"name": "edge 2", "in": {"file":{"date":"2027-01-14T22:00:00Z","path":"old.txt"},"self":{"hidden":[".PNG","1"],"limit":0}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"file":{"date":"2027-01-15T07:52:00Z","path":"/Users/me/Downloads/Screenshot.png"},"self":{"hidden":[],"limit":90}}, "out": {"self":{"changed":{"files":[{"date":"2027-01-15T07:52:00Z","path":"/Users/me/Downloads/Screenshot.png"}]}}}},
+  {"name": "edge 4", "in": {"file":{"date":"2027-01-15T06:30:00Z","path":"new.txt"},"self":{"hidden":["/dl/passport scan.jpg","new.txt","https://github.com/crabrowser/cra/issues/1747"],"limit":1}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"file":{"date":"2027-01-15T07:58:00Z","path":"/Users/me/Downloads/a.txt"},"self":{"hidden":[" ","/hidden by me.pdf","","middle.pngpassport","null","[1,2]"],"limit":61}}, "out": {"self":{"changed":{"files":[{"date":"2027-01-15T07:58:00Z","path":"/Users/me/Downloads/a.txt"}]}}}},
+  {"name": "edge 6", "in": {"file":{"date":"2026-01-15T12:00:00.500Z","path":"/Users/me/Downloads/big.iso"},"self":{"hidden":["null","passport scan.jpg","a/b/c.txt"],"limit":19}}, "out": {"self":{"changed":{"files":[{"date":"2026-01-15T12:00:00.500Z","path":"/Users/me/Downloads/big.iso"}]}}}}
+]},
+{"id": "DownloadsFolderFeed.Newest.wants(_:)", "takes": [["self", "DownloadsFolderFeed.Newest"], ["path", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"path":"{\"a\":1}","self":{"hidden":["old.txt"],"limit":-1}}, "out": true},
+  {"name": "edge 2", "in": {"path":"A\nB\tC","self":{"hidden":["a,b;cpassport scan.jpg","old.txt"],"limit":100}}, "out": true},
+  {"name": "edge 3", "in": {"path":".png","self":{"hidden":[],"limit":61}}, "out": false},
+  {"name": "edge 4", "in": {"path":".","self":{"hidden":["cat","JAVASCRIPT:ALERT(1)","1"],"limit":20}}, "out": false}
+]},
+{"id": "DownloadsFolderFeed.entries(_:)", "takes": [["files", "[DownloadsFolderFeed.File]"]], "gives": "[DownloadList.Entry]", "cases": [
+  {"name": "from the tests 1", "in": {"files":[{"date":"2027-01-15T07:58:00Z","path":"/Users/me/Downloads/a.txt"},{"date":"2027-01-15T07:59:00Z","path":"/Users/me/Downloads/gone.txt"}]}, "out": [{"date":"2027-01-15T07:58:00Z","id":"B19611E9-1C7D-D24A-2CE8-104BB1600A0B","path":"/Users/me/Downloads/a.txt"},{"date":"2027-01-15T07:59:00Z","id":"DD964769-50EA-2F75-28F2-EF2031EA2CBE","path":"/Users/me/Downloads/gone.txt"}]},
+  {"name": "from the tests 2", "in": {"files":[{"date":"2027-01-14T22:00:00Z","path":"/Users/me/Downloads/ancient.txt"},{"date":"2027-01-15T07:30:00Z","path":"/Users/me/Downloads/saved by Mail.pdf"},{"date":"2027-01-15T07:50:00Z","path":"/Users/me/Downloads/Photos"},{"date":"2027-01-15T07:55:00Z","path":"/Users/me/Downloads/movie.part"}]}, "out": [{"date":"2027-01-14T22:00:00Z","id":"46CDA6B9-7B0C-7184-1D5F-7923C591C048","path":"/Users/me/Downloads/ancient.txt"},{"date":"2027-01-15T07:30:00Z","id":"5F3B3A6E-FC16-1629-E532-5FECE653DFD0","path":"/Users/me/Downloads/saved by Mail.pdf"},{"date":"2027-01-15T07:50:00Z","id":"A9150E6B-5CCE-DD39-63DE-F1A608D4DD06","path":"/Users/me/Downloads/Photos"},{"date":"2027-01-15T07:55:00Z","id":"B3D22369-24E5-4152-29B3-3C833201BB57","path":"/Users/me/Downloads/movie.part"}]},
+  {"name": "edge 1", "in": {"files":[{"date":"2027-01-15T07:30:00Z","path":"007"}]}, "out": [{"date":"2027-01-15T07:30:00Z","id":"92AEEFAA-EAC6-C24F-78BC-1ECDDC2FEA38","path":"007"}]},
+  {"name": "edge 2", "in": {"files":[{"date":"2027-01-15T07:30:00Z","path":"/Users/me/Downloads/middle.png"},{"date":"2027-01-15T07:30:00Z","path":"/Users/me/Downloads/saved by Mail.pdf"},{"date":"2026-01-15T11:59:58Z","path":"/"},{"date":"2025-01-15T12:00:00Z","path":"/Users/me/Downloads/from last month.pdf"},{"date":"2027-01-15T06:30:00Z","path":"downloads-folder:"},{"date":"2026-12-16T08:00:00Z","path":"movie.part"}]}, "out": [{"date":"2025-01-15T12:00:00Z","id":"528A5A01-948D-79EB-3330-B595349ACE47","path":"/Users/me/Downloads/from last month.pdf"},{"date":"2026-01-15T11:59:58Z","id":"D28ADF7C-15EA-E98D-AAA4-50230F995155","path":"/"},{"date":"2026-12-16T08:00:00Z","id":"02CA6D39-5064-3EC2-1DE8-AA31392F788B","path":"movie.part"},{"date":"2027-01-15T06:30:00Z","id":"CD2BB498-E1A0-9627-DFD8-A29EE3F42C31","path":"downloads-folder:"},{"date":"2027-01-15T07:30:00Z","id":"5F3B3A6E-FC16-1629-E532-5FECE653DFD0","path":"/Users/me/Downloads/saved by Mail.pdf"},{"date":"2027-01-15T07:30:00Z","id":"ACAD6FD0-6839-0223-1CD1-0EDB0B90FDB7","path":"/Users/me/Downloads/middle.png"}]},
+  {"name": "edge 3", "in": {"files":[]}, "out": []},
+  {"name": "edge 4", "in": {"files":[{"date":"2026-01-15T12:01:00Z","path":"downloaded.zip"},{"date":"2026-01-15T12:01:00Z","path":"/Users/me/Downloads/saved by Mail.pdf"},{"date":"2027-01-15T07:58:00Z","path":"downloaded.zip"}]}, "out": [{"date":"2026-01-15T12:01:00Z","id":"A57AAD03-E058-789C-850E-147691D2CEA7","path":"downloaded.zip"},{"date":"2026-01-15T12:01:00Z","id":"5F3B3A6E-FC16-1629-E532-5FECE653DFD0","path":"/Users/me/Downloads/saved by Mail.pdf"},{"date":"2027-01-15T07:58:00Z","id":"A57AAD03-E058-789C-850E-147691D2CEA7","path":"downloaded.zip"}]},
+  {"name": "edge 5", "in": {"files":[{"date":"2026-01-15T12:20:00Z","path":"/Users/me/Downloads/Photos"},{"date":"2027-01-15T07:51:00Z","path":"/Users/me/Downloads/secret.pdf"},{"date":"2027-01-15T07:59:00Z","path":"/Users/me/Downloads/new.txt"},{"date":"2026-01-15T12:20:00.500Z","path":"/Users/me/Downloads/saved by Mail.pdf"}]}, "out": [{"date":"2026-01-15T12:20:00Z","id":"A9150E6B-5CCE-DD39-63DE-F1A608D4DD06","path":"/Users/me/Downloads/Photos"},{"date":"2026-01-15T12:20:00.500Z","id":"5F3B3A6E-FC16-1629-E532-5FECE653DFD0","path":"/Users/me/Downloads/saved by Mail.pdf"},{"date":"2027-01-15T07:51:00Z","id":"B805B438-209E-E75A-07E2-85272BD51B24","path":"/Users/me/Downloads/secret.pdf"},{"date":"2027-01-15T07:59:00Z","id":"AC92B74A-2393-19EF-4294-A1F90D4D710F","path":"/Users/me/Downloads/new.txt"}]}
+]},
+{"id": "DownloadsFolderFeed.hiding(_:downloadsFolder:)", "takes": [["download", "DownloadList.Entry"], ["downloadsFolder", "String"]], "gives": "DownloadsFolderFeed.Hiding", "cases": [
+  {"name": "from the tests 1", "in": {"download":{"date":"2027-01-15T08:00:00Z","id":"00000001-0000-4000-8000-000000000001","path":"/Users/me/Desktop/mine.zip"},"downloadsFolder":"/Users/me/Downloads"}, "out": "rowOnly"},
+  {"name": "from the tests 2", "in": {"download":{"date":"2027-01-15T07:59:00Z","id":"00000001-0000-4000-8000-000000000001","path":"/Users/me/Downloads/mine.zip"},"downloadsFolder":"/Users/me/Downloads"}, "out": "path"},
+  {"name": "from the tests 3", "in": {"download":{"date":"2027-01-15T07:59:00Z","id":"00000001-0000-4000-8000-000000000001","path":"/Users/me/Downloads/secret.pdf"},"downloadsFolder":"/Users/me/Downloads/"}, "out": "path"},
+  {"name": "edge 1", "in": {"download":{"date":"2025-12-16T12:00:00Z","id":"00000003-0000-4000-8000-000000000003","incognito":true,"path":"/","profile":"/downloaded.zip"},"downloadsFolder":"/"}, "out": "rowOnly"},
+  {"name": "edge 2", "in": {"download":{"date":"2026-01-15T12:00:00.500Z","id":"00000018-0000-4000-8000-000000000018","path":"/Downloads/23"},"downloadsFolder":"javascript:alert(1)"}, "out": "rowOnly"},
+  {"name": "edge 3", "in": {"download":{"date":"2027-01-15T08:00:19Z","id":"00000014-0000-4000-8000-000000000014","path":"/Downloads/19","profile":null},"downloadsFolder":"/Photos/mine.zip-/Users/me/Desktop/mine.zip"}, "out": "rowOnly"},
+  {"name": "edge 4", "in": {"download":{"date":"2026-01-15T12:01:00Z","id":"00000006-0000-4000-8000-000000000006","incognito":true,"path":"<B CLASS=\"X\">&AMP;</B>","profile":"downloaded.zip"},"downloadsFolder":"<B CLASS=\"X\">&AMP;</B>"}, "out": "rowOnly"},
+  {"name": "from the tests 4", "in": {"download":{"date":"2027-01-15T08:00:00Z","id":"00000001-0000-4000-8000-000000000001","path":"/Users/me/Downloads/Photos/mine.zip"},"downloadsFolder":"/Users/me/Downloads"}, "out": "rowOnly"}
+]},
+{"id": "DownloadsFolderFeed.id(for:)", "takes": [["path", "String"]], "gives": "UUID", "cases": [
+  {"name": "from the tests 1", "in": {"path":"/Users/me/Downloads/a.txt"}, "out": "B19611E9-1C7D-D24A-2CE8-104BB1600A0B"},
+  {"name": "from the tests 2", "in": {"path":"/Users/me/Downloads/Photos"}, "out": "A9150E6B-5CCE-DD39-63DE-F1A608D4DD06"},
+  {"name": "from the tests 3", "in": {"path":"/Users/me/Downloads/big.iso"}, "out": "A15B3285-E613-9873-12F7-4FA29D4BA0B4"},
+  {"name": "from the tests 4", "in": {"path":"/Users/me/Downloads/new.txt"}, "out": "AC92B74A-2393-19EF-4294-A1F90D4D710F"},
+  {"name": "from the tests 5", "in": {"path":"/Users/me/Downloads/old.txt"}, "out": "F72F4D25-3B6D-3733-C05E-D18F5134C72A"},
+  {"name": "from the tests 6", "in": {"path":"/Users/me/Downloads/gone.txt"}, "out": "DD964769-50EA-2F75-28F2-EF2031EA2CBE"}
+]},
+{"id": "DownloadsFolderFeed.isTopLevel(_:of:)", "takes": [["path", "String"], ["folder", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"folder":"/Users/me/Downloads","path":"/Users/me/Desktop/mine.zip"}, "out": false},
+  {"name": "from the tests 2", "in": {"folder":"/Users/me/Downloads","path":"/Users/me/Downloads/mine.zip"}, "out": true},
+  {"name": "from the tests 3", "in": {"folder":"/Users/me/Downloads/","path":"/Users/me/Downloads/secret.pdf"}, "out": true},
+  {"name": "from the tests 4", "in": {"folder":"/Users/me/Downloads","path":"/Users/me/Downloads/Photos/mine.zip"}, "out": false}
+]},
+{"id": "DownloadsFolderFeed.listable(name:)", "takes": [["name", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"name":""}, "out": false},
+  {"name": "from the tests 2", "in": {"name":"Photos"}, "out": true},
+  {"name": "from the tests 3", "in": {"name":".dotted"}, "out": false},
+  {"name": "from the tests 4", "in": {"name":"x.crdownload"}, "out": false}
+]},
+{"id": "DownloadsFolderFeed.readLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 20}
+]}
+]}

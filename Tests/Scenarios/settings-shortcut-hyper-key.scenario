@@ -7,6 +7,5 @@ cra://open?url=${PAGE}?n=hyperkey
 expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
 cra://debug?settingsShortcut=copyURL
 expect-log settings: Shortcuts on copyURL
-wait 1
-cra://debug?shortcutKeyCaps=hyper
-expect-log shortcut key caps hyper: ⌃ ⌥ ⇧ ⌘ C width=344$
+# Settings can take seconds to draw on GitHub's virtual Mac (Victor, 30 Dec 2026).
+until-log cra://debug?shortcutKeyCaps=hyper shortcut key caps hyper: ⌃ ⌥ ⇧ ⌘ C width=344$

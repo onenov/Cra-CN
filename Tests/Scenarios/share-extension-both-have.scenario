@@ -1,0 +1,38 @@
+# promise: #3220
+# GitHub #3220 (polochamps): Share across Profiles… did nothing when a checked profile had the extension already. Cra asks
+# first whether that one may use the other's settings, and asked while the checklist was still closing: a window with a
+# sheet up takes no second one, so the question answered itself with Cancel and nothing was shared. Both of the extension's
+# profiles have it here; the checklist's Share and the question's are pressed as a person does. Offline: a made-up package
+# signed outside the store stands for uBlock Origin, as in ublock-origin-shared.
+budget rss=900 stalls50=40 perfcpu=0.2   # a short run, two installs in it
+env CRA_UBLOCK_ID=npojibbccocaflcfofbbfkgoncheilfo
+env CRA_UBLOCK_PACKAGE=${FIXTURES}/DroppedMV2.crx
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+seed sidebar.json {"version":1,"spaceOrder":["A0000000-0000-0000-0000-000000000001","A0000000-0000-0000-0000-000000000002"],"spaces":[{"id":"A0000000-0000-0000-0000-000000000001","title":"Personal","emoji":"🏠","favoritesContainerID":"C0000000-0000-0000-0000-000000000011","pinnedContainerID":"C0000000-0000-0000-0000-000000000012","todayContainerID":"C0000000-0000-0000-0000-000000000013","createdAt":"2026-11-06T08:00:00Z","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]}},{"id":"A0000000-0000-0000-0000-000000000002","title":"Random","emoji":"🎲","favoritesContainerID":"C0000000-0000-0000-0000-000000000021","pinnedContainerID":"C0000000-0000-0000-0000-000000000022","todayContainerID":"C0000000-0000-0000-0000-000000000023","createdAt":"2026-11-06T08:00:00Z","profileID":"B0000000-0000-0000-0000-000000000001","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]}}],"profiles":[{"id":"B0000000-0000-0000-0000-000000000001","name":"Hobbies"}],"items":[{"id":"C0000000-0000-0000-0000-000000000011","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000012","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000021","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000002"}}}}},{"id":"C0000000-0000-0000-0000-000000000022","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000002"}}}}},{"id":"C0000000-0000-0000-0000-000000000023","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000002"}}}}}]}
+cra://open?url=${PAGE}?n=personal&space=A0000000-0000-0000-0000-000000000001
+expect-log n=personal HTTP
+cra://debug?installCrx=${FIXTURES}/DroppedMV2.crx
+expect-log extension install asked Cra Dropped MV2 CRX: .*add=off
+# Add Extension takes a click a moment after Cra's sheet shows (#998).
+wait 1
+cra://debug?answerDialog=Add Extension
+until-log cra://debug?extensionProfiles=personal extension profiles personal: npojibbccocaflcfofbbfkgoncheilfo In Default$
+# Random's profile gets its own install.
+cra://open?url=${PAGE}?n=random&space=A0000000-0000-0000-0000-000000000002
+expect-log n=random HTTP
+cra://debug?installCrx=${FIXTURES}/DroppedMV2.crx
+# The page to drop it on loads first, then the question takes a click a moment after it shows.
+wait 4
+cra://debug?answerDialog=Add Extension
+until-log cra://debug?extensionProfiles=both extension profiles both: npojibbccocaflcfofbbfkgoncheilfo In every profile$
+
+cra://debug?settingsPane=extensions
+until-log cra://debug?settingsClick=Share%20across%20Profiles… settings click Share across Profiles…: clicked
+wait 1
+until-log cra://debug?settingsClick=Share%20checked%20profiles settings click Share checked profiles: clicked
+wait 2
+cra://debug?answerDialog=Share
+expect-log dialog .*Cra Dropped MV2 CRX.* answered Share
+expect-log shared extension npojibbccocaflcfofbbfkgoncheilfo: shared from (Default|Profile B0000000-0000-0000-0000-000000000001) with Default, Profile B0000000-0000-0000-0000-000000000001
+reject-log dialog not shown
+until-log cra://debug?extensionProfiles=shared extension profiles shared: npojibbccocaflcfofbbfkgoncheilfo Shared with every profile$

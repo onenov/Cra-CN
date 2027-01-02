@@ -1,0 +1,47 @@
+# promise: #3323
+# A video that starts in a Peek gets its card in the sidebar player as one in a tab does (GitHub #3323, arudei-dev): as
+# its tab is left with the Peek open, and as the tab it is expanded into is left. Chromium tells of a page's media
+# session only as it changes, so a video already playing when it became a tab had no card until it was paused and
+# played again, and a Peek's was never listened to.
+budget rss=1200 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "autoPictureInPicture": false}
+
+cra://debug?windowSize=1200x800
+cra://open?url=${PAGE}?n=other
+expect-log GET /page\.html\?n=other
+cra://open?url=${PAGE}?n=source
+expect-log GET /page\.html\?n=source
+wait 2
+cra://debug?cdp=Runtime.evaluate&params={"expression":"(a=>(a.id='video-link',a.href='${ORIGIN}/autoplay-sound.html?peek',a.textContent='video',a.style.cssText='position:fixed;inset:0;z-index:99999;background:pink',document.body.append(a),'placed link'))(document.createElement('a'))"}
+expect-log Cra cdp Runtime.evaluate .*"value":"placed link"
+# ⇧ (1<<17): a Peek, whose video starts.
+cra://debug?clickAt=600,400&mods=131072
+expect-log POST /peek-autoplay-allowed
+until-log cra://debug?nowPlaying=state&label=peek-in-sight Cra nowPlaying\[peek-in-sight\] \S+ playing=1
+reject-log Cra nowPlaying\[peek-in-sight\] card
+
+# Its tab left, the Peek still open and playing: a card, which pauses and plays it.
+cra://debug?selectTab=n=other
+until-log cra://debug?peeks=left Cra peeks left: hidden \S+autoplay-sound\.html\?peek$
+until-log cra://debug?nowPlaying=state&label=peek-left Cra nowPlaying\[peek-left\] card arc
+cra://debug?nowPlaying=toggle&label=peek-pause
+until-log cra://debug?nowPlaying=state&label=peek-paused Cra nowPlaying\[peek-paused\] \S+ playing=0
+expect-log Cra nowPlaying\[peek-paused\] card arc
+cra://debug?nowPlaying=toggle&label=peek-play
+until-log cra://debug?nowPlaying=state&label=peek-playing Cra nowPlaying\[peek-playing\] \S+ playing=1
+
+# A click on the card: back to the tab and the Peek with it, no card. Expanded into a tab while it plays, and that tab
+# left: a card again.
+cra://debug?nowPlaying=show&label=peek-show
+until-log cra://debug?peeks=back Cra peeks back: shown \S+autoplay-sound\.html\?peek$
+cra://debug?nowPlaying=state&label=peek-back
+reject-log Cra nowPlaying\[peek-back\] card
+cra://debug?peekExpand=plain
+expect-log peek expand plain: selected=\S+autoplay-sound\.html\?peek
+until-log cra://debug?nowPlaying=state&label=expanded Cra nowPlaying\[expanded\] \S+ playing=1
+reject-log Cra nowPlaying\[expanded\] card
+cra://debug?selectTab=n=other
+until-log cra://debug?nowPlaying=state&label=expanded-left Cra nowPlaying\[expanded-left\] card arc
+expect-log Cra nowPlaying\[expanded-left\] \S+ playing=1
+reject-log fault:

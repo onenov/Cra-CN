@@ -1,0 +1,38 @@
+{"format": 1, "source": "TooltipKeys.swift", "functions": [
+{"id": "TooltipKeys.face(side:down:)", "takes": [["side", "CGFloat"], ["down", "Bool"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"down":true,"side":19}, "out": {"height":17,"width":17,"x":1,"y":1}},
+  {"name": "edge 1", "in": {"down":true,"side":2}, "out": {"height":0,"width":0,"x":1,"y":1}},
+  {"name": "edge 2", "in": {"down":false,"side":2}, "out": {"height":-1.5,"width":0,"x":1,"y":2.5}},
+  {"name": "edge 3", "in": {"down":true,"side":0.75}, "out": {"height":-1.25,"width":-1.25,"x":1,"y":1}},
+  {"name": "from the tests 2", "in": {"down":false,"side":19}, "out": {"height":15.5,"width":17,"x":1,"y":2.5}},
+  {"name": "edge 4", "in": {"down":true,"side":-19}, "out": {"height":-21,"width":-21,"x":1,"y":1}}
+]},
+{"id": "TooltipKeys.firedFade", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "TooltipKeys.firedStay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "TooltipKeys.hold(modifiers:)", "takes": [["self", "TooltipKeys"], ["modifiers", "UInt"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"modifiers":9,"self":{"caps":["⎵","⎵"],"modifiers":9}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"modifiers":1,"self":{"caps":["⌦","⌦","","https://github.com/crabrowser/cra/issues/2154","⌫","[1,2]"],"modifiers":0}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"modifiers":8,"self":{"caps":["https://github.com/crabrowser/cra/issues/2154"],"modifiers":31}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"modifiers":9,"self":{"caps":["c","⎋","⌃","⌃"],"modifiers":9}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"modifiers":20,"self":{"caps":[],"modifiers":8}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"modifiers":0,"self":{"caps":["⎋","⎋","⌥","⎋"],"modifiers":98}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "TooltipKeys.press(_:typable:)", "takes": [["self", "TooltipKeys"], ["press", "KeyChord.Press"], ["typable", "(String) -> Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"press":{"characters":"-","keyCode":24,"modifiers":0},"self":{"caps":[],"modifiers":0},"typable":{"else":true,"table":[[["v/⌘"],false]]}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"press":{"characters":"å","keyCode":64,"modifiers":1048576},"self":{"caps":["↑","https://github.com/crabrowser/cra/issues/2154","⌘2"],"modifiers":1},"typable":{"else":false,"table":[[["⌥"],false]]}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"press":{"characters":"@","keyCode":12,"modifiers":3600},"self":{"caps":["↓","⌦","⌘"," mailto:a@example.com "],"modifiers":100},"typable":{"else":true,"table":[[["https://user:pw@example.com:8443/a%20b"],false],[[" mailto:a@example.com "],true]]}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"press":{"characters":"c","keyCode":200,"modifiers":8},"self":{"caps":["c"],"modifiers":8},"typable":{"else":true,"table":[[["c"],true]]}}, "out": {"result":true,"self":{"changed":{"down":[true],"fired":true}}}},
+  {"name": "edge 5", "in": {"press":{"characters":"c","keyCode":24,"modifiers":1179648},"self":{"caps":["⎋","192.168.0.1","cmd+shift+t"],"modifiers":16},"typable":{"else":false,"table":[[["c"],false],[["https://github.com/crabrowser/ra/issues/2154"],true],[["192.168.0.1"],true],[["⇥"],false]]}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"press":{"characters":"@","keyCode":19,"modifiers":262144},"self":{"caps":["A"],"modifiers":256},"typable":{"else":false,"table":[[["A"],false],[["C"],true]]}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"press":{"characters":"↓","keyCode":0,"modifiers":18},"self":{"caps":["https://github.com/crabrowser/cra/issues/2154","↓"],"modifiers":200},"typable":{"else":false,"table":[[["https://github.com/crabrowser/cra/issues/2154"],false],[["F12"],true]]}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 8", "in": {"press":{"characters":"@","keyCode":24,"modifiers":1179648},"self":{"caps":["⎵","https://github.com/crabrowser/cra/issues/2154","<b class=\"x\">&amp;</b>"],"modifiers":15},"typable":{"else":false,"table":[]}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 9", "in": {"press":{"characters":",","keyCode":13,"modifiers":1048576},"self":{"caps":[],"modifiers":0},"typable":{"else":true,"table":[[["a\nb\tc"],false]]}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "TooltipKeys.sink", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]}
+]}

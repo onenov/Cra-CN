@@ -5,6 +5,7 @@
 # counts. Then one Today tab, two, the Create a Space page over them, the second as a Favorite and
 # pinned (Unpin Tab, nothing to reset), Work's pin away from its saved page (Reset all tabs), a Blank
 # Window, and a Little Window in front, which takes these commands and does nothing with them.
+requires keyboard a panel
 budget rss=900 stalls50=30
 pace 0.5
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "defaultLinkDestination": {"littleWindow": {}}}

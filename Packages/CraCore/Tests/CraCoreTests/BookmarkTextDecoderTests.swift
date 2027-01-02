@@ -11,6 +11,14 @@ struct BookmarkTextDecoderTests {
         #expect(decode("&lt;&gt;&quot;&#39;&amp;") == "<>\"'&")
     }
 
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3262"))
+    func bookmarkTitlesAndAddressesKeepTheirHTMLPunctuation() {
+        #expect(decode("O&apos;Brien &AMP; Sons") == "O'Brien & Sons")
+        #expect(decode("https://docs.test/O&apos;Brien?a=1&AMP;b=2") == "https://docs.test/O'Brien?a=1&b=2")
+        #expect(decode("&LT;&QUOT;hi&QUOT;&GT;") == "<\"hi\">")
+        #expect(decode("&amp;apos; &AMP;lt; &Amp; &APOS;") == "&apos; &lt; &Amp; &APOS;")
+    }
+
     @Test func invalidReferencesStayAsWrittenAndDoNotHideTheNextOne() {
         let invalid = "a&b &&#; &#x; &#0; &#xD800; &#1114112; &#123456789123456789; &#12A; &#42"
         #expect(decode(invalid + " &#0000038;") == invalid + " &")

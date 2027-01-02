@@ -1,0 +1,36 @@
+{"format": 1, "source": "ShortcutKeyCapColors.swift", "functions": [
+{"id": "ShortcutChipStyle.Tone.over(_:)", "takes": [["self", "ShortcutChipStyle.Tone"], ["under", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"alpha":0.8,"white":1},"under":0.10588235294117647}, "out": 0.8211764705882353},
+  {"name": "edge 1", "in": {"self":{"alpha":25.031,"white":68},"under":34}, "out": 885.054},
+  {"name": "edge 2", "in": {"self":{"alpha":35,"white":1},"under":17}, "out": -543},
+  {"name": "edge 3", "in": {"self":{"alpha":0.8,"white":0},"under":0}, "out": 0},
+  {"name": "edge 4", "in": {"self":{"alpha":0.8,"white":0.15},"under":10000.01}, "out": 2000.1219999999994},
+  {"name": "edge 5", "in": {"self":{"alpha":0.8,"white":5},"under":-0.35}, "out": 3.93}
+]},
+{"id": "ShortcutChipStyle.accentEdge(hovering:recording:)", "takes": [["hovering", "Bool"], ["recording", "Bool"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"hovering":true,"recording":true}, "out": 1},
+  {"name": "from the tests 2", "in": {"hovering":false,"recording":false}, "out": 0},
+  {"name": "edge 1", "in": {"hovering":true,"recording":false}, "out": 0.4},
+  {"name": "edge 2", "in": {"hovering":false,"recording":true}, "out": 1}
+]},
+{"id": "ShortcutChipStyle.corner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5.5}
+]},
+{"id": "ShortcutChipStyle.keysSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "ShortcutChipStyle.recordingFade", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "ShortcutChipStyle.recordingFill", "takes": [], "gives": "ShortcutChipStyle.Tone", "cases": [
+  {"name": "value", "out": {"alpha":0.8,"white":1}}
+]},
+{"id": "ShortcutChipStyle.rowTint(conflict:)", "takes": [["conflict", "Bool"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"conflict":true}, "out": 0.175},
+  {"name": "from the tests 2", "in": {"conflict":false}, "out": 0.09}
+]},
+{"id": "ShortcutChipStyle.style(dark:)", "takes": [["dark", "Bool"]], "gives": "ShortcutChipStyle", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": {"edge":{"alpha":0,"white":0},"fill":{"alpha":1,"white":1},"keys":{"alpha":0.6,"white":0}}},
+  {"name": "edge 2", "in": {"dark":true}, "out": {"edge":{"alpha":0.035,"white":1},"fill":{"alpha":0.08,"white":1},"keys":{"alpha":0.85,"white":1}}}
+]}
+]}

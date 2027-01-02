@@ -12,6 +12,8 @@ enum DialogClick {
     static let recording = ProcessInfo.processInfo.environment["CRA_COMMAND_FILE"] != nil
     /// Each target's frame in its window's SwiftUI root, by title.
     static var frames: [String: CGRect] = [:]
+    /// What a tap does, for what listens for taps: SwiftUI takes those only in the app in front, which a scenario's isn't.
+    static var picks: [String: () -> Void] = [:]
 
     /// Clicks the middle of the target `title` in `window`. False when it has no frame there. `title` is the
     /// English one; a button drawn in another language (#240) is found by its translation.

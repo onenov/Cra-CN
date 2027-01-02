@@ -1,4 +1,5 @@
 import CraCore
+import Foundation
 import Testing
 
 /// A link dragged onto a space's tab list from a page or another app opens as a new tab (#419).
@@ -70,6 +71,28 @@ import Testing
     func aDroppedFileChromiumShowsOpensAsATab(_ i: Int) {
         let (name, items, tab) = Self.fileCases[i]
         #expect(SidebarLinkDrop.tab(from: items) == tab, "\(name)")
+    }
+
+    /// The Finder can name a dragged file by a reference (`file:///.file/id=…`), which Chromium can't open: the tab
+    /// gets the file's path. A folder named like a page stays refused, by its reference too.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3247"))
+    func aFileDraggedByItsReferenceOpensAtItsPath() throws {
+        let folder = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+            .appendingPathComponent("cra-drop-\(UUID().uuidString)", isDirectory: true)
+        let page = folder.appendingPathComponent("a page.html"), site = folder.appendingPathComponent("site.html", isDirectory: true)
+        try FileManager.default.createDirectory(at: site, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try Data("<p>page</p>".utf8).write(to: page)
+        func reference(_ url: URL) throws -> String {
+            let made = try #require(CFURLCreateFileReferenceURL(nil, url as CFURL, nil)?.takeRetainedValue())
+            return CFURLGetString(made) as String
+        }
+        let dragged = try reference(page)
+        #expect(dragged.hasPrefix("file:///.file/id="))
+        let tab = try #require(SidebarLinkDrop.tab(from: [Item(file: dragged)]))
+        #expect(tab.url.hasSuffix("/\(folder.lastPathComponent)/a%20page.html"), "\(tab.url)")
+        #expect(tab.title == "")
+        #expect(SidebarLinkDrop.tab(from: [Item(file: try reference(site))]) == nil)
     }
 
     /// Selected text let go on the tab list searches for it with the default engine, as in Arc; an address in

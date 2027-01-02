@@ -1,0 +1,42 @@
+{"format": 1, "source": "GmailPreview.swift", "functions": [
+{"id": "GmailPreview.age(of:now:)", "takes": [["date", "Date"], ["now", "Date"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"date":"2026-01-15T12:00:59Z","now":"2026-01-16T12:00:00Z"}, "out": "23h"},
+  {"name": "edge 2", "in": {"date":"1927-06-24T12:00:00Z","now":"1927-06-24T12:00:00.500Z"}, "out": "0s"},
+  {"name": "edge 3", "in": {"date":"2026-01-13T11:59:55Z","now":"2026-01-23T00:59:00Z"}, "out": "9d"},
+  {"name": "edge 4", "in": {"date":"2026-01-15T12:00:00Z","now":"2026-01-15T12:01:00Z"}, "out": "1m"},
+  {"name": "edge 5", "in": {"date":"2026-01-15T12:00:00.500Z","now":"1927-06-24T12:00:00.500Z"}, "out": "0s"},
+  {"name": "edge 6", "in": {"date":"2026-01-15T12:00:00.500Z","now":"2026-01-15T14:00:00Z"}, "out": "1h"},
+  {"name": "from the tests 1", "in": {"date":"1970-01-10T13:46:35Z","now":"1970-01-12T13:46:40Z"}, "out": "2d"},
+  {"name": "from the tests 2", "in": {"date":"1970-01-12T03:46:40Z","now":"1970-01-12T13:46:40Z"}, "out": "10h"},
+  {"name": "from the tests 3", "in": {"date":"1970-01-12T10:45:41Z","now":"1970-01-12T13:46:40Z"}, "out": "3h"},
+  {"name": "from the tests 4", "in": {"date":"1970-01-12T13:45:50Z","now":"1970-01-12T13:46:40Z"}, "out": "50s"},
+  {"name": "from the tests 5", "in": {"date":"1970-01-12T13:46:45Z","now":"1970-01-12T13:46:40Z"}, "out": "0s"}
+]},
+{"id": "GmailPreview.composeURL(for:)", "takes": [["favorite", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"favorite":"https://example.com/https://example.com/"}, "out": null},
+  {"name": "edge 2", "in": {"favorite":"https://mail.google.com/mail/u/1/#inbox?compose=new"}, "out": "https://mail.google.com/mail/u/1/#inbox?compose=new"}
+]},
+{"id": "GmailPreview.emptyText", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "No unread emails, you can exhale!"}
+]},
+{"id": "GmailPreview.feedURL(for:)", "takes": [["favorite", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"favorite":"umail.google.com"}, "out": null},
+  {"name": "edge 2", "in": {"favorite":"uhttps://mail.google.com/mail/u/0/feed/atom"}, "out": "https://mail.google.com/mail/u/0/feed/atom"},
+  {"name": "edge 3", "in": {"favorite":"https://mail.google.com/"}, "out": "https://mail.google.com/mail/u/0/feed/atom"},
+  {"name": "edge 4", "in": {"favorite":"https://mail.google.com/mail/u/https://mail.google.com/mail/u/0/feed/atom"}, "out": "https://mail.google.com/mail/u/https:/feed/atom"},
+  {"name": "edge 5", "in": {"favorite":"https://mail.google.com/mail/u/-mail.google.com"}, "out": "https://mail.google.com/mail/u/-mail.google.com/feed/atom"}
+]},
+{"id": "GmailPreview.parse(_:limit:)", "takes": [["xml", "String"], ["limit", "Int"]], "gives": "GmailPreview.Inbox?", "cases": [
+  {"name": "edge 1", "in": {"limit":12,"xml":"007"}, "out": null},
+  {"name": "edge 2", "in": {"limit":31,"xml":"<feed><fullcount>0</fullcount></feed>"}, "out": {"mails":[],"unread":0}},
+  {"name": "edge 3", "in": {"limit":60,"xml":"<feed"}, "out": {"mails":[],"unread":0}},
+  {"name": "edge 4", "in": {"limit":64,"xml":"<b class=\"x\">&amp;</b><feed><fullcount>31</fullcount>"}, "out": {"mails":[],"unread":31}},
+  {"name": "from the tests 1", "in": {"limit":20,"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed version=\"0.3\" xmlns=\"http://purl.org/atom/ns#\"><title>Gmail - Inbox</title>\n<fullcount>2</fullcount><entry><title>Lunch &amp; plans</title><summary>…</summary><author><name>Ada Lovelace</name><email>ada@example.com</email></author></entry>\n<entry><title>Invoice #42</title><author><name>Billing</name></author></entry></feed>"}, "out": {"mails":[{"from":"Ada Lovelace","link":null,"received":null,"snippet":"…","subject":"Lunch & plans"},{"from":"Billing","link":null,"received":null,"snippet":"","subject":"Invoice #42"}],"unread":2}},
+  {"name": "from the tests 2", "in": {"limit":20,"xml":"<feed><fullcount>1</fullcount><entry><title>Run failed: CI</title><summary>CI workflow run CI: No jobs were run &amp; more</summary>\n<link rel=\"alternate\" href=\"https://mail.google.com/mail/u/0?account_id=a@b.com&amp;message_id=19a&amp;view=conv&amp;extsrc=atom\" type=\"text/html\" />\n<modified>2026-11-08T07:31:00Z</modified><issued>2026-11-08T07:30:00Z</issued><author><name>Victor</name></author></entry></feed>"}, "out": {"mails":[{"from":"Victor","link":"https://mail.google.com/mail/u/0?account_id=a@b.com&message_id=19a&view=conv&extsrc=atom","received":"2026-11-08T07:30:00Z","snippet":"CI workflow run CI: No jobs were run & more","subject":"Run failed: CI"}],"unread":1}},
+  {"name": "word &#39;", "in": {"limit":20,"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed version=\"0.3\" xmlns=\"http://purl.org/atom/ns#\"><title>Gmail - Inbox</title>\n<fullcount>2</fullcount><entry><title>Lunch &#39; plans</title><summary>…</summary><author><name>Ada Lovelace</name><email>ada@example.com</email></author></entry>\n<entry><title>Invoice #42</title><author><name>Billing</name></author></entry></feed>"}, "out": {"mails":[{"from":"Ada Lovelace","link":null,"received":null,"snippet":"…","subject":"Lunch ' plans"},{"from":"Billing","link":null,"received":null,"snippet":"","subject":"Invoice #42"}],"unread":2}},
+  {"name": "word &gt;", "in": {"limit":20,"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed version=\"0.3\" xmlns=\"http://purl.org/atom/ns#\"><title>Gmail - Inbox</title>\n<fullcount>2</fullcount><entry><title>Lunch &gt; plans</title><summary>…</summary><author><name>Ada Lovelace</name><email>ada@example.com</email></author></entry>\n<entry><title>Invoice #42</title><author><name>Billing</name></author></entry></feed>"}, "out": {"mails":[{"from":"Ada Lovelace","link":null,"received":null,"snippet":"…","subject":"Lunch > plans"},{"from":"Billing","link":null,"received":null,"snippet":"","subject":"Invoice #42"}],"unread":2}},
+  {"name": "word &lt;", "in": {"limit":20,"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed version=\"0.3\" xmlns=\"http://purl.org/atom/ns#\"><title>Gmail - Inbox</title>\n<fullcount>2</fullcount><entry><title>Lunch &lt; plans</title><summary>…</summary><author><name>Ada Lovelace</name><email>ada@example.com</email></author></entry>\n<entry><title>Invoice #42</title><author><name>Billing</name></author></entry></feed>"}, "out": {"mails":[{"from":"Ada Lovelace","link":null,"received":null,"snippet":"…","subject":"Lunch < plans"},{"from":"Billing","link":null,"received":null,"snippet":"","subject":"Invoice #42"}],"unread":2}},
+  {"name": "word &quot;", "in": {"limit":20,"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed version=\"0.3\" xmlns=\"http://purl.org/atom/ns#\"><title>Gmail - Inbox</title>\n<fullcount>2</fullcount><entry><title>Lunch &quot; plans</title><summary>…</summary><author><name>Ada Lovelace</name><email>ada@example.com</email></author></entry>\n<entry><title>Invoice #42</title><author><name>Billing</name></author></entry></feed>"}, "out": {"mails":[{"from":"Ada Lovelace","link":null,"received":null,"snippet":"…","subject":"Lunch \" plans"},{"from":"Billing","link":null,"received":null,"snippet":"","subject":"Invoice #42"}],"unread":2}},
+  {"name": "word >", "in": {"limit":20,"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed version=\"0.3\" xmlns=\"http://purl.org/atom/ns#\"><title>Gmail - Inbox</title>\n<fullcount>2</fullcount><entry><title>Lunch &gt; plans</title><summary>…</summary><author><name>Ada Lovelace</name><email>ada@example.com</email></author>>\n<entry><title>Invoice #42</title><author><name>Billing</name></author></entry></feed>"}, "out": {"mails":[{"from":"Ada Lovelace","link":null,"received":null,"snippet":"…","subject":"Lunch > plans"}],"unread":2}}
+]}
+]}

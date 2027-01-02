@@ -1,0 +1,46 @@
+{"format": 1, "source": "SidebarSlidePage.swift", "functions": [
+{"id": "SidebarSlidePage.drift", "takes": [["self", "SidebarSlidePage"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": 0}
+]},
+{"id": "SidebarSlidePage.farEdgeDrift(sidebarOnLeft:)", "takes": [["self", "SidebarSlidePage"], ["sidebarOnLeft", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{},"sidebarOnLeft":false}, "out": 0},
+  {"name": "edge 2", "in": {"self":{},"sidebarOnLeft":true}, "out": 0}
+]},
+{"id": "SidebarSlidePage.frame(from:to:progress:)", "takes": [["from", "CGRect"], ["to", "CGRect"], ["p", "Double"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"from":{"height":800,"width":220,"x":0,"y":0},"p":0,"to":{"height":800,"width":970,"x":230,"y":0}}, "out": {"height":800,"width":220,"x":0,"y":0}},
+  {"name": "from the tests 2", "in": {"from":{"height":800,"width":586.2617520326312,"x":112.32027062334025,"y":0},"p":0,"to":{"height":800,"width":220,"x":0,"y":0}}, "out": {"height":800,"width":586.2617520326312,"x":112.32027062334025,"y":0}},
+  {"name": "from the tests 3", "in": {"from":{"height":800,"width":220,"x":0,"y":0},"p":0.488349002710175,"to":{"height":800,"width":970,"x":230,"y":0}}, "out": {"height":800,"width":586.2617520326312,"x":112.32027062334025,"y":0}},
+  {"name": "edge 1", "in": {"from":{"height":3.47,"width":3.47,"x":1,"y":2.5},"p":0.495,"to":{"height":1379.99,"width":0.414,"x":3.47,"y":9.99}}, "out": {"height":684.8474,"width":1.9572800000000001,"x":2.22265,"y":6.2075499999999995}},
+  {"name": "edge 2", "in": {"from":{"height":7,"width":7,"x":7,"y":800},"p":7,"to":{"height":0.72,"width":0.745,"x":0.353,"y":0.495}}, "out": {"height":-36.96,"width":-36.785,"x":-39.529,"y":-4796.535}},
+  {"name": "edge 3", "in": {"from":{"height":11.99,"width":0.1,"x":0.1,"y":23},"p":194.18,"to":{"height":8.298,"width":0.415,"x":-0.01,"y":2}}, "out": {"height":-704.9225600000001,"width":61.26669999999999,"x":-21.2598,"y":-4054.78}},
+  {"name": "from the tests 4", "in": {"from":{"height":800,"width":220,"x":0,"y":0},"p":1,"to":{"height":720,"width":890,"x":270,"y":40}}, "out": {"height":720,"width":890,"x":270,"y":40}}
+]},
+{"id": "SidebarSlidePage.isEmpty", "takes": [["self", "SidebarSlidePage"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": true}
+]},
+{"id": "SidebarSlidePage.leftEdgeDrift", "takes": [["self", "SidebarSlidePage"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": 0}
+]},
+{"id": "SidebarSlidePage.nearEdgeDrift(sidebarOnLeft:)", "takes": [["self", "SidebarSlidePage"], ["sidebarOnLeft", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{},"sidebarOnLeft":true}, "out": 0},
+  {"name": "edge 2", "in": {"self":{},"sidebarOnLeft":false}, "out": 0}
+]},
+{"id": "SidebarSlidePage.record(_:drawn:)", "takes": [["self", "SidebarSlidePage"], ["frameInWindow", "CGRect"], ["drawn", "Bool"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"drawn":true,"frameInWindow":{"height":60,"width":1918.99,"x":6,"y":1919.99},"self":{}}, "out": {"self":{"changed":{"samples":1}}}},
+  {"name": "edge 2", "in": {"drawn":true,"frameInWindow":{"height":7,"width":37,"x":0.9,"y":1130},"self":{}}, "out": {"self":{"changed":{"samples":1}}}},
+  {"name": "edge 3", "in": {"drawn":false,"frameInWindow":{"height":10,"width":0.422,"x":0.43,"y":1079},"self":{}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"drawn":true,"frameInWindow":{"height":0.42,"width":0.999999,"x":1.5,"y":1380},"self":{}}, "out": {"self":{"changed":{"samples":1}}}},
+  {"name": "from the tests 1", "in": {"drawn":true,"frameInWindow":{"height":10,"width":100,"x":10,"y":0},"self":{"samples":0}}, "out": {"self":{"changed":{"samples":1}}}},
+  {"name": "from the tests 2", "in": {"drawn":false,"frameInWindow":{"height":10,"width":100,"x":60,"y":0},"self":{"samples":1}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "SidebarSlidePage.rightEdgeDrift", "takes": [["self", "SidebarSlidePage"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": 0}
+]},
+{"id": "SidebarSlidePages.arcs", "takes": [], "gives": "SidebarSlidePages", "cases": [
+  {"name": "value", "out": "live"}
+]},
+{"id": "SidebarSlidePages.freezesPages", "takes": [["self", "SidebarSlidePages"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"live"}, "out": false},
+  {"name": "edge 2", "in": {"self":"frozen"}, "out": true}
+]}
+]}

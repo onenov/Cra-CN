@@ -1,0 +1,63 @@
+{"format": 1, "source": "CrashedPage.swift", "functions": [
+{"id": "CrashedPage.block", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 181}
+]},
+{"id": "CrashedPage.codeFrame(card:text:)", "takes": [["size", "CGSize"], ["text", "CGSize"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"size":{"height":840,"width":1},"text":{"height":840,"width":113.69}}, "out": {"height":840,"width":118,"x":-136,"y":-20}},
+  {"name": "edge 2", "in": {"size":{"height":95.99,"width":15},"text":{"height":21.874,"width":8}}, "out": {"height":21.874,"width":12,"x":-16,"y":54.116}},
+  {"name": "edge 3", "in": {"size":{"height":1.01,"width":0.01},"text":{"height":2.01,"width":3}}, "out": {"height":2.01,"width":7,"x":-25.99,"y":-21}},
+  {"name": "edge 4", "in": {"size":{"height":860,"width":1},"text":{"height":840,"width":113.69}}, "out": {"height":840,"width":118,"x":-136,"y":0}},
+  {"name": "edge 5", "in": {"size":{"height":8,"width":1.01},"text":{"height":32,"width":8}}, "out": {"height":32,"width":12,"x":-29.99,"y":-44}},
+  {"name": "edge 6", "in": {"size":{"height":83.4,"width":859},"text":{"height":4,"width":24}}, "out": {"height":4,"width":28,"x":812,"y":59.400000000000006}}
+]},
+{"id": "CrashedPage.codeInset", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":20,"width":21}}
+]},
+{"id": "CrashedPage.codeText(_:)", "takes": [["code", "Int"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"code":50}, "out": "Error code: 50"},
+  {"name": "edge 2", "in": {"code":255}, "out": "Error code: 255"},
+  {"name": "edge 3", "in": {"code":6}, "out": "Error code: 6"},
+  {"name": "edge 4", "in": {"code":15}, "out": "Error code: 15"},
+  {"name": "edge 5", "in": {"code":96}, "out": "Error code: 96"},
+  {"name": "edge 6", "in": {"code":101}, "out": "Error code: 101"}
+]},
+{"id": "CrashedPage.face", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":103,"width":96}}
+]},
+{"id": "CrashedPage.fontSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "CrashedPage.gap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 59.5}
+]},
+{"id": "CrashedPage.ground", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.13333333333333333}
+]},
+{"id": "CrashedPage.ink", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.396078431372549}
+]},
+{"id": "CrashedPage.labelMargin", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "CrashedPage.layout(card:line:scale:)", "takes": [["size", "CGSize"], ["line", "CGSize"], ["scale", "CGFloat"]], "gives": "(face: CGRect?, line: CGRect)", "cases": [
+  {"name": "edge 1", "in": {"line":{"height":15,"width":580},"scale":1.000001,"size":{"height":200,"width":200}}, "out": {"face":null,"line":{"height":15,"width":580,"x":-189.99981000019002,"y":92.999907000093}}},
+  {"name": "edge 2", "in": {"line":{"height":2.01,"width":128},"scale":129,"size":{"height":226.99,"width":255}}, "out": {"face":{"height":103,"width":96,"x":79.50387596899225,"y":22.992248062015506},"line":{"height":2.01,"width":128,"x":63.50387596899225,"y":185.49612403100775}}},
+  {"name": "edge 3", "in": {"line":{"height":544,"width":381.5},"scale":6.5,"size":{"height":544,"width":544}}, "out": {"face":null,"line":{"height":544,"width":381.5,"x":81.23076923076923,"y":0}}},
+  {"name": "edge 4", "in": {"line":{"height":85.5,"width":85.5},"scale":358,"size":{"height":290.99,"width":291}}, "out": {"face":null,"line":{"height":85.5,"width":85.5,"x":102.75139664804469,"y":102.74581005586592}}},
+  {"name": "edge 5", "in": {"line":{"height":12,"width":1},"scale":0,"size":{"height":812,"width":1.25}}, "out": {"face":{"height":103,"width":96,"x":"NaN","y":"NaN"},"line":{"height":12,"width":1,"x":"NaN","y":"NaN"}}},
+  {"name": "edge 6", "in": {"line":{"height":811,"width":646.5},"scale":0,"size":{"height":0,"width":1388}}, "out": {"face":null,"line":{"height":811,"width":646.5,"x":"NaN","y":"NaN"}}},
+  {"name": "edge 7", "in": {"line":{"height":9.99,"width":2},"scale":9.98,"size":{"height":1.25,"width":0.25}}, "out": {"face":null,"line":{"height":9.99,"width":2,"x":-0.9018036072144289,"y":-4.408817635270541}}},
+  {"name": "edge 8", "in": {"line":{"height":179.99,"width":648.99},"scale":-1,"size":{"height":179.99,"width":649}}, "out": {"face":null,"line":{"height":179.99,"width":648.99,"x":0,"y":0}}},
+  {"name": "edge 9", "in": {"line":{"height":82.02,"width":0},"scale":0.343333,"size":{"height":82.01,"width":1.99}}, "out": {"face":null,"line":{"height":82.02,"width":0,"x":0,"y":0}}},
+  {"name": "from the tests 1", "in": {"line":{"height":16,"width":227},"scale":1,"size":{"height":649,"width":811}}, "out": {"face":{"height":103,"width":96,"x":358,"y":234},"line":{"height":16,"width":227,"x":292,"y":397}}},
+  {"name": "from the tests 2", "in": {"line":{"height":16,"width":227},"scale":2,"size":{"height":180,"width":400}}, "out": {"face":null,"line":{"height":16,"width":227,"x":86.5,"y":82}}}
+]},
+{"id": "CrashedPage.line", "takes": [], "gives": "(before: String, link: String, after: String)", "cases": [
+  {"name": "value", "out": {"after":" the page?","before":"Tab crashed. Maybe ","link":"reload"}}
+]},
+{"id": "CrashedPage.shows(ended:)", "takes": [["ended", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"ended":" Tab crashed. Maybe  "}, "out": true},
+  {"name": "edge 2", "in": {"ended":"normal exit"}, "out": false},
+  {"name": "from the tests 1", "in": {"ended":""}, "out": false}
+]}
+]}

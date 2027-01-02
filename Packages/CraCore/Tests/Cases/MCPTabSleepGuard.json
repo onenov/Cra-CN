@@ -1,0 +1,21 @@
+{"format": 1, "source": "MCPTabSleepGuard.swift", "functions": [
+{"id": "MCPTabSleepGuard.busyMessage", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Tab is busy with another MCP action. Inspect its result before continuing."}
+]},
+{"id": "MCPTabSleepGuard.evaluate(isShown:isBusy:hasActiveTransfer:)", "takes": [["isShown", "Bool"], ["isBusy", "Bool"], ["hasActiveTransfer", "Bool"]], "gives": "MCPTabSleepGuard.Decision", "cases": [
+  {"name": "edge 1", "in": {"hasActiveTransfer":false,"isBusy":false,"isShown":false}, "out": "allow"},
+  {"name": "edge 2", "in": {"hasActiveTransfer":true,"isBusy":false,"isShown":false}, "out": {"reject":{"code":"failed","message":"This tab has an active file transfer, so it stays awake."}}},
+  {"name": "edge 3", "in": {"hasActiveTransfer":false,"isBusy":true,"isShown":false}, "out": {"reject":{"code":"tabBusy","message":"Tab is busy with another MCP action. Inspect its result before continuing."}}},
+  {"name": "edge 4", "in": {"hasActiveTransfer":false,"isBusy":false,"isShown":true}, "out": {"reject":{"code":"failed","message":"This tab is on screen, so it stays awake."}}},
+  {"name": "edge 5", "in": {"hasActiveTransfer":true,"isBusy":true,"isShown":false}, "out": {"reject":{"code":"tabBusy","message":"Tab is busy with another MCP action. Inspect its result before continuing."}}},
+  {"name": "edge 6", "in": {"hasActiveTransfer":true,"isBusy":false,"isShown":true}, "out": {"reject":{"code":"failed","message":"This tab is on screen, so it stays awake."}}},
+  {"name": "edge 7", "in": {"hasActiveTransfer":false,"isBusy":true,"isShown":true}, "out": {"reject":{"code":"failed","message":"This tab is on screen, so it stays awake."}}},
+  {"name": "edge 8", "in": {"hasActiveTransfer":true,"isBusy":true,"isShown":true}, "out": {"reject":{"code":"failed","message":"This tab is on screen, so it stays awake."}}}
+]},
+{"id": "MCPTabSleepGuard.shownMessage", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "This tab is on screen, so it stays awake."}
+]},
+{"id": "MCPTabSleepGuard.transferMessage", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "This tab has an active file transfer, so it stays awake."}
+]}
+]}

@@ -37,21 +37,22 @@ public enum LiveFolderPluginProcess {
                 posts: posts, timeout: timeout, persistent: false, fetch: fetch)
     }
 
-    static func invokeQuickAction(executable: URL, script: String, input: Data, timeout: TimeInterval) throws -> Data {
+    static func invokeQuickAction(executable: URL, script: String, input: Data, timeout: TimeInterval,
+                                  starting: TimeInterval) throws -> Data {
         try run(executable: executable, script: script, method: "run", input: input, origins: [],
-                posts: [], timeout: timeout, persistent: true) { _ in throw failure("Quick Actions cannot fetch") }
+                posts: [], timeout: timeout, starting: starting, persistent: true) { _ in throw failure("Quick Actions cannot fetch") }
     }
 
     private static func run(executable: URL, script: String, method: String, input: Data,
                             origins: [LiveFolderSessionOrigin], posts: [String], timeout: TimeInterval,
-                            persistent: Bool, fetch: (LiveFolderPluginRequest) throws -> LiveFolderPluginResponse) throws -> Data {
+                            starting: TimeInterval = 0, persistent: Bool, fetch: (LiveFolderPluginRequest) throws -> LiveFolderPluginResponse) throws -> Data {
         let inputObject = try JSONSerialization.jsonObject(with: input, options: [.fragmentsAllowed])
         let invocation = try JSONSerialization.data(withJSONObject: ["script": script, "method": method, "input": inputObject])
         let payload = invocation + Data([10])
 
         var retriedIdleCrash = false
         while true {
-            let acquired = persistent ? try pool.acquire(executable: executable)
+            let acquired = persistent ? try pool.acquire(executable: executable, starting: starting)
                 : (worker: try LiveFolderPluginWorker(executable: executable, persistent: false), reused: false)
             let worker = acquired.worker
             let timedOut = RunDeadline()
@@ -247,6 +248,25 @@ private final class LiveFolderPluginWorker: @unchecked Sendable {
         try? outgoing.fileHandleForReading.close()
     }
 
+    /// Waits until the host has loaded and given up files and the network, which it says with a "ready" line.
+    func waitUntilReady(_ limit: TimeInterval) throws {
+        let deadline = RunDeadline()
+        let watchdog = DispatchWorkItem { [self] in
+            if deadline.expire() { killIfAlive() }
+        }
+        DispatchQueue.global().asyncAfter(deadline: .now() + limit, execute: watchdog)
+        defer { watchdog.cancel() }
+        do {
+            let message = try JSONSerialization.jsonObject(with: readLine()) as? [String: Any]
+            guard deadline.finish(), message?["type"] as? String == "ready" else {
+                throw LiveFolderPluginError.executionFailed(message?["message"] as? String ?? "Plugin host didn't get ready")
+            }
+        } catch {
+            terminate()
+            throw error is WorkerIOError ? LiveFolderPluginError.executionFailed("Plugin host stopped before it was ready") : error
+        }
+    }
+
     func writeAll(_ data: Data) throws {
         let fd = incoming.fileHandleForWriting.fileDescriptor
         try data.withUnsafeBytes { raw in
@@ -285,7 +305,7 @@ private final class LiveFolderPluginWorkerPool: @unchecked Sendable {
     private let lock = NSLock()
     private var idle: (worker: LiveFolderPluginWorker, executable: URL, token: UUID)?
 
-    func acquire(executable: URL) throws -> (worker: LiveFolderPluginWorker, reused: Bool) {
+    func acquire(executable: URL, starting: TimeInterval) throws -> (worker: LiveFolderPluginWorker, reused: Bool) {
         lock.lock()
         let previous = idle
         idle = nil
@@ -294,7 +314,9 @@ private final class LiveFolderPluginWorkerPool: @unchecked Sendable {
             if previous.executable == executable && previous.worker.isAlive { return (previous.worker, true) }
             previous.worker.terminate()
         }
-        return (try LiveFolderPluginWorker(executable: executable, persistent: true), false)
+        let worker = try LiveFolderPluginWorker(executable: executable, persistent: true)
+        try worker.waitUntilReady(starting)
+        return (worker, false)
     }
 
     func release(_ worker: LiveFolderPluginWorker, executable: URL) {

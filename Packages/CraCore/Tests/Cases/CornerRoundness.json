@@ -1,0 +1,45 @@
+{"format": 1, "source": "CornerRoundness.swift", "functions": [
+{"id": "CornerRoundness.arc", "takes": [], "gives": "CornerRoundness", "cases": [
+  {"name": "value", "out": {"factor":1}}
+]},
+{"id": "CornerRoundness.arcPercent", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 100}
+]},
+{"id": "CornerRoundness.clampedPercent(_:)", "takes": [["percent", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"percent":100}, "out": 100},
+  {"name": "edge 1", "in": {"percent":0}, "out": 0},
+  {"name": "edge 2", "in": {"percent":10.01}, "out": 10},
+  {"name": "edge 3", "in": {"percent":255}, "out": 200},
+  {"name": "edge 4", "in": {"percent":31.929}, "out": 30},
+  {"name": "edge 5", "in": {"percent":44}, "out": 40},
+  {"name": "from the tests 2", "in": {"percent":"NaN"}, "out": 100},
+  {"name": "from the tests 3", "in": {"percent":"Infinity"}, "out": 100}
+]},
+{"id": "CornerRoundness.concentric(outer:inset:)", "takes": [["outer", "CGFloat"], ["inset", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"inset":0,"outer":10}, "out": 10},
+  {"name": "from the tests 2", "in": {"inset":12,"outer":10}, "out": 0},
+  {"name": "edge 1", "in": {"inset":200.01,"outer":10}, "out": 0},
+  {"name": "edge 2", "in": {"inset":8.99,"outer":2.99}, "out": 0},
+  {"name": "from the tests 3", "in": {"inset":4,"outer":10}, "out": 6},
+  {"name": "from the tests 4", "in": {"inset":8,"outer":10}, "out": 2}
+]},
+{"id": "CornerRoundness.isArc", "takes": [["self", "CornerRoundness"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"percent":9999.99}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"percent":7}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"percent":100}}, "out": true}
+]},
+{"id": "CornerRoundness.percentRange", "takes": [], "gives": "ClosedRange<Double>", "cases": [
+  {"name": "value", "out": [0,200]}
+]},
+{"id": "CornerRoundness.percentStep", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "CornerRoundness.radius(arc:side:)", "takes": [["self", "CornerRoundness"], ["arc", "CGFloat"], ["side", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"arc":22,"self":{"percent":12},"side":22}, "out": 2},
+  {"name": "edge 2", "in": {"arc":100.01,"self":{"percent":100},"side":2}, "out": 1},
+  {"name": "edge 3", "in": {"arc":9.99,"self":{"percent":11.99},"side":254}, "out": 1},
+  {"name": "edge 4", "in": {"arc":6,"self":{"percent":4},"side":256}, "out": 0},
+  {"name": "edge 5", "in": {"arc":-0.91,"self":{"percent":0.09},"side":0.0005}, "out": 0},
+  {"name": "edge 6", "in": {"arc":65,"self":{"percent":65},"side":65}, "out": 32}
+]}
+]}

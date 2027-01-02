@@ -1,0 +1,8 @@
+# With sleeping for memory switched off, macOS calling the shortage critical sweeps nothing. On is tab-sleep-critical-memory.
+budget rss=700 stalls50=25
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "tabSleepAtCriticalMemory": false, "tabSleepOnMemoryPressure": false}
+cra://open?url=${PAGE}?n=first
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?memoryPressure=critical
+wait 1
+reject-log tab sleep: memory pressure

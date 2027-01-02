@@ -1,0 +1,66 @@
+# promise: #3210
+# A card beside a sidebar row goes when the sidebar slides: the pointer holds still in a swipe, so the row never saw it
+# leave, and the card stayed up over the Library and over the tabs after it. The same for Library opened from its action,
+# another space from its shortcut, and the Previews card beside a pinned tab. folder-preview-dismiss-on-swipe is the folder's.
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "askOnPage": false}
+budget perfcpu=0.2   # a short run
+pace 0.1
+cra://debug?windowSize=1200x800
+cra://open?url=${PAGE}?n=one
+expect-log loaded 127\.0\.0\.1
+cra://open?url=${PAGE}?n=two
+wait 3
+cra://debug?tabHoverCardOn=1
+
+cra://debug?tabHoverCardRow=n=one
+wait 0.5
+cra://debug?tabHoverCard=before-swipe
+expect-log tab hover card before-swipe: [0-9]+x[0-9]+
+cra://debug?swipe=1,10&holdSwipe=1100
+wait 0.25
+cra://debug?tabHoverCard=in-motion
+expect-log tab hover card in-motion: none$
+wait 1.4
+cra://debug?tabHoverCard=after-swipe
+expect-log tab hover card after-swipe: none$
+
+# The row takes a card again afterwards.
+cra://debug?tabHoverCardRow=n=one
+wait 0.5
+cra://debug?tabHoverCard=before-library
+expect-log tab hover card before-library: [0-9]+x[0-9]+
+cra://action/openLibrary
+wait 0.6
+cra://debug?tabHoverCard=in-library
+expect-log tab hover card in-library: none$
+cra://action/openLibrary
+wait 0.8
+cra://debug?tabHoverCard=back
+expect-log tab hover card back: none$
+
+cra://debug?gmailPreview=2
+wait 0.5
+cra://debug?previewShown=before-swipe
+expect-log preview card before-swipe: shown
+cra://debug?swipe=1,10&holdSwipe=1100
+wait 0.25
+cra://debug?previewShown=in-motion
+expect-log preview card in-motion: none
+wait 1.4
+
+# Another space, from its shortcut.
+cra://action/newSpace
+wait 1
+cra://debug?spaceCreation=type:Second
+cra://debug?spaceCreation=create
+expect-log space creation made "Second"
+cra://action/space1
+wait 1
+cra://debug?tabHoverCardRow=n=one
+wait 0.5
+cra://debug?tabHoverCard=before-space
+expect-log tab hover card before-space: [0-9]+x[0-9]+
+cra://action/space2
+wait 1
+cra://debug?tabHoverCard=in-space
+expect-log tab hover card in-space: none$

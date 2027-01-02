@@ -71,6 +71,21 @@ public enum MobileSearchSheet {
                height: CGFloat(rows) * rowHeight)
     }
 
+    /// Where the rows show: down from the middle of the field, whose rounded shape they go on under as they are dragged
+    /// up, to the list's end (measured from an Arc Search recording, #3147; they stopped `rowsTopGap` below the field).
+    public static func rowsWindow(field: CGRect, list: CGRect) -> CGRect {
+        CGRect(x: list.minX, y: field.midY, width: list.width, height: max(0, list.maxY - field.midY))
+    }
+
+    /// A row under the finger, from the same recording: a rounded fill inside the row, which shrinks a little with
+    /// what it holds.
+    public static let pressedCornerRadius: CGFloat = 9
+    public static let pressedScale: CGFloat = 0.98
+    public static let pressedFade: TimeInterval = 0.15
+    public static func pressedFill(row: CGSize) -> CGRect {
+        CGRect(origin: .zero, size: row).insetBy(dx: 8, dy: 2)
+    }
+
     /// The sheet's height above the keyboard: 302 pt, whatever is typed.
     public static var height: CGFloat {
         topInset + fieldHeight + rowsTopGap + CGFloat(visibleRows) * rowHeight + bottomInset

@@ -1,0 +1,28 @@
+{"format": 1, "source": "CommandBarShadow.swift", "functions": [
+{"id": "CommandBarShadow.darkness(outside:edge:)", "takes": [["d", "Double"], ["edge", "CommandBarShadow.Edge"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"d":1,"edge":"above"}, "out": 0.11683186077289352},
+  {"name": "from the tests 2", "in": {"d":1,"edge":"below"}, "out": 0.2867613684281806},
+  {"name": "from the tests 3", "in": {"d":1,"edge":"beside"}, "out": 0.2012829032970082},
+  {"name": "edge 1", "in": {"d":0.012,"edge":"below"}, "out": 0.2899461626047865},
+  {"name": "edge 2", "in": {"d":3599.99,"edge":"beside"}, "out": 0},
+  {"name": "from the tests 4", "in": {"d":10,"edge":"below"}, "out": 0.25617886015140207}
+]},
+{"id": "CommandBarShadow.drop", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "CommandBarShadow.layerOpacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.48}
+]},
+{"id": "CommandBarShadow.layerRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 47}
+]},
+{"id": "CommandBarShadow.margin", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 156}
+]},
+{"id": "CommandBarShadow.opacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.41}
+]},
+{"id": "CommandBarShadow.sigma", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 44}
+]}
+]}

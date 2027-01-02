@@ -1,0 +1,105 @@
+{"format": 1, "source": "HeadlessLaunch.swift", "functions": [
+{"id": "HeadlessLaunch.Refusal.message", "takes": [["self", "HeadlessLaunch.Refusal"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"everydayFolder"}, "out": "Cra headless: needs a data folder of its own, pass --user-data-dir=<new folder>.\n"},
+  {"name": "edge 2", "in": {"self":"keychainProfile"}, "out": "Cra headless: this data folder holds the logins of a Cra with windows, pass --user-data-dir=<new folder>.\n"}
+]},
+{"id": "HeadlessLaunch.activationPolicyAtLaunch(headless:startedByAppLauncher:)", "takes": [["headless", "Bool"], ["startedByAppLauncher", "Bool"]], "gives": "HeadlessLaunch.ActivationPolicy", "cases": [
+  {"name": "from the tests 1", "in": {"headless":true,"startedByAppLauncher":true}, "out": "prohibited"},
+  {"name": "from the tests 2", "in": {"headless":false,"startedByAppLauncher":true}, "out": "accessory"},
+  {"name": "from the tests 3", "in": {"headless":false,"startedByAppLauncher":false}, "out": "regular"},
+  {"name": "from the tests 4", "in": {"headless":true,"startedByAppLauncher":false}, "out": "prohibited"}
+]},
+{"id": "HeadlessLaunch.chromiumUserDataDir(arguments:)", "takes": [["arguments", "[String]"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":["Cra"]}, "out": null},
+  {"name": "from the tests 2", "in": {"arguments":["Cra","--user-data-dir="]}, "out": null},
+  {"name": "from the tests 3", "in": {"arguments":["Cra","--","--user-data-dir=/tmp/ignored"]}, "out": null},
+  {"name": "from the tests 4", "in": {"arguments":["Cra","--user-data-dir=/Chromium"]}, "out": "/Chromium"},
+  {"name": "edge 1", "in": {"arguments":["=","--headless","--no-first-run"]}, "out": null},
+  {"name": "edge 2", "in": {"arguments":["example.com","Cra","Cra--user-data-dir=/tmp/first","Cra"]}, "out": null},
+  {"name": "from the tests 5", "in": {"arguments":["Cra","--user-data-dir=/tmp/pw-profile"]}, "out": "/tmp/pw-profile"},
+  {"name": "from the tests 6", "in": {"arguments":["Cra","--user-data-dir=/tmp/copy/Chromium"]}, "out": "/tmp/copy/Chromium"},
+  {"name": "from the tests 7", "in": {"arguments":["Cra","--user-data-dir=/tmp/headed-profile"]}, "out": "/tmp/headed-profile"},
+  {"name": "from the tests 8", "in": {"arguments":["Cra","--user-data-dir=/var/tmp/cra-default-support"]}, "out": "/var/tmp/cra-default-support"},
+  {"name": "from the tests 9", "in": {"arguments":["Cra","--user-data-dir=/tmp/first","--user-data-dir=/tmp/second"]}, "out": "/tmp/second"}
+]},
+{"id": "HeadlessLaunch.dataFolder(arguments:environment:defaultFolder:)", "takes": [["arguments", "[String]"], ["environment", "[String: String]"], ["defaultFolder", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":["Cra","--user-data-dir="],"defaultFolder":"/var/tmp/cra-default-support","environment":{}}, "out": null},
+  {"name": "from the tests 2", "in": {"arguments":["Cra","--user-data-dir=/Chromium"],"defaultFolder":"/var/tmp/cra-default-support","environment":{}}, "out": "/Chromium/.cra"},
+  {"name": "from the tests 3", "in": {"arguments":["Cra","--","--user-data-dir=/tmp/ignored"],"defaultFolder":"/var/tmp/cra-default-support","environment":{}}, "out": null},
+  {"name": "from the tests 4", "in": {"arguments":["Cra","--user-data-dir=/tmp/copy/Chromium"],"defaultFolder":"/var/tmp/cra-default-support","environment":{}}, "out": "/tmp/copy"},
+  {"name": "from the tests 5", "in": {"arguments":["Cra","--user-data-dir=/tmp/pw-profile"],"defaultFolder":"/var/tmp/cra-default-support","environment":{"CRA_DATA_DIR":""}}, "out": "/tmp/pw-profile/.cra"},
+  {"name": "from the tests 6", "in": {"arguments":["Cra","--user-data-dir=/var/tmp/cra-default-support/Chromium"],"defaultFolder":"/var/tmp/cra-default-support","environment":{}}, "out": null},
+  {"name": "from the tests 7", "in": {"arguments":["Cra","--user-data-dir=/tmp/pw-profile"],"defaultFolder":"/var/tmp/cra-default-support","environment":{"CRA_DATA_DIR":"/tmp/explicit"}}, "out": null},
+  {"name": "edge 1", "in": {"arguments":[],"defaultFolder":"--","environment":{}}, "out": null},
+  {"name": "edge 2", "in": {"arguments":[],"defaultFolder":"--user-data-dir=/tmp/pw-profile","environment":{"/tmp/second/.cra":"--user-data-dir=/tmp/secondCra"}}, "out": null},
+  {"name": "edge 3", "in": {"arguments":["CRA_DATA_DIR","👩‍👩‍👧🇩🇰","--headless","/","--user-data-dir=/tmp/copy/Chromium","Chromium"],"defaultFolder":"Cra headless: this data folder holds the logins of a Cra with windows, pass --user-data-dir=<new folder>.\nCra","environment":{"--user-data-dir=/tmp/copy/Chromium--user-data-dir=/tmp/first":"CRA_DAT","/tmp/explicit":"👩‍👩‍👧🇩🇰"}}, "out": "/tmp/copy"},
+  {"name": "edge 4", "in": {"arguments":["007","Moved/Cra","--no-first-run","||ads.example.com^"],"defaultFolder":"Cra","environment":{}}, "out": null},
+  {"name": "from the tests 8", "in": {"arguments":["Cra","--user-data-dir=/tmp/headed-profile"],"defaultFolder":"/var/tmp/cra-default-support","environment":{}}, "out": "/tmp/headed-profile/.cra"},
+  {"name": "from the tests 9", "in": {"arguments":["Cra","--headless=new","--user-data-dir=/tmp/pw-profile"],"defaultFolder":"/var/tmp/cra-default-support","environment":{}}, "out": "/tmp/pw-profile/.cra"},
+  {"name": "from the tests 10", "in": {"arguments":["Cra","--user-data-dir=/tmp/first","--user-data-dir=/tmp/second"],"defaultFolder":"/var/tmp/cra-default-support","environment":{}}, "out": "/tmp/second/.cra"},
+  {"name": "from the tests 11", "in": {"arguments":["Cra","--user-data-dir=/tmp/headless-launch-00000001-0000-4000-8000-000000000001/Moved/Cra/Chromium"],"defaultFolder":"/tmp/headless-launch-00000001-0000-4000-8000-000000000001/Cra","environment":{}}, "out": "/tmp/headless-launch-00000001-0000-4000-8000-000000000001/Moved/Cra"}
+]},
+{"id": "HeadlessLaunch.dropsExtensionStartUpPages(headless:)", "takes": [["headless", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"headless":true}, "out": false},
+  {"name": "from the tests 2", "in": {"headless":false}, "out": true}
+]},
+{"id": "HeadlessLaunch.enablesDesktopServices(headless:)", "takes": [["headless", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"headless":true}, "out": false},
+  {"name": "from the tests 2", "in": {"headless":false}, "out": true}
+]},
+{"id": "HeadlessLaunch.headlessSwitch", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "--headless"}
+]},
+{"id": "HeadlessLaunch.isHeadless(arguments:)", "takes": [["arguments", "[String]"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":[]}, "out": false},
+  {"name": "from the tests 2", "in": {"arguments":["Cra","-headless"]}, "out": true},
+  {"name": "from the tests 3", "in": {"arguments":["Cra"," -- ","--headless"]}, "out": false},
+  {"name": "from the tests 4", "in": {"arguments":["Cra"]}, "out": false},
+  {"name": "from the tests 5", "in": {"arguments":["Cra","--remote-debugging-port=9222","--headless=new","about:blank"]}, "out": true},
+  {"name": "edge 1", "in": {"arguments":["Cra headless: needs a data folder of its own, pass --user-data-dir=<new folder>.\n","https://github.com/crabrowser/cra/issues/2658","a","a"]}, "out": false},
+  {"name": "edge 2", "in": {"arguments":["=","true"]}, "out": false},
+  {"name": "edge 3", "in": {"arguments":[".cra","Cr"]}, "out": false},
+  {"name": "edge 4", "in": {"arguments":["*.example.com","0"]}, "out": false},
+  {"name": "from the tests 6", "in": {"arguments":["Cra","--headless="]}, "out": true}
+]},
+{"id": "HeadlessLaunch.needsOnboarding(hasSeenImportPrompt:tabCount:arguments:)", "takes": [["hasSeenImportPrompt", "Bool"], ["tabCount", "Int"], ["arguments", "[String]"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":["Cra"],"hasSeenImportPrompt":true,"tabCount":0}, "out": false},
+  {"name": "from the tests 2", "in": {"arguments":["Cra","--headless=new"],"hasSeenImportPrompt":false,"tabCount":0}, "out": false},
+  {"name": "from the tests 3", "in": {"arguments":["Cra","--no-first-run"],"hasSeenImportPrompt":false,"tabCount":0}, "out": false},
+  {"name": "from the tests 4", "in": {"arguments":["Cra","--headless=new","--no-first-run"],"hasSeenImportPrompt":false,"tabCount":0}, "out": false},
+  {"name": "from the tests 5", "in": {"arguments":["Cra"],"hasSeenImportPrompt":false,"tabCount":0}, "out": true},
+  {"name": "edge 1", "in": {"arguments":["sub.example.co.uk","Chromium","--no-first-run"],"hasSeenImportPrompt":true,"tabCount":1}, "out": false},
+  {"name": "edge 2", "in": {"arguments":["--no-first-run","--no-first-run","--no-first-run","--no-first-run","--no-first-run--no-first-run","="],"hasSeenImportPrompt":false,"tabCount":257}, "out": false},
+  {"name": "edge 3", "in": {"arguments":[" ","/"],"hasSeenImportPrompt":false,"tabCount":13}, "out": false},
+  {"name": "from the tests 6", "in": {"arguments":["Cra"],"hasSeenImportPrompt":false,"tabCount":3}, "out": false}
+]},
+{"id": "HeadlessLaunch.noFirstRunSwitch", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "--no-first-run"}
+]},
+{"id": "HeadlessLaunch.promptsOrStaysOnQuit(headless:)", "takes": [["headless", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"headless":true}, "out": false},
+  {"name": "from the tests 2", "in": {"headless":false}, "out": true}
+]},
+{"id": "HeadlessLaunch.reopensDirectlyAfterReplace(headless:hasCustomDataDir:)", "takes": [["headless", "Bool"], ["hasCustomDataDir", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"hasCustomDataDir":true,"headless":true}, "out": true},
+  {"name": "from the tests 2", "in": {"hasCustomDataDir":true,"headless":false}, "out": true},
+  {"name": "from the tests 3", "in": {"hasCustomDataDir":false,"headless":true}, "out": true},
+  {"name": "from the tests 4", "in": {"hasCustomDataDir":false,"headless":false}, "out": false}
+]},
+{"id": "HeadlessLaunch.skipsFirstRun(arguments:)", "takes": [["arguments", "[String]"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":["Cra"]}, "out": false},
+  {"name": "from the tests 2", "in": {"arguments":["Cra","--headless=new"]}, "out": true},
+  {"name": "from the tests 3", "in": {"arguments":["Cra","--","--no-first-run"]}, "out": false},
+  {"name": "from the tests 4", "in": {"arguments":["Cra","--no-first-run"]}, "out": true},
+  {"name": "edge 1", "in": {"arguments":["Cra headless: this data folder holds the logins of a Cra with windows, pass --user-data-dir=<new folder>.\n","https://www.example.com/path/page.html?q=1&b=two#part","="]}, "out": false},
+  {"name": "edge 2", "in": {"arguments":["--headless","--","--n","Cra headless: needs a data folder of its own, pass --user-data-dir=<new folder>.\nhttps://github.com/crabrowser/cra/issues/2658"," \t\n\u000b\f\r","Cra"]}, "out": false},
+  {"name": "edge 3", "in": {"arguments":["Cra.Cra headless: needs a data folder of its own, pass --user-data-dir=<new folder>.\n","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","Cra.Cra headless: needs a data folder of its own, pass --user-data-dir=<new folder>.\n","Cra.Cra headless: needs a data folder of its own, pass --user-data-dir=<new folder>.\n","Cra","Cra"]}, "out": false},
+  {"name": "edge 4", "in": {"arguments":["about:blank","Ca"]}, "out": false}
+]},
+{"id": "HeadlessLaunch.startupFailureAction(headless:anotherInstanceWasNotified:)", "takes": [["headless", "Bool"], ["anotherInstanceWasNotified", "Bool"]], "gives": "HeadlessLaunch.StartupFailureAction", "cases": [
+  {"name": "from the tests 1", "in": {"anotherInstanceWasNotified":true,"headless":true}, "out": {"exitQuietly":{"code":1}}},
+  {"name": "from the tests 2", "in": {"anotherInstanceWasNotified":true,"headless":false}, "out": "activateOtherInstanceAndExit"},
+  {"name": "from the tests 3", "in": {"anotherInstanceWasNotified":false,"headless":false}, "out": "showModalAndExit"},
+  {"name": "from the tests 4", "in": {"anotherInstanceWasNotified":false,"headless":true}, "out": {"exitQuietly":{"code":1}}}
+]}
+]}

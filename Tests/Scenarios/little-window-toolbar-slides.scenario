@@ -1,0 +1,19 @@
+# A Little Window's floating toolbar slides out and away, and the traffic lights fade with it.
+requires keyboard a Little Window
+budget rss=900 stalls50=40
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "defaultLinkDestination": {"littleWindow": {}}, "autoHideLittleWindowToolbar": true}
+pace 0.5
+cra://debug?externalURL=${PAGE}?n=slides
+wait 3
+cra://debug?littleToolbar=in
+expect-log littleToolbar in: floats=1 out=0 .* barHidden=1 lights=0
+cra://debug?littleToolbar=slideOut
+wait 1
+cra://debug?littleToolbar=slideIn
+wait 1
+expect-log littleToolbar slideOut: floats=1 out=1 .* lights=1
+cra://debug?littleToolbar=gone
+expect-log littleToolbar gone: floats=1 out=0 .* barHidden=1 lights=0
+cra://action/closeLittleWindows
+wait 1
+reject-log fault:

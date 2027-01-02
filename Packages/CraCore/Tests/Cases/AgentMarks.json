@@ -1,0 +1,118 @@
+{"format": 1, "source": "AgentMarks.swift", "functions": [
+{"id": "MCPAgentPresence.RowGlow.colours", "takes": [], "gives": "[(red: Double, green: Double, blue: Double)]", "cases": [
+  {"name": "value", "out": [{"blue":1,"green":0.3764705882352941,"red":0.2549019607843137},{"blue":0.9372549019607843,"green":0.37254901960784315,"red":0.5254901960784314},{"blue":0.6392156862745098,"green":0.4117647058823529,"red":0.6588235294117647},{"blue":0.4588235294117647,"green":0.6549019607843137,"red":0.9411764705882353}]}
+]},
+{"id": "MCPAgentPresence.RowGlow.edgeWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "MCPAgentPresence.RowGlow.frame(around:)", "takes": [["rect", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"rect":{"height":36,"width":220,"x":8,"y":40}}, "out": {"height":60,"width":244,"x":-4,"y":28}},
+  {"name": "edge 1", "in": {"rect":{"height":24.39,"width":40,"x":0.551,"y":465}}, "out": {"height":48.39,"width":64,"x":-11.449,"y":453}},
+  {"name": "edge 2", "in": {"rect":{"height":199,"width":11,"x":12,"y":12}}, "out": {"height":223,"width":35,"x":0,"y":0}},
+  {"name": "edge 3", "in": {"rect":{"height":0.019,"width":0.6,"x":12,"y":2}}, "out": {"height":24.019,"width":24.6,"x":0,"y":-10}},
+  {"name": "edge 4", "in": {"rect":{"height":40,"width":110.01,"x":110,"y":7}}, "out": {"height":64,"width":134.01,"x":98,"y":-5}},
+  {"name": "edge 5", "in": {"rect":{"height":0.01,"width":256,"x":256.01,"y":2.5}}, "out": {"height":24.01,"width":280,"x":244.01,"y":-9.5}}
+]},
+{"id": "MCPAgentPresence.RowGlow.halfPeriod", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2.4}
+]},
+{"id": "MCPAgentPresence.RowGlow.haloSource", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "MCPAgentPresence.RowGlow.outset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "MCPAgentPresence.RowGlow.peakOpacity", "takes": [], "gives": "Float", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "MCPAgentPresence.RowGlow.peakRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "MCPAgentPresence.RowGlow.restOpacity", "takes": [], "gives": "Float", "cases": [
+  {"name": "value", "out": 0.6}
+]},
+{"id": "MCPAgentPresence.RowGlow.restRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "MCPAgentPresence.RowGlow.stillRadius()", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4.5}
+]},
+{"id": "MCPAgentPresence.SidebarMark read and written", "takes": [["json", "MCPAgentPresence.SidebarMark"]], "gives": "MCPAgentPresence.SidebarMark", "cases": [
+  {"name": "edge 1", "in": {"json":"none"}, "out": "none"},
+  {"name": "edge 2", "in": {"json":"spaceFace"}, "out": "spaceFace"},
+  {"name": "edge 3", "in": {"json":"glow"}, "out": "glow"},
+  {"name": "edge 4", "in": {"json":"tint"}, "out": "tint"}
+]},
+{"id": "MCPAgentPresence.SidebarMark.moves(reduceMotion:)", "takes": [["reduceMotion", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"reduceMotion":true}, "out": false},
+  {"name": "from the tests 2", "in": {"reduceMotion":false}, "out": true}
+]},
+{"id": "MCPAgentPresence.SidebarMark.title", "takes": [["self", "MCPAgentPresence.SidebarMark"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"none"}, "out": "Face only"},
+  {"name": "edge 2", "in": {"self":"spaceFace"}, "out": "Face on the space"},
+  {"name": "edge 3", "in": {"self":"glow"}, "out": "Glow around the row"},
+  {"name": "edge 4", "in": {"self":"tint"}, "out": "Tinted row"}
+]},
+{"id": "MCPAgentPresence.agentCardLayout(neededLines:opened:lineHeight:rest:)", "takes": [["neededLines", "Int"], ["opened", "Bool"], ["lineHeight", "CGFloat"], ["rest", "CGFloat"]], "gives": "(lines: Int, height: CGFloat)", "cases": [
+  {"name": "from the tests 1", "in": {"lineHeight":15,"neededLines":1,"opened":true,"rest":33}, "out": {"height":33,"lines":1}},
+  {"name": "edge 1", "in": {"lineHeight":0.05,"neededLines":29,"opened":false,"rest":34}, "out": {"height":34,"lines":1}},
+  {"name": "edge 2", "in": {"lineHeight":1,"neededLines":1441,"opened":false,"rest":0}, "out": {"height":0,"lines":1}},
+  {"name": "edge 3", "in": {"lineHeight":1.99,"neededLines":-48,"opened":true,"rest":3.5}, "out": {"height":3.5,"lines":1}},
+  {"name": "from the tests 2", "in": {"lineHeight":15,"neededLines":1,"opened":true,"rest":40}, "out": {"height":40,"lines":1}},
+  {"name": "from the tests 3", "in": {"lineHeight":15,"neededLines":2,"opened":true,"rest":33}, "out": {"height":48,"lines":2}},
+  {"name": "from the tests 4", "in": {"lineHeight":15,"neededLines":2,"opened":false,"rest":33}, "out": {"height":33,"lines":1}}
+]},
+{"id": "MCPAgentPresence.cardClick(windowless:waitingHandoff:)", "takes": [["windowless", "Bool"], ["waitingHandoff", "Bool"]], "gives": "MCPAgentPresence.CardClick", "cases": [
+  {"name": "from the tests 1", "in": {"waitingHandoff":true,"windowless":true}, "out": "openHandoffWindow"},
+  {"name": "from the tests 2", "in": {"waitingHandoff":false,"windowless":true}, "out": "offerTakeOver"},
+  {"name": "from the tests 3", "in": {"waitingHandoff":false,"windowless":false}, "out": "openPage"},
+  {"name": "edge 1", "in": {"waitingHandoff":true,"windowless":false}, "out": "openHandoffWindow"}
+]},
+{"id": "MCPAgentPresence.cardStack(media:agents:onScreen:enabled:alwaysShow:)", "takes": [["media", "[UUID]"], ["agents", "[MCPAgentPresence.AgentCard]"], ["onScreen", "Set<UUID>"], ["enabled", "Bool"], ["alwaysShow", "Set<UUID>"]], "gives": "[MCPAgentPresence.CardItem]", "cases": [
+  {"name": "from the tests 1", "in": {"agents":[{"agent":"Agent","at":"2026-12-29T21:23:19.366Z","tab":"00000001-0000-4000-8000-000000000001","text":"Needs a hand"}],"alwaysShow":["00000001-0000-4000-8000-000000000001"],"enabled":false,"media":[],"onScreen":[]}, "out": [{"agent":["00000001-0000-4000-8000-000000000001"]}]},
+  {"name": "from the tests 2", "in": {"agents":[{"agent":"Claude Code","at":"2027-01-15T08:00:30Z","tab":"00000001-0000-4000-8000-000000000001","text":"Claude Code is clicking “Merge”"},{"agent":"Claude Code","at":"2027-01-15T08:00:10Z","tab":"00000002-0000-4000-8000-000000000002","text":"Claude Code is typing"},{"agent":"Codex","at":"2027-01-15T08:00:20Z","tab":"00000003-0000-4000-8000-000000000003","text":"Codex is scrolling"}],"alwaysShow":[],"enabled":true,"media":["00000004-0000-4000-8000-000000000004"],"onScreen":[]}, "out": [{"media":["00000004-0000-4000-8000-000000000004"]},{"agent":["00000002-0000-4000-8000-000000000002"]},{"agent":["00000003-0000-4000-8000-000000000003"]},{"agent":["00000001-0000-4000-8000-000000000001"]}]},
+  {"name": "from the tests 3", "in": {"agents":[{"agent":"Claude Code","at":"2027-01-15T08:00:30Z","tab":"00000001-0000-4000-8000-000000000001","text":"Claude Code is clicking “Merge”"},{"agent":"Claude Code","at":"2027-01-15T08:00:10Z","tab":"00000002-0000-4000-8000-000000000002","text":"Claude Code is typing"},{"agent":"Codex","at":"2027-01-15T08:00:20Z","tab":"00000003-0000-4000-8000-000000000003","text":"Codex is scrolling"}],"alwaysShow":[],"enabled":true,"media":["00000004-0000-4000-8000-000000000004"],"onScreen":["00000001-0000-4000-8000-000000000001"]}, "out": [{"media":["00000004-0000-4000-8000-000000000004"]},{"agent":["00000002-0000-4000-8000-000000000002"]},{"agent":["00000003-0000-4000-8000-000000000003"]}]},
+  {"name": "from the tests 4", "in": {"agents":[{"agent":"Claude Code","at":"2027-01-15T08:00:30Z","tab":"00000001-0000-4000-8000-000000000001","text":"Claude Code is clicking “Merge”"},{"agent":"Claude Code","at":"2027-01-15T08:00:10Z","tab":"00000002-0000-4000-8000-000000000002","text":"Claude Code is typing"},{"agent":"Codex","at":"2027-01-15T08:00:20Z","tab":"00000003-0000-4000-8000-000000000003","text":"Codex is scrolling"}],"alwaysShow":[],"enabled":false,"media":["00000004-0000-4000-8000-000000000004"],"onScreen":[]}, "out": [{"media":["00000004-0000-4000-8000-000000000004"]}]},
+  {"name": "from the tests 5", "in": {"agents":[{"agent":"Claude Code","at":"2027-01-15T08:00:30Z","tab":"00000001-0000-4000-8000-000000000001","text":"Claude Code is clicking “Merge”"},{"agent":"Claude Code","at":"2027-01-15T08:00:10Z","tab":"00000002-0000-4000-8000-000000000002","text":"Claude Code is typing"},{"agent":"Codex","at":"2027-01-15T08:00:20Z","tab":"00000003-0000-4000-8000-000000000003","text":"Codex is scrolling"}],"alwaysShow":[],"enabled":true,"media":[],"onScreen":["00000001-0000-4000-8000-000000000001","00000003-0000-4000-8000-000000000003"]}, "out": [{"agent":["00000002-0000-4000-8000-000000000002"]}]},
+  {"name": "edge 1", "in": {"agents":[{"agent":"Codex","at":"2027-01-15T08:00:20Z","tab":"00000003-0000-4000-8000-000000000003","text":"CodexAgent"},{"agent":"cra-agent","at":"2001-01-01T00:16:40Z","tab":"00000001-0000-4000-8000-000000000001","text":"cra-agent is clicking"}],"alwaysShow":["00000006-0000-4000-8000-000000000006","00000005-0000-4000-8000-000000000005"],"enabled":true,"media":["00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007","00000007-0000-4000-8000-000000000007"],"onScreen":["00000002-0000-4000-8000-000000000002","00000007-0000-4000-8000-000000000007"]}, "out": [{"media":["00000007-0000-4000-8000-000000000007"]},{"media":["00000007-0000-4000-8000-000000000007"]},{"media":["00000007-0000-4000-8000-000000000007"]},{"agent":["00000001-0000-4000-8000-000000000001"]},{"agent":["00000003-0000-4000-8000-000000000003"]}]},
+  {"name": "edge 2", "in": {"agents":[],"alwaysShow":["00000003-0000-4000-8000-000000000003"],"enabled":false,"media":["00000006-0000-4000-8000-000000000006"],"onScreen":["00000003-0000-4000-8000-000000000003"]}, "out": [{"media":["00000006-0000-4000-8000-000000000006"]}]},
+  {"name": "from the tests 6", "in": {"agents":[{"agent":"Agent","at":"2026-12-30T01:05:07.351Z","tab":"00000001-0000-4000-8000-000000000001","text":"Needs a hand"}],"alwaysShow":["00000001-0000-4000-8000-000000000001"],"enabled":false,"media":[],"onScreen":[]}, "out": [{"agent":["00000001-0000-4000-8000-000000000001"]}]}
+]},
+{"id": "MCPAgentPresence.faceTabs(working:windowless:)", "takes": [["working", "Set<UUID>"], ["windowless", "Set<UUID>"]], "gives": "Set<UUID>", "cases": [
+  {"name": "from the tests 1", "in": {"windowless":[],"working":["00000001-0000-4000-8000-000000000001"]}, "out": ["00000001-0000-4000-8000-000000000001"]},
+  {"name": "from the tests 2", "in": {"windowless":["00000001-0000-4000-8000-000000000001"],"working":["00000002-0000-4000-8000-000000000002","00000001-0000-4000-8000-000000000001"]}, "out": ["00000002-0000-4000-8000-000000000002"]},
+  {"name": "edge 1", "in": {"windowless":["00000002-0000-4000-8000-000000000002","00000005-0000-4000-8000-000000000005","00000006-0000-4000-8000-000000000006"],"working":["00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008","00000005-0000-4000-8000-000000000005","00000002-0000-4000-8000-000000000002"]}, "out": ["00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008"]},
+  {"name": "edge 2", "in": {"windowless":["00000005-0000-4000-8000-000000000005"],"working":["00000005-0000-4000-8000-000000000005","00000002-0000-4000-8000-000000000002","00000001-0000-4000-8000-000000000001","00000007-0000-4000-8000-000000000007","00000004-0000-4000-8000-000000000004"]}, "out": ["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002","00000004-0000-4000-8000-000000000004","00000007-0000-4000-8000-000000000007"]},
+  {"name": "edge 3", "in": {"windowless":["00000004-0000-4000-8000-000000000004"],"working":["00000008-0000-4000-8000-000000000008"]}, "out": ["00000008-0000-4000-8000-000000000008"]},
+  {"name": "edge 4", "in": {"windowless":["00000007-0000-4000-8000-000000000007","00000003-0000-4000-8000-000000000003","00000002-0000-4000-8000-000000000002","00000001-0000-4000-8000-000000000001","00000008-0000-4000-8000-000000000008","00000004-0000-4000-8000-000000000004"],"working":["00000007-0000-4000-8000-000000000007","00000005-0000-4000-8000-000000000005"]}, "out": ["00000005-0000-4000-8000-000000000005"]},
+  {"name": "edge 5", "in": {"windowless":["00000002-0000-4000-8000-000000000002","00000006-0000-4000-8000-000000000006"],"working":["00000006-0000-4000-8000-000000000006","00000004-0000-4000-8000-000000000004"]}, "out": ["00000004-0000-4000-8000-000000000004"]},
+  {"name": "edge 6", "in": {"windowless":["00000004-0000-4000-8000-000000000004"],"working":["00000002-0000-4000-8000-000000000002","00000001-0000-4000-8000-000000000001","00000008-0000-4000-8000-000000000008"]}, "out": ["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002","00000008-0000-4000-8000-000000000008"]}
+]},
+{"id": "MCPAgentPresence.spaceFaceTip(agents:tabs:space:)", "takes": [["agents", "[String]"], ["tabs", "Int"], ["space", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"agents":[],"space":"Home","tabs":2}, "out": "An agent is working in 2 tabs in Home"},
+  {"name": "from the tests 2", "in": {"agents":["C","A","B"],"space":"","tabs":3}, "out": "A, B and C are working in 3 tabs"},
+  {"name": "from the tests 3", "in": {"agents":["Codex"],"space":"Work","tabs":1}, "out": "Codex is working in 1 tab in Work"},
+  {"name": "from the tests 4", "in": {"agents":["Codex","Claude Code","Codex"],"space":"Work","tabs":3}, "out": "Claude Code and Codex are working in 3 tabs in Work"},
+  {"name": "edge 1", "in": {"agents":["example.com","An agent is working in "],"space":" is workingin ","tabs":1}, "out": "An agent is working in  and example.com are working in 1 tab in  is workingin "},
+  {"name": "edge 2", "in": {"agents":["Face on the space","mailto:a@example.com"," i ","C","A"," C "],"space":"An agent is working in ","tabs":2}, "out": " C ,  i , A, C, Face on the space and mailto:a@example.com are working in 2 tabs in An agent is working in "}
+]},
+{"id": "MCPAgentPresence.spacesWithAgents(_:spaceOf:)", "takes": [["tabs", "Set<UUID>"], ["spaceOf", "(UUID) -> UUID?"]], "gives": "Set<UUID>", "cases": [
+  {"name": "from the tests 1", "in": {"spaceOf":{"else":null,"table":[[["00000001-0000-4000-8000-000000000001"],"00000002-0000-4000-8000-000000000002"]]},"tabs":["00000001-0000-4000-8000-000000000001"]}, "out": ["00000002-0000-4000-8000-000000000002"]},
+  {"name": "from the tests 2", "in": {"spaceOf":{"else":null,"table":[[["00000001-0000-4000-8000-000000000001"],"00000002-0000-4000-8000-000000000002"],[["00000003-0000-4000-8000-000000000003"],"00000002-0000-4000-8000-000000000002"],[["00000004-0000-4000-8000-000000000004"],null]]},"tabs":["00000004-0000-4000-8000-000000000004","00000001-0000-4000-8000-000000000001","00000003-0000-4000-8000-000000000003"]}, "out": ["00000002-0000-4000-8000-000000000002"]},
+  {"name": "from the tests 3", "in": {"spaceOf":{"else":null,"table":[]},"tabs":[]}, "out": []},
+  {"name": "edge 1", "in": {"spaceOf":{"else":null,"table":[[["00000002-0000-4000-8000-000000000002"],"00000003-0000-4000-8000-000000000003"]]},"tabs":[]}, "out": []},
+  {"name": "edge 2", "in": {"spaceOf":{"else":"00000002-0000-4000-8000-000000000002","table":[[["00000006-0000-4000-8000-000000000006"],"00000008-0000-4000-8000-000000000008"],[["00000001-0000-4000-8000-000000000001"],null],[["00000005-0000-4000-8000-000000000005"],"00000008-0000-4000-8000-000000000008"],[["00000008-0000-4000-8000-000000000008"],"00000006-0000-4000-8000-000000000006"]]},"tabs":["00000003-0000-4000-8000-000000000003","00000002-0000-4000-8000-000000000002","00000005-0000-4000-8000-000000000005","00000008-0000-4000-8000-000000000008"]}, "out": ["00000002-0000-4000-8000-000000000002","00000006-0000-4000-8000-000000000006","00000008-0000-4000-8000-000000000008"]},
+  {"name": "edge 3", "in": {"spaceOf":{"else":"00000004-0000-4000-8000-000000000004","table":[[["00000004-0000-4000-8000-000000000004"],null]]},"tabs":["00000004-0000-4000-8000-000000000004"]}, "out": []},
+  {"name": "edge 4", "in": {"spaceOf":{"else":"00000008-0000-4000-8000-000000000008","table":[[["00000005-0000-4000-8000-000000000005"],"00000005-0000-4000-8000-000000000005"]]},"tabs":["00000005-0000-4000-8000-000000000005","00000002-0000-4000-8000-000000000002","00000004-0000-4000-8000-000000000004"]}, "out": ["00000005-0000-4000-8000-000000000005","00000008-0000-4000-8000-000000000008"]},
+  {"name": "edge 5", "in": {"spaceOf":{"else":"00000004-0000-4000-8000-000000000004","table":[[["00000003-0000-4000-8000-000000000003"],"00000008-0000-4000-8000-000000000008"],[["00000005-0000-4000-8000-000000000005"],"00000004-0000-4000-8000-000000000004"]]},"tabs":["00000003-0000-4000-8000-000000000003","00000004-0000-4000-8000-000000000004"]}, "out": ["00000004-0000-4000-8000-000000000004","00000008-0000-4000-8000-000000000008"]}
+]},
+{"id": "MCPAgentPresence.windowCards(_:windowHas:windowless:privateWindow:)", "takes": [["cards", "[MCPAgentPresence.AgentCard]"], ["windowHas", "(UUID) -> Bool"], ["windowless", "Set<UUID>"], ["privateWindow", "Bool"]], "gives": "[MCPAgentPresence.AgentCard]", "cases": [
+  {"name": "from the tests 1", "in": {"cards":[{"agent":"Claude Code","at":"2027-01-15T08:00:20Z","tab":"00000001-0000-4000-8000-000000000001","text":"Claude Code is downloading"},{"agent":"Claude Code","at":"2027-01-15T08:00:10Z","tab":"00000002-0000-4000-8000-000000000002","text":"Claude Code is clicking"}],"privateWindow":false,"windowHas":{"else":true,"table":[[["00000002-0000-4000-8000-000000000002"],true]]},"windowless":["00000001-0000-4000-8000-000000000001"]}, "out": [{"agent":"Claude Code","at":"2027-01-15T08:00:10Z","tab":"00000002-0000-4000-8000-000000000002","text":"Claude Code is clicking"},{"agent":"Claude Code","at":"2027-01-15T08:00:20Z","tab":"00000001-0000-4000-8000-000000000001","text":"Claude Code is downloading"}]},
+  {"name": "from the tests 2", "in": {"cards":[{"agent":"Claude Code","at":"2027-01-15T08:00:20Z","tab":"00000001-0000-4000-8000-000000000001","text":"Claude Code is downloading"},{"agent":"Claude Code","at":"2027-01-15T08:00:10Z","tab":"00000002-0000-4000-8000-000000000002","text":"Claude Code is clicking"}],"privateWindow":false,"windowHas":{"else":false,"table":[[["00000001-0000-4000-8000-000000000001"],false],[["00000002-0000-4000-8000-000000000002"],false]]},"windowless":[]}, "out": []},
+  {"name": "from the tests 3", "in": {"cards":[{"agent":"Claude Code","at":"2027-01-15T08:00:20Z","tab":"00000001-0000-4000-8000-000000000001","text":"Claude Code is downloading"},{"agent":"Claude Code","at":"2027-01-15T08:00:10Z","tab":"00000002-0000-4000-8000-000000000002","text":"Claude Code is clicking"}],"privateWindow":false,"windowHas":{"else":false,"table":[[["00000002-0000-4000-8000-000000000002"],false]]},"windowless":["00000001-0000-4000-8000-000000000001"]}, "out": [{"agent":"Claude Code","at":"2027-01-15T08:00:20Z","tab":"00000001-0000-4000-8000-000000000001","text":"Claude Code is downloading"}]},
+  {"name": "from the tests 4", "in": {"cards":[{"agent":"Claude Code","at":"2027-01-15T08:00:20Z","tab":"00000001-0000-4000-8000-000000000001","text":"Claude Code is downloading"},{"agent":"Claude Code","at":"2027-01-15T08:00:10Z","tab":"00000002-0000-4000-8000-000000000002","text":"Claude Code is clicking"}],"privateWindow":true,"windowHas":{"else":false,"table":[[["00000002-0000-4000-8000-000000000002"],false]]},"windowless":["00000001-0000-4000-8000-000000000001"]}, "out": []},
+  {"name": "edge 1", "in": {"cards":[{"agent":" Face on the space ","at":"2026-01-15T12:00:00.500Z","tab":"00000001-0000-4000-8000-000000000001","text":"CLAUDE CODE IS CLICKING"},{"agent":"Agent","at":"2026-12-29T21:23:19.366Z","tab":"00000001-0000-4000-8000-000000000001","text":"Needs a hand"},{"agent":"Claude Code","at":"2027-01-15T08:00:10Z","tab":"00000002-0000-4000-8000-000000000002","text":"Claude Code is typing"}],"privateWindow":true,"windowHas":{"else":false,"table":[]},"windowless":["00000003-0000-4000-8000-000000000003","00000001-0000-4000-8000-000000000001"]}, "out": []},
+  {"name": "edge 2", "in": {"cards":[{"agent":"in ","at":"2027-01-15T08:00:20Z","tab":"00000001-0000-4000-8000-000000000001","text":"Claude Code is downloading"},{"agent":"Claude Code","at":"2001-01-01T00:16:40Z","tab":"00000001-0000-4000-8000-000000000001","text":"Claude Code is clicking"},{"agent":"Agent","at":"2026-12-29T21:23:19.366Z","tab":"00000001-0000-4000-8000-000000000001","text":"Needs a hand"}],"privateWindow":false,"windowHas":{"else":false,"table":[[["00000001-0000-4000-8000-000000000001"],false],[["00000002-0000-4000-8000-000000000002"],false]]},"windowless":["00000008-0000-4000-8000-000000000008","00000007-0000-4000-8000-000000000007","00000004-0000-4000-8000-000000000004"]}, "out": []},
+  {"name": "edge 3", "in": {"cards":[{"agent":" in ","at":"2026-01-15T11:00:00Z","tab":"00000008-0000-4000-8000-000000000008","text":"*.example.com"}],"privateWindow":false,"windowHas":{"else":true,"table":[[["00000003-0000-4000-8000-000000000003"],true]]},"windowless":["00000006-0000-4000-8000-000000000006","00000008-0000-4000-8000-000000000008","00000007-0000-4000-8000-000000000007"]}, "out": [{"agent":" in ","at":"2026-01-15T11:00:00Z","tab":"00000008-0000-4000-8000-000000000008","text":"*.example.com"}]}
+]}
+]}

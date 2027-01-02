@@ -1,0 +1,7 @@
+#3233  Packages/CraCore/Tests/CraCoreTests/MobileDownloadConsentTests.swift::aFramesFileNobodyTappedForAsks  c6b4ba3abf14
+#3233  Packages/CraCore/Tests/CraCoreTests/MobileDownloadConsentTests.swift::aPageGetsOneFileOnItsOwn  7db4f965ba0f
+#3233  Packages/CraCore/Tests/CraCoreTests/MobileDownloadConsentTests.swift::aTapGetsOneFile  faa3c7399618
+#3233  Packages/CraCore/Tests/CraCoreTests/MobileDownloadConsentTests.swift::theAnswerHoldsUntilAnotherSite  9f57454e17de
+#3233  Packages/CraCore/Tests/CraCoreTests/MobileDownloadConsentTests.swift::theQuestionNamesTheSite  b0b9effef2a1
+#3233  iOS/CraUITests/BrowserTests.swift::testAllowingAPagesDownloadsSavesThemAll  a32b9f1b1f7f
+#3233  iOS/CraUITests/BrowserTests.swift::testHiddenFramesSaveNothingUnasked  cd41c94489b7

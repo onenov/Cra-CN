@@ -1,0 +1,14 @@
+# Help ▸ Troubleshooting ▸ Copy Cra Info puts the version, the Chrome it is built on and the macOS it runs on on the
+# pasteboard, for a bug report, and says so.
+budget rss=700 stalls50=15
+env CRA_TEST_PASTEBOARD=cra.scenario.copy-app-info
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+wait 2
+cra://action/copyAppInfo
+wait 0.5
+cra://debug?toastShown=copied
+expect-log toast shown copied: yes 'Copied Cra Info!'
+cra://debug?pasteboard=info
+expect-log pasteboard info: Cra [0-9]+\.[0-9]+\S* \([0-9]+\)
+expect-log macOS [0-9]+\.[0-9]+\.[0-9]+$
+reject-log fault:

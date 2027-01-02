@@ -1,0 +1,397 @@
+{"format": 1, "source": "SpaceCreation.swift", "functions": [
+{"id": "SpaceCreationAnimation.cardFade", "takes": [], "gives": "ClosedRange<Double>", "cases": [
+  {"name": "value", "out": [1.7,2.1]}
+]},
+{"id": "SpaceCreationAnimation.cardFrame(in:)", "takes": [["size", "CGSize"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"size":{"height":1155,"width":3.32}}, "out": {"height":80,"width":64,"x":-30.34,"y":551}},
+  {"name": "edge 2", "in": {"size":{"height":2,"width":821}}, "out": {"height":80,"width":64,"x":378.5,"y":-25.5}},
+  {"name": "edge 3", "in": {"size":{"height":1.5,"width":64}}, "out": {"height":80,"width":64,"x":0,"y":-25.75}},
+  {"name": "edge 4", "in": {"size":{"height":0.5,"width":13.5}}, "out": {"height":80,"width":64,"x":-25.25,"y":-26.25}},
+  {"name": "edge 5", "in": {"size":{"height":1.99,"width":2}}, "out": {"height":80,"width":64,"x":-31,"y":-25.505000000000003}},
+  {"name": "edge 6", "in": {"size":{"height":93,"width":0.01}}, "out": {"height":80,"width":64,"x":-31.995,"y":20}}
+]},
+{"id": "SpaceCreationAnimation.cardIcon", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "SpaceCreationAnimation.cardOpacity(at:)", "takes": [["t", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"t":3}, "out": 0},
+  {"name": "edge 2", "in": {"t":-6}, "out": 0},
+  {"name": "edge 3", "in": {"t":49.99}, "out": 0},
+  {"name": "edge 4", "in": {"t":0.39}, "out": 0.15220421445682752},
+  {"name": "edge 5", "in": {"t":1}, "out": 0.9701951940914596},
+  {"name": "edge 6", "in": {"t":1.333333}, "out": 0.9967522072112234},
+  {"name": "from the tests 1", "in": {"t":0.3}, "out": 0}
+]},
+{"id": "SpaceCreationAnimation.cardRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "SpaceCreationAnimation.cardScaleX(at:)", "takes": [["p", "Double"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"p":40}, "out": 1},
+  {"name": "edge 2", "in": {"p":0.1}, "out": 0.6},
+  {"name": "edge 3", "in": {"p":-0.5}, "out": 0},
+  {"name": "edge 4", "in": {"p":0}, "out": 0.5},
+  {"name": "edge 5", "in": {"p":-3600}, "out": -3599.5},
+  {"name": "edge 6", "in": {"p":-0.333333}, "out": 0.166667},
+  {"name": "from the tests 1", "in": {"p":0.5}, "out": 1}
+]},
+{"id": "SpaceCreationAnimation.cardSize", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":80,"width":64}}
+]},
+{"id": "SpaceCreationAnimation.cardStretch", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.4}
+]},
+{"id": "SpaceCreationAnimation.done", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2.35}
+]},
+{"id": "SpaceCreationAnimation.drop(at:)", "takes": [["t", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"t":40.7}, "out": 1},
+  {"name": "edge 2", "in": {"t":0.05}, "out": 0},
+  {"name": "edge 3", "in": {"t":32}, "out": 1},
+  {"name": "edge 4", "in": {"t":0.767}, "out": 0.8721646079165627},
+  {"name": "edge 5", "in": {"t":0.61}, "out": 0.6861535292950927},
+  {"name": "edge 6", "in": {"t":0.34}, "out": 0.038391094097188994},
+  {"name": "from the tests 1", "in": {"t":0}, "out": 0}
+]},
+{"id": "SpaceCreationAnimation.dropResponse", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.82}
+]},
+{"id": "SpaceCreationAnimation.dropStart", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.3}
+]},
+{"id": "SpaceCreationAnimation.fieldStart", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.09}
+]},
+{"id": "SpaceCreationAnimation.glow", "takes": [], "gives": "ClosedRange<Double>", "cases": [
+  {"name": "value", "out": [1.22,1.7]}
+]},
+{"id": "SpaceCreationAnimation.height(at:)", "takes": [["progress", "Double"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"progress":1719}, "out": 80},
+  {"name": "edge 2", "in": {"progress":65.99}, "out": 80},
+  {"name": "edge 3", "in": {"progress":0.333333}, "out": 87.99995200000001},
+  {"name": "edge 4", "in": {"progress":0.5}, "out": 112},
+  {"name": "edge 5", "in": {"progress":-138}, "out": 40},
+  {"name": "edge 6", "in": {"progress":0.06}, "out": 48.64},
+  {"name": "from the tests 1", "in": {"progress":0.8}, "out": 92.8}
+]},
+{"id": "SpaceCreationAnimation.partFade", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.22}
+]},
+{"id": "SpaceCreationAnimation.partSlide", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 80}
+]},
+{"id": "SpaceCreationAnimation.partSlideTime", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.36}
+]},
+{"id": "SpaceCreationAnimation.perspective", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 140}
+]},
+{"id": "SpaceCreationAnimation.pictureHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "SpaceCreationAnimation.pictureHeight(at:)", "takes": [["p", "Double"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"p":0}, "out": 40},
+  {"name": "edge 2", "in": {"p":0.682}, "out": 85.792},
+  {"name": "edge 3", "in": {"p":0.782}, "out": 71.392},
+  {"name": "edge 4", "in": {"p":0.01}, "out": 41.44},
+  {"name": "edge 5", "in": {"p":0.672}, "out": 87.232},
+  {"name": "edge 6", "in": {"p":0.843}, "out": 62.608000000000004},
+  {"name": "from the tests 1", "in": {"p":0.5}, "out": 112}
+]},
+{"id": "SpaceCreationAnimation.pictureOpacity(at:)", "takes": [["t", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"t":0.25}, "out": 1},
+  {"name": "edge 2", "in": {"t":8}, "out": 0},
+  {"name": "edge 3", "in": {"t":0.9}, "out": 0.056408182511793026},
+  {"name": "edge 4", "in": {"t":5}, "out": 8.43769498715119e-15},
+  {"name": "edge 5", "in": {"t":0.333333}, "out": 0.9724388455679601},
+  {"name": "edge 6", "in": {"t":1.5}, "out": 0.0010353484836480575}
+]},
+{"id": "SpaceCreationAnimation.pictureScaleX(at:)", "takes": [["p", "Double"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"p":32}, "out": 1.3333333333333333},
+  {"name": "edge 2", "in": {"p":-1}, "out": 0},
+  {"name": "edge 3", "in": {"p":1235.5}, "out": 1.3333333333333333},
+  {"name": "edge 4", "in": {"p":-1000}, "out": -999},
+  {"name": "edge 5", "in": {"p":0}, "out": 1},
+  {"name": "edge 6", "in": {"p":0.333333}, "out": 1.333333}
+]},
+{"id": "SpaceCreationAnimation.profileRowStart", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.06}
+]},
+{"id": "SpaceCreationAnimation.progress(_:at:)", "takes": [["span", "ClosedRange<Double>"], ["t", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"span":[250,1155],"t":0.5}, "out": 0},
+  {"name": "edge 2", "in": {"span":[0.25,5],"t":0.25}, "out": 0},
+  {"name": "edge 3", "in": {"span":[4,4],"t":4}, "out": "NaN"},
+  {"name": "edge 4", "in": {"span":[35.5,36.5],"t":34.5}, "out": 0},
+  {"name": "edge 5", "in": {"span":[6,6.01],"t":59}, "out": 1},
+  {"name": "edge 6", "in": {"span":[1.5,464.264],"t":64.01}, "out": 0.13507965183117096},
+  {"name": "from the tests 1", "in": {"span":[1.7,2.1],"t":2}, "out": 0.7499999999999999},
+  {"name": "from the tests 2", "in": {"span":[1.7,2.1],"t":2.1}, "out": 1}
+]},
+{"id": "SpaceCreationAnimation.settled(_:response:)", "takes": [["t", "Double"], ["response", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"response":1,"t":29}, "out": 1},
+  {"name": "edge 2", "in": {"response":0,"t":1}, "out": 0},
+  {"name": "edge 3", "in": {"response":4.99,"t":5}, "out": 0.9865460319259861},
+  {"name": "edge 4", "in": {"response":21.829,"t":1.333333}, "out": 0.05725710830445041},
+  {"name": "edge 5", "in": {"response":50,"t":50}, "out": 0.986399068534425},
+  {"name": "edge 6", "in": {"response":3601,"t":6}, "out": 5.44197091603138e-05},
+  {"name": "from the tests 1", "in": {"response":0.82,"t":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"response":0.82,"t":-0.3}, "out": 0}
+]},
+{"id": "SpaceCreationAnimation.subtitleStart", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.12}
+]},
+{"id": "SpaceCreationAnimation.themeRowStart", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.03}
+]},
+{"id": "SpaceCreationAnimation.titleStart", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "SpaceCreationAnimation.turn(at:)", "takes": [["t", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"t":254.99}, "out": 3.141592653589793},
+  {"name": "edge 2", "in": {"t":0.01}, "out": 0},
+  {"name": "edge 3", "in": {"t":10}, "out": 3.141592653589793},
+  {"name": "edge 4", "in": {"t":1.28}, "out": 3.126942406498777},
+  {"name": "edge 5", "in": {"t":1.3}, "out": 3.1287976043816403},
+  {"name": "edge 6", "in": {"t":0.973}, "out": 3.0301807195217396}
+]},
+{"id": "SpaceCreationDraft.canCreate", "takes": [["self", "SpaceCreationDraft"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"icon":{"symbol":["https://www.example.com/path/page.html?q=1&b=two#part"]},"profile":"00000006-0000-4000-8000-000000000006","theme":{"accent":"#F8D558","appearance":"light","colors":["#F8D558","#F8D558"],"intensity":0.8,"key":["#F8D558"],"noise":0,"solid":true,"vibrant":false},"themeChosen":true,"title":"  Hello  "}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"icon":{"image":["ICBIZWxsICA="]},"profile":"00000002-0000-4000-8000-000000000002","searchEngine":"a\nb\t","theme":{"accent":"#000054","appearance":"light","colors":["#605591","#C476C4"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true,"wheel":"complimentary"},"title":"192.168.0.1"}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"profile":"00000003-0000-4000-8000-000000000003","searchEngine":"Separate your tabs for life, work, projects, and more.","theme":{"accent":"   ","appearance":"https://example.com/","dark":{"accent":"#00FF00","colors":["#000000"],"intensity":1,"noise":-501,"solid":false,"vibrant":false},"extendedColors":[[1.71]],"intensity":501,"key":["Work"],"lightTranslucency":false,"noise":-501,"overlay":"sand","solid":true,"vibrant":false,"wheel":"analogous"},"title":"Work"}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"icon":{"emoji":["🍕"]},"profile":null,"theme":{"appearance":"","dark":{"accent":"sub.example.co.ukHello","extendedColors":[[-9,499]],"intensity":101.01,"lightTranslucency":true,"noise":499.99,"solid":false,"vibrant":true},"extendedColors":[[-8,8]],"intensity":9,"key":["Hello","sub.example.co.ukHello"],"noise":8,"overlay":"grain","solid":true,"vibrant":false,"wheel":"complimentary"},"title":"sub.example.co.ukHello"}}, "out": true},
+  {"name": "edge 5", "in": {"self":{"icon":{"symbol":["Separate your tabs for life, work, projects, and more."]},"profile":null,"theme":{"accent":"#005454","appearance":"light","colors":["#4D8787","#337676"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"title":"  Hello  "}}, "out": true},
+  {"name": "edge 6", "in": {"self":{"icon":"none","profile":"00000002-0000-4000-8000-000000000002","theme":{"accent":"#0000B5","appearance":"light","colors":["#554DC1","#763376"],"dark":{"accent":"#01021F","colors":["#2B2734","#2B2734"],"intensity":1,"noise":0,"solid":false,"vibrant":false},"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"themeChosen":true,"title":"Separate your tabs for life, work, projects, and more."}}, "out": true},
+  {"name": "edge 7", "in": {"self":{"icon":"none","profile":"00000004-0000-4000-8000-000000000004","searchEngine":"  Hello  .mailto:a@example.com","theme":{"accent":"#0000FF","appearance":"light","colors":["#4D55FF","#3376FF"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"themeChosen":true,"title":"   Hello   "}}, "out": true},
+  {"name": "edge 8", "in": {"self":{"profile":"00000002-0000-4000-8000-000000000002","theme":{"appearance":"auto","colors":["#1A9E99"],"intensity":0,"noise":0,"solid":false,"vibrant":false}}}, "out": false}
+]},
+{"id": "SpaceCreationDraft.createdTitle", "takes": [["self", "SpaceCreationDraft"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"icon":{"emoji":[""]},"profile":"00000008-0000-4000-8000-000000000008","searchEngine":"🤩","theme":{"accent":"#000000","appearance":"light","colors":["#556060","#76C4C4"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}}}, "out": ""},
+  {"name": "edge 2", "in": {"self":{"icon":"none","profile":"00000003-0000-4000-8000-000000000003","searchEngine":"https://user:pw@example.com8443/a%20b","theme":{"accent":"Separate your tabs for life, work, projects, and more.","appearance":"🤩","dark":{"accent":"🤩","intensity":-8,"lightTranslucency":true,"noise":227,"solid":true,"vibrant":false},"intensity":8.01,"key":[],"lightTranslucency":true,"noise":501,"overlay":"sand","solid":true,"vibrant":true},"themeChosen":false,"title":"x"}}, "out": "x"},
+  {"name": "edge 3", "in": {"self":{"profile":"00000007-0000-4000-8000-000000000007","theme":{"accent":"#F5A3C7","appearance":"light","colors":["#E7C3D8","#CFC0D2","#A5E695"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"themeChosen":false}}, "out": ""},
+  {"name": "edge 4", "in": {"self":{"icon":{"image":["U2VwYXJhdGUgeW91ciB0YWJzIGZvciBsaWZlLAp3b3JrLCBwcm9qZWN0cywgYW5kIG1vcmUu"]},"profile":"00000002-0000-4000-8000-000000000002","searchEngine":"1","theme":{"accent":"#0000FF","appearance":"light","colors":["#6767FF","#FFFFFF"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"themeChosen":false,"title":"*.e"}}, "out": "*.e"},
+  {"name": "edge 5", "in": {"self":{"icon":{"emoji":["🧪"]},"profile":"00000004-0000-4000-8000-000000000004","theme":{"accent":"#FFF9E5","appearance":"light","colors":["#FFF9E5","#FFF9E5"],"intensity":0.8,"key":["#FFF9E5"],"noise":0,"solid":true,"vibrant":false},"themeChosen":true}}, "out": ""},
+  {"name": "edge 6", "in": {"self":{"icon":{"symbol":[" Separate your tabs for life, work, projects, and more. "]},"profile":null,"theme":{"accent":"#F2EAE4","appearance":"auto","colors":["#F2EAE4","#F2EAE4"],"dark":{"accent":"#F2EAE4","colors":["#F2EAE4","#F2EAE4"],"intensity":0.8,"noise":0,"solid":true,"vibrant":false},"intensity":499,"key":["#F2EAE4"],"noise":0,"solid":true,"vibrant":false},"themeChosen":true,"title":"star"}}, "out": "star"},
+  {"name": "edge 7", "in": {"self":{"profile":"00000007-0000-4000-8000-000000000007","searchEngine":"Work","theme":{"accent":"#005400","appearance":"light","colors":["#4D864D","#336A33"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"themeChosen":false,"title":"🤩"}}, "out": "🤩"},
+  {"name": "edge 8", "in": {"self":{"icon":"none","profile":"00000004-0000-4000-8000-000000000004","theme":{"accent":"star","appearance":"","dark":{"colors":["#010220"],"intensity":1,"noise":0,"solid":false,"vibrant":false},"extendedColors":[[9.01,500],[1.187]],"intensity":8.01,"noise":8.01,"overlay":"sand","solid":false,"vibrant":true,"wheel":"complimentary"},"title":"  "}}, "out": ""}
+]},
+{"id": "SpaceCreationDraft.dockMark", "takes": [["self", "SpaceCreationDraft"]], "gives": "SpaceDockMark", "cases": [
+  {"name": "edge 1", "in": {"self":{"icon":{"symbol":[""]},"profile":null,"theme":{"accent":"#000054","appearance":"light","colors":["#4D4D7E","#333333"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"title":"Separate your tabs for life,\nwork, projects, and more."}}, "out": {"dot":{"diameter":8}}},
+  {"name": "edge 2", "in": {"self":{"icon":{"emoji":["🤩"]},"profile":"00000003-0000-4000-8000-000000000003","theme":{"appearance":"star","dark":{"accent":" Separate your tabs for life, work, projects, and more. ","extendedColors":[[2.5,223],[443]],"intensity":1.5,"lightTranslucency":true,"noise":14,"solid":false,"vibrant":false},"extendedColors":[[37],[251,5.199]],"intensity":1.5,"key":["Separate your tabs for life,\nwork, projects, and more."],"lightTranslucency":true,"noise":2.5,"overlay":"sand","solid":false,"vibrant":true,"wheel":"complimentary"}}}, "out": {"dot":{"diameter":8}}},
+  {"name": "edge 3", "in": {"self":{"profile":"00000001-0000-4000-8000-000000000001","searchEngine":null,"theme":{"accent":"#0000B5","appearance":"%2F%zz","colors":["#6067CB","#C4FFC4"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"themeChosen":true}}, "out": {"dot":{"diameter":8}}},
+  {"name": "edge 4", "in": {"self":{"icon":"none","profile":null,"searchEngine":"[1,2]star","theme":{"accent":"Separate your tabs for life,\nwork, projects, and more.","appearance":"Separate your tabs for life,\nwork, projects, and more.","extendedColors":[[18.5,1.5]],"intensity":192.99,"key":["javascript:alert(1)","Separate your tabs for life,\nwork, projects, and more.🤩"],"noise":260,"overlay":"sand","solid":false,"vibrant":false}}}, "out": {"dot":{"diameter":8}}},
+  {"name": "edge 5", "in": {"self":{"icon":{"emoji":["📮"]},"profile":null,"theme":{"appearance":"star","extendedColors":[[]],"intensity":7.99,"noise":7.99,"overlay":"denim","solid":true,"vibrant":false,"wheel":"complimentary"},"themeChosen":true}}, "out": {"emoji":["📮"]}},
+  {"name": "edge 6", "in": {"self":{"icon":{"image":["8J+kqQ=="]},"profile":null,"theme":{"accent":"#F5A3C7","appearance":"light","colors":["#E7C3D8","#72C0D1","#A5E695"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}}}, "out": {"dot":{"diameter":8}}},
+  {"name": "edge 7", "in": {"self":{"profile":"00000008-0000-4000-8000-000000000008","theme":{"accent":"#0000FF","appearance":"light","colors":["#4D4DFF","#3333FF"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true,"wheel":"analogous"},"themeChosen":true,"title":"javasc"}}, "out": {"dot":{"diameter":8}}},
+  {"name": "edge 8", "in": {"self":{"icon":"none","profile":"00000008-0000-4000-8000-000000000008","searchEngine":null,"theme":{"accent":"#005400","appearance":"light","colors":["#4D864D","#336A33"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"title":"Seprate your tabs for life, work, projects, and more."}}, "out": {"dot":{"diameter":8}}},
+  {"name": "edge 9", "in": {"self":{"profile":"00000007-0000-4000-8000-000000000007","searchEngine":"*.example.com","theme":{"accent":"#005400","appearance":"light","colors":["#679967","#FFFFFF"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true},"title":"*.example.com"}}, "out": {"dot":{"diameter":8}}},
+  {"name": "edge 10", "in": {"self":{"icon":{"image":[""]},"profile":"00000002-0000-4000-8000-000000000002","theme":{"accent":"","appearance":"","dark":{"accent":"","colors":["#101A3A","#1E2C5C"],"intensity":0.9,"noise":0,"solid":false,"vibrant":false},"extendedColors":[[36]],"intensity":5,"key":["Separate your tabs for life, work, projects, and more.","🤩/🤩"],"lightTranslucency":false,"noise":3,"overlay":"tweed","solid":false,"vibrant":false,"wheel":"complimentary"},"themeChosen":true}}, "out": {"image":[""]}}
+]},
+{"id": "SpaceCreationLayout.Density.rowLabelInset", "takes": [["self", "SpaceCreationLayout.Density"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":"wide"}, "out": 30},
+  {"name": "edge 2", "in": {"self":"medium"}, "out": 16},
+  {"name": "edge 3", "in": {"self":"narrow"}, "out": 16}
+]},
+{"id": "SpaceCreationLayout.Density.showsRowGlyphs", "takes": [["self", "SpaceCreationLayout.Density"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"wide"}, "out": true},
+  {"name": "edge 2", "in": {"self":"medium"}, "out": false},
+  {"name": "edge 3", "in": {"self":"narrow"}, "out": false}
+]},
+{"id": "SpaceCreationLayout.Density.stacksPills", "takes": [["self", "SpaceCreationLayout.Density"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"wide"}, "out": false},
+  {"name": "edge 2", "in": {"self":"medium"}, "out": false},
+  {"name": "edge 3", "in": {"self":"narrow"}, "out": true}
+]},
+{"id": "SpaceCreationLayout.Density.subtitle", "takes": [["self", "SpaceCreationLayout.Density"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"wide"}, "out": "Separate your tabs for life,\nwork, projects, and more."},
+  {"name": "edge 2", "in": {"self":"medium"}, "out": "Separate your tabs for life, work, projects, and more."},
+  {"name": "edge 3", "in": {"self":"narrow"}, "out": "Separate your tabs for life, work, projects, and more."}
+]},
+{"id": "SpaceCreationLayout.actionFont", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12.5}
+]},
+{"id": "SpaceCreationLayout.buttonBottom", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 46.5}
+]},
+{"id": "SpaceCreationLayout.buttonHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 35.5}
+]},
+{"id": "SpaceCreationLayout.buttonScale(enabled:pressed:)", "takes": [["enabled", "Bool"], ["pressed", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"enabled":false,"pressed":false}, "out": 1},
+  {"name": "edge 2", "in": {"enabled":true,"pressed":true}, "out": 0.98},
+  {"name": "edge 3", "in": {"enabled":false,"pressed":true}, "out": 1},
+  {"name": "edge 4", "in": {"enabled":true,"pressed":false}, "out": 1}
+]},
+{"id": "SpaceCreationLayout.cancelCentre", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "SpaceCreationLayout.cornerRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "SpaceCreationLayout.fieldGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "SpaceCreationLayout.fieldHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 36}
+]},
+{"id": "SpaceCreationLayout.fieldTop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 193}
+]},
+{"id": "SpaceCreationLayout.frames(in:subtitleLines:searchStacked:)", "takes": [["size", "CGSize"], ["subtitleLines", "Int"], ["searchStacked", "Bool"]], "gives": "SpaceCreationLayout.Frames", "cases": [
+  {"name": "edge 1", "in": {"searchStacked":false,"size":{"height":68,"width":0},"subtitleLines":68}, "out": {"cancel":{"height":20,"width":0,"x":13.5,"y":34},"create":{"height":35.5,"width":0,"x":13.5,"y":-14},"field":{"height":36,"width":0,"x":13.5,"y":1315},"icon":{"height":18,"width":18,"x":21.5,"y":1324},"picture":{"height":42,"width":66,"x":-33,"y":37},"profile":{"height":60,"width":0,"x":13.5,"y":1357},"search":{"height":60,"width":0,"x":13.5,"y":1468},"subtitle":{"height":1156,"width":0,"x":13.5,"y":127},"theme":{"height":37,"width":0,"x":13.5,"y":1424},"title":{"height":22,"width":0,"x":0,"y":96}}},
+  {"name": "edge 2", "in": {"searchStacked":false,"size":{"height":7,"width":316.099},"subtitleLines":108}, "out": {"cancel":{"height":20,"width":289.099,"x":13.5,"y":-27},"create":{"height":35.5,"width":289.099,"x":13.5,"y":-75},"field":{"height":36,"width":289.099,"x":13.5,"y":1995},"icon":{"height":18,"width":18,"x":21.5,"y":2004},"picture":{"height":42,"width":66,"x":125,"y":37},"profile":{"height":37,"width":289.099,"x":13.5,"y":2037},"search":{"height":37,"width":289.099,"x":13.5,"y":2125},"subtitle":{"height":1836,"width":289.099,"x":13.5,"y":127},"theme":{"height":37,"width":289.099,"x":13.5,"y":2081},"title":{"height":22,"width":316.099,"x":0,"y":96}}},
+  {"name": "edge 3", "in": {"searchStacked":true,"size":{"height":0.097,"width":1.377},"subtitleLines":400}, "out": {"cancel":{"height":20,"width":0,"x":13.5,"y":-33.903},"create":{"height":35.5,"width":0,"x":13.5,"y":-81.90299999999999},"field":{"height":36,"width":0,"x":13.5,"y":6959},"icon":{"height":18,"width":18,"x":21.5,"y":6968},"picture":{"height":42,"width":66,"x":-32,"y":37},"profile":{"height":60,"width":0,"x":13.5,"y":7001},"search":{"height":60,"width":0,"x":13.5,"y":7112},"subtitle":{"height":6800,"width":0,"x":13.5,"y":127},"theme":{"height":37,"width":0,"x":13.5,"y":7068},"title":{"height":22,"width":1.377,"x":0,"y":96}}},
+  {"name": "edge 4", "in": {"searchStacked":true,"size":{"height":20,"width":192},"subtitleLines":192}, "out": {"cancel":{"height":20,"width":165,"x":13.5,"y":-14},"create":{"height":35.5,"width":165,"x":13.5,"y":-62},"field":{"height":36,"width":165,"x":13.5,"y":3423},"icon":{"height":18,"width":18,"x":21.5,"y":3432},"picture":{"height":42,"width":66,"x":63,"y":37},"profile":{"height":37,"width":165,"x":13.5,"y":3465},"search":{"height":60,"width":165,"x":13.5,"y":3553},"subtitle":{"height":3264,"width":165,"x":13.5,"y":127},"theme":{"height":37,"width":165,"x":13.5,"y":3509},"title":{"height":22,"width":192,"x":0,"y":96}}},
+  {"name": "edge 5", "in": {"searchStacked":false,"size":{"height":8,"width":36},"subtitleLines":25}, "out": {"cancel":{"height":20,"width":9,"x":13.5,"y":-26},"create":{"height":35.5,"width":9,"x":13.5,"y":-74},"field":{"height":36,"width":9,"x":13.5,"y":584},"icon":{"height":18,"width":18,"x":21.5,"y":593},"picture":{"height":42,"width":66,"x":-15,"y":37},"profile":{"height":60,"width":9,"x":13.5,"y":626},"search":{"height":60,"width":9,"x":13.5,"y":737},"subtitle":{"height":425,"width":9,"x":13.5,"y":127},"theme":{"height":37,"width":9,"x":13.5,"y":693},"title":{"height":22,"width":36,"x":0,"y":96}}},
+  {"name": "edge 6", "in": {"searchStacked":true,"size":{"height":0.76,"width":0.75},"subtitleLines":60}, "out": {"cancel":{"height":20,"width":0,"x":13.5,"y":-33.239999999999995},"create":{"height":35.5,"width":0,"x":13.5,"y":-81.24000000000001},"field":{"height":36,"width":0,"x":13.5,"y":1179},"icon":{"height":18,"width":18,"x":21.5,"y":1188},"picture":{"height":42,"width":66,"x":-33,"y":37},"profile":{"height":60,"width":0,"x":13.5,"y":1221},"search":{"height":60,"width":0,"x":13.5,"y":1332},"subtitle":{"height":1020,"width":0,"x":13.5,"y":127},"theme":{"height":37,"width":0,"x":13.5,"y":1288},"title":{"height":22,"width":0.75,"x":0,"y":96}}},
+  {"name": "edge 7", "in": {"searchStacked":true,"size":{"height":0.6,"width":100.377},"subtitleLines":-700}, "out": {"cancel":{"height":20,"width":73.377,"x":13.5,"y":-33.4},"create":{"height":35.5,"width":73.377,"x":13.5,"y":-81.4},"field":{"height":36,"width":73.377,"x":13.5,"y":176},"icon":{"height":18,"width":18,"x":21.5,"y":185},"picture":{"height":42,"width":66,"x":17,"y":37},"profile":{"height":60,"width":73.377,"x":13.5,"y":218},"search":{"height":60,"width":73.377,"x":13.5,"y":329},"subtitle":{"height":17,"width":73.377,"x":13.5,"y":127},"theme":{"height":37,"width":73.377,"x":13.5,"y":285},"title":{"height":22,"width":100.377,"x":0,"y":96}}},
+  {"name": "from the tests 1", "in": {"searchStacked":false,"size":{"height":700,"width":328},"subtitleLines":2}, "out": {"cancel":{"height":20,"width":301,"x":13.5,"y":666},"create":{"height":35.5,"width":301,"x":13.5,"y":618},"field":{"height":36,"width":301,"x":13.5,"y":193},"icon":{"height":18,"width":18,"x":21.5,"y":202},"picture":{"height":42,"width":66,"x":131,"y":37},"profile":{"height":37,"width":301,"x":13.5,"y":235},"search":{"height":37,"width":301,"x":13.5,"y":323},"subtitle":{"height":34,"width":301,"x":13.5,"y":127},"theme":{"height":37,"width":301,"x":13.5,"y":279},"title":{"height":22,"width":328,"x":0,"y":96}}},
+  {"name": "from the tests 2", "in": {"searchStacked":true,"size":{"height":1155,"width":250},"subtitleLines":2}, "out": {"cancel":{"height":20,"width":223,"x":13.5,"y":1121},"create":{"height":35.5,"width":223,"x":13.5,"y":1073},"field":{"height":36,"width":223,"x":13.5,"y":193},"icon":{"height":18,"width":18,"x":21.5,"y":202},"picture":{"height":42,"width":66,"x":92,"y":37},"profile":{"height":37,"width":223,"x":13.5,"y":235},"search":{"height":60,"width":223,"x":13.5,"y":323},"subtitle":{"height":34,"width":223,"x":13.5,"y":127},"theme":{"height":37,"width":223,"x":13.5,"y":279},"title":{"height":22,"width":250,"x":0,"y":96}}}
+]},
+{"id": "SpaceCreationLayout.iconDash", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.9640486225480862}
+]},
+{"id": "SpaceCreationLayout.iconInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "SpaceCreationLayout.iconRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "SpaceCreationLayout.iconSide", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 18}
+]},
+{"id": "SpaceCreationLayout.infoInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 9.5}
+]},
+{"id": "SpaceCreationLayout.infoSide", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12.5}
+]},
+{"id": "SpaceCreationLayout.inset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13.5}
+]},
+{"id": "SpaceCreationLayout.minimumHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 454}
+]},
+{"id": "SpaceCreationLayout.pictureSize", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":42,"width":66}}
+]},
+{"id": "SpaceCreationLayout.pictureTop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 37}
+]},
+{"id": "SpaceCreationLayout.pillChevron", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "SpaceCreationLayout.pillFits(rowWidth:labelEnd:fits:trailing:)", "takes": [["rowWidth", "CGFloat"], ["labelEnd", "CGFloat"], ["fits", "CGFloat"], ["trailing", "CGFloat"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"fits":16,"labelEnd":36,"rowWidth":51,"trailing":37}, "out": false},
+  {"name": "edge 2", "in": {"fits":4.684,"labelEnd":62.75,"rowWidth":62.75,"trailing":135}, "out": false},
+  {"name": "edge 3", "in": {"fits":-10,"labelEnd":3600.01,"rowWidth":214,"trailing":10.51}, "out": false},
+  {"name": "edge 4", "in": {"fits":0.1,"labelEnd":13,"rowWidth":12,"trailing":2}, "out": false},
+  {"name": "edge 5", "in": {"fits":64,"labelEnd":64,"rowWidth":1156,"trailing":135}, "out": true}
+]},
+{"id": "SpaceCreationLayout.pillFrame(row:labelEnd:fits:trailing:stacked:)", "takes": [["row", "CGSize"], ["labelEnd", "CGFloat"], ["fits", "CGFloat"], ["trailing", "CGFloat"], ["stacked", "Bool"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"fits":17.057,"labelEnd":1,"row":{"height":29,"width":70},"stacked":false,"trailing":-1.5}, "out": {"height":22,"width":17.057,"x":6.5,"y":3.5}},
+  {"name": "edge 2", "in": {"fits":209,"labelEnd":1.5,"row":{"height":125,"width":401},"stacked":false,"trailing":401}, "out": {"height":22,"width":0,"x":7,"y":51.5}},
+  {"name": "edge 3", "in": {"fits":134.561,"labelEnd":134.551,"row":{"height":134.551,"width":15},"stacked":false,"trailing":69}, "out": {"height":22,"width":0,"x":140.051,"y":56.275499999999994}},
+  {"name": "edge 4", "in": {"fits":1440,"labelEnd":1440,"row":{"height":10.895,"width":35},"stacked":true,"trailing":150.5}, "out": {"height":23,"width":19,"x":8,"y":29}},
+  {"name": "edge 5", "in": {"fits":122.01,"labelEnd":67,"row":{"height":61.005,"width":122.01},"stacked":false,"trailing":127.99}, "out": {"height":22,"width":0,"x":72.5,"y":19.5025}},
+  {"name": "edge 6", "in": {"fits":37,"labelEnd":24,"row":{"height":16,"width":24.01},"stacked":true,"trailing":37}, "out": {"height":23,"width":8.010000000000002,"x":8,"y":29}},
+  {"name": "from the tests 1", "in": {"fits":70,"labelEnd":62,"row":{"height":60,"width":138},"stacked":true,"trailing":30}, "out": {"height":23,"width":122,"x":8,"y":29}},
+  {"name": "from the tests 2", "in": {"fits":70,"labelEnd":78,"row":{"height":36,"width":223},"stacked":false,"trailing":30}, "out": {"height":22,"width":70,"x":83.5,"y":7}}
+]},
+{"id": "SpaceCreationLayout.pillGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5.5}
+]},
+{"id": "SpaceCreationLayout.pillHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 22}
+]},
+{"id": "SpaceCreationLayout.rowGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 7}
+]},
+{"id": "SpaceCreationLayout.rowGlyphInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 9}
+]},
+{"id": "SpaceCreationLayout.rowHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 37}
+]},
+{"id": "SpaceCreationLayout.rowLabelInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "SpaceCreationLayout.secondaryActionFont", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "SpaceCreationLayout.stackedLabelCentre", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "SpaceCreationLayout.stackedPillHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 23}
+]},
+{"id": "SpaceCreationLayout.stackedPillInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "SpaceCreationLayout.stackedPillTop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 29}
+]},
+{"id": "SpaceCreationLayout.stackedRowHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 60}
+]},
+{"id": "SpaceCreationLayout.subtitleFont", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "SpaceCreationLayout.subtitleGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 32}
+]},
+{"id": "SpaceCreationLayout.subtitleLine", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 17}
+]},
+{"id": "SpaceCreationLayout.subtitleTop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 127}
+]},
+{"id": "SpaceCreationLayout.textFont", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "SpaceCreationLayout.textInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 32.5}
+]},
+{"id": "SpaceCreationLayout.textY(height:in:opticalOffset:)", "takes": [["height", "CGFloat"], ["containerHeight", "CGFloat"], ["opticalOffset", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"containerHeight":1235.5,"height":64,"opticalOffset":64}, "out": 649.75},
+  {"name": "edge 2", "in": {"containerHeight":-0.02,"height":40,"opticalOffset":-1.02}, "out": -21.03},
+  {"name": "edge 3", "in": {"containerHeight":250,"height":30,"opticalOffset":1156}, "out": 1266},
+  {"name": "edge 4", "in": {"containerHeight":0.97,"height":0.97,"opticalOffset":0}, "out": 0},
+  {"name": "edge 5", "in": {"containerHeight":1.98,"height":-0.51,"opticalOffset":-0.51}, "out": 0.7350000000000001},
+  {"name": "edge 6", "in": {"containerHeight":1,"height":0,"opticalOffset":0.8}, "out": 1.3}
+]},
+{"id": "SpaceCreationLayout.titleFont", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 17}
+]},
+{"id": "SpaceCreationLayout.titleTop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 96}
+]},
+{"id": "SpaceCreationSwipe.leaves(pull:velocity:)", "takes": [["pull", "CGFloat"], ["velocity", "CGFloat"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"pull":0.51,"velocity":64}, "out": true},
+  {"name": "edge 2", "in": {"pull":0,"velocity":101}, "out": false},
+  {"name": "edge 3", "in": {"pull":7.99,"velocity":7.874}, "out": true},
+  {"name": "from the tests 1", "in": {"pull":0.4,"velocity":0}, "out": false},
+  {"name": "from the tests 2", "in": {"pull":0.6,"velocity":0}, "out": true},
+  {"name": "from the tests 3", "in": {"pull":0.9,"velocity":-2}, "out": false},
+  {"name": "from the tests 4", "in": {"pull":0.5,"velocity":0.5}, "out": false}
+]},
+{"id": "SpaceCreationSwipe.pull(travel:width:)", "takes": [["travel", "CGFloat"], ["width", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"travel":201,"width":5.5}, "out": 1},
+  {"name": "edge 2", "in": {"travel":1,"width":-10}, "out": 0},
+  {"name": "edge 3", "in": {"travel":0.09,"width":0.09}, "out": 1},
+  {"name": "edge 4", "in": {"travel":1800,"width":1802}, "out": 0.9988901220865705},
+  {"name": "edge 5", "in": {"travel":0.01,"width":13}, "out": 0.0007692307692307692},
+  {"name": "edge 6", "in": {"travel":1,"width":3601}, "out": 0.00027770063871146905},
+  {"name": "from the tests 1", "in": {"travel":0,"width":250}, "out": 0},
+  {"name": "from the tests 2", "in": {"travel":400,"width":250}, "out": 1}
+]},
+{"id": "SpaceDock.creationCellWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 28}
+]},
+{"id": "SpaceDock.widthsWhileCreating(count:room:)", "takes": [["count", "Int"], ["room", "CGFloat"]], "gives": "[CGFloat]", "cases": [
+  {"name": "from the tests 1", "in": {"count":80,"room":190}, "out": [8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]},
+  {"name": "edge 1", "in": {"count":5,"room":5}, "out": [8,8,8,8,8,8]},
+  {"name": "edge 2", "in": {"count":0,"room":80}, "out": [28]},
+  {"name": "edge 3", "in": {"count":1,"room":24}, "out": [12,12]},
+  {"name": "edge 4", "in": {"count":1,"room":2.5}, "out": [8,8]},
+  {"name": "edge 5", "in": {"count":40,"room":5}, "out": [8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]}
+]}
+]}

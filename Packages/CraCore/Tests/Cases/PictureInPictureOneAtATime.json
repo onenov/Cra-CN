@@ -1,0 +1,8 @@
+{"format": 1, "source": "PictureInPictureOneAtATime.swift", "functions": [
+{"id": "PictureInPictureOneAtATime.leaves(_:when:)", "takes": [["engine", "PictureInPictureOneAtATime.Engine"], ["newcomer", "PictureInPictureOneAtATime.Engine"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"engine":"chromium","newcomer":"chromium"}, "out": false},
+  {"name": "edge 2", "in": {"engine":"chromium","newcomer":"webKit"}, "out": true},
+  {"name": "edge 3", "in": {"engine":"webKit","newcomer":"webKit"}, "out": true},
+  {"name": "edge 4", "in": {"engine":"webKit","newcomer":"chromium"}, "out": true}
+]}
+]}

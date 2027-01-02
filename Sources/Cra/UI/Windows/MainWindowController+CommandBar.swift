@@ -27,10 +27,12 @@ extension MainWindowController {
         if !commandBar.isOpen { popupUnderCommandBar = ExtensionPopupWindow.shownExtensionID }
         // The bar takes over from the sidebar's address field edited in place (#344).
         (shell.sidebarHost as? SidebarView)?.endAddressEditing()
-        // A click on the address that closed the bar leaves it closed (Arc, GitHub #88).
-        if mode == .editURL, NSApp.currentEvent?.type == .leftMouseUp,
-           commandBarClosingClick.isClosingClick(lastMouseDown: ProcessInfo.processInfo.systemUptime
-                - CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .leftMouseDown)) {
+        // A click on the address that closed the bar leaves it closed (Arc, GitHub #88), and so does one on New Tab (#3240).
+        if group == nil, let release = NSApp.currentEvent, release.type == .leftMouseUp, let down = lastMouseDownAt,
+           commandBarClosingClick.isClosingClick(lastMouseDown: down,
+                                                 onNewTab: mode == .newTab && !fromSidebarAddress,
+                                                 inDoubleClick: release.clickCount > 1) {
+            CraLog.note("command bar: the click that closed it leaves it closed")
             return
         }
         // One bar at a time: ⌘T with a Peek's address bar open is this window's bar in its place. Both are drawn in this
@@ -54,11 +56,11 @@ extension MainWindowController {
             return
         }
         // An empty split pane gets Arc's "Search or Enter URL…" bar; the result fills the pane.
-        let fillingEmptyPane = selectedTab?.isEmptyTab == true
+        let fillingEmptyPane = selectedTabWaitsForPage
         commandBarEmptyPane = fillingEmptyPane ? selectedTabID : nil
         // A Chromium page's address is shown as cra:// (#944); Return opens it again as chrome://.
         let prefill = mode == .editURL && !fillingEmptyPane ? selectedTab?.tab.map { ChromePageAddress.display($0.url) } : nil
-        let effectiveMode: CommandBarMode = (mode == .editURL && (selectedTab == nil || fillingEmptyPane)) ? .newTab : mode
+        let effectiveMode = mode == .editURL ? editURLMode : mode
         commandBarAnchor = fromSidebarAddress ? (shell.sidebarHost as? SidebarView)?.addressFrameOnScreen : nil
         commandBar.compact = commandBarAnchor != nil
         // Arc's ⌘L on a page that shows the developer bar edits it in place, the suggestions across the card; with "Show
@@ -240,7 +242,7 @@ extension MainWindowController {
 
     /// Another app came to the front with the bar open: it stays with what was typed (#551, as in Arc),
     /// below the other app's windows rather than floating over them.
-    private func commandBarWaitsForCra() {
+    func commandBarWaitsForCra() {
         if NSApp.isActive { commandPanel.makeKeyAndOrderFront(nil); return }
         commandPanel.waitsBehindOtherApps(over: window)
     }
@@ -306,10 +308,44 @@ extension MainWindowController {
         if keyWindow == nil { currentBrowser?.setFocused(true) }
     }
 
+    /// Whether ⌘T, or a click on New Tab, closes the bar that's open instead of opening it (#2010, #3240).
+    var newTabClosesCommandBar: Bool {
+        CommandBarShortcut.newTabClosesBar(openMode: commandBar.isOpen ? commandBar.mode : nil, overPage: !commandBarOnHome && !commandBar.compact)
+    }
+
+    /// The bar ⌘L opens: the open tab's address, or a new tab's with no tab or an empty split pane in front.
+    private var editURLMode: CommandBarMode { selectedTab == nil || selectedTabWaitsForPage ? .newTab : .editURL }
+
+    /// Whether ⌘L closes the bar that's open instead of opening it (#3242).
+    var editURLClosesCommandBar: Bool {
+        CommandBarShortcut.editURLClosesBar(openMode: commandBar.isOpen ? commandBar.mode : nil, opens: editURLMode,
+                                            overPage: !commandBarOnHome && !commandBar.compact)
+    }
+
+    /// Whether a mouse-down landed on this window's "+ New Tab" row while the command bar is open. The press must
+    /// not close the bar: the release switches ⌘L's bar in place, and a second press on the ⌘T bar closes it on
+    /// release, as Arc's does, with no blank frame in between (#3240). A click that only brings Cra forward still
+    /// closes the bar, as any click outside it does.
+    func pressKeepsCommandBarOpen(_ event: NSEvent?) -> Bool {
+        // A test's posted click doesn't bring Cra forward (PageFirstClickPatch), so it is not the first-click-from-behind
+        // case; real clicks still require Cra to already be active. macOS can make Cra active before handing it that
+        // click, so the click's own time is asked too, as the rows do (#1015).
+        guard let event, event.type == .leftMouseDown, let clicked = event.window,
+              NSApp.isActive || TestGesture.posted(event), !PageFirstClickPatch.broughtCraForward(event), commandBar.isOpen,
+              clicked === window || clicked === floatingSidebar?.panelWindow else { return false }
+        var view = clicked.contentView?.superview?.hitTest(event.locationInWindow)
+        while let current = view {
+            if current is NewTabRowView { return true }
+            view = current.superview
+        }
+        return false
+    }
+
     /// The bar's panel lost the keys, or a click went past it: a click in Cra closes the bar, another
     /// app coming to the front doesn't (CommandBarClosing).
-    func commandBarLostTheKeys() {
-        let event = NSApp.currentEvent
+    func commandBarLostTheKeys(_ press: NSEvent? = nil) {
+        let event = press ?? NSApp.currentEvent
+        if pressKeepsCommandBarOpen(event) { return }
         let clickAt = event?.type == .leftMouseDown ? event?.timestamp : nil
         commandPanel.keysWent(owns: { [weak self] w in
             guard let self else { return false }
@@ -321,10 +357,10 @@ extension MainWindowController {
                 if holder != .otherAppsPanel { self.commandBarWaitsForCra() }
                 return
             }
-            self.commandBarClosingClick.panelClosed(byMouseDownAt: clickAt)
+            self.commandBarClosingClick.panelClosed(byMouseDownAt: clickAt, newTabBar: self.newTabClosesCommandBar)
             self.commandBarLostKeysTo = holder
             self.commandBar.close()
-        })
+        }, event: event)
     }
 
     private func focusAfterCommandBar() {
@@ -360,7 +396,7 @@ extension MainWindowController {
             case .openApp, .refuse: return
             case .search: url = commandBar.engine.searchURL(typed); entered = false
             }
-            let fillsEmptyPane = !unlocked && selectedTab?.isEmptyTab == true
+            let fillsEmptyPane = !unlocked && selectedTabWaitsForPage
             // The home page's New Tab: a new tab, whose address Air Traffic Control may send elsewhere (#3024).
             let onHomePage = fillsEmptyPane && mode == .newTab && onEmptyHomeTab
             if opensTypedNewTab(url, fillsSelected: mode == .editURL || fillsEmptyPane) { return }
@@ -577,6 +613,8 @@ extension MainWindowController {
                 return
             }
             CraLog.note("background tab toast clicked: \(self.store.item(tab)?.tab?.url ?? "")")
+            // Its work is done: don't leave the toast covering the tab the user just opened.
+            self.toast.dismiss()
             self.store.selectTab(tab, window: self.windowID)
         }
     }
@@ -591,7 +629,7 @@ extension MainWindowController {
                 CraLog.note("restored tab toast clicked: nothing to open")
                 return
             }
-            CraLog.note("restored tab toast clicked: \(tab.tab?.url ?? "")")
+            CraLog.note("restored tab toast clicked: \(self.logSite(tab.tab?.url ?? "", of: id))")
             self.toast.dismiss()
             self.closeLibrary()
             // A Blank Window shows only its own tabs (SidebarStore.selectTab refuses a space's there): the tab shows in a

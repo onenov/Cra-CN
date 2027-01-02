@@ -19,6 +19,14 @@ struct TabCustomIconTests {
         #expect(!TabCustomIcon.followsTheme(key: "custom-1"))
     }
 
+    /// A black logo picked as a favorite's picture was lost on a dark space, while the same one on a split turned light.
+    @Test func aPictureOfOneColourFollowsTheThemeToo() {
+        #expect(TabCustomIcon.followsTheme(key: "custom-1", isOneColor: true))
+        #expect(!TabCustomIcon.followsTheme(key: "custom-1", isOneColor: false), "several colours stay as they are")
+        #expect(!TabCustomIcon.followsTheme(key: "custom-emoji-1", isOneColor: true), "an emoji is never tinted")
+        #expect(TabCustomIcon.followsTheme(key: "custom-symbol-1", isOneColor: false))
+    }
+
     /// Change Icon… opens on the icon there is, so a key says which emoji or symbol it was made for, and a copy's says
     /// the same. A key from before that, and a picture's, say none, and the picker opens at its start.
     @Test func aKeySaysWhatWasPicked() throws {

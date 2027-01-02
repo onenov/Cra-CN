@@ -1,0 +1,27 @@
+# promise: #3237
+# An address opened with the command bar from a Favorite kept at about:blank opens a tab of its own. The Favorite counted
+# as an empty tab waiting for a page: the address loaded in it, became the page it was saved at, and about:blank was gone.
+# An about:blank tab in Today still takes the address. app.localhost keeps the check off the network.
+budget rss=700 stalls50=20 perfcpu=0.2
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "searchSuggestions": false, "newTabOpens": "commandBar"}
+cra://open?url=about:blank
+until-log cra://debug?todayOrder=start today order start: about:blank$
+cra://action/favoriteTab
+until-log cra://debug?favoritesIn=start favorites in start: about:blank$
+cra://commandbar?query=app.localhost?q=1
+wait 1
+cra://debug?key=%0D,36,0
+until-log cra://debug?todayOrder=typed today order typed: https?://app\.localhost/?\?q=1$
+cra://debug?favoritesIn=typed
+expect-log favorites in typed: about:blank$
+# From the new tab, an about:blank tab in Today is filled as before.
+cra://open?url=about:blank
+until-log cra://debug?todayOrder=blank today order blank: .*about:blank
+cra://commandbar?query=app.localhost?q=2
+wait 1
+cra://debug?key=%0D,36,0
+# Two tabs, the second one filled: nothing is left at about:blank.
+until-log cra://debug?todayOrder=filled today order filled: \S+\?q=\d \| \S+\?q=\d$
+cra://debug?favoritesIn=end
+expect-log favorites in end: about:blank$
+cra://debug?checkStore=1

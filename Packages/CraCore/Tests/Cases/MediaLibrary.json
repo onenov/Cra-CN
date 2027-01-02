@@ -1,0 +1,142 @@
+{"format": 1, "source": "MediaLibrary.swift", "functions": [
+{"id": "MediaLibrary.Action.startsGroup", "takes": [["self", "MediaLibrary.Action"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"copy"}, "out": false},
+  {"name": "edge 2", "in": {"self":"hide"}, "out": true},
+  {"name": "edge 3", "in": {"self":"airDrop"}, "out": false},
+  {"name": "edge 4", "in": {"self":"sendMessage"}, "out": true},
+  {"name": "edge 5", "in": {"self":"showInFinder"}, "out": true}
+]},
+{"id": "MediaLibrary.Action.title(isVideo:)", "takes": [["self", "MediaLibrary.Action"], ["isVideo", "Bool"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"isVideo":false,"self":"copy"}, "out": "Copy Image"},
+  {"name": "edge 2", "in": {"isVideo":false,"self":"hide"}, "out": "Hide from Cra"},
+  {"name": "edge 3", "in": {"isVideo":false,"self":"airDrop"}, "out": "AirDrop"},
+  {"name": "edge 4", "in": {"isVideo":false,"self":"sendMessage"}, "out": "Send via iMessage"},
+  {"name": "edge 5", "in": {"isVideo":false,"self":"showInFinder"}, "out": "Show in Finder"},
+  {"name": "edge 6", "in": {"isVideo":true,"self":"copy"}, "out": "Copy Video"},
+  {"name": "edge 7", "in": {"isVideo":true,"self":"sendMessage"}, "out": "Send via iMessage"},
+  {"name": "edge 8", "in": {"isVideo":true,"self":"airDrop"}, "out": "AirDrop"},
+  {"name": "edge 9", "in": {"isVideo":true,"self":"showInFinder"}, "out": "Show in Finder"},
+  {"name": "edge 10", "in": {"isVideo":true,"self":"hide"}, "out": "Hide from Cra"}
+]},
+{"id": "MediaLibrary.File.name", "takes": [["self", "MediaLibrary.File"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"date":"2026-01-15T12:01:00Z","path":"a"}}, "out": "a"},
+  {"name": "edge 2", "in": {"self":{"date":"2026-01-15T12:00:00.500Z","path":"Nothing here yet!"}}, "out": "Nothing here yet!"},
+  {"name": "edge 3", "in": {"self":{"date":"2026-01-15T13:00:00Z","path":"Hide from Cr"}}, "out": "Hide from Cr"},
+  {"name": "edge 4", "in": {"self":{"date":"2026-01-15T12:00:00Z","path":"   \t\r\n  "}}, "out": "   \t\r\n  "},
+  {"name": "edge 5", "in": {"self":{"date":"2026-01-15T09:00:00Z","path":"frobnicate"}}, "out": "frobnicate"},
+  {"name": "edge 6", "in": {"self":{"date":"2026-01-15T02:00:00Z","path":" } "}}, "out": " } "}
+]},
+{"id": "MediaLibrary.Folder read and written", "takes": [["json", "MediaLibrary.Folder"]], "gives": "MediaLibrary.Folder", "cases": [
+  {"name": "edge 1", "in": {"json":"documents"}, "out": "documents"},
+  {"name": "edge 2", "in": {"json":"desktop"}, "out": "desktop"},
+  {"name": "edge 3", "in": {"json":"screenshots"}, "out": "screenshots"},
+  {"name": "edge 4", "in": {"json":"captures"}, "out": "captures"},
+  {"name": "edge 5", "in": {"json":"downloads"}, "out": "downloads"}
+]},
+{"id": "MediaLibrary.Folder.title", "takes": [["self", "MediaLibrary.Folder"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"documents"}, "out": "Documents"},
+  {"name": "edge 2", "in": {"self":"desktop"}, "out": "Desktop"},
+  {"name": "edge 3", "in": {"self":"captures"}, "out": "Cra Captures"},
+  {"name": "edge 4", "in": {"self":"downloads"}, "out": "Downloads"},
+  {"name": "edge 5", "in": {"self":"screenshots"}, "out": "Screenshots"}
+]},
+{"id": "MediaLibrary.Newest.add(_:)", "takes": [["self", "MediaLibrary.Newest"], ["file", "MediaLibrary.File"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"file":{"date":"2026-01-15T12:59:59Z","path":"/dl/IMG_.hidden by me.pdf"},"self":{"hidden":["Show in Finder"],"limit":61,"query":"old.txt"}}, "out": {"self":{"changed":{"files":[{"date":"2026-01-15T12:59:59Z","path":"/dl/IMG_.hidden by me.pdf"}]}}}},
+  {"name": "edge 2", "in": {"file":{"date":"2026-01-15T12:00:00.500Z","path":" file:///Users/me/a.pdf "},"self":{"hidden":["bm"],"limit":29,"query":"/dl/IMG_"}}, "out": {"self":{"changed":{"files":[{"date":"2026-01-15T12:00:00.500Z","path":" file:///Users/me/a.pdf "}]}}}},
+  {"name": "edge 3", "in": {"file":{"date":"2026-01-16T12:00:00Z","path":"null"},"self":{"hidden":["/hidden by me.pdf","old.txtm4v"," /hidden by me.pdf ","Nothing here yet!","https://github.com/crabrowser/cra/issues/1747","mp4"],"limit":501,"query":"ti"}}, "out": {"self":{"changed":{"files":[{"date":"2026-01-16T12:00:00Z","path":"null"}]}}}},
+  {"name": "edge 4", "in": {"file":{"date":"2026-01-15T12:00:01Z","path":"/dl/IMG_ /anything else"},"self":{"hidden":["passport/anything else","old.txtolder still.mov"],"limit":0,"query":".dotted"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"file":{"date":"2026-01-15T12:01:00Z","path":" older still.mov "},"self":{"hidden":["/dl/passport scan.jpg"],"limit":24,"query":"Screenshots"}}, "out": {"self":{"changed":{"files":[{"date":"2026-01-15T12:01:00Z","path":" older still.mov "}]}}}},
+  {"name": "edge 6", "in": {"file":{"date":"2026-01-15T12:59:59Z","path":"||ads.example.com^"},"self":{"hidden":["from last month.pdf","https://github.com/crabrowser/cra/issues/1747"],"limit":1,"query":"https://github.com/crabrowser/cra/issues/1747"}}, "out": {"self":{"changed":{"files":[{"date":"2026-01-15T12:59:59Z","path":"||ads.example.com^"}]}}}},
+  {"name": "word mov", "in": {"file":{"date":"2026-01-15T12:01:00Z","path":" older still.mov "},"self":{"hidden":["/dl/passport scan.mov"],"limit":24,"query":"Screenshots"}}, "out": {"self":{"changed":{"files":[{"date":"2026-01-15T12:01:00Z","path":" older still.mov "}]}}}}
+]},
+{"id": "MediaLibrary.Newest.wants(_:)", "takes": [["self", "MediaLibrary.Newest"], ["path", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"path":"/d/cat.png","self":{"hidden":["example.com","cat"],"limit":0,"query":"One"}}, "out": false},
+  {"name": "edge 2", "in": {"path":"old.txt/anything else","self":{"hidden":[],"limit":400,"query":"/dl/passport scan.jpg"}}, "out": false},
+  {"name": "edge 3", "in": {"path":"two/hidden by me.pdf","self":{"hidden":["/d/cat.png/avif","/dl/IMG_","c","middle.png","hei",""],"limit":1,"query":"hei"}}, "out": false},
+  {"name": "edge 4", "in": {"path":"jpegnew.txt","self":{"hidden":["mp4"],"limit":500,"query":"catcat"}}, "out": false}
+]},
+{"id": "MediaLibrary.content(enabled:introductionClosed:)", "takes": [["enabled", "Bool"], ["introductionClosed", "Bool"]], "gives": "MediaLibrary.Content", "cases": [
+  {"name": "edge 1", "in": {"enabled":false,"introductionClosed":false}, "out": "introduction"},
+  {"name": "edge 2", "in": {"enabled":false,"introductionClosed":true}, "out": "nothing"},
+  {"name": "edge 3", "in": {"enabled":true,"introductionClosed":false}, "out": "files"},
+  {"name": "edge 4", "in": {"enabled":true,"introductionClosed":true}, "out": "files"}
+]},
+{"id": "MediaLibrary.emptyState(scanned:query:)", "takes": [["scanned", "[MediaLibrary.File]"], ["query", "String"]], "gives": "(title: String, explains: Bool)", "cases": [
+  {"name": "edge 1", "in": {"query":".AirDrop","scanned":[{"date":"2026-01-15T12:00:00Z","path":"a"},{"date":"2026-01-15T11:00:00Z","path":"AIRDROP"},{"date":"2026-01-15T12:00:00Z","path":"No matches"}]}, "out": {"explains":false,"title":"No matches"}},
+  {"name": "edge 2", "in": {"query":"javascript:alert(1)","scanned":[{"date":"2026-01-16T12:00:00Z","path":"Airrop"},{"date":"2026-01-15T12:00:01Z","path":""}]}, "out": {"explains":false,"title":"No matches"}},
+  {"name": "edge 3", "in": {"query":"Nothing here yet!","scanned":[{"date":"2025-12-16T12:00:00Z","path":"Copy Image"}]}, "out": {"explains":false,"title":"No matches"}},
+  {"name": "edge 4", "in": {"query":"Screenshots","scanned":[]}, "out": {"explains":false,"title":"No matches"}},
+  {"name": "edge 5", "in": {"query":"Nothing here yet! cmd+shift+t","scanned":[{"date":"1970-01-01T00:00:00Z","path":"Holiday"},{"date":"2026-01-15T12:00:59Z","path":"No matches.Downloads"},{"date":"2026-01-15T12:00:01Z","path":"HolidayNothing here yet!"},{"date":"2026-01-15T12:59:59Z","path":"HIDE FROM CRA"}]}, "out": {"explains":false,"title":"No matches"}},
+  {"name": "edge 6", "in": {"query":"  ","scanned":[]}, "out": {"explains":true,"title":"Nothing here yet!"}},
+  {"name": "edge 7", "in": {"query":"Mp4","scanned":[{"date":"2026-01-13T12:00:00Z","path":"Nothing here yet!"},{"date":"2026-01-15T12:59:59Z","path":"a,b;c"},{"date":"2026-01-15T12:59:59Z","path":"a,b;c"},{"date":"2026-01-16T12:00:00Z","path":"../../ETC"},{"date":"2026-01-15T12:00:00.500Z","path":"Nothing here yet!"},{"date":"2026-01-15T12:00:00Z","path":"Chrome://settings"}]}, "out": {"explains":false,"title":"No matches"}},
+  {"name": "edge 8", "in": {"query":"","scanned":[{"date":"2026-01-15T12:00:00.500Z","path":"  "},{"date":"2025-12-16T12:00:00.500Z","path":"  "},{"date":"2026-01-15T12:00:00.500Z","path":"No matches"},{"date":"2025-01-15T12:00:00Z","path":"DesktopNothing here yet!"},{"date":"1969-12-30T00:00:00Z","path":"Screenshots"},{"date":"2025-12-16T12:00:00Z","path":" Nothing here yet! "}]}, "out": {"explains":false,"title":"No matches"}}
+]},
+{"id": "MediaLibrary.isMedia(_:)", "takes": [["path", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"path":"."}, "out": false},
+  {"name": "from the tests 1", "in": {"path":"/d/0.png"}, "out": true},
+  {"name": "from the tests 2", "in": {"path":"/d/.hidden.png"}, "out": false},
+  {"name": "word avif", "in": {"path":"/d/0.avif"}, "out": true},
+  {"name": "word bmp", "in": {"path":"/d/0.bmp"}, "out": true},
+  {"name": "word gif", "in": {"path":"/d/0.gif"}, "out": true},
+  {"name": "word heic", "in": {"path":"/d/0.heic"}, "out": true},
+  {"name": "word heif", "in": {"path":"/d/0.heif"}, "out": true},
+  {"name": "word jpeg", "in": {"path":"/d/0.jpeg"}, "out": true},
+  {"name": "word jpg", "in": {"path":"/d/0.jpg"}, "out": true},
+  {"name": "word m4v", "in": {"path":"/d/0.m4v"}, "out": true},
+  {"name": "word mov", "in": {"path":"/d/0.mov"}, "out": true},
+  {"name": "word mp4", "in": {"path":"/d/0.mp4"}, "out": true},
+  {"name": "word png", "in": {"path":"/d/0.png"}, "out": true},
+  {"name": "word tif", "in": {"path":"/d/0.tif"}, "out": true},
+  {"name": "word tiff", "in": {"path":"/d/0.tiff"}, "out": true},
+  {"name": "word webp", "in": {"path":"/d/0.webp"}, "out": true}
+]},
+{"id": "MediaLibrary.isVideo(_:)", "takes": [["path", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"path":"mp4"}, "out": false},
+  {"name": "edge 2", "in": {"path":"/x/clip.MOV"}, "out": true}
+]},
+{"id": "MediaLibrary.rows(_:)", "takes": [["files", "[MediaLibrary.File]"]], "gives": "[[MediaLibrary.File]]", "cases": [
+  {"name": "edge 1", "in": {"files":[{"date":"2026-01-15T12:00:05Z","path":"mov"},{"date":"2026-01-15T12:10:00Z","path":"one"},{"date":"2026-01-13T12:00:05Z","path":"mov"}]}, "out": [[{"date":"2026-01-15T12:00:05Z","path":"mov"},{"date":"2026-01-15T12:10:00Z","path":"one"}],[{"date":"2026-01-13T12:00:05Z","path":"mov"}]]},
+  {"name": "edge 2", "in": {"files":[{"date":"2026-01-13T12:00:00Z","path":"/a/one.png"},{"date":"2026-01-12T12:00:00Z","path":".png"}]}, "out": [[{"date":"2026-01-13T12:00:00Z","path":"/a/one.png"},{"date":"2026-01-12T12:00:00Z","path":".png"}]]},
+  {"name": "edge 3", "in": {"files":[{"date":"2026-01-15T12:00:00.500Z","path":".png"}]}, "out": [[{"date":"2026-01-15T12:00:00.500Z","path":".png"}]]},
+  {"name": "edge 4", "in": {"files":[{"date":"2025-01-15T12:00:00Z","path":"Copy Image"},{"date":"2026-01-15T12:01:00Z","path":".png"},{"date":"2026-01-15T12:03:00Z","path":"one./d/"},{"date":"2026-01-15T12:00:00Z","path":".png"},{"date":"2026-01-15T12:00:03Z","path":"Avif"},{"date":"2026-01-15T11:58:59Z","path":".png"}]}, "out": [[{"date":"2025-01-15T12:00:00Z","path":"Copy Image"},{"date":"2026-01-15T12:01:00Z","path":".png"}],[{"date":"2026-01-15T12:03:00Z","path":"one./d/"},{"date":"2026-01-15T12:00:00Z","path":".png"}],[{"date":"2026-01-15T12:00:03Z","path":"Avif"},{"date":"2026-01-15T11:58:59Z","path":".png"}]]},
+  {"name": "edge 5", "in": {"files":[]}, "out": []},
+  {"name": "edge 6", "in": {"files":[{"date":"2026-01-15T11:59:00Z","path":"chrome://settings"}]}, "out": [[{"date":"2026-01-15T11:59:00Z","path":"chrome://settings"}]]},
+  {"name": "edge 7", "in": {"files":[{"date":"2026-01-15T12:00:00Z","path":"one"},{"date":"2026-01-15T12:00:00.500Z","path":"one"},{"date":"2025-12-16T12:00:00.500Z","path":" javascript:alert(1) "},{"date":"2026-01-15T12:00:00Z","path":"Hello World"},{"date":"2026-01-16T12:00:00Z","path":"Cra Captures"},{"date":"2026-01-15T10:00:00Z","path":"mp4"}]}, "out": [[{"date":"2026-01-15T12:00:00Z","path":"one"},{"date":"2026-01-15T12:00:00.500Z","path":"one"}],[{"date":"2025-12-16T12:00:00.500Z","path":" javascript:alert(1) "},{"date":"2026-01-15T12:00:00Z","path":"Hello World"}],[{"date":"2026-01-16T12:00:00Z","path":"Cra Captures"},{"date":"2026-01-15T10:00:00Z","path":"mp4"}]]},
+  {"name": "edge 8", "in": {"files":[{"date":"2026-01-15T12:00:00Z","path":"one"},{"date":"2026-01-15T12:00:00.500Z","path":"one"},{"date":"2025-12-16T12:00:00.500Z","path":" javascript:alert(1) "},{"date":"2026-01-15T12:00:00Z","path":"Hello World"},{"date":"2026-01-15T12:00:00.500Z","path":"Cra Captures"},{"date":"2026-01-15T10:00:00Z","path":"mp4"}]}, "out": [[{"date":"2026-01-15T12:00:00Z","path":"one"},{"date":"2026-01-15T12:00:00.500Z","path":"one"}],[{"date":"2025-12-16T12:00:00.500Z","path":" javascript:alert(1) "},{"date":"2026-01-15T12:00:00Z","path":"Hello World"}],[{"date":"2026-01-15T12:00:00.500Z","path":"Cra Captures"},{"date":"2026-01-15T10:00:00Z","path":"mp4"}]]},
+  {"name": "word png", "in": {"files":[{"date":"2026-01-13T12:00:00Z","path":"/a/one.png"},{"date":"2026-01-12T12:00:00Z","path":".png"}]}, "out": [[{"date":"2026-01-13T12:00:00Z","path":"/a/one.png"},{"date":"2026-01-12T12:00:00Z","path":".png"}]]}
+]},
+{"id": "MediaLibrary.showingCaptures(_:)", "takes": [["folders", "[MediaLibrary.Folder]"]], "gives": "[MediaLibrary.Folder]", "cases": [
+  {"name": "edge 1", "in": {"folders":["screenshots","desktop"]}, "out": ["screenshots","desktop","captures"]},
+  {"name": "edge 2", "in": {"folders":["screenshots"]}, "out": ["screenshots","captures"]},
+  {"name": "edge 3", "in": {"folders":["documents","desktop","documents","captures","documents","documents"]}, "out": ["documents","desktop","documents","captures","documents","documents"]},
+  {"name": "edge 4", "in": {"folders":[]}, "out": ["captures"]},
+  {"name": "edge 5", "in": {"folders":["desktop"]}, "out": ["desktop","captures"]},
+  {"name": "edge 6", "in": {"folders":["documents","documents"]}, "out": ["documents","documents","captures"]}
+]},
+{"id": "MediaLibrary.shown(_:query:hidden:limit:)", "takes": [["files", "[MediaLibrary.File]"], ["query", "String"], ["hidden", "Set<String>"], ["limit", "Int"]], "gives": "[MediaLibrary.File]", "cases": [
+  {"name": "edge 1", "in": {"files":[{"date":"2026-01-15T12:00:02Z","path":"/a/one.png"}],"hidden":["[1,2]","Desktop","/d/"],"limit":7,"query":" Show in Finder "}, "out": []},
+  {"name": "edge 2", "in": {"files":[{"date":"2026-01-15T12:00:00Z","path":"Documents"},{"date":"2026-01-15T11:59:59Z","path":" /dl/photo.jpg"}],"hidden":[" : "],"limit":29,"query":"Hide from Cra"}, "out": []},
+  {"name": "edge 3", "in": {"files":[{"date":"2026-01-14T06:00:00Z","path":"1.png"},{"date":"2026-01-14T06:00:01Z","path":"1.png"},{"date":"2025-01-15T12:00:00Z","path":"AirDrop : "}],"hidden":["Documents"],"limit":12,"query":"Send via iMessage"}, "out": []},
+  {"name": "edge 4", "in": {"files":[{"date":"2026-01-15T11:00:00Z","path":"jpeg"},{"date":"2026-01-15T12:01:00Z","path":"/users/me/desktop/screenshot.png"},{"date":"2026-01-15T11:59:58Z","path":""},{"date":"2026-01-15T11:59:40Z","path":"jpeg"}],"hidden":["gif","/A/TWO.PNG"],"limit":0,"query":"gif"}, "out": []},
+  {"name": "edge 5", "in": {"files":[{"date":"2026-01-18T00:00:00Z","path":"/Users/me/Desktop/Screenshot.png"},{"date":"2026-01-18T00:00:30Z","path":"/d/0.png"},{"date":"2026-01-15T11:59:50Z","path":"https://user:pw@example.com:8443/a%20b"},{"date":"2026-01-15T11:59:49Z","path":"AirDrop"}],"hidden":["3.png","/USERS/ME/DESKTOP/SCREENSHOT.PNG"],"limit":2,"query":"3.png"}, "out": []},
+  {"name": "edge 6", "in": {"files":[{"date":"2026-01-15T12:01:00Z","path":"clip.mov"}],"hidden":["/Users/me/Desktop/Screenshot.png"],"limit":60,"query":"mov"}, "out": [{"date":"2026-01-15T12:01:00Z","path":"clip.mov"}]},
+  {"name": "edge 7", "in": {"files":[{"date":"2026-01-16T12:00:00Z","path":"clip.mov#FFF"},{"date":"2025-12-16T12:00:00Z","path":"/d/"},{"date":"2024-12-16T12:00:00Z","path":"/Users/me/Desktop/Screenshot.png"},{"date":"2026-01-15T12:00:00Z","path":"true"},{"date":"2026-01-15T12:59:59Z","path":"Photo.jpg"},{"date":"2026-01-16T18:00:00Z","path":"Copy Image/a/one.png"}],"hidden":["a\nb\tc"],"limit":35,"query":"1.png"}, "out": []},
+  {"name": "edge 8", "in": {"files":[],"hidden":["what is this?"],"limit":6,"query":".png"}, "out": []},
+  {"name": "edge 9", "in": {"files":[{"date":"2026-01-10T12:00:00Z","path":""},{"date":"2026-01-08T12:00:00Z","path":"mp4"},{"date":"2026-01-15T12:00:00Z","path":"%2F%zz"},{"date":"2026-01-10T11:30:00Z","path":"Screenshot 1.png"},{"date":"2026-01-15T11:59:53Z","path":"bmp"},{"date":"2026-01-15T11:59:30Z","path":"/d/Screenshot 1.png"}],"hidden":["https://example.com/","/dl/photo.jpg"],"limit":2,"query":""}, "out": [{"date":"2026-01-15T11:59:30Z","path":"/d/Screenshot 1.png"},{"date":"2026-01-10T11:30:00Z","path":"Screenshot 1.png"}]},
+  {"name": "edge 10", "in": {"files":[{"date":"2026-01-15T12:00:00.500Z","path":"{\"a\":1}"},{"date":"2026-01-15T12:00:59Z","path":""}],"hidden":["Coy Video","Copy Video"],"limit":5,"query":"/a/two.png"}, "out": []},
+  {"name": "from the tests 1", "in": {"files":[{"date":"1970-01-01T00:00:02Z","path":"/a/one.png"},{"date":"1970-01-01T00:00:01Z","path":"/a/two.png"}],"hidden":["/a/one.png"],"limit":500,"query":""}, "out": [{"date":"1970-01-01T00:00:01Z","path":"/a/two.png"}]},
+  {"name": "from the tests 2", "in": {"files":[{"date":"2027-01-15T07:30:00Z","path":"/d/Screenshot 1.png"},{"date":"2027-01-15T07:55:00Z","path":"/dl/photo.jpg"}],"hidden":[],"limit":500,"query":" SCREEN "}, "out": [{"date":"2027-01-15T07:30:00Z","path":"/d/Screenshot 1.png"}]},
+  {"name": "from the tests 3", "in": {"files":[{"date":"2027-01-15T07:57:00Z","path":"/Users/me/Desktop/Screenshot.png"},{"date":"2027-01-15T07:57:00Z","path":"/Users/me/Desktop/Screenshot.png"}],"hidden":[],"limit":500,"query":""}, "out": [{"date":"2027-01-15T07:57:00Z","path":"/Users/me/Desktop/Screenshot.png"}]},
+  {"name": "from the tests 4", "in": {"files":[{"date":"2027-01-15T07:30:00Z","path":"/d/Screenshot 1.png"},{"date":"2027-01-15T07:59:00Z","path":"/d/notes.txt"},{"date":"2027-01-15T07:55:00Z","path":"/dl/photo.JPG"},{"date":"2027-01-15T07:00:00Z","path":"/dl/clip.mov"},{"date":"2027-01-15T08:00:00Z","path":"/d/.hidden.png"},{"date":"2027-01-15T07:58:00Z","path":"/doc/report.pdf"}],"hidden":[],"limit":500,"query":""}, "out": [{"date":"2027-01-15T07:55:00Z","path":"/dl/photo.JPG"},{"date":"2027-01-15T07:30:00Z","path":"/d/Screenshot 1.png"},{"date":"2027-01-15T07:00:00Z","path":"/dl/clip.mov"}]},
+  {"name": "from the tests 5", "in": {"files":[{"date":"2027-01-15T08:00:00Z","path":"/d/0.txt"},{"date":"2027-01-15T08:00:01Z","path":"/d/37.png"},{"date":"2027-01-15T08:00:02Z","path":"/d/24.png"},{"date":"2027-01-15T08:00:03Z","path":"/d/11.txt"},{"date":"2027-01-15T08:00:04Z","path":"/d/48.png"},{"date":"2027-01-15T08:00:05Z","path":"/d/35.png"},{"date":"2027-01-15T08:00:06Z","path":"/d/22.txt"},{"date":"2027-01-15T08:00:00Z","path":"/d/9.png"},{"date":"2027-01-15T08:00:01Z","path":"/d/46.png"},{"date":"2027-01-15T08:00:02Z","path":"/d/33.txt"},{"date":"2027-01-15T08:00:03Z","path":"/d/20.png"},{"date":"2027-01-15T08:00:04Z","path":"/d/7.png"},{"date":"2027-01-15T08:00:05Z","path":"/d/44.txt"},{"date":"2027-01-15T08:00:06Z","path":"/d/31.png"},{"date":"2027-01-15T08:00:00Z","path":"/d/18.png"},{"date":"2027-01-15T08:00:01Z","path":"/d/5.txt"},{"date":"2027-01-15T08:00:02Z","path":"/d/42.png"},{"date":"2027-01-15T08:00:03Z","path":"/d/29.png"},{"date":"2027-01-15T08:00:04Z","path":"/d/16.txt"},{"date":"2027-01-15T08:00:05Z","path":"/d/3.png"},{"date":"2027-01-15T08:00:06Z","path":"/d/40.png"},{"date":"2027-01-15T08:00:00Z","path":"/d/27.txt"},{"date":"2027-01-15T08:00:01Z","path":"/d/14.png"},{"date":"2027-01-15T08:00:02Z","path":"/d/1.png"},{"date":"2027-01-15T08:00:03Z","path":"/d/38.txt"},{"date":"2027-01-15T08:00:04Z","path":"/d/25.png"},{"date":"2027-01-15T08:00:05Z","path":"/d/12.png"},{"date":"2027-01-15T08:00:06Z","path":"/d/49.txt"},{"date":"2027-01-15T08:00:00Z","path":"/d/36.png"},{"date":"2027-01-15T08:00:01Z","path":"/d/23.png"},{"date":"2027-01-15T08:00:02Z","path":"/d/10.txt"},{"date":"2027-01-15T08:00:03Z","path":"/d/47.png"},{"date":"2027-01-15T08:00:04Z","path":"/d/34.png"},{"date":"2027-01-15T08:00:05Z","path":"/d/21.txt"},{"date":"2027-01-15T08:00:06Z","path":"/d/8.png"},{"date":"2027-01-15T08:00:00Z","path":"/d/45.png"},{"date":"2027-01-15T08:00:01Z","path":"/d/32.txt"},{"date":"2027-01-15T08:00:02Z","path":"/d/19.png"},{"date":"2027-01-15T08:00:03Z","path":"/d/6.png"},{"date":"2027-01-15T08:00:04Z","path":"/d/43.txt"},{"date":"2027-01-15T08:00:05Z","path":"/d/30.png"},{"date":"2027-01-15T08:00:06Z","path":"/d/17.png"},{"date":"2027-01-15T08:00:00Z","path":"/d/4.txt"},{"date":"2027-01-15T08:00:01Z","path":"/d/41.png"},{"date":"2027-01-15T08:00:02Z","path":"/d/28.png"},{"date":"2027-01-15T08:00:03Z","path":"/d/15.txt"},{"date":"2027-01-15T08:00:04Z","path":"/d/2.png"},{"date":"2027-01-15T08:00:05Z","path":"/d/39.png"},{"date":"2027-01-15T08:00:06Z","path":"/d/26.txt"},{"date":"2027-01-15T08:00:00Z","path":"/d/13.png"},{"date":"2027-01-15T08:00:00Z","path":"/d/0.txt"},{"date":"2027-01-15T08:00:01Z","path":"/d/37.png"},{"date":"2027-01-15T08:00:02Z","path":"/d/24.png"},{"date":"2027-01-15T08:00:03Z","path":"/d/11.txt"},{"date":"2027-01-15T08:00:04Z","path":"/d/48.png"},{"date":"2027-01-15T08:00:05Z","path":"/d/35.png"},{"date":"2027-01-15T08:00:06Z","path":"/d/22.txt"},{"date":"2027-01-15T08:00:00Z","path":"/d/9.png"},{"date":"2027-01-15T08:00:01Z","path":"/d/46.png"},{"date":"2027-01-15T08:00:02Z","path":"/d/33.txt"}],"hidden":[],"limit":5,"query":"1"}, "out": [{"date":"2027-01-15T08:00:06Z","path":"/d/17.png"},{"date":"2027-01-15T08:00:06Z","path":"/d/31.png"},{"date":"2027-01-15T08:00:05Z","path":"/d/12.png"},{"date":"2027-01-15T08:00:02Z","path":"/d/1.png"},{"date":"2027-01-15T08:00:02Z","path":"/d/19.png"}]},
+  {"name": "word avif", "in": {"files":[{"date":"1970-01-01T00:00:02Z","path":"/a/one.png"},{"date":"1970-01-01T00:00:01Z","path":"/a/two.avif"}],"hidden":["/a/one.png"],"limit":500,"query":""}, "out": [{"date":"1970-01-01T00:00:01Z","path":"/a/two.avif"}]},
+  {"name": "word heic", "in": {"files":[{"date":"1970-01-01T00:00:02Z","path":"/a/one.png"},{"date":"1970-01-01T00:00:01Z","path":"/a/two.heic"}],"hidden":["/a/one.png"],"limit":500,"query":""}, "out": [{"date":"1970-01-01T00:00:01Z","path":"/a/two.heic"}]},
+  {"name": "word heif", "in": {"files":[{"date":"1970-01-01T00:00:02Z","path":"/a/one.png"},{"date":"1970-01-01T00:00:01Z","path":"/a/two.heif"}],"hidden":["/a/one.png"],"limit":500,"query":""}, "out": [{"date":"1970-01-01T00:00:01Z","path":"/a/two.heif"}]},
+  {"name": "word jpg", "in": {"files":[{"date":"1970-01-01T00:00:02Z","path":"/a/one.png"},{"date":"1970-01-01T00:00:01Z","path":"/a/two.jpg"}],"hidden":["/a/one.png"],"limit":500,"query":""}, "out": [{"date":"1970-01-01T00:00:01Z","path":"/a/two.jpg"}]},
+  {"name": "word m4v", "in": {"files":[{"date":"1970-01-01T00:00:02Z","path":"/a/one.png"},{"date":"1970-01-01T00:00:01Z","path":"/a/two.m4v"}],"hidden":["/a/one.png"],"limit":500,"query":""}, "out": [{"date":"1970-01-01T00:00:01Z","path":"/a/two.m4v"}]},
+  {"name": "word png", "in": {"files":[{"date":"1970-01-01T00:00:02Z","path":"/a/one.png"},{"date":"1970-01-01T00:00:01Z","path":"/a/two.png"}],"hidden":["/a/one.png"],"limit":500,"query":""}, "out": [{"date":"1970-01-01T00:00:01Z","path":"/a/two.png"}]},
+  {"name": "word tif", "in": {"files":[{"date":"1970-01-01T00:00:02Z","path":"/a/one.png"},{"date":"1970-01-01T00:00:01Z","path":"/a/two.tif"}],"hidden":["/a/one.png"],"limit":500,"query":""}, "out": [{"date":"1970-01-01T00:00:01Z","path":"/a/two.tif"}]},
+  {"name": "word tiff", "in": {"files":[{"date":"1970-01-01T00:00:02Z","path":"/a/one.png"},{"date":"1970-01-01T00:00:01Z","path":"/a/two.tiff"}],"hidden":["/a/one.png"],"limit":500,"query":""}, "out": [{"date":"1970-01-01T00:00:01Z","path":"/a/two.tiff"}]},
+  {"name": "word webp", "in": {"files":[{"date":"1970-01-01T00:00:02Z","path":"/a/one.png"},{"date":"1970-01-01T00:00:01Z","path":"/a/two.webp"}],"hidden":["/a/one.png"],"limit":500,"query":""}, "out": [{"date":"1970-01-01T00:00:01Z","path":"/a/two.webp"}]}
+]}
+]}

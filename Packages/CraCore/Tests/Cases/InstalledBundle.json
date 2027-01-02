@@ -1,0 +1,10 @@
+{"format": 1, "source": "InstalledBundle.swift", "functions": [
+{"id": "InstalledBundle.replacement(running:onDisk:)", "takes": [["running", "InstalledBundle.Version"], ["onDisk", "InstalledBundle.Version?"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"onDisk":null,"running":{"build":"202611201200","short":"0.1.54"}}, "out": null},
+  {"name": "from the tests 2", "in": {"onDisk":{"build":"202611201200","short":"0.1.54"},"running":{"build":"202611201200","short":"0.1.54"}}, "out": null},
+  {"name": "from the tests 3", "in": {"onDisk":{"build":"202611231500","short":"0.1.54"},"running":{"build":"202611201200","short":"0.1.54"}}, "out": "0.1.54"},
+  {"name": "from the tests 4", "in": {"onDisk":{"build":"202611231500","short":"0.1.55"},"running":{"build":"202611201200","short":"0.1.54"}}, "out": "0.1.55"},
+  {"name": "edge 1", "in": {"onDisk":{"build":"0.1.54","short":"0.1."},"running":{"build":"202611231500","short":"0.1.55"}}, "out": "0.1."},
+  {"name": "edge 2", "in": {"onDisk":{"build":"CFBundleVersion","short":"CFBundleVersion"},"running":{"build":"202611231500","short":"0.1.54"}}, "out": "CFBundleVersion"}
+]}
+]}

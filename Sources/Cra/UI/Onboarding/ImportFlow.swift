@@ -225,9 +225,18 @@ extension ImportFlowModel {
                                credentialsStaged: credentialsStaged))
     }
 
+    /// For scenarios: the progress step's tiles with nothing being imported.
+    func debugShowTiles(_ state: String) {
+        if categories.isEmpty {
+            categories = [ImportCategory(id: "spaces", title: "Spaces", symbol: "square.stack.fill", detail: "2 spaces"),
+                          ImportCategory(id: "tabs", title: "Tabs", symbol: "pin.fill", detail: "12 tabs")]
+        }
+        for i in categories.indices { categories[i].state = state == "done" ? .done : state == "working" ? .working : .waiting }
+    }
+
     func go(_ s: ImportStep) {
         forward = s > step
-        withAnimation(.easeInOut(duration: 0.28)) { step = s }
+        withMotion(.easeInOut(duration: 0.28)) { step = s }
     }
 
     // MARK: Onboarding steps
@@ -808,6 +817,12 @@ final class ImportWindowController: NSWindowController, NSWindowDelegate {
             return nil
         }
         return window?.contentView.flatMap(find)
+    }
+    /// For scenarios: that step the way the buttons go there, or `working` or `done` on every tile of the progress step.
+    func debugGo(to name: String) -> String {
+        if let step = (0...ImportStep.outro.rawValue).lazy.compactMap(ImportStep.init).first(where: { "\($0)" == name }) { model.go(step) }
+        if name == "progress" || name == "working" || name == "done" { model.debugShowTiles(name) }
+        return "\(model.step)"
     }
     /// For scenarios: the privacy step, and whether its rows' texts fit on their lines (PrivacyStep.debugRows).
     func debugShowPrivacy() -> String {

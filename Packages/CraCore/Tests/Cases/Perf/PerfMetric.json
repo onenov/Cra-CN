@@ -1,0 +1,51 @@
+{"format": 1, "source": "Perf/PerfMetric.swift", "functions": [
+{"id": "PerfCounter read and written", "takes": [["json", "PerfCounter"]], "gives": "PerfCounter", "cases": [
+  {"name": "edge 1", "in": {"json":"loadError"}, "out": "loadError"},
+  {"name": "edge 2", "in": {"json":"rendererTerminated"}, "out": "rendererTerminated"},
+  {"name": "edge 3", "in": {"json":"rendererUnresponsive"}, "out": "rendererUnresponsive"},
+  {"name": "edge 4", "in": {"json":"rendererResponsive"}, "out": "rendererResponsive"},
+  {"name": "edge 5", "in": {"json":"tabSlept"}, "out": "tabSlept"},
+  {"name": "edge 6", "in": {"json":"runawaySlept"}, "out": "runawaySlept"},
+  {"name": "edge 7", "in": {"json":"sleepRefusal"}, "out": "sleepRefusal"},
+  {"name": "edge 8", "in": {"json":"sleepRetry"}, "out": "sleepRetry"},
+  {"name": "edge 9", "in": {"json":"sleepSkip"}, "out": "sleepSkip"},
+  {"name": "edge 10", "in": {"json":"fileSaved"}, "out": "fileSaved"}
+]},
+{"id": "PerfCounter.pageCrashes", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["abnormal termination","crashed","integrity failure","killed","launch failed","out of memory"]}
+]},
+{"id": "PerfMetric read and written", "takes": [["json", "PerfMetric"]], "gives": "PerfMetric", "cases": [
+  {"name": "edge 1", "in": {"json":"tabSwitch"}, "out": "tabSwitch"},
+  {"name": "edge 2", "in": {"json":"tabWake"}, "out": "tabWake"},
+  {"name": "edge 3", "in": {"json":"pageCreate"}, "out": "pageCreate"},
+  {"name": "edge 4", "in": {"json":"pageLoad"}, "out": "pageLoad"},
+  {"name": "edge 5", "in": {"json":"jsonLoad"}, "out": "jsonLoad"},
+  {"name": "edge 6", "in": {"json":"jsonSave"}, "out": "jsonSave"},
+  {"name": "edge 7", "in": {"json":"longTask"}, "out": "longTask"},
+  {"name": "edge 8", "in": {"json":"extensionPopup"}, "out": "extensionPopup"}
+]},
+{"id": "PerfProcessKind read and written", "takes": [["json", "PerfProcessKind"]], "gives": "PerfProcessKind", "cases": [
+  {"name": "edge 1", "in": {"json":"browser"}, "out": "browser"},
+  {"name": "edge 2", "in": {"json":"renderer"}, "out": "renderer"},
+  {"name": "edge 3", "in": {"json":"gpu"}, "out": "gpu"},
+  {"name": "edge 4", "in": {"json":"utility"}, "out": "utility"},
+  {"name": "edge 5", "in": {"json":"other"}, "out": "other"}
+]},
+{"id": "PerfProcessKind.needsType(name:)", "takes": [["name", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"name":"sample"}, "out": false},
+  {"name": "from the tests 2", "in": {"name":"Cra Helper"}, "out": true},
+  {"name": "from the tests 3", "in": {"name":"Cra Helper (GPU)"}, "out": false},
+  {"name": "from the tests 4", "in": {"name":"CraDev Helper (Renderer)"}, "out": false}
+]},
+{"id": "PerfProcessKind.of(name:isSelf:type:)", "takes": [["name", "String"], ["isSelf", "Bool"], ["type", "String?"]], "gives": "PerfProcessKind", "cases": [
+  {"name": "from the tests 1", "in": {"isSelf":true,"name":"Cra","type":null}, "out": "browser"},
+  {"name": "from the tests 2", "in": {"isSelf":true,"name":"Cra","type":"zygote"}, "out": "browser"},
+  {"name": "from the tests 3", "in": {"isSelf":false,"name":"sample","type":null}, "out": "other"},
+  {"name": "from the tests 4", "in": {"isSelf":false,"name":"Cra Helper","type":"zygote"}, "out": "utility"},
+  {"name": "from the tests 5", "in": {"isSelf":false,"name":"Cra Helper (GPU)","type":null}, "out": "gpu"},
+  {"name": "from the tests 6", "in": {"isSelf":false,"name":"Cra Helper","type":"renderer"}, "out": "renderer"},
+  {"name": "from the tests 7", "in": {"isSelf":false,"name":"Cra Helper","type":"gpu-process"}, "out": "gpu"},
+  {"name": "from the tests 8", "in": {"isSelf":false,"name":"Cra Helper (Renderer)","type":null}, "out": "renderer"},
+  {"name": "from the tests 9", "in": {"isSelf":false,"name":"Cra Helper","type":null}, "out": "utility"}
+]}
+]}

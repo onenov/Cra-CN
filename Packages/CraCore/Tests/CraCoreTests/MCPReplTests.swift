@@ -65,23 +65,23 @@ struct MCPReplTests {
             "page_pdf", "page_download", "download_status", "download_cancel",
             // Input (8)
             "page_click", "page_hover", "page_scroll", "page_type", "page_fill", "page_press", "page_select", "page_drag",
-            // Gated (4)
-            "page_evaluate", "page_mock", "browser_headers", "history_search",
+            // Gated (6)
+            "page_evaluate", "page_mock", "page_init_script", "page_recording", "browser_headers", "history_search",
         ]
         let expectedExcluded: Set<String> = [
             "browser_repl", "page_batch", "tab_handoff", "page_upload",
         ]
 
-        #expect(MCPReplPolicy.allowedTools.count == 38)
+        #expect(MCPReplPolicy.allowedTools.count == 40)
         #expect(MCPReplPolicy.allowedTools == expectedAllowed)
         #expect(MCPReplPolicy.excludedTools.count == 4)
         #expect(MCPReplPolicy.excludedTools == expectedExcluded)
         #expect(MCPReplPolicy.allowedTools.isDisjoint(with: MCPReplPolicy.excludedTools))
         #expect(MCPReplPolicy.disabledReason.contains("browser_repl"))
 
-        // Every tool registered in MCPProtocol.tools (42 total) must be explicitly classified as allowed or excluded.
+        // Every tool registered in MCPProtocol.tools (44 total) must be explicitly classified as allowed or excluded.
         let allProtocolTools = Set(MCPProtocol.tools.compactMap { $0["name"] as? String })
-        #expect(allProtocolTools.count == 42)
+        #expect(allProtocolTools.count == 44)
         #expect(MCPReplPolicy.allowedTools.union(MCPReplPolicy.excludedTools) == allProtocolTools)
 
         // Every allowed tool passes policy (with empty arguments).

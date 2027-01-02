@@ -1,0 +1,11 @@
+{"format": 1, "source": "SiteRowTitle.swift", "functions": [
+{"id": "SiteRowTitle.hoverWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 147}
+]},
+{"id": "SiteRowTitle.lettersFade", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.05}
+]},
+{"id": "SiteRowTitle.restWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 176}
+]}
+]}

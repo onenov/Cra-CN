@@ -138,12 +138,16 @@ enum TidyDownloadsServiceTests {
         setenv("CRA_DATA_DIR", root.appendingPathComponent("profile").path, 1)
         setenv("CRA_TIDY_FAKE_MODEL", "off", 1)
         try downloadWatchdog(root)
+        webKitDownloadControls()
+        try await webKitDownloadFiles(root)
+        try await webKitDestinationGone(root)
         pausedBins()
         if CommandLine.arguments.contains("--watchdog") { return }
         try await replacementDuringEligibility(root)
         try await replacementDuringInference(root)
         try await destinationCallbackOwnership(root)
         try await extensionFoldersAreMade(root)
+        try await runningDownloadsKeepTheirNames(root)
         try await engineAsksWithSaveAs(root)
         await savePanelGoesOnTheLittleWindow()
         try await replacementBeforeSnapshot(root)
@@ -175,11 +179,134 @@ enum TidyDownloadsServiceTests {
         try await sourceTabCloses(root)
         try await rejectedAnswers(root)
         try await incognitoStaysOut(root)
+        incognitoPageIsNotKept()
         try await storeLifetime(root)
         stalledDownloadTimeLeft()
         quietRowKeepsAddress()
         try heldDownload(root)
-        print("Tidy Downloads lifecycle/filesystem/undo: 39 cases passed")
+        try clearDownloads(root)
+        print("Tidy Downloads lifecycle/filesystem/undo: 42 cases passed")
+    }
+
+    // promise: #652
+    /// Clear Downloads: finished and failed downloads leave both lists and downloads.json, one still running stays, no file
+    /// is touched, and the Downloads folder's rows go with the time kept. An incognito window clears only its own.
+    private static func clearDownloads(_ root: URL) throws {
+        let now = Date(), history = DownloadHistory(clock: ManualScheduler(now: now))
+        history.clearAll(incognito: false, now: now)
+        history.clearAll(incognito: true, now: now)
+        precondition(!history.canClear(incognito: false) && !history.canClear(incognito: true), "nothing left to clear")
+        var cleared: [Date] = [], hidden: [String] = []
+        history.folderCleared = { cleared.append($0) }
+        let gone = NotificationCenter.default.addObserver(forName: DownloadHistory.hidRow, object: nil, queue: nil) {
+            if let row = $0.object as? DownloadHistory.Listed { hidden.append(row.name) }
+        }
+        defer { NotificationCenter.default.removeObserver(gone) }
+
+        let mine = root.appendingPathComponent("clear mine.txt"), secret = root.appendingPathComponent("clear secret.txt")
+        for file in [mine, secret] { try Data("kept".utf8).write(to: file) }
+        history.add(path: mine.path)
+        history.add(path: secret.path, incognito: true)
+        history.report(id: 901, name: "running.bin", path: "", received: 1, total: 2, percent: 50, complete: false, cancelled: false, failed: false, now: now)
+        history.report(id: 902, name: "failed.bin", path: "", received: 1, total: 2, percent: 50, complete: false, cancelled: false, failed: true, now: now)
+        let old = DownloadHistory.Entry(id: UUID(), path: root.appendingPathComponent("from Mail.pdf").path, date: now.addingTimeInterval(-60))
+        let later = DownloadHistory.Entry(id: UUID(), path: root.appendingPathComponent("later.pdf").path, date: now.addingTimeInterval(60))
+        history.folder = [old, later]
+
+        precondition(history.canClear(incognito: false) && history.canClear(incognito: true))
+        history.clearAll(incognito: false, now: now)
+        precondition(history.entries.map(\.path) == [secret.path] && history.live.map(\.id) == [901], "a running download stays")
+        precondition(history.folder == [later] && cleared == [now], "the folder's rows from before go, and when is kept")
+        precondition(hidden.sorted() == ["clear mine.txt", "failed.bin"], "the bin over the Library button hears of each")
+        precondition(!DownloadHistory(clock: ManualScheduler(now: now)).entries.contains { $0.path == mine.path }, "gone from downloads.json")
+
+        history.clearAll(incognito: true, now: now)
+        precondition(history.entries.isEmpty && history.live.map(\.id) == [901] && cleared == [now], "incognito keeps no time")
+        precondition([mine, secret].allSatisfy { FileManager.default.fileExists(atPath: $0.path) }, "every file stays")
+        history.folder = []
+        precondition(!history.canClear(incognito: false), "a running download alone is nothing to clear")
+        history.removedByChrome(id: 901)
+    }
+
+    // promise: #3137
+    private static func webKitDownloadControls() {
+        let history = DownloadHistory(clock: ManualScheduler(now: Date()))
+        var cancelled: [UInt32] = []
+        CraEngineRuntime.controls = []
+        defer { CraEngineRuntime.controls = [] }
+        for id: UInt32 in [1, 2, 3] {
+            if id != 2 { history.trackWebKit(id) { cancelled.append(id) } }
+            history.report(id: id, name: "file", path: "", received: 1, total: 2, percent: 50,
+                           complete: false, cancelled: false, failed: false)
+        }
+        precondition(history.live.map(\.isWebKit) == [true, false, true])
+        history.control(3, .pause)
+        history.control(3, .resume)
+        precondition(cancelled.isEmpty && CraEngineRuntime.controls.isEmpty)
+        history.control(1, .cancel)
+        history.control(1, .cancel) // Still waiting for WebKit's reply.
+        history.control(2, .pause)
+        history.control(2, .resume)
+        history.control(2, .cancel)
+        precondition(cancelled == [1])
+        precondition(CraEngineRuntime.controls.map(\.id) == [2, 2, 2])
+        precondition(CraEngineRuntime.controls.map(\.action) == [.pause, .resume, .cancel])
+        // A closed window never reports its download's last state.
+        history.endWebKit(1, file: nil, cancelled: true, profile: "Default")
+        history.endWebKit(3, file: nil, cancelled: false, profile: "Default")
+        precondition(history.live[0].cancelled && history.live[1].running && history.live[2].failed)
+    }
+
+    // promise: #3137
+    private static func webKitDownloadFiles(_ root: URL) async throws {
+        let files = TidyDownloadFiles.shared
+        let target = root.appendingPathComponent("same.bin")
+        guard let first = await files.stageWebKit(target), let second = await files.stageWebKit(target) else {
+            preconditionFailure("no staging directory")
+        }
+        precondition(first.temporary != second.temporary)
+        try Data("part".utf8).write(to: first.temporary)
+        try Data("complete".utf8).write(to: second.temporary)
+        precondition(!FileManager.default.fileExists(atPath: target.path))
+        try Data("unrelated".utf8).write(to: target)
+
+        let clock = ManualScheduler(now: Date())
+        let history = DownloadHistory(clock: clock)
+        let watchdog = DownloadWatchdog(history: history) { _, _, _ in
+            preconditionFailure("a different file at the same path is not the download")
+        }
+        history.trackWebKit(4) {}
+        history.report(id: 4, name: "same.bin", path: target.path, received: 4, total: 8, percent: 50,
+                       complete: false, cancelled: false, failed: false, incognito: true, now: clock.now)
+        watchdog.report(4, active: true)
+        clock.advance(by: 60)
+        precondition(history.hasRunningDownloads && clock.pendingCount == 0)
+
+        let cancelled = await files.finishWebKit(first, complete: false)
+        precondition(cancelled == nil && !FileManager.default.fileExists(atPath: first.temporary.path))
+        guard let saved = await files.finishWebKit(second, complete: true) else { preconditionFailure("the other download must finish") }
+        let original = try Data(contentsOf: target), complete = try Data(contentsOf: saved)
+        precondition(original == Data("unrelated".utf8) && complete == Data("complete".utf8))
+        precondition(saved.lastPathComponent == "same (1).bin" && !FileManager.default.fileExists(atPath: second.temporary.path))
+        history.endWebKit(4, file: saved, cancelled: false, profile: "Profile 1")
+        history.endWebKit(4, file: saved, cancelled: false, profile: "Profile 1")
+        precondition(!history.hasRunningDownloads && history.entries.filter { $0.path == saved.path }.count == 1)
+        precondition(history.entries.last?.profile == "Profile 1" && history.entries.last?.incognito == true)
+    }
+
+    // promise: #3137
+    private static func webKitDestinationGone(_ root: URL) async throws {
+        let files = TidyDownloadFiles.shared, fm = FileManager.default
+        let folder = root.appendingPathComponent("gone")
+        try fm.createDirectory(at: folder, withIntermediateDirectories: false)
+        guard let file = await files.stageWebKit(folder.appendingPathComponent("report.bin")) else {
+            preconditionFailure("no staging directory")
+        }
+        try Data("complete".utf8).write(to: file.temporary)
+        try fm.removeItem(at: folder)
+        let saved = await files.finishWebKit(file, complete: true)
+        precondition(saved == nil && !fm.fileExists(atPath: folder.path))
+        precondition(!fm.fileExists(atPath: file.temporary.deletingLastPathComponent().path))
     }
 
     /// A held download has all its bytes, so the watchdog took a file at its path for its own, finished.
@@ -500,6 +627,53 @@ enum TidyDownloadsServiceTests {
         precondition(blocked?.path == downloads.appendingPathComponent("02.jpg").path, "a folder that can't be made leaves it in the download folder: \(blocked?.path ?? "nil")")
         let plain = await destination("report.pdf")
         precondition(plain?.path == downloads.appendingPathComponent("report.pdf").path, "a plain name is saved as before")
+    }
+
+    /// A running download's file isn't on disk under its name, and Chromium cancels a second download given the same one:
+    /// it gets a number instead, both right after the first was given its name and once the first is running.
+    // promise: #3121
+    private static func runningDownloadsKeepTheirNames(_ root: URL) async throws {
+        let downloads = root.appendingPathComponent("same-name-downloads", isDirectory: true)
+        try FileManager.default.createDirectory(at: downloads, withIntermediateDirectories: true)
+        let saved = ProcessInfo.processInfo.environment["CRA_TEST_DOWNLOADS_DIR"]
+        setenv("CRA_TEST_DOWNLOADS_DIR", downloads.path, 1)
+        defer { if let saved { setenv("CRA_TEST_DOWNLOADS_DIR", saved, 1) } else { unsetenv("CRA_TEST_DOWNLOADS_DIR") } }
+        func destination(_ name: String) async -> String? {
+            await withCheckedContinuation { continuation in
+                DownloadDestinations.destination(profilePath: nil, suggestedName: name) { continuation.resume(returning: $0?.lastPathComponent) }
+            }
+        }
+        let first = await destination("same.bin"), second = await destination("same.bin")
+        precondition(first == "same.bin" && second == "same (1).bin", "a name just given isn't given again: \(first ?? "nil"), \(second ?? "nil")")
+        let id: UInt32 = 0x6000_0001, path = downloads.appendingPathComponent("running.bin").path
+        DownloadHistory.shared.report(id: id, name: "running.bin", path: path, received: 1, total: 10, percent: 10,
+                                      complete: false, cancelled: false, failed: false)
+        defer { DownloadHistory.shared.removedByChrome(id: id) }
+        let third = await destination("running.bin")
+        precondition(third == "running (1).bin", "a running download keeps its name: \(third ?? "nil")")
+        // Held for Keep or Discard (#3051), a download still has its place.
+        let held: UInt32 = 0x6000_0003
+        DownloadHistory.shared.report(id: held, name: "held.bin", path: downloads.appendingPathComponent("held.bin").path, received: 10,
+                                      total: 10, percent: 100, complete: false, cancelled: false, failed: false, hold: .insecure)
+        defer { DownloadHistory.shared.removedByChrome(id: held) }
+        let fourth = await destination("held.bin")
+        precondition(fourth == "held (1).bin", "a held download keeps its name: \(fourth ?? "nil")")
+        // Cancelled, a download lets its name go at once, so the same file started again keeps it.
+        let again = await destination("again.bin"), other: UInt32 = 0x6000_0002
+        defer { DownloadHistory.shared.removedByChrome(id: other) }
+        for cancelled in [false, true] {
+            DownloadHistory.shared.report(id: other, name: "again.bin", path: downloads.appendingPathComponent("again.bin").path, received: 1,
+                                          total: 10, percent: 10, complete: false, cancelled: cancelled, failed: false)
+        }
+        let restarted = await destination("again.bin")
+        precondition(again == "again.bin" && restarted == "again.bin", "a cancelled download lets its name go: \(restarted ?? "nil")")
+        // A name no download ever reports is free again after a while.
+        let clock = ManualScheduler(now: Date(timeIntervalSince1970: 1_800_000_000)), history = DownloadHistory(clock: clock)
+        history.giveName(path)
+        clock.advance(by: DownloadNamesGiven.hold - 1)
+        precondition(history.holdsName(path), "a name just given is held")
+        clock.advance(by: 1)
+        precondition(!history.holdsName(path), "and let go when no download takes it")
     }
 
     /// GitHub #2321: an engine that says which downloads asked a place for themselves (Save Image As…) gets the handler
@@ -1186,6 +1360,16 @@ enum TidyDownloadsServiceTests {
         f.model.complete(with: "Missing.pdf")
         await task?.value
         precondition(f.moved.isEmpty && f.service.card == nil && !FileManager.default.fileExists(atPath: f.folder.appendingPathComponent("Missing.pdf").path))
+    }
+
+    /// While an incognito download runs, the page it came from isn't kept (#3143).
+    private static func incognitoPageIsNotKept() {
+        let service = TidyDownloadsService(modelAvailable: { true }, generate: { _ in nil })
+        let old = UUID(), new = UUID(), tab = UUID()
+        service.noteSource(1, window: old, tabID: tab, tab: TabData(url: "https://private.test", title: "Private"), referrer: nil, incognito: true)
+        precondition(service.transferSources(tab: tab, from: old, to: new).isEmpty, "an incognito download's page was kept")
+        service.noteSource(2, window: old, tabID: tab, tab: TabData(url: "https://example.com", title: "Page"), referrer: nil)
+        precondition(service.transferSources(tab: tab, from: old, to: new) == [2], "a normal download's page is kept")
     }
 
     /// An incognito download's page and address never reach the model, and its file keeps its name.

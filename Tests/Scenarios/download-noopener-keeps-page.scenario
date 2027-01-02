@@ -1,0 +1,13 @@
+# promise: #3163
+# A link without an opener loads a page that starts a download of its own.
+# Cra saw only the second navigation start. The tab has a document and stays.
+home
+budget rss=900 stalls50=25
+cra://open?url=${PAGE}?n=opener
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?cdp=Runtime.evaluate&params={"expression":"(a=>{a.href='/page.html?n=child';a.target='_blank';document.body.append(a);a.click()})(document.createElement('a'))","userGesture":true}
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"document.title"} "value":"Fixture child"
+cra://debug?cdp=Runtime.evaluate&params={"expression":"location.href='/pack.zip'","userGesture":true}
+until-log cra://debug?downloadState=own&listed=1 download state own: running=false .* finished=1 listed=1
+cra://debug?back=own
+expect-log back own: selected=.*page\.html\?n=child .*today=2$

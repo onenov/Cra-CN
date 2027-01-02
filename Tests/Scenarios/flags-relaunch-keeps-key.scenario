@@ -1,0 +1,14 @@
+# promise: #3313
+# The flags page's Relaunch is Chromium's own: it starts Cra again with the switches the last one ran with, and --restart.
+# --use-mock-keychain among them had Chromium open a profile that had moved to Cra's Keychain key with the test key, and
+# every site was signed out. On the profile the user is signed in with Cra alone says which key Chromium opens it with.
+# (Started here with those switches: a Cra Chromium starts itself takes no scenario's commands.)
+env CRA_TEST_EVERYDAY_PROFILE=1
+arg --use-mock-keychain
+arg --restart
+budget rss=900
+
+expect-log launch: Chromium started Cra again \(its flags page\)
+expect-log launch: left out on the everyday profile: --use-mock-keychain$
+cra://open?url=${PAGE}?n=first
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)

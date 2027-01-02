@@ -1,0 +1,67 @@
+{"format": 1, "source": "SidebarRowPress.swift", "functions": [
+{"id": "SidebarRowPress.canPrependTab(to:limit:grid:)", "takes": [["split", "SidebarItem"], ["limit", "Int"], ["grid", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "two panes, room for a third", "in": {"grid":false,"limit":4,"split":{"children":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002"],"createdAt":"2026-01-15T12:00:00Z","data":{"split":{"_0":{"orientation":"horizontal"}}},"id":"00000009-0000-4000-8000-000000000009","isUnread":false}}, "out": true},
+  {"name": "one pane", "in": {"grid":false,"limit":4,"split":{"children":["00000001-0000-4000-8000-000000000001"],"createdAt":"2026-01-15T12:00:00Z","data":{"split":{"_0":{"orientation":"horizontal"}}},"id":"00000009-0000-4000-8000-000000000009","isUnread":false}}, "out": false},
+  {"name": "full at four", "in": {"grid":false,"limit":4,"split":{"children":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003","00000004-0000-4000-8000-000000000004"],"createdAt":"2026-01-15T12:00:00Z","data":{"split":{"_0":{"orientation":"horizontal"}}},"id":"00000009-0000-4000-8000-000000000009","isUnread":false}}, "out": false},
+  {"name": "four of eight", "in": {"grid":false,"limit":8,"split":{"children":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003","00000004-0000-4000-8000-000000000004"],"createdAt":"2026-01-15T12:00:00Z","data":{"split":{"_0":{"orientation":"horizontal"}}},"id":"00000009-0000-4000-8000-000000000009","isUnread":false}}, "out": true},
+  {"name": "three, with the grid on", "in": {"grid":true,"limit":4,"split":{"children":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003"],"createdAt":"2026-01-15T12:00:00Z","data":{"split":{"_0":{"orientation":"horizontal"}}},"id":"00000009-0000-4000-8000-000000000009","isUnread":false}}, "out": false},
+  {"name": "two, with the grid on", "in": {"grid":true,"limit":4,"split":{"children":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002"],"createdAt":"2026-01-15T12:00:00Z","data":{"split":{"_0":{"orientation":"horizontal"}}},"id":"00000009-0000-4000-8000-000000000009","isUnread":false}}, "out": true},
+  {"name": "top and bottom", "in": {"grid":false,"limit":8,"split":{"children":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002"],"createdAt":"2026-01-15T12:00:00Z","data":{"split":{"_0":{"orientation":"vertical"}}},"id":"00000009-0000-4000-8000-000000000009","isUnread":false}}, "out": false},
+  {"name": "one of its columns is stacked", "in": {"grid":false,"limit":8,"split":{"children":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003"],"createdAt":"2026-01-15T12:00:00Z","data":{"split":{"_0":{"orientation":"horizontal","stacks":{"lines":[["00000001-0000-4000-8000-000000000001"],["00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003"]]}}}},"id":"00000009-0000-4000-8000-000000000009","isUnread":false}}, "out": false},
+  {"name": "a folder", "in": {"grid":false,"limit":4,"split":{"children":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002"],"createdAt":"2026-01-15T12:00:00Z","data":{"folder":{}},"id":"00000009-0000-4000-8000-000000000009","isUnread":false}}, "out": false}
+]},
+{"id": "SidebarRowPress.damping", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 31.41592653589793}
+]},
+{"id": "SidebarRowPress.dampingRatio", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "SidebarRowPress.effectiveClickCount(_:priorClickAt:now:doubleClickInterval:)", "takes": [["clickCount", "Int"], ["priorClickAt", "Double?"], ["now", "Double"], ["doubleClickInterval", "Double"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"clickCount":0,"doubleClickInterval":11.2,"now":257,"priorClickAt":0}, "out": 0},
+  {"name": "edge 2", "in": {"clickCount":0,"doubleClickInterval":1,"now":19.99,"priorClickAt":10.4}, "out": 0},
+  {"name": "edge 3", "in": {"clickCount":4,"doubleClickInterval":10.2,"now":10.2,"priorClickAt":null}, "out": 1},
+  {"name": "edge 4", "in": {"clickCount":10,"doubleClickInterval":-0.008,"now":2.99,"priorClickAt":1.99}, "out": 1},
+  {"name": "edge 5", "in": {"clickCount":-10000,"doubleClickInterval":60,"now":-10000,"priorClickAt":-10000}, "out": -10000},
+  {"name": "edge 6", "in": {"clickCount":-3600,"doubleClickInterval":1.1,"now":9.4,"priorClickAt":255}, "out": -3600}
+]},
+{"id": "SidebarRowPress.pushesIn(_:clickCount:)", "takes": [["row", "SidebarRowPress.Row"], ["clickCount", "Int"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"clickCount":1,"row":"tab"}, "out": true},
+  {"name": "from the tests 2", "in": {"clickCount":1,"row":"other"}, "out": false},
+  {"name": "from the tests 3", "in": {"clickCount":1,"row":"newTab"}, "out": true},
+  {"name": "from the tests 4", "in": {"clickCount":1,"row":"split"}, "out": true},
+  {"name": "from the tests 5", "in": {"clickCount":1,"row":"favorite"}, "out": true},
+  {"name": "from the tests 6", "in": {"clickCount":2,"row":"tab"}, "out": false},
+  {"name": "from the tests 7", "in": {"clickCount":2,"row":"split"}, "out": false}
+]},
+{"id": "SidebarRowPress.response", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "SidebarRowPress.scale(_:)", "takes": [["row", "SidebarRowPress.Row"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"row":"tab"}, "out": 0.992},
+  {"name": "from the tests 2", "in": {"row":"favorite"}, "out": 0.99},
+  {"name": "from the tests 3", "in": {"row":"newTab"}, "out": 0.992},
+  {"name": "edge 1", "in": {"row":"split"}, "out": 0.992},
+  {"name": "edge 2", "in": {"row":"other"}, "out": 0.992}
+]},
+{"id": "SidebarRowPress.selectsOnPress(_:clickCount:modified:inPicks:outsideShownSplit:)", "takes": [["row", "SidebarRowPress.Row"], ["clickCount", "Int"], ["modified", "Bool"], ["inPicks", "Bool"], ["outsideShownSplit", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"clickCount":1,"inPicks":false,"modified":false,"outsideShownSplit":true,"row":"tab"}, "out": false},
+  {"name": "from the tests 2", "in": {"clickCount":1,"inPicks":false,"modified":false,"outsideShownSplit":false,"row":"split"}, "out": false},
+  {"name": "from the tests 3", "in": {"clickCount":1,"inPicks":false,"modified":false,"outsideShownSplit":false,"row":"favorite"}, "out": false},
+  {"name": "edge 1", "in": {"clickCount":1,"inPicks":true,"modified":true,"outsideShownSplit":false,"row":"other"}, "out": false},
+  {"name": "edge 2", "in": {"clickCount":1,"inPicks":false,"modified":true,"outsideShownSplit":false,"row":"newTab"}, "out": false},
+  {"name": "from the tests 4", "in": {"clickCount":1,"inPicks":false,"modified":false,"outsideShownSplit":false,"row":"tab"}, "out": true},
+  {"name": "from the tests 5", "in": {"clickCount":1,"inPicks":false,"modified":true,"outsideShownSplit":false,"row":"tab"}, "out": false},
+  {"name": "from the tests 6", "in": {"clickCount":1,"inPicks":true,"modified":false,"outsideShownSplit":false,"row":"tab"}, "out": false},
+  {"name": "from the tests 7", "in": {"clickCount":2,"inPicks":false,"modified":false,"outsideShownSplit":false,"row":"tab"}, "out": false}
+]},
+{"id": "SidebarRowPress.stiffness", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 986.9604401089358}
+]},
+{"id": "SidebarRowPress.tabClick(command:shift:option:clickCount:isOpen:canSplit:)", "takes": [["command", "Bool"], ["shift", "Bool"], ["option", "Bool"], ["clickCount", "Int"], ["isOpen", "Bool"], ["canSplit", "Bool"]], "gives": "SidebarRowPress.TabClick", "cases": [
+  {"name": "from the tests 1", "in": {"canSplit":true,"clickCount":1,"command":false,"isOpen":true,"option":true,"shift":false}, "out": "select"},
+  {"name": "from the tests 2", "in": {"canSplit":true,"clickCount":1,"command":true,"isOpen":false,"option":true,"shift":false}, "out": {"pick":{"range":false}}},
+  {"name": "from the tests 3", "in": {"canSplit":true,"clickCount":1,"command":false,"isOpen":false,"option":true,"shift":false}, "out": "openInSplit"},
+  {"name": "from the tests 4", "in": {"canSplit":true,"clickCount":2,"command":false,"isOpen":false,"option":true,"shift":false}, "out": "rename"},
+  {"name": "from the tests 5", "in": {"canSplit":true,"clickCount":1,"command":false,"isOpen":false,"option":false,"shift":true}, "out": {"pick":{"range":true}}}
+]}
+]}

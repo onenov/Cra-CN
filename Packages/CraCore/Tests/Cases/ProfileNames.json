@@ -1,0 +1,46 @@
+{"format": 1, "source": "ProfileNames.swift", "functions": [
+{"id": "ProfileNames.chromiumPrefs(name:)", "takes": [["name", "String"]], "gives": "[(pref: String, json: String)]", "cases": [
+  {"name": "from the tests 1", "in": {"name":"Jo's \"Work\" ✨"}, "out": [{"json":"\"Jo's \\\"Work\\\" ✨\"","pref":"profile.name"},{"json":"false","pref":"profile.using_default_name"}]},
+  {"name": "edge 1", "in": {"name":"Jo's "}, "out": [{"json":"\"Jo's \"","pref":"profile.name"},{"json":"false","pref":"profile.using_default_name"}]},
+  {"name": "edge 2", "in": {"name":"PROFILE.USING_DEFAULT_NAME"}, "out": [{"json":"\"PROFILE.USING_DEFAULT_NAME\"","pref":"profile.name"},{"json":"false","pref":"profile.using_default_name"}]},
+  {"name": "edge 3", "in": {"name":"false"}, "out": [{"json":"\"false\"","pref":"profile.name"},{"json":"false","pref":"profile.using_default_name"}]},
+  {"name": "edge 4", "in": {"name":""}, "out": [{"json":"\"\"","pref":"profile.name"},{"json":"false","pref":"profile.using_default_name"}]},
+  {"name": "edge 5", "in": {"name":"fa"}, "out": [{"json":"\"fa\"","pref":"profile.name"},{"json":"false","pref":"profile.using_default_name"}]},
+  {"name": "word profile.name", "in": {"name":"profile.name"}, "out": [{"json":"\"profile.name\"","pref":"profile.name"},{"json":"false","pref":"profile.using_default_name"}]},
+  {"name": "word profile.using_default_name", "in": {"name":"profile.using_default_name"}, "out": [{"json":"\"profile.using_default_name\"","pref":"profile.name"},{"json":"false","pref":"profile.using_default_name"}]}
+]},
+{"id": "ProfileNames.cleaned(_:)", "takes": [["typed", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"typed":""}, "out": null},
+  {"name": "from the tests 2", "in": {"typed":"HEXA"}, "out": "HEXA"},
+  {"name": "from the tests 3", "in": {"typed":"Default"}, "out": "Default"},
+  {"name": "from the tests 4", "in": {"typed":" Personal "}, "out": "Personal"},
+  {"name": "edge 1", "in": {"typed":"H"}, "out": "H"},
+  {"name": "edge 2", "in": {"typed":"cmd+shift+t"}, "out": "cmd+shift+t"},
+  {"name": "from the tests 5", "in": {"typed":"Varsayılan"}, "out": "Varsayılan"}
+]},
+{"id": "ProfileNames.defaultName", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Default"}
+]},
+{"id": "ProfileNames.name(of:profiles:defaultProfileName:)", "takes": [["id", "UUID?"], ["profiles", "[BrowserProfile]"], ["defaultProfileName", "String?"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"defaultProfileName":"  ","id":null,"profiles":[]}, "out": "Default"},
+  {"name": "from the tests 2", "in": {"defaultProfileName":null,"id":null,"profiles":[{"id":"00000001-0000-4000-8000-000000000001","name":"Work"}]}, "out": "Default"},
+  {"name": "from the tests 3", "in": {"defaultProfileName":"HEXA","id":"00000001-0000-4000-8000-000000000001","profiles":[{"id":"00000001-0000-4000-8000-000000000001","name":"Work"}]}, "out": "Work"},
+  {"name": "from the tests 4", "in": {"defaultProfileName":"HEXA","id":"00000001-0000-4000-8000-000000000001","profiles":[{"id":"00000002-0000-4000-8000-000000000002","name":"Work"}]}, "out": "Default"},
+  {"name": "edge 1", "in": {"defaultProfileName":"Defaulthttps://github.com/crabrowser/cra/discussions/240","id":"00000006-0000-4000-8000-000000000006","profiles":[{"id":"00000002-0000-4000-8000-000000000002","name":"https://www.google.com/search?q=<b class=\"x\">&amp;</b>"},{"id":"00000008-0000-4000-8000-000000000008","name":"https://www.google.com/search?q=<b class=\"x\">&amp;</b>"},{"id":"00000008-0000-4000-8000-000000000008","name":"[1,2]1"}]}, "out": "Default"},
+  {"name": "edge 2", "in": {"defaultProfileName":null,"id":null,"profiles":[{"id":"00000006-0000-4000-8000-000000000006","name":"Work"},{"id":"00000001-0000-4000-8000-000000000001","name":"Work"}]}, "out": "Default"},
+  {"name": "edge 3", "in": {"defaultProfileName":"ke=value","id":"00000004-0000-4000-8000-000000000004","profiles":[{"id":"00000002-0000-4000-8000-000000000002","name":"Work"},{"id":"00000004-0000-4000-8000-000000000004","name":" Default "},{"id":"00000008-0000-4000-8000-000000000008","name":"Work"},{"id":"00000004-0000-4000-8000-000000000004","name":"Default"}]}, "out": " Default "},
+  {"name": "edge 4", "in": {"defaultProfileName":"#ff8800","id":"00000005-0000-4000-8000-000000000005","profiles":[{"id":"00000004-0000-4000-8000-000000000004","name":"  HEXA \n"}]}, "out": "Default"},
+  {"name": "edge 5", "in": {"defaultProfileName":"Varsayılanhttps://github.com/crabrowser/cra/issues/666","id":"00000002-0000-4000-8000-000000000002","profiles":[{"id":"00000002-0000-4000-8000-000000000002","name":"{\"a\":1}"}]}, "out": "{\"a\":1}"},
+  {"name": "from the tests 5", "in": {"defaultProfileName":null,"id":null,"profiles":[]}, "out": "Default"},
+  {"name": "from the tests 6", "in": {"defaultProfileName":"HEXA","id":null,"profiles":[{"id":"00000001-0000-4000-8000-000000000001","name":"Work"}]}, "out": "HEXA"}
+]},
+{"id": "ProfileNames.stored(defaultProfileName:)", "takes": [["typed", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"typed":"Default"}, "out": null},
+  {"name": "from the tests 2", "in": {"typed":""}, "out": null},
+  {"name": "from the tests 3", "in": {"typed":" Personal "}, "out": "Personal"},
+  {"name": "edge 1", "in": {"typed":"a.com"}, "out": "a.com"},
+  {"name": "edge 2", "in": {"typed":"#FFFDefault"}, "out": "#FFFDefault"},
+  {"name": "edge 3", "in": {"typed":"DEFAULT"}, "out": "DEFAULT"},
+  {"name": "from the tests 4", "in": {"typed":"Varsayılan"}, "out": "Varsayılan"}
+]}
+]}

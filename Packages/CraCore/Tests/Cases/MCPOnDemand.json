@@ -1,0 +1,74 @@
+{"format": 1, "source": "MCPOnDemand.swift", "functions": [
+{"id": "MCPOnDemand.answerID(_:)", "takes": [["line", "Data"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"line":"Q3JhIGNsb3NlZCBiZWZvcmUgaXQgYW5zd2VyZWQgKGl0IHF1aXQgb3IgcmVzdGFydGVkKSwgc28gdGhpcyBtYXkgb3IgbWF5IG5vdCBoYXZlIGhhcHBlbmVkLiBUaGUgbmV4dCBjYWxsIGNvbm5lY3RzIHRvIENyYSBhZ2FpbjogbG9vayBhdCB0aGUgcGFnZSBiZWZvcmUgeW91IHJlcGVhdCBpdC4gY2hyb21lOi8vc2V0dGluZ3M="}, "out": null},
+  {"name": "from the tests 1", "in": {"line":"eyJpZCI6MCwianNvbnJwYyI6IjIuMCIsInJlc3VsdCI6e319"}, "out": "0"},
+  {"name": "from the tests 2", "in": {"line":"eyJpZCI6ImMiLCJqc29ucnBjIjoiMi4wIiwicmVzdWx0Ijp7fX0="}, "out": "\"c\""},
+  {"name": "from the tests 3", "in": {"line":"eyJpZCI6ImEtMSIsImpzb25ycGMiOiIyLjAiLCJyZXN1bHQiOnt9fQ=="}, "out": "\"a-1\""},
+  {"name": "from the tests 4", "in": {"line":"eyJpZCI6ImEvYi9jIiwianNvbnJwYyI6IjIuMCIsInJlc3VsdCI6e319"}, "out": "\"a/b/c\""},
+  {"name": "from the tests 5", "in": {"line":"eyJpZCI6ImFcIjEiLCJqc29ucnBjIjoiMi4wIiwicmVzdWx0Ijp7fX0="}, "out": "\"a\\\"1\""},
+  {"name": "from the tests 6", "in": {"line":"eyJpZCI6InJlcS8xIiwianNvbnJwYyI6IjIuMCIsInJlc3VsdCI6e319"}, "out": "\"req/1\""},
+  {"name": "from the tests 7", "in": {"line":"eyJpZCI6ImFcL2JcL2MiLCJqc29ucnBjIjoiMi4wIiwicmVzdWx0Ijp7fX0="}, "out": "\"a/b/c\""},
+  {"name": "from the tests 8", "in": {"line":"eyJpZCI6ImluaXRcLzEiLCJqc29ucnBjIjoiMi4wIiwicmVzdWx0Ijp7fX0="}, "out": "\"init/1\""}
+]},
+{"id": "MCPOnDemand.closedMessage", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Cra closed before it answered (it quit or restarted), so this may or may not have happened. The next call connects to Cra again: look at the page before you repeat it."}
+]},
+{"id": "MCPOnDemand.closedReply(to:)", "takes": [["line", "Data"]], "gives": "Data?", "cases": [
+  {"name": "edge 1", "in": {"line":"cGFyYW1z"}, "out": "eyJlcnJvciI6eyJjb2RlIjotMzIwMDAsIm1lc3NhZ2UiOiJDcmEgY2xvc2VkIGJlZm9yZSBpdCBhbnN3ZXJlZCAoaXQgcXVpdCBvciByZXN0YXJ0ZWQpLCBzbyB0aGlzIG1heSBvciBtYXkgbm90IGhhdmUgaGFwcGVuZWQuIFRoZSBuZXh0IGNhbGwgY29ubmVjdHMgdG8gQ3JhIGFnYWluOiBsb29rIGF0IHRoZSBwYWdlIGJlZm9yZSB5b3UgcmVwZWF0IGl0LiJ9LCJpZCI6bnVsbCwianNvbnJwYyI6IjIuMCJ9"},
+  {"name": "from the tests 1", "in": {"line":"eyJpZCI6MywianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6InRvb2xzXC9saXN0In0="}, "out": "eyJlcnJvciI6eyJjb2RlIjotMzIwMDAsIm1lc3NhZ2UiOiJDcmEgY2xvc2VkIGJlZm9yZSBpdCBhbnN3ZXJlZCAoaXQgcXVpdCBvciByZXN0YXJ0ZWQpLCBzbyB0aGlzIG1heSBvciBtYXkgbm90IGhhdmUgaGFwcGVuZWQuIFRoZSBuZXh0IGNhbGwgY29ubmVjdHMgdG8gQ3JhIGFnYWluOiBsb29rIGF0IHRoZSBwYWdlIGJlZm9yZSB5b3UgcmVwZWF0IGl0LiJ9LCJpZCI6MywianNvbnJwYyI6IjIuMCJ9"},
+  {"name": "from the tests 2", "in": {"line":"eyJpZCI6InR3byIsImpzb25ycGMiOiIyLjAiLCJtZXRob2QiOiJ0b29sc1wvY2FsbCIsInBhcmFtcyI6eyJuYW1lIjoicGFnZV9jbGljayJ9fQ=="}, "out": "eyJpZCI6InR3byIsImpzb25ycGMiOiIyLjAiLCJyZXN1bHQiOnsiY29udGVudCI6W3sidGV4dCI6IkNyYSBjbG9zZWQgYmVmb3JlIGl0IGFuc3dlcmVkIChpdCBxdWl0IG9yIHJlc3RhcnRlZCksIHNvIHRoaXMgbWF5IG9yIG1heSBub3QgaGF2ZSBoYXBwZW5lZC4gVGhlIG5leHQgY2FsbCBjb25uZWN0cyB0byBDcmEgYWdhaW46IGxvb2sgYXQgdGhlIHBhZ2UgYmVmb3JlIHlvdSByZXBlYXQgaXQuIiwidHlwZSI6InRleHQifV0sImlzRXJyb3IiOnRydWUsInN0cnVjdHVyZWRDb250ZW50Ijp7ImVycm9yIjp7ImNvZGUiOiJmYWlsZWQifX19fQ=="}
+]},
+{"id": "MCPOnDemand.disabledTools(settings:)", "takes": [["settings", "Data?"]], "gives": "Set<String>", "cases": [
+  {"name": "edge 1", "in": {"settings":null}, "out": ["browser_headers","browser_repl","history_search","page_evaluate","page_init_script","page_mock","page_recording"]},
+  {"name": "edge 2", "in": {"settings":"My41"}, "out": ["browser_headers","browser_repl","history_search","page_evaluate","page_init_script","page_mock","page_recording"]},
+  {"name": "from the tests 1", "in": {"settings":"eyJhbGxvd3NTY3JpcHRzIjp0cnVlLCJhbGxvd3NIaXN0b3J5Ijp0cnVlfQ=="}, "out": ["browser_repl"]},
+  {"name": "from the tests 2", "in": {"settings":"eyJhbGxvd3NTY3JpcHRzIjp0cnVlLCJhbGxvd3NIaXN0b3J5Ijp0cnVlLCJhbGxvd3NSZXBsIjp0cnVlfQ=="}, "out": []}
+]},
+{"id": "MCPOnDemand.failedCall(_:message:)", "takes": [["line", "Data"], ["message", "String"]], "gives": "Data?", "cases": [
+  {"name": "edge 1", "in": {"line":"anNvbnJwYw==","message":":"}, "out": "eyJpZCI6bnVsbCwianNvbnJwYyI6IjIuMCIsInJlc3VsdCI6eyJjb250ZW50IjpbeyJ0ZXh0IjoiOiIsInR5cGUiOiJ0ZXh0In1dLCJpc0Vycm9yIjp0cnVlLCJzdHJ1Y3R1cmVkQ29udGVudCI6eyJlcnJvciI6eyJjb2RlIjoiZmFpbGVkIn19fX0="},
+  {"name": "edge 2", "in": {"line":"YSxiO2M=","message":"mailto:a@example.com"}, "out": "eyJpZCI6bnVsbCwianNvbnJwYyI6IjIuMCIsInJlc3VsdCI6eyJjb250ZW50IjpbeyJ0ZXh0IjoibWFpbHRvOmFAZXhhbXBsZS5jb20iLCJ0eXBlIjoidGV4dCJ9XSwiaXNFcnJvciI6dHJ1ZSwic3RydWN0dXJlZENvbnRlbnQiOnsiZXJyb3IiOnsiY29kZSI6ImZhaWxlZCJ9fX19"},
+  {"name": "edge 3", "in": {"line":"cGFyYW1z","message":"CMD+SHIFT+T"}, "out": "eyJpZCI6bnVsbCwianNvbnJwYyI6IjIuMCIsInJlc3VsdCI6eyJjb250ZW50IjpbeyJ0ZXh0IjoiQ01EK1NISUZUK1QiLCJ0eXBlIjoidGV4dCJ9XSwiaXNFcnJvciI6dHJ1ZSwic3RydWN0dXJlZENvbnRlbnQiOnsiZXJyb3IiOnsiY29kZSI6ImZhaWxlZCJ9fX19"},
+  {"name": "edge 4", "in": {"line":"Q3JhIGRpZG4ndCBvcGVuLg==","message":"expeimental"}, "out": "eyJpZCI6bnVsbCwianNvbnJwYyI6IjIuMCIsInJlc3VsdCI6eyJjb250ZW50IjpbeyJ0ZXh0IjoiZXhwZWltZW50YWwiLCJ0eXBlIjoidGV4dCJ9XSwiaXNFcnJvciI6dHJ1ZSwic3RydWN0dXJlZENvbnRlbnQiOnsiZXJyb3IiOnsiY29kZSI6ImZhaWxlZCJ9fX19"},
+  {"name": "edge 5", "in": {"line":"aWRwYXJhbXM=","message":"failed"}, "out": "eyJpZCI6bnVsbCwianNvbnJwYyI6IjIuMCIsInJlc3VsdCI6eyJjb250ZW50IjpbeyJ0ZXh0IjoiZmFpbGVkIiwidHlwZSI6InRleHQifV0sImlzRXJyb3IiOnRydWUsInN0cnVjdHVyZWRDb250ZW50Ijp7ImVycm9yIjp7ImNvZGUiOiJmYWlsZWQifX19fQ=="},
+  {"name": "edge 6", "in": {"line":"fHxhZHMuZXhhbXBsZS5jb21e","message":"params"}, "out": "eyJpZCI6bnVsbCwianNvbnJwYyI6IjIuMCIsInJlc3VsdCI6eyJjb250ZW50IjpbeyJ0ZXh0IjoicGFyYW1zIiwidHlwZSI6InRleHQifV0sImlzRXJyb3IiOnRydWUsInN0cnVjdHVyZWRDb250ZW50Ijp7ImVycm9yIjp7ImNvZGUiOiJmYWlsZWQifX19fQ=="},
+  {"name": "from the tests 1", "in": {"line":"eyJpZCI6NywianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6InRvb2xzXC9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJ0YWJzX2xpc3QifX0=","message":"Cra didn't open."}, "out": "eyJpZCI6NywianNvbnJwYyI6IjIuMCIsInJlc3VsdCI6eyJjb250ZW50IjpbeyJ0ZXh0IjoiQ3JhIGRpZG4ndCBvcGVuLiIsInR5cGUiOiJ0ZXh0In1dLCJpc0Vycm9yIjp0cnVlLCJzdHJ1Y3R1cmVkQ29udGVudCI6eyJlcnJvciI6eyJjb2RlIjoiZmFpbGVkIn19fX0="}
+]},
+{"id": "MCPOnDemand.idleNotice", "takes": [], "gives": "Data", "cases": [
+  {"name": "value", "out": "eyJqc29ucnBjIjoiMi4wIiwibWV0aG9kIjoibm90aWZpY2F0aW9ucy9jcmEvaWRsZSJ9"}
+]},
+{"id": "MCPOnDemand.injectReplOnlyCapability(into:)", "takes": [["line", "Data"]], "gives": "(line: Data, handledInitialize: Bool)", "cases": [
+  {"name": "edge 1", "in": {"line":"Y2FwYWJpbGl0aWVz"}, "out": {"handledInitialize":false,"line":"Y2FwYWJpbGl0aWVz"}},
+  {"name": "edge 2", "in": {"line":"cGFyYW1z"}, "out": {"handledInitialize":false,"line":"cGFyYW1z"}},
+  {"name": "edge 3", "in": {"line":"aW5pdGlhbGl6ZQ=="}, "out": {"handledInitialize":false,"line":"aW5pdGlhbGl6ZQ=="}},
+  {"name": "edge 4", "in": {"line":"bm90aWZpY2F0aW9ucy9pbml0aWFsaXplZA=="}, "out": {"handledInitialize":false,"line":"bm90aWZpY2F0aW9ucy9pbml0aWFsaXplZA=="}},
+  {"name": "edge 5", "in": {"line":"SFRUUDovL0xPQ0FMSE9TVDozMDAw"}, "out": {"handledInitialize":false,"line":"SFRUUDovL0xPQ0FMSE9TVDozMDAw"}},
+  {"name": "edge 6", "in": {"line":"IHBhcmFtcyA="}, "out": {"handledInitialize":false,"line":"IHBhcmFtcyA="}},
+  {"name": "edge 7", "in": {"line":"bWV0aG9k"}, "out": {"handledInitialize":false,"line":"bWV0aG9k"}},
+  {"name": "edge 8", "in": {"line":"IGh0dHBzOi8vdXNlcjpwd0BleGFtcGxlLmNvbTo4NDQzL2ElMjBiIA=="}, "out": {"handledInitialize":false,"line":"IGh0dHBzOi8vdXNlcjpwd0BleGFtcGxlLmNvbTo4NDQzL2ElMjBiIA=="}},
+  {"name": "from the tests 1", "in": {"line":"eyJpZCI6NSwianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6InBpbmcifQ=="}, "out": {"handledInitialize":false,"line":"eyJpZCI6NSwianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6InBpbmcifQ=="}},
+  {"name": "from the tests 2", "in": {"line":"eyJpZCI6MTAsImpzb25ycGMiOiIyLjAiLCJtZXRob2QiOiJpbml0aWFsaXplIn0="}, "out": {"handledInitialize":false,"line":"eyJpZCI6MTAsImpzb25ycGMiOiIyLjAiLCJtZXRob2QiOiJpbml0aWFsaXplIn0="}},
+  {"name": "from the tests 3", "in": {"line":"eyJpZCI6MCwianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6ImluaXRpYWxpemUiLCJwYXJhbXMiOnsiY2FwYWJpbGl0aWVzIjp7fSwiY2xpZW50SW5mbyI6eyJuYW1lIjoiY2xhdWRlLWNvZGUiLCJ2ZXJzaW9uIjoiMi4xLjMzMiJ9LCJwcm90b2NvbFZlcnNpb24iOiIyMDI1LTA2LTE4In19"}, "out": {"handledInitialize":true,"line":"eyJpZCI6MCwianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6ImluaXRpYWxpemUiLCJwYXJhbXMiOnsiY2FwYWJpbGl0aWVzIjp7ImV4cGVyaW1lbnRhbCI6eyJjcmEucmVwbE9ubHkiOnt9fX0sImNsaWVudEluZm8iOnsibmFtZSI6ImNsYXVkZS1jb2RlIiwidmVyc2lvbiI6IjIuMS4zMzIifSwicHJvdG9jb2xWZXJzaW9uIjoiMjAyNS0wNi0xOCJ9fQ=="}},
+  {"name": "from the tests 4", "in": {"line":"eyJpZCI6NCwianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6ImluaXRpYWxpemUiLCJwYXJhbXMiOnsiY2FwYWJpbGl0aWVzIjp7ImV4cGVyaW1lbnRhbCI6WzFdfSwiY2xpZW50SW5mbyI6eyJuYW1lIjoiY29kZXgiLCJ2ZXJzaW9uIjoiMS4wIn0sInByb3RvY29sVmVyc2lvbiI6IjIwMjUtMTEtMjUifX0="}, "out": {"handledInitialize":true,"line":"eyJpZCI6NCwianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6ImluaXRpYWxpemUiLCJwYXJhbXMiOnsiY2FwYWJpbGl0aWVzIjp7ImV4cGVyaW1lbnRhbCI6WzFdfSwiY2xpZW50SW5mbyI6eyJuYW1lIjoiY29kZXgiLCJ2ZXJzaW9uIjoiMS4wIn0sInByb3RvY29sVmVyc2lvbiI6IjIwMjUtMTEtMjUifX0="}},
+  {"name": "from the tests 5", "in": {"line":"eyJpZCI6MywianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6ImluaXRpYWxpemUiLCJwYXJhbXMiOnsiY2FwYWJpbGl0aWVzIjp7ImV4cGVyaW1lbnRhbCI6eyJjcmEucmVwbE9ubHkiOmZhbHNlfX0sImNsaWVudEluZm8iOnsibmFtZSI6ImNvZGV4IiwidmVyc2lvbiI6IjEuMCJ9LCJwcm90b2NvbFZlcnNpb24iOiIyMDI1LTExLTI1In19"}, "out": {"handledInitialize":true,"line":"eyJpZCI6MywianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6ImluaXRpYWxpemUiLCJwYXJhbXMiOnsiY2FwYWJpbGl0aWVzIjp7ImV4cGVyaW1lbnRhbCI6eyJjcmEucmVwbE9ubHkiOmZhbHNlfX0sImNsaWVudEluZm8iOnsibmFtZSI6ImNvZGV4IiwidmVyc2lvbiI6IjEuMCJ9LCJwcm90b2NvbFZlcnNpb24iOiIyMDI1LTExLTI1In19"}},
+  {"name": "from the tests 6", "in": {"line":"eyJpZCI6MSwianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6ImluaXRpYWxpemUiLCJwYXJhbXMiOnsiY2FwYWJpbGl0aWVzIjp7ImV4cGVyaW1lbnRhbCI6eyJjcmEucGF5bG9hZCI6e319LCJyb290cyI6eyJsaXN0Q2hhbmdlZCI6dHJ1ZX19LCJjbGllbnRJbmZvIjp7Im5hbWUiOiJjb2RleCIsInZlcnNpb24iOiIxLjAifSwicHJvdG9jb2xWZXJzaW9uIjoiMjAyNS0xMS0yNSJ9fQ=="}, "out": {"handledInitialize":true,"line":"eyJpZCI6MSwianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6ImluaXRpYWxpemUiLCJwYXJhbXMiOnsiY2FwYWJpbGl0aWVzIjp7ImV4cGVyaW1lbnRhbCI6eyJjcmEucGF5bG9hZCI6e30sImNyYS5yZXBsT25seSI6e319LCJyb290cyI6eyJsaXN0Q2hhbmdlZCI6dHJ1ZX19LCJjbGllbnRJbmZvIjp7Im5hbWUiOiJjb2RleCIsInZlcnNpb24iOiIxLjAifSwicHJvdG9jb2xWZXJzaW9uIjoiMjAyNS0xMS0yNSJ9fQ=="}}
+]},
+{"id": "MCPOnDemand.isInitialize(_:)", "takes": [["line", "Data"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"line":"cmVzdWx0"}, "out": false},
+  {"name": "from the tests 1", "in": {"line":"eyJqc29ucnBjIjoiMi4wIiwibWV0aG9kIjoibm90aWZpY2F0aW9uc1wvaW5pdGlhbGl6ZWQifQ=="}, "out": false},
+  {"name": "from the tests 2", "in": {"line":"eyJpZCI6MCwianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6ImluaXRpYWxpemUiLCJwYXJhbXMiOnsiY2FwYWJpbGl0aWVzIjp7fSwiY2xpZW50SW5mbyI6eyJuYW1lIjoiY2xhdWRlLWNvZGUiLCJ2ZXJzaW9uIjoiMi4xLjMzMiJ9LCJwcm90b2NvbFZlcnNpb24iOiIyMDI1LTA2LTE4In19"}, "out": true}
+]},
+{"id": "MCPOnDemand.requestID(_:)", "takes": [["line", "Data"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"line":"cGFyYW1zLCA="}, "out": null},
+  {"name": "from the tests 1", "in": {"line":"eyJpZCI6ImEtMSIsImpzb25ycGMiOiIyLjAiLCJtZXRob2QiOiJwaW5nIn0="}, "out": "\"a-1\""},
+  {"name": "from the tests 2", "in": {"line":"eyJpZCI6ImFcIjEiLCJqc29ucnBjIjoiMi4wIiwibWV0aG9kIjoicGluZyJ9"}, "out": "\"a\\\"1\""},
+  {"name": "from the tests 3", "in": {"line":"eyJpZCI6MywianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6InRvb2xzXC9saXN0In0="}, "out": "3"},
+  {"name": "from the tests 4", "in": {"line":"eyJqc29ucnBjIjoiMi4wIiwiaWQiOiJhL2IvYyIsIm1ldGhvZCI6InBpbmcifQ=="}, "out": "\"a/b/c\""},
+  {"name": "from the tests 5", "in": {"line":"eyJqc29ucnBjIjoiMi4wIiwiaWQiOiJyZXEvMSIsIm1ldGhvZCI6InBpbmcifQ=="}, "out": "\"req/1\""},
+  {"name": "from the tests 6", "in": {"line":"eyJqc29ucnBjIjoiMi4wIiwibWV0aG9kIjoibm90aWZpY2F0aW9uc1wvaW5pdGlhbGl6ZWQifQ=="}, "out": null},
+  {"name": "from the tests 7", "in": {"line":"eyJpZCI6MSwianNvbnJwYyI6IjIuMCIsIm1ldGhvZCI6InRvb2xzXC9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJ0YWJfY2xvc2UifX0="}, "out": "1"},
+  {"name": "from the tests 8", "in": {"line":"eyJqc29ucnBjIjoiMi4wIiwiaWQiOiIxIiwibWV0aG9kIjoidG9vbHMvY2FsbCIsInBhcmFtcyI6eyJuYW1lIjoidGFic19saXN0In19"}, "out": "\"1\""}
+]},
+{"id": "MCPUnanswered.isEmpty", "takes": [["self", "MCPUnanswered"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": true}
+]}
+]}

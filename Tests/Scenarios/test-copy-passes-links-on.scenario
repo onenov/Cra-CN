@@ -1,0 +1,12 @@
+# A scenario's Cra shares the installed one's bundle identifier, so macOS handed it a link clicked in another app: it opened
+# a Little Window behind everything, the person's page never showed, and the download the scenario watched was no longer
+# reported (1 Jan 2027). The link goes on to the installed Cra (TestCopyLinks), and nothing opens here.
+budget rss=600
+cra://open?url=${PAGE}
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?linkFromAnotherApp=${PAGE}?n=clicked
+expect-log link from another app: not for a test copy, only tried
+wait 2
+cra://debug?littleShown=after
+expect-log little shown after: windows=0

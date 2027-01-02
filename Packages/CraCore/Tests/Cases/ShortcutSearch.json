@@ -1,0 +1,27 @@
+{"format": 1, "source": "ShortcutSearch.swift", "functions": [
+{"id": "ShortcutSearch.matches(_:name:shortcuts:)", "takes": [["query", "String"], ["name", "String"], ["shortcuts", "[KeyChord]"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"name":"Cast","query":"e","shortcuts":[{"key":"e","modifiers":1048576}]}, "out": false},
+  {"name": "from the tests 2", "in": {"name":"Cast","query":"cast","shortcuts":[]}, "out": true},
+  {"name": "from the tests 3", "in": {"name":"Cast","query":"command e","shortcuts":[]}, "out": false},
+  {"name": "from the tests 4", "in": {"name":"X","query":"alt command n","shortcuts":[{"key":"n","modifiers":1572864}]}, "out": true},
+  {"name": "from the tests 5", "in": {"name":"X","query":"forward","shortcuts":[{"key":"","modifiers":1048576}]}, "out": false},
+  {"name": "from the tests 6", "in": {"name":"WhatsApp Home, Work · web.whatsapp.com","query":"home","shortcuts":[]}, "out": true},
+  {"name": "from the tests 7", "in": {"name":"Open Extensions","query":"⌘E","shortcuts":[{"key":"e","modifiers":1048576}]}, "out": true},
+  {"name": "from the tests 8", "in": {"name":"X","query":"forward delete","shortcuts":[{"key":"","modifiers":1048576}]}, "out": false},
+  {"name": "from the tests 9", "in": {"name":"X","query":"⇧⌘forward delete","shortcuts":[{"key":"","modifiers":1179648}]}, "out": true},
+  {"name": "from the tests 10", "in": {"name":"Anything","query":"","shortcuts":[]}, "out": true},
+  {"name": "from the tests 11", "in": {"name":"L10nTests shortcut probe","query":"проверка","shortcuts":[]}, "out": false},
+  {"name": "from the tests 12", "in": {"name":"X","query":"forwarddelete","shortcuts":[{"key":"","modifiers":1048576}]}, "out": false},
+  {"name": "from the tests 13", "in": {"name":"X","query":"command delete","shortcuts":[{"key":"","modifiers":1048576}]}, "out": false},
+  {"name": "from the tests 14", "in": {"name":"X","query":"⌘forwarddelete","shortcuts":[{"key":"","modifiers":1048576}]}, "out": true},
+  {"name": "from the tests 15", "in": {"name":"X","query":"command forward","shortcuts":[{"key":"","modifiers":1048576}]}, "out": false},
+  {"name": "from the tests 16", "in": {"name":"X","query":"cmd+forwarddelete","shortcuts":[{"key":"","modifiers":1048576}]}, "out": true},
+  {"name": "from the tests 17", "in": {"name":"X","query":"cmd+forward delete","shortcuts":[{"key":"","modifiers":1048576}]}, "out": true},
+  {"name": "word alt", "in": {"name":"X","query":"alt command n","shortcuts":[{"key":"n","modifiers":1572864}]}, "out": true},
+  {"name": "word opt", "in": {"name":"X","query":"opt command n","shortcuts":[{"key":"n","modifiers":1572864}]}, "out": true},
+  {"name": "word option", "in": {"name":"X","query":"option command n","shortcuts":[{"key":"n","modifiers":1572864}]}, "out": true},
+  {"name": "word ⌥", "in": {"name":"X","query":"⌥ command n","shortcuts":[{"key":"n","modifiers":1572864}]}, "out": true},
+  {"name": "word cmd", "in": {"name":"X","query":"alt cmd n","shortcuts":[{"key":"n","modifiers":1572864}]}, "out": true},
+  {"name": "word ⌘", "in": {"name":"X","query":"alt ⌘ n","shortcuts":[{"key":"n","modifiers":1572864}]}, "out": true}
+]}
+]}

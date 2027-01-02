@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   # GitHub starts a schedule hours late (02:17 ran at 07:49-08:47 UTC on 17-22 Dec 2026, into the working day), so it is
-  # set for the evening, to run at night. The account has 5 macOS runners for everything: a Nightly's 5 jobs at the start, then its hour-long scenario jobs (eight then, twelve now), left
+  # set for the evening, to run at night. The account has 5 macOS runners for everything: a Nightly's 5 jobs at the start, then its hour-long scenario jobs (eight then, sixteen now), left
   # CI's jobs queued for 25 min and more. A scheduled run that starts between 06:00 and 22:00 UTC takes fewer at a time
   # (two scenario jobs, one sanitizer) and finishes later; at night and by hand it takes them all.
   slots:
@@ -36,7 +36,7 @@ jobs:
           if [ "${{ github.event_name }}" = schedule ] && [ "$h" -ge 6 ] && [ "$h" -lt 22 ]; then
             echo "scenarios=2" >> "$GITHUB_OUTPUT"; echo "sanitizers=1" >> "$GITHUB_OUTPUT"
           else
-            echo "scenarios=12" >> "$GITHUB_OUTPUT"; echo "sanitizers=3" >> "$GITHUB_OUTPUT"
+            echo "scenarios=16" >> "$GITHUB_OUTPUT"; echo "sanitizers=3" >> "$GITHUB_OUTPUT"
           fi
           cat "$GITHUB_OUTPUT"
 
@@ -84,21 +84,21 @@ jobs:
           retention-days: 7
 
   scenarios:
-    name: Scenarios (backdrop=${{ matrix.backdrop }}, ${{ matrix.shard }}/6)
+    name: Scenarios (backdrop=${{ matrix.backdrop }}, ${{ matrix.shard }}/8)
     needs: [build, slots]
     runs-on: xcode-27
     timeout-minutes: 75
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(needs.slots.outputs.scenarios) }}
-      # Six jobs per backdrop share the list (CRA_SCENARIO_SHARD): one ran out of its hour after 118 of 321, and with four,
+      # Eight jobs per backdrop share the list (CRA_SCENARIO_SHARD): one ran out of its hour after 118 of 321, and with four,
       # five of the eight ran out of their 75 minutes at 92-98 % of theirs (19 Dec 2026, 1,451 scenarios; 1,660 three days
-      # later). The Mac time is the same in all, plus a job's two minutes of setup. More scenarios than these can run in
-      # time: raise the count here, in the name, in CRA_SCENARIO_SHARD and in the summary (Tests/test_ci_workflow.py).
+      # later). Six ran out at about 320 of their 342 (30 Dec 2026, 2,049 scenarios). The Mac time is the same in all, plus
+      # a job's two minutes of setup. More scenarios than these can run in time: raise the count here, in the name, in CRA_SCENARIO_SHARD and in the summary (Tests/test_ci_workflow.py).
       matrix:
         backdrop: [layer, material]
         # A run by hand for a few scenarios needs one job per backdrop, and nothing else holding the runners.
-        shard: ${{ fromJSON(github.event.inputs.scenarios != '' && '[1]' || '[1, 2, 3, 4, 5, 6]') }}
+        shard: ${{ fromJSON(github.event.inputs.scenarios != '' && '[1]' || '[1, 2, 3, 4, 5, 6, 7, 8]') }}
     steps:
       - uses: actions/checkout@v7
 
@@ -115,6 +115,12 @@ jobs:
       - name: Test display
         run: scripts/virtual-display.sh
 
+      # GitHub's Macs are in light mode; the scenarios were written on Macs in dark mode, and the colours they expect
+      # (the window's edge, a sidebar control's glass, a keycap) are other ones in light. An app reads it as it starts.
+      # A scenario that is about light mode says so with cra://debug?systemAppearance=light.
+      - name: Dark mode
+        run: scripts/ci-dark-mode.sh
+
       - name: Scenarios
         env:
           CRA_FLAGS: backdrop=${{ matrix.backdrop }}
@@ -129,13 +135,13 @@ jobs:
           # Budgets and snapshots were set on a Mac; on this VM they go in the summary, and only
           # what the app does fails the job (scripts/scenario.sh).
           CRA_BUDGETS: report
-          CRA_SCENARIO_SHARD: ${{ matrix.shard }}/6
+          CRA_SCENARIO_SHARD: ${{ matrix.shard }}/8
           # The scenarios that don't take the screen run three at a time (scripts/scenario.sh all);
           # one at a time, a job got through 108 of its ~228 in the hour.
           CRA_LANES: "3"
         run: |
           {
-            echo "## Scenarios, backdrop=${{ matrix.backdrop }}, shard ${{ matrix.shard }}/6"
+            echo "## Scenarios, backdrop=${{ matrix.backdrop }}, shard ${{ matrix.shard }}/8"
             echo
             echo "| Scenario | Result | Longest stall / over 50 ms | Memory | Problems |"
             echo "|---|---|---|---|---|"
@@ -154,12 +160,16 @@ jobs:
             scripts/scenario.sh all
           fi
 
+      - name: Pack logs
+        if: always()
+        run: scripts/pack-scenario-logs.sh
+
       - name: Keep logs
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: scenarios-${{ matrix.backdrop }}-${{ matrix.shard }}
-          path: build/scenarios
+          path: build/scenario-logs.tar.gz
           if-no-files-found: ignore
 
   sanitizers:

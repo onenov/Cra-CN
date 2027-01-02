@@ -15,9 +15,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let action = opened.flatMap(LaunchAction.init(link:)) {
             // A link that launches Cra gets the same check as one while it runs (#1242).
             LaunchAction.pending = action.fromLink(sourceApplication: context?.options.sourceApplication)
-        } else if let url = LaunchOptions.openURL ?? opened?.absoluteString {
+        } else if let url = LaunchOptions.openURL ?? opened.flatMap({ MobileLaunchLink.isCraLink($0) ? nil : $0.absoluteString }) {
             browser.loadViewIfNeeded()
-            browser.open(url)
+            browser.openFromOutside(url)
             // A link from another app opens to its page, not under the search sheet (#2119).
             browser.launchedWithLink = opened != nil
         }
@@ -28,7 +28,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     @discardableResult private func openWindow(in scene: UIWindowScene) -> BrowserViewController {
         let directory = LaunchOptions.dataDirectory
-        let browser = BrowserViewController(store: TabStore(directory: directory), settings: MobileSettingsStore(directory: directory))
+        // A test's data folder holds its answers too: it neither reads nor clears the app's own.
+        let answers = directory == TabStore.defaultDirectory ? TabStore.defaultAnswers : nil
+        let browser = BrowserViewController(store: TabStore(directory: directory, answers: answers), settings: MobileSettingsStore(directory: directory))
         let window = UIWindow(windowScene: scene)
         window.rootViewController = browser
         // Tests and screenshots can ask for one appearance whatever the device's is.
@@ -36,6 +38,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.makeKeyAndVisible()
         self.window = window
         self.browser = browser
+        LaunchOptions.takeMemoryWarnings()
         return browser
     }
 
@@ -49,18 +52,26 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         guard let context = URLContexts.first else { return }
-        let url = context.url
-        if url.scheme == "cra" {
+        receive(context.url, from: context.options.sourceApplication)
+    }
+
+    /// `-CraOpenLinkRunning`'s link, while the app is in the background.
+    private var linkOnReturn: URL?
+
+    /// A link that reaches the running app from the app named `sourceApplication` (nil for another team's).
+    private func receive(_ url: URL, from sourceApplication: String?) {
+        if MobileLaunchLink.isCraLink(url) {
             guard let action = LaunchAction(link: url) else { return }
-            LaunchAction.perform(action.fromLink(sourceApplication: context.options.sourceApplication))
+            LaunchAction.perform(action.fromLink(sourceApplication: sourceApplication))
             return
         }
-        browser?.open(url.absoluteString)
+        browser?.openFromOutside(url.absoluteString)
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
         browser?.store.saveHistories()
         browser?.store.saveNow()
+        if let link = LaunchOptions.openLinkRunning { linkOnReturn = link }
         if LaunchOptions.closesWindow {
             window?.isHidden = true
             window?.windowScene = nil
@@ -70,6 +81,11 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func sceneWillEnterForeground(_ scene: UIScene) {
+        // iOS says this at launch as well, so the test's link waits for a trip to the background.
+        if let link = linkOnReturn {
+            linkOnReturn = nil
+            receive(link, from: nil)
+        }
         guard LaunchOptions.closesWindow, window == nil, let scene = scene as? UIWindowScene else { return }
         openWindow(in: scene)
     }
@@ -108,6 +124,8 @@ enum LaunchOptions {
     static var openURL: String? { LaunchOptions.value("CraOpenURL") }
     /// `-CraOpenLink <address>`: launches as another app's link does ("open in default browser"), not as a test's start page.
     static var openLink: URL? { LaunchOptions.value("CraOpenLink").flatMap(URL.init(string:)) }
+    /// `-CraOpenLinkRunning <address>`: a link another app sends the running app, handed over as it next comes back to the front.
+    static let openLinkRunning: URL? = LaunchOptions.value("CraOpenLinkRunning").flatMap(URL.init(string:))
     static var typedText: String? { LaunchOptions.value("CraType") }
     /// `-CraTouchClaimDelay 0.25` hears that late what a page does itself with a touch, as from a game busy drawing.
     static var touchClaimDelay: Double? { LaunchOptions.value("CraTouchClaimDelay").flatMap(Double.init) }
@@ -138,6 +156,15 @@ enum LaunchOptions {
     /// `-CraClosesWindow YES`: the window goes when Cra leaves the screen and a new one opens when it comes back, as when iOS
     /// closes a window by itself, which a test can't make it do.
     static var closesWindow: Bool { LaunchOptions.value("CraClosesWindow") == "YES" }
+
+    /// `-CraTakesMemoryWarnings YES`: a Darwin notification named `cra.test.memory-warning` warns the app as iOS does when
+    /// memory is low, for the UI tests, which can't run `xcrun devicectl device process sendMemoryWarning` on the Mac.
+    static func takeMemoryWarnings() {
+        guard LaunchOptions.value("CraTakesMemoryWarnings") == "YES" else { return }
+        CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), nil, { _, _, _, _, _ in
+            NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: UIApplication.shared)
+        }, "cra.test.memory-warning" as CFString, nil, .deliverImmediately)
+    }
 
     static var fakeVoice: String? { LaunchOptions.value("CraFakeVoice") }
     /// `-CraFakeWallet YES`: Wallet takes only passes Apple's certificate chain signed, so a test's passes are offered in a

@@ -1,0 +1,48 @@
+{"format": 1, "source": "FavoriteOutlineColors.swift", "functions": [
+{"id": "FavoriteFill.arc(mainColor:dark:)", "takes": [["mainColor", "String?"], ["dark", "Bool"]], "gives": "FavoriteFill", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true,"mainColor":null}, "out": {"alpha":0.51,"color":"#FFFFFF"}},
+  {"name": "from the tests 2", "in": {"dark":true,"mainColor":"#EA4335"}, "out": {"alpha":0.56,"color":"#FBDDDB"}},
+  {"name": "from the tests 3", "in": {"dark":false,"mainColor":null}, "out": {"alpha":0.38,"color":"#FFFFFF"}},
+  {"name": "edge 1", "in": {"dark":true,"mainColor":"sub.example.co.uk"}, "out": {"alpha":0.51,"color":"#FFFFFF"}},
+  {"name": "from the tests 4", "in": {"dark":true,"mainColor":"#FF0033"}, "out": {"alpha":0.56,"color":"#FFD1DA"}},
+  {"name": "edge 2", "in": {"dark":true,"mainColor":"#FFFFFF"}, "out": {"alpha":0.56,"color":"#FFFFFF"}},
+  {"name": "from the tests 5", "in": {"dark":false,"mainColor":"#FF0033"}, "out": {"alpha":0.38,"color":"#FFFFFF"}},
+  {"name": "word #F2F2F2", "in": {"dark":true,"mainColor":"#F2F2F2"}, "out": {"alpha":0.56,"color":"#FDFDFD"}}
+]},
+{"id": "FavoriteRim.arc(mainColor:dark:)", "takes": [["mainColor", "String?"], ["dark", "Bool"]], "gives": "FavoriteRim", "cases": [
+  {"name": "edge 1", "in": {"dark":false,"mainColor":"ht"}, "out": {"colors":["#000000","#000000"],"opacity":0.17}},
+  {"name": "edge 2", "in": {"dark":true,"mainColor":"what is this?#000000"}, "out": {"colors":["#FFFFFF","#FFFFFF"],"opacity":0.14}},
+  {"name": "edge 3", "in": {"dark":true,"mainColor":null}, "out": {"colors":["#FFFFFF","#FFFFFF"],"opacity":0.14}},
+  {"name": "edge 4", "in": {"dark":false,"mainColor":" #%02X%02X%02X "}, "out": {"colors":["#000000","#000000"],"opacity":0.17}},
+  {"name": "edge 5", "in": {"dark":true,"mainColor":"#F2F2F2"}, "out": {"colors":["#F2F2F2","#F2F2F2"],"opacity":0.5}},
+  {"name": "edge 6", "in": {"dark":true,"mainColor":"#000000"}, "out": {"colors":["#000000","#000000"],"opacity":0.5}},
+  {"name": "from the tests 1", "in": {"dark":false,"mainColor":null}, "out": {"colors":["#000000","#000000"],"opacity":0.17}},
+  {"name": "word #FFFFFF", "in": {"dark":false,"mainColor":"#FFFFFF"}, "out": {"colors":["#FFFFFF","#FFFFFF"],"opacity":0.5}}
+]},
+{"id": "FavoriteSelectionTint.colors(iconColors:dark:)", "takes": [["iconColors", "[String]?"], ["dark", "Bool"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"dark":false,"iconColors":["#1C1C1C"," #4BC477 "]}, "out": ["#4AC276","#4AC276"]},
+  {"name": "edge 2", "in": {"dark":true,"iconColors":null}, "out": ["#F2F2F2","#F2F2F2"]},
+  {"name": "edge 3", "in": {"dark":true,"iconColors":["#0000FF","👩‍👩‍👧🇩🇰"," #F02539","no hue for a logo that has none"]}, "out": ["#0000FF","#F02539","#0000FF"]},
+  {"name": "edge 4", "in": {"dark":false,"iconColors":["#000000"]}, "out": ["#1C1C1C","#1C1C1C"]},
+  {"name": "edge 5", "in": {"dark":false,"iconColors":["#FFFF00","#FFE000","#FFE000"]}, "out": ["#C2C200","#C2AA00","#C2AA00","#C2C200"]},
+  {"name": "edge 6", "in": {"dark":false,"iconColors":["#FFFF00","#808080"," 1 ","#FFFFFF","#0000FF","invalid"]}, "out": ["#C2C200","#0000C2","#C2C200"]},
+  {"name": "edge 7", "in": {"dark":false,"iconColors":["#4BC4"]}, "out": ["#1C1C1C","#1C1C1C"]},
+  {"name": "edge 8", "in": {"dark":false,"iconColors":["#00FF00","#1ED760","cmd+shift+t#A0C7AC"," #367CF5 "]}, "out": ["#00C200","#1BC257","#2B62C2","#00C200"]},
+  {"name": "edge 9", "in": {"dark":true,"iconColors":["#0000FF","no hue for a logo ","#0000ff"]}, "out": ["#0000FF","#0000FF"]},
+  {"name": "edge 10", "in": {"dark":false,"iconColors":["#00FF00","#00FF00#A0C7AC","#00FF00","#00FF00","#A0C7AC","#000000"]}, "out": ["#00C200","#00C200","#00C200","#6BC285","#00C200"]},
+  {"name": "edge 11", "in": {"dark":true,"iconColors":["#ffe000","#1C1C1C"]}, "out": ["#FFE000","#FFE000"]},
+  {"name": "edge 12", "in": {"dark":false,"iconColors":["#FFFF00","#FFE000"]}, "out": ["#C2C200","#C2AA00","#C2C200"]},
+  {"name": "from the tests 1", "in": {"dark":false,"iconColors":null}, "out": ["#1C1C1C","#1C1C1C"]},
+  {"name": "from the tests 2", "in": {"dark":true,"iconColors":["#000000"]}, "out": ["#F2F2F2","#F2F2F2"]},
+  {"name": "from the tests 3", "in": {"dark":true,"iconColors":["#367CF5"]}, "out": ["#367CF5","#367CF5"]},
+  {"name": "from the tests 4", "in": {"dark":true,"iconColors":["#4BC477"]}, "out": ["#50D17F","#50D17F"]},
+  {"name": "from the tests 5", "in": {"dark":true,"iconColors":["#808080"]}, "out": ["#F2F2F2","#F2F2F2"]},
+  {"name": "from the tests 6", "in": {"dark":true,"iconColors":["#F02539"]}, "out": ["#F02539","#F02539"]},
+  {"name": "from the tests 7", "in": {"dark":true,"iconColors":["invalid"]}, "out": ["#F2F2F2","#F2F2F2"]},
+  {"name": "from the tests 8", "in": {"dark":false,"iconColors":["#808080"]}, "out": ["#1C1C1C","#1C1C1C"]}
+]},
+{"id": "FavoriteTileShadow.arc(selected:)", "takes": [["selected", "Bool"]], "gives": "FavoriteTileShadow?", "cases": [
+  {"name": "edge 1", "in": {"selected":false}, "out": null},
+  {"name": "edge 2", "in": {"selected":true}, "out": {"offsetDown":1,"opacity":0.1,"radius":2}}
+]}
+]}

@@ -1,0 +1,17 @@
+{"format": 1, "source": "PageViewInsets.swift", "functions": [
+{"id": "PageViewInsets.frame(in:flipped:)", "takes": [["self", "PageViewInsets"], ["bounds", "CGRect"], ["flipped", "Bool"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"bounds":{"height":12,"width":1.01,"x":13,"y":800.01},"flipped":true,"self":{"bottom":31.385,"left":40,"right":12,"top":12}}, "out": {"height":0,"width":0,"x":53,"y":812.01}},
+  {"name": "edge 2", "in": {"bounds":{"height":600.99,"width":600.99,"x":599.99,"y":2166.107},"flipped":false,"self":{"bottom":-700,"left":1234.5,"right":999,"top":1234.5}}, "out": {"height":66.49000000000001,"width":0,"x":1834.49,"y":1466.107}},
+  {"name": "edge 3", "in": {"bounds":{"height":0.25,"width":8,"x":2,"y":0},"flipped":false,"self":{"bottom":0,"left":9,"right":-1,"top":0}}, "out": {"height":0.25,"width":0,"x":11,"y":0}},
+  {"name": "edge 4", "in": {"bounds":{"height":0.25,"width":8,"x":2,"y":0},"flipped":false,"self":{"bottom":0,"left":9,"right":-1,"top":30}}, "out": {"height":0,"width":0,"x":11,"y":0}},
+  {"name": "edge 5", "in": {"bounds":{"height":701,"width":700,"x":1,"y":560},"flipped":false,"self":{"bottom":700,"left":1,"right":36,"top":300}}, "out": {"height":0,"width":663,"x":2,"y":1260}},
+  {"name": "edge 6", "in": {"bounds":{"height":1199,"width":3,"x":1200,"y":8.01},"flipped":false,"self":{"bottom":559.99,"left":40,"right":1000,"top":1001}}, "out": {"height":0,"width":0,"x":1240,"y":568}},
+  {"name": "edge 7", "in": {"bounds":{"height":599.01,"width":0.01,"x":1.9,"y":1.9},"flipped":false,"self":{"bottom":600.01,"left":11,"right":599.01,"top":1.9}}, "out": {"height":0,"width":0,"x":12.9,"y":601.91}},
+  {"name": "from the tests 1", "in": {"bounds":{"height":600,"width":800,"x":0,"y":0},"flipped":true,"self":{"bottom":0,"left":0,"right":0,"top":40}}, "out": {"height":560,"width":800,"x":0,"y":40}},
+  {"name": "from the tests 2", "in": {"bounds":{"height":800,"width":1200,"x":0,"y":0},"flipped":true,"self":{"bottom":8,"left":12,"right":300,"top":36}}, "out": {"height":756,"width":888,"x":12,"y":36}},
+  {"name": "from the tests 3", "in": {"bounds":{"height":800,"width":1200,"x":0,"y":0},"flipped":false,"self":{"bottom":8,"left":12,"right":300,"top":36}}, "out": {"height":756,"width":888,"x":12,"y":8}}
+]},
+{"id": "PageViewInsets.zero", "takes": [], "gives": "PageViewInsets", "cases": [
+  {"name": "value", "out": {"bottom":0,"left":0,"right":0,"top":0}}
+]}
+]}

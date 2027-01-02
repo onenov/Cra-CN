@@ -1,0 +1,14 @@
+{"format": 1, "source": "ToastDismissal.swift", "functions": [
+{"id": "ToastSwipe.dismissTravel", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "ToastSwipe.fingers(deltaX:deltaY:natural:)", "takes": [["deltaX", "CGFloat"], ["deltaY", "CGFloat"], ["natural", "Bool"]], "gives": "(right: CGFloat, up: CGFloat)", "cases": [
+  {"name": "edge 1", "in": {"deltaX":400,"deltaY":399.99,"natural":true}, "out": {"right":400,"up":-399.99}},
+  {"name": "edge 2", "in": {"deltaX":0,"deltaY":0,"natural":true}, "out": {"right":0,"up":0}},
+  {"name": "edge 3", "in": {"deltaX":9,"deltaY":0,"natural":false}, "out": {"right":-9,"up":0}},
+  {"name": "edge 4", "in": {"deltaX":1.99,"deltaY":21.99,"natural":true}, "out": {"right":1.99,"up":-21.99}},
+  {"name": "edge 5", "in": {"deltaX":9,"deltaY":5,"natural":false}, "out": {"right":-9,"up":5}},
+  {"name": "edge 6", "in": {"deltaX":24,"deltaY":17,"natural":false}, "out": {"right":-24,"up":17}},
+  {"name": "from the tests 1", "in": {"deltaX":2,"deltaY":-6,"natural":true}, "out": {"right":2,"up":6}}
+]}
+]}

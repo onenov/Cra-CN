@@ -1,0 +1,16 @@
+{"format": 1, "source": "MCPReferences.swift", "functions": [
+{"id": "MCPReferences.limit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 2000}
+]},
+{"id": "MCPReferences.limitNotice(unreferenced:)", "takes": [["unreferenced", "Int"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"unreferenced":100}, "out": "100 elements here have no ref: Cra hands out at most 2000 refs per document (ref limit reached). Target them with selector or x/y from page_screenshot, or reload or navigate for fresh refs."},
+  {"name": "edge 2", "in": {"unreferenced":-2000}, "out": null},
+  {"name": "edge 3", "in": {"unreferenced":1}, "out": "1 element here has no ref: Cra hands out at most 2000 refs per document (ref limit reached). Target them with selector or x/y from page_screenshot, or reload or navigate for fresh refs."},
+  {"name": "edge 4", "in": {"unreferenced":3}, "out": "3 elements here have no ref: Cra hands out at most 2000 refs per document (ref limit reached). Target them with selector or x/y from page_screenshot, or reload or navigate for fresh refs."},
+  {"name": "edge 5", "in": {"unreferenced":63}, "out": "63 elements here have no ref: Cra hands out at most 2000 refs per document (ref limit reached). Target them with selector or x/y from page_screenshot, or reload or navigate for fresh refs."},
+  {"name": "edge 6", "in": {"unreferenced":1000}, "out": "1000 elements here have no ref: Cra hands out at most 2000 refs per document (ref limit reached). Target them with selector or x/y from page_screenshot, or reload or navigate for fresh refs."}
+]},
+{"id": "MCPReferences.resolve(_:document:)", "takes": [["self", "MCPReferences"], ["ref", "String"], ["document", "String"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"document":"doc1","ref":"doc","self":{}}, "out": null}
+]}
+]}

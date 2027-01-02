@@ -1,0 +1,10 @@
+{"format": 1, "source": "DownloadTab.swift", "functions": [
+{"id": "DownloadTab.closes(placed:cancelled:startedHere:loading:pinned:canGoBack:committedLoad:navigationStarts:anotherPage:adoptedLink:)", "takes": [["placed", "Bool"], ["cancelled", "Bool"], ["startedHere", "Bool"], ["loading", "Bool"], ["pinned", "Bool"], ["canGoBack", "Bool"], ["committedLoad", "Bool"], ["navigationStarts", "Int"], ["anotherPage", "Bool"], ["adoptedLink", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"adoptedLink":false,"anotherPage":true,"canGoBack":false,"cancelled":false,"committedLoad":false,"loading":true,"navigationStarts":9,"pinned":true,"placed":false,"startedHere":true}, "out": false},
+  {"name": "edge 2", "in": {"adoptedLink":true,"anotherPage":true,"canGoBack":false,"cancelled":true,"committedLoad":false,"loading":true,"navigationStarts":2,"pinned":false,"placed":true,"startedHere":true}, "out": false},
+  {"name": "edge 3", "in": {"adoptedLink":true,"anotherPage":false,"canGoBack":false,"cancelled":true,"committedLoad":true,"loading":false,"navigationStarts":31,"pinned":false,"placed":false,"startedHere":true}, "out": false},
+  {"name": "edge 4", "in": {"adoptedLink":false,"anotherPage":true,"canGoBack":true,"cancelled":true,"committedLoad":false,"loading":false,"navigationStarts":0,"pinned":false,"placed":false,"startedHere":true}, "out": false},
+  {"name": "edge 5", "in": {"adoptedLink":false,"anotherPage":true,"canGoBack":false,"cancelled":true,"committedLoad":true,"loading":false,"navigationStarts":-1,"pinned":false,"placed":false,"startedHere":true}, "out": false},
+  {"name": "edge 6", "in": {"adoptedLink":true,"anotherPage":true,"canGoBack":false,"cancelled":true,"committedLoad":false,"loading":false,"navigationStarts":50,"pinned":false,"placed":false,"startedHere":true}, "out": false}
+]}
+]}

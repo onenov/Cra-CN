@@ -1,0 +1,19 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer colors 400 ms spring mass=1.00 stiffness=939 damping=61.3
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+FavoriteTileView backgroundColor 400 ms spring mass=1.00 stiffness=939 damping=61.3
+FavoritesGridView position.x 400 ms spring mass=1.00 stiffness=939 damping=61.3
+FloatingSidebarGround opacity 0.75→0.00 400 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView colors 400 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView opacity 0.25→0.10 400 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView position.x 280 ms spring mass=1.00 stiffness=1134 damping=54.9
+NSView position.x 400 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+PagedGradientView colors 400 ms spring mass=1.00 stiffness=939 damping=61.3
+PaneCardView backgroundColor 400 ms spring mass=1.00 stiffness=939 damping=61.3
+ShellView.animateSidebar frames 260 ms
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00

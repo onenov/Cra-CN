@@ -1,0 +1,53 @@
+{"format": 1, "source": "L10nFormat.swift", "functions": [
+{"id": "L10nFormat.fill(_:_:)", "takes": [["text", "String"], ["args", "[String]"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"args":[],"text":"X"}, "out": "X"},
+  {"name": "from the tests 2", "in": {"args":["12"],"text":"%@ KB"}, "out": "12 KB"},
+  {"name": "from the tests 3", "in": {"args":["1","1"],"text":"%@ of %@"}, "out": "1 of 1"},
+  {"name": "from the tests 4", "in": {"args":["1","1","tab"],"text":"%@ of %@ %@"}, "out": "1 of 1 tab"},
+  {"name": "from the tests 5", "in": {"args":[],"text":", "}, "out": ", "},
+  {"name": "from the tests 6", "in": {"args":[],"text":"1 domain"}, "out": "1 domain"},
+  {"name": "from the tests 7", "in": {"args":[],"text":"Put %%s where the search words go, as in https://example.com/search?q=%%s"}, "out": "Put %s where the search words go, as in https://example.com/search?q=%s"},
+  {"name": "edge 1", "in": {"args":[],"text":"%2$@: %1$@"}, "out": null},
+  {"name": "edge 2", "in": {"args":["$","007"],"text":"%b"}, "out": null},
+  {"name": "edge 3", "in": {"args":["https://user:pw@example.com:8443/a%20b",""],"text":"https://user:pw@example.com:8443/a%20b"}, "out": null},
+  {"name": "edge 4", "in": {"args":["1","1"],"text":"%2$@: %1$@"}, "out": "1: 1"},
+  {"name": "edge 5", "in": {"args":["%","{\"A\":1}",""],"text":"%"}, "out": null},
+  {"name": "edge 6", "in": {"args":[],"text":"the page menu's address editor keeps its own-%@ %@"}, "out": null},
+  {"name": "edge 7", "in": {"args":["http://weather.com#today","$","Only A Symbol/$","https://user:pw@example.com:8443/a%20b"],"text":"Zoom %@%%"}, "out": "Zoom http://weather.com#today%"},
+  {"name": "from the tests 8", "in": {"args":[],"text":""}, "out": ""},
+  {"name": "from the tests 9", "in": {"args":[],"text":"On"}, "out": "On"},
+  {"name": "from the tests 10", "in": {"args":[],"text":"Off"}, "out": "Off"},
+  {"name": "from the tests 11", "in": {"args":[],"text":"Data"}, "out": "Data"},
+  {"name": "from the tests 12", "in": {"args":[],"text":"Mute"}, "out": "Mute"},
+  {"name": "from the tests 13", "in": {"args":[],"text":"Sync"}, "out": "Sync"},
+  {"name": "from the tests 14", "in": {"args":[],"text":"Work"}, "out": "Work"},
+  {"name": "from the tests 15", "in": {"args":[],"text":"Agent"}, "out": "Agent"}
+]},
+{"id": "L10nFormat.fits(_:key:)", "takes": [["translation", "String"], ["key", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"key":"%@ GB","translation":"%@ Go"}, "out": true},
+  {"name": "from the tests 2", "in": {"key":"Use %@’s “%@” in %@?","translation":"«%2$@» из «%1$@» и в профиле «%3$@»?"}, "out": true},
+  {"name": "edge 1", "in": {"key":"https://github.com/crabrowser/cra/issues/623","translation":"%1$@"}, "out": false},
+  {"name": "edge 2", "in": {"key":"%","translation":"%d"}, "out": false},
+  {"name": "edge 3", "in": {"key":"@","translation":"%@"}, "out": false},
+  {"name": "edge 4", "in": {"key":"@%@","translation":"@%@"}, "out": true},
+  {"name": "edge 5", "in": {"key":"👩‍👩‍👧🇩🇰","translation":"%d"}, "out": false},
+  {"name": "edge 6", "in": {"key":" %2$@ — %1$@ ","translation":"@"}, "out": false},
+  {"name": "edge 7", "in": {"key":" %1$@ %1$@ %1$@","translation":" %1$@ %1$@ "}, "out": false},
+  {"name": "edge 8", "in": {"key":"%@","translation":"%@ in %@"}, "out": false},
+  {"name": "from the tests 3", "in": {"key":"No","translation":"否"}, "out": true}
+]},
+{"id": "L10nFormat.placeholders(_:)", "takes": [["text", "String"]], "gives": "[L10nFormat.Placeholder]?", "cases": [
+  {"name": "from the tests 1", "in": {"text":"%@ GB"}, "out": ["next"]},
+  {"name": "from the tests 2", "in": {"text":"Use %@’s “%@” in %@?"}, "out": ["next","next","next"]},
+  {"name": "from the tests 3", "in": {"text":"«%2$@» из «%1$@» и в профиле «%3$@»?"}, "out": [{"numbered":[2]},{"numbered":[1]},{"numbered":[3]}]},
+  {"name": "edge 1", "in": {"text":"%2$@ "}, "out": [{"numbered":[2]}]},
+  {"name": "edge 2", "in": {"text":"only %@ is a Cra placeholder%2$@ then %1$@"}, "out": ["next",{"numbered":[2]},{"numbered":[1]}]},
+  {"name": "edge 3", "in": {"text":"%@ %@"}, "out": ["next","next"]},
+  {"name": "edge 4", "in": {"text":"%"}, "out": null},
+  {"name": "edge 5", "in": {"text":"@ "}, "out": []},
+  {"name": "edge 6", "in": {"text":"%1$d"}, "out": null},
+  {"name": "edge 7", "in": {"text":"%2F%zz"}, "out": null},
+  {"name": "edge 8", "in": {"text":"%Switch to %@"}, "out": null},
+  {"name": "edge 9", "in": {"text":"trailing %%1$d"}, "out": []}
+]}
+]}

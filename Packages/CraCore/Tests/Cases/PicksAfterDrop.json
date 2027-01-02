@@ -1,0 +1,9 @@
+{"format": 1, "source": "PicksAfterDrop.swift", "functions": [
+{"id": "PicksAfterDrop.end(at:)", "takes": [["place", "SidebarOptionDrop.Place?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"place":null}, "out": false},
+  {"name": "edge 2", "in": {"place":"slot"}, "out": false},
+  {"name": "edge 3", "in": {"place":"split"}, "out": true},
+  {"name": "edge 4", "in": {"place":"folder"}, "out": false},
+  {"name": "edge 5", "in": {"place":"splitRow"}, "out": true}
+]}
+]}

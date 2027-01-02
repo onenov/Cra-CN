@@ -109,7 +109,7 @@ struct KeepActiveSitesView: View {
             }
             .onChange(of: store.settings[keyPath: list].last?.id) { _, id in
                 guard let id else { return }
-                withAnimation { proxy.scrollTo(id, anchor: .bottom) }
+                withMotion { proxy.scrollTo(id, anchor: .bottom) }
             }
         }
         .frame(maxHeight: .infinity)

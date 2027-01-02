@@ -1,0 +1,16 @@
+# promise: #3105
+# carlopotato-cmyk turned on Liquid Glass sidebar buttons and nothing happened: Power saving mode, or macOS' Reduce
+# transparency, draws Cra without glass. Settings ▸ Design ▸ Sidebar says which one, above the settings that do nothing
+# meanwhile, and stops saying it as soon as the glass is back.
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "powerSavingMode": true, "liquidGlassSidebarControls": true, "liquidGlassSidebarButtons": true}
+cra://open?url=${PAGE}?n=glass-off
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?reduceTransparency=off
+cra://debug?settingsPane=design/sidebar
+until-log cra://debug?maxReason=saving max.reason.saving:.in.view.at.*,.Glass.is.off.while.Power.saving.mode
+cra://debug?powerSaving=0
+until-log cra://debug?maxReason=back max.reason.back:.none
+cra://debug?reduceTransparency=on
+until-log cra://debug?maxReason=reduced max.reason.reduced:.in.view.at.*,.Glass.is.off.while.Reduce.transparency
+reject-log fault:

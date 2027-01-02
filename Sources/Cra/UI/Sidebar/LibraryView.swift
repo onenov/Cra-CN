@@ -52,7 +52,8 @@ final class LibraryView: NSView {
         super.init(frame: .zero)
         rail.onPick = { actions.showLibrary($0) }
         rail.onBack = { actions.closeLibrary() }
-        rail.pageMenu = { [store, weak self] p in LibraryListView.pageMenu(p, store: store, profile: (self?.window?.windowController as? MainWindowController)?.profileDirectoryName, window: self?.window) }
+        let incognito = ui.isIncognito
+        rail.pageMenu = { [store, weak self] p in LibraryListView.pageMenu(p, store: store, incognito: incognito, profile: (self?.window?.windowController as? MainWindowController)?.profileDirectoryName, window: self?.window) }
         list.onEscape = { [weak self] in self?.escapeInLibrary() }
         addSubview(rail)
         addSubview(list)
@@ -1009,13 +1010,19 @@ private final class LibraryListView: NSView, NSTextFieldDelegate, NSTableViewDat
 
     /// A rail button's right-click: Media's folders (Arc's Library button menu), and what Cra's ⋯
     /// held before Arc's Filter took its place (Open Downloads Folder, Clear Archive).
-    static func pageMenu(_ page: LibraryPage, store: SidebarStore, profile: String?, window: NSWindow?) -> NSMenu? {
+    static func pageMenu(_ page: LibraryPage, store: SidebarStore, incognito: Bool, profile: String?, window: NSWindow?) -> NSMenu? {
         switch page {
         case .media: return mediaFoldersMenu(store)
         case .downloads:
             let m = NSMenu()
+            m.autoenablesItems = false
             MenuItems.add(m, L10n.tr("Open Downloads Folder")) {
                 NSWorkspace.shared.open(DownloadDestinations.folder(profileID: DownloadDestinations.profileID(profilePath: profile)))
+            }
+            m.addItem(.separator())
+            // Beside Clear Archive of the Archived Tabs button: both empty their page (#652, not in Arc).
+            MenuItems.add(m, L10n.tr("Clear Downloads"), enabled: DownloadHistory.shared.canClear(incognito: incognito)) {
+                SidebarMenus.confirmClearDownloads(incognito: incognito, in: window)
             }
             return m
         case .archive:

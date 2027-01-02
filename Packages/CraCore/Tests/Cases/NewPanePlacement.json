@@ -1,0 +1,13 @@
+{"format": 1, "source": "NewPanePlacement.swift", "functions": [
+{"id": "NewPanePlacement.index(anchor:count:)", "takes": [["self", "NewPanePlacement"], ["anchor", "Int"], ["count", "Int"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"anchor":100,"count":0,"self":"end"}, "out": 0},
+  {"name": "edge 2", "in": {"anchor":1,"count":0,"self":"afterAnchor"}, "out": 0},
+  {"name": "edge 3", "in": {"anchor":1,"count":0,"self":"beforeAnchor"}, "out": 0},
+  {"name": "edge 4", "in": {"anchor":-10000,"count":2,"self":"end"}, "out": 2},
+  {"name": "edge 5", "in": {"anchor":4,"count":4,"self":"beforeAnchor"}, "out": 4},
+  {"name": "edge 6", "in": {"anchor":3,"count":1,"self":"end"}, "out": 1}
+]},
+{"id": "NewPanePlacement.openLink", "takes": [], "gives": "NewPanePlacement", "cases": [
+  {"name": "value", "out": "end"}
+]}
+]}

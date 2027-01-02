@@ -1,0 +1,8 @@
+# promise: #3130
+# A mixed-case scheme still selects the address. The scheme opens in lower case, the path stays as typed.
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "searchSuggestions": false, "searchEngine": "duckduckgo"}
+cra://open?url=${PAGE}?n=start
+expect-log loaded 127\.0\.0\.1
+cra://commandbar?query=View-Source%3Ahttps%3A%2F%2Fexample.com%2FAb
+until-log cra://debug?commandBarRows=source Cra.command.bar.rows.source:.open=1.mode=newTab.selected=0.other:view-source:https://example\.com/Ab
+cra://dismiss

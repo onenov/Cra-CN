@@ -1,0 +1,12 @@
+{"format": 1, "source": "AppleScriptAddress.swift", "functions": [
+{"id": "AppleScriptAddress.isAllowed(_:allowsJavaScript:)", "takes": [["address", "String"], ["allowsJavaScript", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"address":"https://example.com/q=javascript:x","allowsJavaScript":false}, "out": true},
+  {"name": "edge 2", "in": {"address":"a","allowsJavaScript":false}, "out": true},
+  {"name": "edge 3", "in": {"address":"about:","allowsJavaScript":false}, "out": true},
+  {"name": "edge 4", "in": {"address":"view-source:","allowsJavaScript":false}, "out": true},
+  {"name": "edge 5", "in": {"address":"javascript:","allowsJavaScript":false}, "out": false},
+  {"name": "from the tests 1", "in": {"address":"","allowsJavaScript":false}, "out": true},
+  {"name": "from the tests 2", "in": {"address":"JavaScript:alert(1)","allowsJavaScript":true}, "out": true},
+  {"name": "from the tests 3", "in": {"address":"view-source:javascript:alert(1)","allowsJavaScript":false}, "out": false}
+]}
+]}

@@ -50,13 +50,13 @@ public enum CommandBarDedupe {
     private static func comparableURLFallback(_ url: String) -> String {
         guard var c = URLComponents(string: url), let host = c.host?.lowercased() else { return url }
         c.host = host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
-        if c.path.hasSuffix("/") { c.path.removeLast() }
+        if c.percentEncodedPath.hasSuffix("/") { c.percentEncodedPath.removeLast() }
         return c.string ?? url
     }
 
     /// Single-pass UTF-8 parser for standard ASCII `scheme://host[:port][/path][?query][#fragment]` URLs.
     /// Falls back to `nil` (Foundation `URL`/`URLComponents`) on userinfo, IPv6, empty host, non-ASCII,
-    /// unusual ports, invalid percent escapes, or percent-encoded paths ending with `/`.
+    /// unusual ports or invalid percent escapes.
     private static func fastParse(_ url: String, needHost: Bool, stripScheme: Bool) -> (host: String?, address: String)? {
         url.utf8.withContiguousStorageIfAvailable { buf -> (host: String?, address: String)? in
             let n = buf.count
@@ -122,7 +122,6 @@ public enum CommandBarDedupe {
 
             // 4. Optional path: "/" followed by valid RFC 3986 path bytes or %XX hex escapes.
             var pathStart = i
-            var pathHasPercent = false
             if i < n && buf[i] == 0x2F {
                 pathStart = i
                 i += 1
@@ -131,7 +130,6 @@ public enum CommandBarDedupe {
                     if b == 0x3F || b == 0x23 { break } // '?', '#'
                     if b == 0x25 { // '%'
                         guard i + 2 < n && isHex(buf[i + 1]) && isHex(buf[i + 2]) else { return nil }
-                        pathHasPercent = true
                         i += 3
                     } else if isPathByte(b) {
                         i += 1
@@ -142,8 +140,6 @@ public enum CommandBarDedupe {
             }
             let pathEnd = i
             let dropTrailingSlash = pathEnd > pathStart && buf[pathEnd - 1] == 0x2F
-            // URLComponents re-encodes percent escapes when c.path is mutated (e.g. %2F -> /).
-            if dropTrailingSlash && pathHasPercent { return nil }
 
             // 5. Optional query: "?" followed by valid RFC 3986 query bytes or %XX hex escapes.
             if i < n && buf[i] == 0x3F {

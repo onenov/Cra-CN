@@ -1,0 +1,13 @@
+{"format": 1, "source": "PictureInPictureAttach.swift", "functions": [
+{"id": "PictureInPictureAttach.afterFailure(_:)", "takes": [["failures", "Int"]], "gives": "PictureInPictureAttach", "cases": [
+  {"name": "edge 1", "in": {"failures":2}, "out": {"retry":{"after":0.2}}},
+  {"name": "edge 2", "in": {"failures":127}, "out": "giveBack"},
+  {"name": "edge 3", "in": {"failures":1}, "out": {"retry":{"after":0.1}}},
+  {"name": "edge 4", "in": {"failures":4}, "out": {"retry":{"after":0.4}}},
+  {"name": "edge 5", "in": {"failures":3}, "out": {"retry":{"after":0.30000000000000004}}},
+  {"name": "edge 6", "in": {"failures":5}, "out": {"retry":{"after":0.5}}}
+]},
+{"id": "PictureInPictureAttach.attempts", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 8}
+]}
+]}

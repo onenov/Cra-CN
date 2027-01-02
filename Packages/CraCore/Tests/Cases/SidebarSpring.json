@@ -1,0 +1,57 @@
+{"format": 1, "source": "SidebarSpring.swift", "functions": [
+{"id": "SidebarSpring.blink", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.24}
+]},
+{"id": "SidebarSpring.blinkLevels", "takes": [], "gives": "[Double]", "cases": [
+  {"name": "value", "out": [0,1,0,1]}
+]},
+{"id": "SidebarSpring.blinks(at:reduceMotion:)", "takes": [["self", "SidebarSpring"], ["now", "Double"], ["reduceMotion", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"now":1,"reduceMotion":false,"self":{"opened":[],"rest":null,"row":null}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"now":1.1,"reduceMotion":false,"self":{"opened":[],"rest":"00000001-0000-4000-8000-000000000001","row":"00000002-0000-4000-8000-000000000002"}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "SidebarSpring.didOpen(_:inSight:)", "takes": [["self", "SidebarSpring"], ["folder", "UUID"], ["inSight", "[UUID]"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"folder":"00000001-0000-4000-8000-000000000001","inSight":[],"self":{"opened":[],"rest":"00000002-0000-4000-8000-000000000002","row":"00000001-0000-4000-8000-000000000001"}}, "out": {"self":{"changed":{"opened":[{"folder":"00000001-0000-4000-8000-000000000001","inSight":[]}]}}}},
+  {"name": "from the tests 2", "in": {"folder":"00000001-0000-4000-8000-000000000001","inSight":["00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003"],"self":{"opened":[],"rest":null,"row":null}}, "out": {"self":{"changed":{"opened":[{"folder":"00000001-0000-4000-8000-000000000001","inSight":["00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003"]}]}}}},
+  {"name": "edge 1", "in": {"folder":"00000006-0000-4000-8000-000000000006","inSight":["00000006-0000-4000-8000-000000000006"],"self":{}}, "out": {"self":{"changed":{"opened":[{"folder":"00000006-0000-4000-8000-000000000006","inSight":["00000006-0000-4000-8000-000000000006"]}]}}}},
+  {"name": "edge 2", "in": {"folder":"00000006-0000-4000-8000-000000000006","inSight":["00000005-0000-4000-8000-000000000005","00000002-0000-4000-8000-000000000002","00000002-0000-4000-8000-000000000002","00000005-0000-4000-8000-000000000005","00000002-0000-4000-8000-000000000002","00000007-0000-4000-8000-000000000007"],"self":{"opened":[{"folder":"00000001-0000-4000-8000-000000000001","inSight":[]},{"folder":"00000002-0000-4000-8000-000000000002","inSight":[]}],"rest":"00000003-0000-4000-8000-000000000003","row":"00000001-0000-4000-8000-000000000001"}}, "out": {"self":{"changed":{"opened":[{"folder":"00000006-0000-4000-8000-000000000006","inSight":["00000005-0000-4000-8000-000000000005","00000002-0000-4000-8000-000000000002","00000002-0000-4000-8000-000000000002","00000005-0000-4000-8000-000000000005","00000002-0000-4000-8000-000000000002","00000007-0000-4000-8000-000000000007"]}]}}}},
+  {"name": "edge 3", "in": {"folder":"00000004-0000-4000-8000-000000000004","inSight":["00000004-0000-4000-8000-000000000004","00000001-0000-4000-8000-000000000001"],"self":{}}, "out": {"self":{"changed":{"opened":[{"folder":"00000004-0000-4000-8000-000000000004","inSight":["00000004-0000-4000-8000-000000000004","00000001-0000-4000-8000-000000000001"]}]}}}},
+  {"name": "edge 4", "in": {"folder":"00000003-0000-4000-8000-000000000003","inSight":["00000004-0000-4000-8000-000000000004","00000002-0000-4000-8000-000000000002"],"self":{"opened":[{"folder":"00000002-0000-4000-8000-000000000002","inSight":[]},{"folder":"00000001-0000-4000-8000-000000000001","inSight":[]},{"folder":"00000003-0000-4000-8000-000000000003","inSight":[]}],"rest":"00000004-0000-4000-8000-000000000004","row":"00000002-0000-4000-8000-000000000002"}}, "out": {"self":{"changed":{"opened":[{"folder":"00000003-0000-4000-8000-000000000003","inSight":["00000004-0000-4000-8000-000000000004","00000002-0000-4000-8000-000000000002"]}]}}}}
+]},
+{"id": "SidebarSpring.dropped(in:)", "takes": [["self", "SidebarSpring"], ["folders", "[UUID]"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"folders":[],"self":{"opened":[],"rest":null,"row":null}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"folders":["00000001-0000-4000-8000-000000000001"],"self":{"opened":[{"folder":"00000002-0000-4000-8000-000000000002","inSight":[]},{"folder":"00000003-0000-4000-8000-000000000003","inSight":[]}],"rest":"00000004-0000-4000-8000-000000000004","row":"00000002-0000-4000-8000-000000000002"}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"folders":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002"],"self":{"opened":[{"folder":"00000003-0000-4000-8000-000000000003","inSight":[]},{"folder":"00000001-0000-4000-8000-000000000001","inSight":[]},{"folder":"00000002-0000-4000-8000-000000000002","inSight":[]}],"rest":"00000004-0000-4000-8000-000000000004","row":"00000003-0000-4000-8000-000000000003"}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 1", "in": {"folders":["00000006-0000-4000-8000-000000000006","00000004-0000-4000-8000-000000000004","00000006-0000-4000-8000-000000000006","00000006-0000-4000-8000-000000000006","00000007-0000-4000-8000-000000000007","00000006-0000-4000-8000-000000000006"],"self":{"opened":[{"folder":"00000005-0000-4000-8000-000000000005","inSight":["00000005-0000-4000-8000-000000000005"]},{"folder":"00000003-0000-4000-8000-000000000003","inSight":[]},{"folder":"00000002-0000-4000-8000-000000000002","inSight":["00000004-0000-4000-8000-000000000004"]},{"folder":"00000006-0000-4000-8000-000000000006","inSight":[]},{"folder":"00000001-0000-4000-8000-000000000001","inSight":["00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003"]},{"folder":"00000006-0000-4000-8000-000000000006","inSight":[]}],"rest":"00000002-0000-4000-8000-000000000002","row":"00000001-0000-4000-8000-000000000001"}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "SidebarSpring.ended()", "takes": [["self", "SidebarSpring"]], "gives": "[SidebarSpring.Opened]", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"opened":[],"rest":null,"row":null}}, "out": {"result":[],"self":{"changed":{}}}}
+]},
+{"id": "SidebarSpring.opens(_:fraction:sidebarItem:)", "takes": [["row", "SidebarSpring.Row"], ["fraction", "Double"], ["sidebarItem", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"fraction":0,"row":{"page":{"shown":false}},"sidebarItem":false}, "out": false},
+  {"name": "from the tests 2", "in": {"fraction":0.5,"row":{"page":{"shown":false}},"sidebarItem":true}, "out": false},
+  {"name": "from the tests 3", "in": {"fraction":0,"row":{"folder":{"open":false,"takes":true}},"sidebarItem":true}, "out": false},
+  {"name": "from the tests 4", "in": {"fraction":0.5,"row":{"folder":{"open":true,"takes":true}},"sidebarItem":true}, "out": false},
+  {"name": "from the tests 5", "in": {"fraction":0.5,"row":{"folder":{"open":false,"takes":true}},"sidebarItem":true}, "out": true},
+  {"name": "from the tests 6", "in": {"fraction":0.5,"row":{"folder":{"open":false,"takes":false}},"sidebarItem":true}, "out": false},
+  {"name": "from the tests 7", "in": {"fraction":0.5,"row":{"page":{"shown":true}},"sidebarItem":false}, "out": false},
+  {"name": "from the tests 8", "in": {"fraction":0.5,"row":{"page":{"shown":false}},"sidebarItem":false}, "out": true},
+  {"name": "from the tests 9", "in": {"fraction":0.24,"row":{"page":{"shown":false}},"sidebarItem":false}, "out": false},
+  {"name": "from the tests 10", "in": {"fraction":0.24,"row":{"folder":{"open":false,"takes":true}},"sidebarItem":true}, "out": false},
+  {"name": "from the tests 11", "in": {"fraction":0.5,"row":{"folder":{"open":false,"takes":false}},"sidebarItem":false}, "out": true}
+]},
+{"id": "SidebarSpring.opensIn(at:)", "takes": [["self", "SidebarSpring"], ["now", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"now":1,"self":{"opened":[],"rest":"00000001-0000-4000-8000-000000000001","row":"00000002-0000-4000-8000-000000000002"}}, "out": 0},
+  {"name": "from the tests 2", "in": {"now":1.1,"self":{"opened":[],"rest":"00000001-0000-4000-8000-000000000001","row":"00000002-0000-4000-8000-000000000002"}}, "out": 0}
+]},
+{"id": "SidebarSpring.over(_:)", "takes": [["self", "SidebarSpring"], ["row", "UUID?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"row":null,"self":{"opened":[],"rest":null,"row":null}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"row":"00000001-0000-4000-8000-000000000001","self":{"opened":[],"rest":null,"row":null}}, "out": {"result":true,"self":{"changed":{"rest":"<a new id>","row":"00000001-0000-4000-8000-000000000001"}}}},
+  {"name": "from the tests 3", "in": {"row":"00000001-0000-4000-8000-000000000001","self":{"opened":[],"rest":"00000002-0000-4000-8000-000000000002","row":"00000001-0000-4000-8000-000000000001"}}, "out": {"result":true,"self":{"changed":{"rest":"<a new id>","row":"00000001-0000-4000-8000-000000000001"}}}},
+  {"name": "from the tests 4", "in": {"row":"00000001-0000-4000-8000-000000000001","self":{"opened":[],"rest":"00000002-0000-4000-8000-000000000002","row":"00000003-0000-4000-8000-000000000003"}}, "out": {"result":true,"self":{"changed":{"rest":"<a new id>","row":"00000001-0000-4000-8000-000000000001"}}}},
+  {"name": "edge 1", "in": {"row":"00000007-0000-4000-8000-000000000007","self":{}}, "out": {"result":true,"self":{"changed":{"rest":"<a new id>","row":"00000007-0000-4000-8000-000000000007"}}}},
+  {"name": "edge 2", "in": {"row":"00000006-0000-4000-8000-000000000006","self":{"opened":[],"rest":"00000002-0000-4000-8000-000000000002","row":"00000003-0000-4000-8000-000000000003"}}, "out": {"result":true,"self":{"changed":{"rest":"<a new id>","row":"00000006-0000-4000-8000-000000000006"}}}}
+]},
+{"id": "SidebarSpring.rowToOpen(after:)", "takes": [["self", "SidebarSpring"], ["rest", "UUID"]], "gives": "UUID?", "cases": [
+  {"name": "from the tests 1", "in": {"rest":"00000001-0000-4000-8000-000000000001","self":{"opened":[],"rest":null,"row":null}}, "out": null}
+]}
+]}

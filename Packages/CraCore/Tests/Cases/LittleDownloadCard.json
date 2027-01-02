@@ -1,0 +1,40 @@
+{"format": 1, "source": "LittleDownloadCard.swift", "functions": [
+{"id": "LittleDownloadCard.badge", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 36}
+]},
+{"id": "LittleDownloadCard.corner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "LittleDownloadCard.frame(page:)", "takes": [["page", "CGRect"]], "gives": "CGRect?", "cases": [
+  {"name": "edge 1", "in": {"page":{"height":10.01,"width":5,"x":5,"y":5}}, "out": null},
+  {"name": "edge 2", "in": {"page":{"height":480,"width":480,"x":500,"y":55.99}}, "out": {"height":56,"width":288,"x":524,"y":79.99000000000001}},
+  {"name": "edge 3", "in": {"page":{"height":24,"width":1.25,"x":0.1,"y":224}}, "out": null},
+  {"name": "edge 4", "in": {"page":{"height":60,"width":10000.01,"x":-0.333333,"y":-0.262}}, "out": null},
+  {"name": "edge 5", "in": {"page":{"height":200,"width":1001,"x":18,"y":200}}, "out": {"height":56,"width":288,"x":42,"y":224}},
+  {"name": "edge 6", "in": {"page":{"height":212,"width":312,"x":1235.5,"y":1235.5}}, "out": {"height":56,"width":264,"x":1259.5,"y":1259.5}},
+  {"name": "from the tests 1", "in": {"page":{"height":90,"width":640,"x":0,"y":0}}, "out": null}
+]},
+{"id": "LittleDownloadCard.inset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "LittleDownloadCard.minimumWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 160}
+]},
+{"id": "LittleDownloadCard.report(_:running:)", "takes": [["self", "LittleDownloadCard"], ["id", "UInt32"], ["running", "Bool"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"id":59,"running":true,"self":{}}, "out": {"self":{"changed":{"shown":59}}}},
+  {"name": "edge 2", "in": {"id":3,"running":false,"self":{}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"id":5,"running":true,"self":{}}, "out": {"self":{"changed":{"shown":5}}}},
+  {"name": "edge 4", "in": {"id":2,"running":true,"self":{}}, "out": {"self":{"changed":{"shown":2}}}},
+  {"name": "edge 5", "in": {"id":12,"running":true,"self":{}}, "out": {"self":{"changed":{"shown":12}}}},
+  {"name": "edge 6", "in": {"id":32,"running":true,"self":{}}, "out": {"self":{"changed":{"shown":32}}}}
+]},
+{"id": "LittleDownloadCard.showsCancel(running:hovered:)", "takes": [["running", "Bool"], ["hovered", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"hovered":false,"running":false}, "out": false},
+  {"name": "edge 2", "in": {"hovered":false,"running":true}, "out": false},
+  {"name": "edge 3", "in": {"hovered":true,"running":false}, "out": false},
+  {"name": "edge 4", "in": {"hovered":true,"running":true}, "out": true}
+]},
+{"id": "LittleDownloadCard.size", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":56,"width":288}}
+]}
+]}

@@ -1,0 +1,62 @@
+{"format": 1, "source": "CommandBarClosing.swift", "functions": [
+{"id": "CommandBarClosing.barsWindowTakesKeys", "takes": [["self", "CommandBarClosing"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"byBar"}, "out": true},
+  {"name": "edge 2", "in": {"self":{"lostKeys":{"to":"barsWindow"}}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"lostKeys":{"to":"none"}}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"lostKeys":{"to":"otherWindow"}}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"lostKeys":{"to":"otherAppsPanel"}}}, "out": true}
+]},
+{"id": "CommandBarClosing.closesBar(lostKeysTo:)", "takes": [["holder", "CommandBarClosing.KeyHolder"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"holder":"none"}, "out": false},
+  {"name": "from the tests 2", "in": {"holder":"barsWindow"}, "out": true},
+  {"name": "from the tests 3", "in": {"holder":"otherWindow"}, "out": true},
+  {"name": "from the tests 4", "in": {"holder":"otherAppsPanel"}, "out": false}
+]},
+{"id": "CommandBarClosing.closesBar(shownBefore:now:)", "takes": [["before", "CommandBarClosing.Shown"], ["now", "CommandBarClosing.Shown"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":null},"now":{"space":"00000001-0000-4000-8000-000000000001","tab":null}}, "out": false},
+  {"name": "from the tests 2", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"now":{"space":"00000001-0000-4000-8000-000000000001","tab":null}}, "out": true},
+  {"name": "from the tests 3", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"now":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"}}, "out": false},
+  {"name": "from the tests 4", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"now":{"space":"00000003-0000-4000-8000-000000000003","tab":null}}, "out": false},
+  {"name": "from the tests 5", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"now":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000003-0000-4000-8000-000000000003"}}, "out": true},
+  {"name": "from the tests 6", "in": {"before":{"space":"00000001-0000-4000-8000-000000000001","tab":"00000002-0000-4000-8000-000000000002"},"now":{"space":"00000003-0000-4000-8000-000000000003","tab":"00000002-0000-4000-8000-000000000002"}}, "out": false}
+]},
+{"id": "CommandBarClosing.keysGraceAfterOpening", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.6}
+]},
+{"id": "CommandBarClosing.keysOnCraBack(barInPage:)", "takes": [["barInPage", "Bool"]], "gives": "CommandBarClosing.ComingBack", "cases": [
+  {"name": "from the tests 1", "in": {"barInPage":true}, "out": "pageField"},
+  {"name": "from the tests 2", "in": {"barInPage":false}, "out": "panel"}
+]},
+{"id": "CommandBarClosing.keysOnCraBack(barInPage:barsWindowShowsOrHasKeys:otherWindowShows:)", "takes": [["barInPage", "Bool"], ["barsWindowShowsOrHasKeys", "Bool"], ["otherWindowShows", "Bool"]], "gives": "CommandBarClosing.ComingBack", "cases": [
+  {"name": "from the tests 1", "in": {"barInPage":false,"barsWindowShowsOrHasKeys":true,"otherWindowShows":true}, "out": "panel"},
+  {"name": "from the tests 2", "in": {"barInPage":true,"barsWindowShowsOrHasKeys":false,"otherWindowShows":true}, "out": "pageField"},
+  {"name": "from the tests 3", "in": {"barInPage":false,"barsWindowShowsOrHasKeys":false,"otherWindowShows":true}, "out": "waits"},
+  {"name": "from the tests 4", "in": {"barInPage":false,"barsWindowShowsOrHasKeys":true,"otherWindowShows":false}, "out": "panel"},
+  {"name": "from the tests 5", "in": {"barInPage":false,"barsWindowShowsOrHasKeys":false,"otherWindowShows":false}, "out": "panel"},
+  {"name": "edge 1", "in": {"barInPage":true,"barsWindowShowsOrHasKeys":false,"otherWindowShows":false}, "out": "pageField"},
+  {"name": "edge 2", "in": {"barInPage":true,"barsWindowShowsOrHasKeys":true,"otherWindowShows":false}, "out": "pageField"},
+  {"name": "edge 3", "in": {"barInPage":true,"barsWindowShowsOrHasKeys":true,"otherWindowShows":true}, "out": "pageField"}
+]},
+{"id": "CommandBarClosing.otherAppsPanelHasKeys(craActive:keyWindowHasKeys:)", "takes": [["craActive", "Bool"], ["keyWindowHasKeys", "Bool?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"craActive":true,"keyWindowHasKeys":null}, "out": false},
+  {"name": "from the tests 2", "in": {"craActive":true,"keyWindowHasKeys":true}, "out": false},
+  {"name": "from the tests 3", "in": {"craActive":true,"keyWindowHasKeys":false}, "out": true},
+  {"name": "from the tests 4", "in": {"craActive":false,"keyWindowHasKeys":false}, "out": false},
+  {"name": "edge 1", "in": {"craActive":false,"keyWindowHasKeys":null}, "out": false},
+  {"name": "edge 2", "in": {"craActive":false,"keyWindowHasKeys":true}, "out": false}
+]},
+{"id": "CommandBarClosing.takesKeysBack(secondsOpen:byClick:)", "takes": [["secondsOpen", "Double"], ["byClick", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"byClick":true,"secondsOpen":0.2}, "out": false},
+  {"name": "from the tests 2", "in": {"byClick":false,"secondsOpen":0.2}, "out": true},
+  {"name": "edge 1", "in": {"byClick":true,"secondsOpen":255}, "out": false},
+  {"name": "from the tests 3", "in": {"byClick":false,"secondsOpen":0.7}, "out": false}
+]},
+{"id": "CommandBarClosing.takesKeysBack(secondsOpen:byClick:craActive:otherAppsPanel:)", "takes": [["secondsOpen", "Double"], ["byClick", "Bool"], ["craActive", "Bool"], ["otherAppsPanel", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"byClick":false,"craActive":true,"otherAppsPanel":true,"secondsOpen":0.2}, "out": false},
+  {"name": "from the tests 2", "in": {"byClick":true,"craActive":true,"otherAppsPanel":false,"secondsOpen":0.2}, "out": false},
+  {"name": "from the tests 3", "in": {"byClick":false,"craActive":true,"otherAppsPanel":false,"secondsOpen":0.2}, "out": true},
+  {"name": "edge 1", "in": {"byClick":false,"craActive":true,"otherAppsPanel":false,"secondsOpen":399}, "out": false},
+  {"name": "from the tests 4", "in": {"byClick":false,"craActive":true,"otherAppsPanel":false,"secondsOpen":0.7}, "out": false},
+  {"name": "from the tests 5", "in": {"byClick":false,"craActive":false,"otherAppsPanel":false,"secondsOpen":0.2}, "out": false}
+]}
+]}

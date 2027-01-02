@@ -1,0 +1,12 @@
+{"format": 1, "source": "FirstClick.swift", "functions": [
+{"id": "FirstClick.takes(appActive:focusInWindow:closedPopup:)", "takes": [["appActive", "Bool"], ["focusInWindow", "Bool"], ["closedPopup", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"appActive":true,"closedPopup":true,"focusInWindow":true}, "out": false},
+  {"name": "from the tests 2", "in": {"appActive":true,"closedPopup":false,"focusInWindow":true}, "out": true},
+  {"name": "from the tests 3", "in": {"appActive":false,"closedPopup":false,"focusInWindow":true}, "out": false},
+  {"name": "from the tests 4", "in": {"appActive":true,"closedPopup":false,"focusInWindow":false}, "out": false},
+  {"name": "edge 1", "in": {"appActive":false,"closedPopup":false,"focusInWindow":false}, "out": false},
+  {"name": "edge 2", "in": {"appActive":false,"closedPopup":true,"focusInWindow":false}, "out": false},
+  {"name": "edge 3", "in": {"appActive":false,"closedPopup":true,"focusInWindow":true}, "out": false},
+  {"name": "edge 4", "in": {"appActive":true,"closedPopup":true,"focusInWindow":false}, "out": false}
+]}
+]}

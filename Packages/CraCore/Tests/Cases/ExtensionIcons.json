@@ -1,0 +1,29 @@
+{"format": 1, "source": "ExtensionIcons.swift", "functions": [
+{"id": "ExtensionIcons.files(_:points:scales:)", "takes": [["icons", "[String: String]"], ["points", "Int"], ["scales", "[Int]"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"icons":{"-1":"128","00":"48.png","mailto:a@example.com":"what is this?a"},"points":0,"scales":[]}, "out": []},
+  {"name": "edge 2", "in": {"icons":{"16":"*.example.com"},"points":8,"scales":[999,16]}, "out": ["*.example.com"]},
+  {"name": "edge 3", "in": {"icons":{"":"../../etcb","example.com":" "},"points":3,"scales":[12]}, "out": []},
+  {"name": "edge 4", "in": {"icons":{},"points":0,"scales":[32,0,2]}, "out": []},
+  {"name": "edge 5", "in": {"icons":{"32":"38-0","48":"da"},"points":200,"scales":[32,0]}, "out": ["38-0","da"]},
+  {"name": "edge 6", "in": {"icons":{"007":"about:blank"},"points":64,"scales":[10,2,1,0]}, "out": ["about:blank"]},
+  {"name": "edge 7", "in": {"icons":{"007":"what is this?","a,b;c":" 48 "},"points":16,"scales":[16]}, "out": ["what is this?"]},
+  {"name": "from the tests 1", "in": {"icons":{"128":"d"},"points":16,"scales":[1,2]}, "out": ["d"]},
+  {"name": "from the tests 2", "in": {"icons":{"19":"s","38":"l"},"points":16,"scales":[1,2]}, "out": ["s","l"]}
+]},
+{"id": "ExtensionIcons.logo(manifest:action:)", "takes": [["manifest", "[String: String]?"], ["action", "[String: String]?"]], "gives": "[String: String]", "cases": [
+  {"name": "edge 1", "in": {"action":{"48":"16.png"},"manifest":{}}, "out": {"48":"16.png"}},
+  {"name": "edge 2", "in": {"action":null,"manifest":null}, "out": {}},
+  {"name": "edge 3", "in": {"action":{" ":"icons/disabled-32.png","128":"GITHUB.COM/A/B","48":"large"},"manifest":{"38":"128","b":"key=value48.png","large":"128"}}, "out": {"38":"128","b":"key=value48.png","large":"128"}},
+  {"name": "edge 4", "in": {"action":{},"manifest":null}, "out": {}},
+  {"name": "edge 5", "in": {"action":{"0":"32"},"manifest":{"32":"rue","button@2x.png":"exaple.com"}}, "out": {"32":"rue","button@2x.png":"exaple.com"}},
+  {"name": "edge 6", "in": {"action":{"File:///users/me/a.pdf":"true"},"manifest":{"#FF":"#FFF"}}, "out": {}},
+  {"name": "edge 7", "in": {"action":{"16":"4838","38":"16128","icons/48.pngicons/48.png":"19"},"manifest":null}, "out": {"16":"4838","38":"16128","icons/48.pngicons/48.png":"19"}},
+  {"name": "edge 8", "in": {"action":{"File:///users/me/a.pdf":"true"},"manifest":{" 16 ":"007128","1":"b","128":"https://example.com/"}}, "out": {" 16 ":"007128","1":"b","128":"https://example.com/"}},
+  {"name": "edge 9", "in": {"action":{"1":"16   spaced  out "},"manifest":{}}, "out": {"1":"16   spaced  out "}},
+  {"name": "from the tests 1", "in": {"action":{},"manifest":{}}, "out": {}},
+  {"name": "from the tests 2", "in": {"action":{"19":"button.png","38":"button@2x.png"},"manifest":{"large":"x.png"}}, "out": {"19":"button.png","38":"button@2x.png"}}
+]},
+{"id": "ExtensionIcons.settingsPoints", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 32}
+]}
+]}

@@ -24,4 +24,15 @@ struct SpellCheckTests {
         #expect(SpellCheck.isOn(preferencesFile: Data("{".utf8)))
         #expect(SpellCheck.json(on: false) == "false" && SpellCheck.json(on: true) == "true")
     }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3253"))
+    func aContainerTakesItsProfilesChoice() {
+        #expect(SpellCheck.containerChange(containerJSON: "true", profileIsOn: false) == "false")
+        #expect(SpellCheck.containerChange(containerJSON: nil, profileIsOn: false) == "false")
+        #expect(SpellCheck.containerChange(containerJSON: "false", profileIsOn: true) == "true")
+        // Nothing is written when it already has it, never set included.
+        #expect(SpellCheck.containerChange(containerJSON: "false", profileIsOn: false) == nil)
+        #expect(SpellCheck.containerChange(containerJSON: "true", profileIsOn: true) == nil)
+        #expect(SpellCheck.containerChange(containerJSON: nil, profileIsOn: true) == nil)
+    }
 }

@@ -1,0 +1,11 @@
+# Settings ▸ Profiles ▸ "Include search engine suggestions" off: nothing typed goes to a search engine, so the command
+# bar has no (i) that says it does (command-bar-notice has it on).
+budget rss=600 stalls50=10
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "searchSuggestions": false}
+cra://open?url=${PAGE}?n=quiet
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://action/newTab
+wait 1
+cra://debug?commandBarNotice=state
+wait 1
+expect-log command bar notice state: pressed true, badge false, banner false, rows [0-5], bar open, dismissed false

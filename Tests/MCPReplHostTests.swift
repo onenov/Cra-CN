@@ -626,7 +626,7 @@ struct MCPReplHostTests {
         )
         precondition(res.outcome.reason == .completed)
         let val = res.outcome.value as? [String: Any]
-        precondition((val?["count"] as? NSNumber)?.intValue == 36) // 38 allowed - 2 disabled
+        precondition((val?["count"] as? NSNumber)?.intValue == 38) // 40 allowed - 2 disabled
         precondition(val?["catalogOmitsSchema"] as? Bool == true)
         precondition(val?["hasTabsList"] as? Bool == true)
         precondition(val?["hasFolderCreate"] as? Bool == true)

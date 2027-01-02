@@ -469,6 +469,12 @@ final class RiseHomeView: HomeDesignView {
             + "key=\(scopeKey.isHidden ? 0 : 1) badge=\(infoBadge.isHidden ? 0 : 1) placeholder=\(search?.text.placeholderOverride?.string ?? "-")"
     }
 
+    /// cra://debug?homePageMic=1|0: the pointer on the dictation button, or gone.
+    func debugMic(hovered: Bool) -> String {
+        hovered ? mic.mouseEntered(with: NSEvent()) : mic.mouseExited(with: NSEvent())
+        return mic.frame.isEmpty ? "no button" : hovered ? "hovered" : "left"
+    }
+
     /// cra://debug?homePageScroll=<points>: the list scrolled as the trackpad does; the first row in view after.
     func debugScroll(_ points: Int32) -> String {
         guard let list = listView else { return "no list" }

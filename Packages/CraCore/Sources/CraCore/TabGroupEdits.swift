@@ -23,6 +23,15 @@ public enum TabGroupEdits {
                     english: L10n.tr("Share \(containerName(cards: cards))…"))
     }
 
+    /// What the Share row's link holds, for its question.
+    public static func shareKind(cards: Bool) -> ShareLinkKind { cards ? .group : .folder }
+
+    /// The toast once the Share row's link is copied: Arc's Copied Folder URL, and on cards Copied Group URL.
+    public static func copiedToast(cards: Bool) -> String {
+        let old = L10n.tr("Copied \(containerName(cards: cards)) URL")
+        return cards ? L10n.tr("Copied Group URL", otherwise: old) : L10n.tr("Copied Folder URL", otherwise: old)
+    }
+
     /// A space's Export row, by the same words.
     public static func exportRow(cards: Bool, space: String) -> String {
         let old = L10n.tr("Export “\(space)” into \(containerName(cards: cards))")
@@ -354,11 +363,12 @@ public enum TabGroupEdits {
 
     /// A row of a group's menu on cards (`menu`). `color` is Dia's row of 8 swatches (`GroupColor`).
     public enum MenuRow: Equatable, Sendable {
-        case color, rename, changeIcon, pin, newTabInGroup, newGroup, separateTabs, duplicate, copyAllLinks, shareGroup, moveTo, remove
+        case color, rename, changeIcon, pin, newTabInGroup, newGroup, separateTabs, duplicate, intoSpace, copyAllLinks, shareGroup, moveTo, remove
     }
 
     /// A group's menu on cards, in sections a separator apart: Dia 1.58's group menu, read from screenshots (30 Nov 2026),
-    /// with Cra's own Share Group… and Move to ▸ after Copy All Links. It opens with the color swatches, and Pin is Unpin
+    /// with Arc's Turn “…” into Space after Duplicate (`FolderIntoSpace`, #3239), and Cra's own Share Group… and Move to ▸
+    /// after Copy All Links. It opens with the color swatches, and Pin is Unpin
     /// on a pinned group. Dia's Chat With is cloud AI, and Move to Window, Move to Profile and Move to Bookmark Bar have
     /// nothing to go to in Cra, so they are left out. Arc's Icon Color ▸ goes, as Dia's group takes a color instead. A
     /// ⌘-click group's menu is a folder's. A Tidy Tabs group has no name field, no icon of its own and moves to no other
@@ -368,10 +378,10 @@ public enum TabGroupEdits {
     public static func menu(_ group: TabGroupCards.Group) -> [[MenuRow]] {
         switch group {
         case .folder, .linkGroup:
-            return [[.color, .rename, .changeIcon], [.pin], [.newTabInGroup, .newGroup], [.separateTabs, .duplicate],
+            return [[.color, .rename, .changeIcon], [.pin], [.newTabInGroup, .newGroup], [.separateTabs, .duplicate, .intoSpace],
                     [.copyAllLinks, .shareGroup, .moveTo], [.remove]]
         case .tidyTabs:
-            return [[.color, .pin], [.newTabInGroup], [.separateTabs, .duplicate], [.copyAllLinks, .shareGroup], [.remove]]
+            return [[.color, .pin], [.newTabInGroup], [.separateTabs, .duplicate, .intoSpace], [.copyAllLinks, .shareGroup], [.remove]]
         case .liveFolder:
             return [[.color]]
         }

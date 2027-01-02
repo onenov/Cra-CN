@@ -27,6 +27,17 @@ import Testing
         #expect(!exceptions.allows("other.example", certificate: first))
     }
 
+    /// From #3143: the host shows another certificate, on another connection, before the warning is up.
+    @Test func goingOnTrustsTheFailedConnectionsCertificateNotTheLastSeen() {
+        var exceptions = MobileCertificateExceptions()
+        exceptions.note(certificate: first, host: "router.example")
+        exceptions.note(certificate: second, host: "router.example")
+        exceptions.allow("router.example", certificate: exceptions.warnedAbout("Router.example", failed: first))
+        #expect(exceptions.allows("router.example", certificate: first))
+        #expect(!exceptions.allows("router.example", certificate: second), "no warning was about this one")
+        #expect(exceptions.warnedAbout("router.example", failed: nil) == second, "a failure without one: the last seen, as before")
+    }
+
     @Test func aCertificateThatCannotBeReadIsNotTheOneAllowed() {
         var exceptions = MobileCertificateExceptions()
         exceptions.allow("router.example", certificate: first)
@@ -105,6 +116,7 @@ import Testing
         #expect(!isLeft("cra-safari-" + UUID().uuidString), "an older Cra's name says no process: it may be in use")
         #expect(isLeft("cra-safari-" + UUID().uuidString, age: 7200))
         #expect(!isLeft("something-else", age: 7200))
+        #expect(!isLeft("cra-safari-123-personal", age: 7200))
     }
 }
 
@@ -136,6 +148,34 @@ import Testing
 }
 
 @Suite struct UploadPlacesTests {
+    @Test func anOpenFileIsJudgedByWhereItIsNow() throws {
+        let fm = FileManager.default
+        let home = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let keys = home.appendingPathComponent(".ssh"), file = home.appendingPathComponent("notes.txt")
+        try fm.createDirectory(at: keys, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: home) }
+        try Data([1]).write(to: file)
+        let opened = open(file.path, O_RDONLY)
+        defer { close(opened) }
+        #expect(MCPUploadPlaces.allows(opened: opened, home: home.path, dataFolders: [], exports: []))
+        try fm.moveItem(at: file, to: keys.appendingPathComponent("notes.txt"))
+        #expect(!MCPUploadPlaces.allows(opened: opened, home: home.path, dataFolders: [], exports: []))
+        #expect(!MCPUploadPlaces.allows(opened: -1, home: home.path, dataFolders: [], exports: []))
+    }
+
+    @Test func aLinkedExportDirectoryCannotExposeOtherProfileFiles() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let profile = root.appendingPathComponent("Chromium")
+        let exports = root.appendingPathComponent("mcp-exports")
+        try fm.createDirectory(at: profile, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: root) }
+        try Data([1]).write(to: profile.appendingPathComponent("Cookies"))
+        try fm.createSymbolicLink(at: exports, withDestinationURL: profile)
+        #expect(!MCPUploadPlaces.allows(exports.appendingPathComponent("Cookies").path, home: root.path,
+                                        dataFolders: [root.path], exports: [exports.path]))
+    }
+
     private func allows(_ path: String) -> Bool {
         MCPUploadPlaces.allows(path, home: "/Users/me", dataFolders: ["/Users/me/Library/Application Support/Cra", "/private/tmp/own"],
                                exports: ["/private/tmp/own/mcp-exports"])
@@ -148,6 +188,24 @@ import Testing
     func keysAndCrasOwnFilesNeverGoToAPage(path: String) {
         #expect(!allows(path))
     }
+
+    @Test(arguments: [".config/gh/hosts.yml", ".config/gcloud/credentials.db", ".azure/msal_token_cache.json", ".kube/config",
+                      ".docker/config.json", ".netrc", ".git-credentials", ".npmrc", ".pypirc", ".cargo/credentials.toml", ".pgpass",
+                      ".codex/auth.json", ".claude/.credentials.json", ".password-store/bank.gpg", "Library/Cookies/Cookies.binarycookies",
+                      "Library/Application Support/Google/Chrome/Default/Login Data", "Library/Application Support/Firefox/Profiles/a/logins.json",
+                      "Library/Application Support/Arc/User Data/Default/Cookies", "Library/Safari/History.db",
+                      "Library/Application Support/net.imput.helium/Default/Cookies", "Library/Application Support/Yab/Chromium/space-1/Cookies",
+                      "Library/Application Support/Fast/Chromium/space-1/Cookies", "Library/Application Support/Aside/Default/Cookies",
+                      "Library/Containers/com.apple.Safari/Data/Library/Cookies/Cookies.binarycookies"])
+    func otherProgramsSignInsNeverGoToAPage(path: String) {
+        #expect(!allows("/Users/me/" + path))
+        #expect(allows("/Users/me/project/" + path), "only the home folder's own: a project's file of that name is the user's to pass on")
+    }
+
+    @Test(arguments: [".config/nvim/init.lua", ".netrc.example", ".claude/skills/notes.md", ".codex/config.toml", ".cargo/bin/tool",
+                      "Library/Application Support/Google/DriveFS/a.txt", "Library/Mobile Documents/com~apple~CloudDocs/cv.pdf",
+                      "Downloads/Google/Chrome/a.png"])
+    func filesBesideThemDo(path: String) { #expect(allows("/Users/me/" + path)) }
 
     @Test(arguments: ["/Users/me/Documents/report.pdf", "/Users/me/.sshnotes.txt", "/Users/me/project/.env.example", "/private/tmp/ownership.txt",
                       "/private/tmp/own/mcp-exports/page.pdf"])

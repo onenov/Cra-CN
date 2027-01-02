@@ -1,0 +1,8 @@
+{"format": 1, "source": "DialogHost.swift", "functions": [
+{"id": "DialogHost.hangsOnParent(isPanel:hasParent:)", "takes": [["isPanel", "Bool"], ["hasParent", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"hasParent":false,"isPanel":false}, "out": false},
+  {"name": "edge 2", "in": {"hasParent":false,"isPanel":true}, "out": false},
+  {"name": "edge 3", "in": {"hasParent":true,"isPanel":false}, "out": false},
+  {"name": "edge 4", "in": {"hasParent":true,"isPanel":true}, "out": true}
+]}
+]}

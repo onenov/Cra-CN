@@ -1,0 +1,61 @@
+ArcTooltipAnchorView bounds 200 ms curve 0.20,0.85,0.25,1.00
+ArcTooltipAnchorView bounds 200 ms curve 0.25,0.10,0.25,1.00
+ArcTooltipAnchorView position 200 ms curve 0.25,0.10,0.25,1.00
+ArcTooltipAnchorView transition fade 200 ms curve 0.20,0.85,0.25,1.00
+ArcTooltipAnchorView transition fade 200 ms curve 0.25,0.10,0.25,1.00
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+CALayer bounds 200 ms curve 0.25,0.10,0.25,1.00
+CardShadowView bounds 200 ms curve 0.20,0.85,0.25,1.00
+CardShadowView bounds 200 ms curve 0.25,0.10,0.25,1.00
+CardShadowView position 200 ms curve 0.25,0.10,0.25,1.00
+CraPageContainerView bounds 200 ms curve 0.20,0.85,0.25,1.00
+CraPageContainerView bounds 200 ms curve 0.25,0.10,0.25,1.00
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+FindBarPanel frame 200 ms curve 0.20,0.85,0.25,1.00
+FocusRingView bounds 200 ms curve 0.20,0.85,0.25,1.00
+FocusRingView bounds 200 ms curve 0.25,0.10,0.25,1.00
+InfoBarStrip bounds 200 ms curve 0.20,0.85,0.25,1.00
+InfoBarStrip bounds 200 ms curve 0.25,0.10,0.25,1.00
+InfoBarStrip position 200 ms curve 0.25,0.10,0.25,1.00
+NSImageView transition fade 200 ms curve 0.20,0.85,0.25,1.00
+NSImageView transition fade 200 ms curve 0.25,0.10,0.25,1.00
+NSView bounds 200 ms curve 0.20,0.85,0.25,1.00
+NSView bounds 200 ms curve 0.25,0.10,0.25,1.00
+NSView opacity 120 ms curve 0.25,0.10,0.25,1.00
+NSView position 200 ms curve 0.25,0.10,0.25,1.00
+NSView position.y 400 ms keyframes 25 linear
+NSView transition fade 200 ms curve 0.20,0.85,0.25,1.00
+NSView transition fade 200 ms curve 0.25,0.10,0.25,1.00
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+PagePlace bounds 200 ms curve 0.20,0.85,0.25,1.00
+PagePlace bounds 200 ms curve 0.25,0.10,0.25,1.00
+PaneCardView bounds 200 ms curve 0.20,0.85,0.25,1.00
+PaneCardView bounds 200 ms curve 0.25,0.10,0.25,1.00
+PaneCardView position 200 ms curve 0.25,0.10,0.25,1.00
+PaneToolbarView bounds 200 ms curve 0.20,0.85,0.25,1.00
+PaneToolbarView bounds 200 ms curve 0.25,0.10,0.25,1.00
+PaneToolbarView position 200 ms curve 0.25,0.10,0.25,1.00
+ShellView.startPaneSlide frames 200 ms
+SidebarLabel transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill opacity 1.00→0.00 60 ms curve 0.42,0.00,1.00,1.00
+SidebarURLPill transform.translation.x 60 ms curve 0.00,0.00,0.58,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+SplitRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+StatusBubbleView bounds 200 ms curve 0.20,0.85,0.25,1.00
+StatusBubbleView bounds 200 ms curve 0.25,0.10,0.25,1.00
+StatusBubbleView position 200 ms curve 0.25,0.10,0.25,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+ToolbarGlyphButton position 200 ms curve 0.25,0.10,0.25,1.00
+ToolbarGlyphButton transition fade 200 ms curve 0.20,0.85,0.25,1.00
+ToolbarGlyphButton transition fade 200 ms curve 0.25,0.10,0.25,1.00
+ToolbarURLButton bounds 200 ms curve 0.20,0.85,0.25,1.00
+ToolbarURLButton bounds 200 ms curve 0.25,0.10,0.25,1.00
+ToolbarURLButton position 200 ms curve 0.25,0.10,0.25,1.00
+WindowContentGrabber bounds 200 ms curve 0.20,0.85,0.25,1.00
+WindowContentGrabber bounds 200 ms curve 0.25,0.10,0.25,1.00

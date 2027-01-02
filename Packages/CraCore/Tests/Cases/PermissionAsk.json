@@ -1,0 +1,84 @@
+{"format": 1, "source": "PermissionAsk.swift", "functions": [
+{"id": "AudioServiceWake.line(beforeSleep:now:)", "takes": [["beforeSleep", "Int32?"], ["now", "Int32?"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"beforeSleep":null,"now":null}, "out": "audio service: not running"},
+  {"name": "from the tests 2", "in": {"beforeSleep":30028,"now":null}, "out": "audio service: ended while the Mac slept (pid 30028); Chromium starts it on the next sound"},
+  {"name": "from the tests 3", "in": {"beforeSleep":30028,"now":30028}, "out": "audio service: alive across the sleep (pid 30028)"},
+  {"name": "from the tests 4", "in": {"beforeSleep":null,"now":41200}, "out": "audio service: started while the Mac slept (pid 41200)"},
+  {"name": "from the tests 5", "in": {"beforeSleep":30028,"now":41200}, "out": "audio service: restarted while the Mac slept (pid 30028 → 41200)"},
+  {"name": "edge 1", "in": {"beforeSleep":0,"now":30027}, "out": "audio service: restarted while the Mac slept (pid 0 → 30027)"}
+]},
+{"id": "AudioServiceWake.sleepLine(pid:)", "takes": [["pid", "Int32?"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"pid":null}, "out": "the Mac sleeps; audio service: not running"},
+  {"name": "from the tests 2", "in": {"pid":30028}, "out": "the Mac sleeps; audio service: pid 30028"},
+  {"name": "edge 1", "in": {"pid":41201}, "out": "the Mac sleeps; audio service: pid 41201"},
+  {"name": "edge 2", "in": {"pid":100}, "out": "the Mac sleeps; audio service: pid 100"},
+  {"name": "edge 3", "in": {"pid":6}, "out": "the Mac sleeps; audio service: pid 6"},
+  {"name": "edge 4", "in": {"pid":71228}, "out": "the Mac sleeps; audio service: pid 71228"}
+]},
+{"id": "PermissionAsk.asideLine(origin:kinds:)", "takes": [["origin", "String"], ["kinds", "UInt"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"kinds":128,"origin":"https://router.example"}, "out": "permission: router.example wants permission bits 0x80 → waits for its tab again"},
+  {"name": "edge 1", "in": {"kinds":3,"origin":"https://user:pw@example.com:8443/a%20b"}, "out": "permission: user wants camera and microphone → waits for its tab again"},
+  {"name": "edge 2", "in": {"kinds":5,"origin":"permissi"}, "out": "permission: permissi wants camera and location → waits for its tab again"},
+  {"name": "edge 3", "in": {"kinds":14,"origin":")"}, "out": "permission: ) wants microphone and location and notifications → waits for its tab again"},
+  {"name": "edge 4", "in": {"kinds":255,"origin":"://"}, "out": "permission: :// wants camera and microphone and location and notifications and permission bits 0xf0 → waits for its tab again"},
+  {"name": "edge 5", "in": {"kinds":0,"origin":"notifications"}, "out": "permission: notifications wants a permission → waits for its tab again"},
+  {"name": "edge 6", "in": {"kinds":200,"origin":"file:///Users/me/a.pdf"}, "out": "permission: file:///Users/me/a.pdf wants notifications and permission bits 0xc0 → waits for its tab again"},
+  {"name": "word location", "in": {"kinds":14,"origin":"location"}, "out": "permission: location wants microphone and location and notifications → waits for its tab again"},
+  {"name": "word microphone", "in": {"kinds":14,"origin":"microphone"}, "out": "permission: microphone wants microphone and location and notifications → waits for its tab again"}
+]},
+{"id": "PermissionAsk.kindNames(_:)", "takes": [["kinds", "UInt"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"kinds":0}, "out": "a permission"},
+  {"name": "from the tests 2", "in": {"kinds":36}, "out": "location and permission bits 0x20"},
+  {"name": "from the tests 3", "in": {"kinds":1}, "out": "camera"},
+  {"name": "from the tests 4", "in": {"kinds":2}, "out": "microphone"},
+  {"name": "from the tests 5", "in": {"kinds":8}, "out": "notifications"},
+  {"name": "from the tests 6", "in": {"kinds":3}, "out": "camera and microphone"},
+  {"name": "from the tests 7", "in": {"kinds":128}, "out": "permission bits 0x80"}
+]},
+{"id": "PermissionAsk.outcomeLine(origin:kinds:outcome:)", "takes": [["origin", "String"], ["kinds", "UInt"], ["outcome", "PermissionAsk.Outcome"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"kinds":0,"origin":"file:///tmp/a.html","outcome":"allowed"}, "out": "permission: file:///tmp/a.html a permission: allowed"},
+  {"name": "from the tests 2", "in": {"kinds":1,"origin":"https://meet.google.com/","outcome":"blocked"}, "out": "permission: meet.google.com camera: blocked"},
+  {"name": "from the tests 3", "in": {"kinds":2,"origin":"https://meet.google.com/","outcome":"allowed"}, "out": "permission: meet.google.com microphone: allowed"},
+  {"name": "from the tests 4", "in": {"kinds":2,"origin":"https://meet.google.com/","outcome":"tabGone"}, "out": "permission: meet.google.com microphone: dropped, its tab closed"},
+  {"name": "from the tests 5", "in": {"kinds":2,"origin":"https://meet.google.com/","outcome":"withdrawn"}, "out": "permission: meet.google.com microphone: withdrawn by the page"},
+  {"name": "edge 1", "in": {"kinds":500,"origin":"A","outcome":"blocked"}, "out": "permission: A location and permission bits 0x1f0: blocked"},
+  {"name": "edge 2", "in": {"kinds":1,"origin":"https://user:pw@example.com:8443/a%20b","outcome":"allowed"}, "out": "permission: user camera: allowed"},
+  {"name": "edge 3", "in": {"kinds":20600,"origin":"0","outcome":"tabGone"}, "out": "permission: 0 notifications and permission bits 0x5070: dropped, its tab closed"},
+  {"name": "word location", "in": {"kinds":500,"origin":"location","outcome":"blocked"}, "out": "permission: location location and permission bits 0x1f0: blocked"}
+]},
+{"id": "PermissionAsk.requestLine(origin:kinds:tab:shown:waits:camera:microphone:)", "takes": [["origin", "String"], ["kinds", "UInt"], ["tab", "String?"], ["shown", "Bool"], ["waits", "Bool"], ["camera", "PermissionAsk.DeviceAccess?"], ["microphone", "PermissionAsk.DeviceAccess?"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"camera":null,"kinds":36,"microphone":null,"origin":"https://maps.example","shown":false,"tab":null,"waits":false}, "out": "permission: maps.example wants location and permission bits 0x20 (no tab) → asks"},
+  {"name": "from the tests 2", "in": {"camera":"allowed","kinds":8,"microphone":"allowed","origin":"http://127.0.0.1:8080","shown":true,"tab":"1a2b3c4d","waits":true}, "out": "permission: 127.0.0.1 wants notifications (tab 1a2b3c4d, in front) → waits for the sheet before it"},
+  {"name": "from the tests 3", "in": {"camera":"denied","kinds":3,"microphone":"allowed","origin":"https://meet.google.com","shown":true,"tab":"1a2b3c4d","waits":false}, "out": "permission: meet.google.com wants camera and microphone (tab 1a2b3c4d, in front; macOS camera: denied, microphone: allowed) → asks"},
+  {"name": "from the tests 4", "in": {"camera":"allowed","kinds":2,"microphone":"notAsked","origin":"https://meet.google.com/","shown":false,"tab":"1a2b3c4d","waits":true}, "out": "permission: meet.google.com wants microphone (tab 1a2b3c4d, behind; macOS microphone: not asked yet) → waits for its tab"},
+  {"name": "edge 1", "in": {"camera":"notAsked","kinds":1,"microphone":null,"origin":"1a2b3c4d","shown":true,"tab":null,"waits":false}, "out": "permission: 1a2b3c4d wants camera (no tab; macOS camera: not asked yet) → asks"},
+  {"name": "edge 2", "in": {"camera":null,"kinds":0,"microphone":"allowed","origin":"192.1","shown":false,"tab":"1a2b3c4d","waits":false}, "out": "permission: 192.1 wants a permission (tab 1a2b3c4d, behind) → asks"},
+  {"name": "edge 3", "in": {"camera":"restricted","kinds":0,"microphone":"allowed","origin":"1a2b3c4d.https://user:pw@example.com:8443/a%20b","shown":true,"tab":"1a2b3c4d.https://user:pw@example.com:8443/a%20b","waits":false}, "out": "permission: user wants a permission (tab 1a2b3c4d.https://user:pw@example.com:8443/a%20b, in front) → asks"},
+  {"name": "edge 4", "in": {"camera":"denied","kinds":1,"microphone":"allowed","origin":"file:///Users/me/a.pdf","shown":false,"tab":"permission: 127.0.0.1 wants notifications (tab 1a2b3c4d, in front) → waits for the sheet before it","waits":true}, "out": "permission: file:///Users/me/a.pdf wants camera (tab permission: 127.0.0.1 wants notifications (tab 1a2b3c4d, in front) → waits for the sheet before it, behind; macOS camera: denied) → waits for its tab"},
+  {"name": "edge 5", "in": {"camera":"denied","kinds":101,"microphone":"denied","origin":"#FFF","shown":false,"tab":"PERMISSION: ","waits":false}, "out": "permission: #FFF wants camera and location and permission bits 0x60 (tab PERMISSION: , behind; macOS camera: denied) → asks"},
+  {"name": "edge 6", "in": {"camera":"restricted","kinds":3,"microphone":"restricted","origin":"permission: ","shown":false,"tab":null,"waits":true}, "out": "permission: permission:  wants camera and microphone (no tab; macOS camera: restricted, microphone: restricted) → waits for its tab"},
+  {"name": "edge 7", "in": {"camera":"notAsked","kinds":10000,"microphone":"notAsked","origin":"permission: 127.0.0.1 wants notifications (tab 1a2b3c4d, in front) → waits for the sheet before it","shown":true,"tab":"https://example.com/https://router.example","waits":false}, "out": "permission: permission: 127.0.0.1 wants notifications (tab 1a2b3c4d, in front) → waits for the sheet before it wants permission bits 0x2710 (tab https://example.com/https://router.example, in front) → asks"},
+  {"name": "word no tab", "in": {"camera":"notAsked","kinds":1,"microphone":null,"origin":"no tab","shown":true,"tab":null,"waits":false}, "out": "permission: no tab wants camera (no tab; macOS camera: not asked yet) → asks"},
+  {"name": "word a permission", "in": {"camera":null,"kinds":0,"microphone":"allowed","origin":"192.1","shown":false,"tab":"a permission","waits":false}, "out": "permission: 192.1 wants a permission (tab a permission, behind) → asks"}
+]},
+{"id": "PermissionAsk.shownLine(origin:kinds:)", "takes": [["origin", "String"], ["kinds", "UInt"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"kinds":2,"origin":"https://meet.google.com/"}, "out": "permission: meet.google.com wants microphone → asks now"},
+  {"name": "edge 1", "in": {"kinds":2,"origin":"https://meet"}, "out": "permission: meet wants microphone → asks now"},
+  {"name": "edge 2", "in": {"kinds":6,"origin":"file:///Users/me/a.pdf"}, "out": "permission: file:///Users/me/a.pdf wants microphone and location → asks now"},
+  {"name": "edge 3", "in": {"kinds":100,"origin":"ta "}, "out": "permission: ta  wants location and permission bits 0x60 → asks now"},
+  {"name": "edge 4", "in": {"kinds":0,"origin":"https://meet.google.com/"}, "out": "permission: meet.google.com wants a permission → asks now"},
+  {"name": "edge 5", "in": {"kinds":8,"origin":"permission: meet.google.com microphone: allowed"}, "out": "permission: permission: meet.google.com microphone: allowed wants notifications → asks now"},
+  {"name": "edge 6", "in": {"kinds":1,"origin":"blockedpermission: meet.google.com microphone: allowed"}, "out": "permission: blockedpermission: meet.google.com microphone: allowed wants camera → asks now"},
+  {"name": "word location", "in": {"kinds":100,"origin":"location"}, "out": "permission: location wants location and permission bits 0x60 → asks now"}
+]},
+{"id": "PermissionAsk.stepsAside(tabShown:)", "takes": [["tabShown", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"tabShown":true}, "out": false},
+  {"name": "from the tests 2", "in": {"tabShown":false}, "out": true}
+]},
+{"id": "PermissionAsk.waits(tabShown:sheetUp:)", "takes": [["tabShown", "Bool"], ["sheetUp", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"sheetUp":true,"tabShown":true}, "out": true},
+  {"name": "from the tests 2", "in": {"sheetUp":false,"tabShown":true}, "out": false},
+  {"name": "from the tests 3", "in": {"sheetUp":true,"tabShown":false}, "out": true},
+  {"name": "from the tests 4", "in": {"sheetUp":false,"tabShown":false}, "out": true}
+]}
+]}

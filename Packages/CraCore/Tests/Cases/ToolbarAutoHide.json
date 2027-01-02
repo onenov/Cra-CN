@@ -1,0 +1,297 @@
+{"format": 1, "source": "ToolbarAutoHide.swift", "functions": [
+{"id": "AppSettings.changesWindowBar(from:to:)", "takes": [["self", "AppSettings"], ["old", "String?"], ["new", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"new":null,"old":"1","self":{}}, "out": false},
+  {"name": "edge 2", "in": {"new":"#FFF","old":null,"self":{}}, "out": false},
+  {"name": "edge 3", "in": {"new":"[1,2]","old":null,"self":{}}, "out": false},
+  {"name": "edge 4", "in": {"new":"javascript:alert(1)","old":"cmd+shift+t","self":{}}, "out": false},
+  {"name": "edge 5", "in": {"new":"  spaced  out ../../etc","old":null,"self":{}}, "out": false},
+  {"name": "edge 6", "in": {"new":"abou","old":"Https://example.com/","self":{}}, "out": false},
+  {"name": "edge 7", "in": {"new":null,"old":null,"self":{}}, "out": false},
+  {"name": "edge 8", "in": {"new":"-1","old":"-","self":{}}, "out": false}
+]},
+{"id": "AppSettings.hidesToolbar(above:)", "takes": [["self", "AppSettings"], ["url", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"url":"chrom"}, "out": false},
+  {"name": "edge 2", "in": {"self":{},"url":"about:blank"}, "out": false},
+  {"name": "edge 3", "in": {"self":{},"url":"sub.example.co.uk3.5"}, "out": false},
+  {"name": "edge 4", "in": {"self":{},"url":"htt"}, "out": false},
+  {"name": "edge 5", "in": {"self":{},"url":" 3.5 "}, "out": false},
+  {"name": "edge 6", "in": {"self":{"autoHideToolbar":true,"showToolbar":true,"toolbarDefaultMigrated":true},"url":" https://www.example.com/path/page.html?q=1&b=two#part "}, "out": true},
+  {"name": "edge 7", "in": {"self":{},"url":"[1,2]"}, "out": false},
+  {"name": "edge 8", "in": {"self":{},"url":null}, "out": false}
+]},
+{"id": "ToolbarAutoHide.classify(_:card:container:barHeight:shown:followers:)", "takes": [["point", "CGPoint"], ["card", "CGRect"], ["container", "CGRect"], ["barHeight", "CGFloat"], ["shown", "Bool"], ["followers", "[CGRect]"]], "gives": "ToolbarAutoHide.Pointer", "cases": [
+  {"name": "from the tests 1", "in": {"barHeight":32,"card":{"height":700,"width":900,"x":0,"y":0},"container":{"height":700,"width":900,"x":0,"y":0},"followers":[],"point":{"x":450,"y":651},"shown":true}, "out": "away"},
+  {"name": "from the tests 2", "in": {"barHeight":32,"card":{"height":700,"width":900,"x":0,"y":0},"container":{"height":700,"width":900,"x":0,"y":0},"followers":[],"point":{"x":450,"y":652},"shown":true}, "out": "bar"},
+  {"name": "from the tests 3", "in": {"barHeight":32,"card":{"height":700,"width":900,"x":0,"y":0},"container":{"height":700,"width":900,"x":0,"y":0},"followers":[],"point":{"x":450,"y":694},"shown":false}, "out": "strip"},
+  {"name": "edge 1", "in": {"barHeight":1.08,"card":{"height":38,"width":1.01,"x":703.116,"y":0},"container":{"height":0.716,"width":1.01,"x":-1.5,"y":-1},"followers":[{"height":150,"width":1101,"x":87.362,"y":317.678},{"height":0.08,"width":1,"x":0.441,"y":641},{"height":720,"width":1,"x":-87.362,"y":1000}],"point":{"x":0,"y":-0.01},"shown":false}, "out": "away"},
+  {"name": "edge 2", "in": {"barHeight":-0.007,"card":{"height":0.06,"width":0.01,"x":100,"y":980.01},"container":{"height":20,"width":3,"x":707,"y":1235.5},"followers":[{"height":1099,"width":3,"x":2,"y":39.279},{"height":1100.01,"width":354,"x":629,"y":400},{"height":1,"width":1098,"x":354,"y":0.99},{"height":1235.51,"width":980.01,"x":800,"y":177},{"height":354,"width":720.01,"x":0.25,"y":300},{"height":738,"width":1.5,"x":0.5,"y":-630}],"point":{"x":38.279,"y":472.943},"shown":true}, "out": "bar"},
+  {"name": "edge 3", "in": {"barHeight":0.5,"card":{"height":3,"width":1,"x":708,"y":0},"container":{"height":1040,"width":5,"x":980,"y":0.12},"followers":[],"point":{"x":980,"y":701},"shown":false}, "out": "away"},
+  {"name": "edge 4", "in": {"barHeight":51,"card":{"height":1,"width":1,"x":100,"y":101},"container":{"height":10000,"width":24,"x":268.673,"y":256},"followers":[],"point":{"x":-300,"y":5},"shown":true}, "out": "away"},
+  {"name": "edge 5", "in": {"barHeight":0.25,"card":{"height":0,"width":4,"x":707.01,"y":630},"container":{"height":0.1,"width":2,"x":708.01,"y":979},"followers":[],"point":{"x":708.01,"y":40.01},"shown":false}, "out": "away"},
+  {"name": "edge 6", "in": {"barHeight":1138,"card":{"height":400,"width":2.51,"x":640,"y":1},"container":{"height":1329.99,"width":689.99,"x":399,"y":708},"followers":[{"height":0,"width":3,"x":-980,"y":499}],"point":{"x":7,"y":92.658},"shown":false}, "out": "away"},
+  {"name": "edge 7", "in": {"barHeight":74.487,"card":{"height":12,"width":31.99,"x":640.01,"y":109.702},"container":{"height":57.812,"width":11.404,"x":10.01,"y":0},"followers":[{"height":256,"width":3600,"x":-0.75,"y":-0.06}],"point":{"x":10,"y":1235.5},"shown":true}, "out": "away"},
+  {"name": "from the tests 4", "in": {"barHeight":32,"card":{"height":700,"width":900,"x":0,"y":0},"container":{"height":700,"width":900,"x":0,"y":0},"followers":[],"point":{"x":450,"y":724},"shown":true}, "out": "bar"},
+  {"name": "from the tests 5", "in": {"barHeight":32,"card":{"height":700,"width":900,"x":0,"y":0},"container":{"height":700,"width":900,"x":0,"y":0},"followers":[],"point":{"x":450,"y":725},"shown":true}, "out": "away"},
+  {"name": "from the tests 6", "in": {"barHeight":32,"card":{"height":700,"width":900,"x":0,"y":0},"container":{"height":700,"width":900,"x":0,"y":0},"followers":[],"point":{"x":450,"y":693},"shown":false}, "out": "away"},
+  {"name": "from the tests 7", "in": {"barHeight":32,"card":{"height":700,"width":1000,"x":290,"y":10},"container":{"height":720,"width":1300,"x":0,"y":0},"followers":[{"height":38,"width":300,"x":980,"y":630}],"point":{"x":700,"y":640},"shown":true}, "out": "away"},
+  {"name": "from the tests 8", "in": {"barHeight":32,"card":{"height":700,"width":1000,"x":290,"y":10},"container":{"height":720,"width":1300,"x":0,"y":0},"followers":[{"height":38,"width":300,"x":980,"y":630}],"point":{"x":1100,"y":640},"shown":true}, "out": "bar"},
+  {"name": "from the tests 9", "in": {"barHeight":32,"card":{"height":700,"width":1000,"x":290,"y":10},"container":{"height":720,"width":1300,"x":0,"y":0},"followers":[{"height":38,"width":300,"x":980,"y":630}],"point":{"x":1100,"y":640},"shown":false}, "out": "away"}
+]},
+{"id": "ToolbarAutoHide.floats(enabled:toolbarShown:panes:developerBar:devToolsOpen:pageFullscreen:)", "takes": [["enabled", "Bool"], ["toolbarShown", "Bool"], ["panes", "Int"], ["developerBar", "Bool"], ["devToolsOpen", "Bool"], ["pageFullscreen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"devToolsOpen":false,"developerBar":false,"enabled":true,"pageFullscreen":false,"panes":100,"toolbarShown":false}, "out": false},
+  {"name": "edge 2", "in": {"devToolsOpen":true,"developerBar":true,"enabled":true,"pageFullscreen":true,"panes":1,"toolbarShown":true}, "out": false},
+  {"name": "edge 3", "in": {"devToolsOpen":true,"developerBar":false,"enabled":true,"pageFullscreen":false,"panes":1,"toolbarShown":true}, "out": false},
+  {"name": "edge 4", "in": {"devToolsOpen":false,"developerBar":false,"enabled":true,"pageFullscreen":false,"panes":1,"toolbarShown":true}, "out": true},
+  {"name": "from the tests 1", "in": {"devToolsOpen":false,"developerBar":false,"enabled":true,"pageFullscreen":true,"panes":1,"toolbarShown":true}, "out": false},
+  {"name": "from the tests 2", "in": {"devToolsOpen":false,"developerBar":false,"enabled":true,"pageFullscreen":false,"panes":2,"toolbarShown":true}, "out": false},
+  {"name": "from the tests 3", "in": {"devToolsOpen":false,"developerBar":false,"enabled":false,"pageFullscreen":false,"panes":1,"toolbarShown":true}, "out": false}
+]},
+{"id": "ToolbarAutoHide.hangTolerance", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "ToolbarAutoHide.hangsFromBar(_:card:barHeight:)", "takes": [["frame", "CGRect"], ["card", "CGRect"], ["barHeight", "CGFloat"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"barHeight":1320.01,"card":{"height":100,"width":901,"x":1,"y":902},"frame":{"height":321,"width":420.01,"x":901,"y":901}}, "out": false},
+  {"name": "edge 2", "in": {"barHeight":10,"card":{"height":8,"width":40,"x":0,"y":31},"frame":{"height":31,"width":0,"x":1,"y":128}}, "out": false},
+  {"name": "edge 3", "in": {"barHeight":901,"card":{"height":0.11,"width":300,"x":340,"y":1.1},"frame":{"height":0.1,"width":382,"x":5,"y":382}}, "out": false},
+  {"name": "edge 4", "in": {"barHeight":841,"card":{"height":620,"width":840,"x":341,"y":120.057},"frame":{"height":369,"width":40,"x":300,"y":722}}, "out": false},
+  {"name": "edge 5", "in": {"barHeight":8,"card":{"height":319.99,"width":0.35,"x":901,"y":0.495},"frame":{"height":2,"width":422,"x":320,"y":319.99}}, "out": false},
+  {"name": "edge 6", "in": {"barHeight":-0.9,"card":{"height":1.06,"width":319,"x":360.5,"y":25},"frame":{"height":0.9,"width":1.333333,"x":41,"y":20.5}}, "out": false},
+  {"name": "edge 7", "in": {"barHeight":-0.5,"card":{"height":421,"width":6.565,"x":44.01,"y":40.01},"frame":{"height":46.01,"width":45.01,"x":100,"y":45.01}}, "out": false},
+  {"name": "edge 8", "in": {"barHeight":256,"card":{"height":0.99,"width":16.01,"x":16.01,"y":339.99},"frame":{"height":305.01,"width":0.88,"x":16.01,"y":5.01}}, "out": false},
+  {"name": "from the tests 1", "in": {"barHeight":32,"card":{"height":700,"width":1000,"x":290,"y":10},"frame":{"height":300,"width":280,"x":0,"y":382}}, "out": false},
+  {"name": "from the tests 2", "in": {"barHeight":32,"card":{"height":700,"width":1000,"x":290,"y":10},"frame":{"height":300,"width":320,"x":900,"y":370}}, "out": true},
+  {"name": "from the tests 3", "in": {"barHeight":32,"card":{"height":700,"width":1000,"x":290,"y":10},"frame":{"height":668,"width":1000,"x":290,"y":10}}, "out": false}
+]},
+{"id": "ToolbarAutoHide.hideDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.35}
+]},
+{"id": "ToolbarAutoHide.hideDelay(atOnce:)", "takes": [["atOnce", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"atOnce":false}, "out": 0.35},
+  {"name": "edge 2", "in": {"atOnce":true}, "out": 0}
+]},
+{"id": "ToolbarAutoHide.hideDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.12}
+]},
+{"id": "ToolbarAutoHide.hideDuration(atOnce:)", "takes": [["atOnce", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"atOnce":false}, "out": 0.12},
+  {"name": "edge 2", "in": {"atOnce":true}, "out": 0.08}
+]},
+{"id": "ToolbarAutoHide.inKeepZone(_:card:container:barHeight:)", "takes": [["point", "CGPoint"], ["card", "CGRect"], ["container", "CGRect"], ["barHeight", "CGFloat"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"barHeight":32,"card":{"height":700,"width":900,"x":0,"y":0},"container":{"height":700,"width":900,"x":0,"y":0},"point":{"x":450,"y":651}}, "out": false},
+  {"name": "from the tests 2", "in": {"barHeight":32,"card":{"height":700,"width":900,"x":0,"y":0},"container":{"height":700,"width":900,"x":0,"y":0},"point":{"x":450,"y":652}}, "out": true},
+  {"name": "edge 1", "in": {"barHeight":255.99,"card":{"height":1,"width":705.01,"x":712,"y":5.01},"container":{"height":12,"width":12,"x":660.855,"y":677.99},"point":{"x":16,"y":256}}, "out": false},
+  {"name": "edge 2", "in": {"barHeight":15,"card":{"height":712,"width":8,"x":99,"y":98},"container":{"height":98,"width":0.5,"x":98,"y":8},"point":{"x":8,"y":289.01}}, "out": false},
+  {"name": "edge 3", "in": {"barHeight":677,"card":{"height":50,"width":1291,"x":699,"y":698},"container":{"height":699,"width":679,"x":8.01,"y":-1000},"point":{"x":1291,"y":1291}}, "out": false},
+  {"name": "edge 4", "in": {"barHeight":100.01,"card":{"height":1,"width":99.01,"x":0.166667,"y":8.239},"container":{"height":2,"width":0.156667,"x":49.99,"y":48.99},"point":{"x":8.229,"y":0.35}}, "out": true},
+  {"name": "from the tests 3", "in": {"barHeight":32,"card":{"height":700,"width":900,"x":0,"y":0},"container":{"height":700,"width":900,"x":0,"y":0},"point":{"x":450,"y":725}}, "out": false},
+  {"name": "from the tests 4", "in": {"barHeight":32,"card":{"height":700,"width":1000,"x":290,"y":10},"container":{"height":720,"width":1300,"x":0,"y":0},"point":{"x":100,"y":700}}, "out": false}
+]},
+{"id": "ToolbarAutoHide.inRevealStrip(_:card:container:)", "takes": [["point", "CGPoint"], ["card", "CGRect"], ["container", "CGRect"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"card":{"height":700,"width":900,"x":0,"y":0},"container":{"height":700,"width":900,"x":0,"y":0},"point":{"x":450,"y":651}}, "out": false},
+  {"name": "from the tests 2", "in": {"card":{"height":700,"width":900,"x":0,"y":0},"container":{"height":700,"width":900,"x":0,"y":0},"point":{"x":450,"y":694}}, "out": true},
+  {"name": "edge 1", "in": {"card":{"height":0.65,"width":0.24,"x":715.01,"y":-0.65},"container":{"height":1233.5,"width":700,"x":0.99,"y":-0.325},"point":{"x":1233.5,"y":716}}, "out": false},
+  {"name": "edge 2", "in": {"card":{"height":1,"width":1234.304,"x":1234.304,"y":254.98},"container":{"height":700,"width":0.9,"x":1430,"y":1430},"point":{"x":254.99,"y":29.754}}, "out": false},
+  {"name": "edge 3", "in": {"card":{"height":720,"width":255,"x":40,"y":295.99},"container":{"height":32,"width":1000,"x":40,"y":41},"point":{"x":294.99,"y":40}}, "out": false},
+  {"name": "edge 4", "in": {"card":{"height":500,"width":1440,"x":720,"y":-1440},"container":{"height":1,"width":97.417,"x":16,"y":256},"point":{"x":701,"y":701}}, "out": false},
+  {"name": "edge 5", "in": {"card":{"height":0.65,"width":0.24,"x":715.01,"y":-0.65},"container":{"height":1233.5,"width":700,"x":0.99,"y":-0.325},"point":{"x":0.5,"y":-0.01}}, "out": false},
+  {"name": "from the tests 3", "in": {"card":{"height":598,"width":698,"x":1,"y":1},"container":{"height":600,"width":700,"x":0,"y":0},"point":{"x":350,"y":624}}, "out": false},
+  {"name": "from the tests 4", "in": {"card":{"height":700,"width":1000,"x":290,"y":10},"container":{"height":720,"width":1300,"x":0,"y":0},"point":{"x":289,"y":712}}, "out": false},
+  {"name": "from the tests 5", "in": {"card":{"height":700,"width":1000,"x":290,"y":10},"container":{"height":720,"width":1300,"x":0,"y":0},"point":{"x":1291,"y":712}}, "out": false}
+]},
+{"id": "ToolbarAutoHide.leaveOutside", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "ToolbarAutoHide.leaveSlack", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "ToolbarAutoHide.littleWindowFloats(enabled:card:peek:pageFullscreen:devToolsOpen:pageInOwnWindow:)", "takes": [["enabled", "Bool"], ["card", "Bool"], ["peek", "Bool"], ["pageFullscreen", "Bool"], ["devToolsOpen", "Bool"], ["pageInOwnWindow", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"card":false,"devToolsOpen":false,"enabled":true,"pageFullscreen":false,"pageInOwnWindow":false,"peek":true}, "out": false},
+  {"name": "edge 1", "in": {"card":false,"devToolsOpen":false,"enabled":true,"pageFullscreen":false,"pageInOwnWindow":false,"peek":false}, "out": true},
+  {"name": "edge 2", "in": {"card":false,"devToolsOpen":false,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":false,"peek":false}, "out": false},
+  {"name": "edge 3", "in": {"card":false,"devToolsOpen":false,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":true,"peek":false}, "out": false},
+  {"name": "edge 4", "in": {"card":false,"devToolsOpen":true,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":false,"peek":false}, "out": false},
+  {"name": "edge 5", "in": {"card":false,"devToolsOpen":true,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":true,"peek":false}, "out": false},
+  {"name": "edge 6", "in": {"card":false,"devToolsOpen":false,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":false,"peek":false}, "out": false},
+  {"name": "edge 7", "in": {"card":false,"devToolsOpen":false,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":true,"peek":false}, "out": false},
+  {"name": "edge 8", "in": {"card":false,"devToolsOpen":true,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":false,"peek":false}, "out": false},
+  {"name": "edge 9", "in": {"card":false,"devToolsOpen":true,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":true,"peek":false}, "out": false},
+  {"name": "edge 10", "in": {"card":false,"devToolsOpen":false,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":false,"peek":true}, "out": false},
+  {"name": "edge 11", "in": {"card":false,"devToolsOpen":false,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":true,"peek":true}, "out": false},
+  {"name": "edge 12", "in": {"card":false,"devToolsOpen":true,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":false,"peek":true}, "out": false},
+  {"name": "edge 13", "in": {"card":false,"devToolsOpen":true,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":true,"peek":true}, "out": false},
+  {"name": "edge 14", "in": {"card":false,"devToolsOpen":false,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":false,"peek":true}, "out": false},
+  {"name": "edge 15", "in": {"card":false,"devToolsOpen":false,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":true,"peek":true}, "out": false},
+  {"name": "edge 16", "in": {"card":false,"devToolsOpen":true,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":false,"peek":true}, "out": false},
+  {"name": "edge 17", "in": {"card":false,"devToolsOpen":true,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":true,"peek":true}, "out": false},
+  {"name": "edge 18", "in": {"card":true,"devToolsOpen":false,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":false,"peek":false}, "out": false},
+  {"name": "edge 19", "in": {"card":true,"devToolsOpen":false,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":true,"peek":false}, "out": false},
+  {"name": "edge 20", "in": {"card":true,"devToolsOpen":true,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":false,"peek":false}, "out": false},
+  {"name": "edge 21", "in": {"card":true,"devToolsOpen":true,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":true,"peek":false}, "out": false},
+  {"name": "edge 22", "in": {"card":true,"devToolsOpen":false,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":false,"peek":false}, "out": false},
+  {"name": "edge 23", "in": {"card":true,"devToolsOpen":false,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":true,"peek":false}, "out": false},
+  {"name": "edge 24", "in": {"card":true,"devToolsOpen":true,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":false,"peek":false}, "out": false},
+  {"name": "edge 25", "in": {"card":true,"devToolsOpen":true,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":true,"peek":false}, "out": false},
+  {"name": "edge 26", "in": {"card":true,"devToolsOpen":false,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":false,"peek":true}, "out": false},
+  {"name": "edge 27", "in": {"card":true,"devToolsOpen":false,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":true,"peek":true}, "out": false},
+  {"name": "edge 28", "in": {"card":true,"devToolsOpen":true,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":false,"peek":true}, "out": false},
+  {"name": "edge 29", "in": {"card":true,"devToolsOpen":true,"enabled":false,"pageFullscreen":false,"pageInOwnWindow":true,"peek":true}, "out": false},
+  {"name": "edge 30", "in": {"card":true,"devToolsOpen":false,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":false,"peek":true}, "out": false},
+  {"name": "edge 31", "in": {"card":true,"devToolsOpen":false,"enabled":false,"pageFullscreen":true,"pageInOwnWindow":true,"peek":true}, "out": false},
+  {"name": "from the tests 2", "in": {"card":false,"devToolsOpen":false,"enabled":true,"pageFullscreen":false,"pageInOwnWindow":true,"peek":false}, "out": false},
+  {"name": "from the tests 3", "in": {"card":false,"devToolsOpen":false,"enabled":true,"pageFullscreen":true,"pageInOwnWindow":false,"peek":false}, "out": false},
+  {"name": "from the tests 4", "in": {"card":false,"devToolsOpen":true,"enabled":true,"pageFullscreen":false,"pageInOwnWindow":false,"peek":false}, "out": false},
+  {"name": "from the tests 5", "in": {"card":true,"devToolsOpen":false,"enabled":true,"pageFullscreen":false,"pageInOwnWindow":false,"peek":false}, "out": false}
+]},
+{"id": "ToolbarAutoHide.littleWindowHasBar(barless:pageFullscreen:)", "takes": [["barless", "Bool"], ["pageFullscreen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"barless":false,"pageFullscreen":false}, "out": true},
+  {"name": "edge 2", "in": {"barless":false,"pageFullscreen":true}, "out": false},
+  {"name": "edge 3", "in": {"barless":true,"pageFullscreen":false}, "out": false},
+  {"name": "edge 4", "in": {"barless":true,"pageFullscreen":true}, "out": false}
+]},
+{"id": "ToolbarAutoHide.peekFloats(enabled:hasBar:pageFullscreen:devToolsOpen:pageInOwnWindow:)", "takes": [["enabled", "Bool"], ["hasBar", "Bool"], ["pageFullscreen", "Bool"], ["devToolsOpen", "Bool"], ["pageInOwnWindow", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"devToolsOpen":false,"enabled":true,"hasBar":true,"pageFullscreen":false,"pageInOwnWindow":true}, "out": false},
+  {"name": "from the tests 2", "in": {"devToolsOpen":false,"enabled":true,"hasBar":true,"pageFullscreen":true,"pageInOwnWindow":false}, "out": false},
+  {"name": "from the tests 3", "in": {"devToolsOpen":true,"enabled":true,"hasBar":true,"pageFullscreen":false,"pageInOwnWindow":false}, "out": false},
+  {"name": "from the tests 4", "in": {"devToolsOpen":false,"enabled":true,"hasBar":true,"pageFullscreen":false,"pageInOwnWindow":false}, "out": true},
+  {"name": "from the tests 5", "in": {"devToolsOpen":false,"enabled":false,"hasBar":true,"pageFullscreen":false,"pageInOwnWindow":false}, "out": false},
+  {"name": "from the tests 6", "in": {"devToolsOpen":false,"enabled":true,"hasBar":false,"pageFullscreen":false,"pageInOwnWindow":false}, "out": false},
+  {"name": "edge 1", "in": {"devToolsOpen":false,"enabled":false,"hasBar":false,"pageFullscreen":false,"pageInOwnWindow":false}, "out": false},
+  {"name": "edge 2", "in": {"devToolsOpen":false,"enabled":false,"hasBar":false,"pageFullscreen":false,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 3", "in": {"devToolsOpen":true,"enabled":false,"hasBar":false,"pageFullscreen":false,"pageInOwnWindow":false}, "out": false},
+  {"name": "edge 4", "in": {"devToolsOpen":true,"enabled":false,"hasBar":false,"pageFullscreen":false,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 5", "in": {"devToolsOpen":false,"enabled":false,"hasBar":false,"pageFullscreen":true,"pageInOwnWindow":false}, "out": false},
+  {"name": "edge 6", "in": {"devToolsOpen":false,"enabled":false,"hasBar":false,"pageFullscreen":true,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 7", "in": {"devToolsOpen":true,"enabled":false,"hasBar":false,"pageFullscreen":true,"pageInOwnWindow":false}, "out": false},
+  {"name": "edge 8", "in": {"devToolsOpen":true,"enabled":false,"hasBar":false,"pageFullscreen":true,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 9", "in": {"devToolsOpen":false,"enabled":false,"hasBar":true,"pageFullscreen":false,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 10", "in": {"devToolsOpen":true,"enabled":false,"hasBar":true,"pageFullscreen":false,"pageInOwnWindow":false}, "out": false},
+  {"name": "edge 11", "in": {"devToolsOpen":true,"enabled":false,"hasBar":true,"pageFullscreen":false,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 12", "in": {"devToolsOpen":false,"enabled":false,"hasBar":true,"pageFullscreen":true,"pageInOwnWindow":false}, "out": false},
+  {"name": "edge 13", "in": {"devToolsOpen":false,"enabled":false,"hasBar":true,"pageFullscreen":true,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 14", "in": {"devToolsOpen":true,"enabled":false,"hasBar":true,"pageFullscreen":true,"pageInOwnWindow":false}, "out": false},
+  {"name": "edge 15", "in": {"devToolsOpen":true,"enabled":false,"hasBar":true,"pageFullscreen":true,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 16", "in": {"devToolsOpen":false,"enabled":true,"hasBar":false,"pageFullscreen":false,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 17", "in": {"devToolsOpen":true,"enabled":true,"hasBar":false,"pageFullscreen":false,"pageInOwnWindow":false}, "out": false},
+  {"name": "edge 18", "in": {"devToolsOpen":true,"enabled":true,"hasBar":false,"pageFullscreen":false,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 19", "in": {"devToolsOpen":false,"enabled":true,"hasBar":false,"pageFullscreen":true,"pageInOwnWindow":false}, "out": false},
+  {"name": "edge 20", "in": {"devToolsOpen":false,"enabled":true,"hasBar":false,"pageFullscreen":true,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 21", "in": {"devToolsOpen":true,"enabled":true,"hasBar":false,"pageFullscreen":true,"pageInOwnWindow":false}, "out": false},
+  {"name": "edge 22", "in": {"devToolsOpen":true,"enabled":true,"hasBar":false,"pageFullscreen":true,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 23", "in": {"devToolsOpen":true,"enabled":true,"hasBar":true,"pageFullscreen":false,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 24", "in": {"devToolsOpen":false,"enabled":true,"hasBar":true,"pageFullscreen":true,"pageInOwnWindow":true}, "out": false},
+  {"name": "edge 25", "in": {"devToolsOpen":true,"enabled":true,"hasBar":true,"pageFullscreen":true,"pageInOwnWindow":false}, "out": false},
+  {"name": "edge 26", "in": {"devToolsOpen":true,"enabled":true,"hasBar":true,"pageFullscreen":true,"pageInOwnWindow":true}, "out": false}
+]},
+{"id": "ToolbarAutoHide.revealDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.16}
+]},
+{"id": "ToolbarAutoHide.revealDuration(atOnce:)", "takes": [["atOnce", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"atOnce":false}, "out": 0.16},
+  {"name": "edge 2", "in": {"atOnce":true}, "out": 0.06}
+]},
+{"id": "ToolbarAutoHide.revealDwell", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "ToolbarAutoHide.revealInside", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "ToolbarAutoHide.revealOutside", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "ToolbarAutoHide.revealWait(atOnce:)", "takes": [["atOnce", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"atOnce":false}, "out": 0.1},
+  {"name": "edge 2", "in": {"atOnce":true}, "out": 0}
+]},
+{"id": "ToolbarAutoHideTracker.arrive(_:held:at:)", "takes": [["self", "ToolbarAutoHideTracker"], ["pointer", "ToolbarAutoHide.Pointer"], ["held", "Bool"], ["now", "Double"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"held":true,"now":10,"pointer":"strip","self":{"hideDelay":0.5}}, "out": {"result":10.1,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"held":false,"now":10.04,"pointer":"away","self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"held":true,"now":12.01,"pointer":"strip","self":{"revealWait":-0.88}}, "out": {"result":null,"self":{"changed":{"shown":true}}}},
+  {"name": "edge 4", "in": {"held":false,"now":20.01,"pointer":"bar","self":{"hideDelay":12.024,"revealWait":0.26}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"held":true,"now":30,"pointer":"away","self":{"hideDelay":30}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"held":false,"now":32.019,"pointer":"bar","self":{"hideDelay":0}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"held":false,"now":15,"pointer":"strip","self":{"hideDelay":15,"revealWait":16}}, "out": {"result":31,"self":{"changed":{}}}},
+  {"name": "edge 8", "in": {"held":false,"now":12.004,"pointer":"elsewhere","self":{"hideDelay":99.99,"revealWait":42}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"held":false,"now":20,"pointer":"away","self":{"focused":false,"hideDelay":0,"revealWait":0,"shown":true}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"held":false,"now":20,"pointer":"away","self":{"focused":false,"hideDelay":0.35,"revealWait":0.1,"shown":true}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"held":false,"now":30,"pointer":"strip","self":{"focused":false,"hideDelay":0.35,"revealWait":0,"shown":false}}, "out": {"result":null,"self":{"changed":{"shown":true}}}},
+  {"name": "from the tests 4", "in": {"held":false,"now":10,"pointer":"strip","self":{"focused":false,"hideDelay":0.35,"revealWait":0.1,"shown":false}}, "out": {"result":10.1,"self":{"changed":{}}}}
+]},
+{"id": "ToolbarAutoHideTracker.bringOut()", "takes": [["self", "ToolbarAutoHideTracker"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{"shown":true}}}},
+  {"name": "edge 2", "in": {"self":{"revealWait":20}}, "out": {"self":{"changed":{"shown":true}}}},
+  {"name": "edge 3", "in": {"self":{"hideDelay":69.1,"revealWait":1.12}}, "out": {"self":{"changed":{"shown":true}}}},
+  {"name": "edge 4", "in": {"self":{"hideDelay":0}}, "out": {"self":{"changed":{"shown":true}}}},
+  {"name": "edge 5", "in": {"self":{"hideDelay":0,"revealWait":0}}, "out": {"self":{"changed":{"shown":true}}}},
+  {"name": "edge 6", "in": {"self":{"hideDelay":41,"revealWait":22.779}}, "out": {"self":{"changed":{"shown":true}}}}
+]},
+{"id": "ToolbarAutoHideTracker.focus(_:at:)", "takes": [["self", "ToolbarAutoHideTracker"], ["inBar", "Bool"], ["now", "Double"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"inBar":false,"now":-1,"self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"inBar":false,"now":11.004,"self":{"hideDelay":10.014,"revealWait":11.014}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"inBar":false,"now":2,"self":{"revealWait":2}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"inBar":true,"now":0.05,"self":{"hideDelay":3.01}}, "out": {"result":null,"self":{"changed":{"focused":true,"shown":true}}}},
+  {"name": "edge 5", "in": {"inBar":false,"now":129,"self":{"hideDelay":0.5}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"inBar":false,"now":6,"self":{"hideDelay":0,"revealWait":10}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"inBar":false,"now":2,"self":{"focused":true,"hideDelay":0.35,"revealWait":0.1,"shown":true}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"inBar":true,"now":4,"self":{"focused":false,"hideDelay":0.35,"revealWait":0.1,"shown":true}}, "out": {"result":null,"self":{"changed":{"focused":true,"shown":true}}}},
+  {"name": "from the tests 3", "in": {"inBar":false,"now":12.02,"self":{"focused":true,"hideDelay":0,"revealWait":0.1,"shown":true}}, "out": {"result":null,"self":{"changed":{}}}}
+]},
+{"id": "ToolbarAutoHideTracker.moveSampleInterval", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.05}
+]},
+{"id": "ToolbarAutoHideTracker.pollInterval(receivesPointer:)", "takes": [["self", "ToolbarAutoHideTracker"], ["receivesPointer", "Bool"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"receivesPointer":false,"self":{}}, "out": null},
+  {"name": "edge 2", "in": {"receivesPointer":true,"self":{"revealWait":32.01}}, "out": 0.25},
+  {"name": "edge 3", "in": {"receivesPointer":true,"self":{"hideDelay":3,"revealWait":1}}, "out": 0.25},
+  {"name": "edge 4", "in": {"receivesPointer":false,"self":{"hideDelay":2}}, "out": null},
+  {"name": "edge 5", "in": {"receivesPointer":false,"self":{"hideDelay":0.05,"revealWait":-0.9}}, "out": null},
+  {"name": "from the tests 1", "in": {"receivesPointer":true,"self":{"focused":false,"hideDelay":0,"revealWait":0.1,"shown":false}}, "out": 0.25},
+  {"name": "from the tests 2", "in": {"receivesPointer":true,"self":{"focused":true,"hideDelay":0.35,"revealWait":0.1,"shown":true}}, "out": 0.25}
+]},
+{"id": "ToolbarAutoHideTracker.reset()", "takes": [["self", "ToolbarAutoHideTracker"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"hideDelay":-0.25,"revealWait":-0.25}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"self":{"revealWait":0.49}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"self":{"hideDelay":0,"revealWait":0}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"self":{"hideDelay":200,"revealWait":0}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"self":{"hideDelay":0.58,"revealWait":7}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "ToolbarAutoHideTracker.sample(_:held:at:)", "takes": [["self", "ToolbarAutoHideTracker"], ["pointer", "ToolbarAutoHide.Pointer"], ["held", "Bool"], ["now", "Double"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"held":false,"now":1,"pointer":"away","self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"held":false,"now":101,"pointer":"strip","self":{"hideDelay":20}}, "out": {"result":101.1,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"held":false,"now":19,"pointer":"elsewhere","self":{"revealWait":101}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"held":false,"now":0.91,"pointer":"strip","self":{"hideDelay":3,"revealWait":0}}, "out": {"result":null,"self":{"changed":{"shown":true}}}},
+  {"name": "edge 5", "in": {"held":true,"now":5,"pointer":"away","self":{"hideDelay":3,"revealWait":5}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"held":false,"now":7,"pointer":"bar","self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"held":true,"now":-0.99,"pointer":"away","self":{"revealWait":-0.05}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 8", "in": {"held":false,"now":-0.01,"pointer":"strip","self":{"hideDelay":-0.01,"revealWait":1.01}}, "out": {"result":1,"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"held":false,"now":3,"pointer":"away","self":{"focused":false,"hideDelay":0,"revealWait":0.1,"shown":true}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"held":false,"now":10,"pointer":"strip","self":{"focused":false,"hideDelay":0,"revealWait":0,"shown":false}}, "out": {"result":null,"self":{"changed":{"shown":true}}}},
+  {"name": "from the tests 3", "in": {"held":false,"now":10.01,"pointer":"bar","self":{"focused":false,"hideDelay":0,"revealWait":0,"shown":true}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 4", "in": {"held":true,"now":2,"pointer":"bar","self":{"focused":false,"hideDelay":0.35,"revealWait":0.1,"shown":true}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 5", "in": {"held":false,"now":5,"pointer":"away","self":{"focused":true,"hideDelay":0.35,"revealWait":0.1,"shown":true}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 6", "in": {"held":false,"now":7,"pointer":"strip","self":{"focused":false,"hideDelay":0.35,"revealWait":0.1,"shown":true}}, "out": {"result":7.1,"self":{"changed":{}}}},
+  {"name": "from the tests 7", "in": {"held":false,"now":40.2,"pointer":"bar","self":{"focused":false,"hideDelay":0.35,"revealWait":0.1,"shown":true}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 8", "in": {"held":false,"now":100.1,"pointer":"away","self":{"focused":true,"hideDelay":0.35,"revealWait":0.1,"shown":true}}, "out": {"result":null,"self":{"changed":{}}}}
+]},
+{"id": "ToolbarAutoHideTracker.sampleDelay(for:at:)", "takes": [["self", "ToolbarAutoHideTracker"], ["event", "ToolbarAutoHide.PointerEvent"], ["now", "Double"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"event":"move","now":0.12,"self":{"hideDelay":999.99,"revealWait":0.75}}, "out": null},
+  {"name": "edge 2", "in": {"event":"move","now":99.01,"self":{"hideDelay":1}}, "out": null},
+  {"name": "edge 3", "in": {"event":"transition","now":12,"self":{"hideDelay":12,"revealWait":11}}, "out": null},
+  {"name": "edge 4", "in": {"event":"transition","now":3.966,"self":{}}, "out": null},
+  {"name": "edge 5", "in": {"event":"move","now":0,"self":{"revealWait":19}}, "out": null},
+  {"name": "edge 6", "in": {"event":"transition","now":115.999,"self":{"hideDelay":115.989}}, "out": null},
+  {"name": "from the tests 1", "in": {"event":"move","now":2,"self":{"focused":false,"hideDelay":0.35,"revealWait":0.1,"shown":true}}, "out": null},
+  {"name": "from the tests 2", "in": {"event":"transition","now":10.01,"self":{"focused":false,"hideDelay":0.35,"revealWait":0.1,"shown":true}}, "out": null}
+]},
+{"id": "ToolbarAutoHideTracker.tick(held:at:)", "takes": [["self", "ToolbarAutoHideTracker"], ["held", "Bool?"], ["now", "Double"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"held":false,"now":0.25,"self":{"revealWait":0}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"held":null,"now":16.004,"self":{"revealWait":8.337}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"held":false,"now":24,"self":{"hideDelay":10.04,"revealWait":10.04}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"held":false,"now":2.99,"self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"held":true,"now":16,"self":{"revealWait":32}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"held":null,"now":999,"self":{"hideDelay":999,"revealWait":1000}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"held":true,"now":0.166,"self":{"hideDelay":0.004,"revealWait":10.08}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"held":null,"now":110,"self":{"focused":true,"hideDelay":0.35,"revealWait":0.1,"shown":true}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"held":null,"now":10.1,"self":{"focused":false,"hideDelay":0.35,"revealWait":0.1,"shown":false}}, "out": {"result":null,"self":{"changed":{}}}}
+]}
+]}

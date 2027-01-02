@@ -36,6 +36,51 @@ struct MCPAgentPresenceTests {
         #expect(say("something_new") == "Claude Code is using Cra")
     }
 
+    /// page_recording's stop ends a recording or a replay, and the toast says which (shiroemons, #3241).
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3222")) func stoppingAReplayIsNotEndingARecording() {
+        func stop(replaying: Bool, site: String?) -> String {
+            MCPAgentPresence.activity(agent: "Codex", tool: "page_recording", arguments: ["action": "stop"], target: nil, site: site, replaying: replaying)
+        }
+        #expect(stop(replaying: true, site: "localhost") == "Codex is ending a replay on localhost")
+        #expect(stop(replaying: true, site: nil) == "Codex is ending a replay")
+        #expect(stop(replaying: false, site: "localhost") == "Codex is ending a recording on localhost")
+        #expect(stop(replaying: false, site: nil) == "Codex is ending a recording")
+    }
+
+    /// Every sentence of the toast is one text for translators, who can put the agent and the site where their language
+    /// has them. It was put together from English pieces no translation reached (burya4ok, Discussion #240).
+    @Test(arguments: [nil, "example.com"]) func theToastIsTranslatedAsWholeSentences(site: String?) {
+        var calls: [(tool: String, arguments: [String: Any], target: String?)] = []
+        for tool in ["page_click", "page_hover", "page_type", "page_fill", "page_select", "page_drag"] {
+            calls += [(tool, [:], nil), (tool, [:], "Search")]
+        }
+        for tool in ["page_scroll", "page_upload", "tab_close", "page_evaluate", "page_download", "download_cancel", "page_pdf", "something_new"] {
+            calls.append((tool, [:], nil))
+        }
+        calls += [("page_press", ["key": "k"], nil), ("page_press", [:], nil), ("page_navigate", [:], nil), ("tab_open", ["url": "https://a.example/"], nil),
+                  ("page_viewport", [:], nil), ("page_viewport", ["reset": true], nil)]
+        for action in ["back", "forward", "reload"] { calls.append(("page_history", ["action": action], nil)) }
+        for tool in ["page_mock", "browser_headers"] {
+            for action in ["list", "clear", "set"] { calls.append((tool, ["action": action], nil)) }
+        }
+        for action in ["list", "remove", "add"] { calls.append(("page_init_script", ["action": action], nil)) }
+        for action in ["start", "stop", "replay", "status"] { calls.append(("page_recording", ["action": action], nil)) }
+        for action in ["set", "delete"] { calls.append(("site_notes", ["action": action], nil)) }
+        for call in calls {
+            L10n.using(L10nCatalog(language: L10nCatalog.pseudoLanguage, strings: [:])) {
+                let said = MCPAgentPresence.activity(agent: "Codex", tool: call.tool, arguments: call.arguments, target: call.target, site: site)
+                #expect(L10nPseudo.isPseudo(said) && said.contains("Codex"), "\(call.tool) \(call.arguments): \(said)")
+            }
+        }
+    }
+
+    @Test func aTranslationPutsTheAgentAndTheSiteWhereItNeedsThem() {
+        L10n.using(L10nCatalog(language: "uk", strings: ["%@ is running a script on %@": "На %2$@ працює скрипт від %1$@"])) {
+            #expect(MCPAgentPresence.activity(agent: "Claude Code", tool: "page_evaluate", arguments: [:], target: nil, site: "example.com")
+                    == "На example.com працює скрипт від Claude Code")
+        }
+    }
+
     @Test func pageTextIsQuotedOnOneShortLine() {
         func click(_ target: String) -> String {
             MCPAgentPresence.activity(agent: "A", tool: "page_click", arguments: [:], target: target, site: "x.com")

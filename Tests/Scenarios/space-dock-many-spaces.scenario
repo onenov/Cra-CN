@@ -14,9 +14,7 @@ expect-log space dock fit reported: 80 spaces, library itself, plus itself, row 
 cra://debug?spaceDock=reported
 expect-log space dock reported: 🍕@22 dot4@8 dot4@8 .* buttons=11$
 cra://debug?focusSpace=Space%2080
-wait 2
-cra://debug?spaceDockFit=last
-expect-log space dock fit last: 80 spaces, library itself, plus itself, row between them, open 80 in view$
+until-log cra://debug?spaceDockFit=last space dock fit last: 80 spaces, library itself, plus itself, row between them, open 80 in view$
 cra://action/space9
 wait 2
 cra://debug?spaceDockFit=ninth

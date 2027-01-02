@@ -1,0 +1,29 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+FlippedView sublayerTransform 86400000 ms linear
+LibraryButtonView transform.scale 150 ms curve 0.00,0.00,0.58,1.00
+LibraryGlyphView transition fade 150 ms linear
+NSImageView contentTintColor 150 ms linear
+NSImageView transform 670 ms keyframes 31 linear
+NSImageView transform.translation.x 330 ms spring mass=1.00 stiffness=816 damping=47.4
+NSImageView transition fade 150 ms linear
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+SidebarCreationMenuView opacity 0.00→1.00 50 ms curve 0.22,0.61,0.35,1.00
+SidebarCreationMenuView transform 100 ms curve 0.22,0.61,0.35,1.00
+SidebarGlyphButton transform.rotation.z 470 ms spring mass=1.00 stiffness=987 damping=31.4
+SidebarGlyphButton transform.scale 150 ms curve 0.00,0.00,0.58,1.00
+SidebarLabel transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill opacity 1.00→0.00 60 ms curve 0.42,0.00,1.00,1.00
+SidebarURLPill transform.translation.x 60 ms curve 0.00,0.00,0.58,1.00
+SpaceCellView transform 150 ms curve 0.00,0.00,0.58,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+_TtC3CraP33_8E472DA09E5D2067AF03CDD6E557BAE616LibraryEmptyView group 360 ms: opacity 0.00→1.00 140 ms curve 0.33,0.00,0.30,1.00
+_TtC3CraP33_8E472DA09E5D2067AF03CDD6E557BAE616LibraryEmptyView group 360 ms: position.y 360 ms spring mass=1.00 stiffness=330 damping=23.0

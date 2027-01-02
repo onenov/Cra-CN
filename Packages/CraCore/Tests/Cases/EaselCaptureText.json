@@ -1,0 +1,30 @@
+{"format": 1, "source": "EaselCaptureText.swift", "functions": [
+{"id": "Easel.CaptureText.boxWidth(placeholder:)", "takes": [["placeholder", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"placeholder":268.4}, "out": 283},
+  {"name": "edge 1", "in": {"placeholder":3}, "out": 17},
+  {"name": "edge 2", "in": {"placeholder":800}, "out": 814},
+  {"name": "edge 3", "in": {"placeholder":-2}, "out": 12},
+  {"name": "edge 4", "in": {"placeholder":2}, "out": 16},
+  {"name": "edge 5", "in": {"placeholder":1440}, "out": 1454}
+]},
+{"id": "Easel.CaptureText.cornerRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "Easel.CaptureText.newText(at:placeholder:lineHeight:)", "takes": [["p", "Easel.Point"], ["placeholder", "Double"], ["lineHeight", "Double"]], "gives": "Easel.Item", "cases": [
+  {"name": "from the tests 1", "in": {"lineHeight":29,"p":{"x":100,"y":200},"placeholder":268.4}, "out": {"fixedWidth":true,"frame":{"height":29,"width":283,"x":100,"y":185.5},"id":"<a new id>","kind":{"text":{"_0":"","size":24}}}},
+  {"name": "edge 1", "in": {"lineHeight":0.5,"p":{"x":6.99,"y":256.01},"placeholder":100}, "out": {"fixedWidth":true,"frame":{"height":0.5,"width":114,"x":6.99,"y":255.76},"id":"<a new id>","kind":{"text":{"_0":"","size":24}}}},
+  {"name": "edge 2", "in": {"lineHeight":184.51,"p":{"x":20,"y":-100},"placeholder":184.5}, "out": {"fixedWidth":true,"frame":{"height":184.51,"width":199,"x":20,"y":-192.255},"id":"<a new id>","kind":{"text":{"_0":"","size":24}}}},
+  {"name": "edge 3", "in": {"lineHeight":0,"p":{"x":29,"y":7.99},"placeholder":1233.5}, "out": {"fixedWidth":true,"frame":{"height":0,"width":1248,"x":29,"y":7.99},"id":"<a new id>","kind":{"text":{"_0":"","size":24}}}},
+  {"name": "edge 4", "in": {"lineHeight":10100,"p":{"x":302,"y":188},"placeholder":10000}, "out": {"fixedWidth":true,"frame":{"height":10100,"width":10014,"x":302,"y":-4862},"id":"<a new id>","kind":{"text":{"_0":"","size":24}}}},
+  {"name": "edge 5", "in": {"lineHeight":12,"p":{"x":29,"y":199},"placeholder":1.6}, "out": {"fixedWidth":true,"frame":{"height":12,"width":16,"x":29,"y":193},"id":"<a new id>","kind":{"text":{"_0":"","size":24}}}}
+]},
+{"id": "Easel.CaptureText.padding", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 7}
+]},
+{"id": "Easel.CaptureText.placeholderOpacity", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.6}
+]},
+{"id": "Easel.CaptureText.size", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 24}
+]}
+]}

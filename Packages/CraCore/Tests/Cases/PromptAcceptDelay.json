@@ -1,0 +1,5 @@
+{"format": 1, "source": "PromptAcceptDelay.swift", "functions": [
+{"id": "PromptAcceptDelay.standard", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]}
+]}

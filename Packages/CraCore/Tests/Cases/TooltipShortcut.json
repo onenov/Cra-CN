@@ -1,0 +1,12 @@
+{"format": 1, "source": "TooltipShortcut.swift", "functions": [
+{"id": "TooltipShortcut.split(_:)", "takes": [["help", "String"]], "gives": "(text: String, keys: [String])", "cases": [
+  {"name": "from the tests 1", "in": {"help":""}, "out": {"keys":[],"text":""}},
+  {"name": "from the tests 2", "in": {"help":"拷贝网址（⇧⌘C）"}, "out": {"keys":["⇧","⌘","C"],"text":"拷贝网址"}},
+  {"name": "from the tests 3", "in": {"help":"新規タブ （⌘T）"}, "out": {"keys":["⌘","T"],"text":"新規タブ"}},
+  {"name": "from the tests 4", "in": {"help":")"}, "out": {"keys":[],"text":")"}},
+  {"name": "from the tests 5", "in": {"help":"标签页（3）"}, "out": {"keys":[],"text":"标签页（3）"}},
+  {"name": "from the tests 6", "in": {"help":"）"}, "out": {"keys":[],"text":"）"}},
+  {"name": "from the tests 7", "in": {"help":"Tabs (3)"}, "out": {"keys":[],"text":"Tabs (3)"}},
+  {"name": "from the tests 8", "in": {"help":"Go Back (⌘←)"}, "out": {"keys":["⌘","←"],"text":"Go Back"}}
+]}
+]}

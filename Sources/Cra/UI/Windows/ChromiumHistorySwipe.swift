@@ -23,6 +23,9 @@ enum ChromiumHistorySwipe {
     private static let goSel = NSSelectorFromString("navigateInDirection:onWindow:")
     private static let viewSel = NSSelectorFromString("viewThatWantsHistoryOverlay")
 
+    /// What Chromium itself answers for the page's own history, without Cra's close of a link's tab.
+    private static var pageCanGo: (AnyObject, Int32) -> Bool = { _, _ in false }
+
     /// After Chromium is loaded (the delegate class is in its framework).
     static func install() {
         guard let cls = NSClassFromString("ChromeRenderWidgetHostViewMacDelegate"),
@@ -33,6 +36,7 @@ enum ChromiumHistorySwipe {
         }
         let canSel = canSel, goSel = goSel, backwards = backwards
         let originalCan = unsafeBitCast(method_getImplementation(can), to: CanIMP.self)
+        pageCanGo = { delegate, direction in originalCan(delegate, canSel, direction, nil) }
         let originalGo = unsafeBitCast(method_getImplementation(go), to: GoIMP.self)
         let canBlock: @convention(block) (AnyObject, Int32, NSWindow?) -> Bool = { delegate, direction, window in
             if MainActor.assumeIsolated({ belongsToFloatingSidebar(delegate) }) { return false }
@@ -54,18 +58,20 @@ enum ChromiumHistorySwipe {
         installHold()
     }
 
-    /// Only HistorySwiper's trackpad path shows this arrow. Chromium still decides whether
+    /// Only HistorySwiper's trackpad path shows this arrow (a Magic Mouse's: installMouseHold). Chromium still decides whether
     /// the page consumed the scroll and whether lifting now would navigate. Leave its short
     /// swipe (including Back to a referrer) alone until the menu actually has rows to show.
     private static func installHold() {
         typealias Show = @convention(c) (AnyObject, Selector, Int32) -> Void
         typealias Process = @convention(c) (AnyObject, Selector, NSEvent) -> Bool
         typealias Ready = @convention(c) (AnyObject, Selector) -> Bool
+        typealias Wheel = @convention(c) (AnyObject, Selector, NSEvent) -> Bool
         let show = NSSelectorFromString("showHistoryOverlay:")
         let process = NSSelectorFromString("processTouchEventForHistorySwiping:")
         let progress = NSSelectorFromString("updateProgressBar")
         let delegate = NSSelectorFromString("delegate")
-        guard let cls = NSClassFromString("HistorySwiper"),
+        let scroll = NSSelectorFromString("handleScrollWheelEvent:")
+        guard let cls = NSClassFromString("HistorySwiper"), let wheel = class_getInstanceMethod(cls, scroll),
               let arrow = class_getInstanceMethod(cls, show), let touch = class_getInstanceMethod(cls, process),
               let bar = class_getInstanceMethod(cls, progress), class_getInstanceMethod(cls, HistorySwipeMenu.cancel) != nil,
               class_getInstanceMethod(cls, HistorySwipeMenu.removeArrow) != nil,
@@ -75,12 +81,17 @@ enum ChromiumHistorySwipe {
         }
         let originalShow = unsafeBitCast(method_getImplementation(arrow), to: Show.self)
         let originalProcess = unsafeBitCast(method_getImplementation(touch), to: Process.self)
+        let originalWheel = unsafeBitCast(method_getImplementation(wheel), to: Wheel.self)
         let ready = unsafeBitCast(method_getImplementation(bar), to: Ready.self)
         let showBlock: @convention(block) (NSObject, Int32) -> Void = { swiper, direction in
             originalShow(swiper, show, direction)
             MainActor.assumeIsolated {
                 guard let owner = swiper.perform(delegate)?.takeUnretainedValue(),
                       let page = historyView(of: owner) else { return }
+                // Back with no page behind it can mean "close this tab". That stays Chromium's. Asked of the page, as
+                // Chromium just did: `browser.canGoBack` is from the last load, and the first click on a page that
+                // added its history by itself makes it reachable without one (#3109).
+                guard pageCanGo(owner, direction) else { return }
                 HistorySwipeMenu.begin(over: page, swiper: swiper, direction: direction == backwards ? .back : .forward)
             }
         }
@@ -90,15 +101,17 @@ enum ChromiumHistorySwipe {
                     return originalProcess(swiper, process, event)
                 }
                 let touches = event.touches(matching: .any, in: nil)
-                // AppKit can report the two lifts separately. The first ends the gesture.
-                let lifted = touches.contains { $0.phase == .ended }
-                let interrupted = touches.count > 2 || touches.contains { $0.phase == .cancelled || $0.phase == .began }
-                if lifted || interrupted || touches.count != 2 {
-                    swipe.finish(pick: lifted && !interrupted)
+                let step = swipe.contacts.read(count: touches.count, lifted: touches.contains { $0.phase == .ended },
+                                               landed: touches.contains { $0.phase == .began },
+                                               cancelled: touches.contains { $0.phase == .cancelled }, listOpen: swipe.isTracking)
+                if step != .follow {
+                    swipe.finish(pick: step == .lift)
                     return originalProcess(swiper, process, event)
                 }
+                // Their middle, as Chromium's averagePositionInTouchEvent takes it.
+                let share = 1 / CGFloat(touches.count)
                 let center = touches.reduce(CGPoint.zero) { point, touch in
-                    CGPoint(x: point.x + touch.normalizedPosition.x / 2, y: point.y + touch.normalizedPosition.y / 2)
+                    CGPoint(x: point.x + touch.normalizedPosition.x * share, y: point.y + touch.normalizedPosition.y * share)
                 }
                 if swipe.isTracking {
                     swipe.move(to: center)
@@ -109,8 +122,36 @@ enum ChromiumHistorySwipe {
                 return consumed
             }
         }
+        let wheelBlock: @convention(block) (NSObject, NSEvent) -> Bool = { swiper, event in
+            let moves = event.phase == .changed || event.momentumPhase == .changed
+            if MainActor.assumeIsolated({ HistorySwipeMenu.rest.takes(began: event.phase == .began, moves: moves) }) { return true }
+            return originalWheel(swiper, scroll, event)
+        }
+        installMouseHold(cls, delegate: delegate)
+        method_setImplementation(wheel, imp_implementationWithBlock(wheelBlock))
         method_setImplementation(arrow, imp_implementationWithBlock(showBlock))
         method_setImplementation(touch, imp_implementationWithBlock(processBlock))
+    }
+
+    /// A Magic Mouse's swipe, which Chromium hands to AppKit's tracker instead (HistoryMouseSwipe, #3109).
+    private static func installMouseHold(_ cls: AnyClass, delegate: Selector) {
+        typealias Start = @convention(c) (AnyObject, Selector, Bool, NSEvent) -> Void
+        let start = NSSelectorFromString("initiateMagicMouseHistorySwipe:event:")
+        guard let method = class_getInstanceMethod(cls, start) else {
+            CraLog.note("history swipe: Chromium's mouse swipe has changed, holding one doesn't open the history")
+            return
+        }
+        let original = unsafeBitCast(method_getImplementation(method), to: Start.self)
+        let block: @convention(block) (NSObject, Bool, NSEvent) -> Void = { swiper, forward, event in
+            let swipe = MainActor.assumeIsolated { () -> HistorySwipeMenu? in
+                guard let owner = swiper.perform(delegate)?.takeUnretainedValue(), let page = historyView(of: owner),
+                      pageCanGo(owner, forward ? 1 : backwards) else { return nil }
+                HistorySwipeMenu.begin(over: page, swiper: swiper, direction: forward ? .forward : .back)
+                return HistorySwipeMenu.current.flatMap { $0.swiper === swiper ? $0 : nil }
+            }
+            original(swiper, start, forward, swipe.map { HistoryMouseSwipe.standIn(for: event, swipe: $0) } ?? event)
+        }
+        method_setImplementation(method, imp_implementationWithBlock(block))
     }
 
     /// A floating sidebar drawn in CraWindow shares the page's window-server hit region.

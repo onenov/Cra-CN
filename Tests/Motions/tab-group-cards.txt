@@ -1,0 +1,27 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer opacity 250 ms curve 0.25,0.10,0.25,1.00
+CALayer transform 250 ms curve 0.25,0.10,0.25,1.00
+CAShapeLayer transform 250 ms curve 0.25,0.10,0.25,1.00
+DividerRowView position 220 ms curve 0.25,0.10,0.25,1.00
+FolderRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+FolderRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+FolderRowView position 220 ms curve 0.25,0.10,0.25,1.00
+GroupHeaderRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+GroupHeaderRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+GroupHeaderRowView position 220 ms curve 0.25,0.10,0.25,1.00
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+SidebarLabel transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill opacity 1.00→0.00 60 ms curve 0.42,0.00,1.00,1.00
+SidebarURLPill transform.translation.x 60 ms curve 0.00,0.00,0.58,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument opacity 220 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+TabRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+TabRowView position 220 ms curve 0.25,0.10,0.25,1.00

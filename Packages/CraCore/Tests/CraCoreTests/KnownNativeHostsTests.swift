@@ -175,6 +175,23 @@ struct KnownNativeHostsTests {
                 "one linked from Chrome, or the one the person copied into Cra's folder, stays")
     }
 
+    /// Without admin rights an app goes in the person's own Applications folder. Cra looked only in /Applications: it
+    /// wrote no manifest, or with an older copy left there, that copy's, whose proxy can't reach the running app.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3142"), arguments: [
+        (KnownNativeHosts.bitwarden, bitwardenProxy), (KnownNativeHosts.protonPass, protonPassHelper),
+        (KnownNativeHosts.freeDownloadManager, freeDownloadManagerHelper), (KnownNativeHosts.enpass, enpassHelper),
+    ])
+    func theCopyInThePersonsOwnApplicationsFolderComesFirst(host: KnownNativeHosts.Host, everyones: String) throws {
+        let own = Self.home + everyones
+        for (installed, used) in [([own], own), ([everyones], everyones), ([everyones, own], own)] {
+            let written = KnownNativeHosts.manifests(linked: [], exists: installed.contains, home: Self.home)
+            #expect(written.map(\.file) == [host.name + ".json"])
+            let data = try #require(written.first?.data)
+            let manifest = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+            #expect(manifest["path"] as? String == used)
+        }
+    }
+
     static let dLauncherBridge = "Applications/D.Launcher 2.app/Contents/Applications/dBridge2Nm.app/Contents/MacOS/dBridge2Nm"
 
     /// D.Launcher 2 installs its host's manifest only for Chrome, Chromium and Firefox, so after an import from Arc, or
@@ -194,6 +211,25 @@ struct KnownNativeHostsTests {
             "chrome-extension://fngbdhimbgbonhlibfmiemipheabfdmj/", "chrome-extension://japafgjbmccagfkbllkgmnafbcoofccp/",
         ])
         #expect(KnownNativeHosts.manifests(linked: ["sk.ditec.dbridge2.nm.json"], exists: { $0 == helper }, home: Self.home).isEmpty,
+                "one linked from Chrome, or the one the person copied into Cra's folder, stays")
+    }
+
+    static let strongboxProxy = "Applications/Strongbox.app/Contents/MacOS/afproxy"
+
+    /// Strongbox writes its host's manifest only into the browsers it knows, so with nothing imported from one of them
+    /// its extension said "Strongbox Unavailable" with the app running and its browser setting on.
+    @Test(arguments: ["\(home)/\(strongboxProxy)", "/\(strongboxProxy)"])
+    func strongboxInstalledGetsItsManifestWithoutAnImport(helper: String) throws {
+        let written = KnownNativeHosts.manifests(linked: [], exists: { $0 == helper }, home: Self.home)
+        #expect(written.map(\.file) == ["com.markmcguill.strongbox.json"])
+        let data = try #require(written.first?.data)
+        let manifest = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(manifest["name"] as? String == "com.markmcguill.strongbox")
+        #expect(manifest["description"] as? String == "Strongbox Browser AutoFill Extension")
+        #expect(manifest["path"] as? String == helper)
+        #expect(manifest["type"] as? String == "stdio")
+        #expect(manifest["allowed_origins"] as? [String] == ["chrome-extension://mnilpkfepdibngheginihjpknnopchbn/"])
+        #expect(KnownNativeHosts.manifests(linked: ["com.markmcguill.strongbox.json"], exists: { $0 == helper }, home: Self.home).isEmpty,
                 "one linked from Chrome, or the one the person copied into Cra's folder, stays")
     }
 

@@ -1,0 +1,99 @@
+{"format": 1, "source": "DeveloperExtensionsList.swift", "functions": [
+{"id": "DeveloperExtensionsList.addRow(rows:)", "takes": [["rows", "Int"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"rows":40}, "out": {"height":40,"width":250,"x":0,"y":1625}},
+  {"name": "edge 2", "in": {"rows":0}, "out": {"height":40,"width":250,"x":0,"y":8}},
+  {"name": "edge 3", "in": {"rows":50}, "out": {"height":40,"width":250,"x":0,"y":2025}},
+  {"name": "edge 4", "in": {"rows":1728}, "out": {"height":40,"width":250,"x":0,"y":69145}},
+  {"name": "edge 5", "in": {"rows":23}, "out": {"height":40,"width":250,"x":0,"y":945}},
+  {"name": "edge 6", "in": {"rows":4}, "out": {"height":40,"width":250,"x":0,"y":185}}
+]},
+{"id": "DeveloperExtensionsList.arrowGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "DeveloperExtensionsList.arrowHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "DeveloperExtensionsList.firstRowTop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "DeveloperExtensionsList.height(rows:)", "takes": [["rows", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"rows":3599}, "out": 144073},
+  {"name": "edge 2", "in": {"rows":0}, "out": 96},
+  {"name": "edge 3", "in": {"rows":128}, "out": 5233},
+  {"name": "edge 4", "in": {"rows":2}, "out": 193},
+  {"name": "edge 5", "in": {"rows":64}, "out": 2673},
+  {"name": "edge 6", "in": {"rows":100}, "out": 4113}
+]},
+{"id": "DeveloperExtensionsList.iconSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "DeveloperExtensionsList.inset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "DeveloperExtensionsList.manageRow(rows:)", "takes": [["rows", "Int"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"rows":2}, "out": {"height":40,"width":250,"x":0,"y":145}},
+  {"name": "edge 2", "in": {"rows":0}, "out": {"height":40,"width":250,"x":0,"y":48}},
+  {"name": "edge 3", "in": {"rows":256}, "out": {"height":40,"width":250,"x":0,"y":10305}},
+  {"name": "edge 4", "in": {"rows":1}, "out": {"height":40,"width":250,"x":0,"y":105}},
+  {"name": "edge 5", "in": {"rows":3}, "out": {"height":40,"width":250,"x":0,"y":185}},
+  {"name": "edge 6", "in": {"rows":1080}, "out": {"height":40,"width":250,"x":0,"y":43265}}
+]},
+{"id": "DeveloperExtensionsList.nameGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "DeveloperExtensionsList.order(_:name:)", "takes": [["items", "[String]"], ["name", "(String) -> String"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"items":["puzzlepiece"," uBlock Origin Lite "],"name":{"else":"https://github.com/crabrowser/cra/issues/944","table":[[["puzzlepiece"],"uBlock Origin Lite"],[[" uBlock Origin Lite "],"uBlock "],[["uBlock Origin Lite"],"puzzlepiece"]]}}, "out": [" uBlock Origin Lite ","puzzlepiece"]},
+  {"name": "edge 2", "in": {"items":["https://github.com/crabrowser/cra/issues/944","uBlock Origin Lite","uBlock Origin LiteuBlock Origin Lite"],"name":{"else":"puzzlepiece","table":[]}}, "out": ["https://github.com/crabrowser/cra/issues/944","uBlock Origin Lite","uBlock Origin LiteuBlock Origin Lite"]},
+  {"name": "edge 3", "in": {"items":["BitwardeniCloud Passwords"],"name":{"else":" puzzlepiece ","table":[[["BitwardeniCloud Passwords"],"bitwarden"],[["bitwarden"],"bitwarden"]]}}, "out": ["BitwardeniCloud Passwords"]},
+  {"name": "edge 4", "in": {"items":["https://github.com/crabrowser/cra/issues/944 bitwarden"],"name":{"else":"bitwarden","table":[]}}, "out": ["https://github.com/crabrowser/cra/issues/944 bitwarden"]},
+  {"name": "edge 5", "in": {"items":["bitwardeniCloud Passwords","puzzepiece"],"name":{"else":"puzzlepiece","table":[[["puzzepiece"],"-1"]]}}, "out": ["puzzepiece","bitwardeniCloud Passwords"]},
+  {"name": "edge 6", "in": {"items":["https://github.com/crabrowser/cra/issues/944"],"name":{"else":"what is this?","table":[[["https://github.com/crabrowser/cra/issues/944"],"BitwardeniCloud Passwords"]]}}, "out": ["https://github.com/crabrowser/cra/issues/944"]},
+  {"name": "edge 7", "in": {"items":["[1,2]"],"name":{"else":"<b class=\"x\">&amp;</b>","table":[[["[1,2]"],"puzzlepiece"]]}}, "out": ["[1,2]"]},
+  {"name": "edge 8", "in": {"items":["file:///Users/me/a.pdf","puzzlepiecepuzzlepiece","bitwarden.uBlock Origin Lite"],"name":{"else":"bitwarden puzzlepiece","table":[[["puzzlepiecepuzzlepiece"]," https://github.com/crabrowser/cra/issues/944 "],[["true"],"1"],[["file:///Users/me/a.pdf"],"1"],[[" https://github.com/crabrowser/cra/issues/944 "],"iCloud Passwords"]]}}, "out": ["puzzlepiecepuzzlepiece","file:///Users/me/a.pdf","bitwarden.uBlock Origin Lite"]},
+  {"name": "edge 9", "in": {"items":["bitwaden","Https://github.com/crabrowser/cra/issues/944","{\"a\":1}","007"],"name":{"else":"puzzlepiece","table":[[["Https://github.com/crabrowser/cra/issues/944"],"iCloud PasswordsuBlock Origin Lite"],[["{\"a\":1}"],"Bi"],[["iCloud PasswordsuBlock Origin Lite"],"bitwarden"]]}}, "out": ["{\"a\":1}","Https://github.com/crabrowser/cra/issues/944","bitwaden","007"]}
+]},
+{"id": "DeveloperExtensionsList.pinCentreFromEnd", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "DeveloperExtensionsList.placement(button:size:window:screen:)", "takes": [["button", "CGRect"], ["size", "CGSize"], ["window", "CGRect"], ["screen", "CGRect"]], "gives": "(frame: CGRect, arrowX: CGFloat)", "cases": [
+  {"name": "edge 1", "in": {"button":{"height":1233.5,"width":3600.01,"x":900,"y":434.934},"screen":{"height":11.99,"width":1,"x":1232.5,"y":1189},"size":{"height":999,"width":900},"window":{"height":1081,"width":1,"x":3599.01,"y":900}}, "out": {"arrowX":232.5,"frame":{"height":0,"width":900,"x":333.5,"y":1027.684}}},
+  {"name": "edge 2", "in": {"button":{"height":0.5,"width":1233.5,"x":0.5,"y":0.5},"screen":{"height":150,"width":1,"x":540.5,"y":10},"size":{"height":31,"width":250},"window":{"height":1232.5,"width":1081,"x":14.909,"y":0.5}}, "out": {"arrowX":232.5,"frame":{"height":0,"width":250,"x":291.5,"y":-23.25}}},
+  {"name": "edge 3", "in": {"button":{"height":900,"width":900,"x":900,"y":900},"screen":{"height":6,"width":10,"x":899,"y":801},"size":{"height":5,"width":800},"window":{"height":1.01,"width":899,"x":154,"y":900}}, "out": {"arrowX":232.5,"frame":{"height":11,"width":800,"x":109,"y":1315}}},
+  {"name": "edge 4", "in": {"button":{"height":0,"width":1191,"x":49.99,"y":50.99},"screen":{"height":63,"width":25,"x":851,"y":1199},"size":{"height":29,"width":0},"window":{"height":1199,"width":27,"x":850,"y":2100}}, "out": {"arrowX":17.5,"frame":{"height":0,"width":0,"x":851,"y":26.990000000000002}}},
+  {"name": "edge 5", "in": {"button":{"height":0.5,"width":1233.5,"x":0.5,"y":0.5},"screen":{"height":0.98,"width":1199.99,"x":-304.205,"y":0.99},"size":{"height":31,"width":250},"window":{"height":304.205,"width":303.205,"x":1199.99,"y":164.01}}, "out": {"arrowX":17.5,"frame":{"height":0,"width":250,"x":645.7850000000001,"y":-23.25}}},
+  {"name": "edge 6", "in": {"button":{"height":0,"width":1299,"x":0,"y":164},"screen":{"height":249,"width":499,"x":0.001,"y":13},"size":{"height":1079.99,"width":801},"window":{"height":2.25,"width":1000,"x":500,"y":2.25}}, "out": {"arrowX":232.5,"frame":{"height":127,"width":801,"x":-301.999,"y":13}}},
+  {"name": "from the tests 1", "in": {"button":{"height":28,"width":28,"x":900,"y":300},"screen":{"height":1080,"width":1728,"x":0,"y":0},"size":{"height":900,"width":250},"window":{"height":1080,"width":1728,"x":0,"y":0}}, "out": {"arrowX":125,"frame":{"height":290,"width":250,"x":789,"y":0}}},
+  {"name": "from the tests 2", "in": {"button":{"height":28,"width":28,"x":150,"y":850},"screen":{"height":1080,"width":1250,"x":0,"y":0},"size":{"height":153,"width":250},"window":{"height":800,"width":1200,"x":100,"y":100}}, "out": {"arrowX":64,"frame":{"height":159,"width":250,"x":100,"y":681}}}
+]},
+{"id": "DeveloperExtensionsList.rowHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "DeveloperExtensionsList.rowHoverOpacity", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.14}
+]},
+{"id": "DeveloperExtensionsList.rowRect(_:)", "takes": [["index", "Int"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"index":1080}, "out": {"height":40,"width":250,"x":0,"y":43208}},
+  {"name": "edge 2", "in": {"index":10}, "out": {"height":40,"width":250,"x":0,"y":408}},
+  {"name": "edge 3", "in": {"index":2}, "out": {"height":40,"width":250,"x":0,"y":88}},
+  {"name": "edge 4", "in": {"index":96}, "out": {"height":40,"width":250,"x":0,"y":3848}},
+  {"name": "edge 5", "in": {"index":250}, "out": {"height":40,"width":250,"x":0,"y":10008}},
+  {"name": "edge 6", "in": {"index":251}, "out": {"height":40,"width":250,"x":0,"y":10048}}
+]},
+{"id": "DeveloperExtensionsList.separator(rows:)", "takes": [["rows", "Int"]], "gives": "CGRect?", "cases": [
+  {"name": "edge 1", "in": {"rows":8}, "out": {"height":1,"width":226,"x":12,"y":336}},
+  {"name": "edge 2", "in": {"rows":0}, "out": null},
+  {"name": "edge 3", "in": {"rows":255}, "out": {"height":1,"width":226,"x":12,"y":10216}},
+  {"name": "edge 4", "in": {"rows":128}, "out": {"height":1,"width":226,"x":12,"y":5136}},
+  {"name": "edge 5", "in": {"rows":100}, "out": {"height":1,"width":226,"x":12,"y":4016}},
+  {"name": "edge 6", "in": {"rows":4}, "out": {"height":1,"width":226,"x":12,"y":176}}
+]},
+{"id": "DeveloperExtensionsList.separatorOpacity", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.22}
+]},
+{"id": "DeveloperExtensionsList.symbol", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "puzzlepiece"}
+]},
+{"id": "DeveloperExtensionsList.width", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 250}
+]}
+]}

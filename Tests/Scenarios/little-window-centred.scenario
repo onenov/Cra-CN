@@ -2,6 +2,7 @@
 # tab (#1871). Every Little Window counted for the 24 pt cascade, Peeks included, so the only Little Window on screen
 # opened down and right of the middle. A second one on screen still steps the next down and right, so it doesn't hide it.
 # promise: #1871
+requires keyboard a Little Window
 budget rss=1200 stalls50=40
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "peekInEveryTab": true}
 cra://open?url=${PAGE}?n=under

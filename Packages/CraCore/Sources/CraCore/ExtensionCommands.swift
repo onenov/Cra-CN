@@ -49,10 +49,26 @@ public enum ExtensionCommands {
     /// The binding a key press is, outside Global scope. `characters`: the event's characters ignoring
     /// modifiers; `modifiers`: AppKit's flags.
     public static func binding(in bindings: [Binding], characters: String, keyCode: UInt16, modifiers: UInt) -> Binding? {
+        binding(in: bindings, characters: characters, keyCode: keyCode, modifiers: modifiers, typable: { _ in true })
+    }
+
+    /// The same on the keyboard layout `typable` describes (KeyChord.match). The character the key types comes first; when
+    /// no binding has it, the key's place does, as in Chrome (GitHub #3229): the digit row for a digit, which ⇧ turns into
+    /// "!" and AZERTY types only with ⇧, and a letter's QWERTY place on a layout that can't type it (Russian, Greek).
+    public static func binding(in bindings: [Binding], characters: String, keyCode: UInt16, modifiers: UInt,
+                               typable: (String) -> Bool) -> Binding? {
         let held = KeyChord.Modifiers(rawValue: modifiers).intersection([.shift, .control, .option, .command])
         guard !held.isDisjoint(with: [.control, .option, .command]) else { return nil }
+        let candidates = bindings.filter { !$0.global && $0.modifiers == held }
         let key = keyNames[keyCode] ?? characters.uppercased()
-        return bindings.first { !$0.global && $0.key == key && $0.modifiers == held }
+        if let typed = candidates.first(where: { $0.key == key }) { return typed }
+        if let digit = KeyChord.digitKeyCode[keyCode] {
+            return KeyChord.digitKeyCode.values.contains(characters) ? nil : candidates.first { $0.key == digit }
+        }
+        return candidates.first {
+            let letter = $0.key.lowercased()
+            return KeyChord.letterKeyCode[letter] == keyCode && !typable(letter)
+        }
     }
 
     /// Whether a key that is one of Cra's shortcuts goes to an extension that has it too (GitHub #744). Cra's

@@ -1,0 +1,85 @@
+# AppKit sends Home and End as document scroll commands. In the single-line command bar
+# they should move the caret, and End should accept a selected completion like ⌘→.
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"searchSuggestions":false}
+seed history.json [{"url":"https://example.com/","title":"Example","lastVisit":"2026-12-01T12:00:00Z","visitCount":8,"typedCount":4},{"url":"https://[::1]:8443/","title":"Local TLS","lastVisit":"2026-12-01T12:00:00Z","visitCount":8,"typedCount":4}]
+
+cra://open?url=${PAGE}
+expect-log loaded 127\.0\.0\.1
+cra://commandbar?query=abc123
+# The query reaches the field a moment after the bar opens, later on a busy Mac.
+until-log cra://debug?commandBarCommands=noop&label=typed command bar commands typed: query="abc123" field="abc123"
+cra://debug?commandBarCommands=moveToEndOfLine,moveLeft,scrollToBeginningOfDocument&label=home
+expect-log command bar commands home: query="abc123" field="abc123" selected=0\+0$
+cra://debug?commandBarCommands=moveToBeginningOfLine,moveRight,scrollToEndOfDocument&label=end
+expect-log command bar commands end: query="abc123" field="abc123" selected=6\+0$
+cra://dismiss
+
+cra://commandbar
+cra://debug?commandBarEdit=examp
+until-log cra://debug?commandBarRows=example Cra command bar rows example: .*completion=example\.com
+cra://debug?commandBarCommands=scrollToEndOfDocument&label=complete
+expect-log command bar commands complete: query="example\.com" field="example\.com" selected=11\+0$
+cra://dismiss
+
+cra://commandbar
+cra://debug?commandBarEdit=examp
+until-log cra://debug?commandBarRows=example-cmd-right Cra command bar rows example-cmd-right: .*completion=example\.com
+cra://debug?commandBarCommands=moveToRightEndOfLine&label=complete-cmd-right
+expect-log command bar commands complete-cmd-right: query="example\.com" field="example\.com" selected=11\+0$
+cra://dismiss
+
+cra://commandbar
+cra://debug?commandBarEdit=examp
+until-log cra://debug?commandBarRows=example-ctrl-e Cra command bar rows example-ctrl-e: .*completion=example\.com
+cra://debug?commandBarCommands=moveToEndOfParagraph&label=complete-ctrl-e
+expect-log command bar commands complete-ctrl-e: query="example\.com" field="example\.com" selected=11\+0$
+cra://dismiss
+
+cra://commandbar
+cra://debug?commandBarEdit=examp
+until-log cra://debug?commandBarRows=example-cmd-down Cra command bar rows example-cmd-down: .*completion=example\.com
+cra://debug?commandBarCommands=moveToEndOfDocument&label=complete-cmd-down
+expect-log command bar commands complete-cmd-down: query="example\.com" field="example\.com" selected=11\+0$
+cra://dismiss
+
+cra://commandbar
+cra://debug?commandBarEdit=examp
+until-log cra://debug?commandBarRows=example-home Cra command bar rows example-home: .*completion=example\.com
+cra://debug?commandBarCommands=scrollToBeginningOfDocument&label=collapse-home
+expect-log command bar commands collapse-home: query="example\.com" field="example\.com" selected=0\+0$
+cra://dismiss
+
+cra://commandbar
+cra://debug?commandBarEdit=examp
+until-log cra://debug?commandBarRows=example-cmd-left Cra command bar rows example-cmd-left: .*completion=example\.com
+cra://debug?commandBarCommands=moveToLeftEndOfLine&label=collapse-cmd-left
+expect-log command bar commands collapse-cmd-left: query="example\.com" field="example\.com" selected=0\+0$
+cra://dismiss
+
+cra://commandbar
+cra://debug?commandBarEdit=examp
+until-log cra://debug?commandBarRows=example-ctrl-a Cra command bar rows example-ctrl-a: .*completion=example\.com
+cra://debug?commandBarCommands=moveToBeginningOfParagraph&label=collapse-ctrl-a
+expect-log command bar commands collapse-ctrl-a: query="example\.com" field="example\.com" selected=0\+0$
+cra://dismiss
+
+cra://commandbar
+cra://debug?commandBarEdit=examp
+until-log cra://debug?commandBarRows=example-cmd-up Cra command bar rows example-cmd-up: .*completion=example\.com
+cra://debug?commandBarCommands=moveToBeginningOfDocument&label=collapse-cmd-up
+expect-log command bar commands collapse-cmd-up: query="example\.com" field="example\.com" selected=0\+0$
+cra://dismiss
+
+# Saved HTTPS host whose scheme is omitted in the completion must expand to https:// on both End and Home (#3086).
+cra://commandbar
+cra://debug?commandBarEdit=[::1]:8
+until-log cra://debug?commandBarRows=tls-end Cra command bar rows tls-end: .*completion=\[::1\]:8443
+cra://debug?commandBarCommands=scrollToEndOfDocument&label=tls-end
+expect-log command bar commands tls-end: query="https://\[::1\]:8443/" field="https://\[::1\]:8443/" selected=19\+0$
+cra://dismiss
+
+cra://commandbar
+cra://debug?commandBarEdit=[::1]:8
+until-log cra://debug?commandBarRows=tls-home Cra command bar rows tls-home: .*completion=\[::1\]:8443
+cra://debug?commandBarCommands=scrollToBeginningOfDocument&label=tls-home
+expect-log command bar commands tls-home: query="https://\[::1\]:8443/" field="https://\[::1\]:8443/" selected=0\+0$

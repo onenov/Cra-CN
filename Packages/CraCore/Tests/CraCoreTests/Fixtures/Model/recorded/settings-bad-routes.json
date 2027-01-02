@@ -30,6 +30,7 @@
   "openLinksInForeground" : false,
   "peekInEveryTab" : false,
   "peekLinksToOtherSites" : true,
+  "peekOnForceClick" : true,
   "peekOnShiftClick" : true,
   "perfHidesSiteNames" : false,
   "perfRecording" : true,

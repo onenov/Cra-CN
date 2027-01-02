@@ -1,0 +1,10 @@
+{"format": 1, "source": "BookmarkHTML.swift", "functions": [
+{"id": "BookmarkHTML.entries(in:)", "takes": [["html", "String"]], "gives": "[BookmarkHTML.Entry]", "cases": [
+  {"name": "edge 1", "in": {"html":"H"}, "out": []},
+  {"name": "from the tests 1", "in": {"html":"<DT><A HREF=\"right\" TITLE=don't>One</A>\n<DT><A HREF=\"next\">it's \"Two\"</A>"}, "out": [{"bookmark":["One","right"]},{"bookmark":["it's \"Two\"","next"]}]},
+  {"name": "from the tests 2", "in": {"html":"<DT><A TAGS=\"a\"b\" HREF=\"right\">One</A>\n<DT><A HREF=\"next\">it's \"Two\"</A>"}, "out": [{"bookmark":["One","right"]},{"bookmark":["it's \"Two\"","next"]}]},
+  {"name": "from the tests 3", "in": {"html":"<DT><H3 DATA-PERSONAL_TOOLBAR_FOLDER=\"true\">Folder</H3>\n<DT><A DATA-HREF=\"other\">No address</A>\n<DT><A TITLE='the HREF=\"wrong\" one'>No address either</A>\n<DT><A HREF=\"right\" DATA-HREF=\"other\">Keep</A>"}, "out": [{"folder":["Folder",false]},{"bookmark":["Keep","right"]}]},
+  {"name": "from the tests 4", "in": {"html":"<dt> <h3 personal_toolbar_folder = 'TRUE'>Bar</H3>\n<dl><p>\n<DT>\n    <a title='1 > 0' data-href=\"other\" HREF = 'https://example.com/a?x=1&amp;y=2'>One</a>\n<DT><A\n    href = \"https://example.com/b\" ICON=\"icon\">Two</A>\n</dl>"}, "out": [{"folder":["Bar",true]},{"bookmark":["One","https://example.com/a?x=1&amp;y=2"]},{"bookmark":["Two","https://example.com/b"]},"endFolder"]},
+  {"name": "word b", "in": {"html":"<DT><H3 DATA-PERSONAL_TOOLBAR_FOLDER=\"true\">Folder</H3>\n<DT><A DATA-b=\"other\">No address</A>\n<DT><A TITLE='the HREF=\"wrong\" one'>No address either</A>\n<DT><A HREF=\"right\" DATA-HREF=\"other\">Keep</A>"}, "out": [{"folder":["Folder",false]},{"bookmark":["Keep","right"]}]}
+]}
+]}

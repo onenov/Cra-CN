@@ -20,7 +20,8 @@ cra://debug?mcpStep=page_click&tab=n=mail
 until-log cra://debug?agentCards=two agent cards two: '.*', '
 cra://debug?agentCardLook=open&open=1
 expect-log agent card look open: agent .*, agent
-until-log cra://debug?hitAt=200,525 hit at 200,525: AgentCardView
+# A mouse event of the Mac's real pointer, as when another window opens under it, folds the cards: they're opened again.
+until-log cra://debug?agentCardLook=open&open=1 cra://debug?hitAt=200,525 hit at 200,525: AgentCardView
 # Near the right edge the pull has moved the list out from under the card, so a press the strip took would do only that.
 cra://debug?newSpacePull=60
 cra://debug?floatingSidebarOpacity=pulled

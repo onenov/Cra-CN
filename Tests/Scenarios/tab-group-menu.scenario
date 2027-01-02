@@ -18,7 +18,7 @@ cra://debug?windowSize=1280x800
 # Cards off: Arc's menus, as before. Folders from the top: Project (pinned), Trip and Group 1 (Today); Tidy Tabs
 # headers: Reading, then Videos.
 cra://debug?folderMenu=2&label=off
-expect-log folder menu off: Change Icon…\|Rename…\|New Folder Inside\|Icon Color ▸\|──\|Share Folder…[^|]*\|Duplicate\|Move to ▸\|──\|Delete Folder \(archives tabs\)$
+expect-log folder menu off: Change Icon…\|Rename…\|New Folder Inside\|Turn “Trip” into Space\|Icon Color ▸\|──\|Share Folder…[^|]*\|Duplicate\|Move to ▸\|──\|Delete Folder \(archives tabs\)$
 cra://debug?groupMenu=1&label=off
 expect-log group menu off: Remove header$
 
@@ -28,13 +28,13 @@ wait 1
 # Cards on: Dia's rows, Pin and Close below the line, Unpin and Delete on the pinned group, the same rows on the ⌘-click
 # group Group 1, and a Tidy Tabs group's rows, with no New Group.
 cra://debug?folderMenu=2&label=below
-expect-log folder menu below: Colors [^|]*\|──\|Rename…\|Change Icon…\|──\|Pin\|──\|New Tab in Group\|New Group\|──\|Separate Tabs\|Duplicate\|──\|Copy All Links\|Share Group…[^|]*\|Move to ▸\|──\|Close$
+expect-log folder menu below: Colors [^|]*\|──\|Rename…\|Change Icon…\|──\|Pin\|──\|New Tab in Group\|New Group\|──\|Separate Tabs\|Duplicate\|Turn “[^|]*” into Space\|──\|Copy All Links\|Share Group…[^|]*\|Move to ▸\|──\|Close$
 cra://debug?folderMenu=1&label=pinned
-expect-log folder menu pinned: Open All in New Tabs\|──\|Colors [^|]*\|──\|Rename…\|Change Icon…\|──\|Unpin\|──\|New Tab in Group\|New Group\|──\|Separate Tabs\|Duplicate\|──\|Copy All Links\|Share Group…[^|]*\|Move to ▸\|──\|Delete$
+expect-log folder menu pinned: Open All in New Tabs\|──\|Colors [^|]*\|──\|Rename…\|Change Icon…\|──\|Unpin\|──\|New Tab in Group\|New Group\|──\|Separate Tabs\|Duplicate\|Turn “[^|]*” into Space\|──\|Copy All Links\|Share Group…[^|]*\|Move to ▸\|──\|Delete$
 cra://debug?folderMenu=3&label=link
-expect-log folder menu link: Colors [^|]*\|──\|Rename…\|Change Icon…\|──\|Pin\|──\|New Tab in Group\|New Group\|──\|Separate Tabs\|Duplicate\|──\|Copy All Links\|Share Group…[^|]*\|Move to ▸\|──\|Close$
+expect-log folder menu link: Colors [^|]*\|──\|Rename…\|Change Icon…\|──\|Pin\|──\|New Tab in Group\|New Group\|──\|Separate Tabs\|Duplicate\|Turn “[^|]*” into Space\|──\|Copy All Links\|Share Group…[^|]*\|Move to ▸\|──\|Close$
 cra://debug?groupMenu=1&label=tidy
-expect-log group menu tidy: Colors [^|]*\|──\|Pin\|──\|New Tab in Group\|──\|Separate Tabs\|Duplicate\|──\|Copy All Links\|Share Group…[^|]*\|──\|Close$
+expect-log group menu tidy: Colors [^|]*\|──\|Pin\|──\|New Tab in Group\|──\|Separate Tabs\|Duplicate\|Turn “[^|]*” into Space\|──\|Copy All Links\|Share Group…[^|]*\|──\|Close$
 
 # Copy All Links on Trip: each address without its tracker, one per line.
 cra://debug?folderMenu=2&label=links&run=Copy All Links

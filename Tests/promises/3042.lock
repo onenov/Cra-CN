@@ -1,0 +1,4 @@
+#3042  Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::pastEitherEndTheFieldsTextGoesOnWithTheList  9f7e33b552fc
+#3042  Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::theTextsRideThroughTheFieldWithTheRows  ac9ee4ea87a5
+#3042  iOS/CraUITests/BrowserTests.swift::testATextTooLongForTheFieldRidesByItsEnd  f434a2ed8ce9
+#3042  iOS/CraUITests/BrowserTests.swift::testTheTextsRideThroughTheFieldWithTheSuggestions  0327eba5ff55

@@ -1,0 +1,25 @@
+# promise: #3158
+# The file and the page that links to it both use Safari's Engine. The new tab goes
+# while the first 64 KB are in, and the download can finish after that tab is gone.
+home
+budget rss=900 stalls50=20
+cra://open?url=${WEBKIT}/page.html?n=opener
+expect-log loaded localhost \(HTTP 200\)
+cra://debug?cdp=Runtime.evaluate&params={"expression":"String(!!window.open('${TRICKLE}/named/linked.bin'.replace('127.0.0.1','localhost')))","userGesture":true}
+until-log cra://debug?downloadState=linked&hosts=1 download state linked: running=true progress=0\.007 .* hosts=\["localhost"\]
+until-log cra://debug?back=linked back linked: selected=.*page\.html\?n=opener .*today=1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"fetch('${TRICKLE}/finish/linked.bin',{mode:'no-cors'}).then(()=>'released')","awaitPromise":true}
+until-log cra://debug?downloadState=done&listed=1 download state done: running=false .* finished=1 listed=1
+
+# Reopening a tab cannot start the file a second time.
+cra://action/reopenClosedTab
+cra://debug?back=reopen
+expect-log back reopen: selected=.*page\.html\?n=opener .*today=1
+
+# The page itself stays when its own navigation downloads a file.
+cra://open?url=${WEBKIT}/page.html?n=second
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"document.title"} "value":"Fixture second"
+cra://debug?cdp=Runtime.evaluate&params={"expression":"location.href='${WEBKIT}/pack.zip'","userGesture":true}
+until-log cra://debug?downloadState=own&listed=1 download state own: running=false .* finished=2 listed=2
+cra://debug?back=own
+expect-log back own: selected=.*page\.html\?n=second .*today=2

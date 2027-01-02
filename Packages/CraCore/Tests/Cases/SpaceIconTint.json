@@ -1,0 +1,26 @@
+{"format": 1, "source": "SpaceIconTint.swift", "functions": [
+{"id": "SpaceIconTint.colors(rgba:)", "takes": [["rgba", "[UInt8]"]], "gives": "SpaceIconTint.Colors", "cases": [
+  {"name": "edge 1", "in": {"rgba":[8,4]}, "out": "several"},
+  {"name": "edge 2", "in": {"rgba":[5,16,3,45,0,1]}, "out": "one"},
+  {"name": "edge 3", "in": {"rgba":[199]}, "out": "several"},
+  {"name": "edge 4", "in": {"rgba":[2,20,4,144]}, "out": "neutral"}
+]},
+{"id": "SpaceIconTint.style(_:open:)", "takes": [["colors", "SpaceIconTint.Colors"], ["open", "Bool"]], "gives": "SpaceIconTint.Style", "cases": [
+  {"name": "edge 1", "in": {"colors":"neutral","open":false}, "out": "ink"},
+  {"name": "edge 2", "in": {"colors":"several","open":false}, "out": "twoShades"},
+  {"name": "edge 3", "in": {"colors":"one","open":true}, "out": "ownColors"},
+  {"name": "edge 4", "in": {"colors":"several","open":true}, "out": "ownColors"},
+  {"name": "edge 5", "in": {"colors":"neutral","open":true}, "out": "ink"},
+  {"name": "edge 6", "in": {"colors":"one","open":false}, "out": "ink"}
+]},
+{"id": "SpaceIconTint.twoShades(rgba:ink:dark:)", "takes": [["rgba", "[UInt8]"], ["ink", "(r: UInt8, g: UInt8, b: UInt8, a: UInt8)"], ["dark", "Bool"]], "gives": "[UInt8]", "cases": [
+  {"name": "edge 1", "in": {"dark":false,"ink":{"a":217,"b":0,"g":0,"r":9},"rgba":[4,16,16]}, "out": [0,0,0]},
+  {"name": "edge 2", "in": {"dark":true,"ink":{"a":16,"b":0,"g":8,"r":50},"rgba":[6,30,15,254,6,65]}, "out": [3,0,0,16,0,0]},
+  {"name": "edge 3", "in": {"dark":false,"ink":{"a":129,"b":4,"g":0,"r":2},"rgba":[5]}, "out": [0]},
+  {"name": "edge 4", "in": {"dark":true,"ink":{"a":42,"b":41,"g":7,"r":99},"rgba":[1,0]}, "out": [0,0]},
+  {"name": "edge 5", "in": {"dark":true,"ink":{"a":0,"b":3,"g":127,"r":54},"rgba":[5,17,221,5,64,108]}, "out": [0,0,0,0,0,0]},
+  {"name": "edge 6", "in": {"dark":true,"ink":{"a":1,"b":255,"g":1,"r":1},"rgba":[]}, "out": []},
+  {"name": "from the tests 1", "in": {"dark":false,"ink":{"a":255,"b":30,"g":20,"r":10},"rgba":[216,0,39,255,255,255,255,255,0,0,0,0]}, "out": [10,20,30,255,3,7,10,87,0,0,0,0]},
+  {"name": "from the tests 2", "in": {"dark":true,"ink":{"a":128,"b":255,"g":255,"r":255},"rgba":[216,0,39,255,255,255,255,255,0,0,0,0]}, "out": [44,44,44,44,128,128,128,128,0,0,0,0]}
+]}
+]}

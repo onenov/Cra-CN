@@ -1,0 +1,60 @@
+{"format": 1, "source": "ExtensionCommand.swift", "functions": [
+{"id": "ExtensionCommand.commandID(_:)", "takes": [["extensionID", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"extensionID":"newTab/Extension: "}, "out": "extension:newTab/Extension: "},
+  {"name": "edge 2", "in": {"extensionID":" "}, "out": "extension: "},
+  {"name": "edge 3", "in": {"extensionID":"abcabc"}, "out": "extension:abcabc"},
+  {"name": "edge 4", "in": {"extensionID":"HELLO WORLD"}, "out": "extension:HELLO WORLD"},
+  {"name": "edge 5", "in": {"extensionID":"abc"}, "out": "extension:abc"},
+  {"name": "edge 6", "in": {"extensionID":"https://example.com/"}, "out": "extension:https://example.com/"}
+]},
+{"id": "ExtensionCommand.extensionID(commandID:)", "takes": [["commandID", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"commandID":"  "}, "out": null},
+  {"name": "edge 2", "in": {"commandID":"extension:eimadpbcbfnmbkopoojfekhnkhdbieeh"}, "out": "eimadpbcbfnmbkopoojfekhnkhdbieeh"},
+  {"name": "edge 3", "in": {"commandID":"extension:"}, "out": null},
+  {"name": "edge 4", "in": {"commandID":"extension:Extension: Dark Reader"}, "out": "Extension: Dark Reader"},
+  {"name": "edge 5", "in": {"commandID":"extension:  "}, "out": "  "},
+  {"name": "from the tests 1", "in": {"commandID":"extension:abc"}, "out": "abc"}
+]},
+{"id": "ExtensionCommand.iconKey(_:)", "takes": [["extensionID", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"extensionID":"claude"}, "out": "extension-action:claude"},
+  {"name": "edge 1", "in": {"extensionID":" "}, "out": "extension-action: "},
+  {"name": "edge 2", "in": {"extensionID":"extension-action:extension-action:"}, "out": "extension-action:extension-action:extension-action:"},
+  {"name": "edge 3", "in": {"extensionID":" puzzlepiece.extension "}, "out": "extension-action: puzzlepiece.extension "},
+  {"name": "edge 4", "in": {"extensionID":"puzzlepiece.extension"}, "out": "extension-action:puzzlepiece.extension"},
+  {"name": "edge 5", "in": {"extensionID":"  spaced  out "}, "out": "extension-action:  spaced  out "}
+]},
+{"id": "ExtensionCommand.offered(_:)", "takes": [["items", "[ExtensionCommand.Item]"]], "gives": "[ExtensionCommand.Item]", "cases": [
+  {"name": "edge 1", "in": {"items":[{"enabled":true,"extensionID":"extension:","name":"extension:"}]}, "out": [{"enabled":true,"extensionID":"extension:","name":"extension:"}]},
+  {"name": "edge 2", "in": {"items":[{"enabled":true,"extensionID":"eimadpbcbfnmbkopojfekhnkhdbieeh","name":"bc"},{"enabled":false,"extensionID":"Dark reader","name":"Dark Reader"},{"enabled":false,"extensionID":"Dark reader","name":" eimadpbcbfnmbkopoojfekhnkhdbieeh "},{"enabled":false,"extensionID":"nameless","name":"a/b/c.txt"},{"enabled":true,"extensionID":"Dark Reader","name":"extension:"},{"enabled":false,"extensionID":"EXTENSION: DARK READER","name":"ab"}]}, "out": [{"enabled":true,"extensionID":"eimadpbcbfnmbkopojfekhnkhdbieeh","name":"bc"},{"enabled":true,"extensionID":"Dark Reader","name":"extension:"}]},
+  {"name": "edge 3", "in": {"items":[{"enabled":true,"extensionID":"https://g","name":" "},{"enabled":false,"extensionID":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","name":"a\nb\tc"}]}, "out": []},
+  {"name": "edge 4", "in": {"items":[{"enabled":true,"extensionID":" ","name":" "},{"enabled":true,"extensionID":" ","name":" "},{"enabled":true,"extensionID":"abc/Extension: ","name":"extension:"},{"enabled":false,"extensionID":"eimadpbcbfnmbkopoojfekhnkhdbieeh","name":"abc/Extension: "},{"enabled":true,"extensionID":"what is this?","name":"eimadpbcbfnmbkopoojfekhnkhdbieeh"},{"enabled":true,"extensionID":"abc-https://github.com/crabrowser/cra/issues/1580","name":"key=value"}]}, "out": [{"enabled":true,"extensionID":"abc/Extension: ","name":"extension:"},{"enabled":true,"extensionID":"what is this?","name":"eimadpbcbfnmbkopoojfekhnkhdbieeh"},{"enabled":true,"extensionID":"abc-https://github.com/crabrowser/cra/issues/1580","name":"key=value"}]},
+  {"name": "edge 5", "in": {"items":[]}, "out": []},
+  {"name": "edge 6", "in": {"items":[{"enabled":true,"extensionID":"extension:","name":"extension:"},{"enabled":true,"extensionID":"nameless","name":" "},{"enabled":true,"extensionID":"Extension: D","name":"extension-action:"},{"enabled":true,"extensionID":"Extension: Dark Reader","name":"example.com"},{"enabled":true,"extensionID":" https://github.com/crabrowser/cra/issues/1580","name":"Dark Readereimadpbcbfnmbkopoojfekhnkhdbieeh"},{"enabled":true,"extensionID":"what is this?","name":"abc"}]}, "out": [{"enabled":true,"extensionID":"extension:","name":"extension:"},{"enabled":true,"extensionID":"Extension: D","name":"extension-action:"},{"enabled":true,"extensionID":"Extension: Dark Reader","name":"example.com"},{"enabled":true,"extensionID":" https://github.com/crabrowser/cra/issues/1580","name":"Dark Readereimadpbcbfnmbkopoojfekhnkhdbieeh"},{"enabled":true,"extensionID":"what is this?","name":"abc"}]}
+]},
+{"id": "ExtensionCommand.score(query:name:)", "takes": [["q", "String"], ["name", "String"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"name":"Cra Popup Context Fixture","q":"Dark Reader"}, "out": 0},
+  {"name": "edge 2", "in": {"name":"zzz","q":"extension:"}, "out": 80},
+  {"name": "edge 3", "in": {"name":" ","q":"Dark Reader- "}, "out": 0},
+  {"name": "edge 4", "in": {"name":" Dark Reader ","q":"ar"}, "out": 50},
+  {"name": "edge 5", "in": {"name":"cra","q":"extension-action:"}, "out": 0},
+  {"name": "edge 6", "in": {"name":"Dark ReaderDark Reader","q":"reader"}, "out": 68},
+  {"name": "edge 7", "in": {"name":"the start of the title, as before","q":"CMD+SHIFT+T"}, "out": 0},
+  {"name": "from the tests 1", "in": {"name":"Dark Reader","q":"dark"}, "out": 80}
+]},
+{"id": "ExtensionCommand.title(name:)", "takes": [["name", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"name":"extension:"}, "out": "Extension: extension:"},
+  {"name": "edge 2", "in": {"name":")"}, "out": "Extension: )"},
+  {"name": "edge 3", "in": {"name":"Dark Reader"}, "out": "Extension: Dark Reader"},
+  {"name": "edge 4", "in": {"name":"https://example.com/"}, "out": "Extension: https://example.com/"},
+  {"name": "edge 5", "in": {"name":"Extension: Dark Reader"}, "out": "Extension: Extension: Dark Reader"},
+  {"name": "edge 6", "in": {"name":"Cra popup context fixture"}, "out": "Extension: Cra popup context fixture"}
+]},
+{"id": "ExtensionCommand.triggers(name:)", "takes": [["name", "String"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"name":"Extension: "}, "out": ["extension: "]},
+  {"name": "edge 2", "in": {"name":"a"}, "out": ["a"]},
+  {"name": "edge 3", "in": {"name":"abcExtension: Dark Reader"}, "out": ["abcextension: dark reader"]},
+  {"name": "edge 4", "in": {"name":"extension:"}, "out": ["extension:"]},
+  {"name": "edge 5", "in": {"name":"abc"}, "out": ["abc"]},
+  {"name": "edge 6", "in": {"name":"mailto:@example.com"}, "out": ["mailto:@example.com"]}
+]}
+]}

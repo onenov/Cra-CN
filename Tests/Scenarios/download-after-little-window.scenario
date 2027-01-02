@@ -1,0 +1,37 @@
+# A download started by a link's own tab, which closes as the download begins, is reported through the page used last in
+# its profile. When that page has closed since, as a Little Window does, nothing was reported any more: the download's row
+# stood still, and a cancelled one kept running in the list, so Cra asked about it at quit. The engine (-47 and later)
+# now tells the app itself (PagelessDownload).
+home
+budget rss=900 stalls50=30
+cra://open?url=${PAGE}
+wait 2
+cra://open?url=${TRICKLE}/trickle.bin
+wait 4
+cra://debug?downloadState=moving
+expect-log download state moving: running=true
+cra://open?url=${PAGE}?n=little&little=1
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1.5
+cra://debug?littleShown=open
+expect-log little shown open: windows=1
+cra://action/closeLittleWindows
+wait 2
+cra://debug?littleShown=closed
+expect-log little shown closed: windows=0
+cra://debug?download=cancel
+wait 2
+cra://debug?downloadState=cancelled
+expect-log download state cancelled: running=false
+
+# The same with no page left at all: the tab beside it closes, and the next one's cancel still shows.
+cra://open?url=${TRICKLE}/second.bin
+wait 4
+cra://debug?downloadState=second
+expect-log download state second: running=true
+cra://action/closeTab
+wait 2
+cra://debug?download=cancel
+wait 2
+cra://debug?downloadState=second-cancelled
+expect-log download state second-cancelled: running=false

@@ -16,13 +16,13 @@ extension PageCommands {
             MainActor.assumeIsolated {
                 guard let host, let window, let b else { return }
                 guard let info else {
-                    CraLog.note("install app: the engine can't install \(page.url)")
+                    CraLog.note("install app: the engine can't install \(b.isIncognito ? "(incognito)" : CraLog.host(page.url))")
                     host.showCommandToast(L10n.tr("This Page Can’t Be Installed"), action: nil)
                     return
                 }
                 let read = info["name"] as? String ?? page.title
                 let suggested = WebAppName.suggested(title: read, url: info["startURL"] as? String ?? page.url)
-                CraLog.note("install app: \(info["hasManifest"] as? Bool == true ? "manifest" : "no manifest"), name \"\(read)\" → \"\(suggested)\", scope \(info["scope"] as? String ?? "?")")
+                CraLog.note("install app: \(info["hasManifest"] as? Bool == true ? "manifest" : "no manifest"), name \"\(read)\" → \"\(suggested)\", scope on \((info["scope"] as? String).map(CraLog.host) ?? "?")")
                 ask(name: suggested, icon: (info["icon"] as? Data).flatMap(NSImage.init(data:)), over: window) { name in
                     b.finishAppInstall(named: name) { appID in
                         MainActor.assumeIsolated {

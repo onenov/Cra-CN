@@ -436,7 +436,7 @@ final class PerfRecorder: @unchecked Sendable {
     var slowPass: PerfHang? { lock.withLock { state.slowPass } }
 
     /// Whether the Mac had no keyboard or mouse input for a minute: the next samples count as idle.
-    @MainActor func userIdle(_ idle: Bool) { lock.withLock { state.userIdle = idle } }
+    @MainActor func userIdle(_ idle: Bool, soundPlaying: Bool) { lock.withLock { state.userIdle = idle; state.soundPlaying = soundPlaying } }
 
     /// The sites with a frame in each renderer, by pid (Cra.getProcessInfo), for the history's
     /// largest and busiest process.

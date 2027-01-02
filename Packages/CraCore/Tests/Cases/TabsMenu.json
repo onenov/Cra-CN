@@ -1,0 +1,71 @@
+{"format": 1, "source": "TabsMenu.swift", "functions": [
+{"id": "TabsMenu.decided", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["clearToday","newFolder","newTab","nextTab","pinTab","previousTab","resetSpaceTabs","revealTab"]}
+]},
+{"id": "TabsMenu.decides(_:)", "takes": [["id", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"id":"clearToday"}, "out": true},
+  {"name": "from the tests 2", "in": {"id":"duplicateTab"}, "out": false},
+  {"name": "word newFolder", "in": {"id":"newFolder"}, "out": true},
+  {"name": "word newTab", "in": {"id":"newTab"}, "out": true},
+  {"name": "word nextTab", "in": {"id":"nextTab"}, "out": true},
+  {"name": "word pinTab", "in": {"id":"pinTab"}, "out": true},
+  {"name": "word previousTab", "in": {"id":"previousTab"}, "out": true},
+  {"name": "word resetSpaceTabs", "in": {"id":"resetSpaceTabs"}, "out": true},
+  {"name": "word revealTab", "in": {"id":"revealTab"}, "out": true}
+]},
+{"id": "TabsMenu.head", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["newTab","pinTab","promoteLittleWindow","newFolder"]}
+]},
+{"id": "TabsMenu.hidden", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["recentTab","favoriteTab","renameTab","duplicateTab","resetTab","muteTab","item1","item2","item3","item4","item5","item6","item7","item8","item9"]}
+]},
+{"id": "TabsMenu.openIn", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "promoteLittleWindow"}
+]},
+{"id": "TabsMenu.openInName", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Open Little Window or Peek in…"}
+]},
+{"id": "TabsMenu.openInTitle(space:)", "takes": [["space", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"space":"Victor"}, "out": "Open in Victor"},
+  {"name": "edge 1", "in": {"space":"VictorpinTab"}, "out": "Open in VictorpinTab"},
+  {"name": "edge 2", "in": {"space":"%2F%z"}, "out": "Open in %2F%z"},
+  {"name": "edge 3", "in": {"space":"pinTab"}, "out": "Open in pinTab"},
+  {"name": "edge 4", "in": {"space":"https://github.com/crarowser/cra/issues/622"}, "out": "Open in https://github.com/crarowser/cra/issues/622"},
+  {"name": "edge 5", "in": {"space":"Open in Victor"}, "out": "Open in Open in Victor"}
+]},
+{"id": "TabsMenu.sections", "takes": [], "gives": "[[String]]", "cases": [
+  {"name": "value", "out": [["newTab","pinTab","promoteLittleWindow","newFolder"],["nextTab","previousTab","revealTab"],["clearToday","resetSpaceTabs"]]}
+]},
+{"id": "TabsMenu.showsOpenIn(littleWindowWithPage:)", "takes": [["littleWindowWithPage", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"littleWindowWithPage":true}, "out": true},
+  {"name": "from the tests 2", "in": {"littleWindowWithPage":false}, "out": false}
+]},
+{"id": "TabsMenu.state(of:_:)", "takes": [["id", "String"], ["f", "TabsMenu.Facts"]], "gives": "TabsMenu.RowState", "cases": [
+  {"name": "from the tests 1", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":false,"makingSpace":true,"resettablePinned":true,"selection":"none","tabs":2,"window":"normal"},"id":"newTab"}, "out": {"enabled":true,"title":null}},
+  {"name": "from the tests 2", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":false,"makingSpace":true,"resettablePinned":true,"selection":"none","tabs":2,"window":"normal"},"id":"pinTab"}, "out": {"enabled":false,"title":"Pin Tab"}},
+  {"name": "from the tests 3", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":false,"makingSpace":true,"resettablePinned":true,"selection":"none","tabs":2,"window":"normal"},"id":"newFolder"}, "out": {"enabled":false,"title":"New Folder…"}},
+  {"name": "from the tests 4", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":true,"makingSpace":false,"resettablePinned":true,"selection":"pinned","tabs":3,"window":"normal"},"id":"pinTab"}, "out": {"enabled":false,"title":"Unpin Tab"}},
+  {"name": "from the tests 5", "in": {"f":{"cards":false,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"today","tabs":1,"window":"blank"},"id":"pinTab"}, "out": {"enabled":false,"title":"Pin Tab"}},
+  {"name": "from the tests 6", "in": {"f":{"cards":true,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"none","tabs":0,"window":"blank"},"id":"newFolder"}, "out": {"enabled":false,"title":"New Group…"}},
+  {"name": "from the tests 7", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":false,"makingSpace":true,"resettablePinned":true,"selection":"none","tabs":2,"window":"normal"},"id":"nextTab"}, "out": {"enabled":false,"title":null}},
+  {"name": "from the tests 8", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":false,"makingSpace":true,"resettablePinned":true,"selection":"none","tabs":2,"window":"normal"},"id":"revealTab"}, "out": {"enabled":false,"title":null}},
+  {"name": "from the tests 9", "in": {"f":{"cards":false,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"none","tabs":0,"window":"normal"},"id":"nextTab"}, "out": {"enabled":false,"title":null}},
+  {"name": "from the tests 10", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":false,"makingSpace":true,"resettablePinned":true,"selection":"none","tabs":2,"window":"normal"},"id":"clearToday"}, "out": {"enabled":false,"title":null}},
+  {"name": "from the tests 11", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":true,"makingSpace":false,"resettablePinned":true,"selection":"pinned","tabs":3,"window":"normal"},"id":"newFolder"}, "out": {"enabled":true,"title":"New Folder…"}},
+  {"name": "from the tests 12", "in": {"f":{"cards":true,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"none","tabs":0,"window":"normal"},"id":"newFolder"}, "out": {"enabled":true,"title":"New Group…"}},
+  {"name": "from the tests 13", "in": {"f":{"cards":false,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"none","tabs":0,"window":"normal"},"id":"revealTab"}, "out": {"enabled":false,"title":null}},
+  {"name": "from the tests 14", "in": {"f":{"cards":false,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"favorite","tabs":1,"window":"normal"},"id":"pinTab"}, "out": {"enabled":true,"title":"Unpin Tab"}},
+  {"name": "from the tests 15", "in": {"f":{"cards":false,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"none","tabs":0,"window":"normal"},"id":"clearToday"}, "out": {"enabled":false,"title":null}},
+  {"name": "from the tests 16", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":false,"makingSpace":true,"resettablePinned":true,"selection":"none","tabs":2,"window":"normal"},"id":"resetSpaceTabs"}, "out": {"enabled":false,"title":null}},
+  {"name": "from the tests 17", "in": {"f":{"cards":true,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"none","tabs":0,"window":"incognito"},"id":"newFolder"}, "out": {"enabled":false,"title":"New Group…"}},
+  {"name": "from the tests 18", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":true,"makingSpace":false,"resettablePinned":true,"selection":"pinned","tabs":3,"window":"normal"},"id":"newTab"}, "out": {"enabled":true,"title":null}},
+  {"name": "from the tests 19", "in": {"f":{"cards":false,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"none","tabs":0,"window":"normal"},"id":"pinTab"}, "out": {"enabled":false,"title":"Pin Tab"}},
+  {"name": "from the tests 20", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":true,"makingSpace":false,"resettablePinned":true,"selection":"pinned","tabs":3,"window":"normal"},"id":"nextTab"}, "out": {"enabled":false,"title":null}},
+  {"name": "from the tests 21", "in": {"f":{"cards":false,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"today","tabs":1,"window":"normal"},"id":"pinTab"}, "out": {"enabled":true,"title":"Pin Tab"}},
+  {"name": "from the tests 22", "in": {"f":{"cards":false,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"none","tabs":0,"window":"blank"},"id":"newFolder"}, "out": {"enabled":false,"title":"New Folder…"}},
+  {"name": "from the tests 23", "in": {"f":{"cards":false,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"pinned","tabs":1,"window":"normal"},"id":"pinTab"}, "out": {"enabled":true,"title":"Unpin Tab"}},
+  {"name": "from the tests 24", "in": {"f":{"cards":false,"clearableToday":false,"littleWindowInFront":false,"makingSpace":false,"resettablePinned":false,"selection":"today","tabs":2,"window":"normal"},"id":"nextTab"}, "out": {"enabled":true,"title":null}},
+  {"name": "from the tests 25", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":true,"makingSpace":false,"resettablePinned":true,"selection":"pinned","tabs":3,"window":"normal"},"id":"revealTab"}, "out": {"enabled":false,"title":null}},
+  {"name": "word previousTab", "in": {"f":{"cards":false,"clearableToday":true,"littleWindowInFront":false,"makingSpace":true,"resettablePinned":true,"selection":"none","tabs":2,"window":"normal"},"id":"previousTab"}, "out": {"enabled":false,"title":null}}
+]}
+]}

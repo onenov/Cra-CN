@@ -1,0 +1,51 @@
+{"format": 1, "source": "PeekControlLook.swift", "functions": [
+{"id": "PeekControl.pressed(byAction:)", "takes": [["id", "String"]], "gives": "PeekControl?", "cases": [
+  {"name": "edge 1", "in": {"id":"closeWindow"}, "out": "close"},
+  {"name": "edge 2", "in": {"id":"promoteLittleWindow"}, "out": "expand"},
+  {"name": "edge 3", "in": {"id":"https://github.com/crabrowser/cra/issues/385-https://github.com/crabrowser/cra/issues/385"}, "out": null},
+  {"name": "word closeTab", "in": {"id":"closeTab"}, "out": "close"}
+]},
+{"id": "PeekControlLook.Spring.damping", "takes": [["self", "PeekControlLook.Spring"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":{"dampingFraction":1,"response":0}}, "out": "Infinity"},
+  {"name": "edge 2", "in": {"self":{"dampingFraction":35,"response":-0.01}}, "out": -43982.2971502571},
+  {"name": "edge 3", "in": {"self":{"dampingFraction":0,"response":-6}}, "out": 0},
+  {"name": "edge 4", "in": {"self":{"dampingFraction":0.865,"response":0.245}}, "out": 44.366981964982386},
+  {"name": "edge 5", "in": {"self":{"dampingFraction":10000,"response":0.245}}, "out": 512913.0863003744},
+  {"name": "edge 6", "in": {"self":{"dampingFraction":1800,"response":256}}, "out": 88.35729338221293}
+]},
+{"id": "PeekControlLook.Spring.progress(at:)", "takes": [["self", "PeekControlLook.Spring"], ["t", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"dampingFraction":0.865,"response":0.245},"t":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"self":{"dampingFraction":0.865,"response":0.245},"t":0.1}, "out": 0.789492060412383},
+  {"name": "edge 1", "in": {"self":{"dampingFraction":34,"response":34},"t":0.018}, "out": 5.520189179875068e-06},
+  {"name": "edge 2", "in": {"self":{"dampingFraction":401,"response":-0.01},"t":3.574}, "out": "Infinity"},
+  {"name": "edge 3", "in": {"self":{"dampingFraction":0,"response":158},"t":1}, "out": 0.0007906027726981568},
+  {"name": "edge 4", "in": {"self":{"dampingFraction":240.01,"response":0},"t":2.5}, "out": "NaN"},
+  {"name": "from the tests 3", "in": {"self":{"dampingFraction":0.865,"response":0.245},"t":-0.01}, "out": 0}
+]},
+{"id": "PeekControlLook.Spring.stiffness", "takes": [["self", "PeekControlLook.Spring"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":{"dampingFraction":0.865,"response":0.6}}, "out": 109.6622711232151},
+  {"name": "edge 2", "in": {"self":{"dampingFraction":5,"response":0.245}}, "out": 657.6995852454384},
+  {"name": "edge 3", "in": {"self":{"dampingFraction":240.01,"response":0}}, "out": "Infinity"},
+  {"name": "edge 4", "in": {"self":{"dampingFraction":-50,"response":50}}, "out": 0.015791367041742974},
+  {"name": "edge 5", "in": {"self":{"dampingFraction":0.243,"response":1.6}}, "out": 15.421256876702122},
+  {"name": "edge 6", "in": {"self":{"dampingFraction":0.865,"response":158}}, "out": 0.001581413940248255}
+]},
+{"id": "PeekControlLook.hoverSpring", "takes": [], "gives": "PeekControlLook.Spring", "cases": [
+  {"name": "value", "out": {"dampingFraction":0.95,"response":0.15}}
+]},
+{"id": "PeekControlLook.keyPressHold", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "PeekControlLook.of(hovered:pressed:)", "takes": [["hovered", "Bool"], ["pressed", "Bool"]], "gives": "PeekControlLook", "cases": [
+  {"name": "edge 1", "in": {"hovered":false,"pressed":false}, "out": {"lift":0,"scale":1,"shadowOpacity":0.2,"shadowRadius":4}},
+  {"name": "edge 2", "in": {"hovered":true,"pressed":false}, "out": {"lift":1,"scale":1,"shadowOpacity":0.3,"shadowRadius":6}},
+  {"name": "edge 3", "in": {"hovered":false,"pressed":true}, "out": {"lift":0,"scale":0.95,"shadowOpacity":0.2,"shadowRadius":4}},
+  {"name": "edge 4", "in": {"hovered":true,"pressed":true}, "out": {"lift":1,"scale":0.95,"shadowOpacity":0.3,"shadowRadius":4}}
+]},
+{"id": "PeekControlLook.pressSpring", "takes": [], "gives": "PeekControlLook.Spring", "cases": [
+  {"name": "value", "out": {"dampingFraction":0.63,"response":0.28}}
+]},
+{"id": "PeekControlLook.shadowDrop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1}
+]}
+]}

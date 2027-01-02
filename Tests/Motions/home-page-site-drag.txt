@@ -1,0 +1,24 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+CAShapeLayer opacity 0.00→1.00 220 ms curve 0.00,0.00,0.58,1.00
+CAShapeLayer transform.rotation.z 850 ms spring mass=1.00 stiffness=110 damping=16.3
+DialogComponents.body SwiftUI 100 ms curve 0.00,0.00,0.58,1.00
+HomeTipView opacity 0.00→1.00 520 ms spring mass=1.00 stiffness=247 damping=26.7
+HomeTipView transform 520 ms spring mass=1.00 stiffness=247 damping=26.7
+NSView backgroundColor 240 ms spring mass=1.00 stiffness=987 damping=56.5
+NSView position.y 400 ms keyframes 25 linear
+NSView shadowOpacity 240 ms spring mass=1.00 stiffness=987 damping=56.5
+NSView transform 130 ms spring mass=1.00 stiffness=2742 damping=104.7
+NSView transform 240 ms spring mass=1.00 stiffness=987 damping=56.5
+NSView transform 560 ms spring mass=1.00 stiffness=504 damping=24.7
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+RiseCapsule opacity 0.00→1.00 520 ms spring mass=1.00 stiffness=247 damping=26.7
+RiseCapsule transform 520 ms spring mass=1.00 stiffness=247 damping=26.7
+RiseSiteTile opacity 0.00→1.00 520 ms spring mass=1.00 stiffness=247 damping=26.7
+RiseSiteTile position 280 ms curve 0.25,0.10,0.25,1.00
+RiseSiteTile position 320 ms curve 0.25,0.10,0.25,1.00
+RiseSiteTile transform 550 ms spring mass=1.00 stiffness=439 damping=25.1
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00

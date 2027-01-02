@@ -1,0 +1,9 @@
+{"format": 1, "source": "PrimeVideoRules.swift", "functions": [
+{"id": "PrimeVideoRules.lines(subscribed:)", "takes": [["subscribed", "[String]"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"subscribed":[]}, "out": []},
+  {"name": "from the tests 2", "in": {"subscribed":["https://lists.example/extra"]}, "out": []},
+  {"name": "from the tests 3", "in": {"subscribed":["https://ublockorigin.github.io/uAssetsCDN/filters/filters.min.txt"]}, "out": ["primevideo.com,amazon.*##+js(hls-skip, /interstitial/, m.media-amazon.com/images/)"]},
+  {"name": "edge 1", "in": {"subscribed":["www.youtube.com","www.primevideo.com./interstitial/"]}, "out": []},
+  {"name": "edge 2", "in": {"subscribed":["WWW.PRIMEVIDEO.COM","WWW.PRIMEVIDEO.COMwww.primevideo.com","/interstitial/","WWW.PRIMEVIDEO.COM","www.youtube","m.media-amazon.com/images/"]}, "out": []}
+]}
+]}

@@ -1,0 +1,28 @@
+{"format": 1, "source": "GitLabLiveClient.swift", "functions": [
+{"id": "GitLabLiveClient.folderTitle", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Merge Requests"}
+]},
+{"id": "GitLabLiveClient.serverLabel(_:)", "takes": [["server", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"server":"gitlab.com"}, "out": "gitlab.com"},
+  {"name": "edge 2", "in": {"server":"file:///Users/me/a.pdf"}, "out": "/Users/me/a.pdf"},
+  {"name": "edge 3", "in": {"server":"http://GIT.Example.com:80/gitlab/"}, "out": "git.example.com/gitlab"},
+  {"name": "edge 4", "in": {"server":"://"}, "out": ""},
+  {"name": "edge 5", "in": {"server":"http://git.example.com/gitlab.https://"}, "out": "git.example.com/gitlab.https:"},
+  {"name": "edge 6", "in": {"server":"git.example.com:8443/gitlab"}, "out": "git.example.com:8443/gitlab"},
+  {"name": "from the tests 1", "in": {"server":"https://gitlab.com"}, "out": "gitlab.com"},
+  {"name": "from the tests 2", "in": {"server":"https://git.example.com:8443/gitlab/"}, "out": "git.example.com:8443/gitlab"}
+]},
+{"id": "GitLabLiveClient.serverURL(_:)", "takes": [["input", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"input":"https://gitlab.com"}, "out": "https://gitlab.com"},
+  {"name": "from the tests 2", "in": {"input":"https://gitlab.com:443/"}, "out": "https://gitlab.com"},
+  {"name": "from the tests 3", "in": {"input":"http://git.example.test/gitlab/"}, "out": "http://git.example.test/gitlab"},
+  {"name": "edge 1", "in": {"input":"://"}, "out": null},
+  {"name": "edge 2", "in": {"input":"http://GIT.Example.com:80/gitlab//"}, "out": "http://git.example.com/gitlab"},
+  {"name": "from the tests 4", "in": {"input":"https://[::1]:8443/gitlab"}, "out": "https://[::1]:8443/gitlab"},
+  {"name": "from the tests 5", "in": {"input":""}, "out": null},
+  {"name": "from the tests 6", "in": {"input":"git.example.com"}, "out": "https://git.example.com"},
+  {"name": "from the tests 7", "in": {"input":"file:///etc/passwd"}, "out": null},
+  {"name": "from the tests 8", "in": {"input":"HTTPS://GIT.Example.com:443/"}, "out": "https://git.example.com"},
+  {"name": "from the tests 9", "in": {"input":"https://git.example.com:8443/gitlab/"}, "out": "https://git.example.com:8443/gitlab"}
+]}
+]}

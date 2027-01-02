@@ -361,12 +361,13 @@ public extension SidebarDocument {
 
 public extension AppSettings {
     /// The settings as written to the sync folder: what is the same on every Mac. Download
-    /// folders, the engine choice and Cra's language (a restart), the performance recorder, what the Mac shares
+    /// folders, when the downloads were cleared (#652), the engine choice and Cra's language (a restart), the performance recorder, what the Mac shares
     /// (each Mac's own consent) and the one-time prompts and migrations are each Mac's own.
     func forSync() -> AppSettings {
         var s = self
         s.crashReports = .ask
         s.downloadLocations = [:]
+        s.downloadsClearedAt = nil
         s.hasSeenImportPrompt = false
         s.introPlayed = false
         s.chromeEngine = AppSettings().chromeEngine
@@ -389,6 +390,7 @@ public extension AppSettings {
         var s = remote
         s.crashReports = crashReports
         s.downloadLocations = downloadLocations
+        s.downloadsClearedAt = downloadsClearedAt
         s.hasSeenImportPrompt = hasSeenImportPrompt
         s.introPlayed = introPlayed
         s.chromeEngine = chromeEngine

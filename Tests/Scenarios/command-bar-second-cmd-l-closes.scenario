@@ -1,0 +1,76 @@
+# promise: #3242
+# A second ⌘L closes ⌘L's bar, as a second ⌘T closes ⌘T's (#2010) and as Arc's does (ikoshura, with Arc beside Cra).
+# Cra opened it again, so Escape was the only key that closed it.
+# cra://action/editURL is what File ▸ Open Command Bar… (⌘L) runs.
+budget rss=900 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "peekInEveryTab": true, "defaultLinkDestination": {"littleWindow": {}}}
+
+cra://open?url=${PAGE}?n=behind
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1.5
+
+# ⌘L opens the bar on the page's address, and ⌘L again closes it, the page as before.
+cra://action/editURL
+until-log cra://debug?commandBarRows=first Cra command bar rows first: open=1 mode=editURL
+cra://action/editURL
+until-log cra://debug?commandBarRows=second Cra command bar rows second: open=0
+expect-log command bar: ⌘L again, the bar closes$
+cra://debug?browserWindows=second
+expect-log browser windows second: kind=normal .*tabs=\[\S*n=behind\] open=\S*n=behind
+
+# A third opens it again, and with something typed a fourth still closes it.
+cra://action/editURL
+until-log cra://debug?commandBarRows=third Cra command bar rows third: open=1 mode=editURL
+cra://commandbar?query=half typed
+wait 1
+cra://action/editURL
+until-log cra://debug?commandBarRows=fourth Cra command bar rows fourth: open=0
+
+# Over ⌘T's bar ⌘L opens its own, as ⌘T does over ⌘L's.
+cra://action/newTab
+wait 1
+cra://action/editURL
+until-log cra://debug?commandBarRows=t-then-l Cra command bar rows t-then-l: open=1 mode=editURL
+cra://action/editURL
+until-log cra://debug?commandBarRows=t-then-l-twice Cra command bar rows t-then-l-twice: open=0
+
+# With the keys themselves, the second one going to the bar's field. And over the developer bar, whose address ⌘L edits in
+# place (#663; Developer Mode is off for the fixture server until it's switched on).
+cra://debug?key=l,37,1048576
+until-log cra://debug?urlFieldEdit=state url field state: not editing, command bar open, panel centred w=
+cra://debug?key=l,37,1048576
+until-log cra://debug?commandBarRows=key-again Cra command bar rows key-again: open=0
+cra://action/toggleDeveloperMode
+wait 1
+cra://debug?key=l,37,1048576
+until-log cra://debug?urlFieldEdit=state url field state: not editing, command bar open, panel developer w=
+cra://debug?key=l,37,1048576
+until-log cra://debug?commandBarRows=developer-again Cra command bar rows developer-again: open=0
+cra://action/toggleDeveloperMode
+wait 1
+
+# A Peek's address bar: the second ⌘L closes the bar and leaves the Peek.
+cra://debug?cdp=Runtime.evaluate&params={"expression":"String(!!window.open('${PAGE}?n=peek'))","userGesture":true}
+expect-log peek: from
+wait 1.5
+cra://action/editURL
+until-log cra://debug?overlaysLeft=peek-bar overlays left peek-bar: shown=[1-9] orphaned=0$
+cra://action/editURL
+until-log cra://debug?overlaysLeft=peek-closed overlays left peek-closed: shown=0 orphaned=0$
+cra://debug?peekClose=peek&attempt=closeButton
+wait 1.5
+expect-log peek close: the page closed
+
+# A Little Window's.
+cra://open?url=${PAGE}?n=little&little=1
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1.5
+cra://action/editURL
+until-log cra://debug?commandBarRows=little Cra command bar rows little little: open=1 mode=editURL
+cra://action/editURL
+until-log cra://debug?commandBarRows=little-again Cra command bar rows little-again: open=0
+reject-log Cra command bar rows little-again little: open=1
+cra://debug?littleShown=after
+expect-log little shown after: windows=1
+reject-log fault:

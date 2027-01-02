@@ -1,0 +1,32 @@
+# promise: #3109
+# A page can add history by itself. Chromium skips those pages until the first click or key on it, then Back reaches
+# them, and no load says so. A held swipe asks the page itself, as Chromium's arrow does: the arrow showed and the lift
+# went back, but Cra still had "can't go back" from the last load, so the list never opened.
+budget rss=900 stalls50=40
+pace 0.2
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "hapticFeedbackOnSpaceSwipe": false}
+
+cra://open?url=${PAGE}?n=one
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"history.pushState({},'','?n=two');history.pushState({},'','?n=three')","userGesture":false}
+wait 1
+cra://debug?swipeBack=untouched
+expect-log swipe back untouched: can=0$
+
+# The first touch of the page, with no load after it.
+cra://debug?cdp=Runtime.evaluate&params={"expression":"1","userGesture":true}
+wait 1
+cra://debug?swipeBack=touched
+expect-log swipe back touched: can=1$
+cra://debug?holdSwipe=back
+expect-log held swipe back: tracking$
+wait 1
+cra://debug?historyMenu=late
+expect-log history menu late: rows=2 .* selected=1$
+cra://debug?holdSwipe=-0.07
+cra://debug?holdSwipe=lift
+wait 1
+cra://debug?back=jump
+expect-log back jump: selected=\S+n=one back=0 today=1$
+reject-log fault:

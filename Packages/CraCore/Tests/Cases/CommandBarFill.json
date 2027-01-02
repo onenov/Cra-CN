@@ -1,0 +1,12 @@
+{"format": 1, "source": "CommandBarFill.swift", "functions": [
+{"id": "CommandBarFill.address(_:)", "takes": [["url", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"url":"<B CLASS=\"X\">&AMP;</B>"}, "out": "<B CLASS=\"X\">&AMP;</B>"},
+  {"name": "edge 2", "in": {"url":"http://.https://www.example.com/a/"}, "out": ".https://www.example.com/a"},
+  {"name": "edge 3", "in": {"url":"https://github.com/"}, "out": "https://github.com"},
+  {"name": "edge 4", "in": {"url":"https://www.example.com/a/"}, "out": "https://www.example.com/a/"},
+  {"name": "edge 5", "in": {"url":"https://github.com/VictorKildahl/c"}, "out": "https://github.com/VictorKildahl/c"},
+  {"name": "edge 6", "in": {"url":"a\nb\tc"}, "out": "a\nb\tc"},
+  {"name": "from the tests 1", "in": {"url":"http://www.example.com/"}, "out": "example.com"},
+  {"name": "from the tests 2", "in": {"url":"http://127.0.0.1:18960/3.html"}, "out": "127.0.0.1:18960/3.html"}
+]}
+]}

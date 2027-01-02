@@ -20,8 +20,8 @@ relaunch
 # history has loaded.
 wait 11
 cra://open?url=${PAGE}?n=first
+# Chrome's look at the disk can take a few seconds on a busy Mac, so pages load until a search has its answer.
 wait 3
-cra://open?url=${PAGE}?n=second
-expect-log GET /page.html\?n=downloads-1-gone-1
+until-log cra://open?url=${PAGE}?n=second GET /page.html\?n=downloads-1-gone-1
 cra://debug?downloadState=relaunched
 expect-log download state relaunched: .* finished=0$

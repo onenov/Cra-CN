@@ -31,8 +31,9 @@ expect-log Cra cdp Runtime.evaluate .*"value":"then Space,Space,KeyK,ArrowDown,K
 cra://debug?unusedKeys=shortcuts
 expect-log unused keys shortcuts: 0
 
-# Typing in a field of the page still types.
-cra://debug?cdp=Runtime.evaluate&params={"expression":"document.body.insertAdjacentHTML('beforeend','<input id=note>');document.getElementById('note').focus();'field focused'"}
+# Typing in a field of the page still types. The field asks for no corrections: macOS 27 writes a lone i as I, and its
+# bubble for that holds the test's commands until the next key.
+cra://debug?cdp=Runtime.evaluate&params={"expression":"document.body.insertAdjacentHTML('beforeend','<input id=note autocorrect=off autocapitalize=off spellcheck=false>');document.getElementById('note').focus();'field focused'"}
 expect-log Cra cdp Runtime.evaluate .*"value":"field focused"
 cra://debug?key=h,4,0&page=1&app=1
 cra://debug?key=%20,49,0&page=1&app=1

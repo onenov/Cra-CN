@@ -1,0 +1,43 @@
+{"format": 1, "source": "FindCommand.swift", "functions": [
+{"id": "FindCommand.effect(barShown:)", "takes": [["self", "FindCommand"], ["barShown", "Bool"]], "gives": "FindCommand.Effect", "cases": [
+  {"name": "edge 1", "in": {"barShown":false,"self":"useSelection"}, "out": "searchSelection"},
+  {"name": "edge 2", "in": {"barShown":false,"self":{"step":{"forward":false}}}, "out": "showBar"},
+  {"name": "edge 3", "in": {"barShown":true,"self":"show"}, "out": "showBar"},
+  {"name": "edge 4", "in": {"barShown":true,"self":{"step":{"forward":false}}}, "out": {"search":{"forward":false}}},
+  {"name": "edge 5", "in": {"barShown":true,"self":{"step":{"forward":true}}}, "out": {"search":{"forward":true}}}
+]},
+{"id": "FindCommand.maximumSelectionLength", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 250}
+]},
+{"id": "FindCommand.query(fromSelection:)", "takes": [["selection", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"selection":"expression"}, "out": "expression"},
+  {"name": "edge 2", "in": {"selection":" "}, "out": null},
+  {"name": "edge 3", "in": {"selection":"\nb"}, "out": "b"},
+  {"name": "edge 4", "in": {"selection":"b-A"}, "out": "b-A"},
+  {"name": "edge 5", "in": {"selection":"a\nb\tc"}, "out": "a"},
+  {"name": "edge 6", "in": {"selection":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "out": null},
+  {"name": "from the tests 1", "in": {"selection":"Arc"}, "out": "Arc"},
+  {"name": "from the tests 2", "in": {"selection":"Prefilled"}, "out": "Prefilled"},
+  {"name": "from the tests 3", "in": {"selection":"first\nsecond"}, "out": "first"},
+  {"name": "from the tests 4", "in": {"selection":"  two words \n"}, "out": "two words"},
+  {"name": "from the tests 5", "in": {"selection":"it's \"quoted\""}, "out": "it's \"quoted\""},
+  {"name": "from the tests 6", "in": {"selection":"tab\tinside\u2028next"}, "out": "tab\tinside"},
+  {"name": "from the tests 7", "in": {"selection":"<b>&amp; literal."}, "out": "<b>&amp; literal."},
+  {"name": "from the tests 8", "in": {"selection":"  spaces kept inside  "}, "out": "spaces kept inside"}
+]},
+{"id": "FindCommand.selectionParams", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "{\"expression\":\"(()=>{const s=getSelection();if(!s)return '';const t=s.toString(),q=t.trim();if(q&&q.length<=250&&s.rangeCount)s.collapseToStart();return t})()\",\"returnByValue\":true}"}
+]},
+{"id": "FindCommand.selectionScript", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "(()=>{const s=getSelection();if(!s)return '';const t=s.toString(),q=t.trim();if(q&&q.length<=250&&s.rangeCount)s.collapseToStart();return t})()"}
+]},
+{"id": "FindCommand.selectionWait", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]},
+{"id": "FindCommand.showsBarWithSelection(barHasKeys:)", "takes": [["self", "FindCommand"], ["barHasKeys", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"barHasKeys":true,"self":{"step":{"forward":true}}}, "out": false},
+  {"name": "edge 2", "in": {"barHasKeys":true,"self":"show"}, "out": false},
+  {"name": "edge 3", "in": {"barHasKeys":false,"self":"useSelection"}, "out": false},
+  {"name": "edge 4", "in": {"barHasKeys":false,"self":"show"}, "out": true}
+]}
+]}

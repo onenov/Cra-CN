@@ -1,0 +1,34 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+CAShapeLayer lineWidth 200 ms curve 0.25,0.10,0.25,1.00
+CAShapeLayer opacity 0.00→1.00 200 ms curve 0.42,0.00,1.00,1.00
+CAShapeLayer strokeColor 200 ms curve 0.25,0.10,0.25,1.00
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+DownloadsTrayView opacity 120 ms curve 0.25,0.10,0.25,1.00
+NSView position.x 280 ms spring mass=1.00 stiffness=1134 damping=54.9
+NSView position.x 400 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewSpacePlusView sublayerTransform.translation.x 100 ms curve 0.42,0.00,1.00,1.00
+NewSpacePlusView transform.scale 200 ms keyframes 3 linear
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+NowPlayingTrayView opacity 120 ms curve 0.25,0.10,0.25,1.00
+ShellView.animateSidebar frames 260 ms
+SidebarLabel transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill opacity 0.40→1.00 80 ms curve 0.00,0.00,1.00,1.00
+SidebarURLPill opacity 1.00→0.00 60 ms curve 0.42,0.00,1.00,1.00
+SidebarURLPill transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill transform.translation.x 60 ms curve 0.00,0.00,0.58,1.00
+SpaceCreationView opacity 120 ms curve 0.25,0.10,0.25,1.00
+SpaceCreationView position 120 ms curve 0.25,0.10,0.25,1.00
+SpaceCreationView position.x 400 ms spring mass=1.00 stiffness=939 damping=61.3
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+SpacePagerView position 120 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView position.x 400 ms spring mass=1.00 stiffness=939 damping=61.3
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+UpdateBannerView opacity 120 ms curve 0.25,0.10,0.25,1.00
+_TtCC3Cra14DividerRowViewP33_F63F5AF9CB0B73F37A5DE6B2FA2A5AFB11ClearButton opacity 150 ms curve 0.25,0.10,0.25,1.00

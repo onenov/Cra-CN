@@ -1,0 +1,20 @@
+{"format": 1, "source": "FloatingSidebarClick.swift", "functions": [
+{"id": "FloatingSidebarClick.focusesBrowserWindow(isMouseDown:craIsActive:onTrafficLights:browserInUse:)", "takes": [["isMouseDown", "Bool"], ["craIsActive", "Bool"], ["onTrafficLights", "Bool"], ["browserInUse", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"browserInUse":false,"craIsActive":true,"isMouseDown":true,"onTrafficLights":true}, "out": false},
+  {"name": "from the tests 2", "in": {"browserInUse":true,"craIsActive":true,"isMouseDown":true,"onTrafficLights":false}, "out": false},
+  {"name": "from the tests 3", "in": {"browserInUse":true,"craIsActive":false,"isMouseDown":true,"onTrafficLights":true}, "out": false},
+  {"name": "from the tests 4", "in": {"browserInUse":false,"craIsActive":true,"isMouseDown":true,"onTrafficLights":false}, "out": true},
+  {"name": "from the tests 5", "in": {"browserInUse":true,"craIsActive":false,"isMouseDown":true,"onTrafficLights":false}, "out": true},
+  {"name": "from the tests 6", "in": {"browserInUse":false,"craIsActive":true,"isMouseDown":false,"onTrafficLights":false}, "out": false},
+  {"name": "from the tests 7", "in": {"browserInUse":true,"craIsActive":false,"isMouseDown":false,"onTrafficLights":false}, "out": false},
+  {"name": "edge 1", "in": {"browserInUse":false,"craIsActive":false,"isMouseDown":false,"onTrafficLights":false}, "out": false},
+  {"name": "edge 2", "in": {"browserInUse":false,"craIsActive":false,"isMouseDown":false,"onTrafficLights":true}, "out": false},
+  {"name": "edge 3", "in": {"browserInUse":true,"craIsActive":false,"isMouseDown":false,"onTrafficLights":true}, "out": false},
+  {"name": "edge 4", "in": {"browserInUse":true,"craIsActive":true,"isMouseDown":false,"onTrafficLights":false}, "out": false},
+  {"name": "edge 5", "in": {"browserInUse":false,"craIsActive":true,"isMouseDown":false,"onTrafficLights":true}, "out": false},
+  {"name": "edge 6", "in": {"browserInUse":true,"craIsActive":true,"isMouseDown":false,"onTrafficLights":true}, "out": false},
+  {"name": "edge 7", "in": {"browserInUse":false,"craIsActive":false,"isMouseDown":true,"onTrafficLights":false}, "out": true},
+  {"name": "edge 8", "in": {"browserInUse":false,"craIsActive":false,"isMouseDown":true,"onTrafficLights":true}, "out": false},
+  {"name": "edge 9", "in": {"browserInUse":true,"craIsActive":true,"isMouseDown":true,"onTrafficLights":true}, "out": false}
+]}
+]}

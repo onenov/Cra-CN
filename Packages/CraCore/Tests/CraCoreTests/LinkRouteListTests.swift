@@ -3,8 +3,16 @@ import CraCore
 import Foundation
 import Testing
 
-/// Dragging a route in the Air Traffic Control sheet (#258, #2529).
+/// The routes in the Air Traffic Control sheet (#258, #2529, #3112).
 struct LinkRouteListTests {
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3112"), arguments: [
+        (-24, 28, 11, 0), (0, 28, 11, 0), (56, 28, 11, 56), (307.5, 28, 11, 307.5),
+        (350, 28, 11, 308), (90, 26, 2, 52), (14, 28, 0, 0),
+    ] as [(CGFloat, CGFloat, Int, CGFloat)])
+    func addAddressStaysBetweenTheFirstAndLastField(scrolled: CGFloat, step: CGFloat, additional: Int, offset: CGFloat) {
+        #expect(LinkRouteList.addAddressOffset(scrolled: scrolled, step: step, additional: additional) == offset)
+    }
+
     @Test(arguments: [
         (0, 2, "bcad"), (0, 3, "bcda"), (3, 0, "dabc"), (2, 1, "acbd"), (1, 1, "abcd"),
         (1, 99, "acdb"), (2, -5, "cabd"),

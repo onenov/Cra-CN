@@ -1,0 +1,74 @@
+{"format": 1, "source": "FindBarLayout.swift", "functions": [
+{"id": "FindBarLayout.Arrow.box", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":12.75,"width":11.75}}
+]},
+{"id": "FindBarLayout.Arrow.headDepth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "FindBarLayout.Arrow.headWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "FindBarLayout.Arrow.length", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "FindBarLayout.Arrow.line", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.75}
+]},
+{"id": "FindBarLayout.Arrow.strokes(up:)", "takes": [["up", "Bool"]], "gives": "[(from: CGPoint, to: CGPoint)]", "cases": [
+  {"name": "edge 1", "in": {"up":false}, "out": [{"from":{"x":5.875,"y":11.875},"to":{"x":5.875,"y":0.875}},{"from":{"x":5.875,"y":0.875},"to":{"x":0.875,"y":5.875}},{"from":{"x":5.875,"y":0.875},"to":{"x":10.875,"y":5.875}}]},
+  {"name": "edge 2", "in": {"up":true}, "out": [{"from":{"x":5.875,"y":0.875},"to":{"x":5.875,"y":11.875}},{"from":{"x":5.875,"y":11.875},"to":{"x":0.875,"y":6.875}},{"from":{"x":5.875,"y":11.875},"to":{"x":10.875,"y":6.875}}]}
+]},
+{"id": "FindBarLayout.Trailing.showsArrows", "takes": [["self", "FindBarLayout.Trailing"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"nothing"}, "out": false},
+  {"name": "edge 2", "in": {"self":{"matches":["https://github.com/crabrowser/cra/issues/18121/27"]}}, "out": true},
+  {"name": "edge 3", "in": {"self":"notFound"}, "out": false}
+]},
+{"id": "FindBarLayout.buttonFrames(in:arrows:)", "takes": [["size", "CGSize"], ["arrows", "Bool"]], "gives": "(close: CGRect, down: CGRect?, up: CGRect?)", "cases": [
+  {"name": "edge 1", "in": {"arrows":true,"size":{"height":200,"width":204.99}}, "out": {"close":{"height":26,"width":26,"x":175.99,"y":87},"down":{"height":26,"width":26,"x":143.99,"y":87},"up":{"height":26,"width":26,"x":117.99000000000001,"y":87}}},
+  {"name": "edge 2", "in": {"arrows":false,"size":{"height":0.008,"width":4}}, "out": {"close":{"height":26,"width":26,"x":-25,"y":-13},"down":null,"up":null}},
+  {"name": "edge 3", "in": {"arrows":true,"size":{"height":26,"width":3}}, "out": {"close":{"height":26,"width":26,"x":-26,"y":0},"down":{"height":26,"width":26,"x":-58,"y":0},"up":{"height":26,"width":26,"x":-84,"y":0}}},
+  {"name": "edge 4", "in": {"arrows":true,"size":{"height":10,"width":61}}, "out": {"close":{"height":26,"width":26,"x":32,"y":-8},"down":{"height":26,"width":26,"x":0,"y":-8},"up":{"height":26,"width":26,"x":-26,"y":-8}}},
+  {"name": "edge 5", "in": {"arrows":true,"size":{"height":6.01,"width":7.01}}, "out": {"close":{"height":26,"width":26,"x":-21.990000000000002,"y":-10},"down":{"height":26,"width":26,"x":-53.99,"y":-10},"up":{"height":26,"width":26,"x":-79.99000000000001,"y":-10}}},
+  {"name": "edge 6", "in": {"arrows":true,"size":{"height":51,"width":26}}, "out": {"close":{"height":26,"width":26,"x":-3,"y":13},"down":{"height":26,"width":26,"x":-35,"y":13},"up":{"height":26,"width":26,"x":-61,"y":13}}},
+  {"name": "from the tests 1", "in": {"arrows":false,"size":{"height":32,"width":300}}, "out": {"close":{"height":26,"width":26,"x":271,"y":3},"down":null,"up":null}}
+]},
+{"id": "FindBarLayout.closeGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "FindBarLayout.notFound", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "NOT FOUND"}
+]},
+{"id": "FindBarLayout.notFoundRed", "takes": [], "gives": "(r: Double, g: Double, b: Double)", "cases": [
+  {"name": "value", "out": {"b":0.26,"g":0.36,"r":0.8}}
+]},
+{"id": "FindBarLayout.placeholder", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Find in page..."}
+]},
+{"id": "FindBarLayout.size", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":32,"width":300}}
+]},
+{"id": "FindBarLayout.step(for:)", "takes": [["key", "FindBarLayout.Key"]], "gives": "Bool?", "cases": [
+  {"name": "edge 1", "in": {"key":"up"}, "out": false},
+  {"name": "edge 2", "in": {"key":"other"}, "out": null},
+  {"name": "edge 3", "in": {"key":"down"}, "out": true}
+]},
+{"id": "FindBarLayout.textGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "FindBarLayout.textTrailingEdge(in:arrows:)", "takes": [["size", "CGSize"], ["arrows", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"arrows":false,"size":{"height":9,"width":16}}, "out": -21},
+  {"name": "edge 2", "in": {"arrows":true,"size":{"height":10,"width":799.99}}, "out": 704.99},
+  {"name": "edge 3", "in": {"arrows":false,"size":{"height":1.75,"width":9.99}}, "out": -27.009999999999998},
+  {"name": "edge 4", "in": {"arrows":true,"size":{"height":16,"width":16}}, "out": -79},
+  {"name": "edge 5", "in": {"arrows":false,"size":{"height":3,"width":5}}, "out": -32},
+  {"name": "edge 6", "in": {"arrows":false,"size":{"height":205,"width":12}}, "out": -25}
+]},
+{"id": "FindBarLayout.trailing(query:matches:active:)", "takes": [["query", "String"], ["matches", "Int?"], ["active", "Int"]], "gives": "FindBarLayout.Trailing", "cases": [
+  {"name": "edge 1", "in": {"active":3,"matches":27,"query":"cra"}, "out": {"matches":["3/27"]}},
+  {"name": "edge 2", "in": {"active":27,"matches":-1,"query":""}, "out": "nothing"},
+  {"name": "edge 3", "in": {"active":0,"matches":null,"query":"Find in page..."}, "out": "nothing"},
+  {"name": "edge 4", "in": {"active":32,"matches":0,"query":"Find in page..."}, "out": "notFound"},
+  {"name": "edge 5", "in": {"active":301,"matches":2,"query":"CRA"}, "out": {"matches":["2/2"]}},
+  {"name": "edge 6", "in": {"active":-3,"matches":27,"query":"Find in page..."}, "out": {"matches":["1/27"]}}
+]}
+]}

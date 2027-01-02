@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><title>work</title>
+<!-- scripts/perf/bench.sh's "pages" part. ?do=work times what a web app does to its page (rows made, sorted, filtered, restyled
+     and laid out, 10 rounds after 3 to warm up) and posts the median. ?do=video plays moving.mp4 (6 s of 720p at 60 frames a
+     second, over and over) and posts every second how many frames it has shown and dropped. -->
+<style>body{font:13px system-ui;margin:20px} li{padding:2px 6px;border-bottom:1px solid #ddd} li.odd{background:#eef;font-weight:600}</style></head>
+<body><h1>Work page</h1><ul id="list"></ul><video id="v" muted loop playsinline width="1000" hidden></video>
+<script>
+const what = new URLSearchParams(location.search).get('do'), list = document.getElementById('list');
+function post(kind, more) { return fetch('/mark', {method: 'POST', body: JSON.stringify({kind, n: what, t: Date.now(), ...more})}).catch(() => {}); }
+function round(seed) {
+  const from = performance.now(), rows = [];
+  for (let i = 0; i < 3000; i++) rows.push({id: i, key: (i * 7919 + seed) % 3001, name: 'Row ' + i});
+  list.replaceChildren(...rows.map(r => { const li = document.createElement('li'); li.textContent = r.name; li.dataset.key = r.key; return li; }));
+  let height = list.offsetHeight;
+  rows.sort((a, b) => a.key - b.key).forEach(r => list.appendChild(list.children[r.id % list.children.length]));
+  height += list.offsetHeight;
+  for (const li of list.children) li.classList.toggle('odd', li.dataset.key % 2 === 1);
+  height += list.offsetHeight;
+  for (const li of list.children) li.hidden = li.dataset.key % 3 === 0;
+  return [performance.now() - from, height + list.offsetHeight];
+}
+if (what === 'work') setTimeout(async () => {
+  const times = [];
+  for (let i = 0; i < 13; i++) { const [ms] = round(i); if (i >= 3) times.push(ms); await new Promise(r => setTimeout(r, 60)); }
+  times.sort((a, b) => a - b); post('work', {ms: times[5]});
+}, 1500);
+if (what === 'video') {
+  const v = document.getElementById('v'); v.hidden = false; v.src = 'moving.mp4'; v.play();
+  setInterval(() => { const q = v.getVideoPlaybackQuality(); post('video', {shown: q.totalVideoFrames, dropped: q.droppedVideoFrames}); }, 1000);
+}
+</script></body></html>

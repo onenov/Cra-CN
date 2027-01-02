@@ -32,6 +32,29 @@ struct SpaceSearchEngineTests {
         #expect(ChromiumSearchEngine.forSpace(keyword: "@history", default: Self.bing, among: Self.rows) == Self.bing)
     }
 
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3264"))
+    func aKeywordThatOnlyOpensAPageCannotSearchForASpace() throws {
+        let link = ChromiumSearchEngine(name: "Handbook", keyword: "guide", url: "https://docs.test/handbook")
+        let rows = Self.rows + [link]
+        #expect(!ChromiumSearchEngine.spaceChoices(among: rows).contains(link))
+        #expect(ChromiumSearchEngine.shortcut(for: "guide", among: rows) == link)
+        // An older copy could save this choice. The space now searches with the profile again.
+        #expect(ChromiumSearchEngine.forSpace(keyword: "guide", default: E.google, among: rows) == E.google)
+        let work = try space("Work", "guide")
+        #expect(SpaceSearchElsewhere.list([work], default: E.google, among: rows).isEmpty)
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3264"))
+    func aSavedKeywordSkipsDeactivatedAndDiscoveredSites() {
+        var engine = E.wiki
+        engine.isActive = 2
+        let rows = [E.google, engine]
+        #expect(!ChromiumSearchEngine.spaceChoices(among: rows).contains(engine))
+        #expect(ChromiumSearchEngine.forSpace(keyword: engine.keyword, default: E.google, among: rows) == E.google)
+        #expect(ChromiumSearchEngine.forSpace(keyword: engine.keyword, default: E.google, among: [engine, E.wiki]) == E.wiki)
+        #expect(ChromiumSearchEngine.forSpace(keyword: E.autoYouTube.keyword, default: E.google, among: Self.rows) == E.google)
+    }
+
     @Test func beforeWebDataLoadsCrasOwnListStandsIn() {
         // A profile that hasn't loaded yet has no rows; Cra's own engines still resolve.
         let kagi = ChromiumSearchEngine.forSpace(keyword: "kagi.com", default: E.google, among: [])

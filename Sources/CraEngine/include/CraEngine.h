@@ -190,6 +190,9 @@ CRA_EXPORT @interface CraSSLStatus : NSObject
 /// opens the pane once Chromium's call has returned.
 - (BOOL)browser:(CraBrowser *)browser opensSplitForDownloadURL:(NSString *)url
   clickModifiers:(NSUInteger)clickModifiers clickAge:(NSTimeInterval)clickAge;
+/// The page's context menu copied a link: Copy Link Address, or Copy Link to Highlight (#3156). Chromium copies it;
+/// its own "Link copied" toast is off (runMessageLoop's --disable-features), so the app says so in its own.
+- (void)browserCopiedLink:(CraBrowser *)browser;
 /// The page's context menu on an image: Capture Image… at `point` (page points from the top
 /// left). Without it the menu has no such item.
 - (void)browser:(CraBrowser *)browser requestsCaptureOfImageAt:(NSPoint)point;
@@ -820,6 +823,10 @@ CRA_EXPORT @interface CraEngineRuntime : NSObject
 /// Image As…, Save Link As…, an extension's saveAs: true), which opens the save panel as in Chrome (#2321).
 + (void)setSaveAsDownloadDestinationHandler:(void (^)(NSString * _Nullable profilePath, NSString *suggestedName, BOOL saveAs,
                                                       void (^completion)(NSString * _Nullable path)))handler;
+/// A download's progress while no page can tell of it (`browser:didUpdateDownload:`): the page that started it and the
+/// profile's last used page are both closed. `incognito`: it is off the record. On the main thread. Engine -47 and later:
+/// ask respondsToSelector: first.
++ (void)setPagelessDownloadHandler:(void (^)(CraDownloadInfo *download, BOOL incognito))handler;
 /// Pauses, resumes or cancels a download still in progress, from its row's menu (GitHub #272); NO
 /// when Chromium has no download in progress by that id. Its next update reports the change. Keep and
 /// Discard answer a held one, and are NO for any other (GitHub #3051).
@@ -1068,6 +1075,14 @@ FOUNDATION_EXTERN NSString *_Nullable CraAttachChildWindow(NSWindow *parent, NSW
 FOUNDATION_EXTERN NSString *_Nullable CraCallAttachChildWindow(IMP original, NSWindow *parent, NSWindow *_Nullable child,
                                                                NSInteger place)
     NS_SWIFT_NAME(craCallAttachChildWindow(_:_:_:_:));
+
+/// `app` sends `action` through `superclass`'s own `sendAction:to:from:` (what `super` does in an override; NSApplication for AppKit's), with an
+/// exception the action raises caught: its name and reason, or nil when nothing threw; `sent` is then the answer. Writing
+/// Tools raised from a page's menu when the text it was opened for was gone, and Cra quit (crash-writing-tools-no-view).
+/// Swift can't catch it.
+FOUNDATION_EXTERN NSString *_Nullable CraSendActionCatching(NSApplication *app, Class superclass, SEL action,
+                                                            id _Nullable target, id _Nullable sender, BOOL *sent)
+    NS_SWIFT_NAME(craSendActionCatching(_:_:_:_:_:_:));
 
 /// Crash reports name the Objective-C exception that stopped Cra (crash-window-layout-exception): takes over AppKit's
 /// +[NSApplication _crashOnException:] and ends the app with the exception's name, reason and thrown-at frames as its

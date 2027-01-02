@@ -1,0 +1,36 @@
+{"format": 1, "source": "AppReplacedAtLaunch.swift", "functions": [
+{"id": "AppReplacedAtLaunch.atLaunch(engineWhole:codeChanged:reopened:)", "takes": [["engineWhole", "Bool"], ["codeChanged", "Bool"], ["reopened", "Bool"]], "gives": "AppReplacedAtLaunch.Step", "cases": [
+  {"name": "edge 1", "in": {"codeChanged":false,"engineWhole":false,"reopened":false}, "out": "wait"},
+  {"name": "edge 2", "in": {"codeChanged":false,"engineWhole":false,"reopened":true}, "out": "quit"},
+  {"name": "edge 3", "in": {"codeChanged":false,"engineWhole":true,"reopened":false}, "out": "start"},
+  {"name": "edge 4", "in": {"codeChanged":true,"engineWhole":false,"reopened":false}, "out": "wait"},
+  {"name": "edge 5", "in": {"codeChanged":true,"engineWhole":false,"reopened":true}, "out": "quit"},
+  {"name": "edge 6", "in": {"codeChanged":false,"engineWhole":true,"reopened":true}, "out": "start"},
+  {"name": "edge 7", "in": {"codeChanged":true,"engineWhole":true,"reopened":false}, "out": "wait"},
+  {"name": "edge 8", "in": {"codeChanged":true,"engineWhole":true,"reopened":true}, "out": "quit"}
+]},
+{"id": "AppReplacedAtLaunch.engineData(frameworks:framework:version:)", "takes": [["frameworks", "String"], ["framework", "String"], ["version", "String?"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"framework":"/Applications/Cra.app/Contents/Frameworks/Cra Framework.framework/Versions/159.0.8154.108/Resources/icudtl.dat","frameworks":")/Resources/icudtl.dat /","version":"http://localhost:3000"}, "out": ")/Resources/icudtl.dat ///Applications/Cra.app/Contents/Frameworks/Cra Framework.framework/Versions/159.0.8154.108/Resources/icudtl.dat.framework/Versions/http://localhost:3000/Resources/icudtl.dat"},
+  {"name": "edge 2", "in": {"framework":"/Applications/Cra.app/Contents/Frameworks/Cra Framework.framework/Versions/159.0.8154.108/Resources/icudtl.dat/Applications/Cra.app/Contents/Frameworks/Cra Framework.framework/Versions/159.0.8154.108/Resources/icudtl.dat","frameworks":"Cra Framework","version":null}, "out": "Cra Framework//Applications/Cra.app/Contents/Frameworks/Cra Framework.framework/Versions/159.0.8154.108/Resources/icudtl.dat/Applications/Cra.app/Contents/Frameworks/Cra Framework.framework/Versions/159.0.8154.108/Resources/icudtl.dat.framework/Versions/Current/Resources/icudtl.dat"},
+  {"name": "edge 3", "in": {"framework":" /Applications/Cra.app/Contents/Frameworks ","frameworks":" /Applications/Cra.app/Contents/Frameworks/Cra Framework.framework/Versions/Current/Resources/icudtl.dat ","version":")/Resources/icudtl.dat"}, "out": " /Applications/Cra.app/Contents/Frameworks/Cra Framework.framework/Versions/Current/Resources/icudtl.dat / /Applications/Cra.app/Contents/Frameworks .framework/Versions/)/Resources/icudtl.dat/Resources/icudtl.dat"},
+  {"name": "edge 4", "in": {"framework":")/Resources/icudtl.dat","frameworks":"/","version":"Hello World"}, "out": "//)/Resources/icudtl.dat.framework/Versions/Hello World/Resources/icudtl.dat"},
+  {"name": "edge 5", "in": {"framework":")/Resource","frameworks":"JAVASCRIPT:ALERT(1)","version":"crash-app-replaced-at-launch"}, "out": "JAVASCRIPT:ALERT(1)/)/Resource.framework/Versions/crash-app-replaced-at-launch/Resources/icudtl.dat"},
+  {"name": "edge 6", "in": {"framework":"192.16.0.1","frameworks":"a,b;c/","version":"159.0.8154.108"}, "out": "a,b;c//192.16.0.1.framework/Versions/159.0.8154.108/Resources/icudtl.dat"}
+]},
+{"id": "AppReplacedAtLaunch.interval", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]},
+{"id": "AppReplacedAtLaunch.patience", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "AppReplacedAtLaunch.reopenedKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "CRA_REOPENED_AFTER_REPLACE"}
+]},
+{"id": "AppReplacedAtLaunch.whileWaiting(installedWhole:waited:)", "takes": [["installedWhole", "Bool"], ["waited", "Double"]], "gives": "AppReplacedAtLaunch.Step", "cases": [
+  {"name": "edge 1", "in": {"installedWhole":true,"waited":799}, "out": "reopen"},
+  {"name": "edge 2", "in": {"installedWhole":false,"waited":2}, "out": "wait"},
+  {"name": "edge 3", "in": {"installedWhole":false,"waited":-0.75}, "out": "wait"},
+  {"name": "edge 4", "in": {"installedWhole":false,"waited":1234.5}, "out": "quit"},
+  {"name": "from the tests 1", "in": {"installedWhole":false,"waited":30}, "out": "quit"}
+]}
+]}

@@ -1,0 +1,21 @@
+{"format": 1, "source": "TabCustomIcon.swift", "functions": [
+{"id": "TabCustomIcon.emojiPrefix", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "custom-emoji-"}
+]},
+{"id": "TabCustomIcon.followsTheme(key:)", "takes": [["key", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"key":"custom-"}, "out": false},
+  {"name": "edge 2", "in": {"key":"custom-symbol-1"}, "out": true}
+]},
+{"id": "TabCustomIcon.imagePrefix", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "custom-"}
+]},
+{"id": "TabCustomIcon.isPicture(key:)", "takes": [["key", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"key":"custom-"}, "out": true},
+  {"name": "edge 2", "in": {"key":"example.com"}, "out": false},
+  {"name": "from the tests 1", "in": {"key":"custom-emoji-🍕-00000001-0000-4000-8000-000000000001"}, "out": false},
+  {"name": "from the tests 2", "in": {"key":"custom-symbol-envelope.open.fill-00000001-0000-4000-8000-000000000001"}, "out": false}
+]},
+{"id": "TabCustomIcon.symbolPrefix", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "custom-symbol-"}
+]}
+]}

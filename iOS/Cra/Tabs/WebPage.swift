@@ -78,6 +78,12 @@ final class WebPage: NSObject, WKNavigationDelegate, WKUIDelegate, UIScrollViewD
     /// The page's saved history is being restored and the saved scroll is small: put it at the
     /// top when the scroll view reports the restored position.
     var restoresAtTop = false
+    /// The person typed or picked something in the page, or gave it a file, since it loaded (`MobilePageMemory.script`).
+    private(set) var wasTypedIn = false
+    /// How many of the page's frames have a video in Picture in Picture: one can take it over from another.
+    private(set) var picturesInPicture = 0
+    /// The page showing answers a form that was sent (a POST).
+    private(set) var answersForm = false
     /// Called when the main frame's document has drawn (`drawnScript`): what a new tab from the search sheet waits
     /// for under its cover (`MobileSheetLeave`).
     var onDrawn: (() -> Void)?
@@ -159,10 +165,18 @@ final class WebPage: NSObject, WKNavigationDelegate, WKUIDelegate, UIScrollViewD
     /// The address the main frame last asked for, to tell WebKit's empty about:blank for an
     /// address it refuses from a page (`answerRefusalShownAsBlank`).
     private var requestedURL: URL?
+    private var requestSentForm = false
     /// The address the error page is being put up at: its own navigation is let through.
     var errorPageAddress: URL?
     /// Captured before WebKit opens the link menu; its interaction location is no longer reliable afterwards.
     var linkPressPoint: CGPoint?
+    let touchWatch = PageTouchWatch()
+    /// When a finger last came down on the page, on `ProcessInfo.systemUptime`'s clock.
+    var lastTouch: TimeInterval?
+    /// Which files the page may save without a question, and those waiting for the answer to one (`decideDownload`). A
+    /// page let go with some waiting answers WebKit no for each.
+    var downloadConsent = MobileDownloadConsent()
+    var waitingDownloads: [MobilePageAnswer<Bool>] = []
     /// Page Zoom from the page menu, 1 at the page's own size. The page is laid out again at the screen's width divided
     /// by it, through WebKit's view scale (Safari's page zoom, reached by key as Firefox for iOS does), not `pageZoom`,
     /// which shrinks the page without laying it out again (`MobilePageZoom.laysPageOutAgain`, #1002).
@@ -201,6 +215,14 @@ final class WebPage: NSObject, WKNavigationDelegate, WKUIDelegate, UIScrollViewD
         didSet { if barMiddle != oldValue { readShownColours(now: true) } }
     }
 
+    /// What `MobilePageMedia` has wait for a tap, in WebKit's terms: `.video` is a video even without sound.
+    private static var mediaWaitingForTap: WKAudiovisualMediaTypes {
+        var types: WKAudiovisualMediaTypes = []
+        if MobilePageMedia.waitsForTap(makesSound: true) { types.insert(.audio) }
+        if MobilePageMedia.waitsForTap(makesSound: false) { types.insert(.video) }
+        return types
+    }
+
     init(tab: MobileTab, configuration supplied: WKWebViewConfiguration? = nil, opener: WebPage? = nil) {
         tabID = tab.id
         isIncognito = tab.isIncognito
@@ -212,7 +234,7 @@ final class WebPage: NSObject, WKNavigationDelegate, WKUIDelegate, UIScrollViewD
         // page needs its own one handler, script and site-specific blocker lists.
         configuration.userContentController = WKUserContentController()
         configuration.allowsInlineMediaPlayback = true
-        configuration.mediaTypesRequiringUserActionForPlayback = .all
+        configuration.mediaTypesRequiringUserActionForPlayback = Self.mediaWaitingForTap
         configuration.defaultWebpagePreferences.preferredContentMode = .mobile
         // Safari's user agent, not an in-app web view's: x.com sent that to Safari (#1071).
         configuration.applicationNameForUserAgent = MobileUserAgent.applicationName(systemVersion: UIDevice.current.systemVersion)
@@ -237,10 +259,9 @@ final class WebPage: NSObject, WKNavigationDelegate, WKUIDelegate, UIScrollViewD
         }
         webView.navigationDelegate = self
         webView.uiDelegate = self
-        // Only watches where a press starts, so the link menu opens by its link (#2269).
-        let press = UILongPressGestureRecognizer()
-        press.delegate = self
-        webView.addGestureRecognizer(press)
+        // Only watches where a press starts and how long it lasts, so the link menu opens by its link (#2269, #3256).
+        touchWatch.delegate = self
+        webView.addGestureRecognizer(touchWatch)
         webView.scrollView.delegate = self
         // The bar rides the finger itself, not the scroll view's own events: a page with nothing
         // to scroll (one exactly as tall as the screen) still drags it away, and a resize of the
@@ -251,6 +272,7 @@ final class WebPage: NSObject, WKNavigationDelegate, WKUIDelegate, UIScrollViewD
         controller.add(WeakScriptHandler(self), name: "craDrawn")
         controller.add(WeakScriptHandler(self), name: MobileDarkWebsites.messageName)
         controller.add(WeakScriptHandler(self), contentWorld: .defaultClient, name: MobilePageTouch.messageName)
+        controller.add(WeakScriptHandler(self), contentWorld: .defaultClient, name: MobilePageMemory.messageName)
         installScripts()
         observations = [
             webView.observe(\.title) { [weak self] _, _ in self?.changed() },
@@ -292,6 +314,8 @@ final class WebPage: NSObject, WKNavigationDelegate, WKUIDelegate, UIScrollViewD
         controller.addUserScript(WKUserScript(source: Self.failedRequestScript, injectionTime: .atDocumentStart, forMainFrameOnly: false))
         controller.addUserScript(WKUserScript(source: Self.drawnScript, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         controller.addUserScript(WKUserScript(source: MobilePageTouch.script, injectionTime: .atDocumentStart, forMainFrameOnly: false,
+                                              in: .defaultClient))
+        controller.addUserScript(WKUserScript(source: MobilePageMemory.script, injectionTime: .atDocumentStart, forMainFrameOnly: false,
                                               in: .defaultClient))
         if darkWebsites {
             controller.addUserScript(WKUserScript(source: MobileDarkWebsites.script, injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -402,6 +426,15 @@ final class WebPage: NSObject, WKNavigationDelegate, WKUIDelegate, UIScrollViewD
             let claim = MobilePageTouch.claim(message: message.body)
             guard let delay = LaunchOptions.touchClaimDelay else { return touchClaim.formUnion(claim) }
             return DispatchQueue.main.asyncAfter(deadline: .now() + delay) { self.touchClaim.formUnion(claim) }
+        }
+        if message.name == MobilePageMemory.messageName {
+            switch (message.body as? String).flatMap(MobilePageMemory.Message.init) {
+            case .typed: wasTypedIn = true
+            case .pictureOn: picturesInPicture += 1
+            case .pictureOff: picturesInPicture = max(0, picturesInPicture - 1)
+            case nil: break
+            }
+            return
         }
         if message.name == MobileDarkWebsites.messageName {
             // Past the page's ends (pulled down, or a page shorter than the screen) the colour is the page's
@@ -557,7 +590,9 @@ final class WebPage: NSObject, WKNavigationDelegate, WKUIDelegate, UIScrollViewD
             return
         }
         if navigationAction.shouldPerformDownload {
-            return decisionHandler(.download, preferences)
+            return decideDownload(fromFrame: navigationAction.targetFrame?.isMainFrame == false) {
+                decisionHandler($0 ? .download : .cancel, preferences)
+            }
         }
         // A Browse for Me page's follow-up chip: a new Browse for Me in a tab of its own.
         if let url = navigationAction.request.url, url.scheme == "cra-edit" {
@@ -598,6 +633,7 @@ final class WebPage: NSObject, WKNavigationDelegate, WKUIDelegate, UIScrollViewD
         }
         if navigationAction.targetFrame?.isMainFrame == true {
             requestedURL = navigationAction.request.url
+            requestSentForm = navigationAction.request.httpMethod?.uppercased() == "POST"
             applyBlocking(for: navigationAction.request.url)
         }
         // "Open App Links in... Native App": a tapped link to another site goes to its app when
@@ -626,6 +662,9 @@ final class WebPage: NSObject, WKNavigationDelegate, WKUIDelegate, UIScrollViewD
         blockedCount = 0
         countedHosts = []
         isTranslated = false
+        wasTypedIn = false
+        picturesInPicture = 0
+        answersForm = requestSentForm
         runProceduralHiding()
         changed()
         answerRefusalShownAsBlank(requested: requestedURL)

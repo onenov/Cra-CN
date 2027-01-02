@@ -1,0 +1,19 @@
+{"format": 1, "source": "PeekVeil.swift", "functions": [
+{"id": "PeekVeil.end(for:)", "takes": [["self", "PeekVeil"], ["peek", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"peek":"00000006-0000-4000-8000-000000000006","self":{}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "PeekVeil.hide(for:)", "takes": [["self", "PeekVeil"], ["peek", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"peek":"00000004-0000-4000-8000-000000000004","self":{}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "PeekVeil.isOn", "takes": [["self", "PeekVeil"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": false}
+]},
+{"id": "PeekVeil.show(for:)", "takes": [["self", "PeekVeil"], ["peek", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"peek":"00000006-0000-4000-8000-000000000006","self":{}}, "out": {"result":true,"self":{"changed":{"owner":"00000006-0000-4000-8000-000000000006"}}}},
+  {"name": "edge 2", "in": {"peek":"00000004-0000-4000-8000-000000000004","self":{}}, "out": {"result":true,"self":{"changed":{"owner":"00000004-0000-4000-8000-000000000004"}}}},
+  {"name": "edge 3", "in": {"peek":"00000007-0000-4000-8000-000000000007","self":{}}, "out": {"result":true,"self":{"changed":{"owner":"00000007-0000-4000-8000-000000000007"}}}},
+  {"name": "edge 4", "in": {"peek":"00000003-0000-4000-8000-000000000003","self":{}}, "out": {"result":true,"self":{"changed":{"owner":"00000003-0000-4000-8000-000000000003"}}}},
+  {"name": "edge 5", "in": {"peek":"00000005-0000-4000-8000-000000000005","self":{}}, "out": {"result":true,"self":{"changed":{"owner":"00000005-0000-4000-8000-000000000005"}}}},
+  {"name": "edge 6", "in": {"peek":"00000001-0000-4000-8000-000000000001","self":{}}, "out": {"result":true,"self":{"changed":{"owner":"00000001-0000-4000-8000-000000000001"}}}}
+]}
+]}

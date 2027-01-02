@@ -1,0 +1,29 @@
+{"format": 1, "source": "HistoryPage.swift", "functions": [
+{"id": "HistoryPage.action", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "viewArchive"}
+]},
+{"id": "HistoryPage.inLittleWindow(showing:)", "takes": [["page", "String?"]], "gives": "HistoryPage.InLittleWindow", "cases": [
+  {"name": "from the tests 1", "in": {"page":""}, "out": "opens"},
+  {"name": "from the tests 2", "in": {"page":"chrome://history"}, "out": "stays"},
+  {"name": "from the tests 3", "in": {"page":null}, "out": "opens"},
+  {"name": "from the tests 4", "in": {"page":"chrome://history/"}, "out": "stays"},
+  {"name": "from the tests 5", "in": {"page":"https://example.com/"}, "out": "browserWindow"}
+]},
+{"id": "HistoryPage.reused(fromIncognito:tabs:)", "takes": [["fromIncognito", "Bool"], ["tabs", "[(id: UUID, url: String, lastActive: Date)]"]], "gives": "UUID?", "cases": [
+  {"name": "from the tests 1", "in": {"fromIncognito":true,"tabs":[{"id":"00000001-0000-4000-8000-000000000001","lastActive":"1970-01-01T00:00:01Z","url":"chrome://history/"},{"id":"00000002-0000-4000-8000-000000000002","lastActive":"1970-01-01T00:00:02Z","url":"chrome://history/grouped"},{"id":"00000003-0000-4000-8000-000000000003","lastActive":"1970-01-01T00:00:03Z","url":"https://example.com/?u=chrome://history"}]}, "out": "00000002-0000-4000-8000-000000000002"},
+  {"name": "from the tests 2", "in": {"fromIncognito":true,"tabs":[]}, "out": null},
+  {"name": "from the tests 3", "in": {"fromIncognito":true,"tabs":[{"id":"00000001-0000-4000-8000-000000000001","lastActive":"1970-01-01T00:00:03Z","url":"https://example.com/?u=chrome://history"}]}, "out": null},
+  {"name": "from the tests 4", "in": {"fromIncognito":false,"tabs":[{"id":"00000001-0000-4000-8000-000000000001","lastActive":"1970-01-01T00:00:01Z","url":"chrome://history/"},{"id":"00000002-0000-4000-8000-000000000002","lastActive":"1970-01-01T00:00:02Z","url":"chrome://history/grouped"},{"id":"00000003-0000-4000-8000-000000000003","lastActive":"1970-01-01T00:00:03Z","url":"https://example.com/?u=chrome://history"}]}, "out": null},
+  {"name": "edge 1", "in": {"fromIncognito":false,"tabs":[{"id":"00000005-0000-4000-8000-000000000005","lastActive":"2026-01-15T12:00:00Z","url":"viewArchive"},{"id":"00000005-0000-4000-8000-000000000005","lastActive":"2025-12-16T12:00:00Z","url":"192.168.0.1"}]}, "out": null},
+  {"name": "edge 2", "in": {"fromIncognito":true,"tabs":[{"id":"00000005-0000-4000-8000-000000000005","lastActive":"2025-12-16T12:00:00Z","url":"chrome://history"},{"id":"00000004-0000-4000-8000-000000000004","lastActive":"2026-01-15T12:00:00.500Z","url":"chrome://history"}]}, "out": "00000004-0000-4000-8000-000000000004"},
+  {"name": "edge 3", "in": {"fromIncognito":true,"tabs":[{"id":"00000007-0000-4000-8000-000000000007","lastActive":"2026-01-14T12:00:00Z","url":"GITHUB.COM/A/B"},{"id":"00000008-0000-4000-8000-000000000008","lastActive":"2025-01-15T12:00:00Z","url":"../.."}]}, "out": null},
+  {"name": "edge 4", "in": {"fromIncognito":false,"tabs":[{"id":"00000004-0000-4000-8000-000000000004","lastActive":"2026-01-15T12:00:00.500Z","url":"%2F%zz"},{"id":"00000005-0000-4000-8000-000000000005","lastActive":"2026-01-15T11:59:00.500Z","url":"%2f%zz"},{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2026-01-17T12:00:00Z","url":"mailto:a@example.com"}]}, "out": null},
+  {"name": "edge 5", "in": {"fromIncognito":true,"tabs":[{"id":"00000005-0000-4000-8000-000000000005","lastActive":"2026-01-14T12:00:00Z","url":"chrome://history/grouped"},{"id":"00000001-0000-4000-8000-000000000001","lastActive":"1970-01-01T00:00:01Z","url":"chrome://history/"},{"id":"00000002-0000-4000-8000-000000000002","lastActive":"1970-01-01T00:00:02Z","url":"chrome://history/grouped"},{"id":"00000003-0000-4000-8000-000000000003","lastActive":"1970-01-01T00:00:03Z","url":"https://example.com/?u=chrome://history"}]}, "out": "00000005-0000-4000-8000-000000000005"}
+]},
+{"id": "HistoryPage.triggers", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["history","show history","browsing history"]}
+]},
+{"id": "HistoryPage.url", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "chrome://history"}
+]}
+]}

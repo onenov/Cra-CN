@@ -1,0 +1,126 @@
+{"format": 1, "source": "AppIconBundle.swift", "functions": [
+{"id": "AppIconBundle.change(bundleHasFinderIcon:)", "takes": [["bundleHasFinderIcon", "Bool"]], "gives": "AppIconBundle.Change", "cases": [
+  {"name": "from the tests 1", "in": {"bundleHasFinderIcon":true}, "out": "takeOff"},
+  {"name": "from the tests 2", "in": {"bundleHasFinderIcon":false}, "out": "none"}
+]},
+{"id": "AppIconBundle.dockImage(picked:defaultID:bundleIconStale:)", "takes": [["picked", "String"], ["defaultID", "String"], ["bundleIconStale", "Bool"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"bundleIconStale":false,"defaultID":"segments","picked":"mono"}, "out": "mono"},
+  {"name": "from the tests 2", "in": {"bundleIconStale":true,"defaultID":"segments","picked":"segments"}, "out": "segments"},
+  {"name": "from the tests 3", "in": {"bundleIconStale":false,"defaultID":"segments","picked":"segments"}, "out": null},
+  {"name": "from the tests 4", "in": {"bundleIconStale":false,"defaultID":"segments","picked":"neon"}, "out": "neon"},
+  {"name": "from the tests 5", "in": {"bundleIconStale":false,"defaultID":"segments","picked":"candy"}, "out": "candy"},
+  {"name": "from the tests 6", "in": {"bundleIconStale":false,"defaultID":"segments","picked":"arcade"}, "out": "arcade"},
+  {"name": "from the tests 7", "in": {"bundleIconStale":false,"defaultID":"segments","picked":"custom"}, "out": "custom"},
+  {"name": "from the tests 8", "in": {"bundleIconStale":false,"defaultID":"segments","picked":"violet"}, "out": "violet"},
+  {"name": "from the tests 9", "in": {"bundleIconStale":true,"defaultID":"segments","picked":"original"}, "out": "original"},
+  {"name": "from the tests 10", "in": {"bundleIconStale":false,"defaultID":"segments","picked":"midnight"}, "out": "midnight"},
+  {"name": "from the tests 11", "in": {"bundleIconStale":false,"defaultID":"segments","picked":"landscape"}, "out": "landscape"},
+  {"name": "from the tests 12", "in": {"bundleIconStale":false,"defaultID":"segments","picked":"mono-sand"}, "out": "mono-sand"},
+  {"name": "from the tests 13", "in": {"bundleIconStale":false,"defaultID":"segments","picked":"mono-amber"}, "out": "mono-amber"},
+  {"name": "from the tests 14", "in": {"bundleIconStale":false,"defaultID":"segments","picked":"mono-coral"}, "out": "mono-coral"}
+]},
+{"id": "AppIconBundle.drawsLayered(_:macOSMajor:)", "takes": [["picked", "String"], ["macOSMajor", "Int"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"macOSMajor":14,"picked":"mono"}, "out": false},
+  {"name": "from the tests 2", "in": {"macOSMajor":26,"picked":"mono"}, "out": true},
+  {"name": "from the tests 3", "in": {"macOSMajor":27,"picked":"neon"}, "out": false}
+]},
+{"id": "AppIconBundle.hasCustomIcon(finderInfo:)", "takes": [["finderInfo", "[UInt8]"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"finderInfo":[]}, "out": false},
+  {"name": "from the tests 2", "in": {"finderInfo":[0,0,0,0,0,0,0,0,4]}, "out": false},
+  {"name": "from the tests 3", "in": {"finderInfo":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}, "out": false},
+  {"name": "edge 1", "in": {"finderInfo":[6]}, "out": false},
+  {"name": "edge 2", "in": {"finderInfo":[8,8,1]}, "out": false},
+  {"name": "edge 3", "in": {"finderInfo":[32,255]}, "out": false},
+  {"name": "from the tests 4", "in": {"finderInfo":[0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}, "out": true}
+]},
+{"id": "AppIconBundle.hasFinderIcon(finderInfo:iconFile:)", "takes": [["finderInfo", "[UInt8]?"], ["iconFile", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"finderInfo":null,"iconFile":true}, "out": true},
+  {"name": "from the tests 2", "in": {"finderInfo":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"iconFile":false}, "out": true},
+  {"name": "edge 1", "in": {"finderInfo":[1],"iconFile":false}, "out": true},
+  {"name": "edge 2", "in": {"finderInfo":[0,32],"iconFile":false}, "out": true},
+  {"name": "edge 3", "in": {"finderInfo":[0,0,0],"iconFile":false}, "out": true},
+  {"name": "from the tests 3", "in": {"finderInfo":null,"iconFile":false}, "out": false}
+]},
+{"id": "AppIconBundle.keptDrawingRecord(remembered:recordedPath:path:)", "takes": [["remembered", "Bool"], ["recordedPath", "String?"], ["path", "String"]], "gives": "AppIconBundle.KeptDrawingRecord", "cases": [
+  {"name": "from the tests 1", "in": {"path":"/a.png","recordedPath":null,"remembered":true}, "out": "write"},
+  {"name": "from the tests 2", "in": {"path":"/a.png","recordedPath":"/a.png","remembered":false}, "out": "forget"},
+  {"name": "from the tests 3", "in": {"path":"/a.png","recordedPath":null,"remembered":false}, "out": "leave"},
+  {"name": "from the tests 4", "in": {"path":"/a.png","recordedPath":"/b.png","remembered":false}, "out": "leave"},
+  {"name": "from the tests 5", "in": {"path":"/data/AppIconDrawn.png","recordedPath":"/other/AppIconDrawn.png","remembered":true}, "out": "write"}
+]},
+{"id": "AppIconBundle.layeredBundleExtension", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "prefPane"}
+]},
+{"id": "AppIconBundle.layeredIDs", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["segments-silver","midnight","segments-blue","segments-violet","segments-forest","segments-amber","segments-coral","original-sand","original","original-midnight","original-blue","original-violet","original-forest","original-amber","original-coral","mono-sand","mono-silver","mono-midnight","mono","mono-violet","mono-forest","mono-amber","mono-coral","violet-sand","violet-silver","violet-midnight","violet-blue","violet","violet-forest","violet-amber","violet-coral"]}
+]},
+{"id": "AppIconBundle.pickIsRemembered(launchedWithArgument:lastPickRemembered:)", "takes": [["launchedWithArgument", "Bool"], ["lastPickRemembered", "Bool?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"lastPickRemembered":null,"launchedWithArgument":true}, "out": false},
+  {"name": "from the tests 2", "in": {"lastPickRemembered":true,"launchedWithArgument":true}, "out": true},
+  {"name": "from the tests 3", "in": {"lastPickRemembered":null,"launchedWithArgument":false}, "out": true},
+  {"name": "from the tests 4", "in": {"lastPickRemembered":false,"launchedWithArgument":false}, "out": false},
+  {"name": "edge 1", "in": {"lastPickRemembered":true,"launchedWithArgument":false}, "out": true},
+  {"name": "edge 2", "in": {"lastPickRemembered":false,"launchedWithArgument":true}, "out": false}
+]},
+{"id": "AppIconBundle.picturedBeforeLayered", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["original","midnight","mono","violet"]}
+]},
+{"id": "AppIconBundle.plugInIcon(picked:defaultID:systemIsDark:)", "takes": [["picked", "String"], ["defaultID", "String"], ["systemIsDark", "Bool"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"defaultID":"segments","picked":"candy","systemIsDark":false}, "out": "candy"},
+  {"name": "from the tests 2", "in": {"defaultID":"segments","picked":"mono-auto","systemIsDark":true}, "out": "mono-midnight"},
+  {"name": "from the tests 3", "in": {"defaultID":"segments","picked":"segments","systemIsDark":true}, "out": null},
+  {"name": "from the tests 4", "in": {"defaultID":"segments","picked":"mono-auto","systemIsDark":false}, "out": "mono-sand"},
+  {"name": "from the tests 5", "in": {"defaultID":"segments","picked":"segments-auto","systemIsDark":true}, "out": "midnight"},
+  {"name": "from the tests 6", "in": {"defaultID":"segments","picked":"violet-forest","systemIsDark":true}, "out": "violet-forest"},
+  {"name": "from the tests 7", "in": {"defaultID":"segments","picked":"segments-auto","systemIsDark":false}, "out": null},
+  {"name": "word original", "in": {"defaultID":"segments","picked":"original-auto","systemIsDark":true}, "out": "original-midnight"}
+]},
+{"id": "AppIconBundle.plugInPictureNames(for:macOSMajor:)", "takes": [["id", "String"], ["macOSMajor", "Int"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"id":"midnight","macOSMajor":15}, "out": ["midnight"]},
+  {"name": "from the tests 2", "in": {"id":"midnight","macOSMajor":26}, "out": ["midnight-glass","midnight"]},
+  {"name": "from the tests 3", "in": {"id":"mono-coral","macOSMajor":27}, "out": ["mono-coral-glass","mono-coral"]},
+  {"name": "edge 1", "in": {"id":"mailto:a@example.com","macOSMajor":32}, "out": ["mailto:a@example.com-glass","mailto:a@example.com"]},
+  {"name": "edge 2", "in": {"id":"midnight prefPane","macOSMajor":26}, "out": ["midnight prefPane-glass","midnight prefPane"]},
+  {"name": "edge 3", "in": {"id":"https://example.com/","macOSMajor":19}, "out": ["https://example.com/"]}
+]},
+{"id": "AppIconBundle.plugInShowsKeptDrawing(picked:keptID:)", "takes": [["picked", "String"], ["keptID", "String?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"keptID":"candy","picked":"candy"}, "out": false},
+  {"name": "from the tests 2", "in": {"keptID":null,"picked":"midnight"}, "out": false},
+  {"name": "from the tests 3", "in": {"keptID":"midnight","picked":"midnight"}, "out": true},
+  {"name": "from the tests 4", "in": {"keptID":"mono-coral","picked":"midnight"}, "out": false}
+]},
+{"id": "AppIconBundle.previewName(for:defaultID:macOSMajor:)", "takes": [["id", "String"], ["defaultID", "String"], ["macOSMajor", "Int"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"defaultID":"segments","id":"mono","macOSMajor":15}, "out": "mono"},
+  {"name": "from the tests 2", "in": {"defaultID":"segments","id":"segments","macOSMajor":14}, "out": "segments"},
+  {"name": "from the tests 3", "in": {"defaultID":"segments","id":"segments","macOSMajor":26}, "out": "segments-glass"},
+  {"name": "from the tests 4", "in": {"defaultID":"segments","id":"candy","macOSMajor":26}, "out": "candy"},
+  {"name": "from the tests 5", "in": {"defaultID":"segments","id":"custom","macOSMajor":26}, "out": "custom"},
+  {"name": "from the tests 6", "in": {"defaultID":"segments","id":"violet","macOSMajor":15}, "out": "violet"},
+  {"name": "from the tests 7", "in": {"defaultID":"segments","id":"midnight","macOSMajor":15}, "out": "midnight"},
+  {"name": "from the tests 8", "in": {"defaultID":"segments","id":"original","macOSMajor":15}, "out": "original"},
+  {"name": "from the tests 9", "in": {"defaultID":"segments","id":"mono-midnight","macOSMajor":26}, "out": "mono-midnight"},
+  {"name": "from the tests 10", "in": {"defaultID":"segments","id":"original-sand","macOSMajor":26}, "out": "original-sand"}
+]},
+{"id": "AppIconBundle.setsApplicationIcon(giving:gaveBefore:)", "takes": [["giving", "Bool"], ["gaveBefore", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"gaveBefore":false,"giving":true}, "out": true},
+  {"name": "from the tests 2", "in": {"gaveBefore":true,"giving":false}, "out": true},
+  {"name": "from the tests 3", "in": {"gaveBefore":false,"giving":false}, "out": false},
+  {"name": "edge 1", "in": {"gaveBefore":true,"giving":true}, "out": true}
+]},
+{"id": "AppIconBundle.tilePictureName(for:defaultID:macOSMajor:)", "takes": [["id", "String"], ["defaultID", "String"], ["macOSMajor", "Int"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"defaultID":"segments","id":"mono","macOSMajor":15}, "out": "mono"},
+  {"name": "from the tests 2", "in": {"defaultID":"segments","id":"mono","macOSMajor":26}, "out": "mono-glass"},
+  {"name": "from the tests 3", "in": {"defaultID":"segments","id":"segments","macOSMajor":15}, "out": "segments"},
+  {"name": "from the tests 4", "in": {"defaultID":"segments","id":"segments","macOSMajor":26}, "out": "segments-glass"},
+  {"name": "from the tests 5", "in": {"defaultID":"segments","id":"candy","macOSMajor":26}, "out": "candy"},
+  {"name": "from the tests 6", "in": {"defaultID":"segments","id":"custom","macOSMajor":26}, "out": "custom"},
+  {"name": "from the tests 7", "in": {"defaultID":"segments","id":"violet","macOSMajor":15}, "out": "violet"},
+  {"name": "from the tests 8", "in": {"defaultID":"segments","id":"violet","macOSMajor":26}, "out": "violet-glass"},
+  {"name": "from the tests 9", "in": {"defaultID":"segments","id":"midnight","macOSMajor":15}, "out": "midnight"},
+  {"name": "from the tests 10", "in": {"defaultID":"segments","id":"midnight","macOSMajor":26}, "out": "midnight-glass"},
+  {"name": "from the tests 11", "in": {"defaultID":"segments","id":"original","macOSMajor":15}, "out": "original"},
+  {"name": "from the tests 12", "in": {"defaultID":"segments","id":"original","macOSMajor":26}, "out": "original-glass"},
+  {"name": "from the tests 13", "in": {"defaultID":"segments","id":"mono-midnight","macOSMajor":26}, "out": "mono-midnight"},
+  {"name": "from the tests 14", "in": {"defaultID":"segments","id":"original-sand","macOSMajor":26}, "out": "original-sand"}
+]}
+]}

@@ -1,0 +1,20 @@
+{"format": 1, "source": "UpdateNotice.swift", "functions": [
+{"id": "UpdateNotice.button", "takes": [["self", "UpdateNotice"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"available":{"version":"UPDATE"}}}, "out": "Update"},
+  {"name": "edge 2", "in": {"self":{"ready":{"version":"An update is ready!0.1.36"}}}, "out": "Restart"}
+]},
+{"id": "UpdateNotice.title", "takes": [["self", "UpdateNotice"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"available":{"version":"An update is ready!"}}}, "out": "New Cra Version Available"},
+  {"name": "edge 2", "in": {"self":{"ready":{"version":"Update"}}}, "out": "An update is ready!"}
+]},
+{"id": "UpdateNotice.toast(_:told:sidebarVisible:)", "takes": [["notice", "UpdateNotice?"], ["told", "UpdateNotice?"], ["sidebarVisible", "Bool"]], "gives": "UpdateNotice?", "cases": [
+  {"name": "edge 1", "in": {"notice":null,"sidebarVisible":false,"told":{"available":{"version":"   "}}}, "out": null},
+  {"name": "edge 2", "in": {"notice":{"ready":{"version":"Click to restart"}},"sidebarVisible":false,"told":null}, "out": {"ready":{"version":"Click to restart"}}},
+  {"name": "edge 3", "in": {"notice":{"available":{"version":"0.1.360.1.36"}},"sidebarVisible":true,"told":{"available":{"version":"0."}}}, "out": null},
+  {"name": "edge 4", "in": {"notice":null,"sidebarVisible":false,"told":null}, "out": null},
+  {"name": "edge 5", "in": {"notice":{"available":{"version":"javascript:alert(1)"}},"sidebarVisible":false,"told":null}, "out": {"available":{"version":"javascript:alert(1)"}}},
+  {"name": "edge 6", "in": {"notice":{"ready":{"version":"github.com/a/b"}},"sidebarVisible":false,"told":{"ready":{"version":"Update/0.1.36"}}}, "out": {"ready":{"version":"github.com/a/b"}}},
+  {"name": "from the tests 1", "in": {"notice":{"ready":{"version":"0.1.36"}},"sidebarVisible":true,"told":null}, "out": null},
+  {"name": "from the tests 2", "in": {"notice":{"ready":{"version":"0.1.36"}},"sidebarVisible":false,"told":{"available":{"version":"0.1.36"}}}, "out": {"ready":{"version":"0.1.36"}}}
+]}
+]}

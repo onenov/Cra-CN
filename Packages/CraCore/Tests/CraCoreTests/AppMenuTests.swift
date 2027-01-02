@@ -1,4 +1,5 @@
-import CraCore
+@testable import CraCore
+import Foundation
 import Testing
 
 struct AppMenuTests {
@@ -20,6 +21,15 @@ struct AppMenuServicesTests {
     @Test(.bug("https://github.com/crabrowser/cra/issues/2205"))
     func servicesEndsTheUpdatesSection() {
         #expect(AppMenu.sections[AppMenu.servicesAfterSection].last == "checkForUpdates")
+        #expect(AppMenu.servicesTitle == "Services")
+    }
+
+    /// The row is Cra's own, so macOS doesn't translate it: it goes through L10n like the rows around it.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3204"))
+    func servicesIsInCrasLanguage() throws {
+        let root = try L10nTests.folder(["de.lproj/Localizable.strings": "\"Services\" = \"Dienste\";"])
+        defer { try? FileManager.default.removeItem(at: root) }
+        #expect(L10n.using(L10nCatalog.load(language: "de", from: root)) { AppMenu.servicesTitle } == "Dienste")
         #expect(AppMenu.servicesTitle == "Services")
     }
 }

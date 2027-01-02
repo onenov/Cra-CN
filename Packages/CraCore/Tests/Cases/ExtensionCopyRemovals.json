@@ -1,0 +1,5 @@
+{"format": 1, "source": "ExtensionCopyRemovals.swift", "functions": [
+{"id": "ExtensionCopyRemovals.commandLineLocation", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 8}
+]}
+]}

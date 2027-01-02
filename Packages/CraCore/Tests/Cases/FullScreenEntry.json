@@ -1,0 +1,70 @@
+{"format": 1, "source": "FullScreenEntry.swift", "functions": [
+{"id": "FullScreenEntry.answerWithin", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "FullScreenEntry.ask(visible:wantsFullScreen:inFullScreen:onActiveSpace:now:)", "takes": [["self", "FullScreenEntry"], ["visible", "Bool"], ["wantsFullScreen", "Bool"], ["inFullScreen", "Bool"], ["onActiveSpace", "Bool"], ["now", "Date"]], "gives": "FullScreenEntry.Answer", "cases": [
+  {"name": "edge 1", "in": {"inFullScreen":true,"now":"2026-01-15T13:00:00Z","onActiveSpace":true,"self":{},"visible":true,"wantsFullScreen":false}, "out": {"result":"skip","self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"inFullScreen":false,"now":"1970-01-01T00:00:00Z","onActiveSpace":true,"self":{},"visible":true,"wantsFullScreen":true}, "out": {"result":"toggle","self":{"changed":{"since":"1970-01-01T00:00:00Z"}}}},
+  {"name": "edge 3", "in": {"inFullScreen":false,"now":"2026-01-15T11:00:00Z","onActiveSpace":false,"self":{},"visible":true,"wantsFullScreen":true}, "out": {"result":"notYet","self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"inFullScreen":true,"now":"2026-01-15T12:00:00.500Z","onActiveSpace":false,"self":{},"visible":true,"wantsFullScreen":false}, "out": {"result":"skip","self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"inFullScreen":false,"now":"2026-01-22T12:00:00Z","onActiveSpace":true,"self":{},"visible":true,"wantsFullScreen":true}, "out": {"result":"toggle","self":{"changed":{"since":"2026-01-22T12:00:00Z"}}}},
+  {"name": "edge 6", "in": {"inFullScreen":false,"now":"2026-01-14T12:00:00Z","onActiveSpace":true,"self":{},"visible":true,"wantsFullScreen":true}, "out": {"result":"toggle","self":{"changed":{"since":"2026-01-14T12:00:00Z"}}}},
+  {"name": "from the tests 1", "in": {"inFullScreen":false,"now":"2001-01-01T00:16:40.100Z","onActiveSpace":true,"self":{"since":null},"visible":true,"wantsFullScreen":true}, "out": {"result":"toggle","self":{"changed":{"since":"2001-01-01T00:16:40.100Z"}}}},
+  {"name": "from the tests 2", "in": {"inFullScreen":false,"now":"2001-01-01T00:16:40.990Z","onActiveSpace":false,"self":{"since":null},"visible":true,"wantsFullScreen":true}, "out": {"result":"notYet","self":{"changed":{}}}}
+]},
+{"id": "FullScreenEntry.askAgainAfter", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.05}
+]},
+{"id": "FullScreenEntry.askBeforeShowing(wantsFullScreen:inFullScreen:now:)", "takes": [["self", "FullScreenEntry"], ["wantsFullScreen", "Bool"], ["inFullScreen", "Bool"], ["now", "Date"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"inFullScreen":true,"now":"2026-01-15T12:00:00Z","self":{},"wantsFullScreen":false}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"inFullScreen":false,"now":"2026-01-15T12:00:59Z","self":{},"wantsFullScreen":true}, "out": {"result":true,"self":{"changed":{"since":"2026-01-15T12:00:59Z"}}}},
+  {"name": "edge 3", "in": {"inFullScreen":false,"now":"2026-01-15T12:00:00.500Z","self":{},"wantsFullScreen":true}, "out": {"result":true,"self":{"changed":{"since":"2026-01-15T12:00:00.500Z"}}}},
+  {"name": "edge 4", "in": {"inFullScreen":false,"now":"2026-01-15T11:58:59Z","self":{},"wantsFullScreen":true}, "out": {"result":true,"self":{"changed":{"since":"2026-01-15T11:58:59Z"}}}},
+  {"name": "edge 5", "in": {"inFullScreen":false,"now":"2026-01-22T12:00:00Z","self":{},"wantsFullScreen":true}, "out": {"result":true,"self":{"changed":{"since":"2026-01-22T12:00:00Z"}}}},
+  {"name": "edge 6", "in": {"inFullScreen":false,"now":"1970-01-01T00:00:00Z","self":{},"wantsFullScreen":true}, "out": {"result":true,"self":{"changed":{"since":"1970-01-01T00:00:00Z"}}}},
+  {"name": "from the tests 1", "in": {"inFullScreen":true,"now":"2026-12-30T01:05:10.453Z","self":{"since":null},"wantsFullScreen":true}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "FullScreenEntry.ended()", "takes": [["self", "FullScreenEntry"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "FullScreenEntry.entering", "takes": [["self", "FullScreenEntry"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": false}
+]},
+{"id": "FullScreenEntry.failed(screenLocked:)", "takes": [["self", "FullScreenEntry"], ["screenLocked", "Bool"]], "gives": "FullScreenEntry.Failure", "cases": [
+  {"name": "edge 1", "in": {"screenLocked":false,"self":{}}, "out": {"result":"retry","self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"screenLocked":true,"self":{}}, "out": {"result":"giveUp","self":{"changed":{}}}}
+]},
+{"id": "FullScreenEntry.fills(window:screen:topInset:)", "takes": [["window", "CGRect"], ["screen", "CGRect"], ["topInset", "CGFloat"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"screen":{"height":1084,"width":1.99,"x":0,"y":-0.5},"topInset":401,"window":{"height":27,"width":400,"x":1400,"y":1}}, "out": false},
+  {"name": "edge 2", "in": {"screen":{"height":1.51,"width":24.932,"x":262.559,"y":261.559},"topInset":26,"window":{"height":1234.5,"width":63.538,"x":262.559,"y":262.559}}, "out": false},
+  {"name": "edge 3", "in": {"screen":{"height":2,"width":40,"x":21.387,"y":0},"topInset":108,"window":{"height":15,"width":901,"x":0,"y":0}}, "out": false},
+  {"name": "edge 4", "in": {"screen":{"height":1399,"width":0.5,"x":0,"y":900},"topInset":0,"window":{"height":0.49,"width":0.25,"x":0,"y":1439.99}}, "out": false},
+  {"name": "edge 5", "in": {"screen":{"height":0.5,"width":899,"x":0.5,"y":1116.99},"topInset":0.5,"window":{"height":628.282,"width":0.5,"x":629.282,"y":2}}, "out": false},
+  {"name": "from the tests 1", "in": {"screen":{"height":1117,"width":1728,"x":0,"y":0},"topInset":0,"window":{"height":1084,"width":1728,"x":0,"y":0}}, "out": false},
+  {"name": "from the tests 2", "in": {"screen":{"height":1117,"width":1728,"x":0,"y":0},"topInset":0,"window":{"height":1117,"width":1728,"x":0,"y":0}}, "out": true},
+  {"name": "from the tests 3", "in": {"screen":{"height":1117,"width":1728,"x":0,"y":0},"topInset":32,"window":{"height":1084,"width":1728,"x":0,"y":0}}, "out": true},
+  {"name": "from the tests 4", "in": {"screen":{"height":1117,"width":1728,"x":0,"y":0},"topInset":32,"window":{"height":900,"width":1400,"x":164,"y":108}}, "out": false}
+]},
+{"id": "FullScreenEntry.holdsToggle(entering:styleSaysFullScreen:)", "takes": [["entering", "Bool"], ["styleSaysFullScreen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"entering":false,"styleSaysFullScreen":false}, "out": false},
+  {"name": "edge 2", "in": {"entering":true,"styleSaysFullScreen":false}, "out": false},
+  {"name": "edge 3", "in": {"entering":false,"styleSaysFullScreen":true}, "out": false},
+  {"name": "edge 4", "in": {"entering":true,"styleSaysFullScreen":true}, "out": true}
+]},
+{"id": "FullScreenEntry.letsSidebarOut", "takes": [["self", "FullScreenEntry"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": true}
+]},
+{"id": "FullScreenEntry.needsCustomTransition(macOSMajor:)", "takes": [["macOSMajor", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"macOSMajor":-50}, "out": false},
+  {"name": "edge 2", "in": {"macOSMajor":801}, "out": true}
+]},
+{"id": "FullScreenEntry.retryAfter", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "FullScreenEntry.spaceWithin", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "FullScreenEntry.unlocked()", "takes": [["self", "FullScreenEntry"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"result":false,"self":{"changed":{}}}}
+]}
+]}

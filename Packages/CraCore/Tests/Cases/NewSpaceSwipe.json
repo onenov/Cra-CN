@@ -1,0 +1,147 @@
+{"format": 1, "source": "NewSpaceSwipe.swift", "functions": [
+{"id": "NewSpaceSwipe.Spring.advance(toward:by:)", "takes": [["self", "NewSpaceSwipe.Spring"], ["target", "Double"], ["dt", "Double"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"dt":-0.847,"self":{"value":14.627,"velocity":0.01},"target":0.02}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"dt":399,"self":{"value":1,"velocity":0},"target":0.5}, "out": {"self":{"changed":{"value":0.5}}}},
+  {"name": "edge 3", "in": {"dt":6,"self":{"value":21,"velocity":99},"target":0.9}, "out": {"self":{"changed":{"value":0.9,"velocity":1.7807489723627842e-31}}}},
+  {"name": "edge 4", "in": {"dt":1,"self":{"value":-64,"velocity":0.39},"target":151.282}, "out": {"self":{"changed":{"value":151.28275076203715,"velocity":-1.3600635188789336e-06}}}},
+  {"name": "edge 5", "in": {"dt":0.526,"self":{"value":0,"velocity":0},"target":0}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"dt":110,"self":{"value":0.02,"velocity":0.11},"target":8}, "out": {"self":{"changed":{"value":8,"velocity":0}}}},
+  {"name": "edge 7", "in": {"dt":0.5,"self":{"value":9999,"velocity":1.5},"target":-0.999}, "out": {"self":{"changed":{"value":-25.898531145591264,"velocity":488.8990499070499}}}}
+]},
+{"id": "NewSpaceSwipe.Spring.damping", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "NewSpaceSwipe.Spring.isSettled(on:)", "takes": [["self", "NewSpaceSwipe.Spring"], ["target", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"value":1.5,"velocity":19.99},"target":-1.5}, "out": false},
+  {"name": "edge 2", "in": {"self":{"value":0,"velocity":6},"target":0}, "out": false},
+  {"name": "edge 3", "in": {"self":{"value":-1,"velocity":-1},"target":1234.5}, "out": false},
+  {"name": "edge 4", "in": {"self":{"value":1.02,"velocity":1.1},"target":500}, "out": false},
+  {"name": "edge 5", "in": {"self":{"value":0.01,"velocity":0.007},"target":0.01}, "out": true},
+  {"name": "from the tests 1", "in": {"self":{"value":0.9999999999879358,"velocity":2.249466494892037e-11},"target":1}, "out": true}
+]},
+{"id": "NewSpaceSwipe.Spring.response", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.4}
+]},
+{"id": "NewSpaceSwipe.bulgeAlpha", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.22}
+]},
+{"id": "NewSpaceSwipe.bulgeFrame(shown:strip:)", "takes": [["v", "CGFloat"], ["strip", "CGSize"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"strip":{"height":1,"width":0.005},"v":1}, "out": {"height":1,"width":0.01,"x":0,"y":0}},
+  {"name": "edge 2", "in": {"strip":{"height":0.5,"width":120},"v":1234.49}, "out": {"height":0.5,"width":240,"x":0,"y":0}},
+  {"name": "edge 3", "in": {"strip":{"height":0,"width":1},"v":0}, "out": {"height":0,"width":2,"x":-9,"y":0}},
+  {"name": "edge 4", "in": {"strip":{"height":19,"width":0},"v":1010}, "out": {"height":19,"width":0,"x":0,"y":0}},
+  {"name": "edge 5", "in": {"strip":{"height":254.99,"width":0.25},"v":254.99}, "out": {"height":254.99,"width":0.5,"x":0,"y":0}},
+  {"name": "edge 6", "in": {"strip":{"height":0.333333,"width":0.333333},"v":0.049}, "out": {"height":0.333333,"width":0.666666,"x":-9.193000317,"y":0}}
+]},
+{"id": "NewSpaceSwipe.bulgeOpacity(shown:)", "takes": [["v", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"v":0.1}, "out": 0.2},
+  {"name": "edge 2", "in": {"v":9}, "out": 1},
+  {"name": "edge 3", "in": {"v":0}, "out": 0},
+  {"name": "edge 4", "in": {"v":0.2}, "out": 0.4},
+  {"name": "edge 5", "in": {"v":0.19}, "out": 0.38},
+  {"name": "edge 6", "in": {"v":0.071}, "out": 0.142},
+  {"name": "from the tests 1", "in": {"v":0.5}, "out": 1}
+]},
+{"id": "NewSpaceSwipe.createsOnLift(fullFor:)", "takes": [["fullFor", "Double?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"fullFor":0.05}, "out": false},
+  {"name": "edge 2", "in": {"fullFor":null}, "out": false},
+  {"name": "edge 3", "in": {"fullFor":1}, "out": true},
+  {"name": "from the tests 1", "in": {"fullFor":0.11}, "out": true}
+]},
+{"id": "NewSpaceSwipe.disc", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "NewSpaceSwipe.discAlpha(shown:)", "takes": [["v", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"v":164}, "out": 1},
+  {"name": "edge 2", "in": {"v":-1}, "out": 0},
+  {"name": "edge 3", "in": {"v":1.1}, "out": 1},
+  {"name": "edge 4", "in": {"v":0.09}, "out": 0.44999999999999996},
+  {"name": "edge 5", "in": {"v":0.05}, "out": 0.25},
+  {"name": "edge 6", "in": {"v":0.1}, "out": 0.5}
+]},
+{"id": "NewSpaceSwipe.discFrame(shown:strip:)", "takes": [["v", "CGFloat"], ["strip", "CGSize"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"strip":{"height":0.25,"width":0.051},"v":12}, "out": {"height":30,"width":30,"x":-41.949,"y":-14.875}},
+  {"name": "edge 2", "in": {"strip":{"height":0.01,"width":0},"v":30}, "out": {"height":30,"width":30,"x":-42,"y":-14.995}},
+  {"name": "edge 3", "in": {"strip":{"height":3,"width":2},"v":2}, "out": {"height":30,"width":30,"x":-40,"y":-13.5}},
+  {"name": "edge 4", "in": {"strip":{"height":30,"width":64.5},"v":63.51}, "out": {"height":30,"width":30,"x":22.5,"y":0}},
+  {"name": "edge 5", "in": {"strip":{"height":34.824,"width":1.005},"v":2.01}, "out": {"height":30,"width":30,"x":-40.995000000000005,"y":2.411999999999999}},
+  {"name": "edge 6", "in": {"strip":{"height":0.178,"width":1.25},"v":87}, "out": {"height":30,"width":30,"x":-40.75,"y":-14.911}}
+]},
+{"id": "NewSpaceSwipe.discRestGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "NewSpaceSwipe.discStartPast", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "NewSpaceSwipe.fillDistance", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 22.5}
+]},
+{"id": "NewSpaceSwipe.glyph", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "NewSpaceSwipe.glyphStroke", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.5}
+]},
+{"id": "NewSpaceSwipe.holdBeforeLift", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "NewSpaceSwipe.isActivated(overscroll:)", "takes": [["overscroll", "CGFloat"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"overscroll":1}, "out": false},
+  {"name": "edge 2", "in": {"overscroll":0.04}, "out": false},
+  {"name": "edge 3", "in": {"overscroll":41}, "out": true},
+  {"name": "from the tests 1", "in": {"overscroll":22.5}, "out": true}
+]},
+{"id": "NewSpaceSwipe.isOffered(standalone:)", "takes": [["standalone", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"standalone":false}, "out": true},
+  {"name": "edge 2", "in": {"standalone":true}, "out": false}
+]},
+{"id": "NewSpaceSwipe.look(activated:dark:)", "takes": [["activated", "Bool"], ["dark", "Bool"]], "gives": "NewSpaceSwipe.Look", "cases": [
+  {"name": "edge 1", "in": {"activated":false,"dark":false}, "out": {"fill":{"alpha":0.22,"blue":1,"green":1,"red":1},"plus":{"alpha":1,"blue":0.761,"green":0.008,"red":0.153},"ring":{"alpha":1,"blue":0.761,"green":0.008,"red":0.153}}},
+  {"name": "edge 2", "in": {"activated":false,"dark":true}, "out": {"fill":{"alpha":0.22,"blue":0,"green":0,"red":0},"plus":{"alpha":0.8,"blue":1,"green":1,"red":1},"ring":{"alpha":0.93,"blue":1,"green":1,"red":1}}},
+  {"name": "edge 3", "in": {"activated":true,"dark":false}, "out": {"fill":{"alpha":1,"blue":0.761,"green":0.008,"red":0.153},"plus":{"alpha":1,"blue":1,"green":1,"red":1},"ring":{"alpha":1,"blue":0.761,"green":0.008,"red":0.153}}},
+  {"name": "edge 4", "in": {"activated":true,"dark":true}, "out": {"fill":{"alpha":0.93,"blue":1,"green":1,"red":1},"plus":{"alpha":0.68,"blue":0,"green":0,"red":0},"ring":{"alpha":0.93,"blue":1,"green":1,"red":1}}}
+]},
+{"id": "NewSpaceSwipe.overscroll(travel:page:)", "takes": [["travel", "CGFloat"], ["page", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"page":59,"travel":0.15}, "out": 0.011247855281825592},
+  {"name": "edge 2", "in": {"page":-0.8,"travel":0.2}, "out": 0},
+  {"name": "edge 3", "in": {"page":10000,"travel":380}, "out": 28.419005833375532},
+  {"name": "edge 4", "in": {"page":3,"travel":254}, "out": 2.591836734693878},
+  {"name": "edge 5", "in": {"page":99.5,"travel":199}, "out": 12.978260869565208},
+  {"name": "edge 6", "in": {"page":1.171,"travel":3}, "out": 0.1887356733524355},
+  {"name": "from the tests 1", "in": {"page":254,"travel":0}, "out": 0}
+]},
+{"id": "NewSpaceSwipe.pop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.14}
+]},
+{"id": "NewSpaceSwipe.popDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "NewSpaceSwipe.progress(overscroll:)", "takes": [["overscroll", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"overscroll":-0.009}, "out": 0},
+  {"name": "edge 2", "in": {"overscroll":20}, "out": 0.8888888888888888},
+  {"name": "edge 3", "in": {"overscroll":22.5}, "out": 1},
+  {"name": "edge 4", "in": {"overscroll":0.1}, "out": 0.0044444444444444444},
+  {"name": "edge 5", "in": {"overscroll":0.11}, "out": 0.004888888888888889},
+  {"name": "edge 6", "in": {"overscroll":7}, "out": 0.3111111111111111},
+  {"name": "from the tests 1", "in": {"overscroll":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"overscroll":40}, "out": 1}
+]},
+{"id": "NewSpaceSwipe.ring", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2.5}
+]},
+{"id": "NewSpaceSwipe.showDistance", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 15}
+]},
+{"id": "NewSpaceSwipe.shown(overscroll:)", "takes": [["overscroll", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"overscroll":30}, "out": 1},
+  {"name": "edge 2", "in": {"overscroll":-0.9}, "out": 0},
+  {"name": "edge 3", "in": {"overscroll":0.333333}, "out": 0.0222222},
+  {"name": "edge 4", "in": {"overscroll":0.053}, "out": 0.003533333333333333},
+  {"name": "edge 5", "in": {"overscroll":0.25}, "out": 0.016666666666666666},
+  {"name": "edge 6", "in": {"overscroll":0.19}, "out": 0.012666666666666666},
+  {"name": "from the tests 1", "in": {"overscroll":0}, "out": 0}
+]},
+{"id": "NewSpaceSwipe.stripWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 82}
+]}
+]}

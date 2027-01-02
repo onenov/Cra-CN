@@ -1,0 +1,40 @@
+# promise: #3250
+# Max ▸ "Tidy new tabs automatically" (Cra's own, off by default): new tabs are sorted into groups without the button.
+# The fake model names each group after its tab's site. The tab on screen stays where it is until it is left, a lone tab
+# gets no group, and after ⌘Z the tabs stay out of a group.
+env CRA_TIDY_FAKE_MODEL=1
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"showToolbar":false,"tidyTabs":true,"autoTidyTabs":true,"autoArchiveEnabled":false}
+seed windows.json {"sidebarWidth":347}
+arg --host-resolver-rules=MAP nts.live 127.0.0.1
+budget rss=900 stalls50=30
+cra://debug?windowSize=1200x800
+
+# Six tabs from two sites and a file. The last one is on screen, so its site's other two go into a group without it.
+cra://open?url=${PAGE}?n=shop1
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://open?url=${PAGE}?n=shop2
+cra://open?url=file://${FIXTURES}/Pages/page.html?n=calendar
+expect-log loaded file:
+cra://open?url=${MUSIC}/page.html?n=movie1
+cra://open?url=${MUSIC}/page.html?n=movie2
+cra://open?url=${MUSIC}/page.html?n=movie3
+expect-log n=movie3 HTTP
+expect-log Tidy Tabs by itself: 6 tabs, 2 new, 0 joined, 1 waiting$
+cra://debug?snapshot=GroupHeaderRowView,1&out=/dev/null
+expect-log snapshot: GroupHeaderRowView,1 at
+cra://debug?snapshot=GroupHeaderRowView,2&out=/dev/null
+expect-log snapshot: no visible GroupHeaderRowView,2$
+
+# Another tab comes to the front: the one that waited joins its group, and the new one waits in its turn.
+cra://open?url=${PAGE}?n=shop3
+expect-log Tidy Tabs by itself: 3 tabs, 0 new, 1 joined, 1 waiting$
+
+# Undo takes that one back out, and it stays out: leaving shop3 sorts shop3 and not movie3.
+cra://debug?undoTidy=1
+cra://open?url=file://${FIXTURES}/Pages/page.html?n=notes
+expect-log Tidy Tabs by itself: 3 tabs, 0 new, 1 joined, 2 waiting$
+reject-log Tidy Tabs by itself: 4 tabs
+# What waits for the tab on screen isn't asked about again while that stays.
+reject-log Tidy Tabs by itself: 2 tabs
+reject-log Tidy Tabs by itself: no answer
+cra://debug?checkStore=1

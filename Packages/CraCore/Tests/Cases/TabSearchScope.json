@@ -1,0 +1,26 @@
+{"format": 1, "source": "TabSearchScope.swift", "functions": [
+{"id": "TabSearchScope.commandBarTabs(_:space:windowSpace:currentSpaceOnly:)", "takes": [["tabs", "[String]"], ["space", "(String) -> UUID?"], ["windowSpace", "UUID"], ["currentSpaceOnly", "Bool"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"currentSpaceOnly":true,"space":{"else":"00000007-0000-4000-8000-000000000007","table":[[["loose "],null]]},"tabs":[],"windowSpace":"00000005-0000-4000-8000-000000000005"}, "out": []},
+  {"name": "edge 2", "in": {"currentSpaceOnly":true,"space":{"else":null,"table":[[["Work-a"],"00000008-0000-4000-8000-000000000008"]]},"tabs":["Tabs","home-b","Work-a"],"windowSpace":"00000002-0000-4000-8000-000000000002"}, "out": []},
+  {"name": "edge 3", "in": {"currentSpaceOnly":true,"space":{"else":"00000002-0000-4000-8000-000000000002","table":[[["home-b mailto:a@example.com"],null],[["WORK-A"],null]]},"tabs":["home-a","home-b mailto:a@example.com","work-a","home-b","WORK-A","home-b"],"windowSpace":"00000005-0000-4000-8000-000000000005"}, "out": []},
+  {"name": "edge 4", "in": {"currentSpaceOnly":false,"space":{"else":null,"table":[]},"tabs":["work-ahome-b","%2F%zz","#FF","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","Tabs","WORK-A"],"windowSpace":"00000005-0000-4000-8000-000000000005"}, "out": ["work-ahome-b","%2F%zz","#FF","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","Tabs","WORK-A"]},
+  {"name": "edge 5", "in": {"currentSpaceOnly":true,"space":{"else":"00000006-0000-4000-8000-000000000006","table":[[["loose"],"00000006-0000-4000-8000-000000000006"]]},"tabs":["loose"],"windowSpace":"00000006-0000-4000-8000-000000000006"}, "out": ["loose"]},
+  {"name": "edge 6", "in": {"currentSpaceOnly":true,"space":{"else":null,"table":[[["work-a"],"00000005-0000-4000-8000-000000000005"]]},"tabs":["work-a.<b class=\"x\">&amp;</b>","work-a"],"windowSpace":"00000002-0000-4000-8000-000000000002"}, "out": []},
+  {"name": "edge 7", "in": {"currentSpaceOnly":true,"space":{"else":null,"table":[[["%"],"00000001-0000-4000-8000-000000000001"],[["loosework-a"],"00000001-0000-4000-8000-000000000001"],[["work-aTabs"],null]]},"tabs":["%","work-aTabs","loosework-a"],"windowSpace":"00000001-0000-4000-8000-000000000001"}, "out": ["%","loosework-a"]},
+  {"name": "edge 8", "in": {"currentSpaceOnly":false,"space":{"else":null,"table":[[["a"],"00000003-0000-4000-8000-000000000003"]]},"tabs":["a","home-a-loose"],"windowSpace":"00000001-0000-4000-8000-000000000001"}, "out": ["a","home-a-loose"]},
+  {"name": "edge 9", "in": {"currentSpaceOnly":false,"space":{"else":"00000003-0000-4000-8000-000000000003","table":[[["T"],"00000003-0000-4000-8000-000000000003"],[["%"],"00000001-0000-4000-8000-000000000001"]]},"tabs":["T"],"windowSpace":"00000008-0000-4000-8000-000000000008"}, "out": ["T"]}
+]},
+{"id": "TabSearchScope.isOffered(by:)", "takes": [["query", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"query":""}, "out": false},
+  {"name": "from the tests 2", "in": {"query":"%"}, "out": true}
+]},
+{"id": "TabSearchScope.minimumScore", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 50}
+]},
+{"id": "TabSearchScope.name", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Tabs"}
+]},
+{"id": "TabSearchScope.trigger", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "%"}
+]}
+]}

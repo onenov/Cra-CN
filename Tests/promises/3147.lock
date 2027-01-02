@@ -1,0 +1,5 @@
+#3147  Packages/CraCore/Tests/CraCoreTests/MobileDuoSheetAndCardsTests.swift::theSuggestionsGoOnUnderTheField  907747451c41
+#3147  Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::aSuggestionHeldIsPutInTheFieldToEdit  25f0322085b1
+#3147  iOS/CraUITests/BrowserTests.swift::testASuggestionUnderTheFingerHasARoundedFillInsideTheRow  356e91228bec
+#3147  iOS/CraUITests/BrowserTests.swift::testHoldingASuggestionPutsItInTheFieldToEdit  ab00d03dc96a
+#3147  iOS/CraUITests/BrowserTests.swift::testTheSuggestionsGoOnUnderTheFieldsEdge  94890dc37b3d

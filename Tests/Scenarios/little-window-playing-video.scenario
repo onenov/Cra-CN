@@ -1,6 +1,7 @@
 # promise: #1007
 # A Little Window with an automatic destination leaves the visible video playing in its window.
 # Home and Matinee share a profile. Work has its own profile.
+requires keyboard a Little Window
 budget rss=1000 stalls50=30
 pace 0.5
 profile ${FIXTURES}/TwoProfiles

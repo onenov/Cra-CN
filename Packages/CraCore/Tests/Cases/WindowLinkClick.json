@@ -1,0 +1,48 @@
+{"format": 1, "source": "WindowLinkClick.swift", "functions": [
+{"id": "WindowLinkClick.newTabOrWindow(_:shiftClick:newTab:clickModifiers:clickAge:in:littleWindowSwitch:)", "takes": [["url", "String"], ["shiftClick", "Bool"], ["newTab", "Bool"], ["clickModifiers", "UInt"], ["clickAge", "Double"], ["place", "WindowLinkClick.Place"], ["littleWindowSwitch", "Bool"]], "gives": "WindowLinkClick.Outcome?", "cases": [
+  {"name": "from the tests 1", "in": {"clickAge":0.2,"clickModifiers":131072,"littleWindowSwitch":true,"newTab":false,"place":"peek","shiftClick":true,"url":"about:blank"}, "out": null},
+  {"name": "from the tests 2", "in": {"clickAge":-1,"clickModifiers":0,"littleWindowSwitch":true,"newTab":false,"place":"peek","shiftClick":true,"url":"https://example.com/next"}, "out": "newWindow"},
+  {"name": "from the tests 3", "in": {"clickAge":0.2,"clickModifiers":1703936,"littleWindowSwitch":true,"newTab":false,"place":"peek","shiftClick":true,"url":"https://example.com/next"}, "out": "splitWithTab"},
+  {"name": "from the tests 4", "in": {"clickAge":0.2,"clickModifiers":0,"littleWindowSwitch":true,"newTab":true,"place":"peek","shiftClick":false,"url":"https://example.com/next"}, "out": null},
+  {"name": "from the tests 5", "in": {"clickAge":0.2,"clickModifiers":131072,"littleWindowSwitch":true,"newTab":false,"place":"peek","shiftClick":true,"url":"https://example.com/next"}, "out": "newWindow"},
+  {"name": "from the tests 6", "in": {"clickAge":0.2,"clickModifiers":131072,"littleWindowSwitch":true,"newTab":false,"place":"littleWindow","shiftClick":true,"url":"about:blank"}, "out": null},
+  {"name": "from the tests 7", "in": {"clickAge":0.2,"clickModifiers":131072,"littleWindowSwitch":true,"newTab":false,"place":"peek","shiftClick":false,"url":"https://example.com/next"}, "out": null},
+  {"name": "edge 1", "in": {"clickAge":10000,"clickModifiers":2,"littleWindowSwitch":false,"newTab":true,"place":"peek","shiftClick":true,"url":"3.5"}, "out": null},
+  {"name": "from the tests 8", "in": {"clickAge":0.2,"clickModifiers":1703936,"littleWindowSwitch":true,"newTab":true,"place":"peek","shiftClick":false,"url":"https://example.com/next"}, "out": "splitWithTab"},
+  {"name": "from the tests 9", "in": {"clickAge":-1,"clickModifiers":0,"littleWindowSwitch":true,"newTab":false,"place":"littleWindow","shiftClick":true,"url":"https://example.com/next"}, "out": "newWindow"},
+  {"name": "from the tests 10", "in": {"clickAge":0.2,"clickModifiers":0,"littleWindowSwitch":true,"newTab":true,"place":"littleWindow","shiftClick":false,"url":"https://example.com/next"}, "out": null},
+  {"name": "from the tests 11", "in": {"clickAge":0.2,"clickModifiers":131072,"littleWindowSwitch":true,"newTab":false,"place":"littleWindow","shiftClick":true,"url":"https://example.com/next"}, "out": "newWindow"},
+  {"name": "from the tests 12", "in": {"clickAge":0.2,"clickModifiers":1703936,"littleWindowSwitch":true,"newTab":false,"place":"littleWindow","shiftClick":true,"url":"https://example.com/next"}, "out": null},
+  {"name": "word file", "in": {"clickAge":-1,"clickModifiers":0,"littleWindowSwitch":true,"newTab":false,"place":"peek","shiftClick":true,"url":"file://example.com/next"}, "out": "newWindow"}
+]},
+{"id": "WindowLinkClick.outcome(of:clickModifiers:clickAge:in:littleWindowSwitch:)", "takes": [["url", "String"], ["clickModifiers", "UInt"], ["clickAge", "Double"], ["place", "WindowLinkClick.Place"], ["littleWindowSwitch", "Bool"]], "gives": "WindowLinkClick.Outcome?", "cases": [
+  {"name": "from the tests 1", "in": {"clickAge":0.2,"clickModifiers":131072,"littleWindowSwitch":true,"place":"peek","url":"about:blank"}, "out": null},
+  {"name": "from the tests 2", "in": {"clickAge":0.2,"clickModifiers":131072,"littleWindowSwitch":true,"place":"peek","url":"https://example.com/next"}, "out": "newWindow"},
+  {"name": "from the tests 3", "in": {"clickAge":0.2,"clickModifiers":524288,"littleWindowSwitch":true,"place":"peek","url":"file:///tmp/a.html"}, "out": null},
+  {"name": "from the tests 4", "in": {"clickAge":0.2,"clickModifiers":1572864,"littleWindowSwitch":true,"place":"littleWindow","url":"https://example.com/next"}, "out": "littleWindow"},
+  {"name": "from the tests 5", "in": {"clickAge":0.2,"clickModifiers":1572864,"littleWindowSwitch":true,"place":"peek","url":"file:///tmp/a.html"}, "out": null},
+  {"name": "from the tests 6", "in": {"clickAge":0.2,"clickModifiers":524288,"littleWindowSwitch":true,"place":"peek","url":"https://example.com/next"}, "out": "splitWithTab"},
+  {"name": "from the tests 7", "in": {"clickAge":0.2,"clickModifiers":1572864,"littleWindowSwitch":true,"place":"peek","url":"https://example.com/next"}, "out": "littleWindow"},
+  {"name": "from the tests 8", "in": {"clickAge":0.2,"clickModifiers":524288,"littleWindowSwitch":true,"place":"littleWindow","url":"https://example.com/next"}, "out": "loadsHere"},
+  {"name": "from the tests 9", "in": {"clickAge":0.2,"clickModifiers":0,"littleWindowSwitch":true,"place":"peek","url":"https://example.com/next"}, "out": null},
+  {"name": "from the tests 10", "in": {"clickAge":3,"clickModifiers":524288,"littleWindowSwitch":true,"place":"peek","url":"https://example.com/next"}, "out": null},
+  {"name": "edge 1", "in": {"clickAge":0,"clickModifiers":1,"littleWindowSwitch":true,"place":"littleWindow","url":"https"}, "out": null},
+  {"name": "from the tests 11", "in": {"clickAge":0.2,"clickModifiers":131072,"littleWindowSwitch":true,"place":"littleWindow","url":"about:blank"}, "out": null},
+  {"name": "from the tests 12", "in": {"clickAge":0.2,"clickModifiers":1572864,"littleWindowSwitch":false,"place":"peek","url":"https://example.com/next"}, "out": "splitWithTab"},
+  {"name": "from the tests 13", "in": {"clickAge":0.2,"clickModifiers":0,"littleWindowSwitch":true,"place":"littleWindow","url":"https://example.com/next"}, "out": null},
+  {"name": "from the tests 14", "in": {"clickAge":0.2,"clickModifiers":131072,"littleWindowSwitch":true,"place":"littleWindow","url":"https://example.com/next"}, "out": "newWindow"},
+  {"name": "from the tests 15", "in": {"clickAge":0.2,"clickModifiers":1572864,"littleWindowSwitch":false,"place":"littleWindow","url":"https://example.com/next"}, "out": "loadsHere"}
+]},
+{"id": "WindowLinkClick.tabBehind(_:in:)", "takes": [["url", "String"], ["place", "WindowLinkClick.Place"]], "gives": "WindowLinkClick.Outcome?", "cases": [
+  {"name": "from the tests 1", "in": {"place":"littleWindow","url":"about:blank"}, "out": null},
+  {"name": "from the tests 2", "in": {"place":"littleWindow","url":"https://example.com/next"}, "out": "loadsHere"},
+  {"name": "from the tests 3", "in": {"place":"peek","url":"https://example.com/next"}, "out": null},
+  {"name": "edge 1", "in": {"place":"littleWindow","url":"192.168.0.1"}, "out": null}
+]},
+{"id": "WindowLinkClick.tabInFront(_:in:)", "takes": [["url", "String"], ["place", "WindowLinkClick.Place"]], "gives": "WindowLinkClick.Outcome?", "cases": [
+  {"name": "from the tests 1", "in": {"place":"littleWindow","url":"about:blank"}, "out": null},
+  {"name": "from the tests 2", "in": {"place":"littleWindow","url":"https://example.com/next"}, "out": "loadsHere"},
+  {"name": "from the tests 3", "in": {"place":"peek","url":"https://example.com/next"}, "out": null},
+  {"name": "edge 1", "in": {"place":"littleWindow","url":"<b class=\"x\">&amp;</b>"}, "out": null}
+]}
+]}

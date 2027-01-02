@@ -1,0 +1,29 @@
+{"format": 1, "source": "L10nString.swift", "functions": [
+{"id": "L10nString.english", "takes": [["self", "L10nString"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"args":["AClose Tab"],"key":"text message links"}}, "out": "text message links"},
+  {"name": "edge 2", "in": {"self":{"args":["%"," -1 ","👩‍👩‍👧"],"key":"trigger.newTab"}}, "out": "trigger.newTab"},
+  {"name": "edge 3", "in": {"self":{"args":[],"key":"50% off"}}, "out": "50% off"},
+  {"name": "edge 4", "in": {"self":{"args":[],"key":"%2$@: %1$@."}}, "out": "%2$@: %1$@."},
+  {"name": "edge 5", "in": {"self":{"args":[""],"key":"%%"}}, "out": "%"},
+  {"name": "edge 6", "in": {"self":{"args":[],"key":"Image"}}, "out": "Image"},
+  {"name": "edge 7", "in": {"self":{"args":["chrome://settings","http://localhost:3000"],"key":"%2$@ then %1$@"}}, "out": "http://localhost:3000 then chrome://settings"},
+  {"name": "edge 8", "in": {"self":{"args":[],"key":"%"}}, "out": "%"}
+]},
+{"id": "L10nString.escape(_:)", "takes": [["text", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"text":""}, "out": ""},
+  {"name": "from the tests 2", "in": {"text":" "}, "out": " "},
+  {"name": "from the tests 3", "in": {"text":","}, "out": ","},
+  {"name": "from the tests 4", "in": {"text":"."}, "out": "."},
+  {"name": "from the tests 5", "in": {"text":"?"}, "out": "?"},
+  {"name": "from the tests 6", "in": {"text":"”"}, "out": "”"},
+  {"name": "from the tests 7", "in": {"text":"AI"}, "out": "AI"},
+  {"name": "from the tests 8", "in": {"text":"Max"}, "out": "Max"},
+  {"name": "from the tests 9", "in": {"text":"Use"}, "out": "Use"},
+  {"name": "from the tests 10", "in": {"text":"Apps"}, "out": "Apps"},
+  {"name": "from the tests 11", "in": {"text":"Data"}, "out": "Data"},
+  {"name": "from the tests 12", "in": {"text":"Edit"}, "out": "Edit"},
+  {"name": "from the tests 13", "in": {"text":"Mute"}, "out": "Mute"},
+  {"name": "from the tests 14", "in": {"text":"Peek"}, "out": "Peek"},
+  {"name": "word %", "in": {"text":"%"}, "out": "%%"}
+]}
+]}

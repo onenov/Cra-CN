@@ -441,6 +441,18 @@ struct MobileNewTabDrawerTests {
 }
 
 struct MobileSuggestionsTests {
+    /// A long press on a suggestion puts it in the field to type on from: the row under the finger, by its text, a page by
+    /// its address, as its title would only be searched for.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3147"))
+    func aSuggestionHeldIsPutInTheFieldToEdit() {
+        #expect([0, 55.9, 56, 130, 223.9].map { MobileSuggestions.heldRow(at: $0, rowHeight: 56, count: 4) } == [0, 0, 1, 2, 3])
+        #expect([-1, 224, 900].map { MobileSuggestions.heldRow(at: $0, rowHeight: 56, count: 4) } == [nil, nil, nil], "beside the rows")
+        #expect(MobileSuggestions.heldRow(at: 10, rowHeight: 56, count: 0) == nil)
+        #expect(MobileSuggestions.textToEdit(.init(kind: .search, text: "ovens for bread", typedPrefixLength: 5)) == "ovens for bread")
+        #expect(MobileSuggestions.textToEdit(.init(kind: .address, text: "example.com/a")) == "example.com/a")
+        #expect(MobileSuggestions.textToEdit(.init(kind: .site(url: "https://example.com/bread"), text: "How to bake")) == "https://example.com/bread")
+    }
+
     @Test(.bug("https://github.com/crabrowser/cra/issues/1325")) func anotherPortIsAnotherSuggestion() {
         let apps = [MobileSuggestions.Site(title: "App A", url: "http://localhost:3000/"),
                     MobileSuggestions.Site(title: "App B", url: "http://localhost:5173/")]
@@ -586,6 +598,40 @@ struct MobileSuggestionsTests {
         #expect(S.restingOffset(-40, rowHeight: 56, count: 10) == CGFloat(0))
         #expect(S.contentHeight(count: 10, rowHeight: 56, visibleHeight: 224) == CGFloat(784))
         #expect(S.contentHeight(count: 1, rowHeight: 56, visibleHeight: 224) == CGFloat(56))
+    }
+
+    /// The clip: the texts ride through the field with the rows, a row's height apart, whatever they share.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3042"))
+    func theTextsRideThroughTheFieldWithTheRows() {
+        typealias S = MobileSuggestions.Scroll
+        let rows = MobileSuggestions.rows(typed: "Bangalore", completions: ["bangalore weather", "bangalore news"], limit: 10)
+        #expect(rows.map(\.text) == ["Bangalore", "bangalore weather", "bangalore news"])
+        func ride(_ offset: CGFloat) -> S.Ride { S.ride(typed: "Bangalore", rows: rows, offset: offset, rowHeight: 56) }
+
+        for row in 0...3 { #expect(ride(CGFloat(row) * 56) == .resting) }
+        // What was typed leaves over the top with its caret, the first row under it even with the same text.
+        #expect(ride(14) == S.Ride(shift: -14, neighbor: .init(text: "Bangalore", shift: 42), showsCaret: true))
+        // Either side of the half row the same two texts are in the same two places.
+        #expect(ride(83) == S.Ride(shift: -27, neighbor: .init(text: "bangalore weather", shift: 29), showsCaret: false))
+        #expect(ride(85) == S.Ride(shift: 27, neighbor: .init(text: "Bangalore", shift: -29), showsCaret: false))
+        #expect(ride(84) == S.Ride(shift: 28, neighbor: .init(text: "Bangalore", shift: -28), showsCaret: false))
+        #expect(ride(140) == S.Ride(shift: 28, neighbor: .init(text: "bangalore weather", shift: -28), showsCaret: false))
+        // The last row comes in as the others do.
+        #expect(ride(130) == S.Ride(shift: -18, neighbor: .init(text: "bangalore news", shift: 38), showsCaret: false))
+        // Over the first row it is what was typed that leaves, not that row's text.
+        #expect(S.ride(typed: "ban", rows: rows, offset: 42, rowHeight: 56)
+            == S.Ride(shift: 14, neighbor: .init(text: "ban", shift: -42), showsCaret: false))
+    }
+
+    /// Past the top and past the last row the text goes on with the list, and nothing comes after it.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3042"))
+    func pastEitherEndTheFieldsTextGoesOnWithTheList() {
+        typealias S = MobileSuggestions.Scroll
+        let rows = MobileSuggestions.rows(typed: "Bangalore", completions: ["bangalore weather"], limit: 10)
+        #expect(S.ride(typed: "Bangalore", rows: rows, offset: -20, rowHeight: 56) == S.Ride(shift: 20, neighbor: nil, showsCaret: true))
+        #expect(S.ride(typed: "Bangalore", rows: rows, offset: 132, rowHeight: 56) == S.Ride(shift: -20, neighbor: nil, showsCaret: false))
+        #expect(S.ride(typed: "Bangalore", rows: [], offset: 20, rowHeight: 56) == .resting)
+        #expect(S.ride(typed: "Bangalore", rows: rows, offset: 20, rowHeight: 0) == .resting)
     }
 
     /// Arc Search's engines, in its menu's order, then Startpage; the two the Mac app lacks have their own addresses.
@@ -3032,6 +3078,151 @@ struct MobileFidgetTests {
         #expect(MobileFidget.fingerAngle(x: -10, y: 10) == nil)
         #expect(MobileFidget.fingerAngle(x: 15, y: 0) == 0)
         #expect(MobileFidget.fingerAngle(x: 0, y: -40) == -.pi / 2)
+    }
+
+    @Test("A finger near the logo's centre pulls it, one further out turns it", .bug("https://github.com/crabrowser/cra/issues/3041"))
+    func whereTheFingerLandsDecidesBetweenPullingAndTurning() {
+        for (x, y) in [(0.0, 0.0), (20, 20), (-32, 0), (0, 32)] { #expect(MobileFidget.pulls(x: x, y: y), "\(x), \(y)") }
+        // The nearest any of #3015's drags lands: 40 pt out.
+        for (x, y) in [(40.0, 2.0), (-40, 0), (0, 34), (24, 24), (52.8, -20)] { #expect(!MobileFidget.pulls(x: x, y: y), "\(x), \(y)") }
+    }
+
+    @Test("A pulled logo stays with the finger and grows a fifth", .bug("https://github.com/crabrowser/cra/issues/3041"))
+    func aPulledLogoFollowsTheFinger() {
+        var pull = MobileFidget.Pull()
+        #expect(pull.isStill)
+        pull.hold(at: 0)
+        #expect(!pull.isStill, "it grows under a finger that hasn't moved")
+        var last = pull.scale
+        for frame in 1...30 {
+            pull.drag(x: Double(frame) * 3, y: Double(frame) * -5, at: Double(frame) / 60)
+            pull.advance(elapsed: 1.0 / 60)
+            #expect(pull.offset == CGVector(dx: Double(frame) * 3, dy: Double(frame) * -5))
+            #expect(pull.scale >= last && pull.scale <= MobileFidget.heldScale, "it grows without a bounce")
+            last = pull.scale
+            if frame == 6 { #expect((1.15...1.18).contains(pull.scale), "most of the way in a tenth of a second") }
+        }
+        #expect(pull.scale == MobileFidget.heldScale)
+        #expect(pull.isStill, "held still, there is nothing to draw")
+    }
+
+    @Test("Pressed and let go without a drag, the logo grows and shrinks back", .bug("https://github.com/crabrowser/cra/issues/3041"))
+    func aPressedLogoShrinksBack() {
+        var pull = Self.held(x: 0, y: 0)
+        #expect(pull.scale == MobileFidget.heldScale)
+        pull.release(at: 1)
+        pull.advance(elapsed: 1.0 / 60)
+        #expect(!pull.isStill && pull.scale > 1)
+        for _ in 0..<60 { pull.advance(elapsed: 1.0 / 60) }
+        #expect(pull.isStill && pull.scale == 1 && pull.offset == .zero)
+    }
+
+    @Test("Let go, the logo goes a little past its place once and settles on it", .bug("https://github.com/crabrowser/cra/issues/3041"))
+    func aPulledLogoSpringsBack() {
+        var pull = Self.held(x: 60, y: 200)
+        pull.release(at: 1)
+        var path: [Double] = [], seconds = 0.0
+        while !pull.isStill, seconds < 5 {
+            pull.advance(elapsed: 1.0 / 60)
+            seconds += 1.0 / 60
+            path.append(pull.offset.dy)
+        }
+        #expect((-0.18 * 200 ... -0.1 * 200).contains(path.min() ?? 0), "\(path)")
+        let past = path.firstIndex { $0 < 0 } ?? 0
+        #expect((8...16).contains(past), "back at its place in about 0.2 s: \(past) frames")
+        let furthestPast = path.firstIndex(of: path.min() ?? 0) ?? 0
+        #expect((16...18).contains(furthestPast), "furthest past it in 0.3 s: \(furthestPast) frames")
+        #expect(path[past...].max() ?? 9 < 200 * 0.04, "and hardly swings after that")
+        #expect(pull.offset == .zero && pull.scale == 1)
+        #expect(seconds < 2)
+    }
+
+    @Test("Let go while the finger moves, the logo keeps its speed", .bug("https://github.com/crabrowser/cra/issues/3041"))
+    func aThrownLogoGoesOnBeforeItComesBack() {
+        func furthest(pause: Double, sideways: Bool = false) -> Double {
+            var pull = MobileFidget.Pull()
+            pull.hold(at: 0)
+            for frame in 1...10 { pull.drag(x: sideways ? Double(frame) * 20 : 0, y: sideways ? 0 : Double(frame) * 20, at: Double(frame) / 60) }
+            pull.release(at: 10.0 / 60 + pause)
+            return Self.furthest(pull)
+        }
+        #expect(furthest(pause: 0.01) > 215)
+        #expect(furthest(pause: 0.01, sideways: true) == furthest(pause: 0.01))
+        #expect(furthest(pause: 0.08) > 215)
+        #expect(furthest(pause: 0.12) == 200, "a finger that stopped first throws nothing")
+    }
+
+    /// After a stall two touches are handled one right after the other, though the finger went no faster.
+    @Test("A touch handled late doesn't throw the logo further than the finger did", .bug("https://github.com/crabrowser/cra/issues/3041"))
+    func aTouchHandledLateDoesNotThrowTheLogo() {
+        func past(last gap: Double) -> Double {
+            var pull = MobileFidget.Pull()
+            pull.hold(at: 0)
+            for frame in 1...9 { pull.drag(x: 0, y: Double(frame) * 16, at: Double(frame) / 60) }
+            pull.drag(x: 0, y: 160, at: 9.0 / 60 + gap)
+            pull.release(at: 9.0 / 60 + gap)
+            return Self.furthest(pull) - 160
+        }
+        let onTime = past(last: 1.0 / 60)
+        for gap in [0, 0.0002, 0.001, 0.004] { #expect(past(last: gap) < onTime * 2, "\(gap) s after the last one, \(onTime) on time") }
+    }
+
+    @Test("Caught on its way back, the logo stays where it is drawn", .bug("https://github.com/crabrowser/cra/issues/3041"))
+    func aLogoCaughtOnItsWayBackStaysUnderTheFinger() {
+        var pull = Self.held(x: 60, y: 200)
+        pull.release(at: 1)
+        for _ in 0..<5 { pull.advance(elapsed: 1.0 / 60) }
+        let caught = pull.offset
+        #expect(caught.dy > 20 && caught.dy < 180)
+        pull.hold(at: 2)
+        pull.advance(elapsed: 1.0 / 60)
+        #expect(pull.offset == caught)
+        pull.drag(x: 5, y: 7, at: 2.1)
+        #expect(pull.offset == CGVector(dx: caught.dx + 5, dy: caught.dy + 7))
+
+        // Let go again at once, it starts back from rest, whatever its speed was.
+        var again = Self.held(x: 60, y: 200)
+        again.release(at: 1)
+        for _ in 0..<5 { again.advance(elapsed: 1.0 / 60) }
+        again.hold(at: 2)
+        again.release(at: 2.01)
+        var rested = Self.held(x: caught.dx, y: caught.dy)
+        rested.release(at: 1)
+        again.advance(elapsed: 1.0 / 60)
+        rested.advance(elapsed: 1.0 / 60)
+        #expect(again.offset == rested.offset)
+    }
+
+    @Test("The way back is the same at any frame rate, and never steps back in time", .bug("https://github.com/crabrowser/cra/issues/3041"))
+    func thePullReturnsTheSameAtAnyFrameRate() {
+        var slow = Self.held(x: 60, y: 200), fast = slow
+        slow.release(at: 1)
+        fast.release(at: 1)
+        let start = slow
+        slow.advance(elapsed: -0.016)
+        #expect(slow == start)
+        for _ in 0..<12 { slow.advance(elapsed: 1.0 / 60) }
+        for _ in 0..<24 { fast.advance(elapsed: 1.0 / 120) }
+        #expect(abs(slow.offset.dy - fast.offset.dy) < 1e-6 && abs(slow.scale - fast.scale) < 1e-9)
+    }
+
+    /// How far down or across it gets before it is back.
+    private static func furthest(_ pull: MobileFidget.Pull) -> Double {
+        var pull = pull, furthest = max(pull.offset.dx, pull.offset.dy)
+        for _ in 0..<300 where !pull.isStill {
+            pull.advance(elapsed: 1.0 / 60)
+            furthest = max(furthest, pull.offset.dx, pull.offset.dy)
+        }
+        return furthest
+    }
+
+    /// Pulled there and held until it has grown, the finger still.
+    private static func held(x: Double, y: Double) -> MobileFidget.Pull {
+        var pull = MobileFidget.Pull()
+        pull.hold(at: 0)
+        pull.drag(x: x, y: y, at: 0.1)
+        while !pull.isStill { pull.advance(elapsed: 1.0 / 60) }
+        return pull
     }
 }
 

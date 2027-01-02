@@ -1,0 +1,33 @@
+{"format": 1, "source": "SidebarResize.swift", "functions": [
+{"id": "SidebarResize.doubleClickWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 228}
+]},
+{"id": "SidebarResize.hideBelow", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 82}
+]},
+{"id": "SidebarResize.isSnapped", "takes": [["self", "SidebarResize"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"startWidth":7}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"startWidth":3.01}}, "out": false}
+]},
+{"id": "SidebarResize.snapMaxSpeed", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 50}
+]},
+{"id": "SidebarResize.snapReach", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "SidebarResize.snapWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 228}
+]},
+{"id": "SidebarResize.update(translation:speed:)", "takes": [["self", "SidebarResize"], ["translation", "Double"], ["speed", "Double"]], "gives": "SidebarResize.Outcome", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"startWidth":200},"speed":10,"translation":1}, "out": {"result":{"width":[201]},"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"self":{"startWidth":200},"speed":10,"translation":-119}, "out": {"result":"hidden","self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"self":{"startWidth":200},"speed":10,"translation":28}, "out": {"result":{"width":[228]},"self":{"changed":{}}}},
+  {"name": "edge 1", "in": {"self":{"startWidth":260},"speed":51,"translation":199.99}, "out": {"result":{"width":[460]},"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{"startWidth":214},"speed":0.111,"translation":9.99}, "out": {"result":{"width":[224]},"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"self":{"startWidth":0},"speed":201,"translation":0.99}, "out": {"result":"hidden","self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"self":{"startWidth":77.338},"speed":4199.055,"translation":10000.01}, "out": {"result":{"width":[500]},"self":{"changed":{}}}},
+  {"name": "from the tests 4", "in": {"self":{"startWidth":200},"speed":10,"translation":42}, "out": {"result":{"width":[242]},"self":{"changed":{}}}},
+  {"name": "from the tests 5", "in": {"self":{"startWidth":260},"speed":10,"translation":-20}, "out": {"result":{"width":[228]},"self":{"changed":{}}}},
+  {"name": "from the tests 6", "in": {"self":{"startWidth":260},"speed":10,"translation":-32}, "out": {"result":{"width":[228]},"self":{"changed":{}}}}
+]}
+]}

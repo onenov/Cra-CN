@@ -71,6 +71,26 @@ public enum MobileLinkMenu {
         return host + path + query + fragment
     }
 
+    // MARK: The press
+
+    /// How long a finger holds a link before its menu opens: as long as iOS's own link menu takes, which Safari shows (0.74 s
+    /// after the finger comes down, three presses in the iOS 27.2 simulator). WebKit asks for a menu 0.16 s in, and Cra's
+    /// opened right then (#3256).
+    public static let hold: TimeInterval = 0.74
+    /// How far the finger may drift meanwhile; further is a scroll.
+    public static let holdDrift: CGFloat = 10
+
+    /// What is left of the hold when WebKit asks for the menu, the finger down for `heldFor`. None for nil: no finger
+    /// holds the link, a trackpad's secondary click asked.
+    public static func wait(heldFor: TimeInterval?) -> TimeInterval {
+        heldFor.map { max(0, hold - $0) } ?? 0
+    }
+
+    /// Whether the menu opens once the hold is over: the same press still holds the link and hasn't moved off.
+    public static func opens(samePress: Bool, held: Bool, moved: CGFloat) -> Bool {
+        samePress && held && moved <= holdDrift
+    }
+
     // MARK: Layout, measured on the screenshot (924 px across a 402 pt phone, 2.3 px a point)
 
     /// The panel's width and the radius of its corners.

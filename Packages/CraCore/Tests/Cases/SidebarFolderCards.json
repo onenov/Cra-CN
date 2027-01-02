@@ -1,0 +1,59 @@
+{"format": 1, "source": "SidebarFolderCards.swift", "functions": [
+{"id": "SidebarFolderCards.Card.cornerRadius", "takes": [["self", "SidebarFolderCards.Card"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"bottomPads":1,"first":0,"last":2,"level":0}}, "out": 10},
+  {"name": "edge 2", "in": {"self":{"bottomPads":1,"first":40,"last":0,"level":40}}, "out": 4},
+  {"name": "edge 3", "in": {"self":{"bottomPads":0,"first":0,"last":-1,"level":-1}}, "out": 14},
+  {"name": "edge 4", "in": {"self":{"bottomPads":1,"first":0,"last":16,"level":1}}, "out": 6},
+  {"name": "edge 5", "in": {"self":{"bottomPads":-1,"first":99,"last":5,"level":-10000}}, "out": 40010},
+  {"name": "edge 6", "in": {"self":{"bottomPads":1,"first":0,"last":2,"level":-4}}, "out": 26}
+]},
+{"id": "SidebarFolderCards.between", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "SidebarFolderCards.cornerRadius(level:roundness:)", "takes": [["level", "Int"], ["roundness", "CornerRoundness"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"level":102,"roundness":{"percent":6}}, "out": 0},
+  {"name": "edge 2", "in": {"level":41,"roundness":{"percent":11.99}}, "out": 0},
+  {"name": "edge 3", "in": {"level":12,"roundness":{"factor":12,"percent":10000}}, "out": 8},
+  {"name": "edge 4", "in": {"level":500,"roundness":{"percent":18}}, "out": 1},
+  {"name": "edge 5", "in": {"level":272,"roundness":{"factor":0.087,"percent":100}}, "out": 4},
+  {"name": "edge 6", "in": {"level":59,"roundness":{"percent":83.913}}, "out": 3}
+]},
+{"id": "SidebarFolderCards.frame(of:rows:area:indent:)", "takes": [["card", "SidebarFolderCards.Card"], ["rows", "[CGRect]"], ["area", "CGRect"], ["indent", "CGFloat"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"area":{"height":32,"width":100,"x":127,"y":1},"card":{"bottomPads":1,"first":499,"last":2,"level":0},"indent":0,"rows":[{"height":1,"width":0.666667,"x":11,"y":12},{"height":1,"width":310,"x":1.000001,"y":1}]}, "out": {"height":0,"width":0,"x":0,"y":0}},
+  {"name": "edge 2", "in": {"area":{"height":8,"width":16,"x":310,"y":309.99},"card":{"bottomPads":1,"first":16,"last":2,"level":0},"indent":0,"rows":[]}, "out": {"height":0,"width":0,"x":0,"y":0}},
+  {"name": "edge 3", "in": {"area":{"height":1,"width":100,"x":101,"y":82},"card":{"bottomPads":1,"first":0,"last":2,"level":0},"indent":81,"rows":[{"height":100,"width":321,"x":304,"y":101}]}, "out": {"height":0,"width":0,"x":0,"y":0}},
+  {"name": "edge 4", "in": {"area":{"height":22,"width":60.01,"x":28,"y":29},"card":{"bottomPads":1,"first":0,"last":2,"level":25},"indent":199.99,"rows":[{"height":1.364,"width":26.01,"x":205,"y":25.01},{"height":6,"width":0,"x":33,"y":40},{"height":1.328,"width":13.01,"x":310,"y":13}]}, "out": {"height":0,"width":0,"x":5127.75,"y":21.01}},
+  {"name": "edge 5", "in": {"area":{"height":30,"width":0.99,"x":200,"y":228.43},"card":{"bottomPads":1,"first":0,"last":2,"level":0},"indent":0,"rows":[{"height":499.99,"width":92.591,"x":500,"y":3},{"height":11,"width":1e-06,"x":1.5,"y":200},{"height":176.418,"width":11,"x":500,"y":2.99}]}, "out": {"height":184.40800000000002,"width":0.99,"x":200,"y":-1}},
+  {"name": "edge 6", "in": {"area":{"height":2.5,"width":1.131,"x":5.01,"y":400},"card":{"bottomPads":6,"first":5,"last":5,"level":5},"indent":5,"rows":[]}, "out": {"height":0,"width":0,"x":0,"y":0}},
+  {"name": "edge 7", "in": {"area":{"height":2.5,"width":1.131,"x":5.01,"y":400},"card":{"bottomPads":6,"first":5,"last":5,"level":5},"indent":2.131,"rows":[]}, "out": {"height":0,"width":0,"x":0,"y":0}},
+  {"name": "edge 8", "in": {"area":{"height":17,"width":1440,"x":3.5,"y":20},"card":{"bottomPads":1,"first":0,"last":2,"level":0},"indent":1.01,"rows":[{"height":3.634,"width":3.634,"x":399,"y":301},{"height":205,"width":398,"x":4.634,"y":127},{"height":0,"width":81,"x":50,"y":11},{"height":150,"width":100.01,"x":1440.01,"y":101}]}, "out": {"height":0,"width":1440,"x":3.5,"y":297}},
+  {"name": "from the tests 1", "in": {"area":{"height":0,"width":0,"x":0,"y":0},"card":{"bottomPads":1,"first":0,"last":0,"level":0},"indent":0,"rows":[{"height":40,"width":304,"x":12,"y":5},{"height":40,"width":304,"x":12,"y":59}]}, "out": {"height":48,"width":0,"x":0,"y":1}},
+  {"name": "from the tests 2", "in": {"area":{"height":0,"width":312,"x":8,"y":0},"card":{"bottomPads":1,"first":0,"last":0,"level":0},"indent":16,"rows":[{"height":40,"width":304,"x":12,"y":5},{"height":40,"width":304,"x":12,"y":59}]}, "out": {"height":48,"width":312,"x":8,"y":1}}
+]},
+{"id": "SidebarFolderCards.pad", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "SidebarFolderCards.plan(depths:open:)", "takes": [["depths", "[Int?]"], ["open", "[Bool]"]], "gives": "SidebarFolderCards.Plan", "cases": [
+  {"name": "from the tests 1", "in": {"depths":[0,1,1,0],"open":[true,false,false,false]}, "out": {"above":[4,0,0,0],"below":[0,0,4,0],"cards":[{"bottomPads":1,"first":0,"last":2,"level":0}],"inset":[4,4,4,0]}},
+  {"name": "edge 1", "in": {"depths":[255,-255,255],"open":[true,true,true]}, "out": {"above":[4,4,4],"below":[9,0,8],"cards":[{"bottomPads":1,"first":0,"last":0,"level":0},{"bottomPads":2,"first":1,"last":2,"level":0},{"bottomPads":1,"first":2,"last":2,"level":1}],"inset":[4,4,8]}},
+  {"name": "edge 2", "in": {"depths":[null,null,254],"open":[false]}, "out": {"above":[0,0,0],"below":[0,0,0],"cards":[],"inset":[0,0,0]}},
+  {"name": "edge 3", "in": {"depths":[1],"open":[false,false,false,true,false,true]}, "out": {"above":[0],"below":[0],"cards":[],"inset":[0]}},
+  {"name": "edge 4", "in": {"depths":[null,7],"open":[true]}, "out": {"above":[0,0],"below":[0,0],"cards":[],"inset":[0,0]}},
+  {"name": "edge 5", "in": {"depths":[205,-255,null],"open":[true,true,true]}, "out": {"above":[4,4,0],"below":[9,4,0],"cards":[{"bottomPads":1,"first":0,"last":0,"level":0},{"bottomPads":1,"first":1,"last":1,"level":0}],"inset":[4,4,0]}},
+  {"name": "edge 6", "in": {"depths":[4,10,null],"open":[false,false]}, "out": {"above":[0,0,0],"below":[0,0,0],"cards":[],"inset":[0,0,0]}},
+  {"name": "edge 7", "in": {"depths":[],"open":[true,true]}, "out": {"above":[],"below":[],"cards":[],"inset":[]}},
+  {"name": "edge 8", "in": {"depths":[null,null,254,null],"open":[false]}, "out": {"above":[0,0,0,0],"below":[0,0,0,0],"cards":[],"inset":[0,0,0,0]}},
+  {"name": "edge 9", "in": {"depths":[720,720,10,1],"open":[true,true,false,true,false,false]}, "out": {"above":[4,4,0,4],"below":[9,4,0,4],"cards":[{"bottomPads":1,"first":0,"last":0,"level":0},{"bottomPads":1,"first":1,"last":1,"level":0},{"bottomPads":1,"first":3,"last":3,"level":0}],"inset":[4,4,0,4]}},
+  {"name": "edge 10", "in": {"depths":[33,5,33],"open":[true,true]}, "out": {"above":[4,4,0],"below":[9,0,4],"cards":[{"bottomPads":1,"first":0,"last":0,"level":0},{"bottomPads":1,"first":1,"last":2,"level":0}],"inset":[4,4,4]}},
+  {"name": "edge 11", "in": {"depths":[720,50,720,10,1],"open":[true,true,false,true,true,false]}, "out": {"above":[4,4,0,4,4],"below":[9,0,9,9,4],"cards":[{"bottomPads":1,"first":0,"last":0,"level":0},{"bottomPads":1,"first":1,"last":2,"level":0},{"bottomPads":1,"first":3,"last":3,"level":0},{"bottomPads":1,"first":4,"last":4,"level":0}],"inset":[4,4,4,4,4]}},
+  {"name": "edge 12", "in": {"depths":[720,228,720,10,1],"open":[true,true,false,true,false,false]}, "out": {"above":[4,4,0,4,0],"below":[9,0,9,4,0],"cards":[{"bottomPads":1,"first":0,"last":0,"level":0},{"bottomPads":1,"first":1,"last":2,"level":0},{"bottomPads":1,"first":3,"last":3,"level":0}],"inset":[4,4,4,4,0]}},
+  {"name": "edge 13", "in": {"depths":[104,103,225,null,255,8,204],"open":[false,true,true,false,false]}, "out": {"above":[0,4,4,0,0,0,0],"below":[0,0,8,0,0,0,0],"cards":[{"bottomPads":2,"first":1,"last":2,"level":0},{"bottomPads":1,"first":2,"last":2,"level":1}],"inset":[0,4,8,0,0,0,0]}},
+  {"name": "from the tests 2", "in": {"depths":[0,0],"open":[true,true]}, "out": {"above":[4,4],"below":[9,4],"cards":[{"bottomPads":1,"first":0,"last":0,"level":0},{"bottomPads":1,"first":1,"last":1,"level":0}],"inset":[4,4]}},
+  {"name": "from the tests 3", "in": {"depths":[0,1,0,0,1],"open":[true,false,false,true,false]}, "out": {"above":[4,0,0,4,0],"below":[0,4,0,0,4],"cards":[{"bottomPads":1,"first":0,"last":1,"level":0},{"bottomPads":1,"first":3,"last":4,"level":0}],"inset":[4,4,0,4,4]}},
+  {"name": "from the tests 4", "in": {"depths":[0,1,1,2,0],"open":[true,false,true,false,false]}, "out": {"above":[4,0,4,0,0],"below":[0,0,0,8,0],"cards":[{"bottomPads":2,"first":0,"last":3,"level":0},{"bottomPads":1,"first":2,"last":3,"level":1}],"inset":[4,4,8,8,0]}},
+  {"name": "from the tests 5", "in": {"depths":[0,1,null,0,1],"open":[true,false,false,true,false]}, "out": {"above":[4,0,0,4,0],"below":[0,4,0,0,4],"cards":[{"bottomPads":1,"first":0,"last":1,"level":0},{"bottomPads":1,"first":3,"last":4,"level":0}],"inset":[4,4,0,4,4]}}
+]},
+{"id": "SidebarFolderCards.radius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]}
+]}

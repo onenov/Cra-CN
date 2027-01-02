@@ -69,7 +69,7 @@ struct FolderIconPicker: View {
         host.preferredContentSize = size
         popover.contentViewController = host
         popover.contentSize = host.preferredContentSize
-        popover.show(relativeTo: anchor.convert(rect, to: content), of: content,
+        popover.showClearOfCorners(relativeTo: anchor.convert(rect, to: content), of: content,
                      preferredEdge: content.isFlipped ? .maxY : .minY)
     }
 }
@@ -110,7 +110,7 @@ extension FolderIconPicker {
         host.preferredContentSize = picker.size
         popover.contentViewController = host
         popover.contentSize = host.preferredContentSize
-        popover.show(relativeTo: anchor.convert(rect, to: content), of: content,
+        popover.showClearOfCorners(relativeTo: anchor.convert(rect, to: content), of: content,
                      preferredEdge: content.isFlipped ? .maxY : .minY)
     }
 }

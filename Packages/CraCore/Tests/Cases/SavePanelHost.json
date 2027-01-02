@@ -1,0 +1,10 @@
+{"format": 1, "source": "SavePanelHost.swift", "functions": [
+{"id": "SavePanelHost.pick(_:)", "takes": [["candidates", "[SavePanelHost.Candidate]"]], "gives": "SavePanelHost.Placement", "cases": [
+  {"name": "edge 1", "in": {"candidates":[]}, "out": "ownPanel"},
+  {"name": "edge 2", "in": {"candidates":[{"hasSheet":true,"onActiveSpace":true,"visible":false}]}, "out": "ownPanel"},
+  {"name": "edge 3", "in": {"candidates":[{"hasSheet":false,"onActiveSpace":false,"visible":true},{"hasSheet":true,"onActiveSpace":false,"visible":true}]}, "out": "ownPanel"},
+  {"name": "edge 4", "in": {"candidates":[{"hasSheet":true,"onActiveSpace":true,"visible":false},{"hasSheet":false,"onActiveSpace":false,"visible":false},{"hasSheet":false,"onActiveSpace":false,"visible":false}]}, "out": "ownPanel"},
+  {"name": "edge 5", "in": {"candidates":[{"hasSheet":false,"onActiveSpace":true,"visible":true}]}, "out": {"sheet":{"on":0}}},
+  {"name": "edge 6", "in": {"candidates":[{"hasSheet":false,"onActiveSpace":true,"visible":false},{"hasSheet":true,"onActiveSpace":false,"visible":true},{"hasSheet":true,"onActiveSpace":false,"visible":false},{"hasSheet":false,"onActiveSpace":false,"visible":true},{"hasSheet":false,"onActiveSpace":true,"visible":true},{"hasSheet":false,"onActiveSpace":true,"visible":false}]}, "out": {"sheet":{"on":4}}}
+]}
+]}

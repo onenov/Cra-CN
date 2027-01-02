@@ -1,0 +1,28 @@
+AXWindow/AXStandardWindow title="Welcome to Cra" [0,0 928x544] AXRaise
+  AXGroup/AXHostingView [0,0 928x544]
+    AXButton label="Back" [32,22 44x16] AXPress
+    AXStaticText value="Select spaces to import" [32,57 287x35]
+    AXStaticText value="We'll import your Arc spaces, tabs, and folders to Cra." [32,104 370x19]
+    AXScrollArea [32,166 440x292] AXScrollDownByPage,AXScrollLeftByPage,AXScrollRightByPage,AXScrollUpByPage
+      AXButton label="🏠, Home, 5 tabs" selected [32,174 440x52] AXPress
+      AXButton label="💼, Work, 2 tabs" selected [32,234 440x52] AXPress
+      AXStaticText value="Also bring over" [34,302 88x15]
+      AXButton label="Archived Tabs, 2 tabs" selected [32,325 440x52] AXPress
+      AXButton label="Settings, Auto-archive, toolbar and Air Traffic Control" selected [32,385 440x52] AXPress
+    AXButton label="Continue" [31,470 442x42] AXPress
+    AXImage [451,0 477x544]
+    AXScrollArea [583,128 236x416] AXScrollDownByPage,AXScrollLeftByPage,AXScrollRightByPage,AXScrollUpByPage
+      AXOpaqueProviderGroup/AXOpaqueProviderList [595,141 212x192] AXScrollToBottom,AXScrollToTop
+        AXOpaqueProviderGroup/AXOpaqueProviderGrid [612,141 69x14] AXScrollToBottom,AXScrollToTop,AXScrollToVisible
+          AXImage label="Globe" [612,141 14x14] AXScrollToVisible
+          AXImage label="Globe" [667,141 14x14] AXScrollToVisible
+        AXStaticText value="🏠" [599,178 17x15] AXScrollToVisible
+        AXStaticText value="Home" [622,178 35x15] AXScrollToVisible
+        AXButton label="Reading, 2" [595,203 212x30] AXPress,AXScrollToVisible
+        AXImage label="Globe" [605,257 13x13] AXScrollToVisible
+        AXStaticText value="Today 1" [628,255 46x16] AXScrollToVisible
+        AXImage label="Globe" [605,288 13x13] AXScrollToVisible
+        AXStaticText value="Today 2" [628,286 48x16] AXScrollToVisible
+        AXImage label="Globe" [605,319 13x13] AXScrollToVisible
+        AXStaticText value="Today 3" [628,317 48x16] AXScrollToVisible
+    AXImage [583,80 520x520]

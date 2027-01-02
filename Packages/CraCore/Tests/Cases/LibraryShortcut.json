@@ -1,0 +1,7 @@
+{"format": 1, "source": "LibraryShortcut.swift", "functions": [
+{"id": "LibraryShortcut.step(requested:shown:)", "takes": [["requested", "String?"], ["shown", "String?"]], "gives": "LibraryShortcut.Step", "cases": [
+  {"name": "edge 1", "in": {"requested":"downloadshttps://github.com/crabrowser/cra/issues/649","shown":"example.comdownloads"}, "out": "show"},
+  {"name": "edge 2", "in": {"requested":null,"shown":"downloads"}, "out": "close"},
+  {"name": "edge 3", "in": {"requested":null,"shown":null}, "out": "show"}
+]}
+]}

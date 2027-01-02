@@ -20,6 +20,18 @@ struct MobileDuoSheetAndCardsTests {
         #expect(iPhone == CGRect(x: 0, y: 100, width: 393, height: 4 * MobileSearchSheet.rowHeight))
     }
 
+    /// Dragged up, the rows show until the field's own rounded edge, not to a line below it, and never above the
+    /// field's middle; the one under the finger is filled inside the row. Measured from an Arc Search recording.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3147"))
+    func theSuggestionsGoOnUnderTheField() {
+        let field = MobileSearchSheet.openFieldFrame(width: 390, sideInsets: (0, 0))
+        let list = MobileSearchSheet.listFrame(width: 390, top: field.maxY + MobileSearchSheet.rowsTopGap, rows: 4, sideInsets: (0, 0))
+        let window = MobileSearchSheet.rowsWindow(field: field, list: list)
+        #expect(window == CGRect(x: 0, y: 40, width: 390, height: list.maxY - 40))
+        #expect(window.minY < field.maxY && window.maxY == list.maxY)
+        #expect(MobileSearchSheet.pressedFill(row: CGSize(width: 390, height: 56)) == CGRect(x: 8, y: 2, width: 374, height: 52))
+    }
+
     /// On a wide screen (the open Duo) a card is as wide as on the widest iPhone (#866) and has the page's shape, on its
     /// side or upright, so it looks like the page it stands for. Phones keep Arc Search's measured card.
     @Test(.bug("https://github.com/crabrowser/cra/issues/1926"))

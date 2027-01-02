@@ -217,16 +217,16 @@ enum SpaceIconImage {
         return result
     }
 
-    /// The icon at `points` square where its space isn't said to be open or closed (a menu, a header, a list): a picture of
-    /// one colour is a template the caller tints, one of several has its colours (SpaceIconTint).
+    /// The icon at `points` square where its space isn't said to be open or closed (a header, a tab, a form), drawn as an
+    /// open space's: a black, white or grey picture is a template the caller tints, any other has its colours (SpaceIconTint).
     static func picture(_ data: Data, points: CGFloat, normalized: Bool = false) -> NSImage? {
-        image(data, points: points, template: isOneColour(data), normalized: normalized)
+        image(data, points: points, template: isInInk(data, open: true), normalized: normalized)
     }
 
     /// A closed space picture sized for menus: one-colour pictures stay templates so AppKit tints them for normal and
     /// highlighted menu states, while multicolour pictures draw in two shades of the active appearance's label colour.
     static func menuPicture(_ data: Data, points: CGFloat, normalized: Bool = false) -> NSImage? {
-        guard SpaceIconTint.style(isOneColor: isOneColour(data), open: false) == .twoShades else {
+        guard SpaceIconTint.style(colors(of: data), open: false) == .twoShades else {
             return image(data, points: points, template: true, normalized: normalized)
         }
         return NSImage(size: NSSize(width: points, height: points), flipped: false) { rect in
@@ -237,11 +237,11 @@ enum SpaceIconImage {
         }
     }
 
-    /// Draws `data` in its own colours, as a template (one-colour, open or closed) or as cached two shades of `ink`
-    /// (multicolour when closed) for `dark` appearance.
+    /// Draws `data` in its own colours, as a template, or as cached two shades of `ink` for `dark` appearance
+    /// (SpaceIconTint.style).
     static func picture(_ data: Data, points: CGFloat, open: Bool, ink: NSColor, dark: Bool,
                         normalized: Bool = false) -> NSImage? {
-        switch SpaceIconTint.style(isOneColor: isOneColour(data), open: open) {
+        switch SpaceIconTint.style(colors(of: data), open: open) {
         case .ownColors:
             return image(data, points: points, template: false, normalized: normalized)
         case .ink:
@@ -291,19 +291,28 @@ enum SpaceIconImage {
     static func setPicture(_ data: Data, space id: UUID, in store: SidebarStore) {
         guard var s = store.space(id) else { return }
         s.icon = .image(data)
-        s.iconImageTinted = isOneColour(data) ? true : nil
+        s.iconImageTinted = isInInk(data, open: true) ? true : nil
         store.updateSpace(s)
     }
 
-    private static let oneColour = NSCache<NSData, NSNumber>()
+    private final class ColorsBox {
+        let colors: SpaceIconTint.Colors
+        init(_ colors: SpaceIconTint.Colors) { self.colors = colors }
+    }
+    private static let colorsCache = NSCache<NSData, ColorsBox>()
 
-    /// Whether the stored picture is of one colour (SpaceIconTint). Remembered per picture, as the dock asks on every refresh.
-    static func isOneColour(_ data: Data) -> Bool {
+    /// The stored picture's colours (SpaceIconTint). Remembered per picture, as the dock asks on every refresh.
+    static func colors(of data: Data) -> SpaceIconTint.Colors {
         let key = data as NSData
-        if let hit = oneColour.object(forKey: key) { return hit.boolValue }
-        let one = bitmap(data).map { SpaceIconTint.isOneColor(rgba: $0.rgba) } ?? false
-        oneColour.setObject(NSNumber(value: one), forKey: key)
-        return one
+        if let hit = colorsCache.object(forKey: key) { return hit.colors }
+        let colors = bitmap(data).map { SpaceIconTint.colors(rgba: $0.rgba) } ?? .several
+        colorsCache.setObject(ColorsBox(colors), forKey: key)
+        return colors
+    }
+
+    /// Whether the picture is a template in the theme's ink while its space is open, or closed (SpaceIconTint).
+    static func isInInk(_ data: Data, open: Bool) -> Bool {
+        SpaceIconTint.style(colors(of: data), open: open) == .ink
     }
 
     /// `image` in one colour, for a view that can't tint a template (a layer's contents).
@@ -374,7 +383,7 @@ enum SpaceIconImage {
             if let ink {
                 return picture(data, points: side, open: open, ink: ink, dark: dark, normalized: normalized)
             }
-            return image(data, points: side, template: SpaceIconTint.style(isOneColor: isOneColour(data), open: open) == .ink,
+            return image(data, points: side, template: isInInk(data, open: open),
                          normalized: normalized)
         }
         if normalized {

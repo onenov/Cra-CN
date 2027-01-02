@@ -5,7 +5,7 @@ import Foundation
 /// change the time or turn the clock off. While macOS is critically short of memory the pages hidden longest
 /// close too, or from its first warning on, or never, as set there (GitHub #153). The probes in BrowserManager still decide whether a candidate may close.
 public struct TabSleepPolicy: Equatable, Sendable {
-    public enum Reason: String, Sendable { case timer, memoryPressure, splitCopy, runaway }
+    public enum Reason: String, Sendable { case timer, memoryPressure, splitCopy, runaway, unloadOthers }
 
     /// A page this long out of sight, and silent as long, is a candidate.
     public var hiddenFor: TimeInterval
@@ -47,6 +47,13 @@ public struct TabSleepPolicy: Equatable, Sendable {
     public static let splitCopy = TabSleepPolicy(hiddenFor: 0, keepsRecentTabs: false, limit: 1, reason: .splitCopy)
     /// A hidden page whose process ran away (PerfRunawaySleep).
     public static let runaway = TabSleepPolicy(hiddenFor: 0, keepsRecentTabs: false, reason: .runaway)
+
+    /// Unload Other Tabs (not in Arc: Discussion #1308, Victor 31 Dec 2026): every page out of sight, now, however lately
+    /// it was used. What a pass leaves alone because it is in use stays (`hold`, `refusal`), and so do the sites kept active.
+    public static let unloadOthers = TabSleepPolicy(hiddenFor: 0, keepsRecentTabs: false, reason: .unloadOthers)
+    /// Its pages are asked this many at a time, this far apart: each is three page evaluations (#616).
+    public static let unloadOthersBatch = timerLimit
+    public static let unloadOthersInterval: TimeInterval = 0.5
 
     /// How often the app's pass runs (AppComposition.tabSleepInterval).
     public static let passInterval: TimeInterval = 60
@@ -110,17 +117,18 @@ public struct TabSleepPolicy: Equatable, Sendable {
         /// The minute's timer pass stays quiet: its pages are asked again after the back-off.
         public var lines: [String] {
             let closed = closedLines
-            guard closed.isEmpty, reason == .memoryPressure, !refusals.isEmpty else { return closed }
+            guard closed.isEmpty, reason == .memoryPressure || reason == .unloadOthers, !refusals.isEmpty else { return closed }
+            let pass = reason == .unloadOthers ? "unload other tabs" : "tab sleep for memory pressure"
             let total = refusals.values.reduce(0, +)
             let reasons = refusalOrder.enumerated()
                 .sorted { (refusals[$0.element]!, -$0.offset) > (refusals[$1.element]!, -$1.offset) }
                 .map { "\($0.element) \(refusals[$0.element]!)" }
-            return ["tab sleep for memory pressure closes nothing: \(total) page\(total == 1 ? "" : "s") refused (\(reasons.joined(separator: ", ")))"]
+            return ["\(pass) closes nothing: \(total) page\(total == 1 ? "" : "s") refused (\(reasons.joined(separator: ", ")))"]
         }
 
         private var closedLines: [String] {
             let why = reason == .memoryPressure ? ", the Mac is short of memory" : reason == .splitCopy ? ", a split shows its copy"
-                : reason == .runaway ? ", its process ran away" : ""
+                : reason == .runaway ? ", its process ran away" : reason == .unloadOthers ? ", Unload Other Tabs" : ""
             return [(true, "discards"), (false, "unloads")].compactMap { discarded, verb in
                 let ps = pages.filter { $0.discarded == discarded }
                 guard !ps.isEmpty else { return nil }
@@ -191,9 +199,9 @@ public struct TabSleepPolicy: Equatable, Sendable {
 
     /// Whether a page the user keeps active (#458) is left alone by this pass. Chrome's list at
     /// arc://settings/performance: Memory Saver and freezing never take one; urgent discarding,
-    /// when the Mac is short of memory, takes them after every other page (`candidates`). A split's
+    /// when the Mac is short of memory, takes them after every other page (`candidates`). Unload Other Tabs leaves them too. A split's
     /// copy and a page whose process ran away go whatever their site.
-    public var leavesKeptActivePages: Bool { reason == .timer }
+    public var leavesKeptActivePages: Bool { reason == .timer || reason == .unloadOthers }
 
     /// A candidate's page as BrowserManager sees it before asking it anything.
     public struct PageState: Equatable, Sendable {
@@ -261,6 +269,12 @@ public struct TabSleepPolicy: Equatable, Sendable {
         if reasons.contains(where: { $0.hasPrefix("connected to ") }) { return "device" }
         if reasons.contains(where: { $0.hasPrefix("capturing ") || $0 == "being mirrored" }) { return "capturing" }
         return ""
+    }
+
+    /// `refusal(freezingReasons:)` for this pass. Leave to show notifications keeps a page from the clock, which comes
+    /// unasked (#1310); someone who unloads every other tab means those as well.
+    public func refusal(freezingReasons reasons: [String]) -> String {
+        Self.refusal(freezingReasons: reason == .unloadOthers ? reasons.filter { $0 != "has notification permission" } : reasons)
     }
 
     /// The pages to ask, hidden longest first. The caller skips the ones its probes refuse

@@ -1,0 +1,56 @@
+{"format": 1, "source": "WebKitPageMenu.swift", "functions": [
+{"id": "WebKitPageMenu.Row.title", "takes": [["self", "WebKitPageMenu.Row"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"back"}, "out": "Back"},
+  {"name": "edge 2", "in": {"self":"savePageAs"}, "out": "Save As…"},
+  {"name": "edge 3", "in": {"self":"print"}, "out": "Print…"},
+  {"name": "edge 4", "in": {"self":"reload"}, "out": "Reload"},
+  {"name": "edge 5", "in": {"self":"forward"}, "out": "Forward"},
+  {"name": "edge 6", "in": {"self":"inspect"}, "out": "Inspect"},
+  {"name": "edge 7", "in": {"self":"viewSource"}, "out": "View Page Source"}
+]},
+{"id": "WebKitPageMenu.groups", "takes": [], "gives": "[[WebKitPageMenu.Row]]", "cases": [
+  {"name": "value", "out": [["back","forward","reload"],["savePageAs","print"],["viewSource","inspect"]]}
+]},
+{"id": "WebKitPageMenu.isEnabled(_:canGoBack:canGoForward:)", "takes": [["row", "WebKitPageMenu.Row"], ["canGoBack", "Bool"], ["canGoForward", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"canGoBack":false,"canGoForward":false,"row":"back"}, "out": false},
+  {"name": "edge 2", "in": {"canGoBack":false,"canGoForward":false,"row":"reload"}, "out": true},
+  {"name": "edge 3", "in": {"canGoBack":false,"canGoForward":false,"row":"forward"}, "out": false},
+  {"name": "edge 4", "in": {"canGoBack":false,"canGoForward":false,"row":"print"}, "out": true},
+  {"name": "edge 5", "in": {"canGoBack":false,"canGoForward":false,"row":"inspect"}, "out": true},
+  {"name": "edge 6", "in": {"canGoBack":false,"canGoForward":false,"row":"savePageAs"}, "out": true},
+  {"name": "edge 7", "in": {"canGoBack":false,"canGoForward":false,"row":"viewSource"}, "out": true},
+  {"name": "edge 8", "in": {"canGoBack":false,"canGoForward":true,"row":"back"}, "out": false},
+  {"name": "edge 9", "in": {"canGoBack":true,"canGoForward":false,"row":"back"}, "out": true},
+  {"name": "edge 10", "in": {"canGoBack":true,"canGoForward":true,"row":"back"}, "out": true},
+  {"name": "edge 11", "in": {"canGoBack":false,"canGoForward":true,"row":"forward"}, "out": true},
+  {"name": "edge 12", "in": {"canGoBack":true,"canGoForward":false,"row":"forward"}, "out": false},
+  {"name": "edge 13", "in": {"canGoBack":true,"canGoForward":true,"row":"forward"}, "out": true},
+  {"name": "edge 14", "in": {"canGoBack":false,"canGoForward":true,"row":"reload"}, "out": true},
+  {"name": "edge 15", "in": {"canGoBack":true,"canGoForward":false,"row":"reload"}, "out": true},
+  {"name": "edge 16", "in": {"canGoBack":true,"canGoForward":true,"row":"reload"}, "out": true},
+  {"name": "edge 17", "in": {"canGoBack":false,"canGoForward":true,"row":"savePageAs"}, "out": true},
+  {"name": "edge 18", "in": {"canGoBack":true,"canGoForward":false,"row":"savePageAs"}, "out": true},
+  {"name": "edge 19", "in": {"canGoBack":true,"canGoForward":true,"row":"savePageAs"}, "out": true},
+  {"name": "edge 20", "in": {"canGoBack":false,"canGoForward":true,"row":"print"}, "out": true},
+  {"name": "edge 21", "in": {"canGoBack":true,"canGoForward":false,"row":"print"}, "out": true},
+  {"name": "edge 22", "in": {"canGoBack":true,"canGoForward":true,"row":"print"}, "out": true},
+  {"name": "edge 23", "in": {"canGoBack":false,"canGoForward":true,"row":"viewSource"}, "out": true},
+  {"name": "edge 24", "in": {"canGoBack":true,"canGoForward":false,"row":"viewSource"}, "out": true},
+  {"name": "edge 25", "in": {"canGoBack":true,"canGoForward":true,"row":"viewSource"}, "out": true},
+  {"name": "edge 26", "in": {"canGoBack":false,"canGoForward":true,"row":"inspect"}, "out": true},
+  {"name": "edge 27", "in": {"canGoBack":true,"canGoForward":false,"row":"inspect"}, "out": true},
+  {"name": "edge 28", "in": {"canGoBack":true,"canGoForward":true,"row":"inspect"}, "out": true}
+]},
+{"id": "WebKitPageMenu.isPageMenu(identifiers:)", "takes": [["identifiers", "[String]"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"identifiers":["WKMenuItemIdentifierReload","View Page SourceReload","WKMenuItemIdentifierReloadBack","WKMenuItemIdentifierReload"]}, "out": false},
+  {"name": "edge 2", "in": {"identifiers":[" 007 "]}, "out": false},
+  {"name": "edge 3", "in": {"identifiers":["WKMenuItemIdentifierGoBack","WKMenuItemIdentifierGoBack"]}, "out": true},
+  {"name": "edge 4", "in": {"identifiers":["WKMenuItemIdentifierReload","WKMenuItemIdentifierReload","Reload","Reload"]}, "out": false},
+  {"name": "from the tests 1", "in": {"identifiers":["",""]}, "out": false},
+  {"name": "word WKMenuItemIdentifierGoForward", "in": {"identifiers":["WKMenuItemIdentifierGoForward",""]}, "out": true},
+  {"name": "word WKMenuItemIdentifierStop", "in": {"identifiers":["WKMenuItemIdentifierStop",""]}, "out": true}
+]},
+{"id": "WebKitPageMenu.webKitPageRows", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["WKMenuItemIdentifierGoBack","WKMenuItemIdentifierGoForward","WKMenuItemIdentifierReload","WKMenuItemIdentifierStop"]}
+]}
+]}

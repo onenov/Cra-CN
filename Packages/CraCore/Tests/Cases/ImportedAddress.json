@@ -1,0 +1,32 @@
+{"format": 1, "source": "ImportedAddress.swift", "functions": [
+{"id": "ImportedAddress.keeps(_:)", "takes": [["url", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"url":" CRA:debug "}, "out": false},
+  {"name": "from the tests 2", "in": {"url":"chrome://newtab/"}, "out": false},
+  {"name": "from the tests 3", "in": {"url":"chrome://settings/"}, "out": true},
+  {"name": "from the tests 4", "in": {"url":"about:blank"}, "out": false},
+  {"name": "from the tests 5", "in": {"url":"place:sort=8&maxResults=10"}, "out": false},
+  {"name": "edge 1", "in": {"url":"Settings"}, "out": true},
+  {"name": "edge 2", "in": {"url":"chrome://v"}, "out": true},
+  {"name": "from the tests 6", "in": {"url":""}, "out": false},
+  {"name": "from the tests 7", "in": {"url":"about:home"}, "out": false},
+  {"name": "from the tests 8", "in": {"url":"about:newtab"}, "out": false},
+  {"name": "from the tests 9", "in": {"url":"about:blank?q=1"}, "out": false},
+  {"name": "from the tests 10", "in": {"url":"about:blank#frag"}, "out": false},
+  {"name": "from the tests 11", "in": {"url":"BLOB:https://example.com/5f1c"}, "out": false},
+  {"name": "from the tests 12", "in": {"url":"chrome://vivaldi-webui/startpage?section=Speed-dials"}, "out": false},
+  {"name": "word startpageshared", "in": {"url":"chrome://startpageshared/"}, "out": false}
+]},
+{"id": "ImportedAddress.leftOut(_:)", "takes": [["url", "String"]], "gives": "ImportSkipReason?", "cases": [
+  {"name": "from the tests 1", "in": {"url":""}, "out": null},
+  {"name": "from the tests 2", "in": {"url":" CRA:debug "}, "out": "craAddress"},
+  {"name": "from the tests 3", "in": {"url":"chrome://newtab/"}, "out": null},
+  {"name": "from the tests 4", "in": {"url":"chrome://settings/"}, "out": null},
+  {"name": "from the tests 5", "in": {"url":"place:sort=8&maxResults=10"}, "out": "onlyInItsBrowser"},
+  {"name": "from the tests 6", "in": {"url":"javascript:void(0)"}, "out": null},
+  {"name": "from the tests 7", "in": {"url":"file:///Users/me/notes.html"}, "out": null},
+  {"name": "from the tests 8", "in": {"url":"about:home"}, "out": null},
+  {"name": "from the tests 9", "in": {"url":"about:blank"}, "out": null},
+  {"name": "from the tests 10", "in": {"url":"about:newtab"}, "out": null},
+  {"name": "from the tests 11", "in": {"url":"blob:https://example.com/5f1c"}, "out": "onlyInItsBrowser"}
+]}
+]}

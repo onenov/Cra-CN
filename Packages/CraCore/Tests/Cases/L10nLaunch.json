@@ -1,0 +1,15 @@
+{"format": 1, "source": "L10nLaunch.swift", "functions": [
+{"id": "L10nLaunch.chosen(settings:)", "takes": [["settings", "Data?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"settings":"Imxhbmd1YWdlIg=="}, "out": null},
+  {"name": "edge 2", "in": {"settings":null}, "out": null},
+  {"name": "from the tests 1", "in": {"settings":"eyJzaG93VG9vbGJhciI6IGZhbHNlfQ=="}, "out": null},
+  {"name": "from the tests 2", "in": {"settings":"eyJsYW5ndWFnZSI6ICJ0ciIsICJzaG93VG9vbGJhciI6IGZhbHNlfQ=="}, "out": "tr"}
+]},
+{"id": "L10nLaunch.previewDefaultsKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "CraPreviewLanguage"}
+]},
+{"id": "L10nLaunch.shipped(in:platform:)", "takes": [["folder", "URL"], ["platform", "String"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"folder":"a/b/c.txt","platform":"Javascript:alert(1)"}, "out": []},
+  {"name": "edge 2", "in": {"folder":"about:blank","platform":" 1 "}, "out": []}
+]}
+]}

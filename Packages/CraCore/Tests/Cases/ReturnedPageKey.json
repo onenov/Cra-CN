@@ -1,0 +1,7 @@
+{"format": 1, "source": "ReturnedPageKey.swift", "functions": [
+{"id": "ReturnedPageKey.next(keyCode:pageFullscreen:)", "takes": [["keyCode", "UInt16"], ["pageFullscreen", "Bool"]], "gives": "ReturnedPageKey.Next", "cases": [
+  {"name": "from the tests 1", "in": {"keyCode":49,"pageFullscreen":true}, "out": "cra"},
+  {"name": "from the tests 2", "in": {"keyCode":53,"pageFullscreen":true}, "out": "window"},
+  {"name": "from the tests 3", "in": {"keyCode":36,"pageFullscreen":false}, "out": "cra"}
+]}
+]}

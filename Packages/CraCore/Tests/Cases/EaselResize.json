@@ -1,0 +1,109 @@
+{"format": 1, "source": "EaselResize.swift", "functions": [
+{"id": "Easel.Corner.isCorner", "takes": [["self", "Easel.Corner"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"topLeft"}, "out": true},
+  {"name": "edge 2", "in": {"self":"top"}, "out": false},
+  {"name": "edge 3", "in": {"self":"left"}, "out": false},
+  {"name": "edge 4", "in": {"self":"right"}, "out": false},
+  {"name": "edge 5", "in": {"self":"bottom"}, "out": false},
+  {"name": "edge 6", "in": {"self":"topRight"}, "out": true},
+  {"name": "edge 7", "in": {"self":"bottomLeft"}, "out": true},
+  {"name": "edge 8", "in": {"self":"bottomRight"}, "out": true}
+]},
+{"id": "Easel.corner(of:at:kind:)", "takes": [["r", "Easel.Rect"], ["p", "Easel.Point"], ["kind", "Easel.Item.Kind?"]], "gives": "Easel.Corner?", "cases": [
+  {"name": "from the tests 1", "in": {"kind":null,"p":{"x":104,"y":95},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": "topLeft"},
+  {"name": "from the tests 2", "in": {"kind":{"ellipse":{}},"p":{"x":98,"y":120},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": "left"},
+  {"name": "from the tests 3", "in": {"kind":{"image":{"file":"a.png"}},"p":{"x":300,"y":150},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": null},
+  {"name": "from the tests 4", "in": {"kind":null,"p":{"x":296,"y":196},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": "bottomRight"},
+  {"name": "from the tests 5", "in": {"kind":{"ellipse":{}},"p":{"x":115,"y":101},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": "top"},
+  {"name": "from the tests 6", "in": {"kind":{"ellipse":{}},"p":{"x":285,"y":199},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": "bottom"},
+  {"name": "from the tests 7", "in": {"kind":{"ellipse":{}},"p":{"x":299,"y":101},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": "topRight"},
+  {"name": "from the tests 8", "in": {"kind":{"ellipse":{}},"p":{"x":300,"y":112},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": "right"},
+  {"name": "edge 1", "in": {"kind":{"freehand":{"_0":[]}},"p":{"x":100,"y":200},"r":{"height":100,"width":1,"x":100,"y":100}}, "out": "bottomLeft"},
+  {"name": "edge 2", "in": {"kind":{"arrow":{"from":{"x":500,"y":150},"to":{"x":600,"y":150}}},"p":{"x":285,"y":199},"r":{"height":100,"width":701,"x":100,"y":300}}, "out": null},
+  {"name": "edge 3", "in": {"kind":{"rectangle":{}},"p":{"x":2437,"y":8.01},"r":{"height":0,"width":100,"x":500,"y":1000}}, "out": null},
+  {"name": "edge 4", "in": {"kind":null,"p":{"x":250,"y":0.003},"r":{"height":7.01,"width":11,"x":-0.666667,"y":-0.666667}}, "out": null},
+  {"name": "from the tests 9", "in": {"kind":null,"p":{"x":200,"y":150},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": null},
+  {"name": "from the tests 10", "in": {"kind":null,"p":{"x":300,"y":150},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": null},
+  {"name": "from the tests 11", "in": {"kind":{"ellipse":{}},"p":{"x":200,"y":150},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": null},
+  {"name": "from the tests 12", "in": {"kind":{"text":{"_0":"x","size":18}},"p":{"x":98,"y":120},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": "left"},
+  {"name": "from the tests 13", "in": {"kind":{"text":{"_0":"x","size":18}},"p":{"x":115,"y":101},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": "top"},
+  {"name": "from the tests 14", "in": {"kind":{"text":{"_0":"x","size":18}},"p":{"x":200,"y":150},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": null},
+  {"name": "from the tests 15", "in": {"kind":{"text":{"_0":"x","size":18}},"p":{"x":285,"y":199},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": "bottom"},
+  {"name": "from the tests 16", "in": {"kind":{"text":{"_0":"x","size":18}},"p":{"x":299,"y":101},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": "topRight"}
+]},
+{"id": "Easel.cornerGrab", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "Easel.handles(for:)", "takes": [["kind", "Easel.Item.Kind"]], "gives": "[Easel.Corner]", "cases": [
+  {"name": "from the tests 1", "in": {"kind":{"ellipse":{}}}, "out": ["topLeft","topRight","bottomLeft","bottomRight"]},
+  {"name": "from the tests 2", "in": {"kind":{"arrow":{"from":{"x":0,"y":0},"to":{"x":10,"y":10}}}}, "out": []},
+  {"name": "from the tests 3", "in": {"kind":{"image":{"file":"a.png"}}}, "out": ["topLeft","topRight","bottomLeft","bottomRight"]},
+  {"name": "from the tests 4", "in": {"kind":{"text":{"_0":"x","size":18}}}, "out": ["topLeft","topRight","bottomLeft","bottomRight"]}
+]},
+{"id": "Easel.keepsRatio(_:)", "takes": [["kind", "Easel.Item.Kind"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"kind":{"ellipse":{}}}, "out": false},
+  {"name": "edge 2", "in": {"kind":{"text":{"_0":"Hi","size":18}}}, "out": false},
+  {"name": "edge 3", "in": {"kind":{"arrow":{"from":{"x":510,"y":190},"to":{"x":610,"y":190}}}}, "out": false},
+  {"name": "edge 4", "in": {"kind":{"freehand":{"_0":[]}}}, "out": false},
+  {"name": "edge 5", "in": {"kind":{"image":{"file":"a.png"}}}, "out": true}
+]},
+{"id": "Easel.minimumSide", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "Easel.resized(_:corner:to:keepRatio:)", "takes": [["r", "Easel.Rect"], ["corner", "Easel.Corner"], ["p", "Easel.Point"], ["keepRatio", "Bool"]], "gives": "Easel.Rect", "cases": [
+  {"name": "from the tests 1", "in": {"corner":"top","keepRatio":false,"p":{"x":200,"y":80},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": {"height":120,"width":200,"x":100,"y":80}},
+  {"name": "from the tests 2", "in": {"corner":"topLeft","keepRatio":true,"p":{"x":200,"y":150},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": {"height":50,"width":100,"x":200,"y":150}},
+  {"name": "from the tests 3", "in": {"corner":"bottomRight","keepRatio":true,"p":{"x":0,"y":0},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": {"height":16,"width":32,"x":100,"y":100}},
+  {"name": "from the tests 4", "in": {"corner":"left","keepRatio":false,"p":{"x":80,"y":150},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": {"height":100,"width":220,"x":80,"y":100}},
+  {"name": "from the tests 5", "in": {"corner":"right","keepRatio":false,"p":{"x":400,"y":150},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": {"height":100,"width":300,"x":100,"y":100}},
+  {"name": "from the tests 6", "in": {"corner":"bottom","keepRatio":false,"p":{"x":200,"y":250},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": {"height":150,"width":200,"x":100,"y":100}},
+  {"name": "from the tests 7", "in": {"corner":"topRight","keepRatio":false,"p":{"x":250,"y":50},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": {"height":150,"width":150,"x":100,"y":50}},
+  {"name": "edge 1", "in": {"corner":"bottomLeft","keepRatio":true,"p":{"x":-0.01,"y":-0.02},"r":{"height":120,"width":200,"x":100,"y":80}}, "out": {"height":180.006,"width":300.01,"x":-0.009999999999990902,"y":80}},
+  {"name": "edge 2", "in": {"corner":"bottom","keepRatio":true,"p":{"x":3,"y":0.066},"r":{"height":200,"width":400,"x":100,"y":100}}, "out": {"height":16,"width":32,"x":284,"y":100}},
+  {"name": "edge 3", "in": {"corner":"topLeft","keepRatio":true,"p":{"x":285,"y":199},"r":{"height":100,"width":300,"x":100,"y":100}}, "out": {"height":38.333333333333336,"width":115,"x":285,"y":161.66666666666666}},
+  {"name": "edge 4", "in": {"corner":"bottomRight","keepRatio":false,"p":{"x":-1,"y":199},"r":{"height":2,"width":0.208,"x":1.5,"y":256}}, "out": {"height":16,"width":16,"x":1.5,"y":256}},
+  {"name": "edge 5", "in": {"corner":"right","keepRatio":true,"p":{"x":0,"y":0},"r":{"height":0,"width":100,"x":500,"y":150}}, "out": {"height":16,"width":16,"x":500,"y":142}},
+  {"name": "edge 6", "in": {"corner":"topRight","keepRatio":true,"p":{"x":0.681,"y":400},"r":{"height":0.053,"width":32,"x":0.99,"y":39}}, "out": {"height":16,"width":9660.377358490567,"x":0.99,"y":23.052999999999997}},
+  {"name": "edge 7", "in": {"corner":"bottom","keepRatio":false,"p":{"x":0.45,"y":64.01},"r":{"height":1.01,"width":0.01,"x":201,"y":0.01}}, "out": {"height":64,"width":0.01,"x":201,"y":0.01}},
+  {"name": "edge 8", "in": {"corner":"topRight","keepRatio":true,"p":{"x":0.681,"y":400},"r":{"height":0.053,"width":32,"x":0.99,"y":7.189}}, "out": {"height":16,"width":9660.377358490567,"x":0.99,"y":-8.758}},
+  {"name": "from the tests 8", "in": {"corner":"bottomRight","keepRatio":true,"p":{"x":500,"y":160},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": {"height":200,"width":400,"x":100,"y":100}}
+]},
+{"id": "Easel.resizedText(_:corner:to:)", "takes": [["r", "Easel.Rect"], ["corner", "Easel.Corner"], ["p", "Easel.Point"]], "gives": "(x: Double, width: Double)?", "cases": [
+  {"name": "from the tests 1", "in": {"corner":"top","p":{"x":200,"y":0},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": null},
+  {"name": "from the tests 2", "in": {"corner":"left","p":{"x":0,"y":150},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": {"width":300,"x":0}},
+  {"name": "from the tests 3", "in": {"corner":"right","p":{"x":90,"y":150},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": {"width":48,"x":100}},
+  {"name": "from the tests 4", "in": {"corner":"topLeft","p":{"x":150,"y":0},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": {"width":150,"x":150}},
+  {"name": "from the tests 5", "in": {"corner":"bottom","p":{"x":200,"y":400},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": null},
+  {"name": "from the tests 6", "in": {"corner":"bottomRight","p":{"x":450,"y":400},"r":{"height":100,"width":200,"x":100,"y":100}}, "out": {"width":350,"x":100}},
+  {"name": "edge 1", "in": {"corner":"left","p":{"x":98,"y":120},"r":{"height":40.01,"width":0.001,"x":0.1,"y":1.1}}, "out": {"width":48,"x":-47.899}},
+  {"name": "edge 2", "in": {"corner":"top","p":{"x":200,"y":40.01},"r":{"height":39.99,"width":41,"x":40,"y":40}}, "out": null},
+  {"name": "edge 3", "in": {"corner":"bottomLeft","p":{"x":200,"y":0},"r":{"height":3.5,"width":4,"x":40,"y":41}}, "out": {"width":48,"x":-4}},
+  {"name": "edge 4", "in": {"corner":"topRight","p":{"x":300,"y":112},"r":{"height":39.99,"width":12,"x":6,"y":-1}}, "out": {"width":294,"x":6}}
+]},
+{"id": "Easel.resizes(_:)", "takes": [["kind", "Easel.Item.Kind"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"kind":{"ellipse":{}}}, "out": true},
+  {"name": "from the tests 2", "in": {"kind":{"rectangle":{}}}, "out": true},
+  {"name": "from the tests 3", "in": {"kind":{"freehand":{"_0":[]}}}, "out": false},
+  {"name": "from the tests 4", "in": {"kind":{"arrow":{"from":{"x":0,"y":0},"to":{"x":10,"y":10}}}}, "out": false},
+  {"name": "from the tests 5", "in": {"kind":{"text":{"_0":"x","size":18}}}, "out": true},
+  {"name": "from the tests 6", "in": {"kind":{"image":{"file":"a.png"}}}, "out": true}
+]},
+{"id": "Easel.resizesFromEdges(_:)", "takes": [["kind", "Easel.Item.Kind"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"kind":{"ellipse":{}}}, "out": true},
+  {"name": "from the tests 2", "in": {"kind":{"rectangle":{}}}, "out": true},
+  {"name": "from the tests 3", "in": {"kind":{"image":{"file":"a.png"}}}, "out": false},
+  {"name": "from the tests 4", "in": {"kind":{"text":{"_0":"x","size":18}}}, "out": true},
+  {"name": "edge 1", "in": {"kind":{"arrow":{"from":{"x":0,"y":0},"to":{"x":10,"y":10}}}}, "out": false},
+  {"name": "edge 2", "in": {"kind":{"freehand":{"_0":[]}}}, "out": false}
+]},
+{"id": "Easel.textBoxWidth(_:longestLine:)", "takes": [["item", "Easel.Item"], ["longestLine", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"item":{"frame":{"height":30,"width":300,"x":0,"y":0},"id":"00000001-0000-4000-8000-000000000001","kind":{"text":{"_0":"Hello","size":18}}},"longestLine":400}, "out": 408},
+  {"name": "from the tests 2", "in": {"item":{"fixedWidth":true,"frame":{"height":30,"width":300,"x":0,"y":0},"id":"00000001-0000-4000-8000-000000000001","kind":{"text":{"_0":"Hello","size":18}}},"longestLine":10}, "out": 300},
+  {"name": "from the tests 3", "in": {"item":{"fixedWidth":true,"frame":{"height":29,"width":283,"x":100,"y":185.5},"id":"00000001-0000-4000-8000-000000000001","kind":{"text":{"_0":"","size":24}}},"longestLine":900}, "out": 283},
+  {"name": "edge 1", "in": {"item":{"altText":"{\"a\":1}/https://user:pw@example.com:8443/a%20b","fixedWidth":true,"frame":{"height":0.1,"width":50,"x":3,"y":0.5},"id":"00000003-0000-4000-8000-000000000003","kind":{"ellipse":{}},"outlined":true,"shade":"lightGreen"},"longestLine":0.99}, "out": 50},
+  {"name": "edge 2", "in": {"item":{"color":"0","frame":{"height":4.01,"width":2,"x":9.3,"y":9.3},"id":"00000001-0000-4000-8000-000000000001","kind":{"rectangle":{}},"shade":"black"},"longestLine":0.967}, "out": 240},
+  {"name": "edge 3", "in": {"item":{"frame":{"height":0,"width":100,"x":510,"y":190},"id":"00000001-0000-4000-8000-000000000001","kind":{"arrow":{"from":{"x":510,"y":190},"to":{"x":610,"y":190}}}},"longestLine":40}, "out": 240},
+  {"name": "edge 4", "in": {"item":{"altText":"%2F%zz","color":"a\nb\tc","fixedWidth":false,"frame":{"height":40,"width":80,"x":0,"y":0},"id":"00000006-0000-4000-8000-000000000006","kind":{"ellipse":{}},"outlined":true,"shade":"lightBlue","style":"serif"},"longestLine":2.01}, "out": 240},
+  {"name": "edge 5", "in": {"item":{"frame":{"height":0,"width":100,"x":500,"y":150},"id":"00000004-0000-4000-8000-000000000004","kind":{"arrow":{"from":{"x":500,"y":150},"to":{"x":600,"y":150}}},"shade":null,"z":0},"longestLine":32}, "out": 240}
+]}
+]}

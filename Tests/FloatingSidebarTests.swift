@@ -90,6 +90,7 @@ enum FloatingSidebarTests {
         clicksFocusTheWindow(panel: panel, window: window)
         clicksFocusTheWindowFromSettings(panel: panel, window: window)
         liftsOverPictureInPicture(window: window, sidebar: sidebar, panel: panel)
+        aRestingPointerStaysOnTheSidebar(window: window, sidebar: sidebar)
 
         sidebar.hide(animated: true)
         expect(!sidebar.isShown && shell.sidebarDetached, "animated hide remains in flight before completion")
@@ -615,6 +616,32 @@ enum FloatingSidebarTests {
         window.removeChildWindow(page)
         page.close()
         front.close()
+    }
+
+    /// A scenario's pointer rests on the sidebar (`floatingSidebar=restPointerSidebar`) while another app's window lies over
+    /// the background test copy: a move of the Mac's own mouse brought a look at what is on top there, and the sidebar
+    /// went in under the scenario (floating-sidebar-sheet-dims, 1 Jan 2027). A person's pointer still leaves with it.
+    @MainActor
+    private static func aRestingPointerStaysOnTheSidebar(window: NSWindow, sidebar: FloatingSidebarController) {
+        let wasVisible = window.isVisible
+        if !wasVisible { window.orderBack(nil) }
+        sidebar.keyWindow = { nil }
+        sidebar.windowNumberAt = { _, _ in 920_001 }
+        sidebar.windowLayer = { _ in (owner: "Another app", layer: 0, dock: false) }
+        sidebar.show()
+        sidebar.debugRestOverSidebar()
+        for _ in 0..<3 { sidebar.lookAtPointer() }
+        expect(sidebar.isShown, "a scenario's pointer resting on the sidebar keeps it out under another app's window")
+        sidebar.pointerOverWindow = nil
+        sidebar.lookAtPointer()
+        expect(!sidebar.isShown, "a pointer over another app's window there lets it go in")
+        sidebar.debugRestingPointer = nil
+        sidebar.keyWindow = { NSApp.keyWindow }
+        sidebar.windowNumberAt = { NSWindow.windowNumber(at: $0, belowWindowWithWindowNumber: $1) }
+        sidebar.windowLayer = FloatingSidebarController.windowLayer
+        if !wasVisible { window.orderOut(nil) }
+        sidebar.show()
+        drainAnimations()
     }
 
     @MainActor
@@ -1166,15 +1193,15 @@ enum FloatingSidebarTests {
         expect(shell.sidebarHost.superview!.frame.minX == 5, "the floating sidebar rests 5 pt inside the window, as in Arc")
         expect(panel.frame.width >= resting + FloatingSidebarGeometry.revealOvershoot(sidebarWidth: shell.sidebarWidth),
                "while the spring runs the panel reaches past the sidebar's resting edge, so the swing isn't cut off")
-        drainAnimations()
+        drainAnimations { panel.frame.width == resting }
         expect(sidebar.isShown && panel.frame.width == resting, "once it has settled the panel ends at the sidebar's edge again")
         // A hide that interrupts the spring leaves nothing behind for the next reveal.
         sidebar.hide(animated: false)
         sidebar.show()
         sidebar.hide(animated: true)
-        drainAnimations()
+        drainAnimations { !shell.sidebarDetached }
         sidebar.show()
-        drainAnimations()
+        drainAnimations { panel.frame.width == resting }
         expect(sidebar.isShown && panel.frame.width == resting, "a reveal after an interrupted one settles the same way")
         sidebar.hide(animated: false)
     }
@@ -1593,7 +1620,7 @@ enum FloatingSidebarTests {
         expect(window.floatingLightsShift?.width == rest && slides(like: slider.layer), "out again from halfway, they turn round with it")
         drainAnimations()
         sidebar.hide(animated: true)
-        drainAnimations()
+        drainAnimations { window.floatingLightsShift == nil }
         expect(window.floatingLightsShift == nil && lights.allSatisfy { $0.animation(forKey: "slide") == nil },
                "once it is in they are the window's again, and still")
         window.close()
@@ -2429,7 +2456,7 @@ extension FloatingSidebarTests {
             expect(f.sidebar.spaceGroundReadout == "mixing" && f.ground.drawn != original,
                    "the sidebar really holds a different mid-swipe shade")
             f.sidebar.hide(animated: true)
-            if !reopenDuringHide { drainAnimations() }
+            if !reopenDuringHide { drainAnimations { !f.shell.sidebarDetached } }
             expect(f.shell.sidebarDetached == reopenDuringHide,
                    "exercise both a detached panel and a reveal that reverses a hide in flight")
             f.land(on: f.solid)

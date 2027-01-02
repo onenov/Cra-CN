@@ -1,0 +1,37 @@
+{"format": 1, "source": "ExtensionProxyControl.swift", "functions": [
+{"id": "ExtensionProxyControl.controllers(settings:enabled:)", "takes": [["settings", "[String: Any]"], ["enabled", "Set<String>"]], "gives": "[ExtensionProxyControl.Controller]", "cases": [
+  {"name": "edge 1", "in": {"enabled":["a/b/c.txt","otherproxy","13400000000000500"],"settings":{"":[]," pac_script (inline) ":null}}, "out": []},
+  {"name": "edge 2", "in": {"enabled":[" A "],"settings":{"100":{"system":"200"},"?":"100otherproxy","INCOGNITO_PREFERENCES":null}}, "out": []},
+  {"name": "edge 3", "in": {"enabled":["aaa"],"settings":{"  spaced  out ":{"a":{"a":[")://"," github.com/a/b ","data:pac_script"],"aaa":{"a":"key=value","otherproxy":"a"},"mode":0,"zeroomega":"system"},"id":"Proxy"}," github.com/a/b ":true,"pac_script (inline)":[[1,":"],"pac_script-pac_script ",500]}}, "out": []},
+  {"name": "edge 4", "in": {"enabled":["proxypac_script"],"settings":{"":"13400000000000"}}, "out": []},
+  {"name": "edge 5", "in": {"enabled":["system"],"settings":{"100.{\"a\":1}":0,"?":[{},{"aaa":["system","100.{\"a\":1}"," aaa "],"bbb":"?","mode":2,"system":"aaaa"}]}}, "out": []},
+  {"name": "edge 6", "in": {"enabled":["https://github.com/crabrowser/cra/issues/107","?100"],"settings":{"?100":0,"fixed_servers ":null}}, "out": []},
+  {"name": "edge 7", "in": {"enabled":["pac_script ",""],"settings":{"asystem":false,"mode":["","http://localhost:3000mode",true],"null":0}}, "out": []},
+  {"name": "edge 8", "in": {"enabled":["100b","regular_only_preferences"],"settings":{"Proxy.corp.example":"  spaced  out aaa","regular_only_preferences":{"bbb":0}}}, "out": []},
+  {"name": "edge 9", "in": {"enabled":[],"settings":{"=":[false,"://",0.99],"?":{"13400000000009999":"aaaaaa","200":{"100":"pac_script (inline)","type":{"a":"13400000000000500","auto_detect":";","mode":"13400000000000500"}},"last_update_time":[1,1,false],"regular_only_preferences":2.99},"a/b/c.txt":true}}, "out": []},
+  {"name": "edge 10", "in": {"enabled":["https://github","a"],"settings":{")://":[null,"ain"],"aincognito_preferences":"{\"a\":1}"}}, "out": []},
+  {"name": "edge 11", "in": {"enabled":["https://github","http://localhost:3000"],"settings":{")://":[null,"ain"],"aincognito_preferences":null}}, "out": []},
+  {"name": "from the tests 1", "in": {"enabled":[],"settings":{"a":{"last_update_time":"100","preferences":{"proxy":{"mode":"pac_script","pac_url":"data:application/x-ns-proxy-autoconfig;base64,ZnVuY3Rpb24="}},"state":1},"b":{"last_update_time":"200","preferences":{"proxy":{"bypass_list":"<local>","mode":"fixed_servers","server":"proxy.corp.example:3128"}},"state":1}}}, "out": []},
+  {"name": "from the tests 2", "in": {"enabled":["a"],"settings":{"a":{"last_update_time":"100","preferences":{"proxy":{"mode":"pac_script","pac_url":"data:application/x-ns-proxy-autoconfig;base64,ZnVuY3Rpb24="}},"state":1},"b":{"last_update_time":"200","preferences":{"proxy":{"bypass_list":"<local>","mode":"fixed_servers","server":"proxy.corp.example:3128"}},"state":1}}}, "out": [{"config":"pac_script (inline)","extensionID":"a","hosts":[],"installTime":100}]},
+  {"name": "from the tests 3", "in": {"enabled":["aaa","bbb"],"settings":{"aaa":{"last_update_time":"100","preferences":{"proxy":{"mode":"pac_script","pac_url":"data:application/x-ns-proxy-autoconfig;base64,ZnVuY3Rpb24="}},"state":1},"bbb":{"last_update_time":"100","preferences":{"proxy":{"bypass_list":"<local>","mode":"fixed_servers","server":"proxy.corp.example:3128"}},"state":1}}}, "out": [{"config":"fixed_servers proxy.corp.example:3128","extensionID":"bbb","hosts":["proxy.corp.example"],"installTime":100},{"config":"pac_script (inline)","extensionID":"aaa","hosts":[],"installTime":100}]},
+  {"name": "from the tests 4", "in": {"enabled":["a","b"],"settings":{"a":{"last_update_time":"100","regular_only_preferences":{"proxy":{"bypass_list":"<local>","mode":"fixed_servers","server":"proxy.corp.example:3128"}},"state":1},"b":{"incognito_preferences":{"proxy":{"mode":"pac_script","pac_url":"data:application/x-ns-proxy-autoconfig;base64,ZnVuY3Rpb24="}},"last_update_time":"50","state":1}}}, "out": [{"config":"fixed_servers proxy.corp.example:3128","extensionID":"a","hosts":["proxy.corp.example"],"installTime":100}]},
+  {"name": "from the tests 5", "in": {"enabled":["noproxy","otherproxy","zeroomega"],"settings":{"noproxy":{"last_update_time":"13400000000009999","state":1},"otherproxy":{"last_update_time":"13400000000000500","preferences":{"proxy":{"bypass_list":"<local>","mode":"fixed_servers","server":"proxy.corp.example:3128"}},"state":1},"zeroomega":{"last_update_time":"13400000000000000","preferences":{"proxy":{"mode":"pac_script","pac_url":"data:application/x-ns-proxy-autoconfig;base64,ZnVuY3Rpb24="}},"state":1}}}, "out": [{"config":"fixed_servers proxy.corp.example:3128","extensionID":"otherproxy","hosts":["proxy.corp.example"],"installTime":13400000000000500},{"config":"pac_script (inline)","extensionID":"zeroomega","hosts":[],"installTime":13400000000000000}]}
+]},
+{"id": "ExtensionProxyControl.summary(_:)", "takes": [["proxy", "[String: Any]"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"proxy":{"=":[0],"a,b;c":true}}, "out": "?"},
+  {"name": "edge 2", "in": {"proxy":{" ../../etc ":"fixed_servers socks5://s.example:1080",")://":null,"{\"a\":1}":"mode.fixed_servers socks5://s.example:1080"}}, "out": "?"},
+  {"name": "edge 3", "in": {"proxy":{"fixed_servers":"last_update_time"}}, "out": "?"},
+  {"name": "edge 4", "in": {"proxy":{"FIXED_SERVERS":["Fixed_servers",2],"javascript:alert(1)":null,"mode":[[0.5]]}}, "out": "?"},
+  {"name": "edge 5", "in": {"proxy":{"pac_script (inline)":[false,-1,[]],"server":{"mode":true,"name":1,"server":{"fixed_servers":"server","server":false}}}}, "out": "?"},
+  {"name": "edge 6", "in": {"proxy":{"fixed_servers socks5://s.example:1080/about:blank":3.5,"last_update_timemode":99.01,"socks5://user:pw@s.example:1080fixed_servers socks5://s.example:1080":[99,{}]}}, "out": "?"},
+  {"name": "edge 7", "in": {"proxy":{"server":{"mode":"SERVER"}}}, "out": "?"},
+  {"name": "edge 8", "in": {"proxy":{"FIXED_SERVERS":{"fixed_servers":true,"mode":true},"Fixed_servers":[]}}, "out": "?"},
+  {"name": "from the tests 1", "in": {"proxy":{"mode":"direct"}}, "out": "direct"},
+  {"name": "from the tests 2", "in": {"proxy":{"mode":"system"}}, "out": "system"},
+  {"name": "from the tests 3", "in": {"proxy":{"mode":"pac_script"}}, "out": "pac_script (inline)"},
+  {"name": "from the tests 4", "in": {"proxy":{"mode":"auto_detect"}}, "out": "auto_detect"},
+  {"name": "from the tests 5", "in": {"proxy":{"mode":"fixed_servers","server":"http=h1:80;https=h2:443"}}, "out": "fixed_servers http=h1:80;https=h2:443"},
+  {"name": "from the tests 6", "in": {"proxy":{"mode":"fixed_servers","server":"socks5://user:pw@s.example:1080"}}, "out": "fixed_servers socks5://s.example:1080"},
+  {"name": "from the tests 7", "in": {"proxy":{"mode":"pac_script","pac_url":"https://wpad.corp.example/secret/proxy.pac?token=1"}}, "out": "pac_script wpad.corp.example"}
+]}
+]}

@@ -28,6 +28,9 @@ enum DrawnWindowShadowTests {
                     guard let panel = NSApp.windows.first(where: { $0 is DrawnShadowPanel }),
                           let contents = panel.contentView?.layer?.sublayers?.first?.contents,
                           let look = shadow.look else { fatalError("Missing shadow tile") }
+                    // The window, 600 points high at its screen's bottom: its shadow stands out over it by the look's top.
+                    let readout = shadow.menuBarReadout
+                    precondition(readout.hasPrefix("clear=true top=\(600 + Int(look.top)) menuBar=") && readout.hasSuffix(" window=600"), readout)
                     let tile = NSBitmapImageRep(cgImage: contents as! CGImage)
                     let left = Int(look.left) * scale, top = Int(look.top) * scale
                     let right = tile.pixelsWide - Int(look.right) * scale - 1
@@ -65,6 +68,16 @@ enum DrawnWindowShadowTests {
                 }
             }
         }
+        // A window on a display under the first one, whose desktop coordinates are negative (GitHub's test display):
+        // the menu bar readout counts from that display's bottom.
+        let under = NSRect(x: 0, y: -1117, width: 1728, height: 1117), low = NSRect(x: 100, y: -833, width: 1200, height: 800)
+        let below = DrawnWindowShadow.menuBarReadout(shadow: low, window: low, screen: under, visible: under, menuBarHeight: 33)
+        precondition(below == "clear=true top=1084 menuBar=1084 window=1084", below)
+        // A shadow 16 points over its window is in the menu bar, also where the visible frame is the lower one.
+        let first = NSRect(x: 0, y: 0, width: 1728, height: 1117), high = NSRect(x: 100, y: 280, width: 1200, height: 800)
+        let over = DrawnWindowShadow.menuBarReadout(shadow: high.insetBy(dx: -16, dy: -16), window: high, screen: first,
+                                                    visible: NSRect(x: 0, y: 0, width: 1728, height: 1080), menuBarHeight: 33)
+        precondition(over == "clear=false top=1096 menuBar=1080 window=1080", over)
         print("Drawn window shadow: Light and Dark, key and non-key, 1× and 2× passed")
     }
 }

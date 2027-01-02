@@ -1,0 +1,36 @@
+{"format": 1, "source": "FileMenu.swift", "functions": [
+{"id": "FileMenu.closeTab(commandBarOpen:tabSelected:barInPage:spaceLocked:)", "takes": [["commandBarOpen", "Bool"], ["tabSelected", "Bool"], ["barInPage", "Bool"], ["spaceLocked", "Bool"]], "gives": "FileMenu.CloseTarget", "cases": [
+  {"name": "from the tests 1", "in": {"barInPage":true,"commandBarOpen":true,"spaceLocked":false,"tabSelected":true}, "out": "tab"},
+  {"name": "from the tests 2", "in": {"barInPage":false,"commandBarOpen":true,"spaceLocked":false,"tabSelected":true}, "out": "commandBar"},
+  {"name": "from the tests 3", "in": {"barInPage":false,"commandBarOpen":true,"spaceLocked":true,"tabSelected":false}, "out": "commandBar"},
+  {"name": "from the tests 4", "in": {"barInPage":true,"commandBarOpen":true,"spaceLocked":false,"tabSelected":false}, "out": "window"},
+  {"name": "from the tests 5", "in": {"barInPage":false,"commandBarOpen":false,"spaceLocked":true,"tabSelected":false}, "out": "nothing"},
+  {"name": "from the tests 6", "in": {"barInPage":false,"commandBarOpen":false,"spaceLocked":false,"tabSelected":true}, "out": "tab"},
+  {"name": "from the tests 7", "in": {"barInPage":false,"commandBarOpen":true,"spaceLocked":false,"tabSelected":false}, "out": "window"},
+  {"name": "from the tests 8", "in": {"barInPage":false,"commandBarOpen":false,"spaceLocked":false,"tabSelected":false}, "out": "window"},
+  {"name": "edge 1", "in": {"barInPage":true,"commandBarOpen":false,"spaceLocked":false,"tabSelected":false}, "out": "window"},
+  {"name": "edge 2", "in": {"barInPage":true,"commandBarOpen":false,"spaceLocked":true,"tabSelected":false}, "out": "nothing"},
+  {"name": "edge 3", "in": {"barInPage":false,"commandBarOpen":false,"spaceLocked":true,"tabSelected":true}, "out": "nothing"},
+  {"name": "edge 4", "in": {"barInPage":true,"commandBarOpen":false,"spaceLocked":false,"tabSelected":true}, "out": "tab"},
+  {"name": "edge 5", "in": {"barInPage":true,"commandBarOpen":false,"spaceLocked":true,"tabSelected":true}, "out": "nothing"},
+  {"name": "edge 6", "in": {"barInPage":true,"commandBarOpen":true,"spaceLocked":true,"tabSelected":false}, "out": "commandBar"},
+  {"name": "edge 7", "in": {"barInPage":false,"commandBarOpen":true,"spaceLocked":true,"tabSelected":true}, "out": "commandBar"},
+  {"name": "edge 8", "in": {"barInPage":true,"commandBarOpen":true,"spaceLocked":true,"tabSelected":true}, "out": "commandBar"}
+]},
+{"id": "FileMenu.sections", "takes": [], "gives": "[[String]]", "cases": [
+  {"name": "value", "out": [["newTab","newWindow","newBlankWindow","newIncognitoWindow","newLittleWindow","reopenClosedTab"],["editURL"],["newProfile","newEasel"],["closeWindow","closeTab","closeGroup"],["share","capturePage","captureFullPage","capturePortrait","savePageAs","installApp","print"]]}
+]},
+{"id": "FileMenu.shown(tabSelected:cards:)", "takes": [["tabSelected", "Bool"], ["cards", "Bool"]], "gives": "[[String]]", "cases": [
+  {"name": "from the tests 1", "in": {"cards":true,"tabSelected":true}, "out": [["newTab","newWindow","newBlankWindow","newIncognitoWindow","newLittleWindow","reopenClosedTab"],["editURL"],["newProfile","newEasel"],["closeWindow","closeTab","closeGroup"],["share","capturePage","captureFullPage","capturePortrait","savePageAs","installApp","print"]]},
+  {"name": "from the tests 2", "in": {"cards":false,"tabSelected":true}, "out": [["newTab","newWindow","newBlankWindow","newIncognitoWindow","newLittleWindow","reopenClosedTab"],["editURL"],["newProfile","newEasel"],["closeWindow","closeTab"],["share","capturePage","captureFullPage","capturePortrait","savePageAs","installApp","print"]]},
+  {"name": "from the tests 3", "in": {"cards":true,"tabSelected":false}, "out": [["newTab","newWindow","newBlankWindow","newIncognitoWindow","newLittleWindow","reopenClosedTab"],["editURL"],["newProfile","newEasel"],["closeWindow","closeGroup"],["share","capturePage","captureFullPage","capturePortrait","savePageAs","installApp","print"]]},
+  {"name": "from the tests 4", "in": {"cards":false,"tabSelected":false}, "out": [["newTab","newWindow","newBlankWindow","newIncognitoWindow","newLittleWindow","reopenClosedTab"],["editURL"],["newProfile","newEasel"],["closeWindow"],["share","capturePage","captureFullPage","capturePortrait","savePageAs","installApp","print"]]}
+]},
+{"id": "FileMenu.shows(_:tabSelected:cards:)", "takes": [["id", "String"], ["tabSelected", "Bool"], ["cards", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"cards":true,"id":"print","tabSelected":true}, "out": true},
+  {"name": "from the tests 2", "in": {"cards":false,"id":"print","tabSelected":true}, "out": true},
+  {"name": "from the tests 3", "in": {"cards":true,"id":"closeTab","tabSelected":true}, "out": true},
+  {"name": "from the tests 4", "in": {"cards":true,"id":"closeTab","tabSelected":false}, "out": false},
+  {"name": "from the tests 5", "in": {"cards":false,"id":"closeGroup","tabSelected":true}, "out": false}
+]}
+]}

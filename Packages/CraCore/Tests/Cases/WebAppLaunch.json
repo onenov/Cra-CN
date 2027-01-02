@@ -1,0 +1,57 @@
+{"format": 1, "source": "WebAppLaunch.swift", "functions": [
+{"id": "WebAppLaunch.dataFolder(arguments:environment:defaultFolder:)", "takes": [["arguments", "[String]"], ["environment", "[String: String]"], ["defaultFolder", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"arguments":["https://github.com/crabrowser/cra/issues/2072.","--user-data-dir=/tmp/copy/Chromium"],"defaultFolder":"--USER-DATA-DIR=","environment":{"CRA_DATA_DIR":"CRA_DATA_DIR"}}, "out": null},
+  {"name": "edge 2", "in": {"arguments":["CRA_DATA_DIR","Chromium/--user-data-dir=/tmp/copy/Chromium","--user-data-dir=/tmp/profileCra","trueCRA_DATA_DIR"],"defaultFolder":"HTTPS://USER:PW@EXAMPLE.COM:8443/A%20B","environment":{"--user-data-dir=/tmp/profileCra":"--user-data-dir=","Chromium/--user-data-dir=/tmp/co":"Chromium/--user-data-dir=/tmp/copy/Chromium","Documents":"<b class=\"x\">&amp;</b>"}}, "out": null},
+  {"name": "edge 3", "in": {"arguments":["GITHUB.COM/A/B"],"defaultFolder":"--user-data-dir=","environment":{}}, "out": null},
+  {"name": "edge 4", "in": {"arguments":["Chromium--user-data-dir=/tmp/copy/Chromium","--user-data-dir=/tmp/copy/Chromium","Chromium--user-","--user-data-dir=/tmp/copy/Chromium"],"defaultFolder":"Cra-Mobile Documents","environment":{}}, "out": "/tmp/copy"},
+  {"name": "edge 5", "in": {"arguments":[],"defaultFolder":"file:///Users/me/a.pdf","environment":{}}, "out": null},
+  {"name": "edge 6", "in": {"arguments":["CRA_DATA_DIR"],"defaultFolder":"https://github.com/crabrowser/cra/issues/2072","environment":{"CRA_DATA_DIR/Users/me/Library/Application Support/Cra":"CRA_DATA_DIRhttps://github.com/crabrowser/cra/issues/2072","https://github.com/crabrowser/cra/issues/2072true":"Cra"}}, "out": null},
+  {"name": "edge 7", "in": {"arguments":["what is this?","/tmp/copy","{\"a\":1}","%2F%zzhttps://github.com/crabrowser/cra/issues/2072","a,b;c","CRA_DATA_DIR--user-data-dir=/tmp/profile"],"defaultFolder":"/Users/me/Library/Application Support/Cra","environment":{"--user-data-dir=/tmp/copy/Chromium":"/tmp/copy","CHROMIUM":"Mobile Dcuments","Cra":" --user-data-dir= "}}, "out": null},
+  {"name": "from the tests 1", "in": {"arguments":["Cra","--user-data-dir="],"defaultFolder":"/Users/me/Library/Application Support/Cra","environment":{}}, "out": null},
+  {"name": "from the tests 2", "in": {"arguments":["Cra","--user-data-dir=/tmp/profile"],"defaultFolder":"/Users/me/Library/Application Support/Cra","environment":{}}, "out": null},
+  {"name": "from the tests 3", "in": {"arguments":["Cra","--user-data-dir=/tmp/webapp-launch-00000001-0000-4000-8000-000000000001/Moved/Cra/Chromium"],"defaultFolder":"/tmp/webapp-launch-00000001-0000-4000-8000-000000000001/Cra","environment":{}}, "out": "/tmp/webapp-launch-00000001-0000-4000-8000-000000000001/Moved/Cra"},
+  {"name": "from the tests 4", "in": {"arguments":["/Applications/Cra.app/Contents/MacOS/Cra","--user-data-dir=/Users/me/Library/Application Support/Cra/Chromium","--no-startup-window"],"defaultFolder":"/Users/me/Library/Application Support/Cra","environment":{}}, "out": null}
+]},
+{"id": "WebAppLaunch.isAppLauncher(bundleID:craBundleID:launcherAppFolder:chromiumFolder:)", "takes": [["bundleID", "String?"], ["craBundleID", "String"], ["launcherAppFolder", "String?"], ["chromiumFolder", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"bundleID":"CRA_DATA_DIR","chromiumFolder":null,"craBundleID":" ","launcherAppFolder":"Vol"}, "out": false},
+  {"name": "edge 2", "in": {"bundleID":null,"chromiumFolder":null,"craBundleID":"CRA_DAA_DIR","launcherAppFolder":null}, "out": false},
+  {"name": "edge 3", "in": {"bundleID":"dk.kildahl.cra.app.","chromiumFolder":null,"craBundleID":"dk.kildahl.cra.app.com.google.Chrome.app.mdpkiolbdkhdjpekfbkbmhigcaggjagi","launcherAppFolder":null}, "out": false},
+  {"name": "edge 4", "in": {"bundleID":"dk.kildahl.cra.app.com.google.Chrome.app.mdpkiolbdkhdjpekfbkbmhigcaggjagi","chromiumFolder":"dk.kildahl.cra","craBundleID":"dk.kildahl.cra","launcherAppFolder":"a"}, "out": false},
+  {"name": "edge 5", "in": {"bundleID":"dk.kildahl.cra.app.com.google.Chrome.app.mdpkiolbdkhdjpekfbkbmhigcaggjagi","chromiumFolder":"dk.kildahl.cra","craBundleID":"dk.kildahl.cra","launcherAppFolder":null}, "out": true},
+  {"name": "from the tests 1", "in": {"bundleID":"dk.kildahl.cra.app.mdpkiolbdkhdjpekfbkbmhigcaggjagi","chromiumFolder":null,"craBundleID":"dk.kildahl.cra","launcherAppFolder":null}, "out": true},
+  {"name": "from the tests 2", "in": {"bundleID":"dk.kildahl.cra.app.Default-mdpkiolbdkhdjpekfbkbmhigcaggjagi","chromiumFolder":"/Users/me/Library/Application Support/Cra/Chromium","craBundleID":"dk.kildahl.cra","launcherAppFolder":"/Users/me/Library/Application Support/Cra/Chromium/Default/Web Applications/_crx_mdpkiolbdkhdjpekfbkbmhigcaggjagi"}, "out": true}
+]},
+{"id": "WebAppLaunch.isOpenApp(hasDockIcon:)", "takes": [["hasDockIcon", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"hasDockIcon":false}, "out": false},
+  {"name": "edge 2", "in": {"hasDockIcon":true}, "out": true}
+]},
+{"id": "WebAppLaunch.noStartupWindow", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "--no-startup-window"}
+]},
+{"id": "WebAppLaunch.readsInfo(ofLauncherAt:)", "takes": [["path", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"path":"/Users/me/Desktop/Fixture App.app/Users/me/Library/Mobile Documents/com~apple~CloudDocs/Applications/Fixture App.app"}, "out": false},
+  {"name": "edge 2", "in": {"path":"/Users/me/Downloads/Fixture App.app"}, "out": false},
+  {"name": "edge 3", "in": {"path":"/private/tmp/home/Applications/Cra Apps.localized/Fixture App.app"}, "out": true}
+]},
+{"id": "WebAppLaunch.startedByLauncher(arguments:)", "takes": [["arguments", "[String]"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"arguments":["A,b;c"," æøå É 日本語 ","DK.KILDAHL.CRA"]}, "out": false},
+  {"name": "edge 2", "in": {"arguments":["CraVolumes"]}, "out": false},
+  {"name": "edge 3", "in": {"arguments":["https://github.com/crarowser/cra/issues/2072","--force-device-scale-factor=2/https://github.com/crabrowser/cra/issues/2334"]}, "out": false},
+  {"name": "edge 4", "in": {"arguments":["Safari's and Chrome's web apps open only the app's window","dk.kildahl.cra.app.mdpkiolbdkhdjpekfbkbmhigcaggjagihttps://github.com/crabrowser/cra/issues/2072","--no-startup-window","A/B/C.TXT"," ","dk.kildahl.cra.app.mdpkiolbdkhdjpekfbkbmhigcaggjagi"]}, "out": true}
+]},
+{"id": "WebAppLaunch.unhidingShowsBrowser(hasDockIcon:)", "takes": [["hasDockIcon", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"hasDockIcon":false}, "out": false},
+  {"name": "edge 2", "in": {"hasDockIcon":true}, "out": true}
+]},
+{"id": "WebAppLaunch.userDataFolder(ofLauncherAppFolder:)", "takes": [["folder", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"folder":"/tmp/cra-copy/Chromium/Default/Web Applications/_crx_mdpkiolbdkhdjpekfbkbmhigcaggjagi /"}, "out": "/tmp/cra-copy/Chromium"},
+  {"name": "edge 2", "in": {"folder":"Downloads"}, "out": "/"},
+  {"name": "edge 3", "in": {"folder":"/Users/me/Library/Application Support/Cra/Chromium./Default/Web Applications/_crx_mdpkiolbdkhdjpekfbkbmhigcaggjagi"}, "out": "/Users/me/Library/Application Support/Cra/Chromium."},
+  {"name": "edge 4", "in": {"folder":"/tmp/cra-copy/chromium/default/web applications/_crx_mdpkiolbdkhdjpekfbkbmhigcaggjagi"}, "out": "/tmp/cra-copy/chromium"},
+  {"name": "edge 5", "in": {"folder":"/Users/me/Library/Application Support/Cra/Chromium"}, "out": "/Users/me/Library"},
+  {"name": "edge 6", "in": {"folder":"<b class=\"x\">&amp;</b>"}, "out": "/"}
+]},
+{"id": "WebAppLaunch.waitForItsApp", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 60}
+]}
+]}

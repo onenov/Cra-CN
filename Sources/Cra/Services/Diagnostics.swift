@@ -3,7 +3,7 @@ import CraEngine
 import UniformTypeIdentifiers
 
 /// Help ▸ Export Diagnostics…: a zip a user can attach to an issue or send by mail. Holds
-/// Cra's and Chromium's logs (this launch and the last), the on-screen pages' state, the GPU
+/// Cra's and Chromium's logs (this launch and the ones before it that Cra keeps, LogRotation), the on-screen pages' state, the GPU
 /// report, recent crash reports and the performance recorder's perf.json (GitHub #91).
 /// Addresses are cut to their host and the home folder to `~`; with Settings ▸ Performance ▸
 /// "Hide site names" the hosts become site-1, site-2… in every file. No history, cookies,
@@ -99,9 +99,11 @@ enum Diagnostics {
         write(gpu, "gpu.json")
         if perf.contains(where: { $0.name.hasPrefix("perf/") }) { try? fm.createDirectory(at: folder.appendingPathComponent("perf"), withIntermediateDirectories: true) }
         for (name, text) in perf { write(text, name) }
-        for (url, file) in [(CraLog.file, "cra.log"), (CraLog.previousFile, "cra.previous.log"),
-                            (AppPaths.log, "chromium.log"), (CraLog.chromiumPreviousFile, "chromium.previous.log")] {
-            if let data = try? Data(contentsOf: url) { write(String(decoding: data, as: UTF8.self), file) }
+        // An older log can name a site nothing else here knows any more, so "Hide site names" couldn't hide it: with that on,
+        // the zip has this launch's and the last's only.
+        let earlier = sites == nil ? LogRotation.most : 1
+        for url in [CraLog.file] + CraLog.previousFiles.prefix(earlier) + [AppPaths.log] + CraLog.chromiumPreviousFiles.prefix(earlier) {
+            if let data = try? Data(contentsOf: url) { write(String(decoding: data, as: UTF8.self), url.lastPathComponent) }
         }
         // macOS writes one for Cra and for each helper (renderer, GPU) that crashed.
         let reports = fm.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/DiagnosticReports", isDirectory: true)

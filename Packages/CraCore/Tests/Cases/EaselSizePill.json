@@ -1,0 +1,52 @@
+{"format": 1, "source": "EaselSizePill.swift", "functions": [
+{"id": "Easel.SizePill.button(atY:)", "takes": [["y", "Double"]], "gives": "Easel.SizePill.Button", "cases": [
+  {"name": "edge 1", "in": {"y":29}, "out": "style"},
+  {"name": "edge 2", "in": {"y":0}, "out": "bigger"},
+  {"name": "edge 3", "in": {"y":68}, "out": "smaller"},
+  {"name": "edge 4", "in": {"y":1.126}, "out": "bigger"}
+]},
+{"id": "Easel.SizePill.cornerRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "Easel.SizePill.frame(beside:)", "takes": [["box", "Easel.Rect"]], "gives": "Easel.Rect", "cases": [
+  {"name": "edge 1", "in": {"box":{"height":200,"width":400,"x":100,"y":100}}, "out": {"height":80,"width":36,"x":50,"y":100}},
+  {"name": "edge 2", "in": {"box":{"height":239,"width":58,"x":0.5,"y":0.51}}, "out": {"height":80,"width":36,"x":-49.5,"y":0.51}},
+  {"name": "edge 3", "in": {"box":{"height":16,"width":200,"x":100,"y":79.99}}, "out": {"height":80,"width":36,"x":50,"y":47.989999999999995}},
+  {"name": "edge 4", "in": {"box":{"height":501.25,"width":10000,"x":1.25,"y":201.25}}, "out": {"height":80,"width":36,"x":-48.75,"y":201.25}},
+  {"name": "edge 5", "in": {"box":{"height":16,"width":32,"x":100,"y":100}}, "out": {"height":80,"width":36,"x":50,"y":68}},
+  {"name": "edge 6", "in": {"box":{"height":20,"width":20,"x":8.261,"y":390}}, "out": {"height":80,"width":36,"x":-41.739000000000004,"y":360}},
+  {"name": "from the tests 1", "in": {"box":{"height":27,"width":240,"x":300,"y":200}}, "out": {"height":80,"width":36,"x":250,"y":173.5}}
+]},
+{"id": "Easel.SizePill.gap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "Easel.SizePill.height", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 80}
+]},
+{"id": "Easel.SizePill.inset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "Easel.SizePill.letterSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 15}
+]},
+{"id": "Easel.SizePill.middle(of:)", "takes": [["button", "Easel.SizePill.Button"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"button":"bigger"}, "out": 16},
+  {"name": "edge 2", "in": {"button":"style"}, "out": 40},
+  {"name": "edge 3", "in": {"button":"smaller"}, "out": 64}
+]},
+{"id": "Easel.SizePill.pointDepth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "Easel.SizePill.pointHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "Easel.SizePill.rowHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "Easel.SizePill.stepSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "Easel.SizePill.width", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 36}
+]}
+]}

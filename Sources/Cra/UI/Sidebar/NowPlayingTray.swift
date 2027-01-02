@@ -387,10 +387,11 @@ final class NowPlayingTrayView: NSView {
             let gradient = artworkStyle != .off
             return ui.nowPlaying.shown.map { e in
                 let item = store.item(e.id)
-                let icon = favicons.image(forKey: item?.tab?.iconKey)
+                let peek = item == nil ? ui.nowPlaying.peekFace(e.id) : nil
+                let icon = peek?.icon ?? favicons.image(forKey: item?.tab?.iconKey)
                 // What's playing: the page's own title (a video's name), not a favorite's or a
                 // renamed tab's fixed name, which is all the sidebar shows for those.
-                let live = item?.tab?.savedTitle ?? ""
+                let live = peek?.title ?? item?.tab?.savedTitle ?? ""
                 var model = NowPlayingCardModel(title: live.isEmpty ? item?.displayTitle ?? "" : live, icon: icon, playing: e.playing,
                                                 muted: item?.tab?.muted ?? false, hasPrevious: e.hasPrevious, hasNext: e.hasNext,
                                                 hasVideo: e.hasVideo, volume: e.volume, call: e.call)

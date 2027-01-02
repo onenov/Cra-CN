@@ -1,0 +1,28 @@
+{"format": 1, "source": "PeekPage.swift", "functions": [
+{"id": "PeekPage.clickAsksForTab(clickModifiers:clickAge:)", "takes": [["clickModifiers", "UInt"], ["clickAge", "Double"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"clickAge":0.1,"clickModifiers":0}, "out": false},
+  {"name": "from the tests 2", "in": {"clickAge":5,"clickModifiers":1179648}, "out": false},
+  {"name": "from the tests 3", "in": {"clickAge":0.1,"clickModifiers":1179648}, "out": true},
+  {"name": "from the tests 4", "in": {"clickAge":-1,"clickModifiers":1179648}, "out": false}
+]},
+{"id": "PeekPage.engineMakes(newTab:shiftClick:webKit:)", "takes": [["newTab", "Bool"], ["shiftClick", "Bool"], ["webKit", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"newTab":true,"shiftClick":false,"webKit":true}, "out": false},
+  {"name": "from the tests 2", "in": {"newTab":false,"shiftClick":true,"webKit":false}, "out": false},
+  {"name": "from the tests 3", "in": {"newTab":true,"shiftClick":false,"webKit":false}, "out": true},
+  {"name": "from the tests 4", "in": {"newTab":false,"shiftClick":false,"webKit":false}, "out": false},
+  {"name": "edge 1", "in": {"newTab":false,"shiftClick":false,"webKit":true}, "out": false},
+  {"name": "edge 2", "in": {"newTab":false,"shiftClick":true,"webKit":true}, "out": false},
+  {"name": "edge 3", "in": {"newTab":true,"shiftClick":true,"webKit":false}, "out": false},
+  {"name": "edge 4", "in": {"newTab":true,"shiftClick":true,"webKit":true}, "out": false}
+]},
+{"id": "PeekPage.startsWithTheTabsSession(newTab:shiftClick:webKit:)", "takes": [["newTab", "Bool"], ["shiftClick", "Bool"], ["webKit", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"newTab":false,"shiftClick":false,"webKit":true}, "out": false},
+  {"name": "from the tests 2", "in": {"newTab":false,"shiftClick":true,"webKit":false}, "out": false},
+  {"name": "from the tests 3", "in": {"newTab":true,"shiftClick":false,"webKit":false}, "out": false},
+  {"name": "from the tests 4", "in": {"newTab":false,"shiftClick":false,"webKit":false}, "out": true},
+  {"name": "edge 1", "in": {"newTab":false,"shiftClick":true,"webKit":true}, "out": false},
+  {"name": "edge 2", "in": {"newTab":true,"shiftClick":false,"webKit":true}, "out": false},
+  {"name": "edge 3", "in": {"newTab":true,"shiftClick":true,"webKit":false}, "out": false},
+  {"name": "edge 4", "in": {"newTab":true,"shiftClick":true,"webKit":true}, "out": false}
+]}
+]}

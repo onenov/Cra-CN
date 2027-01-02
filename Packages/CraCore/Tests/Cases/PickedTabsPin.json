@@ -1,0 +1,10 @@
+{"format": 1, "source": "PickedTabsPin.swift", "functions": [
+{"id": "PickedTabsPin.moves(picks:openPinned:)", "takes": [["picks", "[(id: UUID, pinned: Bool)]"], ["openPinned", "Bool"]], "gives": "(pin: Bool, order: [UUID])", "cases": [
+  {"name": "from the tests 1", "in": {"openPinned":true,"picks":[{"id":"00000001-0000-4000-8000-000000000001","pinned":true},{"id":"00000002-0000-4000-8000-000000000002","pinned":true},{"id":"00000003-0000-4000-8000-000000000003","pinned":true}]}, "out": {"order":["00000003-0000-4000-8000-000000000003","00000002-0000-4000-8000-000000000002","00000001-0000-4000-8000-000000000001"],"pin":false}},
+  {"name": "from the tests 2", "in": {"openPinned":false,"picks":[{"id":"00000001-0000-4000-8000-000000000001","pinned":true},{"id":"00000002-0000-4000-8000-000000000002","pinned":false},{"id":"00000003-0000-4000-8000-000000000003","pinned":false}]}, "out": {"order":["00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003"],"pin":true}},
+  {"name": "edge 1", "in": {"openPinned":false,"picks":[{"id":"00000005-0000-4000-8000-000000000005","pinned":false}]}, "out": {"order":["00000005-0000-4000-8000-000000000005"],"pin":true}},
+  {"name": "edge 2", "in": {"openPinned":false,"picks":[{"id":"00000007-0000-4000-8000-000000000007","pinned":false},{"id":"00000004-0000-4000-8000-000000000004","pinned":false}]}, "out": {"order":["00000007-0000-4000-8000-000000000007","00000004-0000-4000-8000-000000000004"],"pin":true}},
+  {"name": "edge 3", "in": {"openPinned":false,"picks":[]}, "out": {"order":[],"pin":true}},
+  {"name": "from the tests 3", "in": {"openPinned":false,"picks":[{"id":"00000001-0000-4000-8000-000000000001","pinned":false},{"id":"00000002-0000-4000-8000-000000000002","pinned":false},{"id":"00000003-0000-4000-8000-000000000003","pinned":false}]}, "out": {"order":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003"],"pin":true}}
+]}
+]}

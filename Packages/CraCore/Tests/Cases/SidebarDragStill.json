@@ -1,0 +1,9 @@
+{"format": 1, "source": "SidebarDragStill.swift", "functions": [
+{"id": "SidebarDragStill.hovers(dragging:)", "takes": [["dragging", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"dragging":true}, "out": false},
+  {"name": "from the tests 2", "in": {"dragging":false}, "out": true}
+]},
+{"id": "SidebarDragStill.lineNudge", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0}
+]}
+]}

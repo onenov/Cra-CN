@@ -13,6 +13,15 @@ cra://action/capturePortrait
 wait 1.5
 cra://debug?portraitCapture=open
 expect-log portrait capture open: shown=1 background=website position=0\.50 watermark=1 site=3[12]/111/235 wallpaper=[01] image=5088x[0-9]+
+# Its small watermark switch is half there, and whole under the pointer.
+cra://debug?portraitCapturePick=hoverMark
+wait 0.5
+cra://debug?portraitCapture=onmark
+expect-log portrait capture onmark: shown=1 .* mark=1\.00$
+cra://debug?portraitCapturePick=leaveMark
+wait 0.5
+cra://debug?portraitCapture=offmark
+expect-log portrait capture offmark: shown=1 .* mark=0\.50$
 cra://debug?portraitCapturePick=color:0.25
 cra://debug?portraitCapture=color
 expect-log portrait capture color: shown=1 background=color position=0\.25 watermark=1

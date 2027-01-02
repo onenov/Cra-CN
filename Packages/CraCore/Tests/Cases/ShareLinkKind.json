@@ -1,0 +1,20 @@
+{"format": 1, "source": "ShareLinkKind.swift", "functions": [
+{"id": "ShareLinkKind.copyButton", "takes": [["self", "ShareLinkKind"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"folder"}, "out": "Copy Link to Folder"},
+  {"name": "edge 2", "in": {"self":"group"}, "out": "Copy Link to Group"},
+  {"name": "edge 3", "in": {"self":"easel"}, "out": "Copy Link to Easel"},
+  {"name": "edge 4", "in": {"self":"splitView"}, "out": "Copy Link to Split View"}
+]},
+{"id": "ShareLinkKind.message", "takes": [["self", "ShareLinkKind"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"folder"}, "out": "Anyone with this link can view your Folder. Viewers won’t receive future updates and this permalink cannot be deleted."},
+  {"name": "edge 2", "in": {"self":"group"}, "out": "Anyone with this link can view your Group. Viewers won’t receive future updates and this permalink cannot be deleted."},
+  {"name": "edge 3", "in": {"self":"easel"}, "out": "Anyone with this link can view your Easel. Viewers won’t receive future updates and this permalink cannot be deleted."},
+  {"name": "edge 4", "in": {"self":"splitView"}, "out": "Anyone with this link can view your Split View. Viewers won’t receive future updates and this permalink cannot be deleted."}
+]},
+{"id": "ShareLinkKind.question", "takes": [["self", "ShareLinkKind"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"folder"}, "out": "Send this Folder to anyone, on any browser."},
+  {"name": "edge 2", "in": {"self":"group"}, "out": "Send this Group to anyone, on any browser."},
+  {"name": "edge 3", "in": {"self":"easel"}, "out": "Send this Easel to anyone, on any browser."},
+  {"name": "edge 4", "in": {"self":"splitView"}, "out": "Send this Split View to anyone, on any browser."}
+]}
+]}

@@ -1,0 +1,6 @@
+#3106  Packages/CraCore/Tests/CraCoreTests/SidebarModelTests.swift::theWindowInUseLastIsSaved  072b900d747f
+#3106  Packages/CraCore/Tests/CraCoreTests/StageManagerPlacementTests.swift::aWindowThatComesBackKeepsItsFrameInStageManager  666a3d505402
+#3106  Packages/CraCore/Tests/CraCoreTests/StageManagerPlacementTests.swift::otherwiseMacOSPlacesIt  2c35691cca78
+#3106  Tests/Scenarios/window-size-kept.scenario  281650a26021
+#3106  Tests/Scenarios/window-size-stage-manager.scenario  f6c72bf6b49f
+#3106  Tests/StoreTests.swift::oneWindowAfterRelaunch  3a4c37b8200f

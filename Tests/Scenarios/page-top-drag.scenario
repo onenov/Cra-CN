@@ -1,0 +1,16 @@
+# Settings ▸ General ▸ the window dragged by the top of a page ("pageTopWindowDrag"), as it comes: every page shown takes
+# it, both panes of a split. page-top-drag-off is the same with it off.
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+cra://open?url=${PAGE}?n=one
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?pageTopDrag=one
+expect-log page top drag one: 1$
+cra://action/addRightSplit
+wait 1
+cra://debug?externalURL=${PAGE}?n=two
+wait 2
+cra://debug?pageTopDrag=two
+expect-log page top drag two: 1(,1)?$
+reject-log fault:

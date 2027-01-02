@@ -5,4 +5,4 @@
 #543   Packages/CraCore/Tests/CraCoreTests/BackgroundTabToastTests.swift::hiddenSidebarSaysSo  f40706666c21
 #543   Packages/CraCore/Tests/CraCoreTests/BackgroundTabToastTests.swift::sidebarOutShowsTheRowInstead  845271db2d06
 #543   Tests/BrowserManagerLifecycleTests.swift::backgroundTabToastCase  9cde0b455475
-#543   Tests/Scenarios/background-tab-toast.scenario  13639af797b7
+#543   Tests/Scenarios/background-tab-toast.scenario  bb5f4d831336

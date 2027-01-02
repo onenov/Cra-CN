@@ -40,12 +40,12 @@ extension MainWindowController {
         var rect = anchor.convert((anchor as? SpaceHeaderView)?.iconRect ?? anchor.bounds, to: content)
         // From the dock (#339) Arc opens it above the bar, its arrow pointing down at the icon.
         if anchor is SpaceCellView {
-            popover.show(relativeTo: rect, of: content, preferredEdge: content.isFlipped ? .minY : .maxY)
+            popover.showClearOfCorners(relativeTo: rect, of: content, preferredEdge: content.isFlipped ? .minY : .maxY)
             return
         }
         // Arc's arrow tip sits a point higher, at the icon box's last row.
         rect.origin.y += content.isFlipped ? -1 : 1
-        popover.show(relativeTo: rect, of: content, preferredEdge: content.isFlipped ? .maxY : .minY)
+        popover.showClearOfCorners(relativeTo: rect, of: content, preferredEdge: content.isFlipped ? .maxY : .minY)
     }
 
     /// Rename Space… from the list's empty part, the top bar, the dock, the Library and the menu bar: Arc 1.176.0's
@@ -357,6 +357,7 @@ final class StyleEditorRevealView: NSView {
         layer.removeAnimation(forKey: "reveal.fade")
         window.alphaValue = alpha
         CATransaction.commit()
+        MotionLog.frames(dismissalDuration)
         let link = displayLink(target: self, selector: #selector(stepDismissal(_:)))
         dismissalLink = link
         link.add(to: .main, forMode: .common)

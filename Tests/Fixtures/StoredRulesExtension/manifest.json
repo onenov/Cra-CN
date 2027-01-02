@@ -1,0 +1,8 @@
+{
+  "manifest_version": 2,
+  "name": "Cra Stored Rules Fixture",
+  "version": "1.0",
+  "description": "Made up for scripts/scenario.sh: an extension with a request rule Chromium keeps on disk and reads as its profile loads (crash-web-request-profile-closed).",
+  "permissions": ["declarativeWebRequest", "webRequest", "http://127.0.0.1/*"],
+  "background": { "scripts": ["background.js"], "persistent": true }
+}

@@ -1,0 +1,23 @@
+{"format": 1, "source": "DocumentPictureInPictureDrag.swift", "functions": [
+{"id": "DocumentPictureInPictureDrag.isDocumentWindow(className:floating:hasParent:isVideo:)", "takes": [["className", "String"], ["floating", "Bool"], ["hasParent", "Bool"], ["isVideo", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"className":"%2F%ZZ","floating":true,"hasParent":true,"isVideo":false}, "out": false},
+  {"name": "edge 2", "in": {"className":"NativeWidgetMacNSWindow","floating":true,"hasParent":true,"isVideo":true}, "out": false},
+  {"name": "edge 3", "in": {"className":"NativeWidgetMacNSWindow","floating":true,"hasParent":false,"isVideo":false}, "out": true},
+  {"name": "from the tests 1", "in": {"className":"NativeWidgetMacNSWindow","floating":true,"hasParent":false,"isVideo":true}, "out": false},
+  {"name": "from the tests 2", "in": {"className":"NativeWidgetMacNSWindow","floating":false,"hasParent":false,"isVideo":false}, "out": false}
+]},
+{"id": "DocumentPictureInPictureDrag.moved(buttonDown:)", "takes": [["self", "DocumentPictureInPictureDrag"], ["buttonDown", "Bool"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"buttonDown":true,"self":{}}, "out": {"self":{"changed":{"isDragging":true}}}},
+  {"name": "edge 2", "in": {"buttonDown":false,"self":{}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "DocumentPictureInPictureDrag.released(frame:displays:)", "takes": [["self", "DocumentPictureInPictureDrag"], ["frame", "CGRect"], ["displays", "[PictureInPictureLayout.Display]"]], "gives": "CGRect?", "cases": [
+  {"name": "edge 1", "in": {"displays":[{"frame":{"height":1920,"width":1080,"x":0,"y":0},"id":"TALL","visible":{"height":1895,"width":1080,"x":0,"y":0}}],"frame":{"height":0.5,"width":400.01,"x":400,"y":240.01},"self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"displays":[{"frame":{"height":0.01,"width":98.99,"x":3.99,"y":7},"id":"EXTERNAL","visible":{"height":1055,"width":1920,"x":-1920,"y":0}}],"frame":{"height":399.99,"width":194.669,"x":-0.25,"y":399.99},"self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"displays":[],"frame":{"height":399,"width":240,"x":200.000001,"y":400.01},"self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"displays":[{"frame":{"height":0,"width":0.105,"x":200,"y":-400},"id":null,"visible":{"height":0.885,"width":199,"x":240,"y":400}},{"frame":{"height":1440,"width":2560,"x":0,"y":1117},"id":"ABOVE","visible":{"height":239,"width":101.642,"x":200,"y":10}}],"frame":{"height":240,"width":200,"x":11.256,"y":0.115},"self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"displays":[{"frame":{"height":1920,"width":1080,"x":0,"y":0},"id":"https://github.com/crabrowser/cra/issues/702https://github.com/crabrowser/cra/issues/702","visible":{"height":1895,"width":1080,"x":0,"y":0}},{"frame":{"height":1117,"width":1728,"x":0,"y":0},"id":" a\nb\tc ","visible":{"height":1084,"width":1728,"x":0,"y":0}}],"frame":{"height":239,"width":200,"x":55.691,"y":2},"self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"displays":[{"frame":{"height":240,"width":241,"x":49.99,"y":49.99},"id":"ABOVE","visible":{"height":1415,"width":2560,"x":0,"y":1117}},{"frame":{"height":50.99,"width":199.99,"x":200,"y":0.495},"id":"Https://github.com/crabrowser/cra/issues/702","visible":{"height":0.007,"width":3,"x":200,"y":-0.01}},{"frame":{"height":1080,"width":1920,"x":1728,"y":0},"id":"EXTERNAL","visible":{"height":1055,"width":1920,"x":1728,"y":0}},{"frame":{"height":64,"width":49.99,"x":240,"y":-1234.5},"id":"EXTERNAL","visible":{"height":1055,"width":1920,"x":1728,"y":0}}],"frame":{"height":200,"width":240,"x":-200,"y":50},"self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"displays":[{"frame":{"height":1080,"width":1920,"x":1728,"y":0},"id":"EXTERNAL","visible":{"height":1055,"width":1920,"x":1728,"y":0}}],"frame":{"height":99,"width":129,"x":-20,"y":0.99},"self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"displays":[{"frame":{"height":1117,"width":1728,"x":0,"y":0},"id":"BUILTIN","visible":{"height":1084,"width":1728,"x":0,"y":0}}],"frame":{"height":240,"width":400,"x":600,"y":400},"self":{"isDragging":true}}, "out": {"result":null,"self":{"changed":{}}}}
+]}
+]}

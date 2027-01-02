@@ -1,0 +1,74 @@
+{"format": 1, "source": "DeveloperBarAddress.swift", "functions": [
+{"id": "DeveloperBarAddress.Glyph.symbol", "takes": [["self", "DeveloperBarAddress.Glyph"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"lock"}, "out": "lock.fill"},
+  {"name": "edge 2", "in": {"self":"info"}, "out": "info"},
+  {"name": "edge 3", "in": {"self":"insecure"}, "out": "lock.slash.fill"}
+]},
+{"id": "DeveloperBarAddress.displayURL(_:)", "takes": [["address", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"address":"."}, "out": "."},
+  {"name": "edge 2", "in": {"address":"https://example.com/%2F/"}, "out": "https://example.com/%2F/"},
+  {"name": "edge 3", "in": {"address":"http"}, "out": "http"},
+  {"name": "edge 4", "in": {"address":"file:"}, "out": "file:"},
+  {"name": "edge 5", "in": {"address":"LOCALHOST"}, "out": "LOCALHOST"},
+  {"name": "edge 6", "in": {"address":"https://example.com/%2F/https://example.com/%2F/"}, "out": "https://example.com/%2F/https://example.com/%2F/"},
+  {"name": "edge 7", "in": {"address":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},
+  {"name": "from the tests 1", "in": {"address":"file:///tmp/"}, "out": "file:///tmp/"},
+  {"name": "from the tests 2", "in": {"address":"cra://settings/"}, "out": "cra://settings/"},
+  {"name": "from the tests 3", "in": {"address":"https://example.com"}, "out": "https://example.com"},
+  {"name": "from the tests 4", "in": {"address":"https://example.com//"}, "out": "https://example.com//"},
+  {"name": "from the tests 5", "in": {"address":"http://localhost:8080/"}, "out": "http://localhost:8080"},
+  {"name": "from the tests 6", "in": {"address":"https://example.com/#/"}, "out": "https://example.com/#/"},
+  {"name": "from the tests 7", "in": {"address":"https://www.tesla.com/"}, "out": "https://www.tesla.com"},
+  {"name": "word /", "in": {"address":"/://example.com"}, "out": "/://example.com"}
+]},
+{"id": "DeveloperBarAddress.glyph(url:)", "takes": [["url", "String"]], "gives": "DeveloperBarAddress.Glyph", "cases": [
+  {"name": "from the tests 1", "in": {"url":"file:///tmp/a.html"}, "out": "info"},
+  {"name": "from the tests 2", "in": {"url":"http://neverssl.com/"}, "out": "insecure"},
+  {"name": "from the tests 3", "in": {"url":"http://127.0.0.1:8080/x"}, "out": "info"},
+  {"name": "from the tests 4", "in": {"url":"https://github.com/"}, "out": "lock"},
+  {"name": "from the tests 5", "in": {"url":"http://localhost:3000/"}, "out": "info"},
+  {"name": "edge 1", "in": {"url":"ifo"}, "out": "info"},
+  {"name": "edge 2", "in": {"url":"http://[::1]:5173/"}, "out": "info"},
+  {"name": "edge 3", "in": {"url":"http://LOCALHOST./"}, "out": "info"},
+  {"name": "from the tests 6", "in": {"url":"http://app.localhost/"}, "out": "info"}
+]},
+{"id": "DeveloperBarAddress.glyphHoverBox", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 28}
+]},
+{"id": "DeveloperBarAddress.glyphPointSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "DeveloperBarAddress.insecureRed", "takes": [], "gives": "RGB", "cases": [
+  {"name": "value", "out": {"b":0.30196078431372547,"g":0.3803921568627451,"r":0.8274509803921568}}
+]},
+{"id": "DeveloperBarAddress.isLoopback(host:)", "takes": [["raw", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"raw":"127.0.0.1"}, "out": true},
+  {"name": "from the tests 2", "in": {"raw":"localhost"}, "out": true},
+  {"name": "from the tests 3", "in": {"raw":"neverssl.com"}, "out": false},
+  {"name": "edge 1", "in": {"raw":"."}, "out": false},
+  {"name": "edge 2", "in": {"raw":"[1,2]"}, "out": false},
+  {"name": "edge 3", "in": {"raw":"0:0:0:0:0:0:0:1"}, "out": true},
+  {"name": "from the tests 4", "in": {"raw":"::1"}, "out": true},
+  {"name": "from the tests 5", "in": {"raw":"LOCALHOST."}, "out": true},
+  {"name": "from the tests 6", "in": {"raw":"app.localhost"}, "out": true}
+]},
+{"id": "DeveloperBarAddress.showsURLTooltip", "takes": [], "gives": "Bool", "cases": [
+  {"name": "value", "out": false}
+]},
+{"id": "DeveloperBarAddress.urlFontSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "SidebarAddressField.reads(address:hasPage:searching:url:safariEngine:)", "takes": [["address", "String"], ["hasPage", "Bool"], ["searching", "Bool"], ["url", "String"], ["safariEngine", "Bool"]], "gives": "SidebarAddressField", "cases": [
+  {"name": "from the tests 1", "in": {"address":"neverssl.com","hasPage":true,"safariEngine":false,"searching":true,"url":"http://neverssl.com/"}, "out": {"showsGlass":true,"showsInsecureLock":false,"showsSafariEngine":false,"text":"Search...","textLeading":34}},
+  {"name": "from the tests 2", "in": {"address":"x","hasPage":true,"safariEngine":false,"searching":false,"url":"file:///tmp/a.html"}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"x","textLeading":13}},
+  {"name": "from the tests 3", "in": {"address":"x","hasPage":true,"safariEngine":false,"searching":false,"url":"http://127.0.0.1:8080/x"}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"x","textLeading":13}},
+  {"name": "from the tests 4", "in": {"address":"x","hasPage":true,"safariEngine":false,"searching":false,"url":"http://localhost:3000/"}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"x","textLeading":13}},
+  {"name": "from the tests 5", "in": {"address":"neverssl.com","hasPage":true,"safariEngine":true,"searching":false,"url":"http://neverssl.com/"}, "out": {"showsGlass":false,"showsInsecureLock":true,"showsSafariEngine":false,"text":"neverssl.com","textLeading":34}},
+  {"name": "from the tests 6", "in": {"address":"x","hasPage":true,"safariEngine":false,"searching":false,"url":"https://github.com/"}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"x","textLeading":13}},
+  {"name": "edge 1", "in": {"address":"example.com","hasPage":false,"safariEngine":false,"searching":false,"url":"example.com"}, "out": {"showsGlass":true,"showsInsecureLock":false,"showsSafariEngine":false,"text":"Search...","textLeading":34}},
+  {"name": "from the tests 7", "in": {"address":"tv.apple.com","hasPage":true,"safariEngine":true,"searching":true,"url":"https://tv.apple.com/"}, "out": {"showsGlass":true,"showsInsecureLock":false,"showsSafariEngine":false,"text":"Search...","textLeading":34}},
+  {"name": "from the tests 8", "in": {"address":"neverssl.com","hasPage":true,"safariEngine":false,"searching":false,"url":"http://neverssl.com/"}, "out": {"showsGlass":false,"showsInsecureLock":true,"showsSafariEngine":false,"text":"neverssl.com","textLeading":34}},
+  {"name": "from the tests 9", "in": {"address":"tv.apple.com","hasPage":true,"safariEngine":true,"searching":false,"url":"https://tv.apple.com/"}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":true,"text":"tv.apple.com","textLeading":34}},
+  {"name": "word .", "in": {"address":"neverssl.com","hasPage":true,"safariEngine":false,"searching":true,"url":".://neverssl.com/"}, "out": {"showsGlass":true,"showsInsecureLock":false,"showsSafariEngine":false,"text":"Search...","textLeading":34}}
+]}
+]}

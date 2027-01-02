@@ -1,0 +1,56 @@
+{"format": 1, "source": "ToolbarComposition.swift", "functions": [
+{"id": "ToolbarComposition.ReaderButton.shown(_:)", "takes": [["self", "ToolbarComposition.ReaderButton"], ["setting", "Bool"]], "gives": "ToolbarComposition.ReaderButton", "cases": [
+  {"name": "edge 1", "in": {"self":"none","setting":false}, "out": "none"},
+  {"name": "edge 2", "in": {"self":"none","setting":true}, "out": "none"},
+  {"name": "edge 3", "in": {"self":"open","setting":true}, "out": "open"},
+  {"name": "edge 4", "in": {"self":"offered","setting":true}, "out": "offered"},
+  {"name": "edge 5", "in": {"self":"offered","setting":false}, "out": "none"},
+  {"name": "edge 6", "in": {"self":"open","setting":false}, "out": "none"}
+]},
+{"id": "ToolbarComposition.littleWindowGlyphWeight", "takes": [], "gives": "ToolbarComposition.GlyphWeight", "cases": [
+  {"name": "value", "out": "medium"}
+]},
+{"id": "ToolbarComposition.narrowMoreGlyphWeight", "takes": [], "gives": "ToolbarComposition.GlyphWeight", "cases": [
+  {"name": "value", "out": "bold"}
+]},
+{"id": "ToolbarComposition.narrowNavigationGlyphPointSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 13.5}
+]},
+{"id": "ToolbarComposition.narrowNavigationGlyphWeight", "takes": [], "gives": "ToolbarComposition.GlyphWeight", "cases": [
+  {"name": "value", "out": "semibold"}
+]},
+{"id": "ToolbarComposition.navigationGlyphPointSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 15.5}
+]},
+{"id": "ToolbarComposition.navigationGlyphWeight", "takes": [], "gives": "ToolbarComposition.GlyphWeight", "cases": [
+  {"name": "value", "out": "medium"}
+]},
+{"id": "ToolbarComposition.placeholder", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Search or Enter URL…"}
+]},
+{"id": "ToolbarComposition.placeholderIsMedium", "takes": [], "gives": "Bool", "cases": [
+  {"name": "value", "out": true}
+]},
+{"id": "ToolbarComposition.reloadGlyphPointSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 14.75}
+]},
+{"id": "ToolbarComposition.toggleGlyphWeight", "takes": [], "gives": "ToolbarComposition.GlyphWeight", "cases": [
+  {"name": "value", "out": "medium"}
+]},
+{"id": "ToolbarComposition.urlFieldAccessories(pinnedExtensions:fieldWidth:reader:)", "takes": [["pinnedExtensions", "[String]"], ["fieldWidth", "CGFloat"], ["reader", "ToolbarComposition.ReaderButton"]], "gives": "[ToolbarComposition.Item]", "cases": [
+  {"name": "edge 1", "in": {"fieldWidth":223,"pinnedExtensions":["Search or Ent","Search or Ent","SEARCH OR ENTER URL…","https://github.com/crabrowser/cra/issues/1253","Search or Enter URL…a","e ../../etc"],"reader":"open"}, "out": ["copyURL","extensions",{"reader":{"open":true}}]},
+  {"name": "edge 2", "in": {"fieldWidth":223,"pinnedExtensions":[""],"reader":"open"}, "out": [{"pinnedExtension":[""]},"copyURL","extensions",{"reader":{"open":true}}]},
+  {"name": "edge 3", "in": {"fieldWidth":0.01,"pinnedExtensions":["Search or Enter URL…","[1,2]","https://github.com/crabrowser/cra/issues/1202/b","https://github.com/crabrowser/cra/issues/1733","a","Search or Enter URL…"],"reader":"none"}, "out": ["copyURL","extensions"]},
+  {"name": "edge 4", "in": {"fieldWidth":224,"pinnedExtensions":["1","b"],"reader":"offered"}, "out": [{"pinnedExtension":["1"]},{"pinnedExtension":["b"]},"copyURL","extensions",{"reader":{"open":false}}]},
+  {"name": "edge 5", "in": {"fieldWidth":301,"pinnedExtensions":["https://github.com/crabrowser/cra/issues/1891","c","Search or Enter URL…"],"reader":"offered"}, "out": [{"pinnedExtension":["https://github.com/crabrowser/cra/issues/1891"]},{"pinnedExtension":["c"]},{"pinnedExtension":["Search or Enter URL…"]},"copyURL","extensions",{"reader":{"open":false}}]},
+  {"name": "edge 6", "in": {"fieldWidth":300,"pinnedExtensions":["b","a-Search or Enter URL…","Search or Enter URL…","Search or Enter URL…","Search or Enter URL…","a"],"reader":"open"}, "out": [{"pinnedExtension":["b"]},{"pinnedExtension":["a-Search or Enter URL…"]},{"pinnedExtension":["Search or Enter URL…"]},{"pinnedExtension":["Search or Enter URL…"]},{"pinnedExtension":["Search or Enter URL…"]},{"pinnedExtension":["a"]},"copyURL","extensions",{"reader":{"open":true}}]},
+  {"name": "from the tests 1", "in": {"fieldWidth":224,"pinnedExtensions":[],"reader":"none"}, "out": ["copyURL","extensions"]},
+  {"name": "from the tests 2", "in": {"fieldWidth":224,"pinnedExtensions":[],"reader":"open"}, "out": ["copyURL","extensions",{"reader":{"open":true}}]},
+  {"name": "from the tests 3", "in": {"fieldWidth":224,"pinnedExtensions":[],"reader":"offered"}, "out": ["copyURL","extensions",{"reader":{"open":false}}]},
+  {"name": "from the tests 4", "in": {"fieldWidth":224,"pinnedExtensions":["a","b"],"reader":"none"}, "out": [{"pinnedExtension":["a"]},{"pinnedExtension":["b"]},"copyURL","extensions"]},
+  {"name": "from the tests 5", "in": {"fieldWidth":224,"pinnedExtensions":["a","b","c","d","e"],"reader":"none"}, "out": ["copyURL","extensions"]}
+]},
+{"id": "ToolbarComposition.urlPillGlyphWeight", "takes": [], "gives": "ToolbarComposition.GlyphWeight", "cases": [
+  {"name": "value", "out": "medium"}
+]}
+]}

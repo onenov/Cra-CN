@@ -138,12 +138,42 @@ std::vector<content::BrowserContext*> StoragePeers(content::BrowserContext* cont
   return peers;
 }
 
+// A container's folder (CraCore TabContainer.directoryName). Profiles that share an extension keep their own databases:
+// only containers take a profile's (Victor, 1 Jan 2027).
+bool IsContainer(const std::string& folder) {
+  return folder.starts_with("Container ");
+}
+
+void Databases(content::BrowserContext* context, const std::string& extension_id,
+               base::OnceCallback<void(content::BrowserContext*)> bind) {
+  std::string folder;
+  const SharedStorage* shared = SharedStorageOf(context, extension_id, &folder);
+  if (!shared || shared->home == folder || !IsContainer(folder) || context->IsOffTheRecord()) {
+    std::move(bind).Run(context);
+    return;
+  }
+  if (Profile* home = LoadedProfile(shared->home)) {
+    std::move(bind).Run(home);
+    return;
+  }
+  // Its requests wait for the home. A home that can't load leaves the container its own, if it is still there.
+  ProfileManager* manager = g_browser_process->profile_manager();
+  manager->LoadProfileByPath(
+      manager->user_data_dir().AppendASCII(shared->home), /*incognito=*/false,
+      base::BindOnce(
+          [](std::string own, base::OnceCallback<void(content::BrowserContext*)> bind, Profile* home) {
+            std::move(bind).Run(home ? home : LoadedProfile(own));
+          },
+          folder, std::move(bind)));
+}
+
 }  // namespace
 
 void SetSharedExtensionStorage(std::map<std::string, SharedStorage> by_extension) {
   StorageByExtension() = std::move(by_extension);
   g_extension_storage_context = &StorageContext;
   g_extension_storage_peers = &StoragePeers;
+  g_extension_databases = &Databases;
   // Each home loads now, so its data is there when an extension in another profile starts.
   for (const auto& [id, shared] : StorageByExtension()) {
     LoadSoon(shared.home);

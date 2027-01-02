@@ -1,0 +1,5 @@
+{"format": 1, "source": "KeyForLink.swift", "functions": [
+{"id": "KeyForLink.holds(_:)", "takes": [["self", "KeyForLink"], ["window", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"window":1}, "out": false}
+]}
+]}

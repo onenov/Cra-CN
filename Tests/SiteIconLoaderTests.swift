@@ -30,6 +30,7 @@ enum SiteIconLoaderTests {
         ("cache-targeted-notify", targetedFaviconNotificationsMatchPinnedFolderAndPeekRows),
         ("cache-pixel-analysis", glyphToneMainColorAndSelectionColorsMatchExpectedPixels),
         ("custom-symbol", favoriteSymbolKeepsItsCutout),
+        ("custom-picture", aBlackPictureTurnsLightAsASymbolDoes),
     ]
 
     static func main() async {
@@ -75,6 +76,25 @@ enum SiteIconLoaderTests {
         expect(play.colorAt(x: play.pixelsWide / 4, y: play.pixelsHigh / 2)!.alphaComponent > 0.9, "the saved TV stays filled")
         expect(tv.colorAt(x: tv.pixelsWide / 2, y: tv.pixelsHigh / 2)!.alphaComponent > 0.9, "a plain TV has no cutout")
         expect(fresh.glyphIsDark(forKey: key) == true, "the saved symbol can still turn light on a dark space")
+    }
+
+    /// A picture picked in Change Icon… for a favorite, a tab or a group: one drawn in black turns light on a dark space, and
+    /// a white one dark on a light space, as the same picture on a split does. Any other keeps its colours.
+    @MainActor private static func aBlackPictureTurnsLightAsASymbolDoes() {
+        let cache = FaviconCache()
+        func picked(_ image: NSImage) -> String? {
+            image.tiffRepresentation.flatMap { cache.importCustomIcon(.image($0)) }
+        }
+        let black = picked(insetGlyphImage(r: 0, g: 0, b: 0)), white = picked(insetGlyphImage(r: 255, g: 255, b: 255))
+        let orange = picked(insetGlyphImage(r: 255, g: 128, b: 0)), solid = picked(insetGlyphImage(r: 0, g: 0, b: 0, inset: 0))
+        expect([black, white, orange, solid].allSatisfy { $0.map(TabCustomIcon.isPicture) == true }, "each is kept as a picture")
+        expect(cache.glyphIsDark(forKey: black) == true, "a black picture can turn light on a dark space")
+        expect(cache.glyphIsDark(forKey: white) == false, "a white one can turn dark on a light space")
+        expect(cache.glyphIsDark(forKey: orange) == nil, "a coloured one keeps its colour")
+        expect(cache.glyphIsDark(forKey: solid) == nil, "a full square is left as it is")
+        // An icon picked before this version turns too: it is told from its pixels, not from its key.
+        FaviconCache.waitForWrites()
+        expect(FaviconCache().glyphIsDark(forKey: black) == true, "the saved picture can turn light as well")
     }
 
     /// A sidebar tab on `url` with no icon of its own yet.

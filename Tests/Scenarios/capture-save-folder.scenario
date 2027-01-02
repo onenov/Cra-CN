@@ -1,0 +1,16 @@
+# promise: #3259
+# Save… in the capture menu opens its panel in the folder used last, as Arc's does: Arc gives that panel no folder, so
+# macOS picks it. Cra's started in Downloads every time. A test copy's Downloads is a folder in its own data folder, which
+# is never the one macOS remembers.
+requires real-mac the capture overlay never opens on GitHub's virtual Mac, as in easel (7 Dec 2026)
+budget rss=900 stalls50=30
+pace 0.5
+cra://debug?windowSize=1280x800
+cra://open?url=${PAGE}?n=capture-save-folder
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?captureMenu=-&run=Save...
+until-log cra://debug?captureState=saving capture state saving: open=1 away=1$
+until-log cra://debug?captureSaveFolder=saving capture save folder saving: (system|own)$
+expect-log capture save folder saving: system$
+cra://debug?endSheets=1

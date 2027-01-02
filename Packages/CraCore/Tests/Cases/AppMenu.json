@@ -1,0 +1,11 @@
+{"format": 1, "source": "AppMenu.swift", "functions": [
+{"id": "AppMenu.sections", "takes": [], "gives": "[[String]]", "cases": [
+  {"name": "value", "out": [["settings","shareCra","setDefaultBrowser","clearBrowsingData"],["importData","connectAgent","checkForUpdates"]]}
+]},
+{"id": "AppMenu.servicesAfterSection", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "AppMenu.servicesTitle", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Services"}
+]}
+]}

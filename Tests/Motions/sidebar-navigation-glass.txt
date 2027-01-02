@@ -1,0 +1,33 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+CAShapeLayer bounds 250 ms curve 0.25,0.10,0.25,1.00
+CAShapeLayer position 250 ms curve 0.25,0.10,0.25,1.00
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+FavoritesDropStrip bounds 250 ms curve 0.25,0.10,0.25,1.00
+FavoritesDropStrip position 250 ms curve 0.25,0.10,0.25,1.00
+FavoritesEmptyCard bounds 250 ms curve 0.25,0.10,0.25,1.00
+FavoritesEmptyCard position 250 ms curve 0.25,0.10,0.25,1.00
+NSImageView contentTintColor 150 ms linear
+NSImageView transform.translation.x 330 ms spring mass=1.00 stiffness=816 damping=47.4
+NSView position.x 400 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+SidebarGlyphButton opacity 0.00→1.00 180 ms curve 0.42,0.00,1.00,1.00
+SidebarGlyphButton position 200 ms curve 0.25,0.10,0.25,1.00
+SidebarGlyphButton transform 150 ms curve 0.00,0.00,0.58,1.00
+SidebarGlyphButton transform 390 ms spring mass=1.00 stiffness=895 damping=38.9
+SidebarLabel transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill opacity 1.00→0.00 60 ms curve 0.42,0.00,1.00,1.00
+SidebarURLPill transform.translation.x 60 ms curve 0.00,0.00,0.58,1.00
+SpaceCellView position 200 ms curve 0.25,0.10,0.25,1.00
+SpaceCellView transform 150 ms curve 0.00,0.00,0.58,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+TabRowView zPosition 250 ms curve 0.25,0.10,0.25,1.00
+_TtC3CraP33_93F3081EA5EFF8DDAE59E8609F084EBE15GlassBackground transform 150 ms curve 0.00,0.00,0.58,1.00
+_TtC3CraP33_93F3081EA5EFF8DDAE59E8609F084EBE15GlassBackground transform 390 ms spring mass=1.00 stiffness=895 damping=38.9

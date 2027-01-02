@@ -45,7 +45,7 @@ expect-log toast frame restored: inside the window,
 
 # A click on the toast leaves the Library and shows the tab in Work, and the toast goes with it.
 cra://debug?clickToast=1
-expect-log restored tab toast clicked: \S+n=work$
+expect-log restored tab toast clicked: 127\.0\.0\.1$
 wait 1
 cra://debug?libraryShown=clicked
 expect-log library shown clicked: closed$
@@ -72,7 +72,7 @@ wait 1
 cra://debug?toastShown=blank
 expect-log toast shown blank: yes 'Tab restored to Work\. Click to view\.'$
 cra://debug?clickToast=1
-expect-log restored tab toast clicked: \S+n=later$
+expect-log restored tab toast clicked: 127\.0\.0\.1$
 wait 2
 cra://debug?browserWindows=blank-clicked
 expect-log Cra browser windows blank-clicked: kind=normal .*open=\S*n=later page=1

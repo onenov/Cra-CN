@@ -1,0 +1,81 @@
+{"format": 1, "source": "UpdatePrewarm.swift", "functions": [
+{"id": "UpdatePrewarm.environmentKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "CRA_PREWARM"}
+]},
+{"id": "UpdatePrewarm.frameworkRefusedStatus", "takes": [], "gives": "Int32", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "UpdatePrewarm.helperArguments", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["--version"]}
+]},
+{"id": "UpdatePrewarm.helperExecutables(helpersEntries:)", "takes": [["helpersEntries", "[String]"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"helpersEntries":["Cra Helper (Aperitif Renderer).app","Cra Helper (GPU).app","Cra Helper.app","app_mode_loader","chrome_crashpad_handler","web_app_shortcut_copier"]}, "out": ["Contents/Frameworks/Cra Framework.framework/Versions/Current/Helpers/Cra Helper (Aperitif Renderer).app/Contents/MacOS/Cra Helper (Aperitif Renderer)","Contents/Frameworks/Cra Framework.framework/Versions/Current/Helpers/Cra Helper (GPU).app/Contents/MacOS/Cra Helper (GPU)","Contents/Frameworks/Cra Framework.framework/Versions/Current/Helpers/Cra Helper.app/Contents/MacOS/Cra Helper"]},
+  {"name": "edge 1", "in": {"helpersEntries":["/--version"]}, "out": []},
+  {"name": "edge 2", "in": {"helpersEntries":["app_mode_loader","CHROME_CRASHPAD_HANDLER"]}, "out": []},
+  {"name": "edge 3", "in": {"helpersEntries":["Cra Helper (GPU).app","Cra Helper.app","app_mode_loader","chrome_crashpad_handler","web_app_shortcut_copier"]}, "out": ["Contents/Frameworks/Cra Framework.framework/Versions/Current/Helpers/Cra Helper (GPU).app/Contents/MacOS/Cra Helper (GPU)","Contents/Frameworks/Cra Framework.framework/Versions/Current/Helpers/Cra Helper.app/Contents/MacOS/Cra Helper"]},
+  {"name": "edge 4", "in": {"helpersEntries":["/Cra Helper (GPU).app/Contents/MacOS/Cra Helper (GPU) .app","Contents/Frameworks/Cra Framework.framework/Versions/Current/Helpers","web_app_shortcut_copier/"]}, "out": ["Contents/Frameworks/Cra Framework.framework/Versions/Current/Helpers//Cra Helper (GPU).app/Contents/MacOS/Cra Helper (GPU) .app/Contents/MacOS//Cra Helper (GPU).app/Contents/MacOS/Cra Helper (GPU) "]},
+  {"name": "edge 5", "in": {"helpersEntries":["Cra Helper (Aperitif Renderer).app","chrome_crashpad_handler","Cra Helper.app","app_mode_loader","chrome_crashpad_handler","web_app_shortcut_copier"]}, "out": ["Contents/Frameworks/Cra Framework.framework/Versions/Current/Helpers/Cra Helper (Aperitif Renderer).app/Contents/MacOS/Cra Helper (Aperitif Renderer)","Contents/Frameworks/Cra Framework.framework/Versions/Current/Helpers/Cra Helper.app/Contents/MacOS/Cra Helper"]},
+  {"name": "word <name> Helper….app", "in": {"helpersEntries":["<name> Helper….app"]}, "out": ["Contents/Frameworks/Cra Framework.framework/Versions/Current/Helpers/<name> Helper….app/Contents/MacOS/<name> Helper…"]}
+]},
+{"id": "UpdatePrewarm.helpersFolder", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Contents/Frameworks/Cra Framework.framework/Versions/Current/Helpers"}
+]},
+{"id": "UpdatePrewarm.interval", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1200}
+]},
+{"id": "UpdatePrewarm.isDue(lastRun:now:)", "takes": [["lastRun", "Date?"], ["now", "Date"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"lastRun":null,"now":"2027-01-15T08:00:00Z"}, "out": true},
+  {"name": "from the tests 2", "in": {"lastRun":"2027-01-15T08:00:00Z","now":"2027-01-15T08:19:00Z"}, "out": false},
+  {"name": "edge 1", "in": {"lastRun":"2026-01-15T12:00:19Z","now":"2026-01-15T12:00:00.500Z"}, "out": false},
+  {"name": "from the tests 3", "in": {"lastRun":"2027-01-15T08:00:00Z","now":"2027-01-15T08:20:00Z"}, "out": true}
+]},
+{"id": "UpdatePrewarm.isWithin(_:_:)", "takes": [["copy", "URL"], ["folder", "URL"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"copy":"x/Cra.app","folder":"Linked.app"}, "out": false},
+  {"name": "edge 2", "in": {"copy":"https://example.com/","folder":"Linked.app"}, "out": false},
+  {"name": "edge 3", "in": {"copy":"Linked.app","folder":"http://localhost:3000"}, "out": true}
+]},
+{"id": "UpdatePrewarm.mayRun(signatureValid:team:ownTeam:)", "takes": [["signatureValid", "Bool"], ["team", "String?"], ["ownTeam", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"ownTeam":"A","signatureValid":true,"team":null}, "out": false},
+  {"name": "edge 2", "in": {"ownTeam":"3.5","signatureValid":false,"team":".app"}, "out": false},
+  {"name": "edge 3", "in": {"ownTeam":null,"signatureValid":false,"team":null}, "out": false},
+  {"name": "edge 4", "in": {"ownTeam":null,"signatureValid":true,"team":null}, "out": true},
+  {"name": "from the tests 1", "in": {"ownTeam":"A","signatureValid":true,"team":"A"}, "out": true},
+  {"name": "from the tests 2", "in": {"ownTeam":"A","signatureValid":true,"team":"B"}, "out": false}
+]},
+{"id": "UpdatePrewarm.next(after:quitting:)", "takes": [["outcome", "UpdatePrewarm.Outcome"], ["quitting", "Bool"]], "gives": "UpdatePrewarm.Next", "cases": [
+  {"name": "from the tests 1", "in": {"outcome":"warm","quitting":true}, "out": "nothing"},
+  {"name": "from the tests 2", "in": {"outcome":"warm","quitting":false}, "out": "runNext"},
+  {"name": "from the tests 3", "in": {"outcome":"refused","quitting":false}, "out": "renewFiles"},
+  {"name": "from the tests 4", "in": {"outcome":"failed","quitting":true}, "out": "nothing"},
+  {"name": "from the tests 5", "in": {"outcome":"stopped","quitting":true}, "out": "nothing"},
+  {"name": "from the tests 6", "in": {"outcome":"refused","quitting":true}, "out": "nothing"},
+  {"name": "from the tests 7", "in": {"outcome":"stopped","quitting":false}, "out": "renewFiles"},
+  {"name": "edge 1", "in": {"outcome":"failed","quitting":false}, "out": "renewFiles"}
+]},
+{"id": "UpdatePrewarm.outcome(exited:status:)", "takes": [["exited", "Bool"], ["status", "Int32"]], "gives": "UpdatePrewarm.Outcome", "cases": [
+  {"name": "from the tests 1", "in": {"exited":true,"status":0}, "out": "warm"},
+  {"name": "from the tests 2", "in": {"exited":true,"status":1}, "out": "failed"},
+  {"name": "from the tests 3", "in": {"exited":true,"status":3}, "out": "refused"},
+  {"name": "from the tests 4", "in": {"exited":false,"status":15}, "out": "stopped"}
+]},
+{"id": "UpdatePrewarm.pick(_:version:bundleID:)", "takes": [["candidates", "[UpdatePrewarm.Candidate]"], ["version", "String"], ["bundleID", "String"]], "gives": "UpdatePrewarm.Candidate?", "cases": [
+  {"name": "from the tests 1", "in": {"bundleID":"dk.kildahl.cra","candidates":[{"bundleID":"dk.kildahl.cra","modified":"2027-01-15T08:00:00Z","path":"/a/Cra.app","version":"0.1.40"},{"bundleID":"dk.kildahl.cra","modified":"2027-01-15T08:00:00Z","path":"/b/Cra.app","version":"0.1.42"}],"version":"0.1.42"}, "out": {"bundleID":"dk.kildahl.cra","modified":"2027-01-15T08:00:00Z","path":"/b/Cra.app","version":"0.1.42"}},
+  {"name": "from the tests 2", "in": {"bundleID":"dk.kildahl.cra","candidates":[],"version":"0.1.42"}, "out": null},
+  {"name": "from the tests 3", "in": {"bundleID":"dk.kildahl.cra","candidates":[{"bundleID":"com.example.other","modified":"2027-01-15T08:00:00Z","path":"/x/Other.app","version":"0.1.42"},{"bundleID":"dk.kildahl.cra","modified":"2027-01-15T08:00:00Z","path":"/y/Cra.app","version":null}],"version":"0.1.42"}, "out": null},
+  {"name": "from the tests 4", "in": {"bundleID":"dk.kildahl.cra","candidates":[{"bundleID":"dk.kildahl.cra","modified":"2027-01-15T08:00:00Z","path":"/old/Cra.app","version":"0.1.42"},{"bundleID":"dk.kildahl.cra","modified":"2027-01-15T08:01:00Z","path":"/new/Cra.app","version":"0.1.42"}],"version":"0.1.42"}, "out": {"bundleID":"dk.kildahl.cra","modified":"2027-01-15T08:01:00Z","path":"/new/Cra.app","version":"0.1.42"}},
+  {"name": "edge 1", "in": {"bundleID":"--version/y/Cra.app","candidates":[{"bundleID":"dk.kildahl.cra","modified":"2027-01-15T08:00:00Z","path":"/old/Cra.app","version":"0.1.42"}],"version":"Helper"}, "out": null},
+  {"name": "edge 2", "in": {"bundleID":"Cra Helper (Aperitif Renderer).app","candidates":[{"bundleID":"com.example.other","modified":"2027-01-15T08:00:00Z","path":"com.example.other/new/Cra.app","version":"0.1.42"},{"bundleID":"dk.kildahl.cra","modified":"2027-01-15T08:00:00Z","path":"/old/Cra.app","version":"0.1.42"},{"bundleID":"dk.kildahl.cra","modified":"2027-01-15T08:01:00Z","path":"/new/Cra.app","version":"0.1.42"}],"version":"0.1.42"}, "out": null},
+  {"name": "edge 3", "in": {"bundleID":"0.1.42","candidates":[{"bundleID":null,"modified":"2026-01-15T12:00:01Z","path":"Cra Helper.app","version":"CRA_PREWAR"},{"bundleID":"com.example.other","modified":"2027-01-15T08:01:00Z","path":"/new/Cra.app","version":"0.1.42"},{"bundleID":null,"modified":"2026-01-15T12:00:00Z","path":"/","version":null},{"bundleID":"dk.kildahl.cra","modified":"2027-01-15T08:01:00Z","path":"/b/Cra.app","version":"0.1.42"},{"bundleID":null,"modified":"2026-01-15T11:59:01Z","path":"a/Cra.app","version":null},{"bundleID":null,"modified":"2026-01-16T12:00:01Z","path":"/new/Cra.app","version":"com.example.other"}],"version":"Helper"}, "out": null},
+  {"name": "edge 4", "in": {"bundleID":"Hello World","candidates":[],"version":"--version"}, "out": null},
+  {"name": "edge 5", "in": {"bundleID":"CRA HELPER (GPU).APP","candidates":[{"bundleID":"dk.kildahl.cra","modified":"2027-01-15T08:00:00Z","path":"/old/Cra.app","version":null},{"bundleID":"Contents/Frameworks/Cra Framework.framework/Versions/Current/Helpers","modified":"2026-01-15T11:59:00Z","path":"--version","version":"--versio"},{"bundleID":" Cra Helper (Aperitif Renderer).app ","modified":"2027-01-15T08:00:00Z","path":"/y/Cra.app","version":null}],"version":"0.1.42"}, "out": null}
+]},
+{"id": "UpdatePrewarm.renewsFiles(after:)", "takes": [["outcome", "UpdatePrewarm.Outcome"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"outcome":"warm"}, "out": false},
+  {"name": "from the tests 2", "in": {"outcome":"failed"}, "out": true},
+  {"name": "from the tests 3", "in": {"outcome":"refused"}, "out": true},
+  {"name": "from the tests 4", "in": {"outcome":"stopped"}, "out": true}
+]},
+{"id": "UpdatePrewarm.timeout", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 60}
+]}
+]}

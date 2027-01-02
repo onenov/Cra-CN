@@ -1,0 +1,51 @@
+# The fully loaded Peek and a tab loaded behind keep their page's toolbar tint on opening, without a reload.
+budget rss=1200 stalls50=40
+pace 0.1
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"showToolbar":true,"websiteAppearance":"dark","darkenWebsites":false,"peekInEveryTab":true}
+cra://debug?windowSize=1200x800
+cra://open?url=${ORIGIN}/toolbar-dark.html
+until-log cra://debug?toolbarColor=under-dark toolbar colour under-dark: bar=0D1117$
+cra://debug?cdp=Runtime.evaluate&params={"expression":"String(!!window.open('${ORIGIN}/toolbar-colour.html?peek=light'))","userGesture":true}
+expect-log peek: from
+until-log cra://debug?peekHover=light peek hover light: bar=F6F8FA\b
+cra://debug?target=little&cdp=Runtime.evaluate&params={"expression":"window.toolbarHandoff='kept'"}
+expect-log Cra cdp Runtime.evaluate .*"value":"kept"
+cra://debug?peekExpand=plain
+expect-log peek expand plain: selected=\S+peek=light
+cra://debug?toolbarColor=expanded-light
+expect-log toolbar colour expanded-light: bar=F6F8FA$
+cra://debug?cdp=Runtime.evaluate&params={"expression":"window.toolbarHandoff"}
+expect-log Cra cdp Runtime.evaluate .*"value":"kept"
+wait 1
+cra://debug?toolbarColor=settled-light
+expect-log toolbar colour settled-light: bar=F6F8FA$
+# The converse: a dark Peek from a light tab keeps its own tint, not the source tab's.
+cra://debug?cdp=Runtime.evaluate&params={"expression":"String(!!window.open('${ORIGIN}/toolbar-dark.html?peek=dark'))","userGesture":true}
+expect-log peek: from
+until-log cra://debug?peekHover=dark peek hover dark: bar=0D1117\b
+cra://debug?peekExpand=plain
+expect-log peek expand plain: selected=\S+peek=dark
+cra://debug?toolbarColor=expanded-dark
+expect-log toolbar colour expanded-dark: bar=0D1117$
+wait 1
+cra://debug?toolbarColor=settled-dark
+expect-log toolbar colour settled-dark: bar=0D1117$
+# Opening a tab that has already loaded behind should not flash the dark canvas over its light page.
+cra://open?url=${ORIGIN}/dark-websites-light.html?source=1
+until-log cra://debug?toolbarColor=source-light toolbar colour source-light: bar=FFFFFF$
+cra://action/toggleSidebar
+wait 0.5
+cra://debug?cdp=Runtime.evaluate&params={"expression":"(a=>(a.href='${ORIGIN}/dark-websites-light.html?background=1',a.textContent='link',a.style.cssText='position:fixed;inset:100px;z-index:10',document.body.append(a),'placed'))(document.createElement('a'))"}
+expect-log Cra cdp Runtime.evaluate .*"value":"placed"
+cra://debug?clickAt=600,400&button=middle
+expect-log background=1 HTTP
+expect-log background tab toast 1: New Tab Created$
+wait 2
+cra://debug?clickToast=1
+expect-log background tab toast clicked: \S+background=1$
+cra://debug?toolbarColor=opened-background
+expect-log toolbar colour opened-background: bar=FFFFFF$
+wait 1
+cra://debug?toolbarColor=settled-background
+expect-log toolbar colour settled-background: bar=FFFFFF$
+reject-log fault:

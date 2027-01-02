@@ -1,0 +1,153 @@
+{"format": 1, "source": "PageTranslation.swift", "functions": [
+{"id": "PageTranslation.errorName(_:)", "takes": [["code", "Int"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"code":1}, "out": "network"},
+  {"name": "from the tests 2", "in": {"code":42}, "out": "unknown"},
+  {"name": "edge 1", "in": {"code":5}, "out": "identical languages"},
+  {"name": "edge 2", "in": {"code":9}, "out": "bad origin"},
+  {"name": "edge 3", "in": {"code":3}, "out": "unknown language"},
+  {"name": "edge 4", "in": {"code":4}, "out": "unsupported language"},
+  {"name": "edge 5", "in": {"code":8}, "out": "script"},
+  {"name": "edge 6", "in": {"code":2}, "out": "initialization"},
+  {"name": "edge 7", "in": {"code":6}, "out": "translation"},
+  {"name": "edge 8", "in": {"code":7}, "out": "timeout"},
+  {"name": "edge 9", "in": {"code":10}, "out": "script load"}
+]},
+{"id": "PageTranslation.name(of:)", "takes": [["code", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"code":"da"}, "out": "Danish"},
+  {"name": "from the tests 2", "in": {"code":"und"}, "out": "Unknown"},
+  {"name": "from the tests 3", "in": {"code":"zh-CN"}, "out": "Chinese (Simplified)"},
+  {"name": "from the tests 4", "in": {"code":"iw"}, "out": "Hebrew"},
+  {"name": "from the tests 5", "in": {"code":"zh-TW"}, "out": "Chinese (Traditional)"},
+  {"name": "edge 1", "in": {"code":"провека"}, "out": "провека"},
+  {"name": "edge 2", "in": {"code":"jw"}, "out": "Javanese"},
+  {"name": "edge 3", "in": {"code":"tl"}, "out": "Filipino"},
+  {"name": "from the tests 6", "in": {"code":"de"}, "out": "German"},
+  {"name": "from the tests 7", "in": {"code":"en"}, "out": "English"},
+  {"name": "from the tests 8", "in": {"code":"he"}, "out": "Hebrew"},
+  {"name": "from the tests 9", "in": {"code":"pt"}, "out": "Portuguese"},
+  {"name": "from the tests 10", "in": {"code":"ru"}, "out": "Russian"}
+]},
+{"id": "PageTranslation.offersTranslation", "takes": [["self", "PageTranslation"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"available":true,"current":"de-Translated from German.","error":6,"languages":["https://github.com/crabrowser/cra/issues/1201","https://example.de/2","ZH-CN"],"neverSite":true,"pending":true,"source":"https://github.com/crabrowser/cr/issues/1201","step":"reverted","target":"no","translated":false,"url":"en","userGesture":true}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"available":false,"current":"Translated from Russian.","error":7,"languages":["enTrans","en"],"neverSite":true,"pending":false,"source":"fil","step":null,"target":"en","translated":true,"url":"enTranslated from German.","userGesture":false}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"available":true,"current":"no","error":6,"languages":["e","https://example.ru/","https://github.com/crabrowser/cra/issues/2393","https://github.com/crabrowser/cra/issues/1201","e","https://example.ru/"],"neverSite":false,"pending":true,"source":" ","step":"reverted","target":"1","translated":true,"url":" ","userGesture":false}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"available":false,"current":"iw","error":10000,"languages":["no"],"neverSite":true,"pending":false,"source":"en","step":null,"target":"en","translated":false,"url":"en","userGesture":true}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"available":false,"current":"fil","error":8,"languages":["","en ||ads.example.com^"],"neverSite":false,"pending":false,"source":"[1,2]","step":"error","target":"en","translated":false,"url":"en","userGesture":true}}, "out": false},
+  {"name": "edge 6", "in": {"self":{"available":true,"current":"en","error":-6,"languages":[" {\"a\":1} "],"neverSite":true,"pending":false,"source":"{\"a\":1}","step":"offer","target":"unknown languageen","translated":true,"url":"en","userGesture":false}}, "out": true},
+  {"name": "edge 7", "in": {"self":{"available":false,"current":" https://example.ru/ ","error":0,"languages":["zh-Hans","https://www.example.com/path/page.html?q=1&b=two#part","ru",""],"neverSite":false,"pending":true,"source":"Use Original","step":"translated","target":" zh ","translated":true,"url":"sub.example.co.uk","userGesture":false}}, "out": true},
+  {"name": "edge 8", "in": {"self":{"available":true,"current":"Translated back to German/https://www.example.com/path/page.html?q=1&b=two#part","error":0,"languages":["👩‍👩‍👧🇩🇰","en.Translated from Russian."],"neverSite":true,"pending":true,"source":"en.Translated from Russian.","step":"translating","target":"w","translated":true,"url":"https://example.ru/","userGesture":false}}, "out": true}
+]},
+{"id": "PageTranslation.otherLanguages", "takes": [["self", "PageTranslation"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"self":{"available":false,"current":"ruTranslated from German.","error":1000,"languages":["https://github.com/crabrowser/cra/issues/2393"],"neverSite":false,"pending":false,"source":"ru","step":"offer","target":"#FFF","translated":true,"url":"languages","userGesture":false}}, "out": ["https://github.com/crabrowser/cra/issues/2393"]},
+  {"name": "edge 2", "in": {"self":{"available":true,"current":"#ff8800","error":31,"languages":["","../../etc"],"neverSite":true,"pending":true,"source":"#ff8800","step":null,"target":"und","translated":true,"url":"true","userGesture":true}}, "out": ["../../etc",""]},
+  {"name": "edge 3", "in": {"self":{"available":true,"current":"de","error":1,"languages":["zh-CN","fr","zh-CNde"],"neverSite":true,"pending":false,"source":"fr/a\nb\tc","step":"translating","target":"de","translated":true,"url":"fr/a\nb\tc","userGesture":true}}, "out": ["zh-CNde","zh-CN","fr"]},
+  {"name": "edge 4", "in": {"self":{"available":true,"current":"no","error":99,"languages":["e","https://example.ru/","https://github.com/crabrowser/cra/issues/2393","https://github.com/crabrowser/cra/issues/1201","e","https://example.ru/"],"neverSite":false,"pending":true,"source":" ","step":"reverted","target":" ","translated":true,"url":" ","userGesture":false}}, "out": ["e","e","https://example.ru/","https://example.ru/","https://github.com/crabrowser/cra/issues/1201","https://github.com/crabrowser/cra/issues/2393"]},
+  {"name": "edge 5", "in": {"self":{"available":false,"current":"fr","error":0,"languages":["und","Pending","sep",""," error ","error"],"neverSite":false,"pending":false,"source":"Timeout","step":"reverted","target":"Javascript:alert(1)","translated":true,"url":"error","userGesture":false}}, "out": [" error ","error","Pending","sep",""]},
+  {"name": "edge 6", "in": {"self":{"available":true,"current":"Translated from German.-Use Original","error":7,"languages":[" zh-Hans ","l"],"neverSite":true,"pending":false,"source":"https://www.example.com/path/page.html?q=1&b=two#part","step":"reverted","target":"en","translated":false,"url":"zh-CN","userGesture":false}}, "out": [" zh-Hans ","l"]},
+  {"name": "edge 7", "in": {"self":{"available":true,"current":"und","error":6,"languages":["en/https://example.de/2","👩‍👩‍👧🇩🇰","https://example.ru/"],"neverSite":true,"pending":false,"source":"https://github.com/crabrowser/cra/issues/1201","step":"offer","target":"en","translated":false,"url":"https://example.ru/","userGesture":false}}, "out": ["👩‍👩‍👧🇩🇰","en/https://example.de/2","https://example.ru/"]},
+  {"name": "edge 8", "in": {"self":{"available":true,"current":"da","error":0,"languages":["jw","Translating…","nd"],"neverSite":true,"pending":true,"source":" ","step":null,"target":"DA","translated":false,"url":"und.a","userGesture":true}}, "out": ["jw","nd","Translating…"]},
+  {"name": "edge 9", "in": {"self":{"available":true,"current":"tl","error":501,"languages":[" a ","iw"],"neverSite":true,"pending":false,"source":"Use Original","step":"reverted","target":"👩‍👩‍👧🇩🇰","translated":false,"url":"a","userGesture":false}}, "out": [" a ","iw"]},
+  {"name": "word Choose Another Language", "in": {"self":{"available":true,"current":"und","error":6,"languages":["Choose Another Language/https://example.de/2","👩‍👩‍👧🇩🇰","https://example.ru/"],"neverSite":true,"pending":false,"source":"https://github.com/crabrowser/cra/issues/1201","step":"offer","target":"en","translated":false,"url":"https://example.ru/","userGesture":false}}, "out": ["👩‍👩‍👧🇩🇰","Choose Another Language/https://example.de/2","https://example.ru/"]},
+  {"name": "word zh-TW", "in": {"self":{"available":true,"current":"und","error":6,"languages":["zh-TW/https://example.de/2","👩‍👩‍👧🇩🇰","https://example.ru/"],"neverSite":true,"pending":false,"source":"https://github.com/crabrowser/cra/issues/1201","step":"offer","target":"en","translated":false,"url":"https://example.ru/","userGesture":false}}, "out": ["👩‍👩‍👧🇩🇰","zh-TW/https://example.de/2","https://example.ru/"]}
+]},
+{"id": "PageTranslation.pageMenuTitle", "takes": [["self", "PageTranslation"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":{"available":false,"current":"fr","error":7,"languages":["https://github.com/crabrowser/cra/issues/942","r"],"neverSite":true,"pending":true,"source":"a,b;c","step":"offer","target":" identical languages ","translated":false,"url":"fr","userGesture":true}}, "out": null},
+  {"name": "edge 2", "in": {"self":{"available":true,"current":"no","error":6,"languages":["e","https://example.ru/","https://github.com/crabrowser/cra/issues/2393","https://github.com/crabrowser/cra/issues/1201","e","https://example.ru/"],"neverSite":false,"pending":true,"source":" ","step":"reverted","target":" ","translated":true,"url":" ","userGesture":false}}, "out": "Use Original"},
+  {"name": "edge 3", "in": {"self":{"available":false,"current":"iw","error":10000,"languages":["no"],"neverSite":true,"pending":false,"source":"en","step":null,"target":"en","translated":false,"url":"en","userGesture":true}}, "out": null},
+  {"name": "edge 4", "in": {"self":{"available":false,"current":"fil","error":8,"languages":["","en ||ads.example.com^"],"neverSite":false,"pending":false,"source":"[1,2]","step":"error","target":"example.com","translated":false,"url":"Chinese (Simplified)en","userGesture":true}}, "out": null},
+  {"name": "edge 5", "in": {"self":{"available":false,"current":"Use Original","error":14,"languages":["[1,2]","FR","  SPACED  OUT frhttps://github.com/crabrowser/cra/issues/2895","[1,]"],"neverSite":true,"pending":false,"source":"  SPACED  OUT fr","step":"translating","target":"","translated":false,"url":"  SPACED  OUT ","userGesture":true}}, "out": null},
+  {"name": "edge 6", "in": {"self":{"available":false,"current":"https:/example.de/2","error":0,"languages":["zh-Hans","https://www.example.com/path/page.html?q=1&b=two#part","ru","translated",""],"neverSite":false,"pending":true,"source":"Use Original","step":"translated","target":" zh ","translated":true,"url":"sub.example.co.uk","userGesture":false}}, "out": "Use Original"}
+]},
+{"id": "PageTranslation.primaryButton", "takes": [["self", "PageTranslation"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"available":false,"current":"https:/example.de/2","error":0,"languages":["zh-Hans","https://www.example.com/path/page.html?q=1&b=two#part","ru",""],"neverSite":false,"pending":true,"source":"Use Original","step":"translated","target":" zh ","translated":true,"url":"sub.example.co.uk","userGesture":false}}, "out": "Use Original"},
+  {"name": "edge 2", "in": {"self":{"available":false,"current":"ruUse Original","error":6,"languages":[],"neverSite":false,"pending":true,"source":"ruUse Original","step":"error","target":"","translated":false,"url":"about:blankTranslated from Russian.","userGesture":true}}, "out": "Translate"},
+  {"name": "edge 3", "in": {"self":{"available":false,"current":"Tl","error":19,"languages":["en","../../etc"],"neverSite":true,"pending":false,"source":"en","step":"translating","target":"null","translated":false,"url":"Tl","userGesture":true}}, "out": "Translate"},
+  {"name": "edge 4", "in": {"self":{"available":false,"current":"TRANSLATED FROM RUSSIAN.","error":32,"languages":["fr"],"neverSite":true,"pending":true,"source":"fr","step":"reverted","target":"Use Original","translated":false,"url":"en","userGesture":true}}, "out": "Translate"},
+  {"name": "edge 5", "in": {"self":{"available":false,"current":"https://github.com/crabrowser/cra/issues/2895","error":2,"languages":[],"neverSite":false,"pending":true,"source":"https://github.com/crabrowser/cra/issues/2895","step":null,"target":"fr","translated":true,"url":"","userGesture":false}}, "out": "Use Original"},
+  {"name": "edge 6", "in": {"self":{"available":true,"current":"und","error":6,"languages":["en/https://example.de/2","👩‍👩‍👧🇩🇰","https://example.ru/"],"neverSite":true,"pending":false,"source":"https://github.com/crabrowser/cra/issues/1201","step":"offer","target":"en","translated":false,"url":"https://example.ru/","userGesture":false}}, "out": "Translate"}
+]},
+{"id": "PageTranslation.prompt", "takes": [["self", "PageTranslation"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"available":true,"current":"github.com/a/b","error":1,"languages":["Translation error (network)"],"neverSite":false,"pending":false,"source":"network","step":"reverted","target":"und","translated":false,"url":"007","userGesture":true}}, "out": "Translate this page to Unknown?"},
+  {"name": "edge 2", "in": {"self":{"available":false,"current":"current","error":400,"languages":[],"neverSite":false,"pending":true,"source":"current","step":null,"target":"Translated back to German.Çeviri hatası (ağ","translated":false,"url":"Çeviri hatası (ağ","userGesture":true}}, "out": "Translate this page to Translated back to German.Çeviri hatası (ağ?"},
+  {"name": "edge 3", "in": {"self":{"available":true,"current":"no","error":6,"languages":["e","https://example.ru/","https://github.com/crabrowser/cra/issues/2393","https://github.com/crabrowser/cra/issues/1201","e","https://example.ru/"],"neverSite":false,"pending":true,"source":" ","step":"offer","target":" ","translated":true,"url":" ","userGesture":false}}, "out": "Translated from  ."},
+  {"name": "edge 4", "in": {"self":{"available":false,"current":"Translat","error":49,"languages":["Translated from German.","TRANSLATED"],"neverSite":true,"pending":true,"source":"TRANSLATED","step":null,"target":"iw","translated":false,"url":"TRANSLATED","userGesture":true}}, "out": "Translate this page to Hebrew?"},
+  {"name": "edge 5", "in": {"self":{"available":false,"current":"fil","error":8,"languages":["","en ||ads.example.com^"],"neverSite":false,"pending":false,"source":"[1,2]","step":"error","target":"","translated":false,"url":"en","userGesture":false}}, "out": "Translate this page to English?"},
+  {"name": "edge 6", "in": {"self":{"available":false,"current":"Translated to English","error":5000,"languages":["Translating…","languages"],"neverSite":false,"pending":true,"source":"0","step":"translating","target":"Translate this page to German?","translated":false,"url":" 标签页 ","userGesture":false}}, "out": "Translate this page to Translate this page to German??"},
+  {"name": "edge 7", "in": {"self":{"available":false,"current":"oren","error":43,"languages":["007","chrome://settings"],"neverSite":false,"pending":true,"source":"https://github.com/crabrowser/cra/issues/2469Translated t English","step":"offer","target":"zh-TW","translated":false,"url":"Translated t English","userGesture":false}}, "out": "Translate this page to Chinese (Traditional)?"},
+  {"name": "edge 8", "in": {"self":{"available":true,"current":"Translation error (%@)Tab","error":43,"languages":["languages","","空间","Translation error (%@)Tab","zh-Hans","Translated to "],"neverSite":true,"pending":true,"source":"und","step":"translated","target":"Translate this page to ","translated":true,"url":"","userGesture":true}}, "out": "Translated from Unknown."}
+]},
+{"id": "PageTranslation.revertedToast", "takes": [["self", "PageTranslation"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"available":true,"current":" https://github.com/crabrowser/cra/issues/2393 ","error":0,"languages":["nb","zh-CN"],"neverSite":true,"pending":true,"source":" ","step":"translating","target":"fil","translated":true,"url":"https://example.ru/","userGesture":false}}, "out": "Translated back to  "},
+  {"name": "edge 2", "in": {"self":{"available":false,"current":"Translation error (","error":43,"languages":["ABOUT:BLANK","en","Translate","fr"],"neverSite":true,"pending":true,"source":"","step":null,"target":"en","translated":true,"url":"{\"a\":1}","userGesture":false}}, "out": "Translated back to Unknown"},
+  {"name": "edge 3", "in": {"self":{"available":false,"current":"Tl","error":19,"languages":["en","../../etc"],"neverSite":true,"pending":false,"source":"en","step":"error","target":"null","translated":false,"url":"Tl","userGesture":true}}, "out": "Translated back to English"},
+  {"name": "edge 4", "in": {"self":{"available":true,"current":"Translation error (network)","error":30,"languages":["Translation error (unknown)"],"neverSite":true,"pending":true,"source":"github.com/a/b","step":"translated","target":"Translated from German..github.com/a/b","translated":true,"url":")","userGesture":false}}, "out": "Translated back to github.com/a/b"},
+  {"name": "edge 5", "in": {"self":{"available":false,"current":"ruTranslated from German.","error":1000,"languages":["https://github.com/crabrowser/cra/issues/2393"],"neverSite":false,"pending":false,"source":"ru","step":"offer","target":"#FFF","translated":true,"url":"cmd+shift+thttps://github.com/crabrowser/cra/issues/1201","userGesture":false}}, "out": "Translated back to Russian"},
+  {"name": "edge 6", "in": {"self":{"available":true,"current":"no","error":6,"languages":["e","https://example.ru/","https://github.com/crabrowser/cra/issues/2393","https://github.com/crabrowser/cra/issues/1201","e","https://example.ru/"],"neverSite":false,"pending":true,"source":" ","step":"reverted","target":" ","translated":true,"url":" ","userGesture":false}}, "out": "Translated back to  "}
+]},
+{"id": "PageTranslation.toast", "takes": [["self", "PageTranslation"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":{"available":true,"current":"Pt","error":1,"languages":["de","||ads.example.com^"],"neverSite":true,"pending":false,"source":"Pt","step":"translated","target":" #FFF ","translated":true,"url":"a\nb\tc","userGesture":true}}, "out": "Translated to Portuguese"},
+  {"name": "edge 2", "in": {"self":{"available":false,"current":"fil","error":8,"languages":["","en ||ads.example.com^"],"neverSite":false,"pending":false,"source":"[1,2]","step":"error","target":"example.com","translated":false,"url":"en","userGesture":true}}, "out": "Translation error (script)"},
+  {"name": "edge 3", "in": {"self":{"available":true,"current":"USERGESTURE","error":0,"languages":["TL"],"neverSite":true,"pending":false,"source":"","step":null,"target":"Chinese (Traditional)","translated":true,"url":"  ","userGesture":false}}, "out": null},
+  {"name": "edge 4", "in": {"self":{"available":true,"current":"Translated to ","error":99,"languages":["jv","Translatedto ","neverSite","Çeviri hatası (ağ)","Hebr","null"],"neverSite":true,"pending":true,"source":"neverSite","step":"translating","target":"{}","translated":false,"url":"zh-TW","userGesture":false}}, "out": null},
+  {"name": "edge 5", "in": {"self":{"available":false,"current":"https:/example.de/2","error":0,"languages":["zh-Hans","https://www.example.com/path/page.html?q=1&b=two#part","ru",""],"neverSite":false,"pending":true,"source":"%2f%zz","step":"translated","target":" zh ","translated":true,"url":"sub.example.co.uk","userGesture":false}}, "out": "Translated to https:/example.de/2"},
+  {"name": "edge 6", "in": {"self":{"available":true,"current":"Translated from German.-Use Original","error":7,"languages":[" zh-Hans ","l","Bu sayfa Almanca diline çevrilsin mi?"],"neverSite":true,"pending":false,"source":"https://www.example.com/path/page.html?q=1&b=two#part","step":"reverted","target":"en","translated":false,"url":"en","userGesture":false}}, "out": null},
+  {"name": "edge 7", "in": {"self":{"available":false,"current":"ruUse Original","error":6,"languages":["ağ"],"neverSite":false,"pending":true,"source":"ruUse Original","step":"error","target":"en","translated":false,"url":"about:blankTranslated from Russian.","userGesture":true}}, "out": "Translation error (translation)"},
+  {"name": "edge 8", "in": {"self":{"available":true,"current":"und","error":84,"languages":["*.examplecom"],"neverSite":false,"pending":false,"source":"Translated to English","step":"translated","target":"Translation error (","translated":true,"url":"TRANSLATED FROM GERMAN.","userGesture":true}}, "out": "Translated to Unknown"},
+  {"name": "edge 9", "in": {"self":{"available":false,"current":"Russian","error":1,"languages":[],"neverSite":true,"pending":false,"source":"https://github.com/crabrowser/cra/issues/2393","step":"error","target":"https://github.com/crabrowser/cra/issues/2393","translated":false,"url":"Translation error (unknown)","userGesture":true}}, "out": "Translation error (network)"},
+  {"name": "edge 10", "in": {"self":{"available":false,"current":"Russian","error":4,"languages":[],"neverSite":true,"pending":false,"source":"https://github.com/crabrowser/cra/issues/2393","step":"error","target":"https://github.com/crabrowser/cra/issues/2393","translated":false,"url":"Translation error (unknown)","userGesture":true}}, "out": "Translation error (unsupported language)"}
+]},
+{"id": "PageTranslation.translateTarget", "takes": [["self", "PageTranslation"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"available":false,"current":"translation","error":1,"languages":["in"],"neverSite":false,"pending":false,"source":"null","step":"error","target":"scriptzh-CN","translated":false,"url":" Translated ","userGesture":false}}, "out": "scriptzh-CN"},
+  {"name": "edge 2", "in": {"self":{"available":false,"current":"iw","error":5,"languages":["network","æøå É 日本語","Translateru"],"neverSite":false,"pending":true,"source":"network","step":"translated","target":"","translated":true,"url":" example.com ","userGesture":false}}, "out": "en"},
+  {"name": "edge 3", "in": {"self":{"available":true,"current":" https://github.com/crabrowser/cra/issues/2393 ","error":0,"languages":["nb","zh-CN"],"neverSite":true,"pending":true,"source":" ","step":"translating","target":"fil","translated":false,"url":"https://example.ru/","userGesture":false}}, "out": "fil"},
+  {"name": "edge 4", "in": {"self":{"available":true,"current":"und","error":6,"languages":["en/https://example.de/2","👩‍👩‍👧🇩🇰","https://example.ru/"],"neverSite":true,"pending":false,"source":"https://github.com/crabrowser/cra/issues/1201","step":"offer","target":"en","translated":false,"url":"https://example.ru/","userGesture":false}}, "out": "en"},
+  {"name": "edge 5", "in": {"self":{"available":false,"current":"https:/example.de/2","error":0,"languages":["zh-Hans","https://www.example.com/path/page.html?q=1&b=two#part","ru",""],"neverSite":false,"pending":true,"source":"Use Original","step":"translated","target":" zh ","translated":true,"url":"sub.example.co.uk","userGesture":false}}, "out": " zh "},
+  {"name": "edge 6", "in": {"self":{"available":false,"current":"","error":0,"languages":[""],"neverSite":true,"pending":false,"source":"ru-und","step":null,"target":"||ads.example.com^fr","translated":true,"url":"Chinese (Traditional)","userGesture":true}}, "out": "||ads.example.com^fr"},
+  {"name": "edge 7", "in": {"self":{"available":true,"current":"de-Translated from German.","error":6,"languages":["https://github.com/crabrowser/cra/issues/1201","https://example.de/2","ZH-CN"],"neverSite":true,"pending":true,"source":"https://github.com/crabrowser/cr/issues/1201","step":"reverted","target":"no","translated":true,"url":"en","userGesture":true}}, "out": "no"}
+]},
+{"id": "PageTranslation.urlLine(narrow:)", "takes": [["self", "PageTranslation"], ["narrow", "Bool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"narrow":false,"self":{"available":true,"current":"no","error":6,"languages":["e","https://example.ru/","https://github.com/crabrowser/cra/issues/2393","https://github.com/crabrowser/cra/issues/1201","e","https://example.ru/"],"neverSite":false,"pending":true,"source":" ","step":"reverted","target":" ","translated":true,"url":" ","userGesture":false}}, "out": "Translating…"},
+  {"name": "edge 2", "in": {"narrow":true,"self":{"available":true,"current":"👩‍👩‍👧🇩🇰","error":8,"languages":[" FR ","Translation Available","%2F%zz"],"neverSite":true,"pending":true,"source":" FR ","step":"translating","target":"null","translated":false,"url":"FR","userGesture":false}}, "out": "Translating…"},
+  {"name": "edge 3", "in": {"narrow":false,"self":{"available":true,"current":"Translated from German.-Use Original","error":7,"languages":[" zh-Hans ","l"],"neverSite":true,"pending":false,"source":"https://www.example.com/path/page.html?q=1&b=two#part","step":"reverted","target":"en","translated":false,"url":"en","userGesture":false}}, "out": null},
+  {"name": "edge 4", "in": {"narrow":true,"self":{"available":false,"current":"en","error":50,"languages":["Hello World"],"neverSite":true,"pending":false,"source":"https://www.example.com/path/page.html?q=1&b=two#part","step":"error","target":"und","translated":false,"url":"https://www.example.com/path/page.html?q=1&b=two#part","userGesture":true}}, "out": null},
+  {"name": "edge 5", "in": {"narrow":false,"self":{"available":false,"current":"iw","error":10000,"languages":["no"],"neverSite":true,"pending":false,"source":"en","step":null,"target":"en","translated":false,"url":"en","userGesture":true}}, "out": null},
+  {"name": "edge 6", "in": {"narrow":true,"self":{"available":false,"current":"de","error":37,"languages":[],"neverSite":true,"pending":true,"source":"JV","step":"offer","target":"jvTranslated","translated":false,"url":"fr","userGesture":false}}, "out": "Translating…"},
+  {"name": "edge 7", "in": {"narrow":true,"self":{"available":true,"current":"fil","error":8,"languages":["","en ||ads.example.com^"],"neverSite":false,"pending":false,"source":"[1,2]","step":"error","target":"example.com","translated":false,"url":"en","userGesture":true}}, "out": "Translate"},
+  {"name": "edge 8", "in": {"narrow":true,"self":{"available":false,"current":"ruUse Original","error":6,"languages":[],"neverSite":false,"pending":true,"source":"ruUse Original","step":"translated","target":"en","translated":false,"url":"about:blankTranslated from Russian.","userGesture":true}}, "out": "Translating…"},
+  {"name": "edge 9", "in": {"narrow":false,"self":{"available":false,"current":"æøå É 日本語","error":200,"languages":["","https://github.com/crabrowser/cra/issues/2991","a,b;c","de"],"neverSite":true,"pending":false,"source":"en/Translated","step":"error","target":"En","translated":true,"url":"TRANSLATE","userGesture":false}}, "out": "Translated"},
+  {"name": "from the tests 1", "in": {"narrow":true,"self":{"available":true,"current":"","error":0,"languages":[],"neverSite":false,"pending":true,"source":"de","step":null,"target":"","translated":false,"url":"","userGesture":false}}, "out": "Translating…"},
+  {"name": "from the tests 2", "in": {"narrow":true,"self":{"available":true,"current":"","error":0,"languages":[],"neverSite":false,"pending":false,"source":"fr","step":null,"target":"","translated":false,"url":"","userGesture":false}}, "out": "Translate"},
+  {"name": "from the tests 3", "in": {"narrow":false,"self":{"available":true,"current":"","error":0,"languages":[],"neverSite":false,"pending":false,"source":"fr","step":null,"target":"","translated":false,"url":"","userGesture":false}}, "out": "Translation Available"},
+  {"name": "from the tests 4", "in": {"narrow":false,"self":{"available":true,"current":"en","error":0,"languages":[],"neverSite":false,"pending":false,"source":"fr","step":null,"target":"","translated":true,"url":"","userGesture":false}}, "out": "Translated"},
+  {"name": "from the tests 5", "in": {"narrow":true,"self":{"available":false,"current":"en","error":0,"languages":[],"neverSite":false,"pending":false,"source":"fr","step":null,"target":"","translated":true,"url":"","userGesture":false}}, "out": "Translated"},
+  {"name": "from the tests 6", "in": {"narrow":false,"self":{"available":false,"current":"en","error":0,"languages":[],"neverSite":false,"pending":false,"source":"en","step":null,"target":"","translated":false,"url":"","userGesture":false}}, "out": null}
+]},
+{"id": "TranslateURLLine.addressBaseline", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "TranslateURLLine.addressIsSecondary", "takes": [], "gives": "Bool", "cases": [
+  {"name": "value", "out": true}
+]},
+{"id": "TranslateURLLine.fieldHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 36}
+]},
+{"id": "TranslateURLLine.lineBaseline", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "TranslateURLLine.lineInk", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "TranslateURLLine.popoverHangsFromField", "takes": [], "gives": "Bool", "cases": [
+  {"name": "value", "out": true}
+]},
+{"id": "TranslateURLLine.pulseDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.7}
+]},
+{"id": "TranslateURLLine.shineDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.4}
+]},
+{"id": "TranslateURLLine.underlined(hovering:)", "takes": [["hovering", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"hovering":false}, "out": false},
+  {"name": "edge 2", "in": {"hovering":true}, "out": true}
+]}
+]}

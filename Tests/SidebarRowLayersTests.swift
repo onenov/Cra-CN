@@ -57,8 +57,9 @@ enum SidebarListMetrics {
 }
 
 enum PageFirstClickPatch {
+    static var fakeBroughtForward = false
     static func bringsCraForward(_ event: NSEvent?) -> Bool { false }
-    static func broughtCraForward(_ event: NSEvent?) -> Bool { false }
+    static func broughtCraForward(_ event: NSEvent?) -> Bool { fakeBroughtForward }
 }
 
 enum TestGesture {
@@ -147,6 +148,28 @@ private final class FlippedView: NSView {
 private final class BoxableRowView: SidebarRowView {
     var level: Int?
     override func boxLevel() -> Int? { level }
+}
+
+@MainActor
+private final class ClickRecordingRowView: SidebarRowView {
+    override var pressRow: SidebarRowPress.Row { .tab }
+    var dragID: UUID?
+    var editing = false
+    var pressCounts: [Int] = []
+    var clickCounts: [Int] = []
+    var selectOnPress = true
+
+    override var isEditingTitle: Bool { editing }
+    override func dragItemID(at point: NSPoint) -> UUID? { dragID }
+
+    override func pressDown(_ event: NSEvent, at point: NSPoint, clickCount: Int) -> Bool {
+        pressCounts.append(clickCount)
+        return selectOnPress && clickCount == 1
+    }
+
+    override func click(_ event: NSEvent, at point: NSPoint, clickCount: Int) {
+        clickCounts.append(clickCount)
+    }
 }
 
 // MARK: - Helpers
@@ -567,11 +590,128 @@ private func testRecordingDotIsArcsRedOverWhite() {
     ReduceMotion.force(nil)
 }
 
+@MainActor
+private func makeMouseEvent(type: NSEvent.EventType, in row: NSView, point: NSPoint,
+                            timestamp: TimeInterval, clickCount: Int,
+                            modifiers: NSEvent.ModifierFlags = []) -> NSEvent {
+    let inWindow = row.convert(point, to: nil)
+    return NSEvent.mouseEvent(with: type, location: inWindow, modifierFlags: modifiers,
+                              timestamp: timestamp, windowNumber: row.window?.windowNumber ?? 0,
+                              context: nil, eventNumber: 0, clickCount: clickCount, pressure: type == .leftMouseUp ? 0 : 1)!
+}
+
+@MainActor
+private func makeClickHost() -> (window: NSWindow, row: ClickRecordingRowView, list: SpaceListView) {
+    let window = NSWindow(contentRect: NSRect(x: -2000, y: -2000, width: 300, height: 400),
+                          styleMask: [.titled], backing: .buffered, defer: false)
+    let list = SpaceListView()
+    let row = ClickRecordingRowView(key: .item(UUID()), list: list, colors: SidebarColors(lightPalette(), glow: .off))
+    row.frame = NSRect(x: 10, y: 100, width: 220, height: 41)
+    window.contentView?.addSubview(row)
+    window.contentView?.layoutSubtreeIfNeeded()
+    return (window, row, list)
+}
+
+@MainActor
+private func sendClick(to row: NSView, timestamp: TimeInterval, clickCount: Int,
+                       modifiers: NSEvent.ModifierFlags = []) {
+    let p = NSPoint(x: 40, y: 20)
+    row.mouseDown(with: makeMouseEvent(type: .leftMouseDown, in: row, point: p, timestamp: timestamp, clickCount: clickCount, modifiers: modifiers))
+    row.mouseUp(with: makeMouseEvent(type: .leftMouseUp, in: row, point: p, timestamp: timestamp + 0.01, clickCount: clickCount, modifiers: modifiers))
+}
+
+// promise: #3139
+@MainActor
+private func testOrphanedDoubleClicksDowngradeToSingleClick() {
+    // 1. Fresh row with no prior click: orphaned clickCount == 2 is delivered as 1 and selects on press.
+    let fresh = makeClickHost()
+    sendClick(to: fresh.row, timestamp: 100.0, clickCount: 2)
+    expect(fresh.row.pressCounts == [1] && fresh.row.clickCounts.isEmpty,
+           "orphaned clickCount 2 on a fresh row should act as single click, got press=\(fresh.row.pressCounts) click=\(fresh.row.clickCounts)")
+
+    // 2. PageFirstClick swallows Click 1: Click 2 within interval is delivered as 1; Click 3 completes a real double-click.
+    let activated = makeClickHost()
+    PageFirstClickPatch.fakeBroughtForward = true
+    sendClick(to: activated.row, timestamp: 200.0, clickCount: 1)
+    PageFirstClickPatch.fakeBroughtForward = false
+    defer { PageFirstClickPatch.fakeBroughtForward = false }
+    expect(activated.row.pressCounts.isEmpty && activated.row.clickCounts.isEmpty,
+           "swallowed activation click should not reach pressDown/click")
+    sendClick(to: activated.row, timestamp: 200.15, clickCount: 2)
+    expect(activated.row.pressCounts == [1] && activated.row.clickCounts.isEmpty,
+           "click 2 after swallowed activation click should act as single click, got press=\(activated.row.pressCounts) click=\(activated.row.clickCounts)")
+    sendClick(to: activated.row, timestamp: 200.30, clickCount: 3)
+    expect(activated.row.pressCounts == [1, 2] && activated.row.clickCounts == [2],
+           "immediate next click after downgraded click 2 should deliver double-click, got press=\(activated.row.pressCounts) click=\(activated.row.clickCounts)")
+
+    // 3. Genuine Click 1 + Click 2 within doubleClickInterval delivers clickCount 2 on release, and consumes prior click.
+    let genuine = makeClickHost()
+    sendClick(to: genuine.row, timestamp: 300.0, clickCount: 1)
+    sendClick(to: genuine.row, timestamp: 300.15, clickCount: 2)
+    expect(genuine.row.pressCounts == [1, 2] && genuine.row.clickCounts == [2],
+           "genuine double-click should pass clickCount 2, got press=\(genuine.row.pressCounts) click=\(genuine.row.clickCounts)")
+    sendClick(to: genuine.row, timestamp: 300.30, clickCount: 3)
+    expect(genuine.row.pressCounts == [1, 2, 1] && genuine.row.clickCounts == [2],
+           "click after consumed double-click should start a fresh single click, got press=\(genuine.row.pressCounts) click=\(genuine.row.clickCounts)")
+
+    // 4. Click 1 + drag clears prior accepted click so Click 2 downgrades to 1.
+    let dragged = makeClickHost()
+    dragged.row.dragID = UUID()
+    let start = NSPoint(x: 40, y: 20)
+    dragged.row.mouseDown(with: makeMouseEvent(type: .leftMouseDown, in: dragged.row, point: start, timestamp: 400.0, clickCount: 1))
+    dragged.row.mouseDragged(with: makeMouseEvent(type: .leftMouseDragged, in: dragged.row, point: NSPoint(x: 60, y: 20), timestamp: 400.05, clickCount: 1))
+    dragged.row.mouseUp(with: makeMouseEvent(type: .leftMouseUp, in: dragged.row, point: NSPoint(x: 60, y: 20), timestamp: 400.06, clickCount: 1))
+    sendClick(to: dragged.row, timestamp: 400.20, clickCount: 2)
+    expect(dragged.row.pressCounts == [1, 1] && dragged.row.clickCounts.isEmpty,
+           "drag after click 1 must clear acceptedClickAt, got press=\(dragged.row.pressCounts) click=\(dragged.row.clickCounts)")
+
+    // 5. Click 1 + expired doubleClickInterval downgrades Click 2 to 1.
+    let expired = makeClickHost()
+    sendClick(to: expired.row, timestamp: 500.0, clickCount: 1)
+    sendClick(to: expired.row, timestamp: 500.0 + NSEvent.doubleClickInterval + 0.1, clickCount: 2)
+    expect(expired.row.pressCounts == [1, 1] && expired.row.clickCounts.isEmpty,
+           "expired interval must downgrade clickCount 2 to 1, got press=\(expired.row.pressCounts) click=\(expired.row.clickCounts)")
+
+    // 6. Modified Click 1 (e.g. ⌘-click) does not arm acceptedClickAt; subsequent plain Click 2 delivers 1.
+    let modifiedFirst = makeClickHost()
+    sendClick(to: modifiedFirst.row, timestamp: 600.0, clickCount: 1, modifiers: .command)
+    sendClick(to: modifiedFirst.row, timestamp: 600.15, clickCount: 2)
+    expect(modifiedFirst.row.pressCounts == [1, 1] && modifiedFirst.row.clickCounts.isEmpty,
+           "command-click must not arm double-click rename, got press=\(modifiedFirst.row.pressCounts) click=\(modifiedFirst.row.clickCounts)")
+
+    // Plain Click 1 followed by modified Click 2 clears acceptedClickAt and downgrades to 1.
+    let modifiedSecond = makeClickHost()
+    sendClick(to: modifiedSecond.row, timestamp: 650.0, clickCount: 1)
+    sendClick(to: modifiedSecond.row, timestamp: 650.15, clickCount: 2, modifiers: .option)
+    sendClick(to: modifiedSecond.row, timestamp: 650.30, clickCount: 3)
+    expect(modifiedSecond.row.pressCounts == [1, 1, 1] && modifiedSecond.row.clickCounts.isEmpty,
+           "modified click 2 must downgrade and clear acceptedClickAt, got press=\(modifiedSecond.row.pressCounts) click=\(modifiedSecond.row.clickCounts)")
+
+    // 7. Click while editing inline title does not arm acceptedClickAt; next click after dismissal delivers 1.
+    let dismissing = makeClickHost()
+    dismissing.row.editing = true
+    sendClick(to: dismissing.row, timestamp: 700.0, clickCount: 1)
+    dismissing.row.editing = false
+    sendClick(to: dismissing.row, timestamp: 700.15, clickCount: 2)
+    expect(dismissing.row.pressCounts == [1, 1] && dismissing.row.clickCounts.isEmpty,
+           "rename-dismissal click must not arm next click into rename, got press=\(dismissing.row.pressCounts) click=\(dismissing.row.clickCounts)")
+
+    // 8. A first click held for a moment: the pair is counted from its release, so it still is a double-click.
+    let held = makeClickHost()
+    let at = NSPoint(x: 40, y: 20)
+    held.row.mouseDown(with: makeMouseEvent(type: .leftMouseDown, in: held.row, point: at, timestamp: 800.0, clickCount: 1))
+    held.row.mouseUp(with: makeMouseEvent(type: .leftMouseUp, in: held.row, point: at, timestamp: 800.3, clickCount: 1))
+    sendClick(to: held.row, timestamp: 800.3 + NSEvent.doubleClickInterval - 0.1, clickCount: 2)
+    expect(held.row.pressCounts == [1, 2] && held.row.clickCounts == [2],
+           "a held first click must still start a double-click, got press=\(held.row.pressCounts) click=\(held.row.clickCounts)")
+}
+
 @main
 struct SidebarRowLayersTests {
     @MainActor
     static func main() {
         _ = NSApplication.shared
+        testOrphanedDoubleClicksDowngradeToSingleClick()
         testRecordingDotIsArcsRedOverWhite()
         testSplitPreviewUsesRowFill()
         testRestingDragLightsAndBlinksTheRow()

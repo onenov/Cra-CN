@@ -41,7 +41,7 @@ expect-log app click: h1 in http://127\.0\.0\.1:[0-9]+/webapp/index\.html
 # A link in the app to a page outside it opens in a Little Window, as a link from any other app; closed, Cra is out of
 # the Dock again.
 cra://debug?clickInApp=%23away
-expect-log app link: http://127\.0\.0\.1:[0-9]+/features\.html .* → Cra
+expect-log app link: 127\.0\.0\.1 .* → Cra
 wait 2
 cra://debug?appsAlone=linked
 expect-log apps alone linked: launchers=1 staying=1 away=1 heldBack=0 dock=regular browser shown=0 of 1 little=1

@@ -1,0 +1,36 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+CAShapeLayer opacity 1400 ms keyframes 4 linear and back for ever
+CAShapeLayer opacity 1630 ms keyframes 4 linear and back for ever
+CAShapeLayer opacity 1860 ms keyframes 4 linear and back for ever
+CAShapeLayer opacity 2090 ms keyframes 4 linear and back for ever
+CAShapeLayer opacity 2320 ms keyframes 4 linear and back for ever
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+DownloadProgressBadgeView strokeEnd 200 ms curve 0.25,0.10,0.25,1.00
+DownloadRenameCard group 120 ms: opacity 120 ms linear
+DownloadRenameCard group 120 ms: transform.scale 120 ms linear
+DownloadRenameCard opacity 0.00→1.00 100 ms linear
+DownloadRenameCard strokeEnd 150 ms curve 0.42,0.00,0.58,1.00
+DownloadRenameCard transform.scale 1030 ms spring mass=1.00 stiffness=162 damping=14.4
+FlippedView group 810 ms: opacity 810 ms keyframes 67 linear
+FlippedView group 810 ms: position 810 ms keyframes 67 linear
+FlippedView group 810 ms: transform 810 ms keyframes 67 linear
+LibraryGlyphView transform.translation.y 400 ms keyframes 5 linear
+NSView contents 250 ms curve 0.25,0.10,0.25,1.00
+NSView opacity 0.00→1.00 150 ms linear
+NSView opacity 200 ms curve 0.25,0.10,0.25,1.00
+NSView position.y 400 ms keyframes 25 linear
+NSView transform.translation.y 400 ms keyframes 5 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+SidebarLabel transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill opacity 0.40→1.00 80 ms curve 0.00,0.00,1.00,1.00
+SidebarURLPill opacity 1.00→0.00 60 ms curve 0.42,0.00,1.00,1.00
+SidebarURLPill transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill transform.translation.x 60 ms curve 0.00,0.00,0.58,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00

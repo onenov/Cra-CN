@@ -300,7 +300,11 @@ struct ProfilesPane: View {
         _ = spellCheckChanges
         let on = Binding<Bool>(
             get: { SpellCheckSetting.isOn(profilePath: path) },
-            set: { SpellCheckSetting.set($0, profilePath: path); spellCheckChanges += 1 })
+            set: {
+                SpellCheckSetting.set($0, profilePath: path)
+                SpellCheckSetting.applyToContainers(store: store)
+                spellCheckChanges += 1
+            })
         return SettingsCardRow {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L10n.tr("Check spelling while typing")).font(.system(size: 13))

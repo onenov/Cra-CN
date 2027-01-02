@@ -1,0 +1,15 @@
+#3120  Packages/CraCore/Tests/CraCoreTests/MobilePageMemoryTests.swift::aFewPagesAllStay  6930957ed35e
+#3120  Packages/CraCore/Tests/CraCoreTests/MobilePageMemoryTests.swift::aPageComeBackToSaysItAgain  b14b19079bc8
+#3120  Packages/CraCore/Tests/CraCoreTests/MobilePageMemoryTests.swift::aPageGivenAFileSaysSo  6ee586213bb1
+#3120  Packages/CraCore/Tests/CraCoreTests/MobilePageMemoryTests.swift::aPageSaysOnceThatThePersonTyped  84ba47726ab9
+#3120  Packages/CraCore/Tests/CraCoreTests/MobilePageMemoryTests.swift::aPageSaysWhenAVideoGoesIntoPictureInPictureAndComesBack  5131ee282d03
+#3120  Packages/CraCore/Tests/CraCoreTests/MobilePageMemoryTests.swift::aPageThatWouldLoseSomethingStays  3b9d51a6dab4
+#3120  Packages/CraCore/Tests/CraCoreTests/MobilePageMemoryTests.swift::theAppKnowsWhatThePageSays  ef0cb17c896e
+#3120  Packages/CraCore/Tests/CraCoreTests/MobilePageMemoryTests.swift::thePageOnScreenStaysHoweverLongAgoItWasOpened  c7319b3c770a
+#3120  Packages/CraCore/Tests/CraCoreTests/MobilePageMemoryTests.swift::thePagesLeftLongestGoFirstAndTheLastThreeStay  fe25abf5e989
+#3120  Packages/CraCore/Tests/CraCoreTests/MobilePageMemoryTests.swift::withNoPageOnScreenTheLastThreeStay  967351619e49
+#3120  iOS/CraUITests/PageMemoryTests.swift::testADownloadGoesOnWhenItsPageIsLetGo  37b5861e5819
+#3120  iOS/CraUITests/PageMemoryTests.swift::testLowMemoryKeepsAPageGivenAPhoto  f50ca187db00
+#3120  iOS/CraUITests/PageMemoryTests.swift::testLowMemoryKeepsAPageThatPlaysAndOneThatAnswersAForm  018df153aa4c
+#3120  iOS/CraUITests/PageMemoryTests.swift::testLowMemoryKeepsAPageWithTextTypedInIt  cccbfb63f57a
+#3120  iOS/CraUITests/PageMemoryTests.swift::testLowMemoryLetsGoOfThePageLeftLongestAndItComesBackWhereItWas  4ee7c9023868

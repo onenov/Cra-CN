@@ -1,0 +1,20 @@
+{"format": 1, "source": "TooltipGate.swift", "functions": [
+{"id": "TooltipGate.mayShow(pointerOnControl:ownWindowFrontmost:activeWhenWaitBegan:activeNow:)", "takes": [["pointerOnControl", "Bool"], ["ownWindowFrontmost", "Bool"], ["activeWhenWaitBegan", "Bool"], ["activeNow", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"activeNow":false,"activeWhenWaitBegan":false,"ownWindowFrontmost":false,"pointerOnControl":false}, "out": false},
+  {"name": "edge 2", "in": {"activeNow":false,"activeWhenWaitBegan":false,"ownWindowFrontmost":true,"pointerOnControl":true}, "out": true},
+  {"name": "edge 3", "in": {"activeNow":true,"activeWhenWaitBegan":false,"ownWindowFrontmost":false,"pointerOnControl":false}, "out": false},
+  {"name": "edge 4", "in": {"activeNow":false,"activeWhenWaitBegan":true,"ownWindowFrontmost":false,"pointerOnControl":false}, "out": false},
+  {"name": "edge 5", "in": {"activeNow":true,"activeWhenWaitBegan":true,"ownWindowFrontmost":false,"pointerOnControl":false}, "out": false},
+  {"name": "edge 6", "in": {"activeNow":false,"activeWhenWaitBegan":false,"ownWindowFrontmost":true,"pointerOnControl":false}, "out": false},
+  {"name": "edge 7", "in": {"activeNow":true,"activeWhenWaitBegan":false,"ownWindowFrontmost":true,"pointerOnControl":false}, "out": false},
+  {"name": "edge 8", "in": {"activeNow":false,"activeWhenWaitBegan":true,"ownWindowFrontmost":true,"pointerOnControl":false}, "out": false},
+  {"name": "edge 9", "in": {"activeNow":true,"activeWhenWaitBegan":true,"ownWindowFrontmost":true,"pointerOnControl":false}, "out": false},
+  {"name": "edge 10", "in": {"activeNow":false,"activeWhenWaitBegan":false,"ownWindowFrontmost":false,"pointerOnControl":true}, "out": false},
+  {"name": "edge 11", "in": {"activeNow":true,"activeWhenWaitBegan":false,"ownWindowFrontmost":false,"pointerOnControl":true}, "out": false},
+  {"name": "edge 12", "in": {"activeNow":false,"activeWhenWaitBegan":true,"ownWindowFrontmost":false,"pointerOnControl":true}, "out": false},
+  {"name": "edge 13", "in": {"activeNow":true,"activeWhenWaitBegan":true,"ownWindowFrontmost":false,"pointerOnControl":true}, "out": false},
+  {"name": "edge 14", "in": {"activeNow":true,"activeWhenWaitBegan":false,"ownWindowFrontmost":true,"pointerOnControl":true}, "out": true},
+  {"name": "edge 15", "in": {"activeNow":false,"activeWhenWaitBegan":true,"ownWindowFrontmost":true,"pointerOnControl":true}, "out": false},
+  {"name": "edge 16", "in": {"activeNow":true,"activeWhenWaitBegan":true,"ownWindowFrontmost":true,"pointerOnControl":true}, "out": true}
+]}
+]}

@@ -258,7 +258,7 @@ final class SpaceCreationView: NSView, NSTextFieldDelegate, NSPopoverDelegate {
         popover.contentSize = host.preferredContentSize
         popover.delegate = self
         iconPopover = popover
-        popover.show(relativeTo: iconButton.bounds, of: iconButton, preferredEdge: .minY)
+        popover.showClearOfCorners(relativeTo: iconButton.bounds, of: iconButton, preferredEdge: .minY)
     }
 
     func closeIconPicker() { iconPopover?.performClose(nil) }
@@ -447,7 +447,7 @@ final class SpaceCreationView: NSView, NSTextFieldDelegate, NSPopoverDelegate {
             face = "image"
             // In black like the symbol, when the space will draw it in the theme's ink.
             let raw = normalize ? SpaceIconImage.image(d, points: side, template: false, normalized: true) : NSImage(data: d)
-            image = raw.map { SpaceIconImage.isOneColour(d) ? SpaceIconImage.inked($0, .black) : $0 }
+            image = raw.map { SpaceIconImage.isInInk(d, open: true) ? SpaceIconImage.inked($0, .black) : $0 }
         case .none:
             face = "empty"
             image = nil
@@ -556,10 +556,10 @@ final class SpaceCreationIconButton: NSView {
         case .image(let d):
             // A template, tinted as the symbols are, when the space will draw it in the theme's ink.
             symbol.image = normalizeSize
-                ? SpaceIconImage.image(d, points: SpaceIconSize.headerTarget, template: SpaceIconImage.isOneColour(d), normalized: true)
+                ? SpaceIconImage.image(d, points: SpaceIconSize.headerTarget, template: SpaceIconImage.isInInk(d, open: true), normalized: true)
                 : {
                     let raw = NSImage(data: d)
-                    raw?.isTemplate = SpaceIconImage.isOneColour(d)
+                    raw?.isTemplate = SpaceIconImage.isInInk(d, open: true)
                     return raw
                 }()
             symbol.isHidden = false

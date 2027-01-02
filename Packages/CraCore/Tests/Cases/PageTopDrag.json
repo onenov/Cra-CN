@@ -1,0 +1,59 @@
+{"format": 1, "source": "PageTopDrag.swift", "functions": [
+{"id": "PageTopDrag.activationSlack", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "PageTopDrag.band(barHeight:)", "takes": [["barHeight", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"barHeight":12}, "out": 48},
+  {"name": "edge 2", "in": {"barHeight":256}, "out": 0},
+  {"name": "edge 3", "in": {"barHeight":30.5}, "out": 29.5},
+  {"name": "edge 4", "in": {"barHeight":30}, "out": 30},
+  {"name": "edge 5", "in": {"barHeight":0}, "out": 60},
+  {"name": "edge 6", "in": {"barHeight":10}, "out": 50}
+]},
+{"id": "PageTopDrag.cursorIsCurrent(appActive:becameActiveAt:pressedAt:)", "takes": [["appActive", "Bool"], ["becameActiveAt", "Double"], ["pressedAt", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"appActive":false,"becameActiveAt":24.01,"pressedAt":3.99}, "out": false},
+  {"name": "edge 2", "in": {"appActive":false,"becameActiveAt":7925.48,"pressedAt":255}, "out": false},
+  {"name": "edge 3", "in": {"appActive":true,"becameActiveAt":13,"pressedAt":65}, "out": true},
+  {"name": "from the tests 1", "in": {"appActive":false,"becameActiveAt":0,"pressedAt":10}, "out": false},
+  {"name": "from the tests 2", "in": {"appActive":true,"becameActiveAt":9.8,"pressedAt":10}, "out": true},
+  {"name": "from the tests 3", "in": {"appActive":true,"becameActiveAt":9.95,"pressedAt":10}, "out": false}
+]},
+{"id": "PageTopDrag.holds(enabled:barHeight:depthIntoPage:clickCount:modifiers:distanceFromRight:)", "takes": [["enabled", "Bool"], ["barHeight", "Double"], ["depthIntoPage", "Double"], ["clickCount", "Int"], ["modifiers", "Bool"], ["distanceFromRight", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"barHeight":2,"clickCount":5,"depthIntoPage":10.8,"distanceFromRight":11.337,"enabled":true,"modifiers":true}, "out": false},
+  {"name": "edge 2", "in": {"barHeight":59.01,"clickCount":1,"depthIntoPage":29.95,"distanceFromRight":18.9,"enabled":true,"modifiers":false}, "out": false},
+  {"name": "edge 3", "in": {"barHeight":1.1,"clickCount":5,"depthIntoPage":15,"distanceFromRight":27,"enabled":true,"modifiers":false}, "out": false},
+  {"name": "edge 4", "in": {"barHeight":61,"clickCount":13,"depthIntoPage":27,"distanceFromRight":400,"enabled":false,"modifiers":true}, "out": false},
+  {"name": "edge 5", "in": {"barHeight":0.25,"clickCount":1,"depthIntoPage":29.95,"distanceFromRight":20,"enabled":true,"modifiers":false}, "out": true},
+  {"name": "from the tests 1", "in": {"barHeight":0,"clickCount":1,"depthIntoPage":20,"distanceFromRight":0,"enabled":true,"modifiers":false}, "out": false},
+  {"name": "from the tests 2", "in": {"barHeight":0,"clickCount":1,"depthIntoPage":20,"distanceFromRight":30,"enabled":true,"modifiers":false}, "out": true},
+  {"name": "from the tests 3", "in": {"barHeight":0,"clickCount":1,"depthIntoPage":20,"distanceFromRight":13.9,"enabled":true,"modifiers":false}, "out": false},
+  {"name": "from the tests 4", "in": {"barHeight":0,"clickCount":1,"depthIntoPage":5,"distanceFromRight":"Infinity","enabled":true,"modifiers":true}, "out": false},
+  {"name": "from the tests 5", "in": {"barHeight":0,"clickCount":1,"depthIntoPage":0,"distanceFromRight":"Infinity","enabled":true,"modifiers":false}, "out": true},
+  {"name": "from the tests 6", "in": {"barHeight":0,"clickCount":1,"depthIntoPage":-1,"distanceFromRight":"Infinity","enabled":true,"modifiers":false}, "out": false},
+  {"name": "from the tests 7", "in": {"barHeight":0,"clickCount":1,"depthIntoPage":5,"distanceFromRight":"Infinity","enabled":false,"modifiers":false}, "out": false},
+  {"name": "from the tests 8", "in": {"barHeight":0,"clickCount":1,"depthIntoPage":60,"distanceFromRight":"Infinity","enabled":true,"modifiers":false}, "out": false}
+]},
+{"id": "PageTopDrag.reach", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 60}
+]},
+{"id": "PageTopDrag.trailingInset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "PageTopDrag.zoomReach", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "PageTopDrag.zooms(enabled:fillsWindow:barHeight:depthIntoPage:clickCount:modifiers:distanceFromRight:)", "takes": [["enabled", "Bool"], ["fillsWindow", "Bool"], ["barHeight", "Double"], ["depthIntoPage", "Double"], ["clickCount", "Int"], ["modifiers", "Bool"], ["distanceFromRight", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"barHeight":1001,"clickCount":59,"depthIntoPage":59,"distanceFromRight":1.01,"enabled":true,"fillsWindow":false,"modifiers":true}, "out": false},
+  {"name": "edge 2", "in": {"barHeight":-0.5,"clickCount":2,"depthIntoPage":-1.5,"distanceFromRight":64,"enabled":true,"fillsWindow":true,"modifiers":false}, "out": false},
+  {"name": "edge 3", "in": {"barHeight":-0.5,"clickCount":1,"depthIntoPage":-1.5,"distanceFromRight":27.129,"enabled":false,"fillsWindow":true,"modifiers":false}, "out": false},
+  {"name": "edge 4", "in": {"barHeight":7,"clickCount":0,"depthIntoPage":2,"distanceFromRight":0,"enabled":true,"fillsWindow":false,"modifiers":false}, "out": false},
+  {"name": "from the tests 1", "in": {"barHeight":0,"clickCount":2,"depthIntoPage":5,"distanceFromRight":10,"enabled":true,"fillsWindow":true,"modifiers":false}, "out": false},
+  {"name": "from the tests 2", "in": {"barHeight":0,"clickCount":2,"depthIntoPage":5,"distanceFromRight":"Infinity","enabled":true,"fillsWindow":true,"modifiers":true}, "out": false},
+  {"name": "from the tests 3", "in": {"barHeight":0,"clickCount":1,"depthIntoPage":5,"distanceFromRight":"Infinity","enabled":true,"fillsWindow":true,"modifiers":false}, "out": false},
+  {"name": "from the tests 4", "in": {"barHeight":0,"clickCount":2,"depthIntoPage":0,"distanceFromRight":"Infinity","enabled":true,"fillsWindow":true,"modifiers":false}, "out": true},
+  {"name": "from the tests 5", "in": {"barHeight":0,"clickCount":2,"depthIntoPage":-1,"distanceFromRight":"Infinity","enabled":true,"fillsWindow":true,"modifiers":false}, "out": false},
+  {"name": "from the tests 6", "in": {"barHeight":0,"clickCount":2,"depthIntoPage":10,"distanceFromRight":"Infinity","enabled":true,"fillsWindow":true,"modifiers":false}, "out": false},
+  {"name": "from the tests 7", "in": {"barHeight":0,"clickCount":2,"depthIntoPage":5,"distanceFromRight":"Infinity","enabled":false,"fillsWindow":true,"modifiers":false}, "out": false},
+  {"name": "from the tests 8", "in": {"barHeight":0,"clickCount":2,"depthIntoPage":5,"distanceFromRight":"Infinity","enabled":true,"fillsWindow":false,"modifiers":false}, "out": false}
+]}
+]}

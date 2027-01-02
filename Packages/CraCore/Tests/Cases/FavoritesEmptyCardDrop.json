@@ -1,0 +1,73 @@
+{"format": 1, "source": "FavoritesEmptyCardDrop.swift", "functions": [
+{"id": "FavoritesEmptyCardDrop.Look.dashedLine", "takes": [["self", "FavoritesEmptyCardDrop.Look"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"rest"}, "out": true},
+  {"name": "edge 2", "in": {"self":"drag"}, "out": true},
+  {"name": "edge 3", "in": {"self":"over"}, "out": false}
+]},
+{"id": "FavoritesEmptyCardDrop.Look.dimmed", "takes": [["self", "FavoritesEmptyCardDrop.Look"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"rest"}, "out": false},
+  {"name": "edge 2", "in": {"self":"drag"}, "out": false},
+  {"name": "edge 3", "in": {"self":"over"}, "out": true}
+]},
+{"id": "FavoritesEmptyCardDrop.Look.dragImage", "takes": [["self", "FavoritesEmptyCardDrop.Look"]], "gives": "FavoritesEmptyCardDrop.DragImage", "cases": [
+  {"name": "edge 1", "in": {"self":"rest"}, "out": "row"},
+  {"name": "edge 2", "in": {"self":"over"}, "out": "tile"},
+  {"name": "edge 3", "in": {"self":"drag"}, "out": "row"}
+]},
+{"id": "FavoritesEmptyCardDrop.Look.showsClose", "takes": [["self", "FavoritesEmptyCardDrop.Look"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"rest"}, "out": true},
+  {"name": "edge 2", "in": {"self":"drag"}, "out": false},
+  {"name": "edge 3", "in": {"self":"over"}, "out": false}
+]},
+{"id": "FavoritesEmptyCardDrop.Look.tintedEdge", "takes": [["self", "FavoritesEmptyCardDrop.Look"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"rest"}, "out": false},
+  {"name": "edge 2", "in": {"self":"drag"}, "out": true},
+  {"name": "edge 3", "in": {"self":"over"}, "out": true}
+]},
+{"id": "FavoritesEmptyCardDrop.borderPattern(width:height:radius:)", "takes": [["width", "Double"], ["height", "Double"], ["radius", "Double"]], "gives": "[Double]", "cases": [
+  {"name": "edge 1", "in": {"height":12.01,"radius":150,"width":8.55}, "out": [-119.02121215768415,-97.38099176537794]},
+  {"name": "edge 2", "in": {"height":10001,"radius":127.5,"width":2}, "out": [5.499195740104077,4.499341969176063]},
+  {"name": "edge 3", "in": {"height":20,"radius":20,"width":5}, "out": [4.307519189487724,3.524333882308138]},
+  {"name": "edge 4", "in": {"height":0.55,"radius":0,"width":-0.55}, "out": [0,0]},
+  {"name": "edge 5", "in": {"height":0.55,"radius":-0.55,"width":-0.55}, "out": [0.5193364445781752,0.4249116364730524]},
+  {"name": "edge 6", "in": {"height":449,"radius":448.99,"width":185.443}, "out": [5.478587081776186,4.482480339635061]}
+]},
+{"id": "FavoritesEmptyCardDrop.comesBack(for:accepted:)", "takes": [["row", "FavoritesEmptyCardDrop.DraggedRow"], ["accepted", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"accepted":false,"row":"tab"}, "out": false},
+  {"name": "edge 2", "in": {"accepted":true,"row":"tab"}, "out": true},
+  {"name": "edge 3", "in": {"accepted":false,"row":"split"}, "out": false},
+  {"name": "edge 4", "in": {"accepted":false,"row":"other"}, "out": false},
+  {"name": "edge 5", "in": {"accepted":true,"row":"split"}, "out": true},
+  {"name": "edge 6", "in": {"accepted":true,"row":"other"}, "out": false}
+]},
+{"id": "FavoritesEmptyCardDrop.shows(hasFavorites:standalone:closed:draggedOverName:)", "takes": [["hasFavorites", "Bool"], ["standalone", "Bool"], ["closed", "Bool"], ["draggedOverName", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"closed":false,"draggedOverName":false,"hasFavorites":false,"standalone":false}, "out": true},
+  {"name": "edge 2", "in": {"closed":true,"draggedOverName":false,"hasFavorites":false,"standalone":false}, "out": false},
+  {"name": "edge 3", "in": {"closed":false,"draggedOverName":true,"hasFavorites":false,"standalone":false}, "out": true},
+  {"name": "edge 4", "in": {"closed":true,"draggedOverName":true,"hasFavorites":false,"standalone":false}, "out": true},
+  {"name": "edge 5", "in": {"closed":false,"draggedOverName":false,"hasFavorites":false,"standalone":true}, "out": false},
+  {"name": "edge 6", "in": {"closed":false,"draggedOverName":true,"hasFavorites":false,"standalone":true}, "out": false},
+  {"name": "edge 7", "in": {"closed":true,"draggedOverName":false,"hasFavorites":false,"standalone":true}, "out": false},
+  {"name": "edge 8", "in": {"closed":true,"draggedOverName":true,"hasFavorites":false,"standalone":true}, "out": false},
+  {"name": "edge 9", "in": {"closed":false,"draggedOverName":false,"hasFavorites":true,"standalone":false}, "out": false},
+  {"name": "edge 10", "in": {"closed":false,"draggedOverName":true,"hasFavorites":true,"standalone":false}, "out": false},
+  {"name": "edge 11", "in": {"closed":true,"draggedOverName":false,"hasFavorites":true,"standalone":false}, "out": false},
+  {"name": "edge 12", "in": {"closed":true,"draggedOverName":true,"hasFavorites":true,"standalone":false}, "out": false},
+  {"name": "edge 13", "in": {"closed":false,"draggedOverName":false,"hasFavorites":true,"standalone":true}, "out": false},
+  {"name": "edge 14", "in": {"closed":false,"draggedOverName":true,"hasFavorites":true,"standalone":true}, "out": false},
+  {"name": "edge 15", "in": {"closed":true,"draggedOverName":false,"hasFavorites":true,"standalone":true}, "out": false},
+  {"name": "edge 16", "in": {"closed":true,"draggedOverName":true,"hasFavorites":true,"standalone":true}, "out": false}
+]},
+{"id": "FavoritesEmptyCardDrop.subtitleWidth(card:lines:)", "takes": [["card", "CGFloat"], ["lines", "(CGFloat) -> Int"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"card":301,"lines":{"else":2,"table":[[[300],5],[[421],30],[[4.608],112],[[241],2]]}}, "out": 150},
+  {"name": "edge 2", "in": {"card":10.01,"lines":{"else":199,"table":[[[9.01],225]]}}, "out": 0},
+  {"name": "edge 3", "in": {"card":204,"lines":{"else":102,"table":[]}}, "out": 184},
+  {"name": "edge 4", "in": {"card":223,"lines":{"else":3,"table":[[[223],3],[[19.99],2],[[100],19],[[3],12],[[1.5],5],[[222],500],[[0],3],[[15],221]]}}, "out": 203},
+  {"name": "edge 5", "in": {"card":205,"lines":{"else":1,"table":[[[205],140],[[64],205]]}}, "out": 150},
+  {"name": "edge 6", "in": {"card":0.25,"lines":{"else":21,"table":[[[420.01],24],[[2.5],-2],[[0.099],119],[[40],-2]]}}, "out": 0},
+  {"name": "edge 7", "in": {"card":120,"lines":{"else":5,"table":[[[1],128],[[2],25],[[224],140],[[-1],2],[[25],224],[[9],140],[[141],0],[[300],9]]}}, "out": 100},
+  {"name": "from the tests 1", "in": {"card":140,"lines":{"else":2,"table":[[[120],2]]}}, "out": 120},
+  {"name": "from the tests 2", "in": {"card":224,"lines":{"else":3,"table":[[[150],3]]}}, "out": 204},
+  {"name": "from the tests 3", "in": {"card":10,"lines":{"else":200,"table":[[[0],200]]}}, "out": 0}
+]}
+]}

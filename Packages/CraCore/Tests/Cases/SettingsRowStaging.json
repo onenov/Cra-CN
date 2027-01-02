@@ -1,0 +1,35 @@
+{"format": 1, "source": "SettingsRowStaging.swift", "functions": [
+{"id": "SettingsRowStaging.advance()", "takes": [["self", "SettingsRowStaging"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"visible":0.99}}, "out": {"self":{"changed":{"drawn":331}}}},
+  {"name": "edge 2", "in": {"self":{"visible":401}}, "out": {"self":{"changed":{"drawn":731}}}},
+  {"name": "edge 3", "in": {"self":{"visible":211.881}}, "out": {"self":{"changed":{"drawn":541.881}}}},
+  {"name": "edge 4", "in": {"self":{"visible":255.01}}, "out": {"self":{"changed":{"drawn":585.01}}}},
+  {"name": "edge 5", "in": {"self":{"visible":1.99}}, "out": {"self":{"changed":{"drawn":331.99}}}},
+  {"name": "edge 6", "in": {"self":{"visible":3620}}, "out": {"self":{"changed":{"drawn":3950}}}}
+]},
+{"id": "SettingsRowStaging.done", "takes": [["self", "SettingsRowStaging"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"visible":19}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"visible":3.99}}, "out": true}
+]},
+{"id": "SettingsRowStaging.draws(top:)", "takes": [["self", "SettingsRowStaging"], ["top", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"visible":19},"top":20}, "out": false},
+  {"name": "edge 2", "in": {"self":{"visible":562},"top":19.01}, "out": true},
+  {"name": "edge 3", "in": {"self":{"visible":1200.01},"top":-1200.01}, "out": true}
+]},
+{"id": "SettingsRowStaging.finish()", "takes": [["self", "SettingsRowStaging"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"visible":98.99}}, "out": {"self":{"changed":{"drawn":"Infinity"}}}},
+  {"name": "edge 2", "in": {"self":{"visible":500}}, "out": {"self":{"changed":{"drawn":"Infinity"}}}}
+]},
+{"id": "SettingsRowStaging.place(pictured:)", "takes": [["self", "SettingsRowStaging"], ["pictured", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"pictured":false,"self":{"visible":0}}, "out": {"result":0,"self":{"changed":{"bottom":48,"openedWith":1,"rows":1}}}},
+  {"name": "edge 2", "in": {"pictured":true,"self":{"visible":0}}, "out": {"result":0,"self":{"changed":{"bottom":82,"openedWith":1,"rows":1}}}},
+  {"name": "edge 3", "in": {"pictured":false,"self":{"visible":100.99}}, "out": {"result":0,"self":{"changed":{"bottom":48,"openedWith":1,"rows":1}}}}
+]},
+{"id": "SettingsRowStaging.rowHeight(pictured:)", "takes": [["pictured", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"pictured":false}, "out": 48},
+  {"name": "edge 2", "in": {"pictured":true}, "out": 82}
+]},
+{"id": "SettingsRowStaging.step", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 330}
+]}
+]}

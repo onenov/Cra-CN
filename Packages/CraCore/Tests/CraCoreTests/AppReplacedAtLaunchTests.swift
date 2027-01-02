@@ -32,4 +32,14 @@ import Testing
         #expect(AppReplacedAtLaunch.engineData(frameworks: frameworks, framework: "Cra Framework", version: nil)
                 == "/Applications/Cra.app/Contents/Frameworks/Cra Framework.framework/Versions/Current/Resources/icudtl.dat")
     }
+
+    /// An update with the same Chrome installed as Cra opened: every file is there, but macOS refuses this Cra its
+    /// Keychain key now, and Chrome without it drops every sign-in and extension. The new copy opens instead.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3313"))
+    func anotherBuildAtItsPlaceOnDiskOpensThatOne() {
+        #expect(AppReplacedAtLaunch.atLaunch(engineWhole: true, codeChanged: true, reopened: false) == .wait)
+        #expect(AppReplacedAtLaunch.atLaunch(engineWhole: false, codeChanged: true, reopened: false) == .wait)
+        #expect(AppReplacedAtLaunch.atLaunch(engineWhole: true, codeChanged: false, reopened: false) == .start)
+        #expect(AppReplacedAtLaunch.atLaunch(engineWhole: true, codeChanged: true, reopened: true) == .quit, "two copies never open each other in turn")
+    }
 }

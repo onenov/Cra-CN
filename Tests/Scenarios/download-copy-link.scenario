@@ -1,0 +1,21 @@
+# Copy Download Link on a download still running, or one that ended without a file, puts its address on the clipboard, for
+# a download manager (#3133). The board is the test copy's own. ${TRICKLE} holds the download open until it is cancelled.
+# promise: #3133
+env CRA_TEST_PASTEBOARD=cra.scenario.download-copy-link
+home
+cra://debug?setPasteboard=start
+cra://open?url=${TRICKLE}/trickle.bin
+wait 2
+cra://debug?downloadState=started&until=progress
+expect-log download state started: running=true
+cra://debug?libraryCopy=trickle.bin&from=list
+expect-log library copy trickle\.bin: Copy Download Link$
+cra://debug?pasteboard=running
+expect-log pasteboard running: http://[a-z0-9.]+:[0-9]+/trickle\.bin$
+# Cancelled, the row still has it.
+cra://debug?setPasteboard=again
+cra://debug?download=cancel
+until-log cra://debug?downloadState=cancelled download state cancelled: running=false progress=none rows=\["Cancelled"\]
+cra://debug?libraryCopy=trickle.bin&from=list
+cra://debug?pasteboard=ended
+expect-log pasteboard ended: http://[a-z0-9.]+:[0-9]+/trickle\.bin$

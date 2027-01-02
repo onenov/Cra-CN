@@ -29,6 +29,16 @@ final class SearchSheet: UIView, UITextFieldDelegate, UIScrollViewDelegate {
     weak var delegate: SearchSheetDelegate?
 
     let field = SearchField()
+    /// The open field's shape, whose edges cut off the texts riding through it.
+    private let fieldClip = UIView()
+    /// The text beside the field's own while the suggestions are between two rows (`MobileSuggestions.Scroll.ride`).
+    private let neighborText = UILabel()
+    private let neighborClip = UIView()
+    private var ride = MobileSuggestions.Scroll.Ride.resting
+    /// The field's place in `fieldClip` at rest.
+    private var fieldPlace = CGRect.zero
+    /// For `-CraTraceSuggestionRide`: `offset,y,neighbor y,neighbor text x` for every step of the list, as they were laid out.
+    private let rideTrace = UIView()
     private let surface = UIView()
     /// The 2025 sheet warms a shade toward the keyboard (`Palette.sheetBottom`).
     private let surfaceTint = CAGradientLayer()
@@ -66,6 +76,9 @@ final class SearchSheet: UIView, UITextFieldDelegate, UIScrollViewDelegate {
     private var rowViews: [SuggestionRowView] = []
     /// The rows, scrolling up under the field (`MobileSuggestions.Scroll`).
     private let list = SuggestionListView()
+    /// The part of the sheet the rows show in: they go on under the field's rounded edge (`MobileSearchSheet.rowsWindow`).
+    private let listWindow = PassThroughView()
+    private let listWindowShape = CAShapeLayer()
     /// The suggestions' scroll view, which a drag down on the sheet takes over at its top (#623).
     var suggestionList: UIScrollView { list }
     /// What was typed: the query the rows are for, shown again when the list is back at the top.
@@ -157,7 +170,21 @@ final class SearchSheet: UIView, UITextFieldDelegate, UIScrollViewDelegate {
         field.delegate = self
         field.addTarget(self, action: #selector(textChanged), for: .editingChanged)
         field.accessibilityIdentifier = "search-field"
-        addSubview(field)
+        fieldClip.clipsToBounds = true
+        neighborText.isAccessibilityElement = false
+        neighborClip.isHidden = true
+        neighborClip.clipsToBounds = true
+        neighborClip.addSubview(neighborText)
+        fieldClip.addSubview(neighborClip)
+        fieldClip.addSubview(field)
+        addSubview(fieldClip)
+        if LaunchOptions.value("CraTraceSuggestionRide") == "YES" {
+            rideTrace.frame = CGRect(x: 0, y: 0, width: 1, height: 1)
+            rideTrace.isAccessibilityElement = true
+            rideTrace.accessibilityIdentifier = "suggestion-ride-trace"
+            rideTrace.accessibilityValue = ""
+            addSubview(rideTrace)
+        }
 
         clearButton.addTarget(self, action: #selector(clearText), for: .touchUpInside)
         clearButton.accessibilityLabel = L10n.tr("Clear text")
@@ -212,11 +239,16 @@ final class SearchSheet: UIView, UITextFieldDelegate, UIScrollViewDelegate {
         list.showsVerticalScrollIndicator = false
         list.alwaysBounceVertical = false
         list.decelerationRate = .fast
-        list.clipsToBounds = true
+        list.clipsToBounds = false
         list.delaysContentTouches = false
         list.accessibilityIdentifier = "suggestion-list"
-        addSubview(list)
-        let hold = UILongPressGestureRecognizer(target: self, action: #selector(favoriteHeld(_:)))
+        // The field's upper half lies outside the window, where even-odd would show it.
+        listWindow.clipsToBounds = true
+        listWindowShape.fillRule = .evenOdd
+        listWindow.layer.mask = listWindowShape
+        listWindow.addSubview(list)
+        addSubview(listWindow)
+        let hold = UILongPressGestureRecognizer(target: self, action: #selector(rowHeld(_:)))
         hold.minimumPressDuration = 0.4
         list.addGestureRecognizer(hold)
         addRowViews(upTo: MobileSearchSheet.listedRows)
@@ -358,7 +390,20 @@ final class SearchSheet: UIView, UITextFieldDelegate, UIScrollViewDelegate {
                 view.isHidden = true
             }
         }
+        poseRows()
     }
+    /// For the UI tests' screenshots: `-CraSuggestionsAt 31` leaves the typed text's list dragged up by as much, and
+    /// `-CraPressedSuggestion 1` leaves a finger on that row.
+    private func poseRows() {
+        guard !showsFavorites, rows.count > 1 else { return }
+        if let at = LaunchOptions.value("CraSuggestionsAt").flatMap(Double.init), list.contentOffset.y == 0 {
+            list.setContentOffset(CGPoint(x: 0, y: at), animated: false)
+        }
+        if let row = LaunchOptions.value("CraPressedSuggestion").flatMap(Int.init), rowViews.indices.contains(row) {
+            rowViews[row].isHighlighted = true
+        }
+    }
+
 
     /// The page a row's Remove takes away; nil for a row without one.
     private func removablePage(_ index: Int) -> String? {
@@ -429,9 +474,30 @@ final class SearchSheet: UIView, UITextFieldDelegate, UIScrollViewDelegate {
         delegate?.searchSheet(self, didChangeText: text)
     }
 
+    // MARK: Holding a row
+
+    /// A suggestion goes into the field, a favorite is lifted to be moved.
+    @objc private func rowHeld(_ hold: UILongPressGestureRecognizer) {
+        if dragged == nil, !showsFavorites || showsStarters {
+            if hold.state == .began { editSuggestion(at: hold.location(in: list).y) }
+            return
+        }
+        favoriteHeld(hold)
+    }
+
+    /// The suggestion held goes into the field to type on from, with suggestions of its own; a tap opens it (#3147).
+    private func editSuggestion(at y: CGFloat) {
+        let shown = showsStarters ? Array(starters.prefix(rowsInView)) : rows
+        guard let index = MobileSuggestions.heldRow(at: y, rowHeight: MobileSearchSheet.rowHeight, count: shown.count),
+              !rowViews[index].isSwipeOpen else { return }
+        text = MobileSuggestions.textToEdit(shown[index])
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        delegate?.searchSheet(self, didChangeText: text)
+    }
+
     // MARK: Reordering favorites
 
-    @objc private func favoriteHeld(_ hold: UILongPressGestureRecognizer) {
+    private func favoriteHeld(_ hold: UILongPressGestureRecognizer) {
         let count = favorites.count
         let y = hold.location(in: list).y
         let slot = min(max(0, Int(y / MobileSearchSheet.rowHeight)), max(0, count - 1))
@@ -485,18 +551,41 @@ final class SearchSheet: UIView, UITextFieldDelegate, UIScrollViewDelegate {
 
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         if scrollView === list, scrollView.isDragging { rowViews.forEach { $0.closeSwipe() } }
-        guard scrollView === list, !showsFavorites || passedRows > 0 else { return }
+        guard scrollView === list else { return }
+        rideField()
+        guard !showsFavorites || passedRows > 0 else { return }
         let passed = MobileSuggestions.Scroll.passedRows(offset: scrollView.contentOffset.y, rowHeight: MobileSearchSheet.rowHeight, count: rows.count)
         guard passed != passedRows else { return }
         passedRows = passed
-        // The field takes the row's text with a quick crossfade (Arc Search morphs the changing part).
-        let fade = CATransition()
-        fade.type = .fade
-        fade.duration = 0.15
-        field.layer.add(fade, forKey: "scroll-text")
         field.text = MobileSuggestions.Scroll.fieldText(typed: typedText, rows: rows, offset: scrollView.contentOffset.y, rowHeight: MobileSearchSheet.rowHeight)
         UISelectionFeedbackGenerator().selectionChanged()
         updateAccessories()
+    }
+
+    /// Moves the field's text, and the one beside it, to where the list has them.
+    private func rideField() {
+        ride = showsFavorites && passedRows == 0 ? .resting : MobileSuggestions.Scroll.ride(
+            typed: typedText, rows: rows, offset: list.contentOffset.y, rowHeight: MobileSearchSheet.rowHeight)
+        neighborClip.isHidden = ride.neighbor == nil
+        if let neighbor = ride.neighbor {
+            neighborText.text = neighbor.text
+            neighborText.font = field.font
+            neighborText.textColor = field.textColor
+        }
+        field.tintColor = ride.showsCaret ? Palette.accent : .clear
+        placeField()
+        if rideTrace.superview != nil {
+            let beside = ride.neighbor == nil ? "-" : "\(neighborClip.frame.minY),\(neighborText.frame.minX)"
+            rideTrace.accessibilityValue? += "\(list.contentOffset.y),\(field.frame.minY),\(beside) "
+        }
+    }
+
+    private func placeField() {
+        field.frame = fieldPlace.offsetBy(dx: 0, dy: ride.shift)
+        neighborClip.frame = fieldPlace.offsetBy(dx: 0, dy: ride.neighbor?.shift ?? 0)
+        // A field being typed in shows the end of a text too long for it, so this one does too.
+        let width = max(fieldPlace.width, neighborText.intrinsicContentSize.width)
+        neighborText.frame = CGRect(x: fieldPlace.width - width, y: 0, width: width, height: fieldPlace.height)
     }
 
     func scrollViewWillEndDragging(_ scrollView: UIScrollView, withVelocity velocity: CGPoint, targetContentOffset: UnsafeMutablePointer<CGPoint>) {
@@ -867,9 +956,10 @@ final class SearchSheet: UIView, UITextFieldDelegate, UIScrollViewDelegate {
         // "Search..." and the caret at the field's right end (#1243).
         let reserve = MobileSearchSheet.textTrailingReserve(incognitoWordWidth: word, maskWidth: IncognitoEyesView.size.width,
                                                             micShown: MobileSearchSheet.accessories(hasText: !text.isEmpty, incognito: isIncognito).contains(.mic))
-        field.frame = CGRect(x: frame.minX + textInset, y: frame.minY,
-                             width: max(0, frame.width - textInset - reserve), height: frame.height)
-        field.alpha = morph
+        fieldClip.frame = frame
+        fieldPlace = CGRect(x: textInset, y: 0, width: max(0, frame.width - textInset - reserve), height: frame.height)
+        placeField()
+        fieldClip.alpha = morph
         let accessory = MobileSearchSheet.accessoryFrame(field: frame)
         place(clearSlot, accessory)
         // Off or with its "Incognito" label, the toggle's glyph keeps one place (#654). It swaps
@@ -910,8 +1000,17 @@ final class SearchSheet: UIView, UITextFieldDelegate, UIScrollViewDelegate {
         let top = open.maxY + MobileSearchSheet.rowsTopGap
         // Clear of the closed Duo's status column, as the field is (#1926).
         let listFrame = MobileSearchSheet.listFrame(width: bounds.width, top: top, rows: rowsInView, sideInsets: sideInsets)
-        if list.frame != listFrame {
-            list.frame = listFrame
+        let window = MobileSearchSheet.rowsWindow(field: open, list: listFrame)
+        listWindow.frame = window
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        let shape = UIBezierPath(rect: CGRect(origin: .zero, size: window.size))
+        shape.append(UIBezierPath(roundedRect: open.offsetBy(dx: -window.minX, dy: -window.minY), cornerRadius: open.height / 2))
+        listWindowShape.path = shape.cgPath
+        CATransaction.commit()
+        let listPlace = listFrame.offsetBy(dx: -window.minX, dy: -window.minY)
+        if list.frame != listPlace {
+            list.frame = listPlace
             showRows()
         }
         list.alpha = listOpenness
@@ -1161,6 +1260,8 @@ final class SuggestionRowView: UIControl, UIGestureRecognizerDelegate {
 
     /// The row's icon, text, chip and pin, which slide left as a favorite is swiped, uncovering its Remove.
     private let content = PassThroughView()
+    /// Behind the contents while the finger is on the row.
+    private let pressedFill = UIView()
     private let icon = UIImageView()
     private let label = UILabel()
     private let placeLabel = UILabel()
@@ -1194,6 +1295,11 @@ final class SuggestionRowView: UIControl, UIGestureRecognizerDelegate {
         icon.tintColor = Palette.glyph
         icon.contentMode = .center
         addSubview(content)
+        pressedFill.backgroundColor = Palette.pressedRowFill
+        pressedFill.layer.cornerRadius = MobileSearchSheet.pressedCornerRadius
+        pressedFill.isUserInteractionEnabled = false
+        pressedFill.alpha = 0
+        content.addSubview(pressedFill)
         content.addSubview(icon)
         label.lineBreakMode = .byTruncatingTail
         label.isUserInteractionEnabled = false
@@ -1297,6 +1403,7 @@ final class SuggestionRowView: UIControl, UIGestureRecognizerDelegate {
     override func layoutSubviews() {
         super.layoutSubviews()
         content.bounds = CGRect(origin: .zero, size: bounds.size)
+        pressedFill.frame = MobileSearchSheet.pressedFill(row: bounds.size)
         layoutSwipe()
         // A favorite's site icon is 20 pt; a search row's glyph is centred in the same place.
         icon.frame = isSite ? CGRect(x: 28.8 - 10, y: bounds.midY - 10, width: 20, height: 20)
@@ -1321,7 +1428,14 @@ final class SuggestionRowView: UIControl, UIGestureRecognizerDelegate {
     }
 
     override var isHighlighted: Bool {
-        didSet { backgroundColor = isHighlighted && !isSwipeOpen ? Palette.barControlFill : .clear }
+        didSet {
+            let pressed = isHighlighted && !isSwipeOpen
+            guard pressed != (pressedFill.alpha > 0) else { return }
+            UIView.animate(withDuration: MobileSearchSheet.pressedFade, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
+                self.pressedFill.alpha = pressed ? 1 : 0
+                self.content.transform = pressed ? CGAffineTransform(scaleX: MobileSearchSheet.pressedScale, y: MobileSearchSheet.pressedScale) : .identity
+            }
+        }
     }
 
     // MARK: Swiping a favorite open

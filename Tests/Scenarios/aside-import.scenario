@@ -1,0 +1,11 @@
+# promise: #3146
+# A made-up Chromium profile (Tests/Fixtures/Chromium) in Aside's own folder, through the app's import: its
+# bookmarks and open tabs come over as one space.
+home
+home-file ${FIXTURES}/Chromium/Default/Bookmarks Library/Application Support/Aside/Default/Bookmarks
+home-file ${FIXTURES}/Chromium/Default/Preferences Library/Application Support/Aside/Default/Preferences
+home-file ${FIXTURES}/Chromium/Default/Sessions/Session_13300000000000000 Library/Application Support/Aside/Default/Sessions/Session_13300000000000000
+fresh
+wait 3
+cra://import?source=aside&archive=0&settings=0
+expect-log imported 1 spaces, 11 tabs, 3 folders, 0 archived

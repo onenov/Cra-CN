@@ -1,0 +1,12 @@
+{"format": 1, "source": "ThemeEditorClick.swift", "functions": [
+{"id": "ThemeEditorClick.outcome(inEditor:onOpener:leftButton:)", "takes": [["inEditor", "Bool"], ["onOpener", "Bool"], ["leftButton", "Bool"]], "gives": "ThemeEditorClick", "cases": [
+  {"name": "edge 1", "in": {"inEditor":false,"leftButton":false,"onOpener":false}, "out": "close"},
+  {"name": "edge 2", "in": {"inEditor":false,"leftButton":true,"onOpener":true}, "out": "closeOnly"},
+  {"name": "edge 3", "in": {"inEditor":true,"leftButton":false,"onOpener":false}, "out": "keep"},
+  {"name": "edge 4", "in": {"inEditor":false,"leftButton":true,"onOpener":false}, "out": "close"},
+  {"name": "edge 5", "in": {"inEditor":false,"leftButton":false,"onOpener":true}, "out": "close"},
+  {"name": "edge 6", "in": {"inEditor":true,"leftButton":true,"onOpener":false}, "out": "keep"},
+  {"name": "edge 7", "in": {"inEditor":true,"leftButton":false,"onOpener":true}, "out": "keep"},
+  {"name": "edge 8", "in": {"inEditor":true,"leftButton":true,"onOpener":true}, "out": "keep"}
+]}
+]}

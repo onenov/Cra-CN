@@ -1,0 +1,19 @@
+{"format": 1, "source": "PlayerControlsRow.swift", "functions": [
+{"id": "PlayerControlsRow.centres(width:)", "takes": [["width", "Double"]], "gives": "[Double]", "cases": [
+  {"name": "edge 1", "in": {"width":21.5}, "out": [22,18.375,11,3.625,0]},
+  {"name": "edge 2", "in": {"width":0}, "out": [22,13,0.25,-12.5,-21.5]},
+  {"name": "edge 3", "in": {"width":140.75}, "out": [22,48.1875,70.625,93.0625,119.25]},
+  {"name": "edge 4", "in": {"width":29}, "out": [22,20.25,14.75,9.25,7.5]},
+  {"name": "edge 5", "in": {"width":19}, "out": [22,17.75,9.75,1.75,-2.5]},
+  {"name": "edge 6", "in": {"width":300.5}, "out": [22,88.125,150.5,212.875,279]}
+]},
+{"id": "PlayerControlsRow.leading", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "PlayerControlsRow.slots", "takes": [], "gives": "[Double]", "cases": [
+  {"name": "value", "out": [16,13,8.5,13,16]}
+]},
+{"id": "PlayerControlsRow.trailing", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 13.5}
+]}
+]}

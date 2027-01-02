@@ -1,0 +1,18 @@
+{"format": 1, "source": "EmptyTab.swift", "functions": [
+{"id": "EmptyTab.waitsForPage(url:pinned:inSplit:)", "takes": [["url", "String"], ["pinned", "Bool"], ["inSplit", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"inSplit":false,"pinned":false,"url":"about:blank"}, "out": true},
+  {"name": "edge 2", "in": {"inSplit":true,"pinned":false,"url":"about:blank"}, "out": true},
+  {"name": "edge 3", "in": {"inSplit":false,"pinned":true,"url":"about:blank"}, "out": false},
+  {"name": "edge 4", "in": {"inSplit":true,"pinned":true,"url":"about:blank"}, "out": true},
+  {"name": "edge 5", "in": {"inSplit":false,"pinned":false,"url":""}, "out": true},
+  {"name": "edge 6", "in": {"inSplit":true,"pinned":false,"url":""}, "out": true},
+  {"name": "edge 7", "in": {"inSplit":false,"pinned":true,"url":""}, "out": true},
+  {"name": "edge 8", "in": {"inSplit":true,"pinned":true,"url":""}, "out": true},
+  {"name": "edge 9", "in": {"inSplit":false,"pinned":false,"url":"https://example.com/"}, "out": false},
+  {"name": "edge 10", "in": {"inSplit":true,"pinned":false,"url":"https://example.com/"}, "out": false},
+  {"name": "edge 11", "in": {"inSplit":false,"pinned":true,"url":"https://example.com/"}, "out": false},
+  {"name": "edge 12", "in": {"inSplit":true,"pinned":true,"url":"https://example.com/"}, "out": false},
+  {"name": "edge 13", "in": {"inSplit":false,"pinned":false,"url":"about:blank#a"}, "out": false},
+  {"name": "edge 14", "in": {"inSplit":false,"pinned":false,"url":"ABOUT:blank"}, "out": false}
+]}
+]}

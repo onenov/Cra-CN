@@ -1,0 +1,150 @@
+{"format": 1, "source": "AppIconComposition.swift", "functions": [
+{"id": "AppIconComposition.autoBackground", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "auto"}
+]},
+{"id": "AppIconComposition.backgroundTiles(current:)", "takes": [["current", "String"]], "gives": "[AppIconComposition.Tile]", "cases": [
+  {"name": "edge 1", "in": {"current":" on "}, "out": [{"id":"segments-auto","part":{"id":"auto"},"selected":false},{"id":"segments","part":{"id":"sand"},"selected":false},{"id":"segments-silver","part":{"id":"silver"},"selected":false},{"id":"midnight","part":{"id":"midnight"},"selected":false},{"id":"segments-blue","part":{"id":"blue"},"selected":false},{"id":"segments-violet","part":{"id":"violet"},"selected":false},{"id":"segments-forest","part":{"id":"forest"},"selected":false},{"id":"segments-amber","part":{"id":"amber"},"selected":false},{"id":"segments-coral","part":{"id":"coral"},"selected":false}]},
+  {"name": "edge 2", "in": {"current":"mono"}, "out": [{"id":"mono-auto","part":{"id":"auto"},"selected":false},{"id":"mono-sand","part":{"id":"sand"},"selected":false},{"id":"mono-silver","part":{"id":"silver"},"selected":false},{"id":"mono-midnight","part":{"id":"midnight"},"selected":false},{"id":"mono","part":{"id":"blue"},"selected":true},{"id":"mono-violet","part":{"id":"violet"},"selected":false},{"id":"mono-forest","part":{"id":"forest"},"selected":false},{"id":"mono-amber","part":{"id":"amber"},"selected":false},{"id":"mono-coral","part":{"id":"coral"},"selected":false}]},
+  {"name": "edge 3", "in": {"current":"segments-violet"}, "out": [{"id":"segments-auto","part":{"id":"auto"},"selected":false},{"id":"segments","part":{"id":"sand"},"selected":false},{"id":"segments-silver","part":{"id":"silver"},"selected":false},{"id":"midnight","part":{"id":"midnight"},"selected":false},{"id":"segments-blue","part":{"id":"blue"},"selected":false},{"id":"segments-violet","part":{"id":"violet"},"selected":true},{"id":"segments-forest","part":{"id":"forest"},"selected":false},{"id":"segments-amber","part":{"id":"amber"},"selected":false},{"id":"segments-coral","part":{"id":"coral"},"selected":false}]},
+  {"name": "edge 4", "in": {"current":"segments-coral"}, "out": [{"id":"segments-auto","part":{"id":"auto"},"selected":false},{"id":"segments","part":{"id":"sand"},"selected":false},{"id":"segments-silver","part":{"id":"silver"},"selected":false},{"id":"midnight","part":{"id":"midnight"},"selected":false},{"id":"segments-blue","part":{"id":"blue"},"selected":false},{"id":"segments-violet","part":{"id":"violet"},"selected":false},{"id":"segments-forest","part":{"id":"forest"},"selected":false},{"id":"segments-amber","part":{"id":"amber"},"selected":false},{"id":"segments-coral","part":{"id":"coral"},"selected":true}]},
+  {"name": "edge 5", "in": {"current":"original-sand"}, "out": [{"id":"original-auto","part":{"id":"auto"},"selected":false},{"id":"original-sand","part":{"id":"sand"},"selected":true},{"id":"original","part":{"id":"silver"},"selected":false},{"id":"original-midnight","part":{"id":"midnight"},"selected":false},{"id":"original-blue","part":{"id":"blue"},"selected":false},{"id":"original-violet","part":{"id":"violet"},"selected":false},{"id":"original-forest","part":{"id":"forest"},"selected":false},{"id":"original-amber","part":{"id":"amber"},"selected":false},{"id":"original-coral","part":{"id":"coral"},"selected":false}]},
+  {"name": "edge 6", "in": {"current":"midnight"}, "out": [{"id":"segments-auto","part":{"id":"auto"},"selected":false},{"id":"segments","part":{"id":"sand"},"selected":false},{"id":"segments-silver","part":{"id":"silver"},"selected":false},{"id":"midnight","part":{"id":"midnight"},"selected":true},{"id":"segments-blue","part":{"id":"blue"},"selected":false},{"id":"segments-violet","part":{"id":"violet"},"selected":false},{"id":"segments-forest","part":{"id":"forest"},"selected":false},{"id":"segments-amber","part":{"id":"amber"},"selected":false},{"id":"segments-coral","part":{"id":"coral"},"selected":false}]},
+  {"name": "word amber", "in": {"current":"amber"}, "out": [{"id":"segments-auto","part":{"id":"auto"},"selected":false},{"id":"segments","part":{"id":"sand"},"selected":false},{"id":"segments-silver","part":{"id":"silver"},"selected":false},{"id":"midnight","part":{"id":"midnight"},"selected":false},{"id":"segments-blue","part":{"id":"blue"},"selected":false},{"id":"segments-violet","part":{"id":"violet"},"selected":false},{"id":"segments-forest","part":{"id":"forest"},"selected":false},{"id":"segments-amber","part":{"id":"amber"},"selected":false},{"id":"segments-coral","part":{"id":"coral"},"selected":false}]},
+  {"name": "word blue", "in": {"current":"blue"}, "out": [{"id":"segments-auto","part":{"id":"auto"},"selected":false},{"id":"segments","part":{"id":"sand"},"selected":false},{"id":"segments-silver","part":{"id":"silver"},"selected":false},{"id":"midnight","part":{"id":"midnight"},"selected":false},{"id":"segments-blue","part":{"id":"blue"},"selected":false},{"id":"segments-violet","part":{"id":"violet"},"selected":false},{"id":"segments-forest","part":{"id":"forest"},"selected":false},{"id":"segments-amber","part":{"id":"amber"},"selected":false},{"id":"segments-coral","part":{"id":"coral"},"selected":false}]},
+  {"name": "word forest", "in": {"current":"forest"}, "out": [{"id":"segments-auto","part":{"id":"auto"},"selected":false},{"id":"segments","part":{"id":"sand"},"selected":false},{"id":"segments-silver","part":{"id":"silver"},"selected":false},{"id":"midnight","part":{"id":"midnight"},"selected":false},{"id":"segments-blue","part":{"id":"blue"},"selected":false},{"id":"segments-violet","part":{"id":"violet"},"selected":false},{"id":"segments-forest","part":{"id":"forest"},"selected":false},{"id":"segments-amber","part":{"id":"amber"},"selected":false},{"id":"segments-coral","part":{"id":"coral"},"selected":false}]},
+  {"name": "word silver", "in": {"current":"silver"}, "out": [{"id":"segments-auto","part":{"id":"auto"},"selected":false},{"id":"segments","part":{"id":"sand"},"selected":false},{"id":"segments-silver","part":{"id":"silver"},"selected":false},{"id":"midnight","part":{"id":"midnight"},"selected":false},{"id":"segments-blue","part":{"id":"blue"},"selected":false},{"id":"segments-violet","part":{"id":"violet"},"selected":false},{"id":"segments-forest","part":{"id":"forest"},"selected":false},{"id":"segments-amber","part":{"id":"amber"},"selected":false},{"id":"segments-coral","part":{"id":"coral"},"selected":false}]}
+]},
+{"id": "AppIconComposition.backgrounds", "takes": [], "gives": "[AppIconComposition.Part]", "cases": [
+  {"name": "value", "out": [{"id":"auto"},{"id":"sand"},{"id":"silver"},{"id":"midnight"},{"id":"blue"},{"id":"violet"},{"id":"forest"},{"id":"amber"},{"id":"coral"}]}
+]},
+{"id": "AppIconComposition.halves(of:)", "takes": [["id", "String"]], "gives": "(light: String, dark: String)?", "cases": [
+  {"name": "from the tests 1", "in": {"id":"mono"}, "out": null},
+  {"name": "from the tests 2", "in": {"id":"mono-auto"}, "out": {"dark":"mono-midnight","light":"mono-sand"}},
+  {"name": "from the tests 3", "in": {"id":"violet-auto"}, "out": {"dark":"violet-midnight","light":"violet-sand"}},
+  {"name": "from the tests 4", "in": {"id":"original-auto"}, "out": {"dark":"original-midnight","light":"original-sand"}},
+  {"name": "from the tests 5", "in": {"id":"segments-auto"}, "out": {"dark":"midnight","light":"segments"}}
+]},
+{"id": "AppIconComposition.homeBackground(of:)", "takes": [["mark", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"mark":"violet"}, "out": "violet"},
+  {"name": "edge 2", "in": {"mark":"javascript:alert(1)"}, "out": null},
+  {"name": "edge 3", "in": {"mark":"segments"}, "out": "sand"},
+  {"name": "edge 4", "in": {"mark":"mono"}, "out": "blue"},
+  {"name": "edge 5", "in": {"mark":"original"}, "out": "silver"}
+]},
+{"id": "AppIconComposition.id(mark:background:)", "takes": [["mark", "String"], ["background", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"background":"blue","mark":"midnight"}, "out": null},
+  {"name": "edge 2", "in": {"background":"forest","mark":"original"}, "out": "original-forest"},
+  {"name": "edge 3", "in": {"background":"sandblue","mark":"violet"}, "out": null},
+  {"name": "edge 4", "in": {"background":"sand","mark":"violet"}, "out": "violet-sand"},
+  {"name": "edge 5", "in": {"background":" ||ads.example.com^ ","mark":"segments"}, "out": null},
+  {"name": "edge 6", "in": {"background":"violet","mark":"violet"}, "out": "violet"},
+  {"name": "from the tests 1", "in": {"background":"auto","mark":"mono"}, "out": "mono-auto"},
+  {"name": "from the tests 2", "in": {"background":"blue","mark":"mono"}, "out": "mono"},
+  {"name": "from the tests 3", "in": {"background":"sand","mark":"mono"}, "out": "mono-sand"},
+  {"name": "from the tests 4", "in": {"background":"amber","mark":"mono"}, "out": "mono-amber"},
+  {"name": "from the tests 5", "in": {"background":"coral","mark":"mono"}, "out": "mono-coral"},
+  {"name": "from the tests 6", "in": {"background":"auto","mark":"violet"}, "out": "violet-auto"},
+  {"name": "from the tests 7", "in": {"background":"blue","mark":"violet"}, "out": "violet-blue"},
+  {"name": "from the tests 8", "in": {"background":"forest","mark":"mono"}, "out": "mono-forest"},
+  {"name": "word silver", "in": {"background":"silver","mark":"mono"}, "out": "mono-silver"}
+]},
+{"id": "AppIconComposition.ids", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["segments-auto","segments","segments-silver","midnight","segments-blue","segments-violet","segments-forest","segments-amber","segments-coral","original-auto","original-sand","original","original-midnight","original-blue","original-violet","original-forest","original-amber","original-coral","mono-auto","mono-sand","mono-silver","mono-midnight","mono","mono-violet","mono-forest","mono-amber","mono-coral","violet-auto","violet-sand","violet-silver","violet-midnight","violet-blue","violet","violet-forest","violet-amber","violet-coral"]}
+]},
+{"id": "AppIconComposition.markTiles(current:)", "takes": [["current", "String"]], "gives": "[AppIconComposition.Tile]", "cases": [
+  {"name": "edge 1", "in": {"current":"Amber"}, "out": [{"id":"segments","part":{"id":"segments"},"selected":false},{"id":"original","part":{"id":"original"},"selected":false},{"id":"mono","part":{"id":"mono"},"selected":false},{"id":"violet","part":{"id":"violet"},"selected":false}]},
+  {"name": "edge 2", "in": {"current":"mono-midnight"}, "out": [{"id":"midnight","part":{"id":"segments"},"selected":false},{"id":"original-midnight","part":{"id":"original"},"selected":false},{"id":"mono-midnight","part":{"id":"mono"},"selected":true},{"id":"violet-midnight","part":{"id":"violet"},"selected":false}]},
+  {"name": "edge 3", "in": {"current":"segments-auto"}, "out": [{"id":"segments-auto","part":{"id":"segments"},"selected":true},{"id":"original-auto","part":{"id":"original"},"selected":false},{"id":"mono-auto","part":{"id":"mono"},"selected":false},{"id":"violet-auto","part":{"id":"violet"},"selected":false}]},
+  {"name": "edge 4", "in": {"current":"mono"}, "out": [{"id":"segments-blue","part":{"id":"segments"},"selected":false},{"id":"original-blue","part":{"id":"original"},"selected":false},{"id":"mono","part":{"id":"mono"},"selected":true},{"id":"violet-blue","part":{"id":"violet"},"selected":false}]},
+  {"name": "edge 5", "in": {"current":"original"}, "out": [{"id":"segments-silver","part":{"id":"segments"},"selected":false},{"id":"original","part":{"id":"original"},"selected":true},{"id":"mono-silver","part":{"id":"mono"},"selected":false},{"id":"violet-silver","part":{"id":"violet"},"selected":false}]},
+  {"name": "edge 6", "in": {"current":"segments-silver"}, "out": [{"id":"segments-silver","part":{"id":"segments"},"selected":true},{"id":"original","part":{"id":"original"},"selected":false},{"id":"mono-silver","part":{"id":"mono"},"selected":false},{"id":"violet-silver","part":{"id":"violet"},"selected":false}]},
+  {"name": "word violet", "in": {"current":"violet"}, "out": [{"id":"segments-violet","part":{"id":"segments"},"selected":false},{"id":"original-violet","part":{"id":"original"},"selected":false},{"id":"mono-violet","part":{"id":"mono"},"selected":false},{"id":"violet","part":{"id":"violet"},"selected":true}]},
+  {"name": "word amber", "in": {"current":"mono-amber"}, "out": [{"id":"segments-amber","part":{"id":"segments"},"selected":false},{"id":"original-amber","part":{"id":"original"},"selected":false},{"id":"mono-amber","part":{"id":"mono"},"selected":true},{"id":"violet-amber","part":{"id":"violet"},"selected":false}]},
+  {"name": "word coral", "in": {"current":"mono-coral"}, "out": [{"id":"segments-coral","part":{"id":"segments"},"selected":false},{"id":"original-coral","part":{"id":"original"},"selected":false},{"id":"mono-coral","part":{"id":"mono"},"selected":true},{"id":"violet-coral","part":{"id":"violet"},"selected":false}]},
+  {"name": "word forest", "in": {"current":"mono-forest"}, "out": [{"id":"segments-forest","part":{"id":"segments"},"selected":false},{"id":"original-forest","part":{"id":"original"},"selected":false},{"id":"mono-forest","part":{"id":"mono"},"selected":true},{"id":"violet-forest","part":{"id":"violet"},"selected":false}]},
+  {"name": "word sand", "in": {"current":"mono-sand"}, "out": [{"id":"segments","part":{"id":"segments"},"selected":false},{"id":"original-sand","part":{"id":"original"},"selected":false},{"id":"mono-sand","part":{"id":"mono"},"selected":true},{"id":"violet-sand","part":{"id":"violet"},"selected":false}]},
+  {"name": "word blue", "in": {"current":"segments-blue"}, "out": [{"id":"segments-blue","part":{"id":"segments"},"selected":true},{"id":"original-blue","part":{"id":"original"},"selected":false},{"id":"mono","part":{"id":"mono"},"selected":false},{"id":"violet-blue","part":{"id":"violet"},"selected":false}]}
+]},
+{"id": "AppIconComposition.marks", "takes": [], "gives": "[AppIconComposition.Part]", "cases": [
+  {"name": "value", "out": [{"id":"segments"},{"id":"original"},{"id":"mono"},{"id":"violet"}]}
+]},
+{"id": "AppIconComposition.name(of:)", "takes": [["id", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"id":"segments"}, "out": "Segments"},
+  {"name": "edge 2", "in": {"id":"original-sand"}, "out": "Original on Sand"},
+  {"name": "edge 3", "in": {"id":"example.com"}, "out": null},
+  {"name": "edge 4", "in": {"id":"violet"}, "out": "Violet"},
+  {"name": "edge 5", "in": {"id":"midnight"}, "out": "Midnight"},
+  {"name": "edge 6", "in": {"id":"original"}, "out": "Original"},
+  {"name": "from the tests 1", "in": {"id":"mono"}, "out": "Mono"},
+  {"name": "from the tests 2", "in": {"id":"mono-auto"}, "out": "Mono on Auto"},
+  {"name": "from the tests 3", "in": {"id":"mono-sand"}, "out": "Mono on Sand"},
+  {"name": "from the tests 4", "in": {"id":"mono-amber"}, "out": "Mono on Amber"},
+  {"name": "from the tests 5", "in": {"id":"mono-coral"}, "out": "Mono on Coral"},
+  {"name": "from the tests 6", "in": {"id":"mono-forest"}, "out": "Mono on Forest"},
+  {"name": "from the tests 7", "in": {"id":"mono-silver"}, "out": "Mono on Silver"},
+  {"name": "from the tests 8", "in": {"id":"mono-violet"}, "out": "Mono on Violet"},
+  {"name": "word blue", "in": {"id":"original-blue"}, "out": "Original on Blue"}
+]},
+{"id": "AppIconComposition.parts(of:)", "takes": [["id", "String"]], "gives": "(mark: String, background: String)?", "cases": [
+  {"name": "edge 1", "in": {"id":" on .nope"}, "out": null},
+  {"name": "edge 2", "in": {"id":"original"}, "out": {"background":"silver","mark":"original"}},
+  {"name": "edge 3", "in": {"id":"violet"}, "out": {"background":"violet","mark":"violet"}},
+  {"name": "edge 4", "in": {"id":"mono"}, "out": {"background":"blue","mark":"mono"}},
+  {"name": "edge 5", "in": {"id":"segments"}, "out": {"background":"sand","mark":"segments"}},
+  {"name": "edge 6", "in": {"id":"midnight"}, "out": {"background":"midnight","mark":"segments"}}
+]},
+{"id": "AppIconComposition.picking(background:from:)", "takes": [["background", "String"], ["current", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"background":"NOPE","current":"candy"}, "out": null},
+  {"name": "edge 2", "in": {"background":"silver","current":"Silver"}, "out": "segments-silver"},
+  {"name": "edge 3", "in": {"background":"blueoriginal","current":"violet"}, "out": null},
+  {"name": "edge 4", "in": {"background":"sand","current":"blue"}, "out": "segments"},
+  {"name": "edge 5", "in": {"background":"nope","current":"original"}, "out": null},
+  {"name": "edge 6", "in": {"background":"midnight","current":"midnight"}, "out": "midnight"},
+  {"name": "from the tests 1", "in": {"background":"blue","current":""}, "out": "segments-blue"},
+  {"name": "from the tests 2", "in": {"background":"auto","current":"mono"}, "out": "mono-auto"},
+  {"name": "from the tests 3", "in": {"background":"auto","current":"nope"}, "out": "segments-auto"},
+  {"name": "from the tests 4", "in": {"background":"blue","current":"mono"}, "out": "mono"},
+  {"name": "from the tests 5", "in": {"background":"sand","current":"mono"}, "out": "mono-sand"},
+  {"name": "from the tests 6", "in": {"background":"amber","current":"mono"}, "out": "mono-amber"},
+  {"name": "from the tests 7", "in": {"background":"amber","current":"nope"}, "out": "segments-amber"},
+  {"name": "from the tests 8", "in": {"background":"coral","current":"mono"}, "out": "mono-coral"},
+  {"name": "word forest", "in": {"background":"forest","current":""}, "out": "segments-forest"},
+  {"name": "word segments", "in": {"background":"blue","current":"segments"}, "out": "segments-blue"}
+]},
+{"id": "AppIconComposition.picking(mark:from:)", "takes": [["mark", "String"], ["current", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"current":"VIOLET","mark":"violetmidnight"}, "out": null},
+  {"name": "edge 2", "in": {"current":"violet","mark":"mono"}, "out": "mono-violet"},
+  {"name": "edge 3", "in": {"current":"original-sand","mark":"segments"}, "out": "segments"},
+  {"name": "edge 4", "in": {"current":"","mark":"violet"}, "out": "violet"},
+  {"name": "edge 5", "in": {"current":"midnight","mark":"original"}, "out": "original-midnight"},
+  {"name": "edge 6", "in": {"current":"HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/1399","mark":"mono"}, "out": "mono"},
+  {"name": "from the tests 1", "in": {"current":"mono","mark":"mono"}, "out": "mono"},
+  {"name": "from the tests 2", "in": {"current":"mono","mark":"violet"}, "out": "violet-blue"},
+  {"name": "from the tests 3", "in": {"current":"midnight","mark":"mono"}, "out": "mono-midnight"},
+  {"name": "from the tests 4", "in": {"current":"mono","mark":"original"}, "out": "original-blue"},
+  {"name": "from the tests 5", "in": {"current":"mono","mark":"segments"}, "out": "segments-blue"},
+  {"name": "from the tests 6", "in": {"current":"nope","mark":"original"}, "out": "original"},
+  {"name": "from the tests 7", "in": {"current":"nope","mark":"segments"}, "out": "segments"},
+  {"name": "from the tests 8", "in": {"current":"original","mark":"mono"}, "out": "mono-silver"},
+  {"name": "word amber", "in": {"current":"original-amber","mark":"segments"}, "out": "segments-amber"},
+  {"name": "word coral", "in": {"current":"original-coral","mark":"segments"}, "out": "segments-coral"},
+  {"name": "word blue", "in": {"current":"original-blue","mark":"segments"}, "out": "segments-blue"},
+  {"name": "word forest", "in": {"current":"original-forest","mark":"segments"}, "out": "segments-forest"}
+]},
+{"id": "AppIconComposition.shown(_:systemIsDark:)", "takes": [["id", "String"], ["systemIsDark", "Bool"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"id":"mono","systemIsDark":true}, "out": "mono"},
+  {"name": "from the tests 2", "in": {"id":"mono-auto","systemIsDark":true}, "out": "mono-midnight"},
+  {"name": "from the tests 3", "in": {"id":"candy","systemIsDark":true}, "out": "candy"},
+  {"name": "from the tests 4", "in": {"id":"custom","systemIsDark":true}, "out": "custom"},
+  {"name": "from the tests 5", "in": {"id":"violet","systemIsDark":true}, "out": "violet"},
+  {"name": "from the tests 6", "in": {"id":"midnight","systemIsDark":true}, "out": "midnight"},
+  {"name": "from the tests 7", "in": {"id":"original","systemIsDark":true}, "out": "original"},
+  {"name": "from the tests 8", "in": {"id":"segments","systemIsDark":true}, "out": "segments"},
+  {"name": "from the tests 9", "in": {"id":"mono-sand","systemIsDark":true}, "out": "mono-sand"},
+  {"name": "from the tests 10", "in": {"id":"mono-amber","systemIsDark":true}, "out": "mono-amber"},
+  {"name": "from the tests 11", "in": {"id":"mono-auto","systemIsDark":false}, "out": "mono-sand"},
+  {"name": "from the tests 12", "in": {"id":"mono-coral","systemIsDark":true}, "out": "mono-coral"},
+  {"name": "from the tests 13", "in": {"id":"mono-forest","systemIsDark":true}, "out": "mono-forest"},
+  {"name": "from the tests 14", "in": {"id":"mono-silver","systemIsDark":true}, "out": "mono-silver"}
+]}
+]}

@@ -7,6 +7,15 @@ requires screen
 home
 budget rss=900 stalls50=30
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+# A tab whose first load is a download: nothing to capture, refused at once. The only tab: beside another one it closes
+# by itself (#3135).
+cra://open?url=${TRICKLE}/trickle.bin
+cra://debug?downloadState=first&until=progress
+wait 1
+cra://debug?mcpScreenshot=first-load
+expect-log mcp screenshot first-load: failed: The page has no committed document to capture\.
+cra://debug?download=cancel
+wait 1
 cra://open?url=${ORIGIN}/page.html?n=shot
 expect-log loaded 127\.0\.0\.1
 wait 2
@@ -19,13 +28,5 @@ cra://debug?downloadState=link&until=progress
 wait 1
 cra://debug?mcpScreenshot=after-link
 expect-log mcp screenshot after-link: image [1-9][0-9]+x[1-9][0-9]+ says
-cra://debug?download=cancel
-wait 1
-# A tab whose first load is a download: nothing to capture, refused at once.
-cra://open?url=${TRICKLE}/trickle.bin
-cra://debug?downloadState=first&until=progress
-wait 1
-cra://debug?mcpScreenshot=first-load
-expect-log mcp screenshot first-load: failed: The page has no committed document to capture\.
 cra://debug?download=cancel
 wait 1

@@ -1,0 +1,57 @@
+{"format": 1, "source": "SidebarAddressPanel.swift", "functions": [
+{"id": "SidebarAddressPanel.bottomPadding", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10.5}
+]},
+{"id": "SidebarAddressPanel.caretRoom", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "SidebarAddressPanel.chrome", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 110}
+]},
+{"id": "SidebarAddressPanel.cornerRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "SidebarAddressPanel.fieldMax", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 610}
+]},
+{"id": "SidebarAddressPanel.fieldMin", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 240}
+]},
+{"id": "SidebarAddressPanel.fontSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "SidebarAddressPanel.height(rows:)", "takes": [["rows", "Int"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"rows":6}, "out": 357.5},
+  {"name": "edge 2", "in": {"rows":0}, "out": 45},
+  {"name": "edge 3", "in": {"rows":3600}, "out": 180057.5},
+  {"name": "edge 4", "in": {"rows":11}, "out": 607.5},
+  {"name": "edge 5", "in": {"rows":1}, "out": 107.5},
+  {"name": "edge 6", "in": {"rows":312}, "out": 15657.5}
+]},
+{"id": "SidebarAddressPanel.inputHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 45}
+]},
+{"id": "SidebarAddressPanel.rowGap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "SidebarAddressPanel.rowHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 46}
+]},
+{"id": "SidebarAddressPanel.rowsTop", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "SidebarAddressPanel.width(textWidth:available:)", "takes": [["textWidth", "Double"], ["available", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"available":24,"textWidth":46}, "out": 16},
+  {"name": "edge 2", "in": {"available":2.51,"textWidth":45}, "out": 0},
+  {"name": "edge 3", "in": {"available":388.7,"textWidth":1.01}, "out": 350},
+  {"name": "edge 4", "in": {"available":350,"textWidth":0}, "out": 342},
+  {"name": "edge 5", "in": {"available":719,"textWidth":255}, "out": 367},
+  {"name": "edge 6", "in": {"available":63,"textWidth":5}, "out": 55},
+  {"name": "from the tests 1", "in": {"available":5,"textWidth":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"available":500,"textWidth":667.8}, "out": 492},
+  {"name": "from the tests 3", "in": {"available":1700,"textWidth":244.9}, "out": 356.9}
+]},
+{"id": "SidebarAddressPanel.windowMargin", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 8}
+]}
+]}

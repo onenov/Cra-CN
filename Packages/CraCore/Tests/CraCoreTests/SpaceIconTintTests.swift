@@ -2,19 +2,27 @@ import CraCore
 import Foundation
 import Testing
 
-/// A space's own picture takes the theme's ink: always when it's of one colour, and in two shades while its space is closed
-/// when it's of several.
+/// A space's own picture has its colours while its space is open and takes the theme's ink while it's closed, in two shades
+/// when it's of several colours. A black, white or grey one is always in the ink.
 struct SpaceIconTintTests {
     private func px(_ r: UInt8, _ g: UInt8, _ b: UInt8, _ a: UInt8) -> [UInt8] {
         // Premultiplied, as a bitmap holds it.
         [UInt8(Int(r) * Int(a) / 255), UInt8(Int(g) * Int(a) / 255), UInt8(Int(b) * Int(a) / 255), a]
     }
 
-    @Test func aOneColourPictureWithSoftEdgesIsOneColour() {
-        let logo = px(200, 30, 30, 255) + px(200, 30, 30, 120) + px(0, 0, 0, 0) + px(255, 255, 255, 10)
-        #expect(SpaceIconTint.isOneColor(rgba: logo))
-        #expect(!SpaceIconTint.isOneColor(rgba: px(200, 30, 30, 255) + px(30, 30, 200, 255)))
-        #expect(!SpaceIconTint.isOneColor(rgba: px(0, 0, 0, 0)))
+    @Test func aPictureWithSoftEdgesIsOfTheColourItsSolidPartsHave() {
+        let logo = px(200, 30, 30, 120) + px(200, 30, 30, 255) + px(0, 0, 0, 0) + px(255, 255, 255, 10)
+        #expect(SpaceIconTint.colors(rgba: logo) == .one)
+        #expect(SpaceIconTint.colors(rgba: px(200, 30, 30, 255) + px(30, 30, 200, 255)) == .several)
+        #expect(SpaceIconTint.colors(rgba: px(0, 0, 0, 0)) == .several)
+    }
+
+    /// A black that leans a little to green or navy is still one no dark theme could show.
+    @Test func aNearlyGreyPictureIsNeutral() {
+        #expect(SpaceIconTint.colors(rgba: px(42, 46, 40, 255)) == .neutral)
+        #expect(SpaceIconTint.colors(rgba: px(20, 28, 60, 255)) == .neutral)
+        #expect(SpaceIconTint.colors(rgba: px(255, 255, 255, 255)) == .neutral)
+        #expect(SpaceIconTint.colors(rgba: px(20, 40, 110, 255)) == .one)
     }
 
     @Test func anotherPictureClearsTheTint() throws {
@@ -31,11 +39,18 @@ struct SpaceIconTintTests {
         #expect(space.iconImageTinted == nil)
     }
 
-    @Test func onlyAPictureOfSeveralColoursChangesWithItsSpace() {
-        #expect(SpaceIconTint.style(isOneColor: true, open: true) == .ink)
-        #expect(SpaceIconTint.style(isOneColor: true, open: false) == .ink)
-        #expect(SpaceIconTint.style(isOneColor: false, open: true) == .ownColors)
-        #expect(SpaceIconTint.style(isOneColor: false, open: false) == .twoShades)
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3100"))
+    func aPictureOfOneRealColourHasItWhileItsSpaceIsOpen() {
+        let teal = SpaceIconTint.colors(rgba: px(43, 226, 199, 255))
+        #expect(SpaceIconTint.style(teal, open: true) == .ownColors)
+        #expect(SpaceIconTint.style(teal, open: false) == .ink)
+    }
+
+    @Test func aNeutralPictureStaysInTheInkAndOneOfSeveralColoursIsInTwoShadesWhileClosed() {
+        #expect(SpaceIconTint.style(.neutral, open: true) == .ink)
+        #expect(SpaceIconTint.style(.neutral, open: false) == .ink)
+        #expect(SpaceIconTint.style(.several, open: true) == .ownColors)
+        #expect(SpaceIconTint.style(.several, open: false) == .twoShades)
     }
 
     /// A red and white flag: red carries the full ink on a light theme, white on a dark one, and what's clear stays clear.

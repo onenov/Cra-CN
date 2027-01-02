@@ -66,11 +66,19 @@ public enum ArchiveSync {
     }
 
     public static func gone(seen before: [Seen], after: [ArchivedItem], known: [UUID: Date], now: Date) -> [UUID: Date] {
+        gone(seen: before, after: after, limit: 0, known: known, now: now)
+    }
+
+    /// The same for an archive that keeps `limit` entries, which is what tells the limit from a person (#3230): it drops
+    /// nothing until what is there now and what left are more than it keeps. Below that, the oldest tab that left was
+    /// taken out like any other, and came back from the other Mac when it wasn't noted.
+    public static func gone(seen before: [Seen], after: [ArchivedItem], limit: Int, known: [UUID: Date], now: Date) -> [UUID: Date] {
         let since = now.addingTimeInterval(-window)
         var gone = known.filter { $0.value.isAtOrAfter(since) }
         let kept = Set(after.map(\.id))
-        let oldestKept = after.map(\.archivedAt).min()
-        for entry in before where !kept.contains(entry.id) && entry.at.isAtOrAfter(since) {
+        let left = before.filter { !kept.contains($0.id) }
+        let oldestKept = after.count + left.count > limit ? after.map(\.archivedAt).min() : nil
+        for entry in left where entry.at.isAtOrAfter(since) {
             // The limit never empties an archive: with none kept, everything that went was taken out (Clear, browsing data).
             if let oldestKept, entry.at < oldestKept { continue }
             gone[entry.id] = now

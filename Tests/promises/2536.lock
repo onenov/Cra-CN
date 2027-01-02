@@ -1,0 +1,9 @@
+#2536  Packages/CraCore/Tests/CraCoreTests/SettingsGateTests.swift::todayOnlyShowsUnderCards  a9355e86690b
+#2536  Packages/CraCore/Tests/CraCoreTests/TabGroupCardsTests.swift::todayOnlyIsOffUntilTurnedOn  bea84dcf042b
+#2536  Packages/CraCore/Tests/CraCoreTests/TabGroupCardsTests.swift::todayOnlyKeepsCardsBelowTheLine  209937a83fc5
+#2536  Tests/CommandBarIndexTests.swift::folderRowsAreNamedByTheirSection  5226fba9c6ff
+#2536  Tests/Scenarios/folder-cards-today-only-auto-color.scenario  bb4f3a5b4632
+#2536  Tests/Scenarios/folder-cards-today-only-extension.scenario  d1468d0189cc
+#2536  Tests/Scenarios/folder-cards-today-only.scenario  1792bbe81dd6
+#2536  Tests/StoreTests.swift::todayOnlyMakesGroupsOnlyInToday  3c11fe56403a
+#2536  Tests/StoreTests.swift::todayOnlyTakesPinnedFoldersOffCards  f096ac8be84a

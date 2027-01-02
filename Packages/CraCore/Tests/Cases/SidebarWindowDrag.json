@@ -1,0 +1,10 @@
+{"format": 1, "source": "SidebarWindowDrag.swift", "functions": [
+{"id": "SidebarWindowDrag.movesWindow(in:disableEmptySpaceDrag:)", "takes": [["region", "SidebarWindowDrag.Region"], ["disableEmptySpaceDrag", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"disableEmptySpaceDrag":false,"region":"emptySpace"}, "out": true},
+  {"name": "edge 2", "in": {"disableEmptySpaceDrag":false,"region":"topStrip"}, "out": true},
+  {"name": "edge 3", "in": {"disableEmptySpaceDrag":false,"region":"toolbar"}, "out": true},
+  {"name": "edge 4", "in": {"disableEmptySpaceDrag":true,"region":"emptySpace"}, "out": false},
+  {"name": "edge 5", "in": {"disableEmptySpaceDrag":true,"region":"topStrip"}, "out": true},
+  {"name": "edge 6", "in": {"disableEmptySpaceDrag":true,"region":"toolbar"}, "out": true}
+]}
+]}

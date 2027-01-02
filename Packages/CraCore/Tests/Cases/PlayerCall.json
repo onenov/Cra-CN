@@ -1,0 +1,42 @@
+{"format": 1, "source": "PlayerCall.swift", "functions": [
+{"id": "PlayerCall.cardChange(capturing:hasCard:madeByCall:)", "takes": [["capturing", "Bool"], ["hasCard", "Bool"], ["madeByCall", "Bool"]], "gives": "PlayerCall.CardChange", "cases": [
+  {"name": "edge 1", "in": {"capturing":false,"hasCard":false,"madeByCall":false}, "out": "none"},
+  {"name": "edge 2", "in": {"capturing":false,"hasCard":true,"madeByCall":true}, "out": "remove"},
+  {"name": "edge 3", "in": {"capturing":true,"hasCard":false,"madeByCall":false}, "out": "make"},
+  {"name": "edge 4", "in": {"capturing":true,"hasCard":true,"madeByCall":false}, "out": "none"},
+  {"name": "edge 5", "in": {"capturing":false,"hasCard":false,"madeByCall":true}, "out": "none"},
+  {"name": "edge 6", "in": {"capturing":false,"hasCard":true,"madeByCall":false}, "out": "none"},
+  {"name": "edge 7", "in": {"capturing":true,"hasCard":false,"madeByCall":true}, "out": "make"},
+  {"name": "edge 8", "in": {"capturing":true,"hasCard":true,"madeByCall":true}, "out": "none"}
+]},
+{"id": "PlayerCall.enabled(_:)", "takes": [["self", "PlayerCall"], ["button", "PlayerCall.Button"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"button":"microphone","self":{"cameraOn":false,"canToggleCamera":false,"canToggleMicrophone":true,"microphoneOn":true}}, "out": true},
+  {"name": "edge 2", "in": {"button":"camera","self":{"cameraOn":true,"canToggleCamera":false,"canToggleMicrophone":false,"microphoneOn":true}}, "out": false},
+  {"name": "from the tests 1", "in": {"button":"camera","self":{"cameraOn":true,"canToggleCamera":true,"canToggleMicrophone":true,"microphoneOn":true}}, "out": true},
+  {"name": "from the tests 2", "in": {"button":"microphone","self":{"cameraOn":true,"canToggleCamera":false,"canToggleMicrophone":false,"microphoneOn":true}}, "out": false}
+]},
+{"id": "PlayerCall.help(_:)", "takes": [["self", "PlayerCall"], ["button", "PlayerCall.Button"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"button":"camera","self":{"cameraOn":true,"canToggleCamera":true,"canToggleMicrophone":true,"microphoneOn":true}}, "out": "Toggle Camera"},
+  {"name": "edge 2", "in": {"button":"microphone","self":{"cameraOn":true,"canToggleCamera":false,"canToggleMicrophone":true,"microphoneOn":false}}, "out": "Toggle Microphone"},
+  {"name": "edge 3", "in": {"button":"camera","self":{"cameraOn":false,"canToggleCamera":false,"canToggleMicrophone":false,"microphoneOn":true}}, "out": ""},
+  {"name": "from the tests 1", "in": {"button":"microphone","self":{"cameraOn":true,"canToggleCamera":false,"canToggleMicrophone":false,"microphoneOn":true}}, "out": ""}
+]},
+{"id": "PlayerCall.read(capturing:actions:microphone:camera:)", "takes": [["capturing", "Bool"], ["actions", "[String]"], ["microphone", "String?"], ["camera", "String?"]], "gives": "PlayerCall?", "cases": [
+  {"name": "edge 1", "in": {"actions":["https://github.com/crabrowser/cra/issues/1054","https://github.com/crabrowser/cra/issues/1054","off","togglemicrophone","-1","-1"],"camera":"","capturing":true,"microphone":"togglemicrophoe"}, "out": {"cameraOn":true,"canToggleCamera":false,"canToggleMicrophone":true,"microphoneOn":true}},
+  {"name": "edge 2", "in": {"actions":[],"camera":" off ","capturing":false,"microphone":null}, "out": null},
+  {"name": "edge 3", "in": {"actions":[" togglemicrophone ","%2f%zz"],"camera":null,"capturing":false,"microphone":null}, "out": null},
+  {"name": "edge 4", "in": {"actions":["video.fill","","off"],"camera":"togglecamera-cmd+shift+t","capturing":true,"microphone":""}, "out": {"cameraOn":true,"canToggleCamera":false,"canToggleMicrophone":false,"microphoneOn":true}},
+  {"name": "edge 5", "in": {"actions":["togglemi"],"camera":"192.168.0.1","capturing":false,"microphone":"dimmed buttons have no tooltip"}, "out": null},
+  {"name": "edge 6", "in": {"actions":["https://github.com/crabrowser/cra/issues/1054 https://github.com/crabrowser/cra/issues/1054","<b class=\"x\">&amp;</b>","off","key=value","dimmed buttons have no tooltip","togglecamera"],"camera":"play","capturing":true,"microphone":"chrome://settings"}, "out": {"cameraOn":true,"canToggleCamera":true,"canToggleMicrophone":false,"microphoneOn":true}},
+  {"name": "from the tests 1", "in": {"actions":[],"camera":null,"capturing":true,"microphone":null}, "out": {"cameraOn":true,"canToggleCamera":false,"canToggleMicrophone":false,"microphoneOn":true}},
+  {"name": "from the tests 2", "in": {"actions":["togglemicrophone"],"camera":null,"capturing":true,"microphone":"off"}, "out": {"cameraOn":true,"canToggleCamera":false,"canToggleMicrophone":true,"microphoneOn":false}},
+  {"name": "from the tests 3", "in": {"actions":["togglemicrophone","togglecamera"],"camera":null,"capturing":true,"microphone":null}, "out": {"cameraOn":true,"canToggleCamera":true,"canToggleMicrophone":true,"microphoneOn":true}},
+  {"name": "word mic", "in": {"actions":["mic"],"camera":null,"capturing":true,"microphone":"off"}, "out": {"cameraOn":true,"canToggleCamera":false,"canToggleMicrophone":false,"microphoneOn":false}}
+]},
+{"id": "PlayerCall.symbol(_:)", "takes": [["self", "PlayerCall"], ["button", "PlayerCall.Button"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"button":"microphone","self":{"cameraOn":true,"canToggleCamera":true,"canToggleMicrophone":false,"microphoneOn":false}}, "out": "mic.slash"},
+  {"name": "edge 2", "in": {"button":"camera","self":{"cameraOn":false,"canToggleCamera":false,"canToggleMicrophone":true,"microphoneOn":false}}, "out": "video.slash.fill"},
+  {"name": "edge 3", "in": {"button":"camera","self":{"cameraOn":true,"canToggleCamera":true,"canToggleMicrophone":true,"microphoneOn":false}}, "out": "video.fill"},
+  {"name": "edge 4", "in": {"button":"microphone","self":{"cameraOn":false,"canToggleCamera":false,"canToggleMicrophone":false,"microphoneOn":true}}, "out": "mic"}
+]}
+]}

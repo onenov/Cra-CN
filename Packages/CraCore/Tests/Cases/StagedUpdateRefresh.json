@@ -1,0 +1,50 @@
+{"format": 1, "source": "StagedUpdateRefresh.swift", "functions": [
+{"id": "StagedUpdateRefresh.Swap.answer(stagedCopy:userInitiated:)", "takes": [["self", "StagedUpdateRefresh.Swap"], ["stagedCopy", "Bool"], ["userInitiated", "Bool"]], "gives": "StagedUpdateRefresh.Swap.Answer", "cases": [
+  {"name": "edge 1", "in": {"self":{"newest":"8","restarts":true,"step":"cancelling","waiting":"6/6"},"stagedCopy":true,"userInitiated":false}, "out": {"result":"cancelStaged","self":{"changed":{"cancels":1}}}},
+  {"name": "edge 2", "in": {"self":{"newest":"https://www.example.com/path/page.html?q=1&b=two#part","restarts":false,"waiting":"Hello World"},"stagedCopy":true,"userInitiated":false}, "out": {"result":"cancelStaged","self":{"changed":{"cancels":1,"step":"cancelling"}}}},
+  {"name": "edge 3", "in": {"self":{"newest":"8-A","restarts":false,"step":"fetching","waiting":""},"stagedCopy":false,"userInitiated":true}, "out": {"result":"dismiss","self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"self":{"newest":"key=value","restarts":true,"step":"lettingGo","waiting":"-1"},"stagedCopy":false,"userInitiated":true}, "out": {"result":"install","self":{"changed":{"step":"fetching"}}}},
+  {"name": "edge 5", "in": {"self":{"newest":" æøå É 日本語 ","restarts":false,"step":"lettingGo","waiting":"a\nb\tc"},"stagedCopy":false,"userInitiated":true}, "out": {"result":"dismiss","self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"self":{"newest":"*.example.com","restarts":false,"waiting":""},"stagedCopy":false,"userInitiated":false}, "out": {"result":"giveUp","self":{"changed":{}}}}
+]},
+{"id": "StagedUpdateRefresh.answerTimeout", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "StagedUpdateRefresh.cancelAttempts", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "StagedUpdateRefresh.freshForRestart", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 3600}
+]},
+{"id": "StagedUpdateRefresh.giveUpAfter", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 60}
+]},
+{"id": "StagedUpdateRefresh.interval", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 28800}
+]},
+{"id": "StagedUpdateRefresh.isDue(lastRead:now:beforeRestart:)", "takes": [["lastRead", "Date?"], ["now", "Date"], ["beforeRestart", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"beforeRestart":true,"lastRead":"2026-01-15T12:01:00Z","now":"2026-01-13T12:00:00Z"}, "out": false},
+  {"name": "edge 2", "in": {"beforeRestart":true,"lastRead":null,"now":"2026-01-28T00:00:00Z"}, "out": true},
+  {"name": "edge 3", "in": {"beforeRestart":true,"lastRead":"2026-01-15T12:00:00Z","now":"2026-01-15T12:00:00.500Z"}, "out": false},
+  {"name": "edge 4", "in": {"beforeRestart":false,"lastRead":"2026-01-15T12:00:00.500Z","now":"2026-01-15T12:00:00.500Z"}, "out": false}
+]},
+{"id": "StagedUpdateRefresh.replacement(for:running:system:in:tried:)", "takes": [["waiting", "String"], ["running", "String"], ["system", "String"], ["feed", "[AppcastRelease]"], ["tried", "Set<String>"]], "gives": "AppcastRelease?", "cases": [
+  {"name": "edge 1", "in": {"feed":[{"archiveURL":".dmg.zip","build":".zip","version":".zip"}],"running":"A","system":"github.com/a/b","tried":["1.0.8","26.2.0"],"waiting":"NEVER BACK TO AN OLDER ONE"}, "out": null},
+  {"name": "edge 2", "in": {"feed":[{"archiveURL":" .zip","build":"enclosurehttps://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg","version":"https://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg"}],"running":"{\"a\":1}","system":"192.168.0.1","tried":[],"waiting":"202612261300#ff8800"}, "out": {"archiveURL":" .zip","build":"enclosurehttps://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg","minimumSystem":null,"minimumUpdateBuild":null,"version":"https://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg"}},
+  {"name": "edge 3", "in": {"feed":[{"archiveURL":" javascript:alert(1) ","build":"","version":"#ff8800"},{"archiveURL":"202611171200-.zip","build":"enclosurehttps://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg","minimumUpdateBuild":"never back to an older one.<b class=\"x\">&amp;</b>","version":"https://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg"}],"running":"#ff8800","system":"202612261300202612261300","tried":["1.0.8","  192.168.0.1  "],"waiting":" 192.168.0.1 "}, "out": null},
+  {"name": "edge 4", "in": {"feed":[{"archiveURL":"chrome:/settings","build":"example.com202611131845","minimumUpdateBuild":"26.2.0","version":"https://example.com/Cra.zip"}],"running":"26.2.0","system":"../../etc26.2.0","tried":[],"waiting":"26.2.0"}, "out": {"archiveURL":"chrome:/settings","build":"example.com202611131845","minimumSystem":null,"minimumUpdateBuild":"26.2.0","version":"https://example.com/Cra.zip"}},
+  {"name": "edge 5", "in": {"feed":[{"archiveURL":"1.0.8/||ads.example.com^","build":"true","minimumSystem":"<b class=\"x\">&amp;</b>whatever the feed's order","minimumUpdateBuild":null,"version":"👩‍👩‍👧🇩🇰1.0.8"},{"archiveURL":".dmg.zip","build":"http://localhost:3000","version":".zip"}],"running":"true","system":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","tried":["26.2.0"],"waiting":"true"}, "out": null},
+  {"name": "edge 6", "in": {"feed":[],"running":"[1,2]","system":"a,b;c","tried":["1.0.8","whatever the feed's order#ff8800"],"waiting":"1"}, "out": null},
+  {"name": "edge 7", "in": {"feed":[{"archiveURL":"0","build":"👩‍👩‍👧🇩🇰","version":"https://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg<html>Not Found"}],"running":"1.0.8.<b class=\"x\">&amp;</b>","system":"key=value","tried":[],"waiting":"26.2.0"}, "out": {"archiveURL":"0","build":"👩‍👩‍👧🇩🇰","minimumSystem":null,"minimumUpdateBuild":null,"version":"https://github.com/VictorKildahl/cra/releases/download/v0.1.43/Cra-Intel.dmg<html>Not Found"}},
+  {"name": "edge 8", "in": {"feed":[{"archiveURL":"chrome:/settings","build":"example.com202611131845","minimumSystem":"26.2.0","version":"https://example.com/Cra.zip"}],"running":"26.2.026.2.0","system":"1.0.8","tried":["26.2.026.2.0","1.0.8"],"waiting":"1.0.81.0.8"}, "out": null},
+  {"name": "edge 9", "in": {"feed":[{"archiveURL":"202612261300","build":"never back to an older one","minimumSystem":"https://www.example.com/path/page.html?q=1&b=two#part1.0.8","minimumUpdateBuild":"1.0.8","version":"1.0.8"}],"running":"1.0.8never back to an older one","system":"whatever the feed's order","tried":[],"waiting":"%2F%zz1.0.8"}, "out": {"archiveURL":"202612261300","build":"never back to an older one","minimumSystem":"https://www.example.com/path/page.html?q=1&b=two#part1.0.8","minimumUpdateBuild":"1.0.8","version":"1.0.8"}},
+  {"name": "edge 10", "in": {"feed":[{"archiveURL":"26.","build":"a\nb\tc","minimumSystem":"github.com/a/b","minimumUpdateBuild":"1.0.8","version":"cd+shift+t"},{"archiveURL":".zip","build":"fi","minimumSystem":null,"version":"0.1.46"},{"archiveURL":"whatever the feed's order","build":"0","minimumSystem":"null","minimumUpdateBuild":"null26.2.0","version":"||ads.example.com^"}],"running":"true","system":"1.0.8","tried":["1.0.8","26.2.0","0"],"waiting":"a\nb\tc"}, "out": {"archiveURL":".zip","build":"fi","minimumSystem":null,"minimumUpdateBuild":null,"version":"0.1.46"}}
+]},
+{"id": "StagedUpdateRefresh.retryDelay(afterFailures:)", "takes": [["failures", "Int"]], "gives": "Double?", "cases": [
+  {"name": "edge 1", "in": {"failures":1}, "out": 60},
+  {"name": "edge 2", "in": {"failures":300}, "out": null},
+  {"name": "edge 3", "in": {"failures":4}, "out": 3600},
+  {"name": "edge 4", "in": {"failures":2}, "out": 300},
+  {"name": "edge 5", "in": {"failures":3}, "out": 900}
+]}
+]}

@@ -91,6 +91,8 @@ final class SuggestionEngine {
     var safariEngineCommand: () -> String? = { nil }
     /// The extensions of the browser window's page in front, as Arc's "Extension: <name>" rows (ExtensionCommand, #1580).
     var extensionCommands: () -> [ExtensionCommand.Item] = { [] }
+    /// Whether the window in front has what a command needs to do anything; one without it isn't listed (CommandNeed, #3207).
+    var commandNeedMet: (CommandNeed) -> Bool = { _ in true }
     /// Whether the icon of an extension that made a tab group is on hand for that group's row, by the group (GroupIcon).
     var groupMakerIcon: (_ extensionID: String, _ group: UUID) -> Bool = { _, _ in false }
 
@@ -138,6 +140,7 @@ final class SuggestionEngine {
             historyStamp: index.history.stamp,
             sourceCap: sourceCap,
             folderCards: settings.folderCards,
+            folderCardsTodayOnly: settings.folderCardsTodayOnly,
             excludedSites: settings.commandBarExcludedSites,
             learned: learned
         )
@@ -242,7 +245,7 @@ final class SuggestionEngine {
         if case .newTab = mode, let folderSpace, let space = store.space(folderSpace) {
             // The bar shows `maxRows` rows: a folder named as typed comes first, and otherwise at most one
             // whose name has a word the query finds, so a letter or two never pushes the tabs out.
-            let folders = searchableFolders(in: space, cards: settings.folderCards, siteIcons: settings.siteIconsOnFolders)
+            let folders = searchableFolders(in: space, settings: settings)
             let named = folders.filter { $0.title.lowercased() == q }
             let begins = folders.filter { f in
                 f.title.lowercased() != q && FolderMoveTarget.names(q, in: f.title.lowercased())
@@ -450,6 +453,7 @@ final class SuggestionEngine {
         let historyStamp: HistoryStamp
         let sourceCap: Int
         let folderCards: Bool
+        let folderCardsTodayOnly: Bool
         let excludedSites: [String]
         let learned: String?
     }
@@ -460,17 +464,20 @@ final class SuggestionEngine {
         let scoredAt: Date
     }
 
-    /// A space's Show in Sidebar rows, made once per opening, and again when Open folders on cards is turned on or off
-    /// or Site icons on folders while the bar is open, as either changes the icon of every group (`cards`, `siteIcons`).
-    private var folderRows: (space: UUID, cards: Bool, siteIcons: Bool, rows: [Suggestion])?
+    /// A space's Show in Sidebar rows, made once per opening, and again when Open folders on cards, its Cards in Today only
+    /// or Site icons on folders is turned on or off while the bar is open, as each changes groups' icons
+    /// (`pinnedCards`, `todayCards`, `siteIcons`).
+    private var folderRows: (space: UUID, pinnedCards: Bool, todayCards: Bool, siteIcons: Bool, rows: [Suggestion])?
 
-    private func searchableFolders(in space: Space, cards: Bool, siteIcons: Bool) -> [Suggestion] {
-        if let folderRows, folderRows.space == space.id, folderRows.cards == cards, folderRows.siteIcons == siteIcons {
+    private func searchableFolders(in space: Space, settings: AppSettings) -> [Suggestion] {
+        let pinnedCards = settings.cards(inToday: false), todayCards = settings.cards(inToday: true), siteIcons = settings.siteIconsOnFolders
+        if let folderRows, folderRows.space == space.id, folderRows.pinnedCards == pinnedCards, folderRows.todayCards == todayCards,
+           folderRows.siteIcons == siteIcons {
             return folderRows.rows
         }
         var rows: [Suggestion] = []
         guard !store.isLocked(space: space.id) else { return rows }
-        func collect(in parent: UUID) {
+        func collect(in parent: UUID, cards: Bool) {
             for folder in store.children(of: parent) where folder.isFolder && !folder.isTabGroup {
                 // The icon its sidebar row draws (GroupIcon): on cards a group's logo, picked icon or extension's own, and Group under it.
                 let icon = GroupIcon.shown(folder, item: store.item, cards: cards, siteIcons: siteIcons,
@@ -479,12 +486,12 @@ final class SuggestionEngine {
                                        title: folder.displayTitle, subtitle: TabGroupEdits.containerName(cards: cards),
                                        url: nil, faviconKey: icon.key,
                                        symbol: icon.symbol, trailing: L10n.tr("Show in Sidebar"), score: 0))
-                collect(in: folder.id)
+                collect(in: folder.id, cards: cards)
             }
         }
-        collect(in: space.pinnedContainerID)
-        collect(in: space.todayContainerID)
-        folderRows = (space.id, cards, siteIcons, rows)
+        collect(in: space.pinnedContainerID, cards: pinnedCards)
+        collect(in: space.todayContainerID, cards: todayCards)
+        folderRows = (space.id, pinnedCards, todayCards, siteIcons, rows)
         return rows
     }
 
@@ -1164,6 +1171,8 @@ final class SuggestionEngine {
         }
         // The commands of cards only while Open folders on cards is on (TabGroupEdits.offers).
         let cards = folderCards ?? store.settings.folderCards
+        // New Folder makes a pinned folder, and Pin to lists pinned folders.
+        let pinnedCards = store.settings.cards(inToday: false)
         let pageURL = currentTabID.flatMap { store.item($0)?.tab?.url }
         let lock = store.lockState(space: store.focusedSpaceID), standalone = store.isStandalone(space: store.focusedSpaceID)
         for a in bindings.actions where (scoped ? ActionSearchScope.lists(actionID: a.id, inCommandBar: a.inCommandBar) : a.inCommandBar)
@@ -1173,14 +1182,15 @@ final class SuggestionEngine {
             // On cards New Folder is New Group (TabGroupEdits.commandName). The row shows the name in Cra's language; typing
             // finds it by that name, its English one, Arc's other words for it (#2590), and the search words its
             // translators gave it (#240).
-            let english = SpaceLockCommand.name(a.id, name: TabGroupEdits.commandName(a.id, name: a.name, cards: cards), state: lock)
+            let english = SpaceLockCommand.name(a.id, name: TabGroupEdits.commandName(a.id, name: a.name, cards: pinnedCards), state: lock)
             let name = L10n.lookup(english)
             let triggers = a.triggers + ActionAliases.words(a.id) + L10n.searchWords(a.id)
             var s = L10n.searchNames(english).map { nameScore($0, triggers: triggers) }.max() ?? 0
             if scoped { s = ActionSearchScope.score(s, typed: q, words: a.triggers) }
-            guard s > 0 else { continue }
+            // Asked last: only the commands the text names look at the window.
+            guard s > 0, CommandNeed.canAct(a.id, met: commandNeedMet) else { continue }
             out.append((Suggestion(id: "cmd:\(a.id)", kind: .command(a.id), title: name, subtitle: L10n.tr("Command"),
-                                   url: nil, faviconKey: nil, symbol: a.symbol ?? "command", trailing: a.primary?.display, score: s,
+                                   url: nil, faviconKey: nil, symbol: a.symbol, trailing: a.primary?.display, score: s,
                                    startsName: s >= Self.startsNameScore),
                         store.ranking.commandUsage[a.id] ?? 0))
         }
@@ -1190,7 +1200,7 @@ final class SuggestionEngine {
             if s > 0 {
                 let id = NewDocumentApp.commandID
                 out.append((Suggestion(id: "cmd:\(id)", kind: .command(id), title: doc.commandName, subtitle: L10n.tr("Command"),
-                                       url: nil, faviconKey: nil, symbol: "doc.badge.plus", trailing: nil, score: s,
+                                       url: nil, faviconKey: nil, symbol: ActionSymbols.name(for: id), trailing: nil, score: s,
                                        startsName: s >= Self.startsNameScore),
                             store.ranking.commandUsage[id] ?? 0))
             }
@@ -1256,7 +1266,7 @@ final class SuggestionEngine {
         // of a word in its own name (not its path, so "Blandet" doesn't list every folder inside it), or by the row's own
         // words, "pin to rel" (#1832), also with a slip in it (#2798; FolderMoveTarget.score). Group on cards.
         if currentTabID != nil {
-            let kind = TabGroupEdits.containerName(cards: cards)
+            let kind = TabGroupEdits.containerName(cards: pinnedCards)
             let spaces = incognito ? [] : store.orderedSpaces.filter { !store.isLocked(space: $0.id) }
             for target in FolderMoveTarget.all(in: spaces, children: { self.store.children(of: $0) }) {
                 let m = target.score(query: q)

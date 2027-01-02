@@ -8,6 +8,5 @@ cra://open?url=${PAGE}?n=one
 expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
 cra://action/quickActions
 wait 2
-cra://debug?settingsLabels=empty
-expect-log settings labels empty: .*Quick Actions empty 1(,|$)
+until-log cra://debug?settingsLabels=empty settings labels empty: .*Quick Actions empty 1(,|$)
 reject-log fault:

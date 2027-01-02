@@ -432,6 +432,22 @@ struct PhonePinsTests {
             == [.rename(s.mail.id, String(repeating: "a", count: PhonePins.maximumTitleLength))])
     }
 
+    /// GitHub #3127: Save with the name untouched asked the Mac to make the page's title the tab's own name, and a title
+    /// that keeps moving stood still.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3127"))
+    func anUntouchedNameAsksTheMacForNothing() {
+        let s = Sidebar()
+        var pins = PhonePins()
+        pins.rename(tabID: s.mail.id, to: "BTCUSD 45,175", shown: "BTCUSD 45,175", in: s.doc, now: now)
+        #expect(pins.requests.isEmpty)
+        pins.rename(tabID: s.mail.id, to: "Bitcoin", shown: "BTCUSD 45,175", in: s.doc, now: now)
+        #expect(pins.requests.map(\.title) == ["Bitcoin"])
+        pins.rename(tabID: s.mail.id, to: "Bitcoin", shown: "Bitcoin", in: s.doc, now: now)
+        #expect(pins.requests.map(\.title) == ["Bitcoin"], "the name still waiting for the Mac stays")
+        pins.rename(tabID: s.mail.id, to: "", shown: "Bitcoin", in: s.doc, now: now)
+        #expect(pins.requests.map(\.title) == [nil], "emptied: the page's own title again")
+    }
+
     /// A pin made on the phone and not yet on a Mac can be named and removed as well.
     @Test(.bug("https://github.com/crabrowser/cra/issues/2866"))
     func aWaitingPinIsNamedAndRemovedToo() {
@@ -483,6 +499,118 @@ struct PhonePinsTests {
         let saved = try ModelFixtureTests.encoder.encode(loaded)
         #expect(String(decoding: saved, as: UTF8.self)
             == String(decoding: try ModelFixtureTests.data("recorded", "phone-pins-changes.json"), as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    // MARK: A long press on a folder in the phone's Spaces (X, @jst_tan 30 Dec 2026)
+
+    @Test func aFolderRenamedOnThePhoneTakesTheNameOnTheMac() {
+        let s = Sidebar()
+        var pins = PhonePins()
+        pins.renameFolder(s.docs.id, to: "Docs ", shown: "Docs", in: s.doc, now: now)
+        #expect(pins.requests.isEmpty, "saved as it was")
+        pins.renameFolder(s.docs.id, to: "Reading", shown: "Docs", in: s.doc, now: now)
+        pins.renameFolder(s.docs.id, to: " Papers ", shown: "Reading", in: s.doc, now: now)
+        #expect(pins.requests.map(\.title) == ["Papers"], "the last name only")
+        #expect(PhonePins.plan(pins.requests, in: s.doc, handled: [], now: now).steps == [.rename(s.docs.id, "Papers")])
+        #expect(pins.applied(to: s.doc, handled: [], now: now).items.first { $0.id == s.docs.id }?.title == "Papers")
+        pins.renameFolder(s.docs.id, to: "", shown: "Papers", in: s.doc, now: now)
+        #expect(pins.requests.map(\.title) == ["Folder"], "emptied, as in the Mac's row")
+    }
+
+    @Test func aFolderMovedOnThePhoneGoesLastInTheSpacesPinnedTabs() {
+        var s = Sidebar()
+        let there = SidebarItem.tab("https://play.example/", title: "There", parent: s.play.pinnedContainerID)
+        s.doc.items.append(there)
+        s.set(children: [there.id], of: s.play.pinnedContainerID)
+        var pins = PhonePins()
+        pins.moveFolder(s.docs.id, to: s.work.id, in: s.doc, now: now)
+        pins.moveFolder(s.docs.id, to: UUID(), in: s.doc, now: now)
+        #expect(pins.requests.isEmpty, "its own Space, and one that is gone")
+        pins.moveFolder(s.docs.id, to: s.play.id, in: s.doc, now: now)
+        #expect(PhonePins.plan(pins.requests, in: s.doc, handled: [], now: now).steps == [.moveFolder(s.docs.id, space: s.play.id)])
+        var shown = pins.applied(to: s.doc, handled: [], now: now)
+        #expect(shown.items.first { $0.id == s.play.pinnedContainerID }!.children == [there.id, s.docs.id])
+        #expect(shown.items.first { $0.id == s.work.pinnedContainerID }!.children == [s.mail.id, s.live.id])
+        #expect(PhonePins.folderPlace(of: s.specs.id, in: shown) == s.play.id, "the folder in it goes along")
+        // A page pinned to it there, then the folder back in Work: the page is still in it.
+        pins.toggle(url: "https://phone.example/a", title: "A", spaceID: s.play.id, folderID: s.docs.id, existing: nil, now: now.addingTimeInterval(1))
+        shown = pins.applied(to: s.doc, handled: [], now: now)
+        pins.moveFolder(s.docs.id, to: s.work.id, in: shown, now: now.addingTimeInterval(2))
+        shown = pins.applied(to: s.doc, handled: [], now: now.addingTimeInterval(2))
+        #expect(shown.items.first { $0.id == s.work.pinnedContainerID }!.children == [s.mail.id, s.live.id, s.docs.id])
+        #expect(shown.items.first { $0.id == s.docs.id }!.children == [s.specs.id, pins.requests[1].id])
+        // Back where an old copy has it, it still waits for a Mac to say so.
+        #expect(pins.pending(document: s.doc, handled: [pins.requests[0].id], now: now).last?.action == .moveFolder)
+    }
+
+    @Test func aFolderDeletedOnThePhoneGoesWithAllInIt() {
+        var s = Sidebar()
+        let page = SidebarItem.tab("https://a.example/", title: "Page", parent: s.specs.id)
+        s.doc.items.append(page)
+        s.set(children: [page.id], of: s.specs.id)
+        var pins = PhonePins()
+        pins.renameFolder(s.docs.id, to: "Papers", shown: "Docs", in: s.doc, now: now)
+        pins.deleteFolder(s.docs.id, in: s.doc, now: now)
+        #expect(pins.requests.map(\.action) == [.deleteFolder], "its waiting name goes too")
+        #expect(PhonePins.plan(pins.requests, in: s.doc, handled: [], now: now).steps == [.deleteFolder(s.docs.id)])
+        let shown = pins.applied(to: s.doc, handled: [], now: now)
+        #expect(!shown.items.contains { [s.docs.id, s.specs.id, page.id].contains($0.id) })
+        #expect(shown.items.first { $0.id == s.work.pinnedContainerID }!.children == [s.mail.id, s.live.id])
+        #expect(pins.pending(document: shown, handled: [], now: now).count == 1, "until a Mac lists it")
+        #expect(pins.pending(document: shown, handled: [pins.requests[0].id], now: now).isEmpty)
+        // A loop in another device's file ends.
+        s.set(children: [s.docs.id], of: s.specs.id)
+        #expect(!pins.applied(to: s.doc, handled: [], now: now).items.contains { [s.docs.id, s.specs.id].contains($0.id) })
+    }
+
+    /// Pinned folders have the menu, nested ones too. A live folder fills itself, a tab has its own menu, and Today's groups
+    /// have none; what a phone asks for one of those anyway is handled with nothing done.
+    @Test func onlyPinnedFoldersHaveTheFolderMenu() {
+        var s = Sidebar()
+        let inLive = SidebarItem.folder("In Live", parent: s.live.id)
+        let group = SidebarItem.folder("Group", parent: s.work.todayContainerID)
+        s.doc.items += [inLive, group]
+        s.set(children: [inLive.id], of: s.live.id)
+        s.set(children: [s.story.id, group.id], of: s.work.todayContainerID)
+        let spaces = MobileSpaces.spaces(in: s.doc, openFolders: [s.docs.id, s.live.id])
+        #expect(spaces[0].rows.filter(\.isEditableFolder).map(\.title) == ["Docs", "Specs"])
+        #expect(MobileSpaces.canEditFolder(s.docs.id, in: spaces))
+        #expect(!MobileSpaces.canEditFolder(s.docs.id, in: MobileSpaces.spaces(in: s.doc, locked: [s.work.id])), "a locked Space")
+        for id in [s.live.id, inLive.id, group.id, s.mail.id, UUID()] {
+            var pins = PhonePins()
+            pins.renameFolder(id, to: "X", shown: "", in: s.doc, now: now)
+            pins.moveFolder(id, to: s.play.id, in: s.doc, now: now)
+            pins.deleteFolder(id, in: s.doc, now: now)
+            #expect(pins.requests.isEmpty)
+            let asked: [PhonePins.Request] = [.renameFolder(folderID: id, title: "X", at: now), .moveFolder(folderID: id, spaceID: s.play.id, at: now),
+                                              .deleteFolder(folderID: id, at: now)]
+            #expect(PhonePins.plan(asked, in: s.doc, handled: [], now: now) == PhonePins.Plan(handled: asked.map(\.id)))
+        }
+    }
+
+    @Test func aFolderWithTabsAsksBeforeItIsDeletedAndAMoveToAnotherProfileToo() {
+        var s = Sidebar()
+        #expect(MobileFolderQuestion.deleting(s.docs.id, in: s.doc) == nil, "no tabs in it")
+        let page = SidebarItem.tab("https://a.example/", title: "Page", parent: s.specs.id)
+        s.doc.items.append(page)
+        s.set(children: [page.id], of: s.specs.id)
+        #expect(MobileFolderQuestion.deleting(s.docs.id, in: s.doc)?.title == "Delete “Docs”?")
+        #expect(MobileFolderQuestion.moving(s.docs.id, to: s.play.id, in: s.doc) == nil, "both on Default")
+        let profile = UUID(), play = s.doc.spaces.firstIndex { $0.id == s.play.id }!
+        s.doc.spaces[play].profileID = profile
+        #expect(MobileFolderQuestion.moving(s.docs.id, to: s.play.id, in: s.doc) == nil, "a profile that is gone is Default")
+        s.doc.profiles = [BrowserProfile(id: profile, name: "Home")]
+        let question = MobileFolderQuestion.moving(s.docs.id, to: s.play.id, in: s.doc)
+        #expect(question?.title == "Move tab to Play?" && question?.action == .move(to: s.play.id))
+    }
+
+    @Test func folderRequestsReadAndSave() throws {
+        let (loaded, recorded) = try ModelFixtureTests.load("phone-pins-folders.json", as: PhonePins.self)
+        #expect(loaded == recorded)
+        #expect(loaded.requests.map(\.action) == [.renameFolder, .moveFolder, .deleteFolder])
+        let saved = try ModelFixtureTests.encoder.encode(loaded)
+        #expect(String(decoding: saved, as: UTF8.self)
+            == String(decoding: try ModelFixtureTests.data("recorded", "phone-pins-folders.json"), as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines))
     }
 
     // MARK: The file

@@ -1,0 +1,37 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+FlippedView opacity 1.00→0.00 220 ms curve 0.42,0.00,0.58,1.00
+FlippedView transform.translation.y 360 ms curve 0.42,0.00,0.58,1.00
+NSButton opacity 1.00→0.00 220 ms curve 0.42,0.00,0.58,1.00
+NSImageView transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NSTextField opacity 1.00→0.00 220 ms curve 0.42,0.00,0.58,1.00
+NSTextField transform.translation.y 360 ms curve 0.42,0.00,0.58,1.00
+NSView position.x 400 ms spring mass=1.00 stiffness=939 damping=61.3
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+PagedGradientView colors 400 ms spring mass=1.00 stiffness=939 damping=61.3
+SpaceCreationButton opacity 1.00→0.00 220 ms curve 0.42,0.00,0.58,1.00
+SpaceCreationPicture opacity 2350 ms keyframes 283 linear
+SpaceCreationPicture transform 2350 ms keyframes 283 linear
+SpaceCreationRow opacity 1.00→0.00 220 ms curve 0.42,0.00,0.58,1.00
+SpaceCreationRow transform.translation.y 360 ms curve 0.42,0.00,0.58,1.00
+SpaceCreationView opacity 2350 ms keyframes 283 linear
+SpaceCreationView position.x 400 ms spring mass=1.00 stiffness=939 damping=61.3
+SpaceCreationView shadowOpacity 2350 ms keyframes 283 linear
+SpaceCreationView shadowRadius 2350 ms keyframes 283 linear
+SpaceCreationView transform 2350 ms keyframes 283 linear
+SpaceIconPicker.body SwiftUI 150 ms curve 0.00,0.00,0.58,1.00
+SpaceIconPicker.body SwiftUI 150 ms curve 0.00,0.00,0.58,1.00 (place 2)
+SpaceIconPicker.body SwiftUI 150 ms curve 0.00,0.00,0.58,1.00 (place 3)
+SpaceIconPicker.body SwiftUI 150 ms curve 0.00,0.00,0.58,1.00 (place 4)
+SpaceIconPicker.body SwiftUI 150 ms curve 0.00,0.00,0.58,1.00 (place 5)
+SpaceIconPicker.previewStage SwiftUI 150 ms curve 0.00,0.00,0.58,1.00
+SpaceIconPicker.previewStage SwiftUI 150 ms curve 0.00,0.00,0.58,1.00 (place 2)
+SpaceIconPicker.replaceButton SwiftUI 150 ms curve 0.00,0.00,0.58,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+SpacePagerView position.x 400 ms spring mass=1.00 stiffness=939 damping=61.3
+ThemeNoiseView opacity 0.00→0.01 400 ms spring mass=1.00 stiffness=939 damping=61.3
+ThemeNoiseView opacity 0.01→0.00 400 ms spring mass=1.00 stiffness=939 damping=61.3

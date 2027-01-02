@@ -1,0 +1,10 @@
+{"format": 1, "source": "LocalAgentsListener.swift", "functions": [
+{"id": "LocalAgentsListener.failure", "takes": [["self", "LocalAgentsListener"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":{"failed":{"reason":"[1,2]"}}}, "out": "Could not start: [1,2]"},
+  {"name": "edge 2", "in": {"self":"listening"}, "out": null},
+  {"name": "edge 3", "in": {"self":"off"}, "out": null},
+  {"name": "edge 4", "in": {"self":{"failed":{"reason":"appearanceLight-Could not start: %@"}}}, "out": "Could not start: appearanceLight-Could not start: %@"},
+  {"name": "edge 5", "in": {"self":{"failed":{"reason":"Could "}}}, "out": "Could not start: Could "},
+  {"name": "edge 6", "in": {"self":{"failed":{"reason":"Could not start: "}}}, "out": "Could not start: Could not start: "}
+]}
+]}

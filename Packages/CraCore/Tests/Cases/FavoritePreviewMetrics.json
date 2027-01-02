@@ -1,0 +1,59 @@
+{"format": 1, "source": "FavoritePreviewMetrics.swift", "functions": [
+{"id": "FavoritePreviewMetrics.buttonGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "FavoritePreviewMetrics.buttonInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 9.5}
+]},
+{"id": "FavoritePreviewMetrics.buttonSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 32}
+]},
+{"id": "FavoritePreviewMetrics.calendarHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 255}
+]},
+{"id": "FavoritePreviewMetrics.eventsLeft", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 42}
+]},
+{"id": "FavoritePreviewMetrics.eventsRight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "FavoritePreviewMetrics.hourHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 42}
+]},
+{"id": "FavoritePreviewMetrics.hoverInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "FavoritePreviewMetrics.inset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "FavoritePreviewMetrics.mailRowHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 84}
+]},
+{"id": "FavoritePreviewMetrics.maxHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 270}
+]},
+{"id": "FavoritePreviewMetrics.pageRowHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 36}
+]},
+{"id": "FavoritePreviewMetrics.width", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 238}
+]},
+{"id": "FavoritePreviewMotion.closeDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "FavoritePreviewMotion.closeDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.07}
+]},
+{"id": "FavoritePreviewMotion.closeScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.95}
+]},
+{"id": "FavoritePreviewMotion.openDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.075}
+]},
+{"id": "FavoritePreviewMotion.openScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "FavoritePreviewMotion.showDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]}
+]}

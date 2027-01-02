@@ -11,6 +11,8 @@ final class UpdatePrewarmer {
     private var repeating: ScheduledWork?
     private var running: Process?
     private var quitting = false
+    /// A program of a copy that is thrown away, stopped with it (abandon).
+    private var abandoned: Process?
 
     init(clock: Scheduler) { self.clock = clock }
 
@@ -41,6 +43,16 @@ final class UpdatePrewarmer {
         CraLog.note("update prewarm: \(p.executableURL?.lastPathComponent ?? "?") stopped, Cra quits")
     }
 
+    /// The staged copy is thrown away for a newer one: its program that runs now ends first, as when Cra quits, and its
+    /// files are left alone.
+    func abandon() {
+        stop()
+        guard let p = running, p.isRunning else { return }
+        abandoned = p
+        kill(p.processIdentifier, SIGKILL)
+        CraLog.note("update prewarm: \(p.executableURL?.lastPathComponent ?? "?") stopped, a newer update replaces it")
+    }
+
     private func runIfDue() {
         guard let build, running == nil, UpdatePrewarm.isDue(lastRun: lastRun, now: clock.now),
               let id = Bundle.main.bundleIdentifier else { return }
@@ -51,7 +63,7 @@ final class UpdatePrewarmer {
                 CraLog.note("update prewarm: \(picked.path) isn't signed as this Cra is; it doesn't run")
                 return
             }
-            await MainActor.run { self.run(picked) }
+            await MainActor.run { if self.build == build { self.run(picked) } }
         }
     }
 
@@ -108,6 +120,11 @@ final class UpdatePrewarmer {
                 .trimmingCharacters(in: .whitespacesAndNewlines)
             Task { @MainActor in
                 guard let self else { return }
+                if self.abandoned === p {
+                    self.abandoned = nil
+                    self.running = nil
+                    return
+                }
                 switch UpdatePrewarm.next(after: outcome, quitting: self.quitting) {
                 case .nothing: return
                 case .runNext:

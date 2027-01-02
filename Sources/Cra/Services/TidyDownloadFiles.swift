@@ -23,6 +23,45 @@ actor TidyDownloadFiles {
 
     typealias RemoveExisting = @Sendable (String) throws -> Void
 
+    /// WebKit leaves the bytes it has written behind on cancellation or failure (#3137).
+    /// Give each download a private folder on the destination volume, so only a finished
+    /// file ever appears under the chosen name.
+    struct WebKitFile: Sendable {
+        let destination: URL
+        let temporary: URL
+
+        fileprivate init(_ destination: URL) throws {
+            self.destination = destination
+            let folder = try FileManager.default.url(for: .itemReplacementDirectory, in: .userDomainMask,
+                                                     appropriateFor: destination, create: true)
+            temporary = folder.appendingPathComponent(destination.lastPathComponent)
+        }
+    }
+
+    func stageWebKit(_ destination: URL) -> WebKitFile? {
+        try? WebKitFile(destination)
+    }
+
+    func finishWebKit(_ file: WebKitFile, complete: Bool) -> URL? {
+        let fm = FileManager.default
+        defer { try? fm.removeItem(at: file.temporary.deletingLastPathComponent()) }
+        guard complete else { return nil }
+        var target = file.destination
+        // Another download may have finished under the same name in the meantime.
+        if fm.fileExists(atPath: target.path) {
+            target = DownloadFileName.unique(target.lastPathComponent, in: target.deletingLastPathComponent()) {
+                fm.fileExists(atPath: $0)
+            }
+        }
+        do {
+            try fm.moveItem(at: file.temporary, to: target)
+            return target
+        } catch {
+            CraLog.note("WebKit couldn't move the finished download into place")
+            return nil
+        }
+    }
+
     nonisolated static func trash(_ path: String) throws {
         try FileManager.default.trashItem(at: URL(fileURLWithPath: path), resultingItemURL: nil)
     }

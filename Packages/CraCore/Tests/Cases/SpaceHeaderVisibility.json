@@ -1,0 +1,38 @@
+{"format": 1, "source": "SpaceHeaderVisibility.swift", "functions": [
+{"id": "SpaceHeaderVisibility.canCollapsePinned(standalone:)", "takes": [["self", "SpaceHeaderVisibility"], ["standalone", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":true,"spaceCount":-1},"standalone":true}, "out": true},
+  {"name": "edge 2", "in": {"self":{"showOnSingleSpace":true,"showSpaceHeader":true,"spaceCount":1},"standalone":false}, "out": true},
+  {"name": "edge 3", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":true,"spaceCount":2},"standalone":false}, "out": true},
+  {"name": "edge 4", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":false,"spaceCount":15},"standalone":false}, "out": false},
+  {"name": "from the tests 1", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":true,"spaceCount":1},"standalone":false}, "out": false}
+]},
+{"id": "SpaceHeaderVisibility.hidesHeader(standalone:)", "takes": [["self", "SpaceHeaderVisibility"], ["standalone", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":true,"spaceCount":399},"standalone":false}, "out": false},
+  {"name": "edge 2", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":false,"spaceCount":15},"standalone":false}, "out": true},
+  {"name": "from the tests 1", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":true,"spaceCount":1},"standalone":true}, "out": false},
+  {"name": "from the tests 2", "in": {"self":{"showOnSingleSpace":true,"showSpaceHeader":true,"spaceCount":3},"standalone":false}, "out": false},
+  {"name": "from the tests 3", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":true,"spaceCount":1},"standalone":false}, "out": true}
+]},
+{"id": "SpaceHeaderVisibility.hidesSpaceIcons(standalone:)", "takes": [["self", "SpaceHeaderVisibility"], ["standalone", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":true,"spaceCount":1001},"standalone":true}, "out": false},
+  {"name": "edge 2", "in": {"self":{"showOnSingleSpace":true,"showSpaceHeader":true,"spaceCount":260},"standalone":false}, "out": false},
+  {"name": "edge 3", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":false,"spaceCount":400},"standalone":false}, "out": false},
+  {"name": "edge 4", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":false,"spaceCount":1},"standalone":false}, "out": true}
+]},
+{"id": "SpaceHeaderVisibility.pinnedCollapsed(stored:standalone:)", "takes": [["self", "SpaceHeaderVisibility"], ["stored", "Bool"], ["standalone", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"showOnSingleSpace":true,"showSpaceHeader":false,"spaceCount":1},"standalone":false,"stored":true}, "out": false},
+  {"name": "edge 2", "in": {"self":{"showOnSingleSpace":true,"showSpaceHeader":true,"spaceCount":1},"standalone":false,"stored":true}, "out": true},
+  {"name": "edge 3", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":true,"spaceCount":0},"standalone":false,"stored":true}, "out": true},
+  {"name": "from the tests 1", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":true,"spaceCount":1},"standalone":true,"stored":true}, "out": true},
+  {"name": "from the tests 2", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":true,"spaceCount":1},"standalone":false,"stored":true}, "out": false},
+  {"name": "from the tests 3", "in": {"self":{"showOnSingleSpace":true,"showSpaceHeader":true,"spaceCount":3},"standalone":false,"stored":false}, "out": false}
+]},
+{"id": "SpaceHeaderVisibility.showAction", "takes": [["self", "SpaceHeaderVisibility"]], "gives": "SpaceHeaderVisibility.ShowAction", "cases": [
+  {"name": "edge 1", "in": {"self":{"showOnSingleSpace":true,"showSpaceHeader":false,"spaceCount":2}}, "out": "showSpaceHeader"},
+  {"name": "edge 2", "in": {"self":{"showOnSingleSpace":true,"showSpaceHeader":true,"spaceCount":16}}, "out": "showOnSingleSpace"}
+]},
+{"id": "SpaceHeaderVisibility.singleSpaceMode", "takes": [["self", "SpaceHeaderVisibility"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"showOnSingleSpace":true,"showSpaceHeader":true,"spaceCount":0}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"showOnSingleSpace":false,"showSpaceHeader":true,"spaceCount":1}}, "out": true}
+]}
+]}

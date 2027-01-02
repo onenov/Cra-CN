@@ -51,7 +51,12 @@ enum LinkSummaryPanelTests {
         pump(0.05)
         card.result?.details.append(.init(label: "Two", icon: "no.such.symbol", info: "A second point long enough to wrap onto another line"))
         card.finished = true
+        let had = Set(p.cardView.subviews.map(ObjectIdentifier.init))
         p.cardView.show(.summary(card), theme: theme)
+        let streamed = p.cardView.subviews.filter { !had.contains(ObjectIdentifier($0)) }
+        let fades = streamed.compactMap { $0.layer?.animation(forKey: "fadeIn") as? CABasicAnimation }
+        expect(streamed.count == 2 && fades.count == 2 && fades.allSatisfy { $0.keyPath == "opacity" && $0.duration == 0.2 },
+               "a streamed row's icon and text fade in over 0.2 s, and only that row's")
         p.fit()
         pump(0.5)
         expect(p.cardFrame.height > 52 + 40, "the answer grows the card (got \(p.cardFrame.height))")

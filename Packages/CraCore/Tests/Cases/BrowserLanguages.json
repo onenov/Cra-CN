@@ -1,0 +1,47 @@
+{"format": 1, "source": "BrowserLanguages.swift", "functions": [
+{"id": "BrowserLanguages.codes(_:)", "takes": [["value", "String"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"value":"int"}, "out": ["int"]},
+  {"name": "edge 2", "in": {"value":"da,en-GB,en-US,en.\""}, "out": ["da","en-GB","en-US"]},
+  {"name": "edge 3", "in": {"value":" en-US , en "}, "out": ["en-US","en"]},
+  {"name": "edge 4", "in": {"value":"_"}, "out": ["_"]},
+  {"name": "edge 5", "in": {"value":"\""}, "out": []},
+  {"name": "edge 6", "in": {"value":"-1"}, "out": ["-1"]},
+  {"name": "edge 7", "in": {"value":"[1,2]"}, "out": []},
+  {"name": "from the tests 1", "in": {"value":""}, "out": []},
+  {"name": "from the tests 2", "in": {"value":"\"zh-CN,zh,en\""}, "out": ["zh-CN","zh","en"]}
+]},
+{"id": "BrowserLanguages.codes(preferencesFile:)", "takes": [["data", "Data"]], "gives": "[String]?", "cases": [
+  {"name": "edge 1", "in": {"data":"fSwtZW4="}, "out": null},
+  {"name": "from the tests 1", "in": {"data":"eyJwcm9maWxlIjp7fX0="}, "out": null},
+  {"name": "from the tests 2", "in": {"data":"eyJpbnRsIjp7ImFjY2VwdF9sYW5ndWFnZXMiOiJkYS1ESyxkYSxlbi1VUyxlbiIsInNlbGVjdGVkX2xhbmd1YWdlcyI6ImRhLURLLGRhLGVuLVVTLGVuIn0sInByb2ZpbGUiOnt9fQ=="}, "out": ["da-DK","da","en-US","en"]}
+]},
+{"id": "BrowserLanguages.name(_:)", "takes": [["code", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"code":"int"}, "out": "int"},
+  {"name": "edge 2", "in": {"code":"chrome://settings/languages"}, "out": "chrome://settings/languages"},
+  {"name": "edge 3", "in": {"code":"Work"}, "out": "Work"},
+  {"name": "edge 4", "in": {"code":"-"}, "out": "-"},
+  {"name": "edge 5", "in": {"code":""}, "out": ""},
+  {"name": "edge 6", "in": {"code":"L10nTests shortcut probe Work"}, "out": "L10nTests shortcut probe Work"},
+  {"name": "from the tests 1", "in": {"code":"da"}, "out": "Danish"},
+  {"name": "from the tests 2", "in": {"code":"de"}, "out": "German"},
+  {"name": "from the tests 3", "in": {"code":"en"}, "out": "English"},
+  {"name": "from the tests 4", "in": {"code":"en-GB"}, "out": "English (United Kingdom)"},
+  {"name": "from the tests 5", "in": {"code":"en-US"}, "out": "English (United States)"}
+]},
+{"id": "BrowserLanguages.pref", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "intl.accept_languages"}
+]},
+{"id": "BrowserLanguages.settingsPage", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "chrome://settings/languages"}
+]},
+{"id": "BrowserLanguages.summary(_:)", "takes": [["codes", "[String]"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"codes":["{\"A\":1}","The page changed in the way you asked about.","Translate this page to German?"]}, "out": "{\"A\":1}, The page changed in the way you asked about., Translate this page to German?"},
+  {"name": "edge 2", "in": {"codes":["en-GB/Bu sayfa Almanca diline çevrilsin mi?"]}, "out": "English"},
+  {"name": "edge 3", "in": {"codes":["Danish"," %2F%zz "]}, "out": "Danish,  %2F%zz "},
+  {"name": "edge 4", "in": {"codes":["空格键"]}, "out": "空格键"},
+  {"name": "edge 5", "in": {"codes":["æøå É 日本語","Tr","👩‍👩‍👧🇩🇰"]}, "out": "æøå É 日本語, Turkish, 👩‍👩‍👧🇩🇰"},
+  {"name": "edge 6", "in": {"codes":[]}, "out": ""},
+  {"name": "from the tests 1", "in": {"codes":["da","de"]}, "out": "Danish, German"},
+  {"name": "from the tests 2", "in": {"codes":["da","en-US","en"]}, "out": "Danish, English (United States), English"}
+]}
+]}

@@ -15,10 +15,10 @@ wait 4
 # through Air Traffic Control; one into the app stays in its window.
 cra://debug?clickInApp=%23away
 expect-log app click: #away in http://127\.0\.0\.1:[0-9]+/webapp/index\.html
-expect-log app link: http://127\.0\.0\.1:[0-9]+/features\.html from an app scoped http://127\.0\.0\.1:[0-9]+/webapp/ → Cra
+expect-log app link: 127\.0\.0\.1 from an app of 127\.0\.0\.1 → Cra
 expect-log GET /features\.html HTTP
 wait 2
 cra://debug?clickInApp=%23inside
-expect-log app link: http://127\.0\.0\.1:[0-9]+/webapp/second\.html from an app scoped http://127\.0\.0\.1:[0-9]+/webapp/ → the app
+expect-log app link: 127\.0\.0\.1 from an app of 127\.0\.0\.1 → the app
 expect-log GET /webapp/second\.html HTTP
 wait 3

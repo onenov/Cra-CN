@@ -1,0 +1,4 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+ImportFlowArt.body SwiftUI 450 ms curve 0.42,0.00,0.58,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00

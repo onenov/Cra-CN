@@ -1,0 +1,25 @@
+# Find Next and Find Previous (⌘G, ⇧⌘G) by their commands: the next and the one before of the page's three matches, round
+# the ends, and a second page's own words are left alone.
+budget rss=700 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+cra://open?url=${ORIGIN}/find.html
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://action/find
+wait 0.5
+cra://debug?findQuery=cobalt
+expect-log find generation=\S+ identifier=[0-9]+ count=3 ordinal=1 final=true
+wait 0.5
+cra://action/findNext
+wait 0.5
+cra://debug?findBarParts=next
+expect-log findBarParts next: count=2/3 
+cra://action/findPrevious
+wait 0.5
+cra://debug?findBarParts=previous
+expect-log findBarParts previous: count=1/3 
+cra://action/findPrevious
+wait 0.5
+cra://debug?findBarParts=round
+expect-log findBarParts round: count=3/3 
+reject-log fault:

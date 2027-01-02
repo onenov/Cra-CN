@@ -1,9 +1,16 @@
 import Foundation
 
-/// How a space's own picture is drawn (not in Arc). A picture of one colour (a logo drawn in black, say) is always in the
-/// theme's ink, as a symbol is. One of several colours has them while its space is open, and is in two shades of the ink
-/// while it's closed, so its shapes can still be told apart.
+/// How a space's own picture is drawn (not in Arc). It has its own colours while its space is open and is in the theme's ink
+/// while it's closed, in two shades when it's of several colours, so its shapes can still be told apart. A black, white or
+/// grey picture is always in the ink, as a symbol is: a black logo would be lost on a dark theme.
 public enum SpaceIconTint {
+    public enum Colors: Equatable, Sendable {
+        /// One black, white or grey, or close to it.
+        case neutral
+        case one
+        case several
+    }
+
     public enum Style: Equatable, Sendable {
         case ownColors
         /// One ink for the whole picture: a template the view tints.
@@ -11,9 +18,12 @@ public enum SpaceIconTint {
         case twoShades
     }
 
-    public static func style(isOneColor: Bool, open: Bool) -> Style {
-        if isOneColor { return .ink }
-        return open ? .ownColors : .twoShades
+    public static func style(_ colors: Colors, open: Bool) -> Style {
+        switch colors {
+        case .neutral: .ink
+        case .one: open ? .ownColors : .ink
+        case .several: open ? .ownColors : .twoShades
+        }
     }
 
     /// The ink's strength at the faint end of the two shades: clearly weaker than full ink, and still seen at a closed
@@ -23,27 +33,34 @@ public enum SpaceIconTint {
     static let minimumAlpha: UInt8 = 26
     /// Unpremultiplied channels this far apart (of 255) are still the same colour.
     static let tolerance = 24
+    /// A colour whose channels are at most this far apart (of 255) is neutral. Not relative to its lightness, so a navy too
+    /// dark to read as blue is neutral too.
+    static let neutralSpread = 48
 
-    /// `rgba`: 8-bit RGBA pixels, premultiplied. True when the picture has opaque pixels and they share one colour.
-    public static func isOneColor(rgba: [UInt8]) -> Bool {
+    /// `rgba`: 8-bit RGBA pixels, premultiplied. A picture with nothing opaque counts as `several`: it has no colour to tint.
+    public static func colors(rgba: [UInt8]) -> Colors {
         var first: (Int, Int, Int)?
+        // The most opaque pixel's: a soft edge's premultiplied channels are too coarse to tell a grey by.
+        var solid = (alpha: 0, spread: 0)
         var i = 0
         while i + 3 < rgba.count {
             let a = Int(rgba[i + 3])
             if a >= Int(minimumAlpha) {
                 let c = (Int(rgba[i]) * 255 / a, Int(rgba[i + 1]) * 255 / a, Int(rgba[i + 2]) * 255 / a)
                 if let f = first {
-                    if abs(c.0 - f.0) > tolerance || abs(c.1 - f.1) > tolerance || abs(c.2 - f.2) > tolerance { return false }
+                    if abs(c.0 - f.0) > tolerance || abs(c.1 - f.1) > tolerance || abs(c.2 - f.2) > tolerance { return .several }
                 } else {
                     first = c
                 }
+                if a > solid.alpha { solid = (a, max(c.0, c.1, c.2) - min(c.0, c.1, c.2)) }
             }
             i += 4
         }
-        return first != nil
+        guard first != nil else { return .several }
+        return solid.spread <= neutralSpread ? .neutral : .one
     }
 
-    /// `rgba` (as isOneColor takes it) in two shades of `ink`. The part that stands out most from the
+    /// `rgba` (as `colors` takes it) in two shades of `ink`. The part that stands out most from the
     /// background gets the full ink: the picture's darkest on a light theme, its lightest on a dark one. The shades run
     /// over the picture's own range, so close colours are told apart too.
     public static func twoShades(rgba: [UInt8], ink: (r: UInt8, g: UInt8, b: UInt8, a: UInt8), dark: Bool) -> [UInt8] {

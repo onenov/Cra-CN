@@ -15,6 +15,42 @@ caffeinate -d scripts/perf/rounds.sh build/perf/gate 2 before=/tmp/before/Cra.ap
 python3 scripts/perf/report.py build/perf/gate/*-[0-9]*
 ```
 
+`scripts/perf/slower.py` answers one question: is this build slower than the current release?
+
+```sh
+python3 scripts/perf/slower.py judge Tests/Speed/m2-max.json <the release's Cra.app> build/Cra.app build/perf/judge
+```
+
+It measures the new build three times and holds it to the saved baseline. A row is worse when every new run is worse than
+every baseline run and the median by more than 10 %. Rounds of one sitting drift together (the same 1.0.8 took 137 ms for a
+new window's first paint in one, 162 ms in the next), so a row that looks slower is measured again, the two builds in turn,
+and only what is slower both times counts. It exits 1 when something is. `measure`, `save` and `check` are its steps.
+
+What a round measures, each part a mode of `bench.sh`:
+
+| Part | Rows |
+|---|---|
+| `launch` | start to window, a new window's first paint |
+| `latency` | tab switch, new tab |
+| `idle` | memory at 1, 10 and 20 tabs and back at one; CPU, wakeups, energy and disk writes while nothing happens |
+| `actions` | a sidebar of 500 tabs in five spaces: start, memory, and for switching space, hiding the sidebar, the command bar, typing in it, scrolling the sidebar, opening and closing a tab the time each holds the main thread and its CPU time |
+| `feel` | the same sidebar filmed from another process: from the command to the first change on screen, and the share of each movement that waited for a late frame (a picture that shows no movement counts as none) |
+| `pages` | a page's own work (rows made, sorted, laid out), and 720p video at 60 frames a second: frames shown, CPU, energy |
+| `soak` | memory left behind by each round of ordinary use |
+
+App size is read off the app. Energy is what macOS bills Cra's processes for (`proc_pid_rusage`), so it needs no admin rights
+and leaves out the display. `feel` needs the 120 Hz display of the baseline's Mac.
+
+`Tests/Speed/m2-max.json` is the baseline: Cra 1.0.8 as released, on an M2 Max nobody used. It stays the same from release to
+release, so ten changes that each cost 2 % show as the 20 % they are. `Tests/test_slower.py` fails when a row report.py can
+give has no baseline.
+
+- `measure` starts at a load of up to half the cores: this Mac rests at four to five of its twelve.
+- A released app refuses a copy's test commands under its own signature. The baseline's was signed again ad hoc, with only
+  its `com.apple.security.*` entitlements; the code is the released one.
+- "start → window open" moved from 302 to 473 ms between rounds of the same build. A slower start shows only when it is
+  past the slowest of those, so look at that row by hand when a change touches launch.
+
 For growth over a long session, `scripts/perf/soak.sh` puts one copy through the same round of ordinary use over and
 over, back to one page each time, and reads its memory there; `scripts/perf/soak.py` prints the slope per round once the
 caches are warm, what a round wrote to disk and what a quiet minute costs. Run the two builds side by side, so they see
@@ -340,8 +376,9 @@ which costs an opaque window nothing. Not in Arc, and off by default.
 Tried and left out, no difference: macOS grouping Chromium's timers (`AlignWakeUps` with `TimerSlackMac`; idle CPU and
 wakeups at 1 and 12 tabs, against a control run with a switch that changes nothing) and compressing page strings
 (`CompressParkableStrings`; memory at 20 settled bench tabs, whose page has few strings, so a heavy page could differ).
-Trap: a process that ends during `bench.sh`'s idle stretch takes its whole CPU time out of the total, so the 1-tab idle
-CPU can come out too low; compare the main process there, or wait until the process count stands still.
+Trap, until 1 Jan 2027: a process that ended during `bench.sh`'s idle stretch took its whole CPU time out of the total, so
+numbers from before then can be too low for idle CPU at one tab. Now a stretch is read every five seconds and compared
+process by process, without its highest slice (a one-off, like a component Chromium fetched).
 
 ### 3. Leave CEF (browser process, ~50 MB at 20 tabs; any Chromium version)
 

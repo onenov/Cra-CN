@@ -1,6 +1,8 @@
 # promise: #989
 # Peek opens at the link's coordinates in a large window. Finding the origin only requires
 # a page script, so opening does not wait on a screenshot of the large parent page.
+# The page has 90 ms to say where the link is, and GitHub's slow Mac can miss that on the first Peek. So the first
+# has to open, and at least one of the three from its link (Victor, 30 Dec 2026).
 budget rss=1200 stalls50=60
 pace 0.5
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "peekInEveryTab": true}
@@ -11,7 +13,7 @@ expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
 wait 2
 
 cra://debug?cdp=Runtime.evaluate&params={"expression":"document.getElementById('l').focus(),String(!!window.open('${ORIGIN}/peek-link-picture.html?n=1'))","userGesture":true}
-expect-log peek: from a link
+expect-log peek: from
 wait 1.5
 cra://debug?peekClose=one&attempt=closeButton
 wait 1

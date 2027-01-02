@@ -1,0 +1,35 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+CALayer contentsScale 250 ms curve 0.25,0.10,0.25,1.00
+DividerRowView position 220 ms curve 0.25,0.10,0.25,1.00
+FolderRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+FolderRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+FolderRowView position 220 ms curve 0.25,0.10,0.25,1.00
+GroupHeaderRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+GroupHeaderRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+GroupHeaderRowView position 220 ms curve 0.25,0.10,0.25,1.00
+NSClipView boundsOrigin 220 ms curve 0.20,0.90,0.25,1.00
+NSView opacity 250 ms curve 0.25,0.10,0.25,1.00
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+SidebarFaviconView transition fade 250 ms curve 0.25,0.10,0.25,1.00
+SidebarJumpPill opacity 0.00→1.00 120 ms linear
+SidebarJumpPill opacity 150 ms curve 0.25,0.10,0.25,1.00
+SidebarJumpPill sublayerTransform 430 ms spring mass=1.00 stiffness=632 damping=35.2
+SidebarJumpPill transform.scale 430 ms spring mass=1.00 stiffness=632 damping=35.2
+SidebarLabel transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill opacity 1.00→0.00 60 ms curve 0.42,0.00,1.00,1.00
+SidebarURLPill transform.translation.x 60 ms curve 0.00,0.00,0.58,1.00
+SpaceIconPicker.body SwiftUI 150 ms curve 0.00,0.00,0.58,1.00
+SpaceIconPicker.body SwiftUI 150 ms curve 0.00,0.00,0.58,1.00 (place 2)
+SpaceIconPicker.body SwiftUI 150 ms curve 0.00,0.00,0.58,1.00 (place 3)
+SpaceIconPicker.body SwiftUI 150 ms curve 0.00,0.00,0.58,1.00 (place 4)
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument opacity 220 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+TabRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+TabRowView position 220 ms curve 0.25,0.10,0.25,1.00

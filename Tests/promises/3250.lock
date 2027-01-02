@@ -1,0 +1,17 @@
+#3250  Packages/CraCore/Tests/CraCoreTests/TidyTabsAutomaticTests.swift::aNewTabOnScreenIsSortedOnceItIsLeft  2adda568e72a
+#3250  Packages/CraCore/Tests/CraCoreTests/TidyTabsAutomaticTests.swift::aTabARunMovedStaysOutOnceItIsTakenBack  4cb77019b4c0
+#3250  Packages/CraCore/Tests/CraCoreTests/TidyTabsAutomaticTests.swift::aTabFromAnotherMacStartsNoRun  179b12e8de19
+#3250  Packages/CraCore/Tests/CraCoreTests/TidyTabsAutomaticTests.swift::aTabOnScreenStaysAndASingleTabGetsNoGroup  f182e3c7828d
+#3250  Packages/CraCore/Tests/CraCoreTests/TidyTabsAutomaticTests.swift::aTabTakenOutOfAGroupStaysOut  7cb97e8fe59b
+#3250  Packages/CraCore/Tests/CraCoreTests/TidyTabsAutomaticTests.swift::aTabThatLeftMeanwhileDoesNotCount  43484512bd26
+#3250  Packages/CraCore/Tests/CraCoreTests/TidyTabsAutomaticTests.swift::itNeedsAsManyTabsAsTheButton  2d099765c578
+#3250  Packages/CraCore/Tests/CraCoreTests/TidyTabsAutomaticTests.swift::itWaitsForThePageAndForTheSidebar  bfbb9b0704f6
+#3250  Packages/CraCore/Tests/CraCoreTests/TidyTabsAutomaticTests.swift::onlyANewTabStartsARunAndOlderLooseTabsComeAlong  f1d6d3dd2cd4
+#3250  Packages/CraCore/Tests/CraCoreTests/TidyTabsAutomaticTests.swift::theRowShowsUnderTidyTabsOnly  9230c6ed8889
+#3250  Packages/CraCore/Tests/CraCoreTests/TidyTabsAutomaticTests.swift::theSwitchIsOffByDefaultAndSaved  e94dcb0b45d2
+#3250  Packages/CraCore/Tests/CraCoreTests/TidyTabsAutomaticTests.swift::whatWaitsForATabOnScreenIsAskedAboutOnceThatIsLeft  a58ee3a56fd1
+#3250  Tests/Scenarios/link-group-page-menu.scenario  b2f2aa5ffd48
+#3250  Tests/Scenarios/tidy-tabs-automatic.scenario  6744cb4ca0a1
+#3250  Tests/TidyTabsServiceTests.swift::anAutomaticTidyThatIsTurnedOffChangesNothing  49e92ea9e217
+#3250  Tests/TidyTabsServiceTests.swift::anAutomaticTidyWaitsForTheSidebarAndThePage  626f24c6e97b
+#3250  Tests/TidyTabsServiceTests.swift::newTabsAreTidiedByThemselves  d91745798280

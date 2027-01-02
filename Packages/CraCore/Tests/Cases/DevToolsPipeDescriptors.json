@@ -1,0 +1,11 @@
+{"format": 1, "source": "DevToolsPipeDescriptors.swift", "functions": [
+{"id": "DevToolsPipeDescriptors.chromium", "takes": [], "gives": "[Int32]", "cases": [
+  {"name": "value", "out": [3,4]}
+]},
+{"id": "DevToolsPipeDescriptors.isSystemFile(_:)", "takes": [["path", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"path":"; open at launch, taken over: "}, "out": false},
+  {"name": "edge 2", "in": {"path":null}, "out": false},
+  {"name": "edge 3", "in": {"path":"/usr/share/icu/icudt76l.dat"}, "out": true},
+  {"name": "from the tests 1", "in": {"path":"/System/Library/CoreServices/SystemVersion.plist"}, "out": true}
+]}
+]}

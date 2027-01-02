@@ -1,0 +1,35 @@
+# promise: #3106
+# A browser window comes back at the size and place it had, as in Arc: after a quit, a quit right after the resize (it is
+# saved once a resize settles, and again as Cra quits), closed and opened again from the Dock, and closed before a
+# quit. windowSize sets the frame as a window manager or macOS' tiling does. restore-windows-off has the same with that setting off.
+budget rss=900 stalls50=40
+cra://open?url=${PAGE}?n=one
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?windowSize=1010x650
+wait 1
+relaunch
+until-log cra://debug?browserWindows=quit browser window sizes quit: 1010x650$
+expect-file windows.json \{1010, 650\}
+
+# Quit at once, before the resize has settled.
+cra://debug?windowSize=930x610
+relaunch
+until-log cra://debug?browserWindows=at-once browser window sizes at-once: 930x610$
+
+# Closed, then opened from the Dock.
+cra://debug?windowSize=880x590
+cra://action/closeWindow
+until-log cra://debug?browserWindows=closed browser windows closed: count=0
+cra://debug?reopen=1
+until-log cra://debug?browserWindows=reopened browser windows reopened: count=1
+expect-log browser window sizes reopened: 880x590$
+
+# Closed, then quit and started again.
+cra://debug?windowSize=820x560
+cra://action/closeWindow
+until-log cra://debug?browserWindows=closed-again browser windows closed-again: count=0
+relaunch
+until-log cra://debug?browserWindows=closed-quit browser windows closed-quit: count=1
+expect-log browser window sizes closed-quit: 820x560$
+
+reject-log fault:

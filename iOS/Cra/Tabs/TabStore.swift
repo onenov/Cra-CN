@@ -10,6 +10,8 @@ final class TabStore {
     private let files: PageFiles
     private var pages: [UUID: WebPage] = [:]
     private var openers = MobilePopupOpeners()
+    /// What the sites of a page let go kept for its tab (`letGo`), until the tab's next page takes it. In memory only.
+    private var sessions: [UUID: Data] = [:]
     private var snapshots: [UUID: UIImage] = [:]
     /// Locked tabs' pictures, blurred, while they are locked.
     private var blurred: [UUID: UIImage] = [:]
@@ -32,17 +34,21 @@ final class TabStore {
     private static let decoding = DispatchQueue(label: "cra.tab-pictures", qos: .userInitiated)
     private let now: () -> Date
 
-    init(directory: URL, now: @escaping () -> Date = Date.init) {
+    /// `answers`: where Browse for Me's saved pages go, `Browse` in the data folder unless given.
+    init(directory: URL, answers: URL? = nil, now: @escaping () -> Date = Date.init) {
         self.now = now
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         fileURL = directory.appendingPathComponent("tabs.json")
-        files = PageFiles(directory: directory)
+        files = PageFiles(directory: directory, answers: answers ?? directory.appendingPathComponent("Browse", isDirectory: true))
         if let data = try? Data(contentsOf: fileURL), let loaded = try? JSONDecoder().decode(MobileTabsDocument.self, from: data) {
             document = loaded
         } else {
             document = MobileTabsDocument()
         }
         spaceLock = MobileSpaceLock(withLock: document.lockedSpaces)
+        // Listed now, so none a tab saves from here on is among them.
+        let leftovers = files.leftoverAnswers(tabs: (document.tabs + document.archived).map(\.id))
+        if !leftovers.isEmpty { Self.encoding.async { for file in leftovers { unlink(file.path) } } }
         memoryWarning = NotificationCenter.default.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification,
                                                                object: nil, queue: .main) { [weak self] _ in
             guard let self else { return }
@@ -53,6 +59,11 @@ final class TabStore {
     static var defaultDirectory: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         return base.appendingPathComponent("Cra", isDirectory: true)
+    }
+
+    /// Browse for Me's saved pages, in the caches folder: iOS may take them, and the answer is made again.
+    static var defaultAnswers: URL {
+        FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("Browse", isDirectory: true)
     }
 
     var tabs: [MobileTab] { document.tabs }
@@ -127,6 +138,7 @@ final class TabStore {
         if wasSelected, let opener, document.selected == opener { document.select(opener, now: now()) }
         openers.closed(id)
         pages[id] = nil
+        sessions[id] = nil
         removeFiles([id])
         changed()
     }
@@ -144,6 +156,7 @@ final class TabStore {
         if let page = pages[id] { saveHistory(of: page) }
         openers.closed(id)
         pages[id] = nil
+        sessions[id] = nil
         discardSnapshots(id)
         changed()
     }
@@ -218,6 +231,7 @@ final class TabStore {
             if let page = pages[id] { saveHistory(of: page) }
             openers.closed(id)
             pages[id] = nil
+            sessions[id] = nil
             discardSnapshots(id)
         }
         changed()
@@ -255,6 +269,22 @@ final class TabStore {
     func existingPage(_ id: UUID) -> WebPage? { pages[id] }
     /// Every tab's page that is loaded now.
     var loadedPages: [WebPage] { Array(pages.values) }
+
+    /// Lets `page` go while its tab stays open, its place saved for the tab's next page. One whose place can't be
+    /// saved stays: it would come back without its back and forward list.
+    @discardableResult
+    func letGo(of page: WebPage, session: Data?) -> Bool {
+        let id = page.tabID
+        guard pages[id] === page, let tab = document.tabs.first(where: { $0.id == id }) else { return false }
+        guard saveHistory(of: page), history(for: tab) != nil else { return false }
+        page.delegate = nil
+        pages[id] = nil
+        sessions[id] = session
+        return true
+    }
+
+    /// What `letGo` kept of the tab's sites, handed over once.
+    func takeSession(of id: UUID) -> Data? { sessions.removeValue(forKey: id) }
 
     // MARK: Pictures
 
@@ -365,37 +395,67 @@ final class TabStore {
     private struct PageFiles {
         let snapshots: URL
         let histories: URL
+        let answers: URL
 
-        init(directory: URL) {
+        init(directory: URL, answers: URL) {
+            self.answers = answers
             snapshots = directory.appendingPathComponent("Snapshots", isDirectory: true)
             histories = directory.appendingPathComponent("PageHistory", isDirectory: true)
-            for folder in [snapshots, histories] {
+            for folder in [snapshots, histories, answers] {
                 try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             }
         }
 
         func snapshot(_ id: UUID) -> URL { snapshots.appendingPathComponent("\(id).jpg") }
         func history(_ id: UUID) -> URL { histories.appendingPathComponent("\(id).json") }
+        func answer(_ id: UUID) -> URL { answers.appendingPathComponent(MobileBrowseForMe.answerFile(of: id)) }
 
         func remove(_ id: UUID) {
             let picture = snapshot(id)
             unlink(picture.appendingPathExtension("tmp").path)
             unlink(picture.path)
             unlink(history(id).path)
+            unlink(answer(id).path)
         }
+
+        /// The answers saved for tabs that are gone, left by an earlier version or a run iOS ended.
+        func leftoverAnswers(tabs: [UUID]) -> [URL] {
+            let saved = (try? FileManager.default.contentsOfDirectory(atPath: answers.path)) ?? []
+            return MobileBrowseForMe.leftoverAnswers(among: saved, tabs: tabs).map(answers.appendingPathComponent)
+        }
+    }
+
+    // MARK: Browse for Me's answers
+
+    /// Keeps `page`, the answer made for `id`'s tab, for when its page is made again. Never an incognito tab's, nor
+    /// one whose tab was closed while the answer was being made.
+    func saveAnswer(_ page: String, for id: UUID) {
+        guard keepsAnswer(id) else { return }
+        try? page.write(to: files.answer(id), atomically: true, encoding: .utf8)
+    }
+
+    func answer(for id: UUID) -> String? {
+        guard keepsAnswer(id) else { return nil }
+        return try? String(contentsOf: files.answer(id), encoding: .utf8)
+    }
+
+    private func keepsAnswer(_ id: UUID) -> Bool {
+        (document.tabs + document.archived).first { $0.id == id }?.isIncognito == false
     }
 
     // MARK: Places in pages
 
     /// Keeps where `page` is, its scroll position and back and forward list, for when its tab's page is
-    /// made again (#656). Never an incognito tab's.
-    func saveHistory(of page: WebPage) {
+    /// made again (#656). Never an incognito tab's. False when there is nothing to keep, or it couldn't be written.
+    @discardableResult
+    func saveHistory(of page: WebPage) -> Bool {
         guard let tab = (document.tabs + document.archived).first(where: { $0.id == page.tabID }), !tab.isIncognito,
               page.webView.backForwardList.currentItem != nil, let url = page.webView.url?.absoluteString,
               let state = page.webView.interactionState as? Data,
               let data = try? JSONEncoder().encode(PageHistory(engine: .webKit, url: url, state: state,
-                                                              scrollY: Self.scrollY(of: page.webView), savedAt: now())) else { return }
-        try? data.write(to: files.history(page.tabID), options: .atomic)
+                                                              scrollY: Self.scrollY(of: page.webView), savedAt: now())) else { return false }
+        do { try data.write(to: files.history(page.tabID), options: .atomic) } catch { return false }
+        return true
     }
 
     /// How far down the page is scrolled, from its content's top.

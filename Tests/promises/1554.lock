@@ -3,4 +3,4 @@
 #1554  Packages/CraCore/Tests/CraCoreTests/PageCaptureReadinessTests.swift::uncommittedDownloadOr204IsRejectedEverywhere  9cd640e84f2a
 #1554  Packages/CraCore/Tests/CraCoreTests/PageCaptureReadinessTests.swift::uncreatedAndClosedPagesTakePrecedenceAndHaveMessages  10227ad6f1de
 #1554  Tests/BrowserManagerLifecycleTests.swift::uncommittedLoadSkipsCapturesCase  7cd170d3a1cc
-#1554  Tests/Scenarios/mcp-screenshot-uncommitted-page.scenario  95290d4534af
+#1554  Tests/Scenarios/mcp-screenshot-uncommitted-page.scenario  ebfee109a364

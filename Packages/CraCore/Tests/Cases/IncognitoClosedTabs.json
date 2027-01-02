@@ -1,0 +1,14 @@
+{"format": 1, "source": "IncognitoClosedTabs.swift", "functions": [
+{"id": "IncognitoClosedTabs.count(in:)", "takes": [["self", "IncognitoClosedTabs"], ["space", "UUID"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{},"space":"00000001-0000-4000-8000-000000000001"}, "out": 0}
+]},
+{"id": "IncognitoClosedTabs.isEmpty", "takes": [["self", "IncognitoClosedTabs"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": true}
+]},
+{"id": "IncognitoClosedTabs.kept", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 25}
+]},
+{"id": "IncognitoClosedTabs.total", "takes": [["self", "IncognitoClosedTabs"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": 0}
+]}
+]}

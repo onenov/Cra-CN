@@ -84,7 +84,7 @@ extension TabsMenu {
         /// The Create a Space page covers the space it was opened from: nothing acts on that space
         /// behind it (Next Tab would change its selection unseen).
         public var makingSpace: Bool
-        /// Settings ▸ Tabs ▸ "Open folders on cards" is on: New Folder… is New Group… (`TabGroupEdits`).
+        /// Settings ▸ Tabs ▸ "Open folders on cards" is on, without Cards in Today only: New Folder… is New Group… (`TabGroupEdits`).
         public var cards: Bool
 
         public init(selection: Selection = .none, tabs: Int = 0, clearableToday: Bool = false,

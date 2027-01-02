@@ -1,0 +1,23 @@
+# Settings ▸ Tabs & Links ▸ Views ▸ "Force Touch to Peek" stands apart from Shift-click's switch above it: with Shift-click's
+# off, a force click on a link still opens its Peek, though the page sees a Shift-click. The other way round is
+# peek-force-click-off. The rule is CraCore's (ForceClickPeekTests.itsSwitchAndShiftClicksAreIndependent).
+budget rss=1200 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "peekOnShiftClick": false}
+# macOS's own force click setting on, whatever this Mac's is.
+arg -com.apple.trackpad.forceClick
+arg YES
+
+cra://debug?windowSize=1200x800
+cra://open?url=${PAGE}?n=top
+expect-log GET /page\.html\?n=top
+wait 2
+cra://debug?cdp=Runtime.evaluate&params={"expression":"(a=>{a.href='${PAGE}?n=linked';a.textContent='link';a.style.cssText='position:fixed;left:0;top:0;width:100vw;height:50vh;z-index:9;background:pink';document.body.append(a);window.k=[];addEventListener('click',e=>k.push((e.isTrusted?'trusted':'script')+(e.shiftKey?'-shift':'')+(e.target===a?'-link':'-page')),true);return 'placed link'})(document.createElement('a'))"}
+expect-log Cra cdp Runtime.evaluate .*"value":"placed link"
+cra://debug?cdp=Input.dispatchMouseEvent&params={"type":"mouseMoved","x":400,"y":100}
+until-log cra://debug?linkPreview=over Cra link preview over: shown=yes text=127\.0\.0\.1\S*n=linked
+cra://debug?forceClickAt=760,150
+expect-log force click on a link: ends as a Shift-click
+expect-log peek: from
+until-log cra://debug?peeks=deep Cra peeks deep: shown \S+n=linked$
+reject-log fault:

@@ -1,0 +1,32 @@
+{"format": 1, "source": "LittleWindowPlacement.swift", "functions": [
+{"id": "LittleWindowPlacement.cascade(_:)", "takes": [["others", "[LittleWindowPlacement.Other]"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"others":[{"isPeek":false,"isShown":true},{"isPeek":false,"isShown":true},{"isPeek":true,"isShown":true}]}, "out": 2},
+  {"name": "from the tests 2", "in": {"others":[{"isPeek":true,"isShown":true},{"isPeek":true,"isShown":false},{"isPeek":false,"isShown":false}]}, "out": 0},
+  {"name": "edge 1", "in": {"others":[{"isPeek":true,"isShown":true}]}, "out": 0},
+  {"name": "edge 2", "in": {"others":[{"isPeek":false,"isShown":true},{"isPeek":false,"isShown":true}]}, "out": 2},
+  {"name": "edge 3", "in": {"others":[]}, "out": 0},
+  {"name": "edge 4", "in": {"others":[{"isPeek":false,"isShown":false},{"isPeek":true,"isShown":true},{"isPeek":false,"isShown":false},{"isPeek":true,"isShown":true}]}, "out": 0},
+  {"name": "edge 5", "in": {"others":[{"isPeek":true,"isShown":false},{"isPeek":false,"isShown":false},{"isPeek":true,"isShown":true},{"isPeek":false,"isShown":true},{"isPeek":true,"isShown":false},{"isPeek":false,"isShown":false}]}, "out": 1}
+]},
+{"id": "LittleWindowPlacement.cascadeStep", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "LittleWindowPlacement.frame(size:screen:cascade:)", "takes": [["size", "CGSize"], ["screen", "CGRect"], ["cascade", "Int"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"cascade":0,"screen":{"height":944,"width":1512,"x":0,"y":0},"size":{"height":600,"width":900}}, "out": {"height":600,"width":900,"x":306,"y":172}},
+  {"name": "from the tests 2", "in": {"cascade":40,"screen":{"height":944,"width":1512,"x":0,"y":0},"size":{"height":600,"width":900}}, "out": {"height":600,"width":900,"x":612,"y":0}},
+  {"name": "edge 1", "in": {"cascade":756,"screen":{"height":61,"width":61,"x":0,"y":0},"size":{"height":600,"width":0}}, "out": {"height":21,"width":0,"x":61,"y":0}},
+  {"name": "edge 2", "in": {"cascade":900,"screen":{"height":1472,"width":23,"x":900,"y":24},"size":{"height":599.99,"width":24}}, "out": {"height":599.99,"width":-17,"x":940,"y":24}},
+  {"name": "edge 3", "in": {"cascade":900,"screen":{"height":3,"width":26.22,"x":48,"y":2000.01},"size":{"height":1472,"width":49}}, "out": {"height":-37,"width":-13.780000000000001,"x":88,"y":2000.01}},
+  {"name": "edge 4", "in": {"cascade":17,"screen":{"height":1.99,"width":0.318,"x":0.25,"y":1401},"size":{"height":0.318,"width":1.99}}, "out": {"height":-38.01,"width":-39.682,"x":40.25,"y":1401}},
+  {"name": "edge 5", "in": {"cascade":2999,"screen":{"height":1,"width":388.951,"x":32,"y":9033.545},"size":{"height":0.99,"width":0.01}}, "out": {"height":-39,"width":0.01,"x":420.94100000000003,"y":9033.545}}
+]},
+{"id": "LittleWindowPlacement.remembers(_:placed:displaysChanged:)", "takes": [["size", "CGSize"], ["placed", "CGSize"], ["displaysChanged", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"displaysChanged":false,"placed":{"height":900,"width":1400},"size":{"height":944,"width":756}}, "out": true},
+  {"name": "edge 1", "in": {"displaysChanged":false,"placed":{"height":943.99,"width":0.99},"size":{"height":700,"width":800}}, "out": true},
+  {"name": "edge 2", "in": {"displaysChanged":true,"placed":{"height":0.49,"width":0},"size":{"height":7,"width":8}}, "out": false},
+  {"name": "edge 3", "in": {"displaysChanged":false,"placed":{"height":0.466,"width":0.932},"size":{"height":0.068,"width":0.1}}, "out": true},
+  {"name": "edge 4", "in": {"displaysChanged":true,"placed":{"height":0.333333,"width":399},"size":{"height":476.722,"width":476.722}}, "out": false},
+  {"name": "from the tests 2", "in": {"displaysChanged":true,"placed":{"height":900,"width":1400},"size":{"height":700,"width":1000}}, "out": false},
+  {"name": "from the tests 3", "in": {"displaysChanged":false,"placed":{"height":900,"width":1400},"size":{"height":900,"width":1400}}, "out": false}
+]}
+]}

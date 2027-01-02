@@ -1,0 +1,139 @@
+{"format": 1, "source": "DownloadLocation.swift", "functions": [
+{"id": "DownloadFileName.relativeParts(_:)", "takes": [["suggested", "String"]], "gives": "(folders: [String], name: String)", "cases": [
+  {"name": "from the tests 1", "in": {"suggested":""}, "out": {"folders":[],"name":""}},
+  {"name": "from the tests 2", "in": {"suggested":"folder/"}, "out": {"folders":["folder"],"name":""}},
+  {"name": "from the tests 3", "in": {"suggested":".git/a:b/.c.txt"}, "out": {"folders":["git","a-b"],"name":".c.txt"}},
+  {"name": "from the tests 4", "in": {"suggested":"Pins/01.jpg"}, "out": {"folders":["Pins"],"name":"01.jpg"}},
+  {"name": "edge 1", "in": {"suggested":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": {"folders":["https-","www.example.com","path"],"name":"page.html?q=1&b=two#part"}},
+  {"name": "edge 2", "in": {"suggested":" / "}, "out": {"folders":["download"],"name":" "}},
+  {"name": "edge 3", "in": {"suggested":"..-/"}, "out": {"folders":["-"],"name":""}},
+  {"name": "edge 4", "in": {"suggested":".../"}, "out": {"folders":["download"],"name":""}},
+  {"name": "from the tests 5", "in": {"suggested":"report.pdf"}, "out": {"folders":[],"name":"report.pdf"}},
+  {"name": "word ..", "in": {"suggested":".."}, "out": {"folders":[],"name":""}},
+  {"name": "word /", "in": {"suggested":"/"}, "out": {"folders":[],"name":""}}
+]},
+{"id": "DownloadFileName.sanitized(_:)", "takes": [["suggested", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"suggested":""}, "out": "download"},
+  {"name": "from the tests 2", "in": {"suggested":".git"}, "out": "git"},
+  {"name": "from the tests 3", "in": {"suggested":"../../.ssh/config"}, "out": "-..-.ssh-config"},
+  {"name": "from the tests 4", "in": {"suggested":"a"}, "out": "a"},
+  {"name": "from the tests 5", "in": {"suggested":"a:b"}, "out": "a-b"},
+  {"name": "from the tests 6", "in": {"suggested":"abs"}, "out": "abs"},
+  {"name": "from the tests 7", "in": {"suggested":".ssh"}, "out": "ssh"},
+  {"name": "from the tests 8", "in": {"suggested":"Pins"}, "out": "Pins"},
+  {"name": "from the tests 9", "in": {"suggested":"a.zip"}, "out": "a.zip"},
+  {"name": "from the tests 10", "in": {"suggested":"b.txt"}, "out": "b.txt"},
+  {"name": "from the tests 11", "in": {"suggested":"x.png"}, "out": "x.png"},
+  {"name": "from the tests 12", "in": {"suggested":".c.txt"}, "out": "c.txt"},
+  {"name": "from the tests 13", "in": {"suggested":"01.jpg"}, "out": "01.jpg"},
+  {"name": "from the tests 14", "in": {"suggested":"README"}, "out": "README"},
+  {"name": "word ..", "in": {"suggested":".."}, "out": "download"},
+  {"name": "word /", "in": {"suggested":"/"}, "out": "-"}
+]},
+{"id": "DownloadFileName.unique(_:in:exists:)", "takes": [["suggested", "String"], ["folder", "URL"], ["exists", "(String) -> Bool"]], "gives": "URL", "cases": [
+  {"name": "from the tests 1", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/download"],false]]},"folder":"file:///Users/me/Downloads/","suggested":""}, "out": "file:///Users/me/Downloads/download"},
+  {"name": "from the tests 2", "in": {"exists":{"else":true,"table":[[["/Users/me/Downloads/README"],true],[["/Users/me/Downloads/README (1)"],false]]},"folder":"file:///Users/me/Downloads/","suggested":"README"}, "out": "file:///Users/me/Downloads/README%20(1)"},
+  {"name": "from the tests 3", "in": {"exists":{"else":true,"table":[[["/Users/me/Downloads/a.zip"],true],[["/Users/me/Downloads/a (1).zip"],true],[["/Users/me/Downloads/a (2).zip"],false]]},"folder":"file:///Users/me/Downloads/","suggested":"a.zip"}, "out": "file:///Users/me/Downloads/a%20(2).zip"},
+  {"name": "from the tests 4", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/hidden"],false]]},"folder":"file:///Users/me/Downloads/","suggested":".hidden"}, "out": "file:///Users/me/Downloads/hidden"},
+  {"name": "from the tests 5", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/-..-.ssh-config"],false]]},"folder":"file:///Users/me/Downloads/","suggested":"../../.ssh/config"}, "out": "file:///Users/me/Downloads/-..-.ssh-config"},
+  {"name": "edge 1", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/hidden"],false]]},"folder":"abs/x.png","suggested":".hidden"}, "out": "abs/x.png/hidden"},
+  {"name": "from the tests 6", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/a/b.txt"],false]]},"folder":"file:///Users/me/Downloads/a/","suggested":"b.txt"}, "out": "file:///Users/me/Downloads/a/b.txt"},
+  {"name": "word /", "in": {"exists":{"else":false,"table":[[["/"],false]]},"folder":"abs/x.png","suggested":".hidden"}, "out": "abs/x.png/hidden"},
+  {"name": "word ..", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/-..-.ssh-config"],false]]},"folder":"file:///Users/me/Downloads/","suggested":"../../.ssh/config"}, "out": "file:///Users/me/Downloads/-..-.ssh-config"}
+]},
+{"id": "DownloadFileName.unique(relative:in:exists:)", "takes": [["suggested", "String"], ["folder", "URL"], ["exists", "(String) -> Bool"]], "gives": "URL", "cases": [
+  {"name": "from the tests 1", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/download"],false]]},"folder":"file:///Users/me/Downloads/","suggested":""}, "out": "file:///Users/me/Downloads/download"},
+  {"name": "from the tests 2", "in": {"exists":{"else":true,"table":[[["/Users/me/Downloads/Pins/01.jpg"],true],[["/Users/me/Downloads/Pins/01 (1).jpg"],false]]},"folder":"file:///Users/me/Downloads/","suggested":"Pins/01.jpg"}, "out": "file:///Users/me/Downloads/Pins/01%20(1).jpg"},
+  {"name": "from the tests 3", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/a/b.txt"],false]]},"folder":"file:///Users/me/Downloads/","suggested":"a/../../b.txt"}, "out": "file:///Users/me/Downloads/a/b.txt"},
+  {"name": "from the tests 4", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/git/a-b/c.txt"],false]]},"folder":"file:///Users/me/Downloads/","suggested":".git/a:b/.c.txt"}, "out": "file:///Users/me/Downloads/git/a-b/c.txt"},
+  {"name": "from the tests 5", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/report.pdf"],false]]},"folder":"file:///Users/me/Downloads/","suggested":"report.pdf"}, "out": "file:///Users/me/Downloads/report.pdf"},
+  {"name": "from the tests 6", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/ssh/config"],false]]},"folder":"file:///Users/me/Downloads/","suggested":"../../.ssh/config"}, "out": "file:///Users/me/Downloads/ssh/config"},
+  {"name": "edge 1", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/git/a-b/c.txt"],false]]},"folder":"PINS/01.JPG","suggested":".git/a:b/.c.txt"}, "out": "PINS/01.JPG/git/a-b/c.txt"},
+  {"name": "edge 2", "in": {"exists":{"else":false,"table":[[[" /Users/me/Downloads/Pins/01.jpg "],true],[[" / "],true]]},"folder":"/Users/me/Downloads/Pins/01.jpg","suggested":" / "}, "out": "/Users/me/Downloads/Pins/01.jpg/download/download"},
+  {"name": "edge 3", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/report.pdf"],false]]},"folder":"file:///Users/me/Downloads/","suggested":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": "file:///Users/me/Downloads/https-/www.example.com/path/page.html%3Fq=1&b=two%23part"},
+  {"name": "from the tests 7", "in": {"exists":{"else":false,"table":[[["/Users/me/Downloads/folder/download"],false]]},"folder":"file:///Users/me/Downloads/","suggested":"folder/"}, "out": "file:///Users/me/Downloads/folder/download"},
+  {"name": "word /", "in": {"exists":{"else":false,"table":[[["/"],false]]},"folder":"file:///Users/me/Downloads/","suggested":""}, "out": "file:///Users/me/Downloads/download"}
+]},
+{"id": "DownloadLocation read and written", "takes": [["json", "DownloadLocation"]], "gives": "DownloadLocation", "cases": [
+  {"name": "edge 1", "in": {"json":{}}, "out": {"askWhereToSave":false}},
+  {"name": "edge 2", "in": {"json":{"askWhereToSave":true,"folder":null,"lastSaveFolder":"/Users/me/Projects/Acme"}}, "out": {"askWhereToSave":true,"lastSaveFolder":"/Users/me/Projects/Acme"}},
+  {"name": "edge 3", "in": {"json":{"askWhereToSave":true}}, "out": {"askWhereToSave":true}},
+  {"name": "edge 4", "in": {"json":{"folder":"."}}, "out": {"askWhereToSave":false}},
+  {"name": "edge 5", "in": {"json":{"askWhereToSave":true,"folder":").example.com"}}, "out": {"askWhereToSave":true}},
+  {"name": "edge 6", "in": {"json":{"askWhereToSave":false,"folder":"👩‍👩‍👧🇩🇰","lastSaveFolder":"/"}}, "out": {"askWhereToSave":false,"lastSaveFolder":"/"}},
+  {"name": "edge 7", "in": {"json":{"askWhereToSave":true,"folder":"/a,b;c","lastSaveFolder":"/Volumes/Unplugged/Acme"}}, "out": {"askWhereToSave":true,"folder":"/a,b;c","lastSaveFolder":"/Volumes/Unplugged/Acme"}},
+  {"name": "edge 8", "in": {"json":{"askWhereToSave":true,"folder":" (https://user:pw@example.com:8443/a%20b","lastSaveFolder":"/a\nb\tc"}}, "out": {"askWhereToSave":true,"lastSaveFolder":"/a\nb\tc"}},
+  {"name": "edge 9", "in": {"json":{"askWhereToSave":false,"folder":"*.example.com<b class=\"x\">&amp;</b>","lastSaveFolder":"/"}}, "out": {"askWhereToSave":false,"lastSaveFolder":"/"}},
+  {"name": "edge 10", "in": {"json":{"askWhereToSave":false,"folder":"/Users/me/Desktop"}}, "out": {"askWhereToSave":false,"folder":"/Users/me/Desktop"}}
+]},
+{"id": "DownloadLocation.asksWhereToSave(saveAs:)", "takes": [["self", "DownloadLocation"], ["saveAs", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"saveAs":true,"self":{"askWhereToSave":true}}, "out": true},
+  {"name": "from the tests 2", "in": {"saveAs":true,"self":{"askWhereToSave":false,"folder":"/Users/me/Desktop"}}, "out": true},
+  {"name": "edge 1", "in": {"saveAs":true,"self":{"askWhereToSave":true,"folder":"/Volumes/Work","lastSaveFolder":"/Users/me/Projects/Acme"}}, "out": true},
+  {"name": "edge 2", "in": {"saveAs":true,"self":{"folder":null}}, "out": true},
+  {"name": "edge 3", "in": {"saveAs":false,"self":{"lastSaveFolder":"CRA_TEST_DOWNLOADS_DIR"}}, "out": false},
+  {"name": "edge 4", "in": {"saveAs":true,"self":{"askWhereToSave":true,"folder":"a\nb\tc","lastSaveFolder":null}}, "out": true},
+  {"name": "edge 5", "in": {"saveAs":true,"self":{}}, "out": true},
+  {"name": "edge 6", "in": {"saveAs":true,"self":{"folder":null,"lastSaveFolder":null}}, "out": true},
+  {"name": "from the tests 3", "in": {"saveAs":false,"self":{"askWhereToSave":false,"folder":"/Users/me/Desktop"}}, "out": false}
+]},
+{"id": "DownloadLocation.folderURL(downloads:exists:)", "takes": [["self", "DownloadLocation"], ["downloads", "URL"], ["exists", "(String) -> Bool"]], "gives": "URL", "cases": [
+  {"name": "from the tests 1", "in": {"downloads":"file:///Users/me/Downloads/","exists":{"else":false,"table":[]},"self":{"askWhereToSave":false}}, "out": "file:///Users/me/Downloads/"},
+  {"name": "from the tests 2", "in": {"downloads":"file:///Users/me/Downloads/","exists":{"else":true,"table":[[["/Volumes/Work"],true]]},"self":{"askWhereToSave":true,"folder":"/Volumes/Work"}}, "out": "file:///Volumes/Work/"},
+  {"name": "from the tests 3", "in": {"downloads":"file:///Users/me/Downloads/","exists":{"else":true,"table":[[["/Volumes/Work"],true]]},"self":{"askWhereToSave":true,"folder":"/Volumes/Work","lastSaveFolder":"/Volumes/Unplugged/Acme"}}, "out": "file:///Volumes/Work/"},
+  {"name": "edge 1", "in": {"downloads":"chrome://settings","exists":{"else":true,"table":[[["chrome://settings"],false],[["/"],true],[["https://github.com/crabrowser/cra/issues/190/Hello World"],false]]},"self":{"askWhereToSave":false,"folder":"/Volumes/Work","lastSaveFolder":"/Volumes/Unplugged/Acme"}}, "out": "file:///Volumes/Work/"},
+  {"name": "edge 2", "in": {"downloads":"a/b/c.txt","exists":{"else":true,"table":[[["/VOLUMES/UNPLUGGED"],true],[["https://github.com/crabrowser/cra/issues/190"],false],[[" ("],true],[["HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/1091"],true],[["https://github.com/crabrowser/cra/issues/1091"],false],[["https://github.com/crabrowser/cra/issues/190/Volumes/Work"],true],[["/Volumes/Unplugged/HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/1091"],true],[[""],false]]},"self":{}}, "out": "a/b/c.txt"},
+  {"name": "edge 3", "in": {"downloads":"3.5","exists":{"else":false,"table":[[["3.5"],false]]},"self":{}}, "out": "3.5"},
+  {"name": "edge 4", "in": {"downloads":"/Volumes/Workhttps://github.com/crabrowser/cra/issues/190","exists":{"else":false,"table":[[["1"],false]]},"self":{}}, "out": "/Volumes/Workhttps://github.com/crabrowser/cra/issues/190"},
+  {"name": "edge 5", "in": {"downloads":"HTTP://LOCALHOST:3000","exists":{"else":true,"table":[]},"self":{"askWhereToSave":true,"folder":"/Volumes/Work"}}, "out": "file:///Volumes/Work/"},
+  {"name": "edge 6", "in": {"downloads":"javascript:alert(1)","exists":{"else":false,"table":[[["javascript:alert(1)"],false],[[":"],true],[["a\nb\tc"],false]]},"self":{"askWhereToSave":false}}, "out": "javascript:alert(1)"},
+  {"name": "from the tests 4", "in": {"downloads":"file:///Users/me/Downloads/","exists":{"else":true,"table":[[["/Volumes/Unplugged"],true]]},"self":{"askWhereToSave":false,"folder":"/Volumes/Unplugged"}}, "out": "file:///Volumes/Unplugged/"},
+  {"name": "from the tests 5", "in": {"downloads":"file:///Users/me/Downloads/","exists":{"else":false,"table":[[["/Volumes/Unplugged"],false]]},"self":{"askWhereToSave":false,"folder":"/Volumes/Unplugged"}}, "out": "file:///Users/me/Downloads/"},
+  {"name": "from the tests 6", "in": {"downloads":"file:///Users/me/Downloads/","exists":{"else":false,"table":[[["/Volumes/Work"],false]]},"self":{"askWhereToSave":true,"folder":"/Volumes/Work","lastSaveFolder":"/Volumes/Unplugged/Acme"}}, "out": "file:///Users/me/Downloads/"}
+]},
+{"id": "DownloadLocation.key(profileID:)", "takes": [["profileID", "UUID?"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"profileID":null}, "out": "Default"},
+  {"name": "from the tests 2", "in": {"profileID":"00000001-0000-4000-8000-000000000001"}, "out": "00000001-0000-4000-8000-000000000001"},
+  {"name": "edge 1", "in": {"profileID":"00000007-0000-4000-8000-000000000007"}, "out": "00000007-0000-4000-8000-000000000007"},
+  {"name": "edge 2", "in": {"profileID":"00000006-0000-4000-8000-000000000006"}, "out": "00000006-0000-4000-8000-000000000006"},
+  {"name": "edge 3", "in": {"profileID":"00000005-0000-4000-8000-000000000005"}, "out": "00000005-0000-4000-8000-000000000005"},
+  {"name": "edge 4", "in": {"profileID":"00000004-0000-4000-8000-000000000004"}, "out": "00000004-0000-4000-8000-000000000004"}
+]},
+{"id": "DownloadLocation.savePanelFolder(downloads:exists:)", "takes": [["self", "DownloadLocation"], ["downloads", "URL"], ["exists", "(String) -> Bool"]], "gives": "URL", "cases": [
+  {"name": "from the tests 1", "in": {"downloads":"file:///Users/me/Downloads/","exists":{"else":false,"table":[]},"self":{"askWhereToSave":false}}, "out": "file:///Users/me/Downloads/"},
+  {"name": "from the tests 2", "in": {"downloads":"file:///Users/me/Downloads/","exists":{"else":true,"table":[[["/Volumes/Work"],true]]},"self":{"askWhereToSave":true,"folder":"/Volumes/Work"}}, "out": "file:///Volumes/Work/"},
+  {"name": "from the tests 3", "in": {"downloads":"file:///Users/me/Downloads/","exists":{"else":false,"table":[[["/Volumes/Unplugged/Acme"],false],[["/Volumes/Work"],true]]},"self":{"askWhereToSave":true,"folder":"/Volumes/Work","lastSaveFolder":"/Volumes/Unplugged/Acme"}}, "out": "file:///Volumes/Work/"},
+  {"name": "from the tests 4", "in": {"downloads":"file:///Users/me/Downloads/","exists":{"else":true,"table":[[["/Users/me/Projects/Acme"],true]]},"self":{"askWhereToSave":true,"folder":"/Volumes/Work","lastSaveFolder":"/Users/me/Projects/Acme"}}, "out": "file:///Users/me/Projects/Acme/"},
+  {"name": "edge 1", "in": {"downloads":"https://example.com/","exists":{"else":true,"table":[[["//Volumes/Work"],false],[["<b class=\"x\">&amp;</b>"],true],[[","],true],[["/Users/me/Projects/Acme//Volumes/Unplugged/Acme"],true],[[" ("],true],[["/"],true],[["/Volumes/Work"],false],[["//VOLUMES/WORK"],true]]},"self":{"askWhereToSave":true,"lastSaveFolder":null}}, "out": "https://example.com/"},
+  {"name": "edge 2", "in": {"downloads":":","exists":{"else":false,"table":[[[":"],false]]},"self":{}}, "out": ":"},
+  {"name": "edge 3", "in": {"downloads":"3.5","exists":{"else":false,"table":[[["{"],true],[["3.5"],true]]},"self":{}}, "out": "3.5"},
+  {"name": "edge 4", "in": {"downloads":"mailto:a@example.com","exists":{"else":false,"table":[[["mailto:a@example.com"],false]]},"self":{"folder":"/Volumes/Unplugged","lastSaveFolder":"/"}}, "out": "mailto:a@example.com"},
+  {"name": "edge 5", "in": {"downloads":"||ads.example.com^","exists":{"else":false,"table":[[["A\nb\tc"],false],[["a"],true]]},"self":{"askWhereToSave":true,"folder":"👩‍👩‍👧🇩🇰","lastSaveFolder":"{:true}"}}, "out": "%7C%7Cads.example.com%5E"},
+  {"name": "from the tests 5", "in": {"downloads":"file:///Users/me/Downloads/","exists":{"else":false,"table":[[["/Volumes/Unplugged/Acme"],false],[["/Volumes/Work"],false]]},"self":{"askWhereToSave":true,"folder":"/Volumes/Work","lastSaveFolder":"/Volumes/Unplugged/Acme"}}, "out": "file:///Users/me/Downloads/"}
+]},
+{"id": "DownloadNamesGiven.hold", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "DownloadNamesGiven.holds(_:live:)", "takes": [["self", "DownloadNamesGiven"], ["path", "String"], ["live", "[DownloadList.Live]"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"live":[{"bytesPerSecond":null,"cancelled":false,"failed":false,"hold":"insecure","host":null,"id":7,"incognito":false,"moved":"2026-01-15T12:01:00Z","name":"held.zip","path":"/tmp/held.zip","paused":false,"percent":100,"received":500,"sampleAt":"distantPast","sampleBytes":0,"started":"2027-01-15T08:00:00Z","total":500,"updated":"2027-01-15T08:00:00Z","url":""},{"bytesPerSecond":16.708,"cancelled":false,"host":"/Users/me/Downloads/a.zip","id":501,"moved":"2026-01-15T12:00:00Z","name":"/Users/me/Downloads/a.zip-/Users/me/Downloads/a.zip","path":"/","paused":false,"percent":65,"received":0,"sampleAt":"2026-01-13T12:00:00Z","started":"2026-01-15T12:00:00Z","total":-1,"updated":"2026-01-15T12:00:00Z","url":"a (1).zip /Users/me/Downloads/b.zip"},{"cancelled":false,"failed":false,"hold":"dangerous","host":"54 seconds ago","id":15,"incognito":true,"moved":"2025-07-19T11:52:00Z","name":"a download is in progress","path":"..","percent":100,"received":200,"sampleAt":"2026-01-15T11:51:49Z","started":"2026-01-15T11:52:00Z","total":800,"updated":"1970-01-01T00:00:00Z"},{"bytesPerSecond":null,"failed":true,"hold":null,"id":0,"incognito":true,"name":"/Users/me/Downloads/a.zip","path":"/","percent":5000,"received":500,"sampleAt":"2026-01-22T12:00:00Z","sampleBytes":2,"started":"2026-01-15T12:00:00Z","total":0,"updated":"2026-01-15T12:00:00Z"},{"bytesPerSecond":null,"cancelled":false,"failed":true,"hold":"blocked","host":null,"id":1,"incognito":false,"moved":"2026-12-29T21:23:20.665Z","name":"pack.zip","path":"/tmp/pack.zip","paused":true,"percent":100,"received":5,"sampleAt":"distantPast","sampleBytes":0,"started":"2026-12-29T21:23:20.665Z","total":5,"updated":"1970-01-01T00:00:00Z","url":""},{"bytesPerSecond":0.01,"cancelled":false,"hold":"blocked","id":99,"moved":"2026-01-15T12:00:59Z","name":"-/Users/me/Downloads/a.zip","path":" /Users/me/Downloads/a.zip ","paused":true,"percent":1,"received":0,"started":"2026-01-15T12:00:00Z","total":0,"updated":"2026-01-15T12:00:00Z","url":"/Users/me/Downloads/a.zip-/Users/me/Downloads/a.zip"}],"path":"/Users/me/Downloads/a.zip","self":{}}, "out": false},
+  {"name": "edge 2", "in": {"live":[{"bytesPerSecond":10.01,"failed":false,"id":1800000000,"incognito":true,"moved":"2026-01-13T12:00:00Z","name":"Hello Worldfull: Claude Code is clicking “Inbox”","path":"Key=value","paused":false,"percent":200,"received":101,"sampleAt":"2026-01-15T12:00:00.500Z","sampleBytes":9,"started":"2026-01-15T11:00:00Z","total":105,"updated":"2026-01-15T12:00:30.500Z","url":"big.dmg"}],"path":"/","self":{}}, "out": false},
+  {"name": "edge 3", "in": {"live":[{"bytesPerSecond":1.438,"cancelled":false,"failed":false,"host":null,"id":30,"incognito":true,"isWebKit":false,"name":"LIVE-","path":"LIVE-","paused":true,"percent":99,"received":1,"sampleAt":"2026-01-16T12:00:00Z","started":"2026-01-15T12:00:00Z","total":4,"updated":"2026-01-15T11:58:59Z","url":"Claude Code is mocking requests/LIVE-"},{"bytesPerSecond":255,"cancelled":true,"host":"a download is in progress","id":61,"moved":"2026-01-15T11:59:58Z","name":"Default","path":"https://www.xample.com/path/page.html?q=1&b=two#part","paused":false,"percent":255,"received":24,"started":"2026-01-15T12:00:00Z","total":211,"updated":"2026-08-02T12:00:00Z"}],"path":" (","self":{}}, "out": false},
+  {"name": "edge 4", "in": {"live":[],"path":"Default","self":{}}, "out": false},
+  {"name": "edge 5", "in": {"live":[],"path":"..","self":{}}, "out": false},
+  {"name": "edge 6", "in": {"live":[{"failed":false,"host":"a download waits for Keep or Discard","id":15,"incognito":true,"name":"5 seconds","path":"Claude Code is typing in “Search”.10 seconds","paused":true,"percent":-2,"received":257099999,"started":"2026-01-22T12:00:00Z","total":2,"updated":"2025-12-16T12:00:00Z","url":"5 seconds"}],"path":"/users/me/downloads/a.zip","self":{}}, "out": false},
+  {"name": "edge 7", "in": {"live":[],"path":"0","self":{}}, "out": false},
+  {"name": "edge 8", "in": {"live":[],"path":"download","self":{}}, "out": false},
+  {"name": "edge 9", "in": {"live":[{"id":0,"name":"CRA_TEST_DOWNLOADS_DIR","path":"/Users/me/Downloads/a.zip","percent":0,"received":4,"started":"2026-01-15T12:00:00Z","total":1,"updated":"2026-01-13T12:00:00Z"}],"path":"/Users/me/Downloads/A.zip","self":{}}, "out": true}
+]},
+{"id": "DownloadsFolder.environmentKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "CRA_TEST_DOWNLOADS_DIR"}
+]},
+{"id": "DownloadsFolder.url(environment:system:)", "takes": [["environment", "[String: String]"], ["system", "URL"]], "gives": "URL", "cases": [
+  {"name": "from the tests 1", "in": {"environment":{},"system":"file:///Users/me/Downloads/"}, "out": "file:///Users/me/Downloads/"},
+  {"name": "from the tests 2", "in": {"environment":{"CRA_TEST_DOWNLOADS_DIR":""},"system":"file:///Users/me/Downloads/"}, "out": "file:///Users/me/Downloads/"},
+  {"name": "edge 1", "in": {"environment":{"/private/tmp/run/home/Download":"sub.example.co.uk","/private/tmp/run/home/Downloads":"/","download":"abs/x.png"},"system":"abs/x.png"}, "out": "abs/x.png"},
+  {"name": "edge 2", "in": {"environment":{"/PRIVATE/TMP/RUN/HOME/DOWNLOADS":" 1 ","CRA_TEST_DOWNLOADS_DIR":"   "},"system":"git/a-b/c.txt"}, "out": "git/a-b/c.txt"},
+  {"name": "from the tests 3", "in": {"environment":{"CRA_TEST_DOWNLOADS_DIR":"/private/tmp/run/home/Downloads"},"system":"file:///Users/me/Downloads/"}, "out": "file:///private/tmp/run/home/Downloads/"},
+  {"name": "edge 3", "in": {"environment":{},"system":"a-b-c.txt"}, "out": "a-b-c.txt"}
+]}
+]}

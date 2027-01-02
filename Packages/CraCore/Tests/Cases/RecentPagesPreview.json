@@ -1,0 +1,106 @@
+{"format": 1, "source": "RecentPagesPreview.swift", "functions": [
+{"id": "RecentPagesPreview.Site.emptyText", "takes": [["self", "RecentPagesPreview.Site"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"linear"}, "out": "Recent Linear projects and issues appear here."},
+  {"name": "edge 2", "in": {"self":"figma"}, "out": "Recent Figma files appear here."},
+  {"name": "edge 3", "in": {"self":"notion"}, "out": "Recent Notion docs appear here."},
+  {"name": "edge 4", "in": {"self":"confluence"}, "out": "Recent Confluence pages appear here."}
+]},
+{"id": "RecentPagesPreview.Site.newLabel", "takes": [["self", "RecentPagesPreview.Site"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"linear"}, "out": "New Issue"},
+  {"name": "edge 2", "in": {"self":"figma"}, "out": "New File"},
+  {"name": "edge 3", "in": {"self":"notion"}, "out": "New Page"},
+  {"name": "edge 4", "in": {"self":"confluence"}, "out": "New Page"}
+]},
+{"id": "RecentPagesPreview.Site.newURL", "takes": [["self", "RecentPagesPreview.Site"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"linear"}, "out": "https://linear.app/new"},
+  {"name": "edge 2", "in": {"self":"figma"}, "out": "https://figma.com/new"},
+  {"name": "edge 3", "in": {"self":"notion"}, "out": "https://notion.so/new"},
+  {"name": "edge 4", "in": {"self":"confluence"}, "out": "https://confluence.new"}
+]},
+{"id": "RecentPagesPreview.limit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 20}
+]},
+{"id": "RecentPagesPreview.site(for:)", "takes": [["url", "String"]], "gives": "RecentPagesPreview.Site?", "cases": [
+  {"name": "edge 1", "in": {"url":"<b class=\"x\">&amp;</b>"}, "out": null},
+  {"name": "edge 2", "in": {"url":"https://notion.so/new"}, "out": "notion"},
+  {"name": "edge 3", "in": {"url":"https://acme.atlassian.net/wiki"}, "out": "confluence"},
+  {"name": "edge 4", "in": {"url":"https://linear.app/cra/inbox"}, "out": "linear"},
+  {"name": "edge 5", "in": {"url":"https://www.figma.com/design/KEY/Sidebar"}, "out": "figma"},
+  {"name": "edge 6", "in": {"url":"https://acme.atlassian.net/browse/ENG-1https://www.figma.com/design/KEY/Sidebar"}, "out": null},
+  {"name": "from the tests 1", "in": {"url":"https://example.com/"}, "out": null},
+  {"name": "from the tests 2", "in": {"url":"https://www.notion.so/cra"}, "out": "notion"},
+  {"name": "from the tests 3", "in": {"url":"http://github.com/a/b/pull/3"}, "out": null},
+  {"name": "from the tests 4", "in": {"url":"https://cra.notion.site/Changelog-1"}, "out": "notion"},
+  {"name": "from the tests 5", "in": {"url":"https://acme.atlassian.net/wiki/home"}, "out": "confluence"},
+  {"name": "from the tests 6", "in": {"url":"https://figma.com/design/KEY/Sidebar"}, "out": "figma"},
+  {"name": "word app.notion.com", "in": {"url":"https://app.notion.com/new"}, "out": "notion"},
+  {"name": "word figma.com/files/recent", "in": {"url":"https://figma.com/files/recent/new"}, "out": "figma"},
+  {"name": "word notion.com", "in": {"url":"https://notion.com/new"}, "out": "notion"},
+  {"name": "word notion.so/externalintegrationauthcallback", "in": {"url":"https://notion.so/externalintegrationauthcallback/new"}, "out": "notion"},
+  {"name": "word notion.so/googlepopupcallback", "in": {"url":"https://notion.so/googlepopupcallback/new"}, "out": "notion"},
+  {"name": "word notion.so/oauth2callback", "in": {"url":"https://notion.so/oauth2callback/new"}, "out": "notion"},
+  {"name": "word notion.so/samlauthcallback", "in": {"url":"https://notion.so/samlauthcallback/new"}, "out": "notion"}
+]},
+{"id": "SidebarTabPreview.card(for:)", "takes": [["url", "String"]], "gives": "SidebarTabPreview?", "cases": [
+  {"name": "edge 1", "in": {"url":"https://example.com/https://github.com/a/b/pull/3"}, "out": null},
+  {"name": "edge 2", "in": {"url":"https://www.figma.com/"}, "out": {"recentPages":["figma"]}},
+  {"name": "edge 3", "in": {"url":"https://github.com/a/b/pull/3"}, "out": "pullRequest"},
+  {"name": "edge 4", "in": {"url":"https://mail.google.com/mail/u/0/-:0,"}, "out": "gmail"},
+  {"name": "edge 5", "in": {"url":"HTTPS://CALENDAR.GOOGLE.COM/CALENDAR/U/0/R"}, "out": "calendar"},
+  {"name": "edge 6", "in": {"url":"https://github.com/a/b/pull/3Recent Confluence pages appear here."}, "out": null},
+  {"name": "edge 7", "in": {"url":"https://notion.so/new"}, "out": {"recentPages":["notion"]}},
+  {"name": "edge 8", "in": {"url":"https://linear.app/new"}, "out": {"recentPages":["linear"]}},
+  {"name": "word app.notion.com", "in": {"url":"https://app.notion.com/new"}, "out": {"recentPages":["notion"]}},
+  {"name": "word figma.com/files/recent", "in": {"url":"https://figma.com/files/recent/new"}, "out": {"recentPages":["figma"]}},
+  {"name": "word notion.com", "in": {"url":"https://notion.com/new"}, "out": {"recentPages":["notion"]}},
+  {"name": "word notion.so/externalintegrationauthcallback", "in": {"url":"https://notion.so/externalintegrationauthcallback/new"}, "out": {"recentPages":["notion"]}},
+  {"name": "word notion.so/googlepopupcallback", "in": {"url":"https://notion.so/googlepopupcallback/new"}, "out": {"recentPages":["notion"]}},
+  {"name": "word notion.so/oauth2callback", "in": {"url":"https://notion.so/oauth2callback/new"}, "out": {"recentPages":["notion"]}},
+  {"name": "word notion.so/samlauthcallback", "in": {"url":"https://notion.so/samlauthcallback/new"}, "out": {"recentPages":["notion"]}}
+]},
+{"id": "SidebarTabPreview.kind(for:settings:)", "takes": [["url", "String"], ["settings", "AppSettings"]], "gives": "SidebarTabPreview?", "cases": [
+  {"name": "edge 1", "in": {"settings":{"adAwayEnabled":false,"adBlocker":"uBlockOrigin","adaptiveDarkSites":{},"allowAppleEventsJavaScript":false,"anudeepEnabled":false,"appLinks":"openInCra","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":false,"autoArchiveDays":37,"showSpaceHeaderOnSingleSpace":true},"url":"https://mail.google.com/mail/u/0/"}, "out": "gmail"},
+  {"name": "edge 2", "in": {"settings":{},"url":" – Figma"}, "out": null},
+  {"name": "edge 3", "in": {"settings":{"adAwayEnabled":false},"url":"https://github.com/a/b/pull/no"}, "out": null},
+  {"name": "edge 4", "in": {"settings":{},"url":"notion.so/oauth2callback"}, "out": null},
+  {"name": "edge 5", "in": {"settings":{},"url":"{}"}, "out": null},
+  {"name": "edge 6", "in": {"settings":{"newDocumentApps":{"Recent figma files appear here.https://github.com/a/b/pull/3":"notionPage","https://calendar.google.com/calendar/u/0/r":"wordDoc"}},"url":"Recent Figma files appear here.https://github.com/a/b/pull/3"}, "out": null},
+  {"name": "edge 7", "in": {"settings":{},"url":"  "}, "out": null},
+  {"name": "edge 8", "in": {"settings":{"adaptiveDarkSites":{"[":true,"true":false},"lightWebsites":[{"host":"http","includesSubdomains":false},{"host":"true"},{"host":"h","includesSubdomains":false}],"websiteAppearance":"dark"},"url":"Disable Live Calendar"}, "out": null},
+  {"name": "edge 9", "in": {"settings":{"recentPagesPreviews":false},"url":"https://www.figma.com/"}, "out": null},
+  {"name": "edge 10", "in": {"settings":{"adAwayEnabled":false,"adBlocker":"cra","adaptiveDarkSites":{},"allowAppleEventsJavaScript":false,"anudeepEnabled":true,"appLinks":"openInCra","askOnPage":false},"url":"https://outlook.live.com/mail/0/"}, "out": "outlookMail"},
+  {"name": "edge 11", "in": {"settings":{"adAwayEnabled":false,"adBlocker":"cra","adaptiveDarkSites":{},"allowAppleEventsJavaScript":true,"anudeepEnabled":false,"appLinks":"openInCra","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":true,"fiveSecondPreviews":false},"url":"https://linear.app/new"}, "out": {"recentPages":["linear"]}},
+  {"name": "edge 12", "in": {"settings":{},"url":"https://example.com/ https://outlook.live.com/mail/0/"}, "out": null},
+  {"name": "word app.notion.com", "in": {"settings":{"adAwayEnabled":false,"adBlocker":"cra","adaptiveDarkSites":{},"allowAppleEventsJavaScript":true,"anudeepEnabled":false,"appLinks":"openInCra","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":true,"fiveSecondPreviews":false},"url":"https://app.notion.com/new"}, "out": {"recentPages":["notion"]}},
+  {"name": "word figma.com/files/recent", "in": {"settings":{"adAwayEnabled":false,"adBlocker":"cra","adaptiveDarkSites":{},"allowAppleEventsJavaScript":true,"anudeepEnabled":false,"appLinks":"openInCra","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":true,"fiveSecondPreviews":false},"url":"https://figma.com/files/recent/new"}, "out": {"recentPages":["figma"]}},
+  {"name": "word notion.com", "in": {"settings":{"adAwayEnabled":false,"adBlocker":"cra","adaptiveDarkSites":{},"allowAppleEventsJavaScript":true,"anudeepEnabled":false,"appLinks":"openInCra","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":true,"fiveSecondPreviews":false},"url":"https://notion.com/new"}, "out": {"recentPages":["notion"]}},
+  {"name": "word notion.so/externalintegrationauthcallback", "in": {"settings":{"adAwayEnabled":false,"adBlocker":"cra","adaptiveDarkSites":{},"allowAppleEventsJavaScript":true,"anudeepEnabled":false,"appLinks":"openInCra","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":true,"fiveSecondPreviews":false},"url":"https://notion.so/externalintegrationauthcallback/new"}, "out": {"recentPages":["notion"]}},
+  {"name": "word notion.so/googlepopupcallback", "in": {"settings":{"adAwayEnabled":false,"adBlocker":"cra","adaptiveDarkSites":{},"allowAppleEventsJavaScript":true,"anudeepEnabled":false,"appLinks":"openInCra","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":true,"fiveSecondPreviews":false},"url":"https://notion.so/googlepopupcallback/new"}, "out": {"recentPages":["notion"]}},
+  {"name": "word notion.so/samlauthcallback", "in": {"settings":{"adAwayEnabled":false,"adBlocker":"cra","adaptiveDarkSites":{},"allowAppleEventsJavaScript":true,"anudeepEnabled":false,"appLinks":"openInCra","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":true,"fiveSecondPreviews":false},"url":"https://notion.so/samlauthcallback/new"}, "out": {"recentPages":["notion"]}}
+]},
+{"id": "SidebarTabPreview.turnOff(_:)", "takes": [["self", "SidebarTabPreview"], ["settings", "inout AppSettings"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":"outlookMail","settings":{"liquidGlassSidebarControls":true}}, "out": {"settings":{"changed":{"outlookMailPreviews":false}}}},
+  {"name": "edge 2", "in": {"self":"pullRequest","settings":{"pullRequestPreviews":false}}, "out": {"settings":{"changed":{}}}},
+  {"name": "edge 3", "in": {"self":{"recentPages":["linear"]},"settings":{"recentPagesPreviews":false}}, "out": {"settings":{"changed":{}}}},
+  {"name": "edge 4", "in": {"self":{"recentPages":["linear"]},"settings":{"customSearchEngines":[{"address":"👩‍👩‍👧🇩🇰","id":"00000004-0000-4000-8000-000000000004","keyword":"” HAS THIS ADDRESS ALREADY.","name":"%7B"},{"address":"https://github.com/search?q=%s","id":"00000002-0000-4000-8000-000000000002","keyword":"gh","name":"GitHub"}]}}, "out": {"settings":{"changed":{"recentPagesPreviews":false}}}},
+  {"name": "edge 5", "in": {"self":"notionCalendar","settings":{"calendarMeetingLink":"twoMinutes","calendarTimeToNextMeeting":true,"chatGPTInCommandBar":false,"chromeEngine":true,"commandBarCurrentSpaceOnly":true,"commandBarExcludedSites":[],"commandBarRecentRows":0,"commandBarRows":15,"instantLinks":true}}, "out": {"settings":{"changed":{"notionCalendarPreviews":false}}}},
+  {"name": "edge 6", "in": {"self":{"recentPages":["confluence"]},"settings":{"adAwayEnabled":true,"adBlocker":"uBlockOrigin"}}, "out": {"settings":{"changed":{"recentPagesPreviews":false}}}},
+  {"name": "edge 7", "in": {"self":"pullRequest","settings":{"adAwayEnabled":false,"adBlocker":"uBlockOrigin","allowAppleEventsJavaScript":false,"anudeepEnabled":false,"appLinks":"stayInApp","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":false,"autoArchiveDays":35,"folderCards":true}}, "out": {"settings":{"changed":{"pullRequestPreviews":false}}}},
+  {"name": "edge 8", "in": {"self":"gmail","settings":{"dialogsInSpaceColor":false,"disableSidebarEmptyWindowDrag":true,"disabledCustomBlocklists":["Dutch"," AdGuard Popups "]}}, "out": {"settings":{"changed":{"favoritePreviews":false}}}},
+  {"name": "edge 9", "in": {"self":"outlookCalendar","settings":{"customBlocklists":["Italian","Prompts to install mobile apps"],"disabledCustomBlocklists":["Vietnamese","Vietnamese0",""]}}, "out": {"settings":{"changed":{"outlookCalendarPreviews":false}}}},
+  {"name": "edge 10", "in": {"self":{"recentPages":["figma"]},"settings":{"adAwayEnabled":true,"adBlocker":"uBlockOrigin","warnBeforeQuittingDefaultMigrated":true,"websiteAppearance":"light"}}, "out": {"settings":{"changed":{"recentPagesPreviews":false}}}},
+  {"name": "edge 11", "in": {"self":"calendar","settings":{"customBlocklists":["sub.example.co.uk","*.example.com"],"disabledCustomBlocklists":["AdGuard – AdsHello World","TITLE:"]}}, "out": {"settings":{"changed":{"liveCalendar":false}}}}
+]},
+{"id": "SidebarTabPreview.turnOffTitle", "takes": [["self", "SidebarTabPreview"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":"calendar"}, "out": "Disable Live Calendar"},
+  {"name": "edge 2", "in": {"self":"outlookMail"}, "out": null},
+  {"name": "edge 3", "in": {"self":{"recentPages":["figma"]}}, "out": null},
+  {"name": "edge 4", "in": {"self":"notionCalendar"}, "out": "Turn Off Notion Calendar Preview"},
+  {"name": "edge 5", "in": {"self":"outlookCalendar"}, "out": "Turn Off Outlook Calendar Preview"},
+  {"name": "edge 6", "in": {"self":"gmail"}, "out": null},
+  {"name": "edge 7", "in": {"self":"pullRequest"}, "out": null},
+  {"name": "edge 8", "in": {"self":{"recentPages":["linear"]}}, "out": null},
+  {"name": "edge 9", "in": {"self":{"recentPages":["notion"]}}, "out": null},
+  {"name": "edge 10", "in": {"self":{"recentPages":["confluence"]}}, "out": null}
+]}
+]}

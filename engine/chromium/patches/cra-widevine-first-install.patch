@@ -1,0 +1,50 @@
+Cra: a new install gets Widevine at once (GitHub #3122, reported by NightFlareHub). Chrome carries it in the app; Cra
+gets it from the component updater, which starts a minute after launch and installs one component every 15 minutes, so
+it could take hours of use. Until then a site's request for Widevine is refused before any licence, SoundCloud skips its
+protected songs, and Cra never saw a failure to move the site to Safari's engine for. Asked for in the foreground when
+it registers with none installed; later updates keep the updater's own pace.
+
+diff --git a/chrome/browser/component_updater/widevine_cdm_component_installer.cc b/chrome/browser/component_updater/widevine_cdm_component_installer.cc
+--- a/chrome/browser/component_updater/widevine_cdm_component_installer.cc
++++ b/chrome/browser/component_updater/widevine_cdm_component_installer.cc
+@@ -17,6 +17,7 @@
+ #include "base/files/file_util.h"
+ #include "base/functional/bind.h"
+ #include "base/functional/callback.h"
++#include "base/functional/callback_helpers.h"
+ #include "base/logging.h"
+ #include "base/memory/ref_counted.h"
+ #include "base/native_library.h"
+@@ -28,6 +29,7 @@
+ #include "components/cdm/common/cdm_manifest.h"
+ #include "components/component_updater/component_installer.h"
+ #include "components/component_updater/component_updater_service.h"
++#include "components/update_client/crx_update_item.h"
+ #include "components/version_info/version_info.h"
+ #include "content/public/browser/browser_task_traits.h"
+ #include "content/public/browser/browser_thread.h"
+@@ -438,7 +440,23 @@
+ void RegisterWidevineCdmComponent(ComponentUpdateService* cus) {
+   auto installer = base::MakeRefCounted<ComponentInstaller>(
+       std::make_unique<WidevineCdmComponentInstallerPolicy>());
+-  installer->Register(cus, base::OnceClosure());
++  // Cra: with none installed yet, ask for it now. The updater installs one
++  // component every 15 minutes, and protected media can't play until this one
++  // is there.
++  installer->Register(
++      cus, base::BindOnce(
++               [](ComponentUpdateService* cus) {
++                 static constexpr char kWidevineId[] =
++                     "oimompecagnajdejgnnjijobebaeigek";
++                 CrxUpdateItem item;
++                 if (cus->GetComponentDetails(kWidevineId, &item) &&
++                     item.component &&
++                     item.component->version == base::Version("0.0.0.0")) {
++                   cus->MaybeThrottle(kWidevineId, base::DoNothing());
++                 }
++               },
++               // As Register itself holds it.
++               base::Unretained(cus)));
+ }
+ 
+ }  // namespace component_updater

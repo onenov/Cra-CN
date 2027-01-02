@@ -109,9 +109,14 @@ final class SettingsNavigation {
     /// What decides whether a gated row shows (SettingsGate): a hidden row a search finds lights the one it hangs on.
     var gateState: () -> SettingsGate.State = { SettingsGate.State(settings: AppSettings()) }
 
+    /// The search field has had the keyboard since the search opened.
+    @ObservationIgnored var searchFieldReady = false
+    /// The field has the keyboard, or didn't get it in time: what was typed meanwhile goes on (SettingsWindow).
+    @ObservationIgnored var searchFieldTakesKeys: () -> Void = {}
     func startSearch() { searching = true }
     func endSearch() {
         searching = false
+        searchFieldReady = false
         query = ""
     }
 
@@ -224,6 +229,11 @@ final class SettingsWindowController: NSWindowController {
             SettingsGate.State(settings: store?.settings ?? AppSettings(), localAgents: MCPServer.shared.enabled)
         }
         window.openSearch = { [nav] in nav.startSearch() }
+        window.holdsKey = { [nav] in SettingsSearch.holds(searching: nav.searching, fieldReady: nav.searchFieldReady, modifiers: $0) }
+        nav.searchFieldTakesKeys = { [weak window, nav] in
+            nav.searchFieldReady = nav.searching  // closed again before its field was ready: the next one waits too
+            window?.sendHeldKeys()
+        }
         window.title = SettingsTab.first.title(fullName: store.memberFullName)
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
@@ -284,6 +294,19 @@ final class SettingsWindow: NSWindow {
     override var canBecomeMain: Bool { !CraWindow.stayBehindWhileComingForward && super.canBecomeMain }
 
     var openSearch: () -> Void = {}
+    /// Whether a key waits until the search field has the keyboard (SettingsSearch.holds).
+    var holdsKey: (KeyChord.Modifiers) -> Bool = { _ in false }
+    private var heldKeys: [NSEvent] = []
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .keyDown, holdsKey(.init(rawValue: event.modifierFlags.rawValue)) { heldKeys.append(event); return }
+        super.sendEvent(event)
+    }
+    /// In the order typed, before any key still on its way.
+    func sendHeldKeys() {
+        let keys = heldKeys
+        heldKeys = []
+        keys.forEach(super.sendEvent)
+    }
     /// Only a key nothing in the window took gets here, so "/" in a text field is typed there.
     override func keyDown(with event: NSEvent) {
         if SettingsSearch.opens(typing: event.characters, modifiers: .init(rawValue: event.modifierFlags.rawValue)) {
@@ -580,7 +603,11 @@ private struct SettingsSearchField: View {
         .padding(.top, 8)
         .onAppear {
             // Let the new field join the window before asking it to take keyboard input.
-            DispatchQueue.main.async { focused = true }
+            DispatchQueue.main.async {
+                focused = true
+                // The keyboard changes hands with SwiftUI's next update.
+                DispatchQueue.main.async { nav.searchFieldTakesKeys() }
+            }
         }
     }
 }

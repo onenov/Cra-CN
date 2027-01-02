@@ -1,0 +1,16 @@
+{"format": 1, "source": "CommandBarOpening.swift", "functions": [
+{"id": "CommandBarOpening.of(_:in:hasPage:)", "takes": [["shortcut", "CommandBarMode"], ["window", "CommandBarOpening.Window"], ["hasPage", "Bool"]], "gives": "CommandBarOpening", "cases": [
+  {"name": "from the tests 1", "in": {"hasPage":true,"shortcut":"newTab","window":"peek"}, "out": {"mode":"newTab","owner":"browserWindow"}},
+  {"name": "from the tests 2", "in": {"hasPage":true,"shortcut":"editURL","window":"peek"}, "out": {"mode":"editURL","owner":"ownWindow"}},
+  {"name": "from the tests 3", "in": {"hasPage":true,"shortcut":"newTab","window":"browser"}, "out": {"mode":"newTab","owner":"ownWindow"}},
+  {"name": "from the tests 4", "in": {"hasPage":true,"shortcut":"newTab","window":"littleWindow"}, "out": {"mode":"editURL","owner":"ownWindow"}},
+  {"name": "from the tests 5", "in": {"hasPage":false,"shortcut":"newTab","window":"peek"}, "out": {"mode":"newTab","owner":"browserWindow"}},
+  {"name": "from the tests 6", "in": {"hasPage":true,"shortcut":"editURL","window":"browser"}, "out": {"mode":"editURL","owner":"ownWindow"}},
+  {"name": "from the tests 7", "in": {"hasPage":false,"shortcut":"newTab","window":"littleWindow"}, "out": {"mode":"newTab","owner":"ownWindow"}},
+  {"name": "from the tests 8", "in": {"hasPage":true,"shortcut":"editURL","window":"littleWindow"}, "out": {"mode":"editURL","owner":"ownWindow"}},
+  {"name": "from the tests 9", "in": {"hasPage":false,"shortcut":"editURL","window":"littleWindow"}, "out": {"mode":"newTab","owner":"ownWindow"}},
+  {"name": "edge 1", "in": {"hasPage":false,"shortcut":"newTab","window":"browser"}, "out": {"mode":"newTab","owner":"ownWindow"}},
+  {"name": "edge 2", "in": {"hasPage":false,"shortcut":"editURL","window":"browser"}, "out": {"mode":"editURL","owner":"ownWindow"}},
+  {"name": "edge 3", "in": {"hasPage":false,"shortcut":"editURL","window":"peek"}, "out": {"mode":"newTab","owner":"ownWindow"}}
+]}
+]}

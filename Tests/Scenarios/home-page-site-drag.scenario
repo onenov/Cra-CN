@@ -1,0 +1,16 @@
+# A site on the Home Page dragged along the row: it follows the pointer, the others slide apart to open the place it would
+# land in, and let go it settles there and the row keeps the order. home-page-site-hover's sites.
+budget rss=700 stalls50=10
+# The bar that asks to make Cra the default browser would take the tip's place on a Mac where it isn't, so it is put away.
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "searchSuggestions": false, "newTabOpens": "homePage", "homePage": {"defaultBrowserSnoozedUntil": "2099-01-01T00:00:00Z", "sites": true, "pinnedSites": [{"host": "beta.example", "url": "https://beta.example/", "title": "Beta"}, {"host": "gamma.example", "url": "https://gamma.example/", "title": "Gamma"}]}}
+cra://debug?windowSize=1280x800
+cra://debug?reduceMotion=off
+until-log cra://debug?homeSiteHover=before home site hover before: beta\.example@753,475=0 gamma\.example@845,475=0$
+cra://debug?dragAt=753,475&by=110,0
+until-log cra://debug?homeSiteHover=dragged home site hover dragged: gamma\.example@753,475=\d beta\.example@845,475=\d$
+expect-file settings.json "gamma\.example"
+# Dropped where it was, nothing changes.
+cra://debug?dragAt=753,475&by=12,0
+wait 1
+cra://debug?homeSiteHover=kept
+expect-log home site hover kept: gamma\.example@753,475=\d beta\.example@845,475=\d$

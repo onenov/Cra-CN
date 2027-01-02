@@ -1,0 +1,85 @@
+{"format": 1, "source": "LaunchShimmer.swift", "functions": [
+{"id": "LaunchShimmer.bandHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "LaunchShimmer.duration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.4}
+]},
+{"id": "LaunchShimmer.endMiddle", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": -0.5}
+]},
+{"id": "LaunchShimmer.middle(at:)", "takes": [["time", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"time":1000}, "out": -0.5},
+  {"name": "edge 2", "in": {"time":254.99}, "out": -0.5},
+  {"name": "edge 3", "in": {"time":0}, "out": 1.5},
+  {"name": "edge 4", "in": {"time":0.39}, "out": -0.49875},
+  {"name": "edge 5", "in": {"time":0.299}, "out": -0.37248749999999986},
+  {"name": "edge 6", "in": {"time":0.197}, "out": 0.015112500000000084},
+  {"name": "from the tests 1", "in": {"time":0.2}, "out": 0}
+]},
+{"id": "LaunchShimmer.middles(count:)", "takes": [["count", "Int"]], "gives": "[Double]", "cases": [
+  {"name": "edge 1", "in": {"count":1}, "out": [1.5,-0.5]},
+  {"name": "edge 2", "in": {"count":7}, "out": [1.5,0.8888888888888891,0.38888888888888906,-2.220446049250313e-16,-0.2777777777777777,-0.4444444444444444,-0.5]},
+  {"name": "edge 3", "in": {"count":16}, "out": [1.5,1.2422222222222223,1.0022222222222223,0.7799999999999998,0.5755555555555558,0.38888888888888906,0.21999999999999975,0.068888888888889,-0.0644444444444443,-0.17999999999999994,-0.2777777777777777,-0.35777777777777775,-0.42000000000000015,-0.46444444444444444,-0.49111111111111105,-0.5]},
+  {"name": "edge 4", "in": {"count":3}, "out": [1.5,0,-0.5]},
+  {"name": "edge 5", "in": {"count":10}, "out": [1.5,1.0802469135802468,0.7098765432098766,0.38888888888888884,0.11728395061728403,-0.10493827160493807,-0.2777777777777779,-0.4012345679012346,-0.47530864197530853,-0.5]},
+  {"name": "edge 6", "in": {"count":25}, "out": [1.5,1.3368055555555558,1.1805555555555554,1.03125,0.8888888888888891,0.7534722222222225,0.625,0.5034722222222221,0.38888888888888906,0.28125,0.1805555555555558,0.08680555555555536,-2.220446049250313e-16,-0.07986111111111116,-0.1527777777777779,-0.21875,-0.2777777777777777,-0.32986111111111116,-0.375,-0.4131944444444444,-0.4444444444444444,-0.46875,-0.48611111111111116,-0.4965277777777777,-0.5]}
+]},
+{"id": "LaunchShimmer.peakWhite", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.42}
+]},
+{"id": "LaunchShimmer.plays(launching:onboarding:enteringFullScreen:reduceMotion:showLaunchAnimation:)", "takes": [["launching", "Bool"], ["onboarding", "Bool"], ["enteringFullScreen", "Bool"], ["reduceMotion", "Bool"], ["showLaunchAnimation", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"enteringFullScreen":false,"launching":false,"onboarding":false,"reduceMotion":false,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 2", "in": {"enteringFullScreen":false,"launching":true,"onboarding":false,"reduceMotion":false,"showLaunchAnimation":true}, "out": true},
+  {"name": "edge 3", "in": {"enteringFullScreen":false,"launching":false,"onboarding":false,"reduceMotion":false,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 4", "in": {"enteringFullScreen":false,"launching":false,"onboarding":false,"reduceMotion":true,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 5", "in": {"enteringFullScreen":false,"launching":false,"onboarding":false,"reduceMotion":true,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 6", "in": {"enteringFullScreen":true,"launching":false,"onboarding":false,"reduceMotion":false,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 7", "in": {"enteringFullScreen":true,"launching":false,"onboarding":false,"reduceMotion":false,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 8", "in": {"enteringFullScreen":true,"launching":false,"onboarding":false,"reduceMotion":true,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 9", "in": {"enteringFullScreen":true,"launching":false,"onboarding":false,"reduceMotion":true,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 10", "in": {"enteringFullScreen":false,"launching":false,"onboarding":true,"reduceMotion":false,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 11", "in": {"enteringFullScreen":false,"launching":false,"onboarding":true,"reduceMotion":false,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 12", "in": {"enteringFullScreen":false,"launching":false,"onboarding":true,"reduceMotion":true,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 13", "in": {"enteringFullScreen":false,"launching":false,"onboarding":true,"reduceMotion":true,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 14", "in": {"enteringFullScreen":true,"launching":false,"onboarding":true,"reduceMotion":false,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 15", "in": {"enteringFullScreen":true,"launching":false,"onboarding":true,"reduceMotion":false,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 16", "in": {"enteringFullScreen":true,"launching":false,"onboarding":true,"reduceMotion":true,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 17", "in": {"enteringFullScreen":true,"launching":false,"onboarding":true,"reduceMotion":true,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 18", "in": {"enteringFullScreen":false,"launching":true,"onboarding":false,"reduceMotion":false,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 19", "in": {"enteringFullScreen":false,"launching":true,"onboarding":false,"reduceMotion":true,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 20", "in": {"enteringFullScreen":false,"launching":true,"onboarding":false,"reduceMotion":true,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 21", "in": {"enteringFullScreen":true,"launching":true,"onboarding":false,"reduceMotion":false,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 22", "in": {"enteringFullScreen":true,"launching":true,"onboarding":false,"reduceMotion":false,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 23", "in": {"enteringFullScreen":true,"launching":true,"onboarding":false,"reduceMotion":true,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 24", "in": {"enteringFullScreen":true,"launching":true,"onboarding":false,"reduceMotion":true,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 25", "in": {"enteringFullScreen":false,"launching":true,"onboarding":true,"reduceMotion":false,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 26", "in": {"enteringFullScreen":false,"launching":true,"onboarding":true,"reduceMotion":false,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 27", "in": {"enteringFullScreen":false,"launching":true,"onboarding":true,"reduceMotion":true,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 28", "in": {"enteringFullScreen":false,"launching":true,"onboarding":true,"reduceMotion":true,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 29", "in": {"enteringFullScreen":true,"launching":true,"onboarding":true,"reduceMotion":false,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 30", "in": {"enteringFullScreen":true,"launching":true,"onboarding":true,"reduceMotion":false,"showLaunchAnimation":true}, "out": false},
+  {"name": "edge 31", "in": {"enteringFullScreen":true,"launching":true,"onboarding":true,"reduceMotion":true,"showLaunchAnimation":false}, "out": false},
+  {"name": "edge 32", "in": {"enteringFullScreen":true,"launching":true,"onboarding":true,"reduceMotion":true,"showLaunchAnimation":true}, "out": false}
+]},
+{"id": "LaunchShimmer.progress(_:)", "takes": [["fraction", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"fraction":0.5}, "out": 0.75},
+  {"name": "edge 2", "in": {"fraction":20}, "out": 1},
+  {"name": "edge 3", "in": {"fraction":-0.25}, "out": 0},
+  {"name": "edge 4", "in": {"fraction":0.75}, "out": 0.9375},
+  {"name": "edge 5", "in": {"fraction":0.376}, "out": 0.6106240000000001},
+  {"name": "edge 6", "in": {"fraction":0.242}, "out": 0.42543600000000004},
+  {"name": "from the tests 1", "in": {"fraction":0}, "out": 0}
+]},
+{"id": "LaunchShimmer.startMiddle", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.5}
+]},
+{"id": "LaunchShimmer.white(atY:time:)", "takes": [["y", "Double"], ["time", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"time":0.018,"y":0.018}, "out": 0},
+  {"name": "edge 2", "in": {"time":0,"y":-0.25}, "out": 0},
+  {"name": "edge 3", "in": {"time":0,"y":0}, "out": 0},
+  {"name": "edge 4", "in": {"time":0.145,"y":0.0275}, "out": 0.18033749999999987},
+  {"name": "edge 5", "in": {"time":2,"y":-0.5}, "out": 0.42},
+  {"name": "edge 6", "in": {"time":-0.945,"y":1.045}, "out": 0.03779999999999994}
+]}
+]}

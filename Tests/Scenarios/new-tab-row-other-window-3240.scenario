@@ -1,0 +1,19 @@
+# promise: #3240
+# With ⌘L's bar open in window 0, a press on "+ New Tab" in window 1 closes window 0's bar instead of leaving it
+# stranded over its page (GitHub #3240). No screen needed.
+budget rss=700 stalls50=10
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "searchSuggestions": false}
+cra://debug?windowSize=1200x760
+cra://open?url=${PAGE}?n=first-window
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://action/appearanceDark
+wait 1
+cra://action/editURL
+until-log cra://debug?commandBarRows=before Cra command bar rows before: open=1 mode=editURL
+cra://action/newWindow
+wait 1
+cra://debug?activate=1
+cra://dismiss
+cra://debug?pressNewTabRow=other&window=1&openFirstURL=1&lostKeysFirst=1
+expect-log press new tab row other: released bar=1 mode=newTab panelKey=[01] first=bar=0 mode=editURL
+reject-log fault:

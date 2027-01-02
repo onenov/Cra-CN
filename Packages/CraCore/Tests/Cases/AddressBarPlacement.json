@@ -1,0 +1,16 @@
+{"format": 1, "source": "AddressBarPlacement.swift", "functions": [
+{"id": "AddressBarPlacement.detail", "takes": [["self", "AddressBarPlacement"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"sidebar"}, "out": "At the top of the sidebar"},
+  {"name": "edge 2", "in": {"self":"toolbar"}, "out": "In a toolbar above the page"}
+]},
+{"id": "AddressBarPlacement.title", "takes": [["self", "AddressBarPlacement"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"sidebar"}, "out": "Sidebar"},
+  {"name": "edge 2", "in": {"self":"toolbar"}, "out": "Toolbar"}
+]},
+{"id": "AppSettings.addressBarPlacement", "takes": [["self", "AppSettings"]], "gives": "AddressBarPlacement", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": "sidebar"},
+  {"name": "edge 2", "in": {"self":{"showToolbar":true,"showVerificationCodeBar":false,"toolbarDefaultMigrated":true,"toolbarShowsFullURL":false}}, "out": "toolbar"},
+  {"name": "edge 3", "in": {"self":{"showStatusBar":false,"showToolbar":true,"tidyTabs":true,"toolbarDefaultMigrated":true}}, "out": "toolbar"},
+  {"name": "edge 4", "in": {"self":{"showToolbar":true,"toolbarDefaultMigrated":true}}, "out": "toolbar"}
+]}
+]}

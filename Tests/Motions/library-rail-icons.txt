@@ -1,0 +1,18 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+FlippedView opacity 50 ms curve 0.25,0.10,0.25,1.00
+LibraryRailIconView position.y 100 ms curve 0.42,0.00,0.58,1.00
+LibraryRailIconView position.y 140 ms curve 0.42,0.00,0.58,1.00
+MainWindowController+Library.showLibrary SwiftUI 50 ms curve 0.00,0.00,0.58,1.00
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+ShellView.animateSidebar frames 260 ms
+SidebarLabel opacity 100 ms curve 0.25,0.10,0.25,1.00
+SidebarLabel opacity 140 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+_TtC3CraP33_8E472DA09E5D2067AF03CDD6E557BAE616LibraryEmptyView group 360 ms: opacity 0.00→1.00 140 ms curve 0.33,0.00,0.30,1.00
+_TtC3CraP33_8E472DA09E5D2067AF03CDD6E557BAE616LibraryEmptyView group 360 ms: position.y 360 ms spring mass=1.00 stiffness=330 damping=23.0
+_TtC3CraP33_8E472DA09E5D2067AF03CDD6E557BAE617LibraryRailButton bounds.size 280 ms spring mass=1.00 stiffness=1218 damping=55.9

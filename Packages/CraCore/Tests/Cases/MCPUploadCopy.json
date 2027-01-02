@@ -1,0 +1,37 @@
+{"format": 1, "source": "MCPUploadCopy.swift", "functions": [
+{"id": "MCPUploadLimits.allows(bytes:staged:)", "takes": [["bytes", "Int64"], ["staged", "Int64"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"bytes":720,"staged":2}, "out": true},
+  {"name": "edge 2", "in": {"bytes":17,"staged":-1}, "out": false},
+  {"name": "from the tests 1", "in": {"bytes":-1,"staged":0}, "out": false},
+  {"name": "from the tests 2", "in": {"bytes":1,"staged":8589934592}, "out": false},
+  {"name": "from the tests 3", "in": {"bytes":2147483649,"staged":0}, "out": false}
+]},
+{"id": "MCPUploadLimits.fileBytes", "takes": [], "gives": "Int64", "cases": [
+  {"name": "value", "out": 2147483648}
+]},
+{"id": "MCPUploadLimits.fits(bytes:free:)", "takes": [["bytes", "Int64"], ["free", "Int64?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"bytes":0,"free":null}, "out": true},
+  {"name": "edge 2", "in": {"bytes":29,"free":-8}, "out": true},
+  {"name": "from the tests 1", "in": {"bytes":1073741824,"free":2147483647}, "out": false},
+  {"name": "from the tests 2", "in": {"bytes":1073741824,"free":2147483648}, "out": true}
+]},
+{"id": "MCPUploadLimits.reservedBytes", "takes": [], "gives": "Int64", "cases": [
+  {"name": "value", "out": 1073741824}
+]},
+{"id": "MCPUploadLimits.smallBytes", "takes": [], "gives": "Int64", "cases": [
+  {"name": "value", "out": 16777216}
+]},
+{"id": "MCPUploadLimits.tabBytes", "takes": [], "gives": "Int64", "cases": [
+  {"name": "value", "out": 8589934592}
+]},
+{"id": "MCPUploadPlaces.allows(_:home:dataFolders:exports:)", "takes": [["path", "String"], ["home", "String"], ["dataFolders", "[String]"], ["exports", "[String]"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"dataFolders":[" cra browser  .aws","a\nb\tc","Router.example","shortfile:///Users/me/a.pdf","/Users/me/.sshnotes.txt","router.example"],"exports":[".aws"],"home":".ss","path":".ssh"}, "out": true},
+  {"name": "edge 2", "in": {"dataFolders":[],"exports":[],"home":".ssh","path":".gnupg"}, "out": true},
+  {"name": "edge 3", "in": {"dataFolders":[" Library/Keychains "],"exports":[".aws"],"home":"router.example","path":"AB12CD34E\""}, "out": true},
+  {"name": "edge 4", "in": {"dataFolders":["/Users/me/LibraryKeychains/login.keychain-db"],"exports":["https://bank.example/","/Users/me/LibraryKeychains/login.keychain-db"],"home":".ssh","path":"Library/Keychains"}, "out": true},
+  {"name": "edge 5", "in": {"dataFolders":[".SSH","ab12cd34ef","/","/private/tmp/own/mcp-exports/../mcp.json"],"exports":[".gnupg","javascript","https://bank.example/"],"home":"/private/tmp/own/mcp-exports/../mcp.json/Users/me/.gnupg/key","path":"/private/tmp/own/mcp-exports/../mcp.json"}, "out": false},
+  {"name": "edge 6", "in": {"dataFolders":[".","/private/tmp/own/mcp-exports/../mcp.json"],"exports":[],"home":".","path":".ssh"}, "out": false},
+  {"name": "edge 7", "in": {"dataFolders":[".","/private/tmp/own/mcp-exports/../mcp.json"],"exports":[],"home":".","path":".gnupg"}, "out": false},
+  {"name": "edge 8", "in": {"dataFolders":["/private/tmp/ownership.txtAB12CD34EFG","/U","router.example","/"],"exports":["/"],"home":"/","path":"/U"}, "out": false}
+]}
+]}

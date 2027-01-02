@@ -78,6 +78,19 @@ struct TidyTabsTests {
         #expect(TidyTabs.requestOrder(looseTabs: loose, tidied: ["old1", "old2", "gone"]) == ["new1", "new2", "old1", "old2"])
     }
 
+    /// The titles the model sorts by have no words that every tab of a site shares: not its name, and not the count
+    /// YouTube puts before each title. A name you gave stays whole, and so does a title that is only a count.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/2974"),
+          arguments: [("How to True a Wheel - YouTube", "How to True a Wheel"), ("(3) How to True a Wheel - YouTube", "How to True a Wheel"),
+                      ("(99+) Kyoto in 3 Days - YouTube", "Kyoto in 3 Days"), ("(2026) - YouTube", "(2026)"), ("(500) Days of Summer", "Days of Summer"),
+                      ("Top 10 (3) Goals", "Top 10 (3) Goals")])
+    func theModelSortsByTitlesWithoutTheSitesWords(page: String, sorted: String) {
+        var tab = SidebarItem.tab("https://www.youtube.com/watch?v=a", title: page, parent: nil)
+        #expect(TidyTabs.title(of: tab) == sorted)
+        tab.title = "(3) Japan - YouTube"
+        #expect(TidyTabs.title(of: tab) == "(3) Japan - YouTube")
+    }
+
     @Test func promptListsCapturedIdsTitlesAndExistingNames() throws {
         let tabs = [TidyTabs.Tab(id: UUID(), title: "Mars - Wikipedia", host: "en.wikipedia.org"),
                     .init(id: UUID(), title: "", host: "example.com"),

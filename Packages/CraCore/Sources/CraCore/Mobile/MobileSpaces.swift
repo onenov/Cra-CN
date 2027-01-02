@@ -31,6 +31,8 @@ public enum MobileSpaces {
         public var folder: FolderLook? = nil
         /// A long press offers Edit and Remove (#2866): a tab, but not a live folder's, which fills itself.
         public var isEditable = false
+        /// A long press offers Rename…, Move to ▸ and Delete Folder: a pinned folder that isn't a live folder, nor in one.
+        public var isEditableFolder = false
     }
 
     public struct SpaceView: Equatable, Identifiable {
@@ -97,7 +99,7 @@ public enum MobileSpaces {
                               newTab: Bool = false, locked: Set<UUID> = []) -> [SpaceView] {
         let items = Dictionary(document.items.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
 
-        func rows(under parent: UUID, depth: Int, live: Bool = false) -> [Row] {
+        func rows(under parent: UUID, depth: Int, live: Bool = false, pinned: Bool = false) -> [Row] {
             guard let container = items[parent] else { return [] }
             return container.children.flatMap { id -> [Row] in
                 guard let item = items[id] else { return [] }
@@ -108,18 +110,19 @@ public enum MobileSpaces {
                 case .folder:
                     let open = openFolders.contains(id)
                     let folder = Row(id: id, kind: .folder(open: open), title: item.title ?? L10n.tr("Folder"), depth: depth,
-                                     folder: folderLook(item, moreFolderIcons: moreFolderIcons))
-                    return [folder] + (open ? rows(under: id, depth: depth + 1, live: live || item.isLiveFolder) : [])
+                                     folder: folderLook(item, moreFolderIcons: moreFolderIcons),
+                                     isEditableFolder: pinned && !live && !item.isLiveFolder)
+                    return [folder] + (open ? rows(under: id, depth: depth + 1, live: live || item.isLiveFolder, pinned: pinned) : [])
                 case .split, .container:
                     // A split's tabs are its children: listed one by one.
-                    return rows(under: id, depth: depth, live: live)
+                    return rows(under: id, depth: depth, live: live, pinned: pinned)
                 }
             }
         }
 
         return orderedSpaces(in: document).map { space in
             let isLocked = locked.contains(space.id)
-            let pinned = rows(under: space.pinnedContainerID, depth: 0)
+            let pinned = rows(under: space.pinnedContainerID, depth: 0, pinned: true)
             let today = rows(under: space.todayContainerID, depth: 0)
             let header = today.isEmpty ? [] : [Row(id: space.todayContainerID, kind: .todayHeader,
                                                    title: L10n.lookup(L10n.key("Today tab group"), english: L10n.tr("Today")), depth: 0)]
@@ -135,6 +138,11 @@ public enum MobileSpaces {
     /// rename box open, or the Mac took the tab away.
     public static func canEdit(_ tab: UUID, in spaces: [SpaceView]) -> Bool {
         spaces.contains { $0.rows.contains { $0.id == tab && $0.isEditable } }
+    }
+
+    /// The same for a folder's Rename…, Move to ▸ and Delete Folder.
+    public static func canEditFolder(_ folder: UUID, in spaces: [SpaceView]) -> Bool {
+        spaces.contains { $0.rows.contains { $0.id == folder && $0.isEditableFolder } }
     }
 
     /// Reads a synced `sidebar.json`, with the Mac's dates as it writes them (ISO 8601 text,

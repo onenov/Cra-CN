@@ -1,0 +1,253 @@
+{"format": 1, "source": "KeyChord.swift", "functions": [
+{"id": "KeyChord read and written", "takes": [["json", "KeyChord"]], "gives": "KeyChord", "cases": [
+  {"name": "edge 1", "in": {"json":{"key":"n","modifiers":131072}}, "out": {"key":"n","modifiers":131072}},
+  {"name": "edge 2", "in": {"json":{"key":"\t","modifiers":262144}}, "out": {"key":"\t","modifiers":262144}},
+  {"name": "edge 3", "in": {"json":{"key":"\\","modifiers":131072}}, "out": {"key":"\\","modifiers":131072}},
+  {"name": "edge 4", "in": {"json":{"key":"\"","modifiers":262144}}, "out": {"key":"\"","modifiers":262144}},
+  {"name": "edge 5", "in": {"json":{"key":"a\nb\tc","modifiers":21}}, "out": {"key":"a\nb\tc","modifiers":21}},
+  {"name": "edge 6", "in": {"json":{"key":"\u001b","modifiers":131072}}, "out": {"key":"\u001b","modifiers":131072}},
+  {"name": "edge 7", "in": {"json":{"key":"<b lass=\"x\">&amp;</b>","modifiers":21}}, "out": {"key":"<b lass=\"x\">&amp;</b>","modifiers":21}},
+  {"name": "edge 8", "in": {"json":{"key":"file:///Users/me/a.pdf","modifiers":1}}, "out": {"key":"file:///Users/me/a.pdf","modifiers":1}},
+  {"name": "edge 9", "in": {"json":{"key":"+null","modifiers":1048576}}, "out": {"key":"+null","modifiers":1048576}},
+  {"name": "edge 10", "in": {"json":{"key":"⌦","modifiers":0}}, "out": {"key":"⌦","modifiers":0}},
+  {"name": "word 0", "in": {"json":{"key":"0","modifiers":0}}, "out": {"key":"0","modifiers":0}},
+  {"name": "word d", "in": {"json":{"key":"d","modifiers":0}}, "out": {"key":"d","modifiers":0}},
+  {"name": "word e", "in": {"json":{"key":"e","modifiers":0}}, "out": {"key":"e","modifiers":0}},
+  {"name": "word f", "in": {"json":{"key":"f","modifiers":0}}, "out": {"key":"f","modifiers":0}},
+  {"name": "word i", "in": {"json":{"key":"i","modifiers":0}}, "out": {"key":"i","modifiers":0}},
+  {"name": "word k", "in": {"json":{"key":"k","modifiers":0}}, "out": {"key":"k","modifiers":0}},
+  {"name": "word m", "in": {"json":{"key":"m","modifiers":0}}, "out": {"key":"m","modifiers":0}},
+  {"name": "word o", "in": {"json":{"key":"o","modifiers":0}}, "out": {"key":"o","modifiers":0}},
+  {"name": "word r", "in": {"json":{"key":"r","modifiers":0}}, "out": {"key":"r","modifiers":0}},
+  {"name": "word s", "in": {"json":{"key":"s","modifiers":0}}, "out": {"key":"s","modifiers":0}},
+  {"name": "word y", "in": {"json":{"key":"y","modifiers":0}}, "out": {"key":"y","modifiers":0}},
+  {"name": "word {", "in": {"json":{"key":"{","modifiers":0}}, "out": {"key":"{","modifiers":0}},
+  {"name": "word }", "in": {"json":{"key":"}","modifiers":0}}, "out": {"key":"}","modifiers":0}}
+]},
+{"id": "KeyChord.Modifiers.command", "takes": [], "gives": "KeyChord.Modifiers", "cases": [
+  {"name": "value", "out": {"rawValue":1048576}}
+]},
+{"id": "KeyChord.Modifiers.control", "takes": [], "gives": "KeyChord.Modifiers", "cases": [
+  {"name": "value", "out": {"rawValue":262144}}
+]},
+{"id": "KeyChord.Modifiers.option", "takes": [], "gives": "KeyChord.Modifiers", "cases": [
+  {"name": "value", "out": {"rawValue":524288}}
+]},
+{"id": "KeyChord.Modifiers.shift", "takes": [], "gives": "KeyChord.Modifiers", "cases": [
+  {"name": "value", "out": {"rawValue":131072}}
+]},
+{"id": "KeyChord.Press.key", "takes": [["self", "KeyChord.Press"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"characters":"c","keyCode":8,"modifiers":0}}, "out": "c"},
+  {"name": "edge 2", "in": {"self":{"characters":"@","keyCode":19,"modifiers":10}}, "out": "@"},
+  {"name": "edge 3", "in": {"self":{"characters":"007","keyCode":18,"modifiers":262144}}, "out": "007"},
+  {"name": "edge 4", "in": {"self":{"characters":"https://github.com/crabrowser/cra/issues/1512","keyCode":20,"modifiers":20}}, "out": "https://github.com/crabrowser/cra/issues/1512"},
+  {"name": "edge 5", "in": {"self":{"characters":"G","keyCode":720,"modifiers":719}}, "out": "g"},
+  {"name": "edge 6", "in": {"self":{"characters":"⎋","keyCode":1,"modifiers":0}}, "out": "⎋"},
+  {"name": "word \u0019", "in": {"self":{"characters":"\u0019","keyCode":8,"modifiers":0}}, "out": "\t"},
+  {"name": "word \"", "in": {"self":{"characters":"\"","keyCode":8,"modifiers":0}}, "out": "'"},
+  {"name": "word +", "in": {"self":{"characters":"+","keyCode":8,"modifiers":0}}, "out": "="},
+  {"name": "word <", "in": {"self":{"characters":"<","keyCode":8,"modifiers":0}}, "out": ","},
+  {"name": "word >", "in": {"self":{"characters":">","keyCode":8,"modifiers":0}}, "out": "."},
+  {"name": "word ?", "in": {"self":{"characters":"?","keyCode":8,"modifiers":0}}, "out": "/"},
+  {"name": "word _", "in": {"self":{"characters":"_","keyCode":8,"modifiers":0}}, "out": "-"},
+  {"name": "word {", "in": {"self":{"characters":"{","keyCode":8,"modifiers":0}}, "out": "["},
+  {"name": "word |", "in": {"self":{"characters":"|","keyCode":8,"modifiers":0}}, "out": "\\"},
+  {"name": "word }", "in": {"self":{"characters":"}","keyCode":8,"modifiers":0}}, "out": "]"},
+  {"name": "word ~", "in": {"self":{"characters":"~","keyCode":8,"modifiers":0}}, "out": "`"},
+  {"name": "word \u007f", "in": {"self":{"characters":"\u007f","keyCode":8,"modifiers":0}}, "out": "\b"}
+]},
+{"id": "KeyChord.Press.recordedKey", "takes": [["self", "KeyChord.Press"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"characters":"\u007f","keyCode":8,"modifiers":50}}, "out": "\b"},
+  {"name": "edge 2", "in": {"self":{"characters":"v","keyCode":9,"modifiers":1179648}}, "out": "v"},
+  {"name": "edge 3", "in": {"self":{"characters":"\"","keyCode":19,"modifiers":393216}}, "out": "2"},
+  {"name": "edge 4", "in": {"self":{"characters":"å","keyCode":33,"modifiers":4}}, "out": "å"},
+  {"name": "edge 5", "in": {"self":{"characters":"q","keyCode":12,"modifiers":1572864}}, "out": "q"},
+  {"name": "edge 6", "in": {"self":{"characters":"}","keyCode":36,"modifiers":4}}, "out": "]"},
+  {"name": "word \u0019", "in": {"self":{"characters":"\u0019","keyCode":8,"modifiers":50}}, "out": "\t"},
+  {"name": "word +", "in": {"self":{"characters":"+","keyCode":8,"modifiers":50}}, "out": "="},
+  {"name": "word <", "in": {"self":{"characters":"<","keyCode":8,"modifiers":50}}, "out": ","},
+  {"name": "word >", "in": {"self":{"characters":">","keyCode":8,"modifiers":50}}, "out": "."},
+  {"name": "word ?", "in": {"self":{"characters":"?","keyCode":8,"modifiers":50}}, "out": "/"},
+  {"name": "word _", "in": {"self":{"characters":"_","keyCode":8,"modifiers":50}}, "out": "-"},
+  {"name": "word {", "in": {"self":{"characters":"{","keyCode":8,"modifiers":50}}, "out": "["},
+  {"name": "word |", "in": {"self":{"characters":"|","keyCode":8,"modifiers":50}}, "out": "\\"},
+  {"name": "word ~", "in": {"self":{"characters":"~","keyCode":8,"modifiers":50}}, "out": "`"}
+]},
+{"id": "KeyChord.caps", "takes": [["self", "KeyChord"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"self":{"key":"","modifiers":19}}, "out": ["⌦"]},
+  {"name": "edge 2", "in": {"self":{"key":"g","modifiers":1048576}}, "out": ["⌘","G"]},
+  {"name": "edge 3", "in": {"self":{"key":"=","modifiers":1179648}}, "out": ["⇧","⌘","="]},
+  {"name": "edge 4", "in": {"self":{"key":"\b","modifiers":0}}, "out": ["⌫"]},
+  {"name": "edge 5", "in": {"self":{"key":"\t","modifiers":262144}}, "out": ["⌃","⇥"]},
+  {"name": "edge 6", "in": {"self":{"key":"","modifiers":8388609}}, "out": ["F12"]},
+  {"name": "edge 7", "in": {"self":{"key":"","modifiers":1048576}}, "out": ["⌘","←"]},
+  {"name": "edge 8", "in": {"self":{"key":"n","modifiers":1835008}}, "out": ["⌃","⌥","⌘","N"]},
+  {"name": "edge 9", "in": {"self":{"key":"","modifiers":1048576}}, "out": ["⌘","→"]},
+  {"name": "edge 10", "in": {"self":{"key":"\u001b","modifiers":30}}, "out": ["⎋"]},
+  {"name": "edge 11", "in": {"self":{"key":" ","modifiers":1048576}}, "out": ["⌘","⎵"]},
+  {"name": "edge 12", "in": {"self":{"key":"","modifiers":1048576}}, "out": ["⌘","↑"]},
+  {"name": "edge 13", "in": {"self":{"key":"A\nb\tc","modifiers":0}}, "out": ["A\nB\tC"]},
+  {"name": "word [", "in": {"self":{"key":"[","modifiers":19}}, "out": ["["]},
+  {"name": "word ]", "in": {"self":{"key":"]","modifiers":19}}, "out": ["]"]}
+]},
+{"id": "KeyChord.delete", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "\b"}
+]},
+{"id": "KeyChord.display", "takes": [["self", "KeyChord"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"key":"⇥space2","modifiers":51}}, "out": "⇥SPACE2"},
+  {"name": "edge 2", "in": {"self":{"key":"\b","modifiers":1048576}}, "out": "⌘⌫"},
+  {"name": "edge 3", "in": {"self":{"key":"\t","modifiers":262144}}, "out": "⌃⇥"},
+  {"name": "edge 4", "in": {"self":{"key":" ","modifiers":0}}, "out": "⎵"},
+  {"name": "edge 5", "in": {"self":{"key":"","modifiers":0}}, "out": "F12"},
+  {"name": "edge 6", "in": {"self":{"key":"","modifiers":0}}, "out": "→"},
+  {"name": "edge 7", "in": {"self":{"key":"","modifiers":16}}, "out": "←"},
+  {"name": "edge 8", "in": {"self":{"key":"s","modifiers":1179648}}, "out": "⇧⌘S"}
+]},
+{"id": "KeyChord.down", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": ""}
+]},
+{"id": "KeyChord.escape", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "\u001b"}
+]},
+{"id": "KeyChord.f12", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": ""}
+]},
+{"id": "KeyChord.first(in:chords:press:typable:)", "takes": [["entries", "[String]"], ["chords", "(String) -> [KeyChord]"], ["press", "KeyChord.Press"], ["typable", "(String) -> Bool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"chords":{"else":[{"key":"0","modifiers":1048576},{"key":"2","modifiers":393216}],"table":[]},"entries":[],"press":{"characters":"full","keyCode":10,"modifiers":16},"typable":{"else":true,"table":[[["full"],false],[["priority.c"],true],[["prioritymiocmppoaodadgmokcmlndeobefobgfb"],true]]}}, "out": null},
+  {"name": "edge 2", "in": {"chords":{"else":[{"key":"l","modifiers":1048576}],"table":[[[],[]],[["⌦"],[{"key":"2","modifiers":393216}]]]},"entries":[],"press":{"characters":"ב","keyCode":8,"modifiers":1179648},"typable":{"else":false,"table":[[["l"],true]]}}, "out": null},
+  {"name": "edge 3", "in": {"chords":{"else":[{"key":"promptAfterConsumedByWebView/savePageAs","modifiers":2},{"key":"littlegoForward","modifiers":393216}],"table":[[["copyURL"],[{"key":"Print","modifiers":1179648},{"key":"\b","modifiers":1179648}]],[["little"],[]],[["Print"],[]],[["v"],[{"key":"Print","modifiers":1}]]]},"entries":["copyURL","v"],"press":{"characters":"!","keyCode":18,"modifiers":393216},"typable":{"else":true,"table":[[["v"],true],[["copyURL"],false],[["Print"],true],[["little"],false],[["littlegoForward"],false]]}}, "out": null},
+  {"name": "edge 4", "in": {"chords":{"else":[{"key":"=","modifiers":1048576}],"table":[]},"entries":["⌥"],"press":{"characters":"c","keyCode":8,"modifiers":1048576},"typable":{"else":false,"table":[]}}, "out": null},
+  {"name": "edge 5", "in": {"chords":{"else":[{"key":"d","modifiers":524288}],"table":[]},"entries":["o"],"press":{"characters":"*","keyCode":27,"modifiers":1048576},"typable":{"else":false,"table":[[["o"],true],[["CHROME://SETTINGS"],false]]}}, "out": null},
+  {"name": "edge 6", "in": {"chords":{"else":[],"table":[]},"entries":["HTTPS://WWW.EXAMPLE.COM/PATH/PAGE.HTML?Q=1&B=TWO#PART"],"press":{"characters":"FIND","keyCode":8,"modifiers":10},"typable":{"else":true,"table":[[["HTTPS://WWW.EXAMPLE.COM/PATH/PAGE.HTML?Q=1&B=TWO#PART"],true]]}}, "out": null},
+  {"name": "edge 7", "in": {"chords":{"else":[],"table":[]},"entries":[],"press":{"characters":"{\"a\":1}","keyCode":8,"modifiers":4},"typable":{"else":true,"table":[[["{\"a\":1}"],false]]}}, "out": null},
+  {"name": "edge 8", "in": {"chords":{"else":[{"key":"=","modifiers":1048576},{"key":"devTools","modifiers":1048576}],"table":[[["x/m"],[{"key":"ab","modifiers":0},{"key":"x","modifiers":25}]],[["print"],[{"key":"","modifiers":1048576},{"key":"a","modifiers":801},{"key":"=","modifiers":1048576},{"key":"n","modifiers":1440},{"key":";","modifiers":15},{"key":"","modifiers":14}]]]},"entries":["","","||ads.example.com^"],"press":{"characters":"in","keyCode":24,"modifiers":1114112},"typable":{"else":false,"table":[]}}, "out": ""},
+  {"name": "edge 9", "in": {"chords":{"else":[],"table":[[["👩‍👩‍👧🇩🇰"],[]]]},"entries":[],"press":{"characters":"=","keyCode":7,"modifiers":1179648},"typable":{"else":false,"table":[[["👩‍👩‍👧🇩🇰"],true]]}}, "out": null},
+  {"name": "edge 10", "in": {"chords":{"else":[],"table":[]},"entries":[],"press":{"characters":"+","keyCode":27,"modifiers":1048576},"typable":{"else":true,"table":[[[" "],false]]}}, "out": null},
+  {"name": "edge 11", "in": {"chords":{"else":[],"table":[]},"entries":[" "],"press":{"characters":"+","keyCode":27,"modifiers":1048576},"typable":{"else":true,"table":[[[" "],false]]}}, "out": null},
+  {"name": "word u", "in": {"chords":{"else":[],"table":[]},"entries":[],"press":{"characters":"u","keyCode":27,"modifiers":1048576},"typable":{"else":true,"table":[[[" "],false]]}}, "out": null}
+]},
+{"id": "KeyChord.forwardDelete", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": ""}
+]},
+{"id": "KeyChord.isCommandReturn(keyCode:modifiers:)", "takes": [["keyCode", "UInt16"], ["modifiers", "UInt"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"keyCode":36,"modifiers":0}, "out": false},
+  {"name": "from the tests 2", "in": {"keyCode":36,"modifiers":1048576}, "out": true},
+  {"name": "from the tests 3", "in": {"keyCode":37,"modifiers":1048576}, "out": false}
+]},
+{"id": "KeyChord.isRecordable(key:modifiers:)", "takes": [["key", "String"], ["modifiers", "UInt"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"key":"a","modifiers":0}, "out": false},
+  {"name": "edge 2", "in": {"key":"","modifiers":22}, "out": false},
+  {"name": "edge 3", "in": {"key":"","modifiers":501}, "out": false},
+  {"name": "edge 4", "in": {"key":"","modifiers":31631}, "out": true},
+  {"name": "from the tests 1", "in": {"key":"","modifiers":0}, "out": true},
+  {"name": "from the tests 2", "in": {"key":"\u001b","modifiers":0}, "out": false},
+  {"name": "from the tests 3", "in": {"key":"a","modifiers":1048576}, "out": true},
+  {"name": "from the tests 4", "in": {"key":"\u001b","modifiers":131072}, "out": true},
+  {"name": "word e", "in": {"key":"e","modifiers":0}, "out": false},
+  {"name": "word f", "in": {"key":"f","modifiers":0}, "out": false},
+  {"name": "word l", "in": {"key":"l","modifiers":0}, "out": false},
+  {"name": "word s", "in": {"key":"s","modifiers":0}, "out": false}
+]},
+{"id": "KeyChord.keys", "takes": [["self", "KeyChord"]], "gives": "KeyChord.Modifiers", "cases": [
+  {"name": "edge 1", "in": {"self":{"key":"https://github.com/crabrowser/cra/issues/2135","modifiers":0}}, "out": {"rawValue":0}},
+  {"name": "edge 2", "in": {"self":{"key":"\"","modifiers":0}}, "out": {"rawValue":0}},
+  {"name": "edge 3", "in": {"self":{"key":"a\nb\tc","modifiers":2}}, "out": {"rawValue":2}},
+  {"name": "edge 4", "in": {"self":{"key":"\u0019find","modifiers":0}}, "out": {"rawValue":0}},
+  {"name": "edge 5", "in": {"self":{"key":"<b class=\"x\">&amp;</b>","modifiers":2}}, "out": {"rawValue":2}},
+  {"name": "edge 6", "in": {"self":{"key":"s","modifiers":1048576}}, "out": {"rawValue":1048576}},
+  {"name": "word 0", "in": {"self":{"key":"0","modifiers":0}}, "out": {"rawValue":0}},
+  {"name": "word }", "in": {"self":{"key":"}","modifiers":0}}, "out": {"rawValue":0}},
+  {"name": "word {", "in": {"self":{"key":"{","modifiers":0}}, "out": {"rawValue":0}}
+]},
+{"id": "KeyChord.left", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": ""}
+]},
+{"id": "KeyChord.match(_:typable:)", "takes": [["self", "KeyChord"], ["press", "KeyChord.Press"], ["typable", "(String) -> Bool"]], "gives": "KeyChord.Match?", "cases": [
+  {"name": "from the tests 1", "in": {"press":{"characters":"c","keyCode":8,"modifiers":0},"self":{"key":"c","modifiers":1179648},"typable":{"else":false,"table":[]}}, "out": null},
+  {"name": "from the tests 2", "in": {"press":{"characters":"*","keyCode":27,"modifiers":1048576},"self":{"key":"-","modifiers":1048576},"typable":{"else":true,"table":[[["-"],true]]}}, "out": null},
+  {"name": "from the tests 3", "in": {"press":{"characters":"","keyCode":111,"modifiers":8388608},"self":{"key":"","modifiers":0},"typable":{"else":false,"table":[]}}, "out": "character"},
+  {"name": "from the tests 4", "in": {"press":{"characters":"!","keyCode":18,"modifiers":393216},"self":{"key":"1","modifiers":393216},"typable":{"else":false,"table":[]}}, "out": "position"},
+  {"name": "from the tests 5", "in": {"press":{"characters":"\u007f","keyCode":51,"modifiers":1179648},"self":{"key":"\b","modifiers":1179648},"typable":{"else":false,"table":[]}}, "out": "character"},
+  {"name": "from the tests 6", "in": {"press":{"characters":"ב","keyCode":8,"modifiers":1179648},"self":{"key":"c","modifiers":1179648},"typable":{"else":false,"table":[[["c"],false]]}}, "out": "position"},
+  {"name": "from the tests 7", "in": {"press":{"characters":"å","keyCode":33,"modifiers":1048576},"self":{"key":"[","modifiers":1048576},"typable":{"else":false,"table":[[["["],false]]}}, "out": "position"},
+  {"name": "edge 1", "in": {"press":{"characters":"0","keyCode":75,"modifiers":50},"self":{"key":"\\","modifiers":1048576},"typable":{"else":true,"table":[[["0"],true],[["\\"],false]]}}, "out": null},
+  {"name": "edge 2", "in": {"press":{"characters":"\"","keyCode":19,"modifiers":262144},"self":{"key":" ","modifiers":64},"typable":{"else":true,"table":[[["\u001b"],true],[["q"],false],[["-1"],true]]}}, "out": null},
+  {"name": "edge 3", "in": {"press":{"characters":"A","keyCode":65,"modifiers":30},"self":{"key":" ","modifiers":262144},"typable":{"else":false,"table":[[["A"],false]]}}, "out": null},
+  {"name": "edge 4", "in": {"press":{"characters":"","keyCode":111,"modifiers":8388608},"self":{"key":"a\nb\t","modifiers":8},"typable":{"else":false,"table":[[["`"],false],[["a\nb\t192.168.0.1"],false]]}}, "out": null},
+  {"name": "edge 5", "in": {"press":{"characters":"Q","keyCode":8,"modifiers":0},"self":{"key":"c","modifiers":3},"typable":{"else":false,"table":[[["Q"],true]]}}, "out": "position"},
+  {"name": "from the tests 8", "in": {"press":{"characters":"w","keyCode":13,"modifiers":0},"self":{"key":"\b","modifiers":131072},"typable":{"else":false,"table":[]}}, "out": null},
+  {"name": "from the tests 9", "in": {"press":{"characters":"!","keyCode":18,"modifiers":262144},"self":{"key":"1","modifiers":262144},"typable":{"else":false,"table":[]}}, "out": null},
+  {"name": "from the tests 10", "in": {"press":{"characters":"\u001b","keyCode":53,"modifiers":0},"self":{"key":"\u001b","modifiers":0},"typable":{"else":false,"table":[]}}, "out": "character"},
+  {"name": "from the tests 11", "in": {"press":{"characters":"\"","keyCode":19,"modifiers":262144},"self":{"key":"2","modifiers":262144},"typable":{"else":false,"table":[]}}, "out": null},
+  {"name": "from the tests 12", "in": {"press":{"characters":"\"","keyCode":19,"modifiers":393216},"self":{"key":"2","modifiers":393216},"typable":{"else":false,"table":[]}}, "out": "position"},
+  {"name": "from the tests 13", "in": {"press":{"characters":"+","keyCode":24,"modifiers":1179648},"self":{"key":"=","modifiers":1179648},"typable":{"else":false,"table":[]}}, "out": "character"},
+  {"name": "from the tests 14", "in": {"press":{"characters":"\t","keyCode":48,"modifiers":262144},"self":{"key":"\t","modifiers":262144},"typable":{"else":false,"table":[]}}, "out": "character"},
+  {"name": "from the tests 15", "in": {"press":{"characters":"\t","keyCode":48,"modifiers":786432},"self":{"key":"\t","modifiers":262144},"typable":{"else":false,"table":[]}}, "out": null},
+  {"name": "word l", "in": {"press":{"characters":"l","keyCode":8,"modifiers":0},"self":{"key":"c","modifiers":1179648},"typable":{"else":false,"table":[]}}, "out": null},
+  {"name": "word n", "in": {"press":{"characters":"n","keyCode":8,"modifiers":0},"self":{"key":"c","modifiers":1179648},"typable":{"else":false,"table":[]}}, "out": null},
+  {"name": "word u", "in": {"press":{"characters":"u","keyCode":8,"modifiers":0},"self":{"key":"c","modifiers":1179648},"typable":{"else":false,"table":[]}}, "out": null},
+  {"name": "word i", "in": {"press":{"characters":"Q","keyCode":8,"modifiers":0},"self":{"key":"c","modifiers":3},"typable":{"else":false,"table":[[["i"],true]]}}, "out": "position"},
+  {"name": "word o", "in": {"press":{"characters":"Q","keyCode":8,"modifiers":0},"self":{"key":"c","modifiers":3},"typable":{"else":false,"table":[[["o"],true]]}}, "out": "position"},
+  {"name": "word p", "in": {"press":{"characters":"Q","keyCode":8,"modifiers":0},"self":{"key":"c","modifiers":3},"typable":{"else":false,"table":[[["p"],true]]}}, "out": "position"},
+  {"name": "word s", "in": {"press":{"characters":"Q","keyCode":8,"modifiers":0},"self":{"key":"c","modifiers":3},"typable":{"else":false,"table":[[["s"],true]]}}, "out": "position"},
+  {"name": "word t", "in": {"press":{"characters":"Q","keyCode":8,"modifiers":0},"self":{"key":"c","modifiers":3},"typable":{"else":false,"table":[[["t"],true]]}}, "out": "position"}
+]},
+{"id": "KeyChord.matches(in:chords:press:typable:)", "takes": [["entries", "[String]"], ["chords", "(String) -> [KeyChord]"], ["press", "KeyChord.Press"], ["typable", "(String) -> Bool"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"chords":{"else":[],"table":[[["6"],[{"key":"c","modifiers":1179648},{"key":",","modifiers":25},{"key":"4","modifiers":25},{"key":"w","modifiers":524288}]],[["  spaced  out "],[{"key":"z","modifiers":5},{"key":"⌫","modifiers":0},{"key":"-","modifiers":0}]]]},"entries":["6","6"],"press":{"characters":"[1,2]","keyCode":200,"modifiers":0},"typable":{"else":false,"table":[[["z"],true],[["ga/b/c.txt"],false],[["what is this?"],false],[["⌫"],false]]}}, "out": []},
+  {"name": "edge 2", "in": {"chords":{"else":[{"key":"h","modifiers":131072}],"table":[]},"entries":["}","h"],"press":{"characters":"\"","keyCode":19,"modifiers":255},"typable":{"else":false,"table":[[["h"],true]]}}, "out": []},
+  {"name": "edge 3", "in": {"chords":{"else":[{"key":"w","modifiers":786432},{"key":"\t","modifiers":262144},{"key":"a/b/c.txtg","modifiers":0}],"table":[[["abo"],[{"key":"?","modifiers":1048576}]],[["? "],[{"key":"w","modifiers":0},{"key":"2","modifiers":33},{"key":"\u007f","modifiers":1048576},{"key":"4","modifiers":393216}]],[["\""],[{"key":"c","modifiers":0},{"key":"s","modifiers":1048576},{"key":"\b","modifiers":1179648},{"key":"\t","modifiers":262144},{"key":"||ads.example.com^.? ","modifiers":0},{"key":"s","modifiers":1179648}]]]},"entries":["abo"],"press":{"characters":"1","keyCode":18,"modifiers":1048576},"typable":{"else":true,"table":[[["  "],true]]}}, "out": []},
+  {"name": "edge 4", "in": {"chords":{"else":[{"key":" ","modifiers":116}],"table":[[["example.com-192.168.0.1"],[{"key":"e","modifiers":1}]]]},"entries":[],"press":{"characters":"","keyCode":0,"modifiers":0},"typable":{"else":true,"table":[[[""],true]]}}, "out": []},
+  {"name": "edge 5", "in": {"chords":{"else":[{"key":"v","modifiers":12},{"key":"⌘","modifiers":0},{"key":"7a,b;c","modifiers":131072}],"table":[[[" "],[{"key":"7","modifiers":0},{"key":"=","modifiers":1048576}]],[["7a,b;c"],[{"key":"1","modifiers":262144},{"key":"l","modifiers":0},{"key":"w","modifiers":1048576},{"key":"","modifiers":12}]]]},"entries":["⌃","⌃<b class=\"x\">&amp;</b>","↑","[1,2]"," %2F%zz ","[1,2]"],"press":{"characters":"\u007f","keyCode":51,"modifiers":3},"typable":{"else":true,"table":[[["v"],false],[["[1,2]"],false]]}}, "out": []},
+  {"name": "edge 6", "in": {"chords":{"else":[{"key":" ","modifiers":262144},{"key":"||ADS.EXAMPLE.COM^","modifiers":0},{"key":"'","modifiers":786432},{"key":"n","modifiers":131072},{"key":"w","modifiers":524288},{"key":"=","modifiers":1048576}],"table":[[["}a/b/c.txt"],[]]]},"entries":["t","6","}a/b/c.txt"],"press":{"characters":".","keyCode":0,"modifiers":1179648},"typable":{"else":true,"table":[[["t"],true],[["}a/b/c.txt"],false],[["||ADS.EXAMPLE.COM^"],false],[["6"],true]]}}, "out": []},
+  {"name": "edge 7", "in": {"chords":{"else":[{"key":"t","modifiers":99},{"key":"\b","modifiers":1048576}],"table":[[["mailto:a@example.com"],[{"key":"","modifiers":1179648},{"key":"s","modifiers":99}]]]},"entries":["mailto:a@example.com","U"],"press":{"characters":"å","keyCode":0,"modifiers":1048576},"typable":{"else":false,"table":[[["]"],false],[["cmd+shift+t"],true],[["t"],false],[["U"],true]]}}, "out": []},
+  {"name": "edge 8", "in": {"chords":{"else":[],"table":[]},"entries":["{\"a\":1}"],"press":{"characters":"a\nb\tc","keyCode":64,"modifiers":24},"typable":{"else":false,"table":[]}}, "out": []},
+  {"name": "edge 9", "in": {"chords":{"else":[],"table":[]},"entries":["R","R"],"press":{"characters":"\u007f","keyCode":51,"modifiers":1179648},"typable":{"else":false,"table":[[["R"],true],[["["],false]]}}, "out": []},
+  {"name": "edge 10", "in": {"chords":{"else":[{"key":"ab","modifiers":8},{"key":"e","modifiers":1179648},{"key":"\"","modifiers":1048576}],"table":[[["h"],[{"key":"\"","modifiers":1},{"key":"j","modifiers":2},{"key":"w","modifiers":0},{"key":"t","modifiers":1},{"key":"c","modifiers":1179648},{"key":"","modifiers":1179648}]]]},"entries":["#ff8800","h","←","k"],"press":{"characters":"@","keyCode":14,"modifiers":1179648},"typable":{"else":false,"table":[[["]"],false],[["K"],false],[["t"],true],[["↑"],false],[["#ff8800"],true]]}}, "out": ["#ff8800","←","k"]},
+  {"name": "edge 11", "in": {"chords":{"else":[{"key":"2","modifiers":393216}],"table":[[[" v "],[{"key":" v ","modifiers":0},{"key":"","modifiers":1048576},{"key":"F12","modifiers":524288},{"key":" v ","modifiers":0}]],[["F12"],[{"key":"4","modifiers":131072}]],[["4"],[{"key":"=","modifiers":262144},{"key":"\t","modifiers":1}]]]},"entries":[" v "],"press":{"characters":",","keyCode":13,"modifiers":1048576},"typable":{"else":true,"table":[]}}, "out": []},
+  {"name": "edge 12", "in": {"chords":{"else":[{"key":"ab","modifiers":8},{"key":"e","modifiers":1179648},{"key":"\"","modifiers":1048576}],"table":[[["h"],[{"key":"\"","modifiers":1},{"key":"j","modifiers":2},{"key":"w","modifiers":0},{"key":"t","modifiers":1},{"key":"c","modifiers":1179648},{"key":"","modifiers":1179648}]]]},"entries":["#ff8800","h","←"],"press":{"characters":"@","keyCode":14,"modifiers":1179648},"typable":{"else":false,"table":[[["]"],false],[["K"],false],[["t"],true],[["↑"],false],[["#ff8800"],false]]}}, "out": ["#ff8800","←"]}
+]},
+{"id": "KeyChord.matchesMenuEquivalent(_:modifiers:)", "takes": [["self", "KeyChord"], ["equivalent", "String"], ["modifiers", "UInt"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"equivalent":"","modifiers":1179648,"self":{"key":"=","modifiers":1179648}}, "out": false},
+  {"name": "from the tests 2", "in": {"equivalent":"+","modifiers":1179648,"self":{"key":"=","modifiers":1179648}}, "out": true},
+  {"name": "from the tests 3", "in": {"equivalent":"=","modifiers":1048576,"self":{"key":"=","modifiers":1179648}}, "out": false},
+  {"name": "from the tests 4", "in": {"equivalent":"S","modifiers":1048576,"self":{"key":"s","modifiers":1179648}}, "out": true},
+  {"name": "edge 1", "in": {"equivalent":"[","modifiers":5,"self":{"key":"\t","modifiers":262144}}, "out": false},
+  {"name": "edge 2", "in": {"equivalent":" ","modifiers":6,"self":{"key":"\\","modifiers":262144}}, "out": false},
+  {"name": "edge 3", "in": {"equivalent":"[","modifiers":4,"self":{"key":"\u001b","modifiers":131072}}, "out": false},
+  {"name": "edge 4", "in": {"equivalent":"192.168.0.1","modifiers":13,"self":{"key":"\"a,b;c","modifiers":1179648}}, "out": false},
+  {"name": "edge 5", "in": {"equivalent":"key=value","modifiers":8,"self":{"key":"<b class=\"x\">&amp;</b>","modifiers":31631}}, "out": false},
+  {"name": "from the tests 5", "in": {"equivalent":"","modifiers":11534336,"self":{"key":"","modifiers":1048576}}, "out": true},
+  {"name": "word a", "in": {"equivalent":"a","modifiers":5,"self":{"key":"\t","modifiers":262144}}, "out": false},
+  {"name": "word e", "in": {"equivalent":"e","modifiers":5,"self":{"key":"\t","modifiers":262144}}, "out": false},
+  {"name": "word f", "in": {"equivalent":"f","modifiers":5,"self":{"key":"\t","modifiers":262144}}, "out": false},
+  {"name": "word l", "in": {"equivalent":"l","modifiers":5,"self":{"key":"\t","modifiers":262144}}, "out": false}
+]},
+{"id": "KeyChord.modifierCaps(_:)", "takes": [["modifiers", "UInt"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"modifiers":0}, "out": []},
+  {"name": "from the tests 2", "in": {"modifiers":262144}, "out": ["⌃"]},
+  {"name": "from the tests 3", "in": {"modifiers":786432}, "out": ["⌃","⌥"]},
+  {"name": "from the tests 4", "in": {"modifiers":1966080}, "out": ["⌃","⌥","⇧","⌘"]},
+  {"name": "from the tests 5", "in": {"modifiers":1048576}, "out": ["⌘"]},
+  {"name": "from the tests 6", "in": {"modifiers":1179648}, "out": ["⇧","⌘"]}
+]},
+{"id": "KeyChord.recordingStep(keyCode:modifiers:)", "takes": [["keyCode", "UInt16"], ["modifiers", "UInt"]], "gives": "KeyChord.RecordingStep", "cases": [
+  {"name": "from the tests 1", "in": {"keyCode":51,"modifiers":0}, "out": "clear"},
+  {"name": "from the tests 2", "in": {"keyCode":117,"modifiers":0}, "out": "clear"},
+  {"name": "from the tests 3", "in": {"keyCode":51,"modifiers":524288}, "out": "record"},
+  {"name": "edge 1", "in": {"keyCode":53,"modifiers":58}, "out": "cancel"},
+  {"name": "from the tests 4", "in": {"keyCode":53,"modifiers":131072}, "out": "record"},
+  {"name": "from the tests 5", "in": {"keyCode":117,"modifiers":262144}, "out": "record"}
+]},
+{"id": "KeyChord.right", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": ""}
+]},
+{"id": "KeyChord.space", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": " "}
+]},
+{"id": "KeyChord.tab", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "\t"}
+]},
+{"id": "KeyChord.up", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": ""}
+]}
+]}

@@ -1,0 +1,200 @@
+{"format": 1, "source": "DarkWebsites.swift", "functions": [
+{"id": "AdaptiveDarkPolicy.Plan.adapts(url:)", "takes": [["self", "AdaptiveDarkPolicy.Plan"], ["urlString", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"dark":false,"everywhere":false,"lightSubdomainHosts":["Https://xn--bcher-kva.example/"],"sites":{"007":false,"Https://docs.example/guide":true,"cra://settingshttps://example.com/":true}},"urlString":"a/b/c.txtchrome-extension://abc/popup.html"}, "out": false},
+  {"name": "edge 2", "in": {"self":{"dark":true,"everywhere":false,"lightSubdomainHosts":["192.168.0.","mailto:a@example.com","]"],"sites":{}},"urlString":"HTTPS://EXAMPLE.COM/"}, "out": false},
+  {"name": "edge 3", "in": {"self":{"dark":true,"everywhere":false,"lightSubdomainHosts":["NULL","https://other.example/"],"sites":{"cra://settings":true,"https://other.example/":true}},"urlString":" 007 "}, "out": false},
+  {"name": "edge 4", "in": {"self":{"dark":false,"everywhere":false,"lightSubdomainHosts":[],"sites":{"https://":true}},"urlString":"https://"}, "out": false},
+  {"name": "edge 5", "in": {"self":{"dark":true,"everywhere":false,"lightSubdomainHosts":["https://example.com/","cra://settings"],"sites":{"ch":true}},"urlString":"https://example.com/https://example.com/"}, "out": false},
+  {"name": "edge 6", "in": {"self":{"dark":true,"everywhere":false,"lightSubdomainHosts":["HTTPS://EXAMPLE.COM./"],"sites":{"HTTPS://OTHER.EXAMPLE/":true,"a":true,"https://other.example/":false}},"urlString":"https://other.example/https://other.example/"}, "out": false},
+  {"name": "edge 7", "in": {"self":{"dark":true,"everywhere":true,"lightSubdomainHosts":["cra://settings https://sub.news.example/article","-","https://news.example/article",":cra://settings","https://docs.example/guide","file:///Users/me/a.pdf","chrome-extension://abc/popup.html"],"sites":{"#":false}},"urlString":" https "}, "out": false},
+  {"name": "edge 8", "in": {"self":{"dark":true,"everywhere":true,"lightSubdomainHosts":["["],"sites":{"007":false,"https://docs.example/guide":false,"news.example ]":false}},"urlString":"Https://"}, "out": true},
+  {"name": "edge 9", "in": {"self":{"dark":true,"everywhere":true,"lightSubdomainHosts":["-","https://news.example/article",":cra://settings","https://docs.example/guide","file:///Users/me/a.pdf","chrome-extension://abc/popup.html"],"sites":{"#":false}},"urlString":"chrome-extension://abc/popup.html"}, "out": false},
+  {"name": "from the tests 1", "in": {"self":{"dark":true,"everywhere":true,"lightSubdomainHosts":[],"sites":{}},"urlString":"cra://settings"}, "out": false},
+  {"name": "from the tests 2", "in": {"self":{"dark":true,"everywhere":true,"lightSubdomainHosts":[],"sites":{}},"urlString":"https://example.com/"}, "out": true},
+  {"name": "from the tests 3", "in": {"self":{"dark":false,"everywhere":true,"lightSubdomainHosts":[],"sites":{}},"urlString":"https://example.com/"}, "out": false},
+  {"name": "from the tests 4", "in": {"self":{"dark":true,"everywhere":false,"lightSubdomainHosts":[],"sites":{}},"urlString":"https://example.com/"}, "out": false},
+  {"name": "from the tests 5", "in": {"self":{"dark":true,"everywhere":true,"lightSubdomainHosts":[],"sites":{}},"urlString":"file:///tmp/page.html"}, "out": true},
+  {"name": "from the tests 6", "in": {"self":{"dark":true,"everywhere":true,"lightSubdomainHosts":[],"sites":{"[::1]":false}},"urlString":"http://[::1]:3000/"}, "out": false},
+  {"name": "from the tests 7", "in": {"self":{"dark":true,"everywhere":true,"lightSubdomainHosts":["news.example"],"sites":{}},"urlString":"https://other.example/"}, "out": true},
+  {"name": "from the tests 8", "in": {"self":{"dark":true,"everywhere":true,"lightSubdomainHosts":["news.example"],"sites":{}},"urlString":"https://news.example/article"}, "out": false}
+]},
+{"id": "AdaptiveDarkPolicy.coversScheme(_:)", "takes": [["scheme", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"scheme":"."}, "out": false},
+  {"name": "edge 2", "in": {"scheme":"file"}, "out": true},
+  {"name": "from the tests 1", "in": {"scheme":"http"}, "out": true},
+  {"name": "from the tests 2", "in": {"scheme":"https"}, "out": true}
+]},
+{"id": "AdaptiveDarkPolicy.isValidHost(_:)", "takes": [["host", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"host":"\\"}, "out": false},
+  {"name": "edge 2", "in": {"host":"-1"}, "out": true},
+  {"name": "edge 3", "in": {"host":"false"}, "out": true},
+  {"name": "edge 4", "in": {"host":"*.example.com"}, "out": true},
+  {"name": "edge 5", "in": {"host":""}, "out": false},
+  {"name": "edge 6", "in": {"host":"."}, "out": true},
+  {"name": "edge 7", "in": {"host":" github.com/a/b "}, "out": false},
+  {"name": "from the tests 1", "in": {"host":"bad/host"}, "out": false},
+  {"name": "from the tests 2", "in": {"host":"bad host/"}, "out": false},
+  {"name": "word #", "in": {"host":"#"}, "out": false},
+  {"name": "word /", "in": {"host":"/"}, "out": false},
+  {"name": "word ?", "in": {"host":"?"}, "out": false},
+  {"name": "word @", "in": {"host":"@"}, "out": false},
+  {"name": "word true", "in": {"host":"true"}, "out": true}
+]},
+{"id": "AdaptiveDarkPolicy.maxHostBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 253}
+]},
+{"id": "AdaptiveDarkPolicy.maxSites", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 4096}
+]},
+{"id": "AdaptiveDarkPolicy.normalizedSites(_:)", "takes": [["raw", "[String: Bool]"]], "gives": "[String: Bool]?", "cases": [
+  {"name": "edge 1", "in": {"raw":{"BÜCHER.EXAMPLE":true,"https://bücher.example/":false}}, "out": {"xn--bcher-kva.example":true}},
+  {"name": "edge 2", "in": {"raw":{".":true,"007":false,"@":true}}, "out": {".":true,"007":false}},
+  {"name": "edge 3", "in": {"raw":{"http://[::1]:3000/":false}}, "out": null},
+  {"name": "edge 4", "in": {"raw":{"-1":false,"BÜCHER.EXAMPLExn--bcher-kva.example":false,"{\"a\":1}":false}}, "out": {"-1":false,"xn--bcher-kva.examplexn--bcher-kva.example":false,"{\"a\":1}":false}},
+  {"name": "edge 5", "in": {"raw":{" webkit.webprefs.force_dark_mode_enabled ":true,"[":false}}, "out": {"[":false}},
+  {"name": "edge 6", "in": {"raw":{"/":false,"bücher/pathbücher.example:8080":false}}, "out": null},
+  {"name": "edge 7", "in": {"raw":{":":true,":xn--bcher-kva.example":true,"HTTP":false}}, "out": {":":true,":xn--bcher-kva.example":true,"http":false}},
+  {"name": "edge 8", "in": {"raw":{" http://[::1]:3":true," http://[::1]:3000/ ":false,"http://[::1]:3000/":false}}, "out": null},
+  {"name": "edge 9", "in": {"raw":{"<b class=\"x\">&amp;</b>":true}}, "out": null},
+  {"name": "edge 10", "in": {"raw":{".":true}}, "out": {".":true}},
+  {"name": "edge 11", "in": {"raw":{"[BÜCHER.EXAMPLE":true}}, "out": null},
+  {"name": "edge 12", "in": {"raw":{"HTTP":false,"file":false,"||ads.example.com^":false}}, "out": {"file":false,"http":false,"||ads.example.com^":false}},
+  {"name": "edge 13", "in": {"raw":{"/":false,"http://[::1]:3000/":true,"https://sub.bücher.example/":false}}, "out": null},
+  {"name": "edge 14", "in": {"raw":{"XN--BCHER-KVA.EXAMPLE":false,"file":false,"xn--bcher-kva.example":false}}, "out": {"file":false,"xn--bcher-kva.example":false}},
+  {"name": "from the tests 1", "in": {"raw":{"BÜCHER.EXAMPLE":true}}, "out": {"xn--bcher-kva.example":true}},
+  {"name": "from the tests 2", "in": {"raw":{"BÜCHER.EXAMPLE":false,"bad/host":true,"bücher/path":true,"xn--bcher-kva.example":true}}, "out": {"xn--bcher-kva.example":true}}
+]},
+{"id": "AdaptiveDarkPolicy.siteHost(of:)", "takes": [["urlString", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"urlString":"."}, "out": null},
+  {"name": "edge 2", "in": {"urlString":"https://bücher.exmple/"}, "out": "xn--bcher-kva.exmple"},
+  {"name": "edge 3", "in": {"urlString":"http://[::1]:3000/.https://"}, "out": "[::1]"},
+  {"name": "edge 4", "in": {"urlString":"https://"}, "out": null},
+  {"name": "edge 5", "in": {"urlString":"https://example%2ecom/"}, "out": "example.com"},
+  {"name": "edge 6", "in": {"urlString":"https://xn--bcher-kva.example./"}, "out": "xn--bcher-kva.example."},
+  {"name": "from the tests 1", "in": {"urlString":"https://./"}, "out": "."},
+  {"name": "from the tests 2", "in": {"urlString":"about:blank"}, "out": null},
+  {"name": "from the tests 3", "in": {"urlString":"https://www./"}, "out": "www."},
+  {"name": "from the tests 4", "in": {"urlString":"cra://settings"}, "out": null},
+  {"name": "from the tests 5", "in": {"urlString":"https://docs.example/"}, "out": "docs.example"},
+  {"name": "from the tests 6", "in": {"urlString":"https://example.com./"}, "out": "example.com."},
+  {"name": "from the tests 7", "in": {"urlString":"https://news.example/"}, "out": "news.example"},
+  {"name": "from the tests 8", "in": {"urlString":"https://bücher.example/"}, "out": "xn--bcher-kva.example"}
+]},
+{"id": "AppSettings.adaptiveDarkPlan(macDark:)", "takes": [["self", "AppSettings"], ["macDark", "Bool"]], "gives": "AdaptiveDarkPolicy.Plan", "cases": [
+  {"name": "edge 1", "in": {"macDark":true,"self":{}}, "out": {"dark":true,"everywhere":false,"lightSubdomainHosts":[],"sites":{}}},
+  {"name": "edge 2", "in": {"macDark":true,"self":{"lightWebsites":[{"host":"https","id":"00000004-0000-4000-8000-000000000004","includesSubdomains":true}],"linkRoutes":[],"linksStayInPinnedFolders":true}}, "out": {"dark":true,"everywhere":false,"lightSubdomainHosts":["https"],"sites":{}}},
+  {"name": "edge 3", "in": {"macDark":false,"self":{"adaptiveDarkSites":{"[":true,"true":false},"lightWebsites":[{"host":"http","includesSubdomains":false},{"host":"true"},{"host":"h","includesSubdomains":false}],"websiteAppearance":"dark"}}, "out": {"dark":true,"everywhere":false,"lightSubdomainHosts":["true"],"sites":{"[":true,"h":false,"http":false,"true":false}}},
+  {"name": "edge 4", "in": {"macDark":false,"self":{}}, "out": {"dark":false,"everywhere":false,"lightSubdomainHosts":[],"sites":{}}},
+  {"name": "edge 5", "in": {"macDark":true,"self":{"darkenWebsites":true,"lightWebsites":[{"host":"http://localhost:3000","includesSubdomains":false}]}}, "out": {"dark":true,"everywhere":true,"lightSubdomainHosts":[],"sites":{"localhost":false}}},
+  {"name": "edge 6", "in": {"macDark":true,"self":{"adaptiveDarkSites":{"@":false,"javascript:alert(1)":false},"allowAppleEventsJavaScript":true,"libraryClickBesideCloses":true,"lightWebsites":[{"host":"https","id":"00000007-0000-4000-8000-000000000007","includesSubdomains":false},{"host":"["}]}}, "out": {"dark":true,"everywhere":false,"lightSubdomainHosts":[],"sites":{"https":false,"javascript:alert(1)":false}}},
+  {"name": "edge 7", "in": {"macDark":false,"self":{"adaptiveDarkSites":{":":false,"https":false},"darkenWebsites":true,"lightWebsites":[{"host":"webkit.webprefs.force_dark_mode_enabled"},{"host":"a/b/c.txt/A"}]}}, "out": {"dark":false,"everywhere":true,"lightSubdomainHosts":["a","webkit.webprefs.force_dark_mode_enabled"],"sites":{":":false,"https":false}}},
+  {"name": "edge 8", "in": {"macDark":false,"self":{"lightWebsites":[{"host":"0"},{"host":"http","includesSubdomains":false}],"websiteAppearance":"dark"}}, "out": {"dark":true,"everywhere":false,"lightSubdomainHosts":[],"sites":{"0":false,"http":false}}},
+  {"name": "edge 9", "in": {"macDark":false,"self":{"darkenWebsites":true,"lightWebsites":[{"host":"HTTPS"}]}}, "out": {"dark":false,"everywhere":true,"lightSubdomainHosts":["https"],"sites":{}}},
+  {"name": "edge 10", "in": {"macDark":false,"self":{"libraryClickBesideCloses":true,"lightWebsites":[{"host":"chrome://settings/:","id":"00000004-0000-4000-8000-000000000004","includesSubdomains":true}],"linkRoutes":[]}}, "out": {"dark":false,"everywhere":false,"lightSubdomainHosts":["settings"],"sites":{}}},
+  {"name": "edge 11", "in": {"macDark":true,"self":{"lightWebsites":[{"host":"https"},{"host":"mailto:a@example.com/{\"a\":1}"},{"host":"192.168.0.1"}],"websiteAppearance":"light"}}, "out": {"dark":false,"everywhere":false,"lightSubdomainHosts":["example.com","https"],"sites":{"192.168.0.1":false}}},
+  {"name": "edge 12", "in": {"macDark":false,"self":{"adaptiveDarkSites":{"]":true},"darkenWebsites":true}}, "out": {"dark":false,"everywhere":true,"lightSubdomainHosts":[],"sites":{"]":true}}},
+  {"name": "edge 13", "in": {"macDark":false,"self":{"lightWebsites":[{"host":"007"},{"host":"https","includesSubdomains":false}]}}, "out": {"dark":false,"everywhere":false,"lightSubdomainHosts":[],"sites":{"007":false,"https":false}}},
+  {"name": "edge 14", "in": {"macDark":true,"self":{"libraryClickBesideCloses":false,"lightWebsites":[{"host":" https ","id":"00000001-0000-4000-8000-000000000001","includesSubdomains":false},{"host":"true"}]}}, "out": {"dark":true,"everywhere":false,"lightSubdomainHosts":["true"],"sites":{"https":false}}},
+  {"name": "edge 15", "in": {"macDark":false,"self":{"commandBarRecentRows":-1,"commandBarRows":0,"commandBarScopeMigrated":false,"commandBarSiteColor":true,"cornerRoundness":-1,"crashReports":"never","customBlocklists":[],"customSearchEngines":[],"darkenWebsites":true,"defaultLinkDestination":{}}}, "out": {"dark":false,"everywhere":true,"lightSubdomainHosts":[],"sites":{}}},
+  {"name": "edge 16", "in": {"macDark":false,"self":{"toolbarShowsFullURL":true,"translateWithGoogle":true,"translucentSidebar":true,"warnBeforeQuitting":true,"warnBeforeQuittingDefaultMigrated":true,"websiteAppearance":"dark"}}, "out": {"dark":true,"everywhere":false,"lightSubdomainHosts":[],"sites":{}}}
+]},
+{"id": "AppSettings.darkWebsiteSiteChoice(url:)", "takes": [["self", "AppSettings"], ["url", "String"]], "gives": "AdaptiveDarkPolicy.SiteChoice", "cases": [
+  {"name": "edge 1", "in": {"self":{},"url":"%2F%zz #"}, "out": "default"},
+  {"name": "edge 2", "in": {"self":{},"url":"]"}, "out": "default"},
+  {"name": "edge 3", "in": {"self":{},"url":"ABOUT:BLANK"}, "out": "default"},
+  {"name": "edge 4", "in": {"self":{},"url":""}, "out": "default"},
+  {"name": "edge 5", "in": {"self":{},"url":"["}, "out": "default"},
+  {"name": "edge 6", "in": {"self":{},"url":"."}, "out": "default"},
+  {"name": "edge 7", "in": {"self":{},"url":"https"}, "out": "default"},
+  {"name": "edge 8", "in": {"self":{},"url":"http://localhost:3000"}, "out": "default"},
+  {"name": "edge 9", "in": {"self":{},"url":"?"}, "out": "default"}
+]},
+{"id": "AppSettings.darkensSite(url:)", "takes": [["self", "AppSettings"], ["url", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"url":""}, "out": false},
+  {"name": "edge 2", "in": {"self":{},"url":"true a,b;c"}, "out": false},
+  {"name": "edge 3", "in": {"self":{},"url":"true.https://"}, "out": false},
+  {"name": "edge 4", "in": {"self":{},"url":"👩‍👩‍👧🇩🇰"}, "out": false},
+  {"name": "edge 5", "in": {"self":{"darkenWebsites":true},"url":"https://user:pw@example.com:8443/a%20b"}, "out": true},
+  {"name": "edge 6", "in": {"self":{"commandBarRows":33,"commandBarScopeMigrated":true,"commandBarSiteColor":false,"cornerRoundness":128,"crashReports":"ask","customBlocklists":[],"customSearchEngines":[],"darkenWebsites":true,"defaultLinkDestination":{},"developerHosts":[]},"url":"False"}, "out": true},
+  {"name": "edge 7", "in": {"self":{"commandBarExcludedSites":[],"commandBarRecentRows":0,"commandBarRows":30,"commandBarScopeMigrated":false,"commandBarSiteColor":true,"cornerRoundness":1.01,"crashReports":"ask","customBlocklists":[],"customSearchEngines":[],"darkenWebsites":true},"url":"file"}, "out": true},
+  {"name": "edge 8", "in": {"self":{"darkenWebsites":true},"url":" a/b/c.txt "}, "out": true},
+  {"name": "edge 9", "in": {"self":{},"url":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": false},
+  {"name": "edge 10", "in": {"self":{"darkenWebsites":true},"url":"file:///Users/me/a.pdf"}, "out": true}
+]},
+{"id": "AppSettings.keepsLight(url:)", "takes": [["self", "AppSettings"], ["url", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"url":" "}, "out": false},
+  {"name": "edge 2", "in": {"self":{},"url":"."}, "out": false},
+  {"name": "edge 3", "in": {"self":{},"url":"https://user:pw@example.com:8443/a%20b||ads.example.com^"}, "out": false},
+  {"name": "edge 4", "in": {"self":{},"url":""}, "out": false},
+  {"name": "edge 5", "in": {"self":{},"url":"#3.5"}, "out": false},
+  {"name": "edge 6", "in": {"self":{},"url":"https://example.com/.file"}, "out": false},
+  {"name": "edge 7", "in": {"self":{},"url":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "out": false},
+  {"name": "edge 8", "in": {"self":{},"url":"https192.168.0.1"}, "out": false}
+]},
+{"id": "AppSettings.keptLightCSS(url:)", "takes": [["self", "AppSettings"], ["url", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{},"url":""}, "out": ""},
+  {"name": "edge 2", "in": {"self":{},"url":"  "}, "out": ""},
+  {"name": "edge 3", "in": {"self":{},"url":":"}, "out": ""},
+  {"name": "edge 4", "in": {"self":{},"url":"mailto:a@example.com"}, "out": ""},
+  {"name": "edge 5", "in": {"self":{},"url":"  SPACED  OUT "}, "out": ""},
+  {"name": "edge 6", "in": {"self":{},"url":"/[1,2]"}, "out": ""},
+  {"name": "edge 7", "in": {"self":{},"url":"[1,2]"}, "out": ""},
+  {"name": "edge 8", "in": {"self":{},"url":"["}, "out": ""}
+]},
+{"id": "AppSettings.toggleAdaptiveDarkWebsite(url:)", "takes": [["self", "AppSettings"], ["url", "String"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{},"url":" : "}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{},"url":"mailto:a@example.com-@"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"self":{},"url":"https"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"self":{},"url":"  "}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"self":{},"url":":-1"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"self":{},"url":" a/b/c.txt "}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"self":{},"url":"#"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 8", "in": {"self":{},"url":"https://example.com/-:"}, "out": {"self":{"changed":{"adaptiveDarkSites":{"example.com":true}}}}},
+  {"name": "edge 9", "in": {"self":{},"url":"[1,2]/webkit.webprefs.force_dark_mode_enabled"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 10", "in": {"self":{},"url":""}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 11", "in": {"self":{},"url":"https://"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 12", "in": {"self":{},"url":"http"}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "AppSettings.toggleDarkWebsite(url:)", "takes": [["self", "AppSettings"], ["url", "String"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{},"url":"."}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{},"url":"0"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"self":{},"url":"007"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"self":{},"url":"www."}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"self":{},"url":"https://"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"self":{},"url":"👩‍👩‍👧🇩🇰"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"self":{},"url":" https:// "}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 8", "in": {"self":{},"url":"||ads.example.com^"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 9", "in": {"self":{},"url":"www.."}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 10", "in": {"self":{},"url":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 11", "in": {"self":{},"url":"a,b;c"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 12", "in": {"self":{},"url":"-1"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 13", "in": {"self":{},"url":"A\nB\tC"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 14", "in": {"self":{},"url":""}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 15", "in": {"self":{},"url":"TRUE"}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "DarkWebsites.darkens(enabled:appearance:macDark:)", "takes": [["enabled", "Bool"], ["appearance", "WebsiteAppearance"], ["macDark", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"appearance":"automatic","enabled":false,"macDark":false}, "out": false},
+  {"name": "edge 2", "in": {"appearance":"light","enabled":false,"macDark":false}, "out": false},
+  {"name": "edge 3", "in": {"appearance":"automatic","enabled":true,"macDark":false}, "out": false},
+  {"name": "edge 4", "in": {"appearance":"dark","enabled":true,"macDark":false}, "out": true},
+  {"name": "edge 5", "in": {"appearance":"light","enabled":true,"macDark":false}, "out": false},
+  {"name": "edge 6", "in": {"appearance":"automatic","enabled":false,"macDark":true}, "out": false},
+  {"name": "edge 7", "in": {"appearance":"light","enabled":false,"macDark":true}, "out": false},
+  {"name": "edge 8", "in": {"appearance":"dark","enabled":false,"macDark":false}, "out": false},
+  {"name": "edge 9", "in": {"appearance":"dark","enabled":false,"macDark":true}, "out": false},
+  {"name": "edge 10", "in": {"appearance":"automatic","enabled":true,"macDark":true}, "out": true},
+  {"name": "edge 11", "in": {"appearance":"light","enabled":true,"macDark":true}, "out": false},
+  {"name": "edge 12", "in": {"appearance":"dark","enabled":true,"macDark":true}, "out": true}
+]},
+{"id": "DarkWebsites.json(_:)", "takes": [["on", "Bool"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"on":false}, "out": "false"},
+  {"name": "edge 2", "in": {"on":true}, "out": "true"}
+]},
+{"id": "DarkWebsites.pref", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "webkit.webprefs.force_dark_mode_enabled"}
+]},
+{"id": "DarkWebsites.prefChange(_:)", "takes": [["on", "Bool"]], "gives": "DarkWebsites.PrefChange", "cases": [
+  {"name": "edge 1", "in": {"on":false}, "out": "reset"},
+  {"name": "edge 2", "in": {"on":true}, "out": {"set":["true"]}}
+]}
+]}

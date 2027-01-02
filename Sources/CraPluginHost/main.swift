@@ -135,6 +135,8 @@ private func runPluginWorker() -> Never {
             throw NSError(domain: "CraPluginHost", code: 1, userInfo: [NSLocalizedDescriptionKey: "Invalid plugin invocation"])
         }
         try enterSandbox(warmup)
+        // A script's time limit starts here, so it never pays for this start.
+        try send(["type": "ready"])
     } catch {
         try? send(["type": "error", "message": error.localizedDescription, "state": [:]])
         exit(1)

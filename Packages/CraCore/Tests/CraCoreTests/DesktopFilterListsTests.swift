@@ -44,6 +44,20 @@ struct DesktopFilterListsTests {
         #expect(settings.adAwayEnabled && settings.anudeepEnabled)
     }
 
+    /// Settings from before Strict had its page lists get them once ("strictListsVersion"): one taken out later stays out.
+    @Test func olderStrictSettingsGetThePageListsOnce() throws {
+        var older = AppSettings()
+        older.adBlockingLevel = .strict
+        older.customBlocklists = DesktopFilterList.strictAddresses
+        older.strictListsVersion = 0
+        var loaded = try JSONDecoder().decode(AppSettings.self, from: JSONEncoder().encode(older))
+        #expect(loaded.strictListsVersion == 1)
+        #expect(loaded.customBlocklists == DesktopFilterList.strictAddresses + DesktopFilterList.strictPageAddresses)
+        loaded.customBlocklists.removeLast()
+        let again = try JSONDecoder().decode(AppSettings.self, from: JSONEncoder().encode(loaded))
+        #expect(again.customBlocklists == loaded.customBlocklists)
+    }
+
     @Test func oneOfStrictsListsAloneIsStillStandard() throws {
         var settings = try JSONDecoder().decode(AppSettings.self, from: Data("{}".utf8))
         settings.setFilterList(DesktopFilterList.strictAddresses[0], enabled: true)
@@ -254,6 +268,23 @@ struct DesktopFilterListsTests {
         let rules = DesktopHidingRules(lines: list.hidingRules)
         #expect(rules.css(host: "example.org").contains(refined + "{display:none!important}"))
         #expect(rules.css(host: "except.example") == empty + "{display:none!important}")
+    }
+
+    /// quenqgta.com puts in `adsbox ad-banner ad-unit adsbygoogle` and shows "Ad blocker detected" when it gets hidden. EasyList's
+    /// `.ad-unit` is taken back by uBlock's list, AdGuard's narrower one isn't.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3115"))
+    func narrowedSitelessRulesLeaveTheAdBlockerCheckAlone() {
+        let hide = "{display:none!important}"
+        let rules = DesktopHidingRules(lines: [
+            "##.ad-unit", "#@#.ad-unit", "##.ad-unit:not(.textads)", "##.ad-slot:not(.adsbox)", "##.sponsor",
+            "off.example#@#.ad-unit:not(.textads)", "site.example##.promo:not(.keep)",
+        ])
+        let everywhere = [".ad-slot:not(.adsbox)", ".ad-unit:not(.textads):not(.adsbox)", ".sponsor"]
+        #expect(rules.css(host: "news.example") == everywhere.map { $0 + hide }.joined(separator: "\n"))
+        // An exception names the rule as the list wrote it, and a rule for one site stays as it is.
+        #expect(rules.css(host: "off.example") == [everywhere[0], everywhere[2]].map { $0 + hide }.joined(separator: "\n"))
+        #expect(rules.css(host: "site.example") == (everywhere[0...1] + [".promo:not(.keep)", ".sponsor"]).map { $0 + hide }
+            .joined(separator: "\n"))
     }
 
     @Test func collapsingReservedSpaceRespectsCosmeticExceptions() {

@@ -3,11 +3,11 @@ import Testing
 
 struct ImportSourceListTests {
     static let all = ["arc", "dia", "chrome", "brave", "edge", "opera", "operagx", "vivaldi", "chromium", "helium",
-                      "yab", "ardia", "phi", "crest", "firefox", "zen", "safari", "bookmarks-file"]
+                      "aside", "yab", "ardia", "phi", "crest", "firefox", "zen", "safari", "bookmarks-file"]
 
     /// Victor, 7 Dec 2026: Arc, Dia, Zen and Safari first, then the biggest browsers, and the bookmarks file always last.
     static let expected = ["arc", "dia", "zen", "safari", "chrome", "edge", "firefox", "brave", "opera", "operagx", "vivaldi",
-                           "chromium", "helium", "yab", "ardia", "phi", "crest", "bookmarks-file"]
+                           "chromium", "helium", "aside", "yab", "ardia", "phi", "crest", "bookmarks-file"]
 
     /// One fixed order, whatever this Mac has: what can't be imported stays in its place, dimmed.
     @Test func arcDiaZenSafariThenTheBiggestBrowsers() {

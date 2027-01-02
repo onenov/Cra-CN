@@ -146,12 +146,6 @@ extension BrowserViewController {
 
     // MARK: Browse for Me
 
-    private static func browseCache(_ id: UUID) -> URL {
-        let folder = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("Browse", isDirectory: true)
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        return folder.appendingPathComponent("\(id.uuidString).html")
-    }
-
     /// Fills a Browse for Me tab: its saved page when there is one, otherwise the loading screen
     /// while the page is made. When no answer comes, the tab becomes the search for the query.
     private static func browseCacheMarker(_ query: String) -> String {
@@ -208,7 +202,6 @@ extension BrowserViewController {
 
     func browse(for request: MobileBrowseForMe.Request, in page: WebPage) {
         let id = page.tabID
-        let incognito = store.tabs.first { $0.id == id }?.isIncognito ?? false
         let cacheKey = request.searchQuery
         let marker = Self.browseCacheMarker(cacheKey)
         if let saved = savedAnswer(for: id, cacheKey: cacheKey) {
@@ -234,7 +227,7 @@ extension BrowserViewController {
                 case .done(let html, _):
                     page.isBrowsing = false
                     page.webView.loadHTMLString(html, baseURL: nil)
-                    if !incognito { try? (marker + html).write(to: Self.browseCache(id), atomically: true, encoding: .utf8) }
+                    self?.store.saveAnswer(marker + html, for: id)
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                     // The page's cards slide up as the gradient fades (60fps.design's account of
                     // Arc Search's "AI generation loader"); just a fade with Reduce Motion.
@@ -271,9 +264,7 @@ extension BrowserViewController {
     /// a tab switched to the engine and back to Browse for Me for another query makes a new page.
     /// Incognito tabs keep none.
     private func savedAnswer(for id: UUID, cacheKey: String) -> String? {
-        guard store.tabs.first(where: { $0.id == id })?.isIncognito == false,
-              let saved = try? String(contentsOf: Self.browseCache(id), encoding: .utf8),
-              saved.hasPrefix(Self.browseCacheMarker(cacheKey)) else { return nil }
+        guard let saved = store.answer(for: id), saved.hasPrefix(Self.browseCacheMarker(cacheKey)) else { return nil }
         return saved
     }
 

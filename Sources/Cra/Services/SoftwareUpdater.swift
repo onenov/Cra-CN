@@ -1,6 +1,7 @@
 import AppKit
 import IOKit.pwr_mgt
 import Observation
+import Security
 import Sparkle
 
 /// Arc's SoftwareUpdaterClient, rebuilt from the same parts (docs/arc-reverse-engineering.md,
@@ -93,6 +94,22 @@ final class SoftwareUpdater: NSObject {
 
     @ObservationIgnored private var bundleObservers: [NSObjectProtocol] = []
 
+    // MARK: A newer release while an update waits (CraCore StagedUpdateRefresh)
+
+    /// The staged update is being swapped for a newer release.
+    @ObservationIgnored private var swap: StagedUpdateRefresh.Swap?
+    /// The feed was last read: by Sparkle for the update that waits, or since then.
+    @ObservationIgnored private var feedReadAt: Date?
+    @ObservationIgnored private var readingFeed = false
+    /// The builds a waiting update was swapped for in this run.
+    @ObservationIgnored private var swappedFor: Set<String> = []
+    /// Downloads of the newest release that failed since its predecessor was thrown away.
+    @ObservationIgnored private var failedFetches = 0
+    /// The staged update has no session of Sparkle's any more (a swap given up): a check finds it and installs it.
+    @ObservationIgnored private var stagedIsDetached = false
+    /// A found update got an older answer than the feed has: Sparkle checks again once its session ends.
+    @ObservationIgnored private var checksAgain = false
+
     /// "Downloads in progress" is up for Install and Relaunch.
     @ObservationIgnored private var askingAboutDownloads = false
     @ObservationIgnored private var launchFlagsPrepared = false
@@ -161,8 +178,8 @@ extension SoftwareUpdater {
         case .ready where readyRelease == nil && replacedBy != nil:
             // Cra.app on disk is already the new one: starting it again is the whole update.
             app?.relaunch()
-        case .ready: installAndRelaunch()
-        case .available: showFoundUpdate()
+        case .ready: swapThen(restarts: true) { $0.installAndRelaunch() }
+        case .available: checkAnewThen { $0.showFoundUpdate() }
         }
     }
 
@@ -193,6 +210,36 @@ extension SoftwareUpdater {
 
     /// Shortens every wait of the automatic restart to this many seconds, for testing.
     private var quickRestart: TimeInterval? { ProcessInfo.processInfo.environment["CRA_UPDATE_IDLE_SECONDS"].flatMap(TimeInterval.init) }
+
+    /// The old Cra decides when to quit. It may predate the dark wake check (#3107), or the Mac may
+    /// have gone back to sleep while Sparkle installed the update. Wait before AppKit and Chromium start:
+    /// opening the profile without its Keychain key can cost every site its cookies. Leave the marker for
+    /// prepareLaunchFlags, which also decides whether to bring the window forward.
+    static func waitToOpenProfileAfterAutomaticUpdate(
+        dataFolder: String? = ProcessInfo.processInfo.environment["CRA_DATA_DIR"],
+        bundleID: String? = Bundle.main.bundleIdentifier, defaults: UserDefaults = .standard,
+        pause: () -> Void = { RunLoop.main.run(until: Date(timeIntervalSinceNow: 1)) }
+    ) -> Bool {
+        guard UpdateMarker.isOurs(dataFolder: dataFolder, bundleID: bundleID),
+              defaults.bool(forKey: Keys.autoRelaunch) else { return false }
+        guard let reason = profileBlocker else { return true }
+        CraLog.note("launch: waiting to open the profile after an automatic update: \(reason)")
+        // No app run loop yet. Service the main run loop between checks so a wake or unlock can be delivered.
+        repeat { autoreleasepool { pause() } } while profileBlocker != nil
+        CraLog.note("launch: the automatic update can now check Safe Storage")
+        return true
+    }
+
+    /// This launch ends before prepareLaunchFlags: the next one isn't the automatic restart's.
+    static func forgetAutomaticRestart(defaults: UserDefaults = .standard) { defaults.removeObject(forKey: Keys.autoRelaunch) }
+
+    /// Whether the update the last Cra noted has yet to take this one's place. The arguments are the tests'.
+    static func updateIsComing(environment: [String: String] = ProcessInfo.processInfo.environment, defaults: UserDefaults = .standard,
+                               bundleID: String? = Bundle.main.bundleIdentifier,
+                               build: String? = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String) -> Bool {
+        UpdateMarker.isOurs(dataFolder: environment["CRA_DATA_DIR"], bundleID: bundleID)
+            && UpdateMarker.isStillComing(noted: defaults.string(forKey: Keys.pendingBuild), running: build)
+    }
 
     /// Reads what the launch before this one noted: an update it was about to start (UpdateMarker), and that the restart was
     /// automatic. The arguments are the tests'.
@@ -312,14 +359,17 @@ extension SoftwareUpdater {
     // MARK: Actions
 
     @objc func checkForUpdates(_ sender: Any?) {
-        // A downloaded update is one click from installing; Sparkle would only resume it.
+        // A downloaded update is one click from installing; Sparkle would only resume it. One that is no longer the
+        // newest is swapped first.
         if readyRelease != nil {
-            phase = .readyToInstall
-            showWindow()
+            swapThen(restarts: true) {
+                $0.phase = .readyToInstall
+                $0.showWindow()
+            }
             return
         }
         if case .found = phase, choiceReply != nil {
-            showWindow()
+            checkAnewThen { $0.showWindow() }
             return
         }
         updater?.checkForUpdates()
@@ -357,6 +407,8 @@ extension SoftwareUpdater {
             default: break  // .install on an update that isn't downloaded starts the download
             }
             reply(.install)
+        } else if stagedIsDetached {
+            updater?.checkForUpdates()
         } else if let install = installNow {
             // Sparkle accepts the block again if the quit gets cancelled (a page's beforeunload).
             phase = .installing
@@ -379,6 +431,8 @@ extension SoftwareUpdater {
             foundRelease = nil
             reply(.dismiss)
         }
+        // The swap goes on without the person: no window, no restart.
+        swap?.restarts = false
         cancellation?()
         cancellation = nil
         acknowledgement?()
@@ -563,12 +617,18 @@ extension SoftwareUpdater {
     }
 
     private func considerAutoRestart() {
-        guard restartsByItselfNow, let app else { return }
+        // Every minute while an update waits, so this is also where it is kept the newest.
+        guard automaticallyUpdates, installNow != nil, !stagedIsDetached, swap == nil, !readingFeed, let app else { return }
+        let restarts = restartsByItselfNow
+        if feedURL != nil, StagedUpdateRefresh.isDue(lastRead: feedReadAt, now: app.composition.clock.now, beforeRestart: restarts) {
+            return swapThen(restarts: false) { _ in }
+        }
+        guard restarts else { return }
         if let reason = restartBlocker(app) { return noteWaiting(reason) }
         guard !askingPages, UpdateRestartHold.asksPages(heldAt: pageHeldAt, now: app.composition.clock.now) else { return }
         askPages(app) { [weak self] reason in
             // The person may have come back, or a download started, while the pages answered.
-            guard let self, restartsByItselfNow else { return }
+            guard let self, restartsByItselfNow, swap == nil else { return }
             if let reason = reason ?? restartBlocker(app) { return noteWaiting(reason) }
             NSLog("Cra: restarting to install the downloaded update")
             CraLog.note("updater: nobody is here, restarting into \(readyRelease?.version ?? "the update")")
@@ -579,6 +639,7 @@ extension SoftwareUpdater {
 
     /// Why the automatic restart waits, as far as Cra knows without asking the pages.
     private func restartBlocker(_ app: AppDelegate, media: Bool = true) -> String? {
+        if let reason = Self.profileBlocker { return reason }
         if let reason = app.autoUpdateBlocker() { return reason }
         if media, Self.holdsPowerAssertion { return "a page is playing media" }
         if UpdateRestartHold.downloadsSettling(lastEnded: DownloadHistory.shared.lastEnded, now: app.composition.clock.now) { return "a download just ended" }
@@ -611,6 +672,32 @@ extension SoftwareUpdater {
         askPages(app) { CraLog.note("restart hold \(label): \($0 ?? "none")") }
     }
 
+    private static var profileBlocker: String? {
+        UpdateRestartHold.profileBlocker(capabilities: systemCapabilities(), screenLocked: screenLocked(),
+                                         keychainLocked: keychainLocked())
+    }
+
+    static var screenLocked: () -> Bool = {
+        (CGSessionCopyCurrentDictionary() as? [String: Any])?["CGSSessionScreenIsLocked"] as? Bool ?? false
+    }
+
+    /// The file-based default Keychain's lock bit only. No item lookup, password or unlock prompt.
+    /// Only queried while the screen is locked, on a pending automatic restart or its relaunch.
+    static var keychainLocked: () -> Bool? = {
+        var status: SecKeychainStatus = 0
+        guard SecKeychainGetStatus(nil, &status) == errSecSuccess else { return nil }
+        return status & kSecUnlockStateStatus == 0
+    }
+
+    /// What the Mac has awake now, for UpdateRestartHold.isDarkWake. Replaced in tests.
+    static var systemCapabilities: () -> Int? = {
+        let service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
+        guard service != 0 else { return nil }
+        defer { IOObjectRelease(service) }
+        return IORegistryEntryCreateCFProperty(service, "System Capabilities" as CFString, kCFAllocatorDefault, 0)?
+            .takeRetainedValue() as? Int
+    }
+
     /// Chromium holds a power assertion while a page plays audio or video and while a
     /// download runs (PowerSaveBlocker), which stands in for Arc's per-tab media check.
     private static var holdsPowerAssertion: Bool {
@@ -618,6 +705,161 @@ extension SoftwareUpdater {
         guard IOPMCopyAssertionsByProcess(&byProcess) == kIOReturnSuccess,
               let all = byProcess?.takeRetainedValue() as? [NSNumber: [[String: Any]]] else { return false }
         return !(all[NSNumber(value: ProcessInfo.processInfo.processIdentifier)] ?? []).isEmpty
+    }
+}
+
+// MARK: - The newest release instead of the one that waits
+
+extension SoftwareUpdater {
+    /// Reads a feed's releases; nil when it couldn't. Replaced in tests.
+    static var readFeed: (URL, @escaping @MainActor ([AppcastRelease]?) -> Void) -> Void = { url, done in
+        let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: StagedUpdateRefresh.answerTimeout)
+        Task { @MainActor in
+            guard let (data, response) = try? await URLSession.shared.data(for: request),
+                  (response as? HTTPURLResponse)?.statusCode == 200 else { return done(nil) }
+            done(AppcastRelease.parse(data))
+        }
+    }
+
+    private var clock: Scheduler { app?.composition.clock ?? LiveScheduler.shared }
+
+    /// The release in the feed that is newer than `build`, if this Cra can install it.
+    private func lookForNewer(than build: String, _ done: @escaping @MainActor (AppcastRelease?) -> Void) {
+        guard let url = feedURL.flatMap(URL.init(string:)) else { return done(nil) }
+        readingFeed = true
+        Self.readFeed(url) { [weak self] releases in
+            guard let self else { return }
+            readingFeed = false
+            feedReadAt = clock.now
+            let os = ProcessInfo.processInfo.operatingSystemVersion
+            done(StagedUpdateRefresh.replacement(for: build, running: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
+                                                 system: "\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)",
+                                                 in: releases ?? [], tried: swappedFor))
+        }
+    }
+
+    /// Swaps the waiting update for a newer release when there is one, and does `otherwise` when there isn't. `restarts`: a
+    /// person asked for the update, so the updater window shows the download and Cra restarts into it.
+    private func swapThen(restarts: Bool, otherwise: @escaping @MainActor (SoftwareUpdater) -> Void) {
+        if swap != nil {
+            // Clicked while the swap runs by itself: it goes on in the window.
+            guard restarts else { return }
+            swap?.restarts = true
+            phase = .checking
+            return showWindow()
+        }
+        if readingFeed {
+            // Clicked while the feed is read for the update to stay the newest: once that has answered.
+            if restarts { clock.after(0.5) { [weak self] in self?.swapThen(restarts: true, otherwise: otherwise) } }
+            return
+        }
+        guard let waiting = readyRelease, installNow != nil, !stagedIsDetached else { return otherwise(self) }
+        lookForNewer(than: waiting.build) { [weak self] newest in
+            guard let self else { return }
+            // Installing already, or gone, by the time the feed answered.
+            guard let newest, readyRelease == waiting, let letGo = installNow, phase != .installing else { return otherwise(self) }
+            swappedFor.insert(newest.build)
+            let started = StagedUpdateRefresh.Swap(waiting: waiting.build, newest: newest.build, restarts: restarts)
+            swap = started
+            failedFetches = 0
+            CraLog.note("updater: \(newest.version) is out while \(waiting.version) waits; swapping it")
+            if restarts {
+                phase = .checking
+                showWindow()
+            }
+            prewarmer.abandon()
+            // updaterShouldRelaunchApplication refuses this one, which ends Sparkle's session and leaves its installer.
+            letGo()
+            clock.after(StagedUpdateRefresh.giveUpAfter) { [weak self] in
+                guard let self, let swap, swap.newest == started.newest, swap.step != .fetching else { return }
+                endSwap("\(waiting.version) wasn't given back in time; it stays the update")
+            }
+        }
+    }
+
+    private func endSwap(_ why: String) {
+        CraLog.note("updater: \(why)")
+        let restarts = swap?.restarts == true
+        swap = nil
+        if let readyRelease {
+            if restarts { phase = .readyToInstall }
+            prewarmer.staged(build: readyRelease.build)
+        }
+    }
+
+    /// Sparkle's installer threw the staged copy away.
+    private func stagedCopyIsGone() {
+        readyRelease = nil
+        installNow = nil
+        stagedIsDetached = false
+        autoRestartTimer?.cancel()
+        autoRestartTimer = nil
+        // It was thrown away by skipping it. Should the newest be withdrawn, it is offered again.
+        UserDefaults.standard.removeObject(forKey: "SUSkippedVersion")
+        swap?.step = .fetching
+        fetchNewest()
+    }
+
+    /// Once the installer has ended and Sparkle is free.
+    private func fetchNewest(tries: Int = 30) {
+        clock.after(1) { [weak self] in
+            guard let self, let swap, let updater else { return }
+            if updater.sessionInProgress {
+                if tries > 0 { return fetchNewest(tries: tries - 1) }
+                return endSwap("Sparkle stayed busy; its next check downloads \(swap.newest)")
+            }
+            if swap.restarts { updater.checkForUpdates() } else { updater.checkForUpdatesInBackground() }
+        }
+    }
+
+    /// The newest didn't come down after its predecessor was thrown away: again in a while, until one is staged.
+    private func fetchAgainLater() {
+        failedFetches += 1
+        guard let delay = StagedUpdateRefresh.retryDelay(afterFailures: failedFetches) else { failedFetches = 0; return }
+        fetchAgain(in: delay)
+    }
+
+    private func fetchAgain(in delay: TimeInterval) {
+        clock.after(delay) { [weak self] in
+            guard let self, failedFetches > 0, automaticallyUpdates, readyRelease == nil, let updater else { return }
+            // Busy, maybe with its own look at the installer: soon again, not only at the next failure.
+            guard !updater.sessionInProgress else { return fetchAgain(in: 10) }
+            updater.checkForUpdatesInBackground()
+        }
+    }
+
+    /// With automatic updates off a found release waits for its answer, and Sparkle finds nothing newer until it has one.
+    private func checkAnewThen(otherwise: @escaping @MainActor (SoftwareUpdater) -> Void) {
+        guard !readingFeed else { return }
+        guard let found = foundRelease ?? offeredRelease, choiceReply != nil else { return otherwise(self) }
+        lookForNewer(than: found.build) { [weak self] newest in
+            guard let self else { return }
+            guard let newest, let reply = choiceReply else { return otherwise(self) }
+            CraLog.note("updater: \(newest.version) is out, not only \(found.version); checking again")
+            choiceReply = nil
+            foundRelease = nil
+            checksAgain = true
+            reply(.dismiss)
+        }
+    }
+
+    /// Sparkle offers a release while a swap runs. Whether that was answered here.
+    private func answerForSwap(_ item: SUAppcastItem, _ state: SPUUserUpdateState, _ reply: @escaping (SPUUserUpdateChoice) -> Void) -> Bool {
+        guard let answer = swap?.answer(stagedCopy: state.stage == .installing, userInitiated: state.userInitiated) else { return false }
+        switch answer {
+        case .cancelStaged: reply(.skip)
+        case .install:
+            offeredRelease = Release(item)
+            reply(.install)
+        case .dismiss: reply(.dismiss)
+        case .giveUp:
+            let silent = swap?.restarts != true
+            endSwap("\(item.displayVersionString) is offered as any update is")
+            // The staged copy stays, and is installed when Cra quits.
+            guard silent, state.stage == .installing else { return false }
+            reply(.dismiss)
+        }
+        return true
     }
 }
 
@@ -630,6 +872,11 @@ extension SoftwareUpdater: SPUUpdaterDelegate {
     /// automatic restart install it now; otherwise it installs when Cra quits.
     func updater(_ updater: SPUUpdater, willInstallUpdateOnQuit item: SUAppcastItem,
                  immediateInstallationBlock: @escaping () -> Void) -> Bool {
+        let restarts = swap?.restarts == true
+        swap = nil
+        failedFetches = 0
+        stagedIsDetached = false
+        feedReadAt = clock.now
         installNow = immediateInstallationBlock
         readyRelease = Release(item)
         foundRelease = nil
@@ -637,7 +884,36 @@ extension SoftwareUpdater: SPUUpdaterDelegate {
         noteUpdate(to: item)
         scheduleAutoRestart()
         prewarmer.staged(build: item.versionString)
+        // Clicked while the newest came down by itself.
+        if restarts { DispatchQueue.main.async { self.installAndRelaunch() } }
         return true
+    }
+
+    /// Asked before the install block restarts Cra. No: Sparkle ends its session without an error, and its installer keeps
+    /// the staged copy, which a new session can then throw away (a waiting update can't be from its own).
+    func updaterShouldRelaunchApplication(_ updater: SPUUpdater) -> Bool { swap?.step != .lettingGo }
+
+    func updater(_ updater: SPUUpdater, didFinishUpdateCycleFor updateCheck: SPUUpdateCheck, error: (any Error)?) {
+        if checksAgain {
+            checksAgain = false
+            updater.checkForUpdates()
+            return
+        }
+        guard let step = swap?.step else {
+            if failedFetches > 0, readyRelease == nil, error != nil { fetchAgainLater() }
+            return
+        }
+        switch step {
+        case .lettingGo:
+            swap?.step = .cancelling
+            stagedIsDetached = true
+            updater.checkForUpdates()
+        case .cancelling:
+            stagedCopyIsGone()
+        case .fetching:
+            endSwap("the newest release didn't come down: \(error?.localizedDescription ?? "cancelled")")
+            fetchAgainLater()
+        }
     }
 
     func updater(_ updater: SPUUpdater, willInstallUpdate item: SUAppcastItem) {
@@ -669,6 +945,7 @@ extension SoftwareUpdater: SPUUserDriver {
 
     func showUserInitiatedUpdateCheck(cancellation: @escaping () -> Void) {
         self.cancellation = cancellation
+        if let swap, !swap.restarts { return }
         phase = .checking
         showWindow()
     }
@@ -676,6 +953,7 @@ extension SoftwareUpdater: SPUUserDriver {
     func showUpdateFound(with appcastItem: SUAppcastItem, state: SPUUserUpdateState,
                          reply: @escaping (SPUUserUpdateChoice) -> Void) {
         cancellation = nil
+        if answerForSwap(appcastItem, state, reply) { return }
         choiceReply = reply
         let release = Release(appcastItem)
         offeredRelease = release
@@ -702,6 +980,7 @@ extension SoftwareUpdater: SPUUserDriver {
 
     func showUpdateNotFoundWithError(_ error: Error, acknowledgement: @escaping () -> Void) {
         cancellation = nil
+        if let swap, !swap.restarts { return acknowledgement() }
         self.acknowledgement = acknowledgement
         phase = .upToDate
         showWindow()
@@ -743,6 +1022,10 @@ extension SoftwareUpdater: SPUUserDriver {
         choiceReply = reply
         phase = .readyToInstall
         if let build = offeredRelease?.build ?? readyRelease?.build { prewarmer.staged(build: build) }
+        // The person clicked to restart, and has watched the newest come down since.
+        guard let restarts = swap?.restarts else { return }
+        swap = nil
+        if restarts { installAndRelaunch() }
     }
 
     func showInstallingUpdate(withApplicationTerminated applicationTerminated: Bool,

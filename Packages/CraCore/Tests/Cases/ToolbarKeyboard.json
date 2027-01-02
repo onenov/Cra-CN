@@ -1,0 +1,21 @@
+{"format": 1, "source": "ToolbarKeyboard.swift", "functions": [
+{"id": "ToolbarKeyboard.presses(characters:command:option:control:)", "takes": [["characters", "String"], ["command", "Bool"], ["option", "Bool"], ["control", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"characters":"\r\t","command":false,"control":true,"option":true}, "out": false},
+  {"name": "edge 2", "in": {"characters":"KEY=VALUE","command":false,"control":false,"option":false}, "out": false},
+  {"name": "edge 3", "in": {"characters":" ","command":false,"control":false,"option":false}, "out": true},
+  {"name": "from the tests 1", "in": {"characters":"\r","command":false,"control":false,"option":false}, "out": true},
+  {"name": "from the tests 2", "in": {"characters":"\u0003","command":false,"control":false,"option":false}, "out": true}
+]},
+{"id": "ToolbarKeyboard.tabStops(fullKeyboardAccess:enabled:)", "takes": [["fullKeyboardAccess", "Bool"], ["enabled", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"enabled":false,"fullKeyboardAccess":false}, "out": false},
+  {"name": "edge 2", "in": {"enabled":false,"fullKeyboardAccess":true}, "out": false},
+  {"name": "edge 3", "in": {"enabled":true,"fullKeyboardAccess":false}, "out": false},
+  {"name": "edge 4", "in": {"enabled":true,"fullKeyboardAccess":true}, "out": true}
+]},
+{"id": "ToolbarKeyboard.takesFocus(enabled:byClick:)", "takes": [["enabled", "Bool"], ["byClick", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"byClick":false,"enabled":false}, "out": false},
+  {"name": "edge 2", "in": {"byClick":false,"enabled":true}, "out": true},
+  {"name": "edge 3", "in": {"byClick":true,"enabled":false}, "out": false},
+  {"name": "edge 4", "in": {"byClick":true,"enabled":true}, "out": false}
+]}
+]}

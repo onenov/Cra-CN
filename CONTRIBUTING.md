@@ -6,8 +6,10 @@ you can send. Code is welcome too, within the few rules below.
 ## What fits
 
 - **Arc parity by default.** Where Arc had a feature, Cra matches it: the same layout,
-  shortcuts, animations and hover states. When you change one, compare it with Arc and
-  include a screenshot or clip of both. Arc isn't the only source of truth, though: if
+  shortcuts, animations and hover states. Arc shut down on 22 December 2026 and can't be run
+  any more, so when you change one, compare it with what was measured while it ran
+  ([docs/arc-parity.md](docs/arc-parity.md), [docs/arc-reverse-engineering.md](docs/arc-reverse-engineering.md))
+  or with an old screenshot or recording of Arc, and say which. Arc isn't the only source of truth, though: if
   Arc's way is unintuitive or worse than it could be, open an issue that makes the case,
   and we'll decide it on its merits.
 - **New ideas go to Discussions.** A feature Arc never had goes in
@@ -40,8 +42,8 @@ the shape before you spend the time.
 
 ### Features Arc never had
 
-Parity comes first: Arc is sunset on 22 December 2026, so the first job is that everything
-Arc did works in Cra, the way Arc did it. Arc is the reference, not the ceiling, though, and a
+Parity comes first: Arc shut down on 22 December 2026 and people still move over from it, so
+the first job is that everything Arc did works in Cra, the way Arc did it. Arc is the reference, not the ceiling, though, and a
 new feature fits when:
 
 - **It solves a real problem.** Start from what gets in your way, not from a feature another

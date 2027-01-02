@@ -1,0 +1,55 @@
+{"format": 1, "source": "WindowCorners.swift", "functions": [
+{"id": "WindowCorners.covering(_:in:radius:)", "takes": [["self", "WindowCorners"], ["card", "CGRect"], ["window", "CGRect"], ["radius", "Double"]], "gives": "WindowCorners", "cases": [
+  {"name": "edge 1", "in": {"card":{"height":240,"width":600.01,"x":-50,"y":10},"radius":600,"self":{"bottomLeft":585,"bottomRight":584,"topLeft":241,"topRight":241},"window":{"height":256,"width":239.99,"x":960,"y":-241}}, "out": {"bottomLeft":600,"bottomRight":600,"topLeft":600,"topRight":600}},
+  {"name": "edge 2", "in": {"card":{"height":4,"width":1.25,"x":3,"y":64},"radius":101,"self":{"bottomLeft":10000,"bottomRight":800,"topLeft":599,"topRight":-0.5},"window":{"height":0.01,"width":240,"x":0.451,"y":800}}, "out": {"bottomLeft":101,"bottomRight":101,"topLeft":101,"topRight":101}},
+  {"name": "edge 3", "in": {"card":{"height":0.98,"width":960,"x":0.98,"y":2.5},"radius":0,"self":{"bottomLeft":1,"bottomRight":11,"topLeft":39.99,"topRight":34},"window":{"height":4,"width":0,"x":10,"y":-800}}, "out": {"bottomLeft":0,"bottomRight":0,"topLeft":39.99,"topRight":34}},
+  {"name": "edge 4", "in": {"card":{"height":241,"width":599,"x":2.5,"y":2.5},"radius":1,"self":{"bottomLeft":585,"bottomRight":584,"topLeft":960,"topRight":35},"window":{"height":0.99,"width":1.5,"x":20,"y":16}}, "out": {"bottomLeft":585,"bottomRight":584,"topLeft":960,"topRight":35}},
+  {"name": "edge 5", "in": {"card":{"height":60,"width":10000,"x":60,"y":1.000001},"radius":6,"self":{"bottomLeft":1439,"bottomRight":268,"topLeft":1440,"topRight":1135},"window":{"height":5,"width":6,"x":0,"y":600}}, "out": {"bottomLeft":6,"bottomRight":268,"topLeft":6,"topRight":6}},
+  {"name": "edge 6", "in": {"card":{"height":0,"width":16,"x":960,"y":800},"radius":-1.5,"self":{"bottomLeft":300,"bottomRight":0.5,"topLeft":960,"topRight":0},"window":{"height":495.888,"width":801,"x":120,"y":0.5}}, "out": {"bottomLeft":-1.5,"bottomRight":-1.5,"topLeft":-1.5,"topRight":0}},
+  {"name": "edge 7", "in": {"card":{"height":6.01,"width":800.01,"x":800.01,"y":16},"radius":0,"self":{"bottomLeft":300,"bottomRight":0.5,"topLeft":0,"topRight":0},"window":{"height":495.888,"width":801,"x":120,"y":0.5}}, "out": {"bottomLeft":0,"bottomRight":0,"topLeft":0,"topRight":0}},
+  {"name": "edge 8", "in": {"card":{"height":17,"width":50.5,"x":0.005,"y":31.99},"radius":0.319,"self":{"bottomLeft":50.5,"bottomRight":-0.1,"topLeft":20,"topRight":401},"window":{"height":0.005,"width":37.397,"x":240,"y":-960}}, "out": {"bottomLeft":0.319,"bottomRight":0.319,"topLeft":20,"topRight":0.319}},
+  {"name": "from the tests 1", "in": {"card":{"height":800,"width":600,"x":0,"y":0},"radius":0,"self":{"bottomLeft":16,"bottomRight":40,"topLeft":16,"topRight":16},"window":{"height":800,"width":1200,"x":0,"y":0}}, "out": {"bottomLeft":16,"bottomRight":0,"topLeft":16,"topRight":0}},
+  {"name": "from the tests 2", "in": {"card":{"height":800,"width":1200,"x":0,"y":0},"radius":0,"self":{"bottomLeft":16,"bottomRight":16,"topLeft":16,"topRight":16},"window":{"height":800,"width":1200,"x":0,"y":0}}, "out": {"bottomLeft":16,"bottomRight":16,"topLeft":16,"topRight":16}},
+  {"name": "from the tests 3", "in": {"card":{"height":780,"width":1180,"x":10,"y":10},"radius":6,"self":{"bottomLeft":16,"bottomRight":40,"topLeft":16,"topRight":16},"window":{"height":800,"width":1200,"x":0,"y":0}}, "out": {"bottomLeft":6,"bottomRight":6,"topLeft":6,"topRight":6}}
+]},
+{"id": "WindowCorners.isUniform", "takes": [["self", "WindowCorners"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"bottomLeft":0,"bottomRight":0.49,"topLeft":3,"topRight":128}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"bottomLeft":-0.01,"bottomRight":11,"topLeft":39.99,"topRight":34}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"bottomLeft":465.338,"bottomRight":-0.1,"topLeft":133.299,"topRight":401}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"bottomLeft":98,"bottomRight":97,"topLeft":10,"topRight":10}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"bottomLeft":30,"bottomRight":10,"topLeft":30,"topRight":30}}, "out": false}
+]},
+{"id": "WindowCorners.least", "takes": [["self", "WindowCorners"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":{"bottomLeft":465.338,"bottomRight":-0.1,"topLeft":20,"topRight":-1}}, "out": -1},
+  {"name": "edge 2", "in": {"self":{"bottomLeft":0,"bottomRight":16,"topLeft":0,"topRight":8}}, "out": 0},
+  {"name": "edge 3", "in": {"self":{"bottomLeft":0.235,"bottomRight":314.346,"topLeft":1,"topRight":0.245}}, "out": 0.235},
+  {"name": "edge 4", "in": {"self":{"bottomLeft":4,"bottomRight":15,"topLeft":39.99,"topRight":34}}, "out": 4},
+  {"name": "edge 5", "in": {"self":{"bottomLeft":1439,"bottomRight":268,"topLeft":1440,"topRight":1135}}, "out": 268},
+  {"name": "edge 6", "in": {"self":{"bottomLeft":8,"bottomRight":333.01,"topLeft":255.99,"topRight":49}}, "out": 8}
+]},
+{"id": "WindowCorners.map(_:)", "takes": [["self", "WindowCorners"], ["f", "(Double) -> Double"]], "gives": "WindowCorners", "cases": [
+  {"name": "edge 1", "in": {"f":{"else":9.99,"table":[[[13.178],12.178],[[10],-0.5],[[-0.5],10000],[[36.99],1]]},"self":{"bottomLeft":1439,"bottomRight":268,"topLeft":1440,"topRight":4}}, "out": {"bottomLeft":9.99,"bottomRight":9.99,"topLeft":9.99,"topRight":9.99}},
+  {"name": "edge 2", "in": {"f":{"else":1,"table":[]},"self":{"bottomLeft":518.285,"bottomRight":0.01,"topLeft":519.285,"topRight":36}}, "out": {"bottomLeft":1,"bottomRight":1,"topLeft":1,"topRight":1}},
+  {"name": "edge 3", "in": {"f":{"else":37,"table":[[[35],-35]]},"self":{"bottomLeft":800.01,"bottomRight":-0.1,"topLeft":36,"topRight":800}}, "out": {"bottomLeft":37,"bottomRight":37,"topLeft":37,"topRight":37}},
+  {"name": "edge 4", "in": {"f":{"else":5.164,"table":[[[0.5],1.5],[[5.164],1.25],[[2.5],36],[[10],13],[[21],39],[[1],0],[[8],17],[[40.5],9.99]]},"self":{"bottomLeft":-1200,"bottomRight":-0.1,"topLeft":50,"topRight":401}}, "out": {"bottomLeft":5.164,"bottomRight":5.164,"topLeft":5.164,"topRight":5.164}},
+  {"name": "edge 5", "in": {"f":{"else":59,"table":[[[799.99],60],[[0],17]]},"self":{"bottomLeft":4,"bottomRight":11,"topLeft":39.99,"topRight":34}}, "out": {"bottomLeft":59,"bottomRight":59,"topLeft":59,"topRight":59}},
+  {"name": "edge 6", "in": {"f":{"else":-1.01,"table":[[[35],97.854],[[-0.5],97.854],[[29.99],-1],[[15],4]]},"self":{"bottomLeft":8,"bottomRight":5,"topLeft":0,"topRight":8}}, "out": {"bottomLeft":-1.01,"bottomRight":-1.01,"topLeft":-1.01,"topRight":-1.01}},
+  {"name": "edge 7", "in": {"f":{"else":8,"table":[]},"self":{"bottomLeft":0,"bottomRight":34,"topLeft":0,"topRight":8}}, "out": {"bottomLeft":8,"bottomRight":8,"topLeft":8,"topRight":8}},
+  {"name": "edge 8", "in": {"f":{"else":0,"table":[]},"self":{"bottomLeft":501,"bottomRight":-0.1,"topLeft":20,"topRight":401}}, "out": {"bottomLeft":0,"bottomRight":0,"topLeft":0,"topRight":0}},
+  {"name": "from the tests 1", "in": {"f":{"else":6,"table":[[[16],6]]},"self":{"bottomLeft":16,"bottomRight":16,"topLeft":16,"topRight":16}}, "out": {"bottomLeft":6,"bottomRight":6,"topLeft":6,"topRight":6}}
+]},
+{"id": "WindowCorners.meeting(_:in:within:)", "takes": [["self", "WindowCorners"], ["card", "CGRect"], ["window", "CGRect"], ["within", "Double"]], "gives": "WindowCorners", "cases": [
+  {"name": "edge 1", "in": {"card":{"height":200,"width":1.5,"x":0,"y":0},"self":{"bottomLeft":1439,"bottomRight":268,"topLeft":1440,"topRight":30},"window":{"height":950,"width":1049,"x":-1,"y":37},"within":-0.595}, "out": {"bottomLeft":30,"bottomRight":30,"topLeft":30,"topRight":30}},
+  {"name": "edge 2", "in": {"card":{"height":6.01,"width":51.681,"x":10,"y":1.9},"self":{"bottomLeft":0,"bottomRight":950,"topLeft":542.532,"topRight":781},"window":{"height":0.01,"width":8,"x":83.391,"y":1730},"within":542.532}, "out": {"bottomLeft":0,"bottomRight":950,"topLeft":0,"topRight":0}},
+  {"name": "edge 3", "in": {"card":{"height":1234.5,"width":1.5,"x":-1.5,"y":1},"self":{"bottomLeft":465.338,"bottomRight":-0.1,"topLeft":20,"topRight":30},"window":{"height":6,"width":255,"x":781,"y":16},"within":3599}, "out": {"bottomLeft":465.338,"bottomRight":-0.1,"topLeft":20,"topRight":30}},
+  {"name": "edge 4", "in": {"card":{"height":4,"width":6.99,"x":10,"y":7},"self":{"bottomLeft":0,"bottomRight":35,"topLeft":0,"topRight":8},"window":{"height":10,"width":20,"x":20,"y":28},"within":133.694}, "out": {"bottomLeft":0,"bottomRight":35,"topLeft":0,"topRight":8}},
+  {"name": "edge 5", "in": {"card":{"height":585,"width":0.010001,"x":0,"y":1e-06},"self":{"bottomLeft":0,"bottomRight":3,"topLeft":-30,"topRight":0},"window":{"height":0.01,"width":13,"x":3.5,"y":0},"within":4}, "out": {"bottomLeft":0,"bottomRight":-30,"topLeft":-30,"topRight":-30}},
+  {"name": "edge 6", "in": {"card":{"height":40,"width":17,"x":400,"y":16},"self":{"bottomLeft":949.99,"bottomRight":268,"topLeft":1440,"topRight":1135},"window":{"height":780,"width":10,"x":11,"y":16},"within":780}, "out": {"bottomLeft":949.99,"bottomRight":268,"topLeft":1440,"topRight":1135}},
+  {"name": "edge 7", "in": {"card":{"height":5.01,"width":1.5,"x":-0.5,"y":-0.5},"self":{"bottomLeft":3601,"bottomRight":-0.5,"topLeft":0.621,"topRight":-0.379},"window":{"height":10.84,"width":0.621,"x":3602,"y":-12},"within":9.99}, "out": {"bottomLeft":-0.5,"bottomRight":-0.5,"topLeft":0.621,"topRight":-0.5}},
+  {"name": "edge 8", "in": {"card":{"height":5.01,"width":1.5,"x":-0.5,"y":-0.5},"self":{"bottomLeft":3601,"bottomRight":-0.5,"topLeft":0.621,"topRight":0.323333},"window":{"height":17.402,"width":18.402,"x":18.402,"y":35},"within":3.5}, "out": {"bottomLeft":3601,"bottomRight":-0.5,"topLeft":-0.5,"topRight":-0.5}},
+  {"name": "edge 9", "in": {"card":{"height":5.01,"width":1.5,"x":-0.5,"y":-0.5},"self":{"bottomLeft":100.99,"bottomRight":-0.5,"topLeft":0.621,"topRight":0.323333},"window":{"height":17.402,"width":18.402,"x":18.402,"y":35},"within":3.5}, "out": {"bottomLeft":100.99,"bottomRight":-0.5,"topLeft":-0.5,"topRight":-0.5}},
+  {"name": "from the tests 1", "in": {"card":{"height":790,"width":264,"x":5,"y":5},"self":{"bottomLeft":16,"bottomRight":16,"topLeft":16,"topRight":16},"window":{"height":800,"width":1200,"x":0,"y":0},"within":5}, "out": {"bottomLeft":16,"bottomRight":16,"topLeft":16,"topRight":16}},
+  {"name": "from the tests 2", "in": {"card":{"height":792,"width":1192,"x":4,"y":4},"self":{"bottomLeft":34,"bottomRight":40,"topLeft":16,"topRight":16},"window":{"height":800,"width":1200,"x":0,"y":0},"within":4}, "out": {"bottomLeft":34,"bottomRight":40,"topLeft":16,"topRight":16}},
+  {"name": "from the tests 3", "in": {"card":{"height":790,"width":264,"x":931,"y":5},"self":{"bottomLeft":16,"bottomRight":40,"topLeft":16,"topRight":16},"window":{"height":800,"width":1200,"x":0,"y":0},"within":5}, "out": {"bottomLeft":16,"bottomRight":40,"topLeft":16,"topRight":16}}
+]}
+]}

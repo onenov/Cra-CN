@@ -1,0 +1,65 @@
+{"format": 1, "source": "ProfileAutoArchive.swift", "functions": [
+{"id": "AppSettings.autoArchive(profileID:)", "takes": [["self", "AppSettings"], ["profileID", "UUID?"]], "gives": "AutoArchiveChoice", "cases": [
+  {"name": "from the tests 1", "in": {"profileID":null,"self":{}}, "out": "twelveHours"},
+  {"name": "from the tests 2", "in": {"profileID":"00000001-0000-4000-8000-000000000001","self":{"profileAutoArchive":{"00000001-0000-4000-8000-000000000001":"never"},"pullRequestPreviews":true}}, "out": "never"},
+  {"name": "from the tests 3", "in": {"profileID":null,"self":{"askedToStar":false,"autoArchive":"twentyFourHours","autoArchiveEnabled":true,"autoArchiveToast":true,"autoHideLittleWindowToolbar":false,"autoHidePeekToolbar":false,"autoHideToolbar":false,"autoPictureInPicture":true}}, "out": "twentyFourHours"},
+  {"name": "edge 1", "in": {"profileID":null,"self":{"adAwayEnabled":true,"adBlocker":"cra","allowAppleEventsJavaScript":true,"anudeepEnabled":false,"appLinks":"stayInApp","askOnPage":false,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":true,"autoArchiveDays":127,"autoArchiveEnabled":false}}, "out": "never"},
+  {"name": "edge 2", "in": {"profileID":"00000005-0000-4000-8000-000000000005","self":{"autoArchiveDays":60}}, "out": "ninetyDays"},
+  {"name": "edge 3", "in": {"profileID":"00000005-0000-4000-8000-000000000005","self":{"autoArchiveEnabled":false}}, "out": "never"},
+  {"name": "edge 4", "in": {"profileID":"00000003-0000-4000-8000-000000000003","self":{"autoArchiveDays":60}}, "out": "ninetyDays"},
+  {"name": "edge 5", "in": {"profileID":"00000001-0000-4000-8000-000000000001","self":{}}, "out": "twelveHours"},
+  {"name": "edge 6", "in": {"profileID":null,"self":{"autoArchiveEnabled":false}}, "out": "never"}
+]},
+{"id": "AppSettings.setAutoArchive(_:profileID:otherProfiles:)", "takes": [["self", "AppSettings"], ["choice", "AutoArchiveChoice"], ["profileID", "UUID?"], ["otherProfiles", "[UUID]"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"choice":"never","otherProfiles":[],"profileID":null,"self":{}}, "out": {"self":{"changed":{"autoArchiveEnabled":false}}}},
+  {"name": "from the tests 2", "in": {"choice":"twentyFourHours","otherProfiles":["00000001-0000-4000-8000-000000000001"],"profileID":null,"self":{"autoArchiveEnabled":false}}, "out": {"self":{"changed":{"autoArchive":"twentyFourHours","autoArchiveEnabled":true,"profileAutoArchive":{"00000001-0000-4000-8000-000000000001":"never"}}}}},
+  {"name": "from the tests 3", "in": {"choice":"never","otherProfiles":[],"profileID":"00000001-0000-4000-8000-000000000001","self":{}}, "out": {"self":{"changed":{"profileAutoArchive":{"00000001-0000-4000-8000-000000000001":"never"}}}}},
+  {"name": "from the tests 4", "in": {"choice":"never","otherProfiles":[],"profileID":"00000002-0000-4000-8000-000000000002","self":{}}, "out": {"self":{"changed":{"profileAutoArchive":{"00000002-0000-4000-8000-000000000002":"never"}}}}},
+  {"name": "from the tests 5", "in": {"choice":"never","otherProfiles":["00000001-0000-4000-8000-000000000001"],"profileID":null,"self":{"adAwayEnabled":true,"adBlocker":"cra","allowAppleEventsJavaScript":false,"anudeepEnabled":true,"appLinks":"openInCra","askOnPage":false,"askToCleanUpTabs":{}}}, "out": {"self":{"changed":{"autoArchiveEnabled":false,"profileAutoArchive":{"00000001-0000-4000-8000-000000000001":"twelveHours"}}}}},
+  {"name": "edge 1", "in": {"choice":"never","otherProfiles":[],"profileID":"00000004-0000-4000-8000-000000000004","self":{"profileAutoArchive":{"what is this?":"http://"},"pullRequestPreviews":true,"resetPinnedTabsOnLaunch":true}}, "out": {"self":{"changed":{"profileAutoArchive":{"00000004-0000-4000-8000-000000000004":"never","what is this?":"http://"}}}}},
+  {"name": "edge 2", "in": {"choice":"never","otherProfiles":[],"profileID":"00000005-0000-4000-8000-000000000005","self":{"profileAutoArchive":{"Auto archived 1 tab":"https://user:pw@example.com:8443/a%20b"},"pullRequestPreviews":false,"resetPinnedTabsOnLaunch":false}}, "out": {"self":{"changed":{"profileAutoArchive":{"00000005-0000-4000-8000-000000000005":"never","Auto archived 1 tab":"https://user:pw@example.com:8443/a%20b"}}}}},
+  {"name": "edge 3", "in": {"choice":"never","otherProfiles":[],"profileID":"00000005-0000-4000-8000-000000000005","self":{"profileAutoArchive":{"Auto achived ":"https://user:pw@example.com:8443/a%20b/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","Auto archived ":"Auto archived"}}}, "out": {"self":{"changed":{"profileAutoArchive":{"00000005-0000-4000-8000-000000000005":"never","Auto achived ":"https://user:pw@example.com:8443/a%20b/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","Auto archived ":"Auto archived"}}}}},
+  {"name": "edge 4", "in": {"choice":"never","otherProfiles":[],"profileID":"00000006-0000-4000-8000-000000000006","self":{"profileAutoArchive":{"":"-1"},"pullRequestPreviews":true}}, "out": {"self":{"changed":{"profileAutoArchive":{"":"-1","00000006-0000-4000-8000-000000000006":"never"}}}}},
+  {"name": "edge 5", "in": {"choice":"never","otherProfiles":[],"profileID":"00000001-0000-4000-8000-000000000001","self":{"powerSavingOnBatteryOnly":true,"profileAutoArchive":{"Auto archived 1 tab":"Auto archived 1 tab"}}}, "out": {"self":{"changed":{"profileAutoArchive":{"00000001-0000-4000-8000-000000000001":"never","Auto archived 1 tab":"Auto archived 1 tab"}}}}},
+  {"name": "edge 6", "in": {"choice":"oneHundredEightyDays","otherProfiles":[],"profileID":"00000008-0000-4000-8000-000000000008","self":{"powerSavingOnBatteryOnly":true,"profileAutoArchive":{"AUTO ARCHIVED ":"Auto archive","AUTO ARCHIVED 1 TAB":" ","mailto:a@example.com":" tabs"}}}, "out": {"self":{"changed":{"profileAutoArchive":{"00000008-0000-4000-8000-000000000008":"oneHundredEightyDays","AUTO ARCHIVED ":"Auto archive","AUTO ARCHIVED 1 TAB":" ","mailto:a@example.com":" tabs"}}}}},
+  {"name": "edge 7", "in": {"choice":"never","otherProfiles":[],"profileID":"00000005-0000-4000-8000-000000000005","self":{"powerSavingOnBatteryOnly":true,"profileAutoArchive":{"-1":"AUTO ARCHIVED 1 TAB","Auto archived ":" what is this? ","Auto archived ../../etchttps://user:pw@example.com:8443/a%20b":"null"}}}, "out": {"self":{"changed":{"profileAutoArchive":{"-1":"AUTO ARCHIVED 1 TAB","00000005-0000-4000-8000-000000000005":"never","Auto archived ":" what is this? ","Auto archived ../../etchttps://user:pw@example.com:8443/a%20b":"null"}}}}}
+]},
+{"id": "AutoArchiveNotice.archived(_:toastOn:)", "takes": [["self", "AutoArchiveNotice"], ["count", "Int"], ["toastOn", "Bool"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"count":2,"self":{"pending":0},"toastOn":true}, "out": {"self":{"changed":{"pending":2}}}},
+  {"name": "from the tests 2", "in": {"count":3,"self":{"pending":0},"toastOn":false}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"count":4,"self":{"pending":0},"toastOn":true}, "out": {"self":{"changed":{"pending":4}}}},
+  {"name": "edge 1", "in": {"count":1800,"self":{"pending":50},"toastOn":true}, "out": {"self":{"changed":{"pending":1850}}}},
+  {"name": "edge 2", "in": {"count":1,"self":{"pending":0},"toastOn":true}, "out": {"self":{"changed":{"pending":1}}}},
+  {"name": "edge 3", "in": {"count":2,"self":{"pending":7},"toastOn":true}, "out": {"self":{"changed":{"pending":9}}}},
+  {"name": "from the tests 4", "in": {"count":0,"self":{"pending":0},"toastOn":true}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "AutoArchiveNotice.presenceWindow", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 60}
+]},
+{"id": "AutoArchiveNotice.take(userPresent:toastOn:)", "takes": [["self", "AutoArchiveNotice"], ["userPresent", "Bool"], ["toastOn", "Bool"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"pending":4},"toastOn":true,"userPresent":true}, "out": {"result":"Auto archived 4 tabs","self":{"changed":{"pending":0}}}},
+  {"name": "from the tests 2", "in": {"self":{"pending":0},"toastOn":false,"userPresent":true}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 1", "in": {"self":{"pending":1},"toastOn":true,"userPresent":true}, "out": {"result":"Auto archived 1 tab","self":{"changed":{"pending":0}}}},
+  {"name": "edge 2", "in": {"self":{"pending":2},"toastOn":true,"userPresent":false}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"self":{"pending":2},"toastOn":false,"userPresent":true}, "out": {"result":null,"self":{"changed":{"pending":0}}}},
+  {"name": "edge 3", "in": {"self":{"pending":2},"toastOn":true,"userPresent":true}, "out": {"result":"Auto archived 2 tabs","self":{"changed":{"pending":0}}}},
+  {"name": "from the tests 4", "in": {"self":{"pending":5},"toastOn":true,"userPresent":true}, "out": {"result":"Auto archived 5 tabs","self":{"changed":{"pending":0}}}}
+]},
+{"id": "AutoArchiveNotice.text(count:)", "takes": [["count", "Int"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"count":4}, "out": "Auto archived 4 tabs"},
+  {"name": "edge 1", "in": {"count":1}, "out": "Auto archived 1 tab"},
+  {"name": "edge 2", "in": {"count":32}, "out": "Auto archived 32 tabs"},
+  {"name": "edge 3", "in": {"count":8}, "out": "Auto archived 8 tabs"},
+  {"name": "edge 4", "in": {"count":30}, "out": "Auto archived 30 tabs"},
+  {"name": "edge 5", "in": {"count":0}, "out": "Auto archived 0 tabs"},
+  {"name": "from the tests 2", "in": {"count":5}, "out": "Auto archived 5 tabs"},
+  {"name": "from the tests 3", "in": {"count":7}, "out": "Auto archived 7 tabs"}
+]},
+{"id": "AutoArchiveNotice.userPresent(appActive:idleSeconds:)", "takes": [["appActive", "Bool"], ["idleSeconds", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"appActive":false,"idleSeconds":2609.845}, "out": false},
+  {"name": "edge 2", "in": {"appActive":false,"idleSeconds":4}, "out": false},
+  {"name": "edge 3", "in": {"appActive":true,"idleSeconds":129}, "out": false},
+  {"name": "edge 4", "in": {"appActive":true,"idleSeconds":2.5}, "out": true},
+  {"name": "from the tests 1", "in": {"appActive":true,"idleSeconds":5}, "out": true}
+]}
+]}

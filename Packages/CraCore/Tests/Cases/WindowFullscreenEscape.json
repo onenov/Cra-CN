@@ -1,0 +1,14 @@
+{"format": 1, "source": "WindowFullscreenEscape.swift", "functions": [
+{"id": "WindowFullscreenEscape.againKeys", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "⎋"}
+]},
+{"id": "WindowFullscreenEscape.againText", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "again to exit fullscreen"}
+]},
+{"id": "WindowFullscreenEscape.entryToast(enteredForPage:restored:)", "takes": [["enteredForPage", "Bool"], ["restored", "Bool"]], "gives": "ExclusiveAccessNotice.Toast?", "cases": [
+  {"name": "edge 1", "in": {"enteredForPage":false,"restored":false}, "out": "exitFullscreen"},
+  {"name": "edge 2", "in": {"enteredForPage":false,"restored":true}, "out": null},
+  {"name": "edge 3", "in": {"enteredForPage":true,"restored":false}, "out": null},
+  {"name": "edge 4", "in": {"enteredForPage":true,"restored":true}, "out": null}
+]}
+]}

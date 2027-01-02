@@ -1,0 +1,14 @@
+# promise: #2478
+# Settings › Command Bar with the searches made on a site switched off: Tab's site search on GitHub lists only what is typed.
+# On is command-bar-site-search-history.
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "searchSuggestions": false, "siteSearchHistory": false, "siteSearchHistoryDefaultMigrated": true}
+seed history.json [{"url":"https://github.com/search?q=swift+testing&type=repositories","title":"Repository search results","lastVisit":"2026-12-01T00:00:00Z","visitCount":2},{"url":"https://github.com/search?q=swiftui%20list","title":"Search","lastVisit":"2026-12-03T00:00:00Z","visitCount":1}]
+cra://open?url=${PAGE}?n=site-history-off
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://commandbar?query=github
+until-log cra://debug?commandBarScope=enter command bar scope enter: GitHub
+cra://commandbar?query=swi
+until-log cra://debug?commandBarRows=off Cra command bar rows off: open=1 mode=newTab selected=0 other:https://github\.com/search\?q=swi completion=-
+cra://dismiss
+reject-log fault:

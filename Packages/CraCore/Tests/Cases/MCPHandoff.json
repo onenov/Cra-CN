@@ -1,0 +1,231 @@
+{"format": 1, "source": "MCPHandoff.swift", "functions": [
+{"id": "MCPHandoffBanner.originDisplay(for:)", "takes": [["urlString", "String?"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"urlString":""}, "out": "this page"},
+  {"name": "from the tests 2", "in": {"urlString":"http://[::1]:8080/path"}, "out": "http://[::1]:8080"},
+  {"name": "from the tests 3", "in": {"urlString":"not a url"}, "out": "this page"},
+  {"name": "from the tests 4", "in": {"urlString":null}, "out": "this page"},
+  {"name": "from the tests 5", "in": {"urlString":"about:blank"}, "out": "this page"},
+  {"name": "from the tests 6", "in": {"urlString":"javascript:alert(1)"}, "out": "this page"},
+  {"name": "from the tests 7", "in": {"urlString":"https://example.com:8443/a"}, "out": "https://example.com:8443"},
+  {"name": "from the tests 8", "in": {"urlString":"‮file:///var/tmp/example/a.html"}, "out": "local file"},
+  {"name": "from the tests 9", "in": {"urlString":"data:text/html;base64,PGh1PkhpPC9odT4="}, "out": "data page"},
+  {"name": "edge 1", "in": {"urlString":" “"}, "out": "this page"},
+  {"name": "edge 2", "in": {"urlString":"-1"}, "out": "this page"},
+  {"name": "edge 3", "in": {"urlString":"http"}, "out": "this page"},
+  {"name": "from the tests 10", "in": {"urlString":"http://example.com:80/a"}, "out": "http://example.com"},
+  {"name": "from the tests 11", "in": {"urlString":"http://127.0.0.1:3000/app"}, "out": "http://127.0.0.1:3000"},
+  {"name": "from the tests 12", "in": {"urlString":"https://example.com/login"}, "out": "https://example.com"},
+  {"name": "from the tests 13", "in": {"urlString":"https://app.example.com/2fa"}, "out": "https://app.example.com"},
+  {"name": "from the tests 14", "in": {"urlString":"https://github.com:443/login"}, "out": "https://github.com"},
+  {"name": "from the tests 15", "in": {"urlString":"https://github.com@evil.test/login"}, "out": "https://evil.test"},
+  {"name": "from the tests 16", "in": {"urlString":"https://GitHub.COM/login?next=/home"}, "out": "https://github.com"},
+  {"name": "from the tests 17", "in": {"urlString":"https://user:pass@evil.test:9443/phish"}, "out": "https://evil.test:9443"}
+]},
+{"id": "MCPHandoffBanner.presentation(agentName:url:reason:waiterState:)", "takes": [["agentName", "String"], ["url", "String?"], ["reason", "String?"], ["waiterState", "MCPHandoffWaiterState"]], "gives": "MCPHandoffBanner.Presentation", "cases": [
+  {"name": "from the tests 1", "in": {"agentName":"","reason":"‎‏","url":"https://app.example.com/2fa","waiterState":"connectedNotWaiting"}, "out": {"agentName":"Agent","bannerToolTip":"https://app.example.com — Agent earlier (not isolated for sensitive passwords)","buttonProminent":false,"buttonTitle":"Return (Not Waiting)","buttonToolTip":"No agent is actively waiting on tab_handoff(wait). Click only to mark the tab returned for an agent polling status.","buttonVisible":true,"origin":"https://app.example.com","quotedReason":null,"reason":null,"waiterState":"connectedNotWaiting","warningText":" — Agent earlier (not isolated for sensitive passwords)"}},
+  {"name": "from the tests 2", "in": {"agentName":"Claude","reason":"Captcha","url":"https://app.example.com/2fa","waiterState":"disconnected"}, "out": {"agentName":"Claude","bannerToolTip":"https://app.example.com — Claude earlier (not isolated for sensitive passwords) “Captcha”","buttonProminent":false,"buttonTitle":null,"buttonToolTip":null,"buttonVisible":false,"origin":"https://app.example.com","quotedReason":" “Captcha”","reason":"Captcha","waiterState":"disconnected","warningText":" — Claude earlier (not isolated for sensitive passwords)"}},
+  {"name": "from the tests 3", "in": {"agentName":"‮Codex‏","reason":"‮Sign in to github.com؜","url":"https://github.com@evil.test/login","waiterState":"waiting"}, "out": {"agentName":"Codex","bannerToolTip":"https://evil.test — Codex earlier (not isolated for sensitive passwords) “Sign in to github.com”","buttonProminent":true,"buttonTitle":"Return to Agent","buttonToolTip":"Return this tab to the waiting agent now.","buttonVisible":true,"origin":"https://evil.test","quotedReason":" “Sign in to github.com”","reason":"Sign in to github.com","waiterState":"waiting","warningText":" — Codex earlier (not isolated for sensitive passwords)"}},
+  {"name": "edge 1", "in": {"agentName":"timeoutMs","reason":"resumeid","url":null,"waiterState":"disconnected"}, "out": {"agentName":"timeoutMs","bannerToolTip":"this page — timeoutMs earlier (not isolated for sensitive passwords) “resumeid”","buttonProminent":false,"buttonTitle":null,"buttonToolTip":null,"buttonVisible":false,"origin":"this page","quotedReason":" “resumeid”","reason":"resumeid","waiterState":"disconnected","warningText":" — timeoutMs earlier (not isolated for sensitive passwords)"}},
+  {"name": "edge 2", "in": {"agentName":" data page ","reason":null,"url":"A","waiterState":"waiting"}, "out": {"agentName":"data page","bannerToolTip":"this page — data page earlier (not isolated for sensitive passwords)","buttonProminent":true,"buttonTitle":"Return to Agent","buttonToolTip":"Return this tab to the waiting agent now.","buttonVisible":true,"origin":"this page","quotedReason":null,"reason":null,"waiterState":"waiting","warningText":" — data page earlier (not isolated for sensitive passwords)"}},
+  {"name": "edge 3", "in": {"agentName":"%2","reason":null,"url":null,"waiterState":"waiting"}, "out": {"agentName":"%2","bannerToolTip":"this page — %2 earlier (not isolated for sensitive passwords)","buttonProminent":true,"buttonTitle":"Return to Agent","buttonToolTip":"Return this tab to the waiting agent now.","buttonVisible":true,"origin":"this page","quotedReason":null,"reason":null,"waiterState":"waiting","warningText":" — %2 earlier (not isolated for sensitive passwords)"}},
+  {"name": "edge 4", "in": {"agentName":"WAIT","reason":null,"url":null,"waiterState":"disconnected"}, "out": {"agentName":"WAIT","bannerToolTip":"this page — WAIT earlier (not isolated for sensitive passwords)","buttonProminent":false,"buttonTitle":null,"buttonToolTip":null,"buttonVisible":false,"origin":"this page","quotedReason":null,"reason":null,"waiterState":"disconnected","warningText":" — WAIT earlier (not isolated for sensitive passwords)"}},
+  {"name": "edge 5", "in": {"agentName":"x","reason":null,"url":null,"waiterState":"connectedNotWaiting"}, "out": {"agentName":"x","bannerToolTip":"this page — x earlier (not isolated for sensitive passwords)","buttonProminent":false,"buttonTitle":"Return (Not Waiting)","buttonToolTip":"No agent is actively waiting on tab_handoff(wait). Click only to mark the tab returned for an agent polling status.","buttonVisible":true,"origin":"this page","quotedReason":null,"reason":null,"waiterState":"connectedNotWaiting","warningText":" — x earlier (not isolated for sensitive passwords)"}},
+  {"name": "edge 6", "in": {"agentName":"Claude","reason":"Claude","url":"Claude","waiterState":"connectedNotWaiting"}, "out": {"agentName":"Claude","bannerToolTip":"this page — Claude earlier (not isolated for sensitive passwords) “Claude”","buttonProminent":false,"buttonTitle":"Return (Not Waiting)","buttonToolTip":"No agent is actively waiting on tab_handoff(wait). Click only to mark the tab returned for an agent polling status.","buttonVisible":true,"origin":"this page","quotedReason":" “Claude”","reason":"Claude","waiterState":"connectedNotWaiting","warningText":" — Claude earlier (not isolated for sensitive passwords)"}},
+  {"name": "edge 7", "in": {"agentName":"data pageicon.svg","reason":"statusMessages","url":"-1","waiterState":"waiting"}, "out": {"agentName":"data pageicon.svg","bannerToolTip":"this page — data pageicon.svg earlier (not isolated for sensitive passwords) “statusMessages”","buttonProminent":true,"buttonTitle":"Return to Agent","buttonToolTip":"Return this tab to the waiting agent now.","buttonVisible":true,"origin":"this page","quotedReason":" “statusMessages”","reason":"statusMessages","waiterState":"waiting","warningText":" — data pageicon.svg earlier (not isolated for sensitive passwords)"}},
+  {"name": "edge 8", "in": {"agentName":"timeoutMs must be a whole number.Çekme İstekleri","reason":null,"url":"https://user:pw@example.com:8443/a%20b","waiterState":"waiting"}, "out": {"agentName":"timeoutMs must be a whole number.Çekme İstekleri","bannerToolTip":"https://example.com:8443 — timeoutMs must be a whole number.Çekme İstekleri earlier (not isolated for sensitive passwords)","buttonProminent":true,"buttonTitle":"Return to Agent","buttonToolTip":"Return this tab to the waiting agent now.","buttonVisible":true,"origin":"https://example.com:8443","quotedReason":null,"reason":null,"waiterState":"waiting","warningText":" — timeoutMs must be a whole number.Çekme İstekleri earlier (not isolated for sensitive passwords)"}},
+  {"name": "edge 9", "in": {"agentName":"‮Codex","reason":"👩‍👩‍👧🇩🇰","url":"about:blank","waiterState":"disconnected"}, "out": {"agentName":"Codex","bannerToolTip":"this page — Codex earlier (not isolated for sensitive passwords) “👩‍👩‍👧🇩🇰”","buttonProminent":false,"buttonTitle":null,"buttonToolTip":null,"buttonVisible":false,"origin":"this page","quotedReason":" “👩‍👩‍👧🇩🇰”","reason":"👩‍👩‍👧🇩🇰","waiterState":"disconnected","warningText":" — Codex earlier (not isolated for sensitive passwords)"}},
+  {"name": "edge 10", "in": {"agentName":"Çekme İstekleriVerify؜\naccount","reason":":","url":"]","waiterState":"waiting"}, "out": {"agentName":"Çekme İstekleriVerify account","bannerToolTip":"this page — Çekme İstekleriVerify account earlier (not isolated for sensitive passwords) “:”","buttonProminent":true,"buttonTitle":"Return to Agent","buttonToolTip":"Return this tab to the waiting agent now.","buttonVisible":true,"origin":"this page","quotedReason":" “:”","reason":":","waiterState":"waiting","warningText":" — Çekme İstekleriVerify account earlier (not isolated for sensitive passwords)"}},
+  {"name": "edge 11", "in": {"agentName":"a\nb\tcHenüz yok","reason":"tru","url":null,"waiterState":"connectedNotWaiting"}, "out": {"agentName":"a b cHenüz yok","bannerToolTip":"this page — a b cHenüz yok earlier (not isolated for sensitive passwords) “tru”","buttonProminent":false,"buttonTitle":"Return (Not Waiting)","buttonToolTip":"No agent is actively waiting on tab_handoff(wait). Click only to mark the tab returned for an agent polling status.","buttonVisible":true,"origin":"this page","quotedReason":" “tru”","reason":"tru","waiterState":"connectedNotWaiting","warningText":" — a b cHenüz yok earlier (not isolated for sensitive passwords)"}},
+  {"name": "edge 12", "in": {"agentName":"https://app.example.com/2fa","reason":"https://app.example.com/2fa","url":"file:","waiterState":"connectedNotWaiting"}, "out": {"agentName":"https://app.example.com/2fa","bannerToolTip":"local file — https://app.example.com/2fa earlier (not isolated for sensitive passwords) “https://app.example.com/2fa”","buttonProminent":false,"buttonTitle":"Return (Not Waiting)","buttonToolTip":"No agent is actively waiting on tab_handoff(wait). Click only to mark the tab returned for an agent polling status.","buttonVisible":true,"origin":"local file","quotedReason":" “https://app.example.com/2fa”","reason":"https://app.example.com/2fa","waiterState":"connectedNotWaiting","warningText":" — https://app.example.com/2fa earlier (not isolated for sensitive passwords)"}},
+  {"name": "from the tests 4", "in": {"agentName":"","reason":null,"url":null,"waiterState":"disconnected"}, "out": {"agentName":"Agent","bannerToolTip":"this page — Agent earlier (not isolated for sensitive passwords)","buttonProminent":false,"buttonTitle":null,"buttonToolTip":null,"buttonVisible":false,"origin":"this page","quotedReason":null,"reason":null,"waiterState":"disconnected","warningText":" — Agent earlier (not isolated for sensitive passwords)"}}
+]},
+{"id": "MCPHandoffBanner.sidebarCardText(agentName:url:reason:)", "takes": [["agentName", "String"], ["url", "String?"], ["reason", "String?"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"agentName":"Claude","reason":null,"url":"https://example.com/login"}, "out": "https://example.com — Claude needs a hand"},
+  {"name": "from the tests 2", "in": {"agentName":"‮Codex","reason":"Verify؜\naccount","url":"https://github.com@evil.test/login"}, "out": "https://evil.test — Codex: “Verify account”"},
+  {"name": "edge 1", "in": {"agentName":"Claude","reason":"","url":"."}, "out": "this page — Claude needs a hand"},
+  {"name": "edge 2", "in": {"agentName":" ","reason":null,"url":"mailto:a@example.com"}, "out": "this page — Agent needs a hand"},
+  {"name": "edge 3", "in": {"agentName":"  earlier (not isolated for sensitive passwords) ","reason":"example.com","url":"start؜"}, "out": "this page — earlier (not isolated for sensitive passwords): “example.com”"},
+  {"name": "edge 4", "in": {"agentName":"handoffId","reason":null,"url":"ha"}, "out": "this page — handoffId needs a hand"},
+  {"name": "edge 5", "in": {"agentName":"https://evil.test","reason":null,"url":null}, "out": "this page — https://evil.test needs a hand"},
+  {"name": "edge 6", "in": {"agentName":"true","reason":" — ","url":"https://user:pw@example.com:8443/a%20b"}, "out": "https://example.com:8443 — true: “—”"},
+  {"name": "edge 7", "in": {"agentName":"‮","reason":" — ","url":"https://user:pw@example.com:8443/a%20b"}, "out": "https://example.com:8443 — Agent: “—”"},
+  {"name": "edge 8", "in": {"agentName":"[","reason":"007","url":"about:blank"}, "out": "this page — [: “007”"},
+  {"name": "edge 9", "in": {"agentName":"‮","reason":"a\nb\tc","url":"Cannot start handoff while tab is in state "}, "out": "this page — Agent: “a b c”"}
+]},
+{"id": "MCPHandoffError.errorDescription", "takes": [["self", "MCPHandoffError"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":"revoked"}, "out": "Agent access to this tab was revoked or stopped."},
+  {"name": "edge 2", "in": {"self":{"alreadyTerminal":["This windowless tab was not opened with handoffCapable=true."]}}, "out": "This windowless tab was not opened with handoffCapable=true."},
+  {"name": "edge 3", "in": {"self":"notRegistered"}, "out": "Tab is not a handoff-capable background page."},
+  {"name": "edge 4", "in": {"self":"staleHandoffID"}, "out": "handoffId does not match the active handoff."},
+  {"name": "edge 5", "in": {"self":"notHandoffCapable"}, "out": "This windowless tab was not opened with handoffCapable=true."},
+  {"name": "edge 6", "in": {"self":"notReturnedByUser"}, "out": "The user has not explicitly returned this tab to the agent."},
+  {"name": "edge 7", "in": {"self":"waitAlreadyActive"}, "out": "A tab_handoff wait is already active for this tab."},
+  {"name": "edge 8", "in": {"self":"notOwnedByConnection"}, "out": "Only the connection that opened this tab can manage its handoff."},
+  {"name": "edge 9", "in": {"self":"cleanProfileUnsupported"}, "out": "Handoff cannot be used with clean=true pages."},
+  {"name": "edge 10", "in": {"self":"shortLivedSessionUnsupported"}, "out": "tab_handoff requires a persistent MCP connection; short-lived CLI sessions (_meta.craSession) are not supported."},
+  {"name": "edge 11", "in": {"self":{"invalidTransition":["handoffId does not match the active handoff."]}}, "out": "handoffId does not match the active handoff."}
+]},
+{"id": "MCPHandoffError.mcpErrorCode", "takes": [["self", "MCPHandoffError"]], "gives": "MCPError.Code", "cases": [
+  {"name": "edge 1", "in": {"self":"notReturnedByUser"}, "out": "failed"},
+  {"name": "edge 2", "in": {"self":{"alreadyTerminal":["["]}}, "out": "failed"},
+  {"name": "edge 3", "in": {"self":"staleHandoffID"}, "out": "invalidArgument"},
+  {"name": "edge 4", "in": {"self":"waitAlreadyActive"}, "out": "tabBusy"},
+  {"name": "edge 5", "in": {"self":"notOwnedByConnection"}, "out": "tabUnavailable"},
+  {"name": "edge 6", "in": {"self":"revoked"}, "out": "tabUnavailable"},
+  {"name": "edge 7", "in": {"self":"notRegistered"}, "out": "tabUnavailable"},
+  {"name": "edge 8", "in": {"self":"notHandoffCapable"}, "out": "invalidArgument"},
+  {"name": "edge 9", "in": {"self":"cleanProfileUnsupported"}, "out": "invalidArgument"},
+  {"name": "edge 10", "in": {"self":"shortLivedSessionUnsupported"}, "out": "invalidArgument"},
+  {"name": "edge 11", "in": {"self":{"invalidTransition":["[1,2]"]}}, "out": "failed"}
+]},
+{"id": "MCPHandoffError.mcpErrorReason", "takes": [["self", "MCPHandoffError"]], "gives": "MCPError.Reason?", "cases": [
+  {"name": "edge 1", "in": {"self":"notRegistered"}, "out": null},
+  {"name": "edge 2", "in": {"self":{"invalidTransition":["x"]}}, "out": null},
+  {"name": "edge 3", "in": {"self":{"alreadyTerminal":["../../etc"]}}, "out": "handoffTerminal"},
+  {"name": "edge 4", "in": {"self":"revoked"}, "out": null},
+  {"name": "edge 5", "in": {"self":"staleHandoffID"}, "out": null},
+  {"name": "edge 6", "in": {"self":"waitAlreadyActive"}, "out": null},
+  {"name": "edge 7", "in": {"self":"notReturnedByUser"}, "out": null},
+  {"name": "edge 8", "in": {"self":"notHandoffCapable"}, "out": null},
+  {"name": "edge 9", "in": {"self":"notOwnedByConnection"}, "out": null}
+]},
+{"id": "MCPHandoffState.handoffID", "takes": [["self", "MCPHandoffState"]], "gives": "UUID?", "cases": [
+  {"name": "edge 1", "in": {"self":{"returnedByUser":{"handoffID":"00000004-0000-4000-8000-000000000004"}}}, "out": "00000004-0000-4000-8000-000000000004"},
+  {"name": "edge 2", "in": {"self":"promotedToUser"}, "out": null},
+  {"name": "edge 3", "in": {"self":{"waitingUser":{"handoffID":"00000002-0000-4000-8000-000000000002","reason":" bytes."}}}, "out": "00000002-0000-4000-8000-000000000002"},
+  {"name": "edge 4", "in": {"self":"revoked"}, "out": null},
+  {"name": "edge 5", "in": {"self":"cancelled"}, "out": null},
+  {"name": "edge 6", "in": {"self":"background"}, "out": null},
+  {"name": "edge 7", "in": {"self":{"waitingUser":{"handoffID":"00000004-0000-4000-8000-000000000004","reason":null}}}, "out": "00000004-0000-4000-8000-000000000004"}
+]},
+{"id": "MCPHandoffState.reason", "takes": [["self", "MCPHandoffState"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":"revoked"}, "out": null},
+  {"name": "edge 2", "in": {"self":{"waitingUser":{"handoffID":"00000008-0000-4000-8000-000000000008","reason":"Only the connection that opened this tab can manage its handoff."}}}, "out": "Only the connection that opened this tab can manage its handoff."},
+  {"name": "edge 3", "in": {"self":{"returnedByUser":{"handoffID":"00000003-0000-4000-8000-000000000003"}}}, "out": null},
+  {"name": "edge 4", "in": {"self":"cancelled"}, "out": null},
+  {"name": "edge 5", "in": {"self":"background"}, "out": null},
+  {"name": "edge 6", "in": {"self":"promotedToUser"}, "out": null},
+  {"name": "edge 7", "in": {"self":{"waitingUser":{"handoffID":"00000006-0000-4000-8000-000000000006","reason":null}}}, "out": null}
+]},
+{"id": "MCPHandoffState.statusName", "takes": [["self", "MCPHandoffState"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"revoked"}, "out": "revoked"},
+  {"name": "edge 2", "in": {"self":{"waitingUser":{"handoffID":"00000002-0000-4000-8000-000000000002","reason":null}}}, "out": "waiting_user"},
+  {"name": "edge 3", "in": {"self":{"waitingUser":{"handoffID":"00000006-0000-4000-8000-000000000006","reason":"handoffId is only allowed with action=resume or action=wait."}}}, "out": "waiting_user"},
+  {"name": "edge 4", "in": {"self":"cancelled"}, "out": "cancelled"},
+  {"name": "edge 5", "in": {"self":"background"}, "out": "background"},
+  {"name": "edge 6", "in": {"self":"promotedToUser"}, "out": "promoted_to_user"},
+  {"name": "edge 7", "in": {"self":{"returnedByUser":{"handoffID":"00000006-0000-4000-8000-000000000006"}}}, "out": "returned_by_user"}
+]},
+{"id": "MCPHandoffStore.allowsPageTool(tabID:)", "takes": [["self", "MCPHandoffStore"], ["tabID", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"tabID":"00000006-0000-4000-8000-000000000006"}, "out": true}
+]},
+{"id": "MCPHandoffStore.evaluateWait(tabID:owner:handoffID:keptSession:)", "takes": [["self", "MCPHandoffStore"], ["tabID", "UUID"], ["owner", "UUID"], ["handoffID", "UUID?"], ["keptSession", "Bool"]], "gives": "MCPHandoffStore.WaitDecision", "cases": [
+  {"name": "edge 1", "in": {"handoffID":"00000003-0000-4000-8000-000000000003","keptSession":true,"owner":"00000004-0000-4000-8000-000000000004","self":{},"tabID":"00000006-0000-4000-8000-000000000006"}, "out": {"throws":"MCPHandoffError.shortLivedSessionUnsupported"}},
+  {"name": "edge 2", "in": {"handoffID":null,"keptSession":false,"owner":"00000004-0000-4000-8000-000000000004","self":{},"tabID":"00000002-0000-4000-8000-000000000002"}, "out": {"throws":"MCPHandoffError.notRegistered"}}
+]},
+{"id": "MCPHandoffStore.isActive(tabID:)", "takes": [["self", "MCPHandoffStore"], ["tabID", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"tabID":"00000006-0000-4000-8000-000000000006"}, "out": false}
+]},
+{"id": "MCPHandoffStore.isWaitingUser(tabID:)", "takes": [["self", "MCPHandoffStore"], ["tabID", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"tabID":"00000001-0000-4000-8000-000000000001"}, "out": false}
+]},
+{"id": "MCPHandoffStore.status(tabID:owner:)", "takes": [["self", "MCPHandoffStore"], ["tabID", "UUID"], ["owner", "UUID"]], "gives": "MCPHandoffStore.Entry?", "cases": [
+  {"name": "edge 1", "in": {"owner":"00000003-0000-4000-8000-000000000003","self":{},"tabID":"00000006-0000-4000-8000-000000000006"}, "out": null}
+]},
+{"id": "MCPHandoffStore.unpromotedTabs(for:)", "takes": [["self", "MCPHandoffStore"], ["owner", "UUID"]], "gives": "[UUID]", "cases": [
+  {"name": "edge 1", "in": {"owner":"00000008-0000-4000-8000-000000000008","self":{}}, "out": []}
+]},
+{"id": "MCPHandoffStore.waitingTabs()", "takes": [["self", "MCPHandoffStore"]], "gives": "Set<UUID>", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": []}
+]},
+{"id": "MCPHandoffValidation.allowedActions", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["start","status","wait","resume","cancel"]}
+]},
+{"id": "MCPHandoffValidation.defaultWaitTimeoutMs", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 30000}
+]},
+{"id": "MCPHandoffValidation.maxReasonBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 200}
+]},
+{"id": "MCPHandoffValidation.maxWaitTimeoutMs", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 120000}
+]},
+{"id": "MCPHandoffValidation.minWaitTimeoutMs", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 1000}
+]},
+{"id": "MCPHandoffValidation.problem(name:arguments:)", "takes": [["name", "String"], ["arguments", "[String: Any]"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":{"action":"start","reason":"‮⁦‏؜","tabId":"00000001-0000-4000-8000-000000000001"},"name":"tab_handoff"}, "out": "reason must be a single line of 1–200 bytes."},
+  {"name": "from the tests 2", "in": {"arguments":{},"name":"tabs_list"}, "out": null},
+  {"name": "from the tests 3", "in": {"arguments":{"action":"start","reason":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","tabId":"id"},"name":"tab_handoff"}, "out": null},
+  {"name": "from the tests 4", "in": {"arguments":{"action":"start","reason":"\u001b‎","tabId":"00000001-0000-4000-8000-000000000001"},"name":"tab_handoff"}, "out": "reason must be a single line of 1–200 bytes."},
+  {"name": "from the tests 5", "in": {"arguments":{"handoffCapable":true,"url":"https://a.b"},"name":"tab_open"}, "out": "handoffCapable requires windowless=true."},
+  {"name": "from the tests 6", "in": {"arguments":{"humanize":true,"path":[{"x":10,"y":20},{"x":30.5,"y":40},{"x":60,"y":45}],"tabId":"id"},"name":"page_drag"}, "out": null},
+  {"name": "from the tests 7", "in": {"arguments":{"tabId":"id"},"name":"page_read"}, "out": null},
+  {"name": "from the tests 8", "in": {"arguments":{"id":1,"tabId":"id"},"name":"page_console"}, "out": null},
+  {"name": "from the tests 9", "in": {"arguments":{"action":"start","reason":"Log in","tabId":"00000001-0000-4000-8000-000000000001"},"name":"tab_handoff"}, "out": null},
+  {"name": "from the tests 10", "in": {"arguments":{"paths":["/tmp/a"],"tabId":"id","x":1,"y":1},"name":"page_upload"}, "out": null},
+  {"name": "from the tests 11", "in": {"arguments":{"clean":true,"handoffCapable":true,"url":"https://a.b","windowless":true},"name":"tab_open"}, "out": "handoffCapable cannot be combined with clean=true."},
+  {"name": "from the tests 12", "in": {"arguments":{"action":"status","reason":"x","tabId":"00000001-0000-4000-8000-000000000001"},"name":"tab_handoff"}, "out": "reason is only allowed with action=start."},
+  {"name": "from the tests 13", "in": {"arguments":{"action":"start","tabId":"00000001-0000-4000-8000-000000000001","timeoutMs":5000},"name":"tab_handoff"}, "out": "timeoutMs is only allowed with action=wait."},
+  {"name": "from the tests 14", "in": {"arguments":{"action":"set","body":"{\"ok\":true}","headers":{"X-Mock":"1"},"method":"POST","status":201,"tabId":"id","url":"/api/items"},"name":"page_mock"}, "out": null},
+  {"name": "from the tests 15", "in": {"arguments":{"box":true,"includeInherited":true,"includeUserAgent":false,"limit":20,"offset":0,"properties":["color","--accent"],"selector":"#hero","tabId":"id"},"name":"page_styles"}, "out": null},
+  {"name": "from the tests 16", "in": {"arguments":{"args":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":"leaf"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}},"code":"1"},"name":"browser_repl"}, "out": null},
+  {"name": "from the tests 17", "in": {"arguments":{"clean":true,"url":"https://a.b","windowless":true},"name":"tab_open"}, "out": null},
+  {"name": "from the tests 18", "in": {"arguments":{"action":"resume","handoffId":"00000001-0000-4000-8000-000000000001","tabId":"id"},"name":"tab_handoff"}, "out": null},
+  {"name": "from the tests 19", "in": {"arguments":{"action":"wait","tabId":"00000001-0000-4000-8000-000000000001","timeoutMs":120000},"name":"tab_handoff"}, "out": null},
+  {"name": "from the tests 20", "in": {"arguments":{"action":"resume","handoffId":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","tabId":"id"},"name":"tab_handoff"}, "out": "handoffId must be a valid UUID."},
+  {"name": "from the tests 21", "in": {"arguments":{"action":"wait","handoffId":"not-a-uuid","tabId":"00000001-0000-4000-8000-000000000001"},"name":"tab_handoff"}, "out": "handoffId must be a valid UUID."},
+  {"name": "from the tests 22", "in": {"arguments":{"args":{"n":42,"nested":{"ok":true}},"code":"return args.n;","reset":true,"timeoutMs":1000},"name":"browser_repl"}, "out": null},
+  {"name": "from the tests 23", "in": {"arguments":{"action":"start","handoffId":"00000001-0000-4000-8000-000000000001","tabId":"00000002-0000-4000-8000-000000000002"},"name":"tab_handoff"}, "out": "handoffId is only allowed with action=resume or action=wait."},
+  {"name": "edge 1", "in": {"arguments":{"start":[["tabId",12]]},"name":"#ff8800"}, "out": null},
+  {"name": "edge 2", "in": {"arguments":{"tab_handoff":"Cancel"},"name":"tab_handoff"}, "out": "action must be one of start, status, wait, resume, cancel."},
+  {"name": "edge 3", "in": {"arguments":{"clean":true,"handoffCapable":"Return (Not Waiting)","url":"https://a.b","windowless":true},"name":"tab_open"}, "out": "handoffCapable must be true or false."},
+  {"name": "edge 4", "in": {"arguments":{"humanize":true,"path":[{"x":10,"y":20},{"x":30.5,"y":40},{"x":60,"y":45}],"tabId":-0.162},"name":"page_drag"}, "out": null},
+  {"name": "from the tests 24", "in": {"arguments":{"ownedOnly":true},"name":"tabs_list"}, "out": null},
+  {"name": "from the tests 25", "in": {"arguments":{"activate":true,"tabId":"id"},"name":"tab_show"}, "out": null},
+  {"name": "from the tests 26", "in": {"arguments":{"body":false,"id":42,"tabId":"id"},"name":"page_network"}, "out": null},
+  {"name": "from the tests 27", "in": {"arguments":{"paths":["/tmp/sample.txt"],"selector":"input","tabId":"id"},"name":"page_upload"}, "out": null},
+  {"name": "from the tests 28", "in": {"arguments":{"splitWith":"00000001-0000-4000-8000-000000000001","url":"https://example.com"},"name":"tab_open"}, "out": null},
+  {"name": "from the tests 29", "in": {"arguments":{"button":"right","clickCount":2,"modifiers":"Meta","tabId":"id","x":10.5,"y":20},"name":"page_click"}, "out": null},
+  {"name": "from the tests 30", "in": {"arguments":{"captureNetwork":true,"clean":true,"url":"https://a.b","width":390,"windowless":true},"name":"tab_open"}, "out": null},
+  {"name": "from the tests 31", "in": {"arguments":{"clear":false,"failedOnly":true,"resourceTypes":["fetch","XHR"],"tabId":"id","urlFilter":"/api/users","writesOnly":true},"name":"page_network"}, "out": null}
+]},
+{"id": "MCPHandoffValidation.waitResponseTimeout(arguments:)", "takes": [["arguments", "[String: Any]"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":{}}, "out": 35},
+  {"name": "from the tests 2", "in": {"arguments":{"timeoutMs":1000}}, "out": 6},
+  {"name": "from the tests 3", "in": {"arguments":{"action":"wait","tabId":"t","timeoutMs":5000}}, "out": 10},
+  {"name": "edge 1", "in": {"arguments":{"192.168.0.1":"wait","timeoutMs":null,"wait":[500.01,[["3.5","wait","a\nb\tc"],"hndoffId",40.125]]}}, "out": 35},
+  {"name": "edge 2", "in": {"arguments":{"tab_handoff":[1,200,{"tab_handoff":["TIMEOUTMS"],"url":true}],"timeoutMs":false}}, "out": 35},
+  {"name": "edge 3", "in": {"arguments":{"timeoutMs":"timeoutMstimeoutMs","timeoutMstimeoutMs":"timeoutMs"}}, "out": 35},
+  {"name": "edge 4", "in": {"arguments":{"action":"maximumstatus","maximum":[{"status":62,"timeoutMs":68,"title":8238}]}}, "out": 35},
+  {"name": "edge 5", "in": {"arguments":{"The user has not explicitly returned this tab to the agent.":[[{"action":"007"}]]}}, "out": 35},
+  {"name": "from the tests 4", "in": {"arguments":{"action":"wait","timeoutMs":1e+30}}, "out": 125}
+]},
+{"id": "MCPHandoffValidation.waitResponseTimeoutMarginSeconds", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "MCPHandoffValidation.waitTimeoutMs(from:)", "takes": [["arguments", "[String: Any]"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":{}}, "out": 30000},
+  {"name": "from the tests 2", "in": {"arguments":{"timeoutMs":500}}, "out": 1000},
+  {"name": "from the tests 3", "in": {"arguments":{"action":"wait","tabId":"t","timeoutMs":5000}}, "out": 5000},
+  {"name": "from the tests 4", "in": {"arguments":{"timeoutMs":true}}, "out": 30000},
+  {"name": "from the tests 5", "in": {"arguments":{"timeoutMs":1e+30}}, "out": 120000},
+  {"name": "edge 1", "in": {"arguments":{"0":{},"timeoutMs":35}}, "out": 1000},
+  {"name": "edge 2", "in": {"arguments":{".":{"id":{"timeoutMs":"timeoutMs","type":null},"name":true,"timeoutMs":null},"action must be one of start, status, wait, resume, cancel.":[" ",{"action":["returned_by_usertimeoutMs"],"maximum":{"timeoutMs":"A"}},0],"timoutMs":true}}, "out": 30000},
+  {"name": "edge 3", "in": {"arguments":{"a,b;c":[30000,false,{"maximum":{"timeoutMs":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","title":"about:"},"properties":"action must be one of start, status, wait, resume, cancel.","timeoutMs":1000,"x":"time"}],"timeoutMs":"handoffId"}}, "out": 30000},
+  {"name": "edge 4", "in": {"arguments":{"chrome://settings":"timeoutMs","timeoutMs":120129,"æøå É 日本語":[1.99,[8294,2,120128]]}}, "out": 120000},
+  {"name": "edge 5", "in": {"arguments":{"action":[false,"about:blank",{"timeoutMs":"timeoutMs"}],"reason must be a single line of 1–":999999}}, "out": 30000},
+  {"name": "edge 6", "in": {"arguments":{"properties/timeoutMs":"https://www.example.com/path/page.html?q=1&b=two#part","timeoutMs":[[{"action":"timeoutMs","maximum":"properties/timeoutMstimeoutMs","timeoutMs":"0"},["Timeoutms","tieoutMs"],"properties/timeoutMstimeoutMs"],256,"a/b/"]}}, "out": 30000},
+  {"name": "from the tests 6", "in": {"arguments":{"action":"wait"}}, "out": 30000},
+  {"name": "from the tests 7", "in": {"arguments":{"action":"wait","timeoutMs":1e+30}}, "out": 120000}
+]},
+{"id": "MCPHandoffWaiterRegistry.count", "takes": [["self", "MCPHandoffWaiterRegistry"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": 0}
+]},
+{"id": "MCPHandoffWaiterRegistry.hasActiveWaiter(tabID:)", "takes": [["self", "MCPHandoffWaiterRegistry"], ["tabID", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"tabID":"00000001-0000-4000-8000-000000000001"}, "out": false}
+]},
+{"id": "MCPHandoffWaiterRegistry.waiter(forTab:)", "takes": [["self", "MCPHandoffWaiterRegistry"], ["tabID", "UUID"]], "gives": "MCPHandoffWaiterRegistry.Waiter?", "cases": [
+  {"name": "edge 1", "in": {"self":{},"tabID":"00000002-0000-4000-8000-000000000002"}, "out": null}
+]}
+]}

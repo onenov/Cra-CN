@@ -1,0 +1,20 @@
+{"format": 1, "source": "TabGroupCards.swift", "functions": [
+{"id": "AppSettings.cards(inToday:)", "takes": [["self", "AppSettings"], ["inToday", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"inToday":true,"self":{"warnBeforeQuittingDefaultMigrated":true}}, "out": false},
+  {"name": "edge 2", "in": {"inToday":false,"self":{"adAwayEnabled":false,"adBlocker":"uBlockOrigin","adaptiveDarkSites":{},"allowAppleEventsJavaScript":true,"anudeepEnabled":false,"appLinks":"openInCra","askOnPage":false,"askToCleanUpTabs":{},"askedToShare":false,"askedToStar":false,"autoArchiveDays":94}}, "out": false},
+  {"name": "edge 3", "in": {"inToday":true,"self":{"darkenWebsites":true,"lightWebsites":[{"host":"HTTPS"}],"showStatusBar":false}}, "out": false},
+  {"name": "edge 4", "in": {"inToday":true,"self":{"showStatusBar":false,"showToolbar":true,"tidyTabs":true,"toolbarDefaultMigrated":true}}, "out": false},
+  {"name": "edge 5", "in": {"inToday":false,"self":{"fiveSecondPreviews":true,"floatingSidebarOutline":true,"folderCards":true,"folderCardsTodayOnly":false,"folderPreviews":false,"followSidebarOrderOnClose":true,"fullscreenVideosOwnSpace":true,"glassStyle":"clear","groupAutoColor":false,"groupCommandClickedLinks":true}}, "out": true},
+  {"name": "edge 6", "in": {"inToday":true,"self":{"showToolbar":true,"toolbarDefaultMigrated":true}}, "out": false},
+  {"name": "edge 7", "in": {"inToday":true,"self":{"folderCards":true}}, "out": true},
+  {"name": "edge 8", "in": {"inToday":false,"self":{"crashReports":"ask","customBlocklists":["Estonian","cmd+shift+t"],"customSearchEngines":[{},{}],"dialogsInSpaceColor":false,"disableSidebarEmptyWindowDrag":false,"disabledCustomBlocklists":["EsyList Italy","uBlock filters – Annoyances👩‍👩‍👧🇩🇰","Estoni","German","null","EASYLIST ITALY"],"peekClosesOnBack":true}}, "out": false}
+]},
+{"id": "TabGroupCards.childDepth(tabGroup:depth:cards:)", "takes": [["tabGroup", "Bool"], ["depth", "Int"], ["cards", "Bool"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"cards":true,"depth":0,"tabGroup":true}, "out": 1},
+  {"name": "from the tests 2", "in": {"cards":false,"depth":0,"tabGroup":true}, "out": 0},
+  {"name": "edge 1", "in": {"cards":false,"depth":3,"tabGroup":true}, "out": 3},
+  {"name": "edge 2", "in": {"cards":true,"depth":3,"tabGroup":false}, "out": 4},
+  {"name": "edge 3", "in": {"cards":false,"depth":32,"tabGroup":true}, "out": 32},
+  {"name": "edge 4", "in": {"cards":true,"depth":3600,"tabGroup":false}, "out": 3601}
+]}
+]}

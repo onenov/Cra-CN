@@ -282,7 +282,7 @@ try:
     # Ensure tools/list advertises tab_handoff (38 when history_search is off by default) and leaves existing contracts intact.
     tools_resp = c1.call("tools/list")["result"]["tools"]
     tool_names = [t["name"] for t in tools_resp]
-    check("tools/list includes tab_handoff (40 with history_search off)", len(tools_resp) == 40 and "tab_handoff" in tool_names and "history_search" not in tool_names, (len(tools_resp), "tab_handoff" in tool_names))
+    check("tools/list includes tab_handoff (42 with history_search off)", len(tools_resp) == 42 and "tab_handoff" in tool_names and "history_search" not in tool_names, (len(tools_resp), "tab_handoff" in tool_names))
 
     # Remember baseline sidebar tabs (non-windowless).
     baseline_sidebar = [t["id"] for t in tabs(c1) if not t.get("windowless")]
@@ -578,11 +578,11 @@ try:
     ours.update(cra_pids())
     ready(hidden_client, t_hidden)
     front_hidden = subprocess.run(
-        ["osascript", "-e", 'tell application "System Events" to get name of first process whose frontmost is true'],
+        ["osascript", "-e", 'tell application "System Events" to get bundle identifier of first process whose frontmost is true'],
         capture_output=True,
         text=True,
     ).stdout.strip()
-    check("CRA_LAUNCHED_BY_AGENT=1 bridge launch stayed hidden", front_hidden != info["CFBundleExecutable"], front_hidden)
+    check("CRA_LAUNCHED_BY_AGENT=1 bridge launch stayed hidden", front_hidden != bundle_id, front_hidden)
     check("hidden launch handoffCapable page executes JS", js(hidden_client, t_hidden, "1 + 41") == 42)
     hidden_client.close()
     eventually(lambda: not cra_pids(), 45)

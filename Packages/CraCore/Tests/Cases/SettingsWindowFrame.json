@@ -1,0 +1,52 @@
+{"format": 1, "source": "SettingsWindowFrame.swift", "functions": [
+{"id": "SettingsWindowFrame.focusRingFits(_:windowWidth:titleBarHeight:)", "takes": [["buttonFrame", "CGRect"], ["windowWidth", "CGFloat"], ["titleBarHeight", "CGFloat"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"buttonFrame":{"height":31,"width":8,"x":102,"y":-8},"titleBarHeight":33,"windowWidth":0}, "out": false},
+  {"name": "edge 2", "in": {"buttonFrame":{"height":5.817,"width":32,"x":0.988,"y":-0.012},"titleBarHeight":2.51,"windowWidth":-0.003}, "out": false},
+  {"name": "edge 3", "in": {"buttonFrame":{"height":3,"width":102,"x":864,"y":4},"titleBarHeight":146.279,"windowWidth":0}, "out": false},
+  {"name": "edge 4", "in": {"buttonFrame":{"height":8,"width":3,"x":19.333,"y":0},"titleBarHeight":8,"windowWidth":279.622}, "out": false},
+  {"name": "edge 5", "in": {"buttonFrame":{"height":864,"width":28.01,"x":27,"y":27},"titleBarHeight":432,"windowWidth":256}, "out": false},
+  {"name": "edge 6", "in": {"buttonFrame":{"height":254.99,"width":10000,"x":0.89,"y":0.89},"titleBarHeight":864,"windowWidth":0.01}, "out": false},
+  {"name": "from the tests 1", "in": {"buttonFrame":{"height":22,"width":22,"x":831,"y":5},"titleBarHeight":32,"windowWidth":864}, "out": true}
+]},
+{"id": "SettingsWindowFrame.focusRingOutset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "SettingsWindowFrame.reopened(_:openingHeight:screens:)", "takes": [["frame", "CGRect"], ["openingHeight", "CGFloat"], ["screens", "[CGRect]"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"frame":{"height":2.5,"width":1,"x":65,"y":66},"openingHeight":821,"screens":[{"height":23.513,"width":0.01,"x":65,"y":98.99}]}, "out": {"height":2.5,"width":1,"x":65,"y":66}},
+  {"name": "edge 2", "in": {"frame":{"height":30,"width":11.01,"x":31,"y":300},"openingHeight":0,"screens":[]}, "out": {"height":30,"width":11.01,"x":31,"y":300}},
+  {"name": "edge 3", "in": {"frame":{"height":1,"width":11,"x":2.476,"y":1},"openingHeight":20,"screens":[{"height":75,"width":8,"x":2,"y":1},{"height":128,"width":1234.49,"x":-0.01,"y":99.99},{"height":1046.207,"width":11,"x":11,"y":10.99}]}, "out": {"height":1,"width":11,"x":2.476,"y":1}},
+  {"name": "edge 4", "in": {"frame":{"height":3.99,"width":22.01,"x":3.99,"y":1200},"openingHeight":32.01,"screens":[{"height":3,"width":20,"x":255.01,"y":3},{"height":150,"width":4,"x":98,"y":49},{"height":99.99,"width":10,"x":0.9,"y":0.01},{"height":50,"width":7,"x":0.912,"y":10001},{"height":199.99,"width":3,"x":512,"y":1500},{"height":199.99,"width":1304,"x":50,"y":81},{"height":800,"width":9,"x":0.05,"y":0.25}]}, "out": {"height":3.99,"width":22.01,"x":3.99,"y":1200}},
+  {"name": "edge 5", "in": {"frame":{"height":1,"width":10,"x":80,"y":2.111},"openingHeight":-2,"screens":[{"height":1,"width":1,"x":12,"y":200}]}, "out": {"height":1,"width":10,"x":80,"y":2.111}},
+  {"name": "edge 6", "in": {"frame":{"height":1300,"width":201,"x":-0.5,"y":-0.51},"openingHeight":49,"screens":[{"height":820,"width":256,"x":256,"y":1512},{"height":80,"width":1400,"x":1001,"y":-575}]}, "out": {"height":1300,"width":201,"x":-0.5,"y":-0.51}},
+  {"name": "edge 7", "in": {"frame":{"height":864,"width":4,"x":400,"y":399},"openingHeight":10,"screens":[{"height":3,"width":20,"x":255.01,"y":3},{"height":150,"width":4,"x":98,"y":49},{"height":99.99,"width":10,"x":0.9,"y":0.01},{"height":199.99,"width":3,"x":512,"y":1500},{"height":199.99,"width":1304,"x":50,"y":81},{"height":800,"width":9,"x":0.05,"y":0.25}]}, "out": {"height":864,"width":4,"x":400,"y":399}},
+  {"name": "edge 8", "in": {"frame":{"height":2,"width":50,"x":80.01,"y":0.279},"openingHeight":80.01,"screens":[]}, "out": {"height":2,"width":50,"x":80.01,"y":0.279}},
+  {"name": "edge 9", "in": {"frame":{"height":0.99,"width":649.99,"x":0.99,"y":-0.01},"openingHeight":0,"screens":[]}, "out": {"height":0.99,"width":649.99,"x":0.99,"y":-0.01}},
+  {"name": "edge 10", "in": {"frame":{"height":0.5,"width":5.01,"x":0,"y":-3},"openingHeight":280.636,"screens":[{"height":280.636,"width":280.636,"x":31,"y":100}]}, "out": {"height":0.5,"width":5.01,"x":0,"y":-3}},
+  {"name": "edge 11", "in": {"frame":{"height":652,"width":4,"x":3600,"y":13},"openingHeight":3,"screens":[{"height":5,"width":1085.104,"x":3,"y":0.5},{"height":121.721,"width":254,"x":60,"y":3.5},{"height":820.01,"width":801,"x":32.01,"y":3}]}, "out": {"height":652,"width":4,"x":3600,"y":13}},
+  {"name": "from the tests 1", "in": {"frame":{"height":1200,"width":864,"x":5000,"y":0},"openingHeight":650,"screens":[]}, "out": {"height":1200,"width":864,"x":5000,"y":0}},
+  {"name": "from the tests 2", "in": {"frame":{"height":800,"width":864,"x":80,"y":0},"openingHeight":650,"screens":[{"height":575,"width":1024,"x":0,"y":0}]}, "out": {"height":650,"width":864,"x":80,"y":-75}},
+  {"name": "from the tests 3", "in": {"frame":{"height":1200,"width":864,"x":5000,"y":0},"openingHeight":650,"screens":[{"height":900,"width":1512,"x":0,"y":50}]}, "out": {"height":1200,"width":864,"x":5000,"y":0}},
+  {"name": "from the tests 4", "in": {"frame":{"height":650,"width":864,"x":300,"y":-200},"openingHeight":650,"screens":[{"height":900,"width":1512,"x":0,"y":50}]}, "out": {"height":650,"width":864,"x":300,"y":-200}},
+  {"name": "from the tests 5", "in": {"frame":{"height":1200,"width":864,"x":1400,"y":20},"openingHeight":650,"screens":[{"height":900,"width":1512,"x":0,"y":50},{"height":1300,"width":1920,"x":1512,"y":0}]}, "out": {"height":1200,"width":864,"x":1400,"y":20}}
+]},
+{"id": "SettingsWindowFrame.searchButtonCorner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 7}
+]},
+{"id": "SettingsWindowFrame.searchButtonFrame(windowWidth:)", "takes": [["windowWidth", "CGFloat"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"windowWidth":1}, "out": {"height":22,"width":22,"x":-32,"y":5}},
+  {"name": "edge 2", "in": {"windowWidth":33}, "out": {"height":22,"width":22,"x":0,"y":5}},
+  {"name": "edge 3", "in": {"windowWidth":0.24}, "out": {"height":22,"width":22,"x":-32.76,"y":5}},
+  {"name": "edge 4", "in": {"windowWidth":19}, "out": {"height":22,"width":22,"x":-14,"y":5}},
+  {"name": "edge 5", "in": {"windowWidth":31}, "out": {"height":22,"width":22,"x":-2,"y":5}},
+  {"name": "edge 6", "in": {"windowWidth":863}, "out": {"height":22,"width":22,"x":830,"y":5}}
+]},
+{"id": "SettingsWindowFrame.searchButtonSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 22}
+]},
+{"id": "SettingsWindowFrame.searchButtonTop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "SettingsWindowFrame.searchButtonTrailing", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 11}
+]}
+]}

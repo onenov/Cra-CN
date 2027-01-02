@@ -1,0 +1,18 @@
+{"format": 1, "source": "ProfileSearchEngine.swift", "functions": [
+{"id": "ProfileSearchEngine.appSettingFollows(profile:)", "takes": [["profile", "UUID?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"profile":null}, "out": true},
+  {"name": "edge 2", "in": {"profile":"00000003-0000-4000-8000-000000000003"}, "out": false}
+]},
+{"id": "ProfileSearchEngine.engine(inPreferencesFile:)", "takes": [["data", "Data"]], "gives": "ChromiumSearchEngine?", "cases": [
+  {"name": "edge 1", "in": {"data":"YQ=="}, "out": null},
+  {"name": "from the tests 1", "in": {"data":"eyJwcm9maWxlIjp7fX0="}, "out": null},
+  {"name": "from the tests 2", "in": {"data":"eyJkZWZhdWx0X3NlYXJjaF9wcm92aWRlcl9kYXRhIjp7InRlbXBsYXRlX3VybF9kYXRhIjp7InByZXBvcHVsYXRlX2lkIjo5Miwic2hvcnRfbmFtZSI6IkR1Y2tEdWNrR28iLCJzdWdnZXN0aW9uc191cmwiOiIiLCJ1cmwiOiJodHRwczpcL1wvZHVja2R1Y2tnby5jb21cLz9xPXtzZWFyY2hUZXJtc30iLCJmYXZpY29uX3VybCI6IiIsImlucHV0X2VuY29kaW5ncyI6WyJVVEYtOCJdLCJhbHRlcm5hdGVfdXJscyI6W10sImlkIjoiNyIsInNhZmVfZm9yX2F1dG9yZXBsYWNlIjpmYWxzZSwiaXNfYWN0aXZlIjoxLCJ1c2FnZV9jb3VudCI6MCwic3RhcnRlcl9wYWNrX2lkIjowLCJkYXRlX2NyZWF0ZWQiOiIwIiwia2V5d29yZCI6ImR1Y2tkdWNrZ28uY29tIiwibGFzdF9tb2RpZmllZCI6IjAifX19"}, "out": {"faviconURL":"","id":7,"isActive":1,"keyword":"duckduckgo.com","name":"DuckDuckGo","prepopulateID":92,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"","syncGUID":"","url":"https://duckduckgo.com/?q={searchTerms}"}},
+  {"name": "from the tests 3", "in": {"data":"eyJkZWZhdWx0X3NlYXJjaF9wcm92aWRlcl9kYXRhIjp7Im1pcnJvcmVkX3RlbXBsYXRlX3VybF9kYXRhIjp7InByZXBvcHVsYXRlX2lkIjozLCJzaG9ydF9uYW1lIjoiQmluZyIsInN1Z2dlc3Rpb25zX3VybCI6IiIsInVybCI6Imh0dHBzOlwvXC93d3cuYmluZy5jb21cL3NlYXJjaD9xPXtzZWFyY2hUZXJtc30iLCJmYXZpY29uX3VybCI6IiIsImlucHV0X2VuY29kaW5ncyI6WyJVVEYtOCJdLCJhbHRlcm5hdGVfdXJscyI6W10sInNhZmVfZm9yX2F1dG9yZXBsYWNlIjpmYWxzZSwiaXNfYWN0aXZlIjoxLCJ1c2FnZV9jb3VudCI6MCwic3RhcnRlcl9wYWNrX2lkIjowLCJkYXRlX2NyZWF0ZWQiOiIwIiwia2V5d29yZCI6ImJpbmcuY29tIiwibGFzdF9tb2RpZmllZCI6IjAifX0sImRlZmF1bHRfc2VhcmNoX3Byb3ZpZGVyIjp7Imd1aWQiOiJ4In19"}, "out": {"faviconURL":"","id":0,"isActive":1,"keyword":"bing.com","name":"Bing","prepopulateID":3,"safeForAutoreplace":false,"starterPackID":0,"suggestURL":"","syncGUID":"","url":"https://www.bing.com/search?q={searchTerms}"}}
+]},
+{"id": "ProfileSearchEngine.mirroredKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "mirrored_template_url_data"}
+]},
+{"id": "ProfileSearchEngine.preferenceKeys", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["default_search_provider_data","template_url_data"]}
+]}
+]}

@@ -1,0 +1,49 @@
+{"format": 1, "source": "SidebarSide.swift", "functions": [
+{"id": "SidebarSide read and written", "takes": [["json", "SidebarSide"]], "gives": "SidebarSide", "cases": [
+  {"name": "edge 1", "in": {"json":"left"}, "out": "left"},
+  {"name": "edge 2", "in": {"json":"right"}, "out": "right"}
+]},
+{"id": "SidebarSide.cardMinX(beside:gap:width:)", "takes": [["self", "SidebarSide"], ["anchor", "CGRect"], ["gap", "CGFloat"], ["width", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"anchor":{"height":880,"width":264,"x":0,"y":0},"gap":8,"self":"left","width":300}, "out": 272},
+  {"name": "from the tests 2", "in": {"anchor":{"height":880,"width":264,"x":1136,"y":0},"gap":8,"self":"right","width":300}, "out": 828},
+  {"name": "edge 1", "in": {"anchor":{"height":0.24,"width":12.563,"x":100,"y":100},"gap":-0.99,"self":"left","width":0.01}, "out": 111.57300000000001},
+  {"name": "edge 2", "in": {"anchor":{"height":1137,"width":4,"x":10,"y":7},"gap":110,"self":"left","width":110.01}, "out": 124},
+  {"name": "edge 3", "in": {"anchor":{"height":8,"width":0.257,"x":49.99,"y":32},"gap":1154,"self":"right","width":12}, "out": -1116.01},
+  {"name": "edge 4", "in": {"anchor":{"height":1.825,"width":1.825,"x":2.518,"y":879.99},"gap":64,"self":"right","width":879.99}, "out": -941.472}
+]},
+{"id": "SidebarSide.place(_:in:)", "takes": [["self", "SidebarSide"], ["rect", "CGRect"], ["bounds", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"bounds":{"height":1,"width":1280,"x":0,"y":0},"rect":{"height":1,"width":417,"x":0,"y":0},"self":"right"}, "out": {"height":1,"width":417,"x":863,"y":0}},
+  {"name": "from the tests 2", "in": {"bounds":{"height":1,"width":1280,"x":0,"y":0},"rect":{"height":1,"width":417,"x":-208.5,"y":0},"self":"right"}, "out": {"height":1,"width":417,"x":1071.5,"y":0}},
+  {"name": "from the tests 3", "in": {"bounds":{"height":880,"width":1400,"x":20,"y":10},"rect":{"height":880,"width":264,"x":20,"y":10},"self":"left"}, "out": {"height":880,"width":264,"x":20,"y":10}},
+  {"name": "edge 1", "in": {"bounds":{"height":0.01,"width":0,"x":1415,"y":0},"rect":{"height":0,"width":0,"x":0,"y":-12},"self":"left"}, "out": {"height":0,"width":0,"x":0,"y":-12}},
+  {"name": "edge 2", "in": {"bounds":{"height":10001,"width":1156,"x":0.09,"y":880},"rect":{"height":0,"width":0,"x":0,"y":264},"self":"right"}, "out": {"height":0,"width":0,"x":1156.1799999999998,"y":264}},
+  {"name": "edge 3", "in": {"bounds":{"height":159.833,"width":272,"x":2.335,"y":2},"rect":{"height":1415,"width":1280,"x":-1,"y":1415},"self":"left"}, "out": {"height":1415,"width":1280,"x":-1,"y":1415}},
+  {"name": "edge 4", "in": {"bounds":{"height":9.383,"width":0.01,"x":23.777,"y":-30},"rect":{"height":23.777,"width":25,"x":1415,"y":11},"self":"left"}, "out": {"height":23.777,"width":25,"x":1415,"y":11}},
+  {"name": "edge 5", "in": {"bounds":{"height":285,"width":7.99,"x":2.5,"y":2.5},"rect":{"height":244.11,"width":89.181,"x":4,"y":0.554},"self":"right"}, "out": {"height":244.11,"width":89.181,"x":-80.191,"y":0.554}},
+  {"name": "edge 6", "in": {"bounds":{"height":11.99,"width":1.49,"x":6.722,"y":128.01},"rect":{"height":0.5,"width":6.985,"x":-1.5,"y":1.5},"self":"right"}, "out": {"height":0.5,"width":6.985,"x":9.449000000000002,"y":1.5}},
+  {"name": "from the tests 4", "in": {"bounds":{"height":880,"width":1400,"x":20,"y":10},"rect":{"height":880,"width":264,"x":20,"y":10},"self":"right"}, "out": {"height":880,"width":264,"x":1156,"y":10}}
+]},
+{"id": "SidebarSide.place(_:in:) (CGPoint, CGRect) -> CGPoint", "takes": [["self", "SidebarSide"], ["point", "CGPoint"], ["bounds", "CGRect"]], "gives": "CGPoint", "cases": [
+  {"name": "from the tests 1", "in": {"bounds":{"height":600,"width":1000,"x":0,"y":0},"point":{"x":150,"y":50},"self":"left"}, "out": {"x":150,"y":50}},
+  {"name": "from the tests 2", "in": {"bounds":{"height":880,"width":1400,"x":20,"y":10},"point":{"x":1500,"y":9.9},"self":"right"}, "out": {"x":-60,"y":9.9}},
+  {"name": "edge 1", "in": {"bounds":{"height":0,"width":800,"x":3,"y":500.01},"point":{"x":0,"y":0},"self":"left"}, "out": {"x":0,"y":0}},
+  {"name": "edge 2", "in": {"bounds":{"height":1687,"width":1.5,"x":1.5,"y":272},"point":{"x":300,"y":299},"self":"right"}, "out": {"x":-295.5,"y":299}},
+  {"name": "edge 3", "in": {"bounds":{"height":60,"width":131.636,"x":-0.01,"y":1000},"point":{"x":-272,"y":0},"self":"right"}, "out": {"x":403.616,"y":0}},
+  {"name": "edge 4", "in": {"bounds":{"height":8471.16,"width":1127,"x":0.89,"y":8.168},"point":{"x":215.176,"y":8},"self":"right"}, "out": {"x":913.6040000000003,"y":8}},
+  {"name": "edge 5", "in": {"bounds":{"height":1280.01,"width":4.168,"x":5.478,"y":5.478},"point":{"x":5.478,"y":301},"self":"right"}, "out": {"x":9.646,"y":301}},
+  {"name": "from the tests 3", "in": {"bounds":{"height":600,"width":1000,"x":0,"y":0},"point":{"x":20,"y":300},"self":"right"}, "out": {"x":980,"y":300}},
+  {"name": "from the tests 4", "in": {"bounds":{"height":880,"width":1400,"x":20,"y":10},"point":{"x":22,"y":9.9},"self":"left"}, "out": {"x":22,"y":9.9}}
+]},
+{"id": "SidebarSide.place(dx:)", "takes": [["self", "SidebarSide"], ["dx", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"dx":12,"self":"left"}, "out": 12},
+  {"name": "from the tests 2", "in": {"dx":-40,"self":"right"}, "out": 40},
+  {"name": "edge 1", "in": {"dx":0,"self":"left"}, "out": 0},
+  {"name": "edge 2", "in": {"dx":53.456,"self":"left"}, "out": 53.456},
+  {"name": "edge 3", "in": {"dx":98,"self":"left"}, "out": 98},
+  {"name": "edge 4", "in": {"dx":21,"self":"left"}, "out": 21}
+]},
+{"id": "SidebarSide.toggleSymbol", "takes": [["self", "SidebarSide"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"left"}, "out": "sidebar.left"},
+  {"name": "edge 2", "in": {"self":"right"}, "out": "sidebar.right"}
+]}
+]}

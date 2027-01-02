@@ -1,0 +1,25 @@
+# Stop, Hard Refresh and Clear Cache by their commands: Stop ends a load the server is slow with, Hard Refresh asks the
+# server again for what the cache holds, and Clear Cache reloads the page.
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+cra://open?url=${ORIGIN}/fresh?n=kinds
+until-log cra://debug?selectedTab=first selected tab first: \S+/fresh\?n=kinds
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"'title:'+document.title"}
+expect-log Cra cdp Runtime.evaluate .*"value":"title:fresh 1"
+cra://action/hardReload
+wait 2
+cra://debug?cdp=Runtime.evaluate&params={"expression":"'hard:'+document.title"}
+expect-log Cra cdp Runtime.evaluate .*"value":"hard:fresh 2"
+cra://action/clearCache
+wait 3
+cra://debug?cdp=Runtime.evaluate&params={"expression":"'cleared:'+document.title"}
+expect-log Cra cdp Runtime.evaluate .*"value":"cleared:fresh 3"
+cra://navigate?url=${PAGE}?delay=30
+wait 1.5
+cra://action/stop
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"'stopped:'+document.title+','+document.readyState"}
+expect-log Cra cdp Runtime.evaluate .*"value":"stopped:fresh 3,complete"
+reject-log fault:

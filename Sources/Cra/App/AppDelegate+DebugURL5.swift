@@ -582,14 +582,14 @@ extension AppDelegate {
         // settingsRows=<label>&find=<title>|<title>…: "settings rows <label>: <title>=shown|hidden, …", whether the open
         // Settings pane holds a row by that title (SettingsShownRows; SettingsGate hides rows, 10 Dec 2026).
         if let label = dict["settingsRows"] {
-            let titles = (dict["find"] ?? "").split(separator: "|").map(String.init)
+            let titles = (dict["find"]?.removingPercentEncoding ?? "").split(separator: "|").map(String.init)
             CraLog.note("settings rows \(label): " + titles.map { "\($0)=\(SettingsShownRows.contains($0) ? "shown" : "hidden")" }.joined(separator: ", "))
             return true
         }
         // settingsPictures=<label>&find=<title>|<title>…: "settings pictures <label>: <title>=picture|none|hidden", whether
         // each shown row of the open Settings page carries a picture (Victor, 11 Dec 2026).
         if let label = dict["settingsPictures"] {
-            let titles = (dict["find"] ?? "").split(separator: "|").map(String.init)
+            let titles = (dict["find"]?.removingPercentEncoding ?? "").split(separator: "|").map(String.init)
             CraLog.note("settings pictures \(label): " + titles.map {
                 "\($0)=\(!SettingsShownRows.contains($0) ? "hidden" : SettingsShownRows.hasPicture($0) ? "picture" : "none")"
             }.joined(separator: ", "))
@@ -736,6 +736,8 @@ extension AppDelegate {
                                                        "pip": .pictureInPicture, "dismiss": .dismiss, "mic": .call(.microphone),
                                                        "camera": .call(.camera)]
             if let action = actions[op], let id = np.entries.last?.id { main.browsers.performNowPlaying(id, action) }
+            // show: a click on the newest card, which goes to its page (a Peek's with its tab, #3323).
+            if op == "show", let id = np.entries.last?.id { np.perform(id, .show) }
             // open and fold: the stack as a hover opens and folds it. volume: the front card's volume button (#2878).
             if op == "open" || op == "fold" || op == "volume" {
                 let sidebar = main.shell.sidebarHost as? SidebarView
@@ -744,7 +746,11 @@ extension AppDelegate {
                 // A second command can't: the command file is read every 0.15 s, so both can run before a frame (#1818).
                 if let s = dict["sample"].flatMap(Double.init) {
                     let start = CACurrentMediaTime()
-                    DispatchQueue.main.asyncAfter(deadline: .now() + s) { [weak self] in
+                    // Strict: macOS puts an ordinary timer off while the app is in the background, as a test copy is, and on
+                    // GitHub's Macs the fold's reading came 145 ms late, after the fold.
+                    let timer = DispatchSource.makeTimerSource(flags: .strict, queue: .main)
+                    timer.schedule(deadline: .now() + s, leeway: .nanoseconds(0))
+                    let read: @MainActor () -> Void = { [weak self] in
                         let ms = Int(((CACurrentMediaTime() - start) * 1000).rounded())
                         let sidebar = self?.main.shell.sidebarHost as? SidebarView
                         // The text as the window server shows it, pictured first: "… title ink=… alpha=… lit=… at=<ms>ms"
@@ -762,10 +768,16 @@ extension AppDelegate {
                             }
                         }
                     }
+                    timer.setEventHandler {
+                        timer.cancel()
+                        MainActor.assumeIsolated(read)
+                    }
+                    timer.resume()
                 }
             }
-            // nowPlaying=volume: drive the visible controls through AppKit and read the player model after the action.
-            if op == "volume" {
+            // nowPlaying=volumeAccess: drive the visible controls as VoiceOver does and read the player model after the action.
+            // Its own name: "volume" above presses the button itself, so each reading opened or folded the drawer.
+            if op == "volumeAccess" {
                 let controls = (main.shell.sidebarHost.accessibilityChildren() ?? []).compactMap { $0 as? NSAccessibilityProtocol }
                 if let button = controls.first(where: { $0.accessibilityRole() == .button && $0.accessibilityLabel() == "Adjust Tab Volume" }),
                    dict["action"] == "press" {
@@ -834,7 +846,7 @@ extension AppDelegate {
                 }
             }
             for e in np.entries {
-                let host = CraLog.host(main.browsers.runtime(for: e.id)?.browser.currentURL ?? "")
+                let host = CraLog.host((main.browsers.runtime(for: e.id) ?? main.browsers.peekPages[e.id])?.browser.currentURL ?? "")
                 // call=none, or the call's buttons: "call=mic:on,camera:off", "-dimmed" where the page has no handler (#1054).
                 let call = e.call.map { c in PlayerCall.Button.allCases.map { b in
                     (b == .microphone ? "mic:" + (c.microphoneOn ? "on" : "off") : "camera:" + (c.cameraOn ? "on" : "off"))
@@ -1028,6 +1040,40 @@ extension AppDelegate {
                 TestGesture.button(.leftMouseUp, at: p, in: w)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
                     CraLog.note("press row \(label): released picks=\(ui.multiSelection.count) open=\(open())")
+                }
+            }
+            return true
+        }
+        // pressNewTabRow=<label>[&window=<n>]: hold a press on "+ New Tab" for 0.5 s, then let go, logging the command
+        // bar's state while held and on release ("press new tab row <label>: held bar=<0|1> mode=<…>" / "released …"),
+        // no screen needed (#3240). Arc keeps the bar open in editURL mode while holding and switches to newTab on release.
+        if let label = dict["pressNewTabRow"] {
+            let target = debugWindow(dict)
+            guard let row = ViewSnapshot.find("NewTabRowView", in: target.shell.sidebarHost.window) as? NewTabRowView,
+                  let w = row.window, w.isVisible else {
+                CraLog.note("press new tab row \(label): none")
+                return true
+            }
+            let p = row.convert(NSPoint(x: row.bounds.midX, y: row.bounds.midY), to: nil)
+            if dict["openFirstURL"] == "1", let first = self.mainWindows.first { first.openCommandBar(.editURL) }
+            let state = { "bar=\(target.commandBar.isOpen ? 1 : 0) mode=\(target.commandBar.mode == .newTab ? "newTab" : "editURL") panelKey=\(target.commandPanel.isKeyWindow ? 1 : 0)" }
+            let outside = dict["releaseOutside"] == "1"
+                ? NSPoint(x: w.frame.width * 0.7, y: w.frame.height * 0.5)
+                : p
+            let down = NSEvent.mouseEvent(with: .leftMouseDown, location: p, modifierFlags: [],
+                                          timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: w.windowNumber,
+                                          context: nil, eventNumber: 0, clickCount: 1, pressure: 1)
+            if dict["lostKeysFirst"] == "1", let first = self.mainWindows.first, let down { first.commandBarLostTheKeys(down) }
+            TestGesture.button(.leftMouseDown, at: p, in: w)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                CraLog.note("press new tab row \(label): held \(state())")
+                if outside != p { TestGesture.button(.leftMouseDragged, at: outside, in: w) }
+                TestGesture.button(.leftMouseUp, at: outside, in: w)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                    let first = self.mainWindows.first.map { w in
+                        "bar=\(w.commandBar.isOpen ? 1 : 0) mode=\(w.commandBar.mode == .newTab ? "newTab" : "editURL")"
+                    } ?? "-"
+                    CraLog.note("press new tab row \(label): released \(state()) first=\(first)")
                 }
             }
             return true
@@ -1673,6 +1719,13 @@ extension AppDelegate {
         if let count = dict["attachThrows"].flatMap(Int.init) {
             DockedWindowAccessibility.debugAttachThrows(count, windowClass: dict["window"]); return true
         }
+        // writingToolsThrows=<label>: a menu's Writing Tools row pressed, whose action raises as macOS's does when the text it
+        // was opened for is gone (crash-writing-tools-no-view).
+        if let label = dict["writingToolsThrows"] {
+            NSApp.sendAction(CraBrowserApplication.writingTools, to: WritingToolsThrower.shared, from: nil)
+            CraLog.note("writing tools \(label): still running")
+            return true
+        }
         // tooltipAttachThrows=<n>: the next n tips throw while AppKit orders them in (crash-tooltip-attach-exception).
         if let count = dict["tooltipAttachThrows"].flatMap(Int.init) { ArcTooltipController.shared.debugAttachThrows(count); return true }
         // settingsShortcut=<id>: Settings ▸ Shortcuts with that action chosen (#2348).
@@ -1910,5 +1963,15 @@ private final class DebugHeldDownload: CraDownloadInfo {
         suggestedName = name
         (receivedBytes, totalBytes, percent) = (4_200_000, 4_200_000, 100)
         state = .held
+    }
+}
+
+/// Stands in for macOS's Writing Tools with nothing to open from (`cra://debug?writingToolsThrows=`).
+@MainActor private final class WritingToolsThrower: NSObject {
+    static let shared = WritingToolsThrower()
+
+    @objc func showWritingTools(_ sender: Any?) {
+        NSException(name: .invalidArgumentException,
+                    reason: "-[NSPopover showRelativeToRect:ofView:preferredEdge:]: nil view provided. You must supply a view.").raise()
     }
 }

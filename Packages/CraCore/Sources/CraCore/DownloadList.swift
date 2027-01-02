@@ -29,7 +29,7 @@ public enum DownloadList {
         public var name: String { (path as NSString).lastPathComponent }
     }
 
-    /// A download Chromium is still reporting on, or one that ended without a file.
+    /// A download still in progress, or one that ended without a file.
     public struct Live: Identifiable, Equatable, Sendable {
         public let id: UInt32
         public var name: String
@@ -44,6 +44,8 @@ public enum DownloadList {
         public var sampleAt = Date.distantPast
         public var failed = false
         public var cancelled = false
+        /// WebKit writes to a temporary file and can cancel a transfer, but cannot pause it (#3137).
+        public var isWebKit = false
         /// Paused from its menu (#272): still in progress for Chromium, so quitting would cancel it.
         public var paused = false
         /// Chromium has all its bytes and waits for Keep or Discard (#3051).
@@ -191,6 +193,14 @@ public enum DownloadList {
     /// Delete browsing data). One saved before Cra kept profiles goes with any of them.
     public static func kept(_ entries: [Entry], clearing range: BrowsingDataClear.Range, profile: String) -> [Entry] {
         entries.filter { !range.contains($0.date) || ($0.profile ?? profile) != profile }
+    }
+
+    /// What Clear Downloads leaves of both lists (#652, the menu of the Library's Downloads button): finished, failed and
+    /// cancelled ones go, one still running, paused or waiting for Keep or Discard stays. A normal window clears its own
+    /// downloads and an incognito one its own, as each lists only those (#899).
+    public static func cleared(entries: [Entry], live: [Live], incognito: Bool) -> (entries: [Entry], live: [Live]) {
+        (entries.filter { $0.incognito != incognito },
+         live.filter { $0.incognito != incognito || (!$0.failed && !$0.cancelled) })
     }
 
     /// What downloads.json keeps: never an incognito download (#899).

@@ -27,6 +27,13 @@ struct SidebarListDrop: Equatable {
     var isLink: Bool { draggedID == Self.link }
     /// nil while the drop would leave the item where it is.
     var target: Target?
+    /// The item whose section the drop is in: the target's, or the dragged row's own while nothing would move.
+    var place: UUID {
+        switch target {
+        case .insert(let id, _)?, .split(let id, _)?, .into(let id)?: id
+        case nil: draggedID
+        }
+    }
     /// Insertion line in the list's coordinate space.
     var line: Line?
     /// The rows on either side of the line, nudged apart.

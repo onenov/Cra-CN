@@ -1,0 +1,25 @@
+{"format": 1, "source": "SpellCheck.swift", "functions": [
+{"id": "SpellCheck.containerChange(containerJSON:profileIsOn:)", "takes": [["containerJSON", "String?"], ["profileIsOn", "Bool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"containerJSON":"false","profileIsOn":true}, "out": "true"},
+  {"name": "edge 2", "in": {"containerJSON":"browser.enable_spellchecking","profileIsOn":true}, "out": null},
+  {"name": "edge 3", "in": {"containerJSON":null,"profileIsOn":false}, "out": "false"}
+]},
+{"id": "SpellCheck.isOn(prefJSON:)", "takes": [["prefJSON", "String?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"prefJSON":null}, "out": true},
+  {"name": "from the tests 2", "in": {"prefJSON":"true"}, "out": true},
+  {"name": "from the tests 3", "in": {"prefJSON":"false"}, "out": false}
+]},
+{"id": "SpellCheck.isOn(preferencesFile:)", "takes": [["data", "Data"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"data":"ew=="}, "out": true},
+  {"name": "from the tests 2", "in": {"data":"eyJicm93c2VyIjp7ImVuYWJsZV9zcGVsbGNoZWNraW5nIjpmYWxzZSwiaGFzX3NlZW5fd2VsY29tZV9wYWdlIjp0cnVlfX0="}, "out": false},
+  {"name": "from the tests 3", "in": {"data":"eyJicm93c2VyIjp7Imhhc19zZWVuX3dlbGNvbWVfcGFnZSI6dHJ1ZX19"}, "out": true},
+  {"name": "word true", "in": {"data":"true"}, "out": true}
+]},
+{"id": "SpellCheck.json(on:)", "takes": [["on", "Bool"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"on":true}, "out": "true"},
+  {"name": "from the tests 2", "in": {"on":false}, "out": "false"}
+]},
+{"id": "SpellCheck.pref", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "browser.enable_spellchecking"}
+]}
+]}

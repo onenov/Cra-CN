@@ -1,0 +1,39 @@
+{"format": 1, "source": "GlobalShortcut.swift", "functions": [
+{"id": "GlobalShortcut.carbonCommand", "takes": [], "gives": "UInt32", "cases": [
+  {"name": "value", "out": 256}
+]},
+{"id": "GlobalShortcut.carbonControl", "takes": [], "gives": "UInt32", "cases": [
+  {"name": "value", "out": 4096}
+]},
+{"id": "GlobalShortcut.carbonModifiers(_:)", "takes": [["modifiers", "KeyChord.Modifiers"]], "gives": "UInt32", "cases": [
+  {"name": "from the tests 1", "in": {"modifiers":{"rawValue":0}}, "out": 0},
+  {"name": "from the tests 2", "in": {"modifiers":{"rawValue":393216}}, "out": 4608},
+  {"name": "from the tests 3", "in": {"modifiers":{"rawValue":1572864}}, "out": 2304}
+]},
+{"id": "GlobalShortcut.carbonOption", "takes": [], "gives": "UInt32", "cases": [
+  {"name": "value", "out": 2048}
+]},
+{"id": "GlobalShortcut.carbonShift", "takes": [], "gives": "UInt32", "cases": [
+  {"name": "value", "out": 512}
+]},
+{"id": "GlobalShortcut.keyCode(for:onCurrentLayout:onASCIICapableLayout:)", "takes": [["key", "String"], ["onCurrentLayout", "UInt32?"], ["onASCIICapableLayout", "UInt32?"]], "gives": "UInt32?", "cases": [
+  {"name": "from the tests 1", "in": {"key":"n","onASCIICapableLayout":45,"onCurrentLayout":37}, "out": 37},
+  {"name": "from the tests 2", "in": {"key":"n","onASCIICapableLayout":37,"onCurrentLayout":null}, "out": 37},
+  {"name": "from the tests 3", "in": {"key":"n","onASCIICapableLayout":null,"onCurrentLayout":null}, "out": 45},
+  {"name": "from the tests 4", "in": {"key":"ß","onASCIICapableLayout":null,"onCurrentLayout":null}, "out": null},
+  {"name": "edge 1", "in": {"key":"ß","onASCIICapableLayout":720,"onCurrentLayout":null}, "out": 720},
+  {"name": "edge 2", "in": {"key":"ß/ß","onASCIICapableLayout":45,"onCurrentLayout":22}, "out": 22}
+]},
+{"id": "GlobalShortcut.registrable(_:enabled:)", "takes": [["chords", "[KeyChord]"], ["enabled", "Bool"]], "gives": "KeyChord?", "cases": [
+  {"name": "from the tests 1", "in": {"chords":[{"key":" ","modifiers":262144}],"enabled":true}, "out": {"key":" ","modifiers":262144}},
+  {"name": "from the tests 2", "in": {"chords":[{"key":"n","modifiers":131072},{"key":"\t","modifiers":0}],"enabled":true}, "out": null},
+  {"name": "from the tests 3", "in": {"chords":[{"key":"n","modifiers":1572864}],"enabled":false}, "out": null},
+  {"name": "edge 1", "in": {"chords":[{"key":"https://www.example.com/path/page.html?q=1&b=two#part","modifiers":1048576},{"key":"w","modifiers":0},{"key":"https://github.com/crabrowser/cra/issues/195","modifiers":6}],"enabled":true}, "out": {"key":"https://www.example.com/path/page.html?q=1&b=two#part","modifiers":1048576}},
+  {"name": "edge 2", "in": {"chords":[{"key":"2","modifiers":2304},{"key":"\u001b","modifiers":2304},{"key":"1","modifiers":1048576},{"key":"4","modifiers":393216},{"key":"\b","modifiers":1048576},{"key":"g","modifiers":0},{"key":"n/https://github.com/crabrowser/cra/issues/195","modifiers":1179648},{"key":"\b","modifiers":1179648}],"enabled":true}, "out": {"key":"1","modifiers":1048576}},
+  {"name": "edge 3", "in": {"chords":[{"key":"https://gi","modifiers":4},{"key":"q","modifiers":1048576},{"key":"n Hello World","modifiers":1048576},{"key":"a\nb\tc","modifiers":4609},{"key":"w","modifiers":1048576},{"key":"https://gi","modifiers":4608}],"enabled":true}, "out": {"key":"q","modifiers":1048576}},
+  {"name": "edge 4", "in": {"chords":[{"key":"2","modifiers":2304},{"key":"\u001b","modifiers":2304},{"key":"1","modifiers":1048576},{"key":"\b","modifiers":1048576},{"key":"g","modifiers":0},{"key":"n/https://github.com/crabrowser/cra/issues/195","modifiers":1179648}],"enabled":true}, "out": {"key":"1","modifiers":1048576}},
+  {"name": "edge 5", "in": {"chords":[{"key":"\u001b","modifiers":131072},{"key":"https://user:pw@example.com:8443/a%20b","modifiers":1048576},{"key":"","modifiers":0},{"key":"e","modifiers":1179648},{"key":"https://github.com/crabrowser/cra/issues/195","modifiers":524288},{"key":"q","modifiers":1048576}],"enabled":false}, "out": null},
+  {"name": "edge 6", "in": {"chords":[{"key":"w","modifiers":524288},{"key":"\u001b","modifiers":131072},{"key":"ab","modifiers":262144},{"key":"s","modifiers":1048576},{"key":"file:///Users/me/a.pdf","modifiers":9},{"key":"https://github.com/crabrowser/cra/issues/195.<b class=\"x\">&amp;</b>","modifiers":21}],"enabled":true}, "out": {"key":"w","modifiers":524288}},
+  {"name": "from the tests 4", "in": {"chords":[],"enabled":true}, "out": null}
+]}
+]}

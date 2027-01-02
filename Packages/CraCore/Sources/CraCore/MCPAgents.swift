@@ -234,6 +234,8 @@ public struct MCPSettings: Codable, Equatable, Sendable {
         if !allowsScripts {
             off.insert("page_evaluate")
             off.insert("page_mock")
+            off.insert("page_init_script")
+            off.insert("page_recording")
             off.insert("browser_headers")
         }
         if !allowsHistory { off.insert("history_search") }
@@ -244,7 +246,7 @@ public struct MCPSettings: Codable, Equatable, Sendable {
     /// The `mcp.json` setting key that enables a gated tool, or nil for non-gated tools.
     public static func setting(forDisabledTool tool: String) -> String? {
         switch tool {
-        case "page_evaluate", "page_mock", "browser_headers": return "allowsScripts"
+        case "page_evaluate", "page_mock", "page_init_script", "page_recording", "browser_headers": return "allowsScripts"
         case "history_search": return "allowsHistory"
         case "browser_repl": return "allowsRepl"
         default: return nil

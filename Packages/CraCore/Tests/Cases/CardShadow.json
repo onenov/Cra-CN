@@ -1,0 +1,11 @@
+{"format": 1, "source": "CardShadow.swift", "functions": [
+{"id": "CardShadow.drop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "CardShadow.opacity", "takes": [], "gives": "Float", "cases": [
+  {"name": "value", "out": 0.25}
+]},
+{"id": "CardShadow.radius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]}
+]}

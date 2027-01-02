@@ -1,0 +1,19 @@
+# The find bar slides down as the floating toolbar comes out over it, and up again with it
+# (refitFindPanel; toolbar-auto-hide-find-bar has where it ends without the slide).
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": true, "autoHideToolbar": true, "revealToolbarAtOnce": true}
+cra://debug?windowSize=1200x800
+cra://open?url=${PAGE}?n=findslide
+wait 3
+cra://action/find
+wait 1
+cra://debug?toolbar=at:700,4
+expect-log toolbar at:700,4: strip out=1
+wait 1
+cra://debug?findBar=under
+expect-log findBar under: visible=1 top=42 trailing=10 size=300x32
+cra://debug?toolbar=slideIn
+wait 1
+cra://debug?findBar=back
+expect-log findBar back: visible=1 top=10 trailing=10 size=300x32
+reject-log fault:

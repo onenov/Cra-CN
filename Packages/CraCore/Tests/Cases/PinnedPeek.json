@@ -1,0 +1,40 @@
+{"format": 1, "source": "PinnedPeek.swift", "functions": [
+{"id": "PinnedPeek.closing(_:rowOfClosed:peek:)", "takes": [["closed", "String"], ["rowOfClosed", "String?"], ["peek", "String?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"closed":"http://localhost:3000","peek":null,"rowOfClosed":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": null},
+  {"name": "edge 2", "in": {"closed":"about:blank","peek":"*.example.comroot","rowOfClosed":"*.example.com"}, "out": "*.example.comroot"},
+  {"name": "edge 3", "in": {"closed":"ROOT","peek":null,"rowOfClosed":null}, "out": null},
+  {"name": "edge 4", "in": {"closed":"root/root","peek":"root/root","rowOfClosed":null}, "out": null},
+  {"name": "edge 5", "in": {"closed":"A single visible row needs no sibling lookup","peek":" Hello World ","rowOfClosed":null}, "out": " Hello World "},
+  {"name": "edge 6", "in": {"closed":"0","peek":"root","rowOfClosed":"oot"}, "out": "root"}
+]},
+{"id": "PinnedPeek.collapsing(openPinnedRow:)", "takes": [["openPinnedRow", "String?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"openPinnedRow":null}, "out": null},
+  {"name": "edge 2", "in": {"openPinnedRow":"HTTPS://EXAMPLE.COM/"}, "out": "HTTPS://EXAMPLE.COM/"},
+  {"name": "edge 3", "in": {"openPinnedRow":"#FFF"}, "out": "#FFF"},
+  {"name": "edge 4", "in": {"openPinnedRow":"Hello World.http://localhost:3000"}, "out": "Hello World.http://localhost:3000"},
+  {"name": "edge 5", "in": {"openPinnedRow":"#ff8800"}, "out": "#ff8800"},
+  {"name": "edge 6", "in": {"openPinnedRow":"true"}, "out": "true"}
+]},
+{"id": "PinnedPeek.listed(open:peek:root:children:)", "takes": [["open", "[String]?"], ["peek", "[String]?"], ["root", "String"], ["children", "(String) -> [String]"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"children":{"else":[" "],"table":[[["A single visible row needs no sibling lookup"],["https://www.example.com/path/page.html?q=1&b=two#part","nullA single visible row needs no sibling lookup","<b class=\"x\">&amp;</b>","A single visible row needs no sibling lookup"]],[["1"],["work","root"," left ","Hello World"]]]},"open":[" *.example.com ","<b class=\"x\">&amp;</b>","[1,2]"],"peek":["root","A single visible row needs no sibling lookup","A single visible row needs no sibling lookup"],"root":"wo"}, "out": ["[1,2]","A single visible row needs no sibling lookup"]},
+  {"name": "edge 2", "in": {"children":{"else":["*.EXAMPLE.COM","github.com/a/b","#FFF"],"table":[[["oot"],["0","root"]]]},"open":["oot"],"peek":null,"root":"workleft"}, "out": ["oot"]},
+  {"name": "edge 3", "in": {"children":{"else":["work"],"table":[[[" A single visible row needs no sibling lookup "],[]],[["A single visible row needs no sibling lookup"],["work","ork","👩‍👩‍👧🇩🇰A single visible row needs no sibling lookup","work","right","👩‍👩‍👧🇩🇰A single visible row needs no sibling lookup"]],[["👩‍👩‍👧🇩🇰A single visible row needs no sibling lookup"],["work"]],[["root"],["Root","A single visible row needs no sibling lookup"]],[["javascript:alert(1)"],["key=value","work"]]]},"open":null,"peek":null,"root":"A single visible row needs no sibling lookup"}, "out": []},
+  {"name": "edge 4", "in": {"children":{"else":["true"],"table":[]},"open":["true"],"peek":null,"root":"http://localhost:3000"}, "out": ["true"]},
+  {"name": "edge 5", "in": {"children":{"else":["left","work","HTTPS://EXAMPLE.COM/","workwork"],"table":[[["right"],[]],[["Null"],["a/b/c.txt","ROOT","roo"]],[["ROOT"],["a/b/c.txt","https://example.com/","https://example.com/"]],[["a/b/c.txt"],["https://example.com/"]],[["https://example.com/"],["Hello World","https://example.com/","what is this?"]],[["Hello World"],["a/b/c.txt","https://example.com/"]],[["../../etc"],[]]]},"open":["https://example.com/","Null","https://example.com/"],"peek":["https://example.com/","%2F%zz","work"],"root":"cmd+shift+t"}, "out": ["https://example.com/","work"]},
+  {"name": "edge 6", "in": {"children":{"else":["root","work"],"table":[[["left"],[" ","ROOT"]],[["ROOT"],["||ads.example.com^","http://localhost:3000","Hello World"]]]},"open":[],"peek":[],"root":"left"}, "out": []},
+  {"name": "edge 7", "in": {"children":{"else":["work"],"table":[]},"open":[" *.example.com ","<b class=\"x\">&amp;</b>","[1,2]"],"peek":["root","A single visible row needs no sibling lookup","A single visible row needs no sibling lookup"],"root":"wo"}, "out": ["[1,2]","A single visible row needs no sibling lookup"]},
+  {"name": "edge 8", "in": {"children":{"else":["A single visible row needs no sibling lookup","CHROME://SETTINGS"],"table":[[["A"],["work","work","0","http://localhost:3000"]]]},"open":["Hello World","A","work","a/b/c.txt"],"peek":["A single visible row needs no sibling lookup"],"root":""}, "out": ["A single visible row needs no sibling lookup","a/b/c.txt"]},
+  {"name": "edge 9", "in": {"children":{"else":["what is this?"],"table":[[["root.right"],["root.right","root","Hello Worldwork"]],[["root"],["1","root","[1,2]work"]]]},"open":null,"peek":["root.right","rootwork","æøå É 日本語"],"root":"work"}, "out": ["æøå É 日本語"]},
+  {"name": "edge 10", "in": {"children":{"else":["A single visible row needs no sibling lookup","  paced  out "],"table":[[[" http://localhost:3000 "],["right","work","root"]],[["right"],[]]]},"open":["work","*.example.com"],"peek":["root"," work ","awork"],"root":" http://localhost:3000 "}, "out": ["*.example.com","awork"]},
+  {"name": "edge 11", "in": {"children":{"else":["root"],"table":[]},"open":[],"peek":null,"root":"||ads.example.com^root"}, "out": []},
+  {"name": "edge 12", "in": {"children":{"else":["A","key=valuework"],"table":[[["oot"],["right","%2F%zz","||ads.example.com^"," work ","a\nb\tc","*.example.com"]],[["a\nb\tc"],["key=valuework","A"]]]},"open":null,"peek":null,"root":"oot"}, "out": []}
+]},
+{"id": "PinnedPeek.showing(pinnedRow:peek:)", "takes": [["pinnedRow", "String?"], ["peek", "String?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"peek":"http://localhost:3000","pinnedRow":null}, "out": "http://localhost:3000"},
+  {"name": "edge 2", "in": {"peek":"a,b;c","pinnedRow":"a,b;c"}, "out": "a,b;c"},
+  {"name": "edge 3", "in": {"peek":null,"pinnedRow":null}, "out": null},
+  {"name": "edge 4", "in": {"peek":"reddit","pinnedRow":null}, "out": "reddit"},
+  {"name": "edge 5", "in": {"peek":null,"pinnedRow":"æøåÉ 日本語"}, "out": "æøåÉ 日本語"},
+  {"name": "edge 6", "in": {"peek":"","pinnedRow":null}, "out": ""}
+]}
+]}

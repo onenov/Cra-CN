@@ -179,6 +179,18 @@ extension SettingsArt {
         }
     }
 
+    /// A deeper press on a link opens it in a Peek over the page.
+    static var peekOnForceClick: some View {
+        let t = ArtTint.lavender
+        return ArtCanvas(tint: t) {
+            ArtWindow(tint: t) { ArtLinkPage(tint: t, width: 36) }
+                .overlay(Color.black.opacity(0.22).clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous)))
+                .at(9, 5)
+            ArtPeek(tint: t).at(35, 13)
+            ArtSymbol(name: "hand.tap.fill", size: 13, color: t.ink).at(12, 36)
+        }
+    }
+
     /// A pinned tab's or a favorite's link to another site opens in a Peek.
     static var peekLinksToOtherSites: some View {
         let t = ArtTint.lavender

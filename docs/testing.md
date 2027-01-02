@@ -48,6 +48,9 @@ Commands for each piece are in [development.md](development.md#tests).
    #111's crash came back with the engine switch; the crash fixes after it had tests, but nothing
    kept those tests as they were. `Tests/test_promises.py` tests the lock itself.
    What no test can pin yet is a manual check in [release-checklist.md](release-checklist.md).
+9. **A recorded case is not a test of a change.** `Packages/CraCore/Tests/Cases` holds what CraCore answers today, right
+   or wrong, so another core can be checked against it. A failing case says an answer changed. When that was the point,
+   `CRA_CASES_RECORD=1 scripts/test-core-cases.sh` records it and the diff shows it; the change still needs its own test.
 
 ## Layers
 
@@ -55,6 +58,7 @@ Commands for each piece are in [development.md](development.md#tests).
 |---|---|---|---|
 | L0 static | `scripts/lint.py`: the bug classes below as rules | `scripts/test.sh` | every PR |
 | L1 unit | `Packages/CraCore`: pure types, `swift test` | `scripts/test.sh` | every PR |
+| L1 recorded | what CraCore's public functions answer, as JSON any language can read ([its README](../Packages/CraCore/Tests/Cases/README.md)) | `scripts/test-core-cases.sh` | every PR |
 | L2 contract | production files compiled against fakes: browser manager, store and importers on a manual clock, policies | `scripts/test-*.sh` | every PR |
 | L3 component | Arc-specified views drawn from the running app and compared with `Tests/Snapshots` | `scripts/scenario.sh snapshots` | release, nightly |
 | L4 scenario | the real app driven through a journey, invariants only | `scripts/scenario.sh` | one per PR, all nightly |
@@ -133,7 +137,7 @@ one. Every launch checks the sidebar and logs a fault for each broken link.
 
     scripts/scenario.sh fifty-tabs      # one
     scripts/scenario.sh all             # every one, about 6 minutes
-    CRA_SCENARIO_SHARD=2/6 scripts/scenario.sh all   # every 6th from the 2nd (Nightly runs 6 per backdrop)
+    CRA_SCENARIO_SHARD=2/8 scripts/scenario.sh all   # every 8th from the 2nd (Nightly runs 8 per backdrop)
     CRA_LANES=3 scripts/scenario.sh all # the ones that don't take the screen 3 at a time, then the rest
     scripts/scenario.sh web-features    # what pages ask the browser for: a release's gate
 
@@ -173,7 +177,11 @@ on throwaway profiles; `scripts/scenario.sh <name>` runs one without the rest of
 which half each window draws (`cra://debug?themeShown=<label>`): an Auto space must switch its
 window content and sidebar both ways, and a Light one must not (#155).
 
-`fullscreen` takes over a Space and runs only with `CRA_SCENARIO_SCREEN=1` (CI does).
+A scenario that opens a panel macOS gives the keyboard to, such as a Little Window or a Save panel, says `requires keyboard
+<why>`: what you type in another app would land in the test copy. It runs with the screen ones, with
+`CRA_SCENARIO_KEYBOARD=1`, in `web-features`, and always on GitHub's Macs, where nobody types.
+
+`fullscreen` takes over a Space and runs only with `CRA_SCENARIO_SCREEN=1` (the Nightly does).
 So do `pip-window-covered` and `pip-window-minimised`: a background copy reports every window
 visible, so automatic Picture in Picture of a window out of sight only runs on screen. They cover
 the window with `cra://debug?coverWindow=` and play `sound-video.html`, the fixture that makes sound
@@ -185,6 +193,48 @@ and off it. `member-card-tilt` checks the same card in the background, through
 `CRA_FLAGS=backdrop=material` runs any scenario on the sidebar's `NSVisualEffectView` path
 instead of the private `CABackdropLayer` one (`FeatureFlags`); nightly runs both, so a macOS
 that breaks the private path fails a run instead of shipping.
+
+## From outside the app
+
+`cra://debug` reads what the app says of itself, so it only works for this app. These lines read what macOS shows and says
+of the window, from another process (`scripts/outside/outside.swift`), and would judge any app that has to look and move
+the same:
+
+    film <name> <seconds> <cra://…>   films the window while the command runs: how the picture gets from the first to the last
+    look <name>                       the window as it is on screen
+    axtree <name>                     what VoiceOver gets: every element's role, name, value, state and frame
+
+Each is held against `Tests/Outside/<name>`; `CRA_OUTSIDE_RECORD=new` records it. Frames never fall the same way twice, so
+a film's reference holds several: `CRA_OUTSIDE_RECORD=1` adds this run's when none there matches it, and a new film has to
+match one of them. A film with a hole (60 ms and more without a picture while the window moved) or under three quarters
+of the recorded one's pictures can't say how it moved. When that is all that went wrong, the scenario says so and runs again,
+three times at most; a whole film decides the first time. An app that hangs there fails all three.
+A run that failed while another macOS Space was in front as Cra started (an app in full screen: the launch shimmer logs
+`not on screen, none`) runs again the same way, half a minute later, if all that went wrong is an animation that didn't start
+or a readout that didn't come. A crash, a fault or a Cra that doesn't quit fails at once.
+A run that fails records nothing. They need Screen Recording and
+Accessibility for the terminal, and a display that is on.
+A scenario with a film first waits for a quieter Mac, five minutes at most (`CRA_FILM_WAIT`, in seconds). One that times
+something itself asks for the same with a line `requires quiet-mac <why>`.
+
+And these act on it as a person or VoiceOver does:
+
+    press <name>                      what the accessibility tree calls that, pressed or its action of that name run, also in
+                                      a copy behind other apps
+    real keys|type|press|scroll|drag|hover …   keys and pointer through the window server; only with `requires screen`, and
+                                      nothing is sent unless the copy is in front
+
+Every scenario also logs the animations it starts (`Sources/Cra/Perf/MotionLog.swift`: what moves, for how long, on which
+curve): Core Animation's, SwiftUI's (written with `withMotion` and `.motion`, `UI/Design/Motion.swift`; the lint rule
+`swiftui-animation-direct` keeps it so) and the display link's. With a `Tests/Motions/<scenario>.txt`, each line in it must
+be there again. When an animation changes on purpose, record with `CRA_MOTIONS_RECORD=new`, then twice with
+`CRA_MOTIONS_RECORD=1`: that keeps only what every run started. Two places in one file that start the same SwiftUI animation
+give two lines, the second ending in "(place 2)", so one of them changing shows. AppKit's own animations are left out: they
+differ between versions of macOS. That a reference exists doesn't say it holds the animation its row names;
+`scripts/faults.py run` with `motion:<Type.member>` does.
+
+`CRA_FAIL_FAST=1` ends a scenario at its first failure, and `CRA_SCENARIO_OUT=<folder>` keeps its output apart, so several
+can run beside each other.
 
 ## Component snapshots
 
@@ -210,7 +260,7 @@ icons (22 Nov 2026). A fixture change (`Tests/Fixtures/Arc`, imports) or a drawi
 
 A reference is Cra's own drawing, so it can only be as right as Cra was when it was recorded.
 Before recording one again (`CRA_SNAPSHOT_RECORD=1 scripts/scenario.sh component-snapshots`),
-compare that view with Arc 1:1 on screen, and put both in the PR.
+compare that view with the Arc measurements and pictures we have (Arc itself no longer runs), and put both in the PR.
 
 ## Nightly
 
@@ -218,13 +268,17 @@ compare that view with Arc 1:1 on screen, and put both in the PR.
 AddressSanitizer, ThreadSanitizer and UBSan (`CRA_TEST_SWIFTC_FLAGS`), 400 000 fuzzed inputs
 (`scripts/fuzz.sh`), and on Sunday nights mutation testing. Xcode's toolchain has no libFuzzer on
 macOS, so the fuzzer mutates the fixtures itself with a fixed seed; a crash leaves its input
-in `build/fuzz/crash-input`. One job builds the release app and the eight scenario jobs share
-it; each runs its off-screen scenarios three at a time (`CRA_LANES=3`).
+in `build/fuzz/crash-input`. One job builds the release app and the sixteen scenario jobs (eight
+per backdrop) share it; each runs its off-screen scenarios three at a time (`CRA_LANES=3`) and keeps its
+logs as `scenario-logs.tar.gz` (`scripts/pack-scenario-logs.sh`).
+
+A run for a push to main builds what changed since the last commit whose run passed (`scripts/ci-base.sh`), so it makes
+up the builds of a run that was cancelled or got no runner. The daily run builds everything.
 
 On a pull request, CI's debug build also runs the scenarios the change adds or edits, and for MCP
 code (`Sources/Cra/Services/MCP*`, CraCore's `MCP*`, `Sources/CraCLI/`) the real-app suites
-`Tests/mcp_integration.py`, `mcp_extended.py`, `mcp_agent.py`, `mcp_events.py` and `mcp_cli.py`
-(`scripts/ci-changes.sh` picks them). Neither blocks yet; their results are in the build job's
+`Tests/mcp_integration.py`, `mcp_extended.py`, `mcp_agent.py`, `mcp_events.py`,
+`mcp_local.py` and `mcp_cli.py` (`scripts/ci-changes.sh` picks them). Neither blocks yet; their results are in the build job's
 summary, so a reviewer reads them there before running them again on a Mac.
 It also runs the scenarios `Tests/scenario-paths.tsv` maps to code the change touches (content
 blocking runs the blocked-frame and filter-list scenarios), since a PR rarely edits the scenarios

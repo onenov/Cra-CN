@@ -1,0 +1,8 @@
+#3313  Packages/CraCore/Tests/CraCoreTests/AppReplacedAtLaunchTests.swift::anotherBuildAtItsPlaceOnDiskOpensThatOne  c61e9dc492db
+#3313  Packages/CraCore/Tests/CraCoreTests/ChromiumArgumentsTests.swift::chromiumsOwnRestartIsTold  ecf8d035d788
+#3313  Packages/CraCore/Tests/CraCoreTests/ChromiumArgumentsTests.swift::theEverydayProfileNeverOpensWithTheTestKey  1a2af1f93178
+#3313  Packages/CraCore/Tests/CraCoreTests/UpdateMarkerTests.swift::anUpdateIsStillComingUntilItsBuildRuns  b2704bfea442
+#3313  Tests/IdleTimersPrefsTests.swift::testAnUpdateStillToInstallIsKnownAtLaunch  35c5070c0bc6
+#3313  Tests/SafeStorageTests.swift::aLaunchWithAnUpdateComingReadsTheKeyFirst  c77cb28d0ef0
+#3313  Tests/Scenarios/app-swapped-at-launch.scenario  c5ea8c1fc1dc
+#3313  Tests/Scenarios/flags-relaunch-keeps-key.scenario  584fef0c0136

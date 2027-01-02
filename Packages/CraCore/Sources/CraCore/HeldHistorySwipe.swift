@@ -26,11 +26,62 @@ public struct HeldHistorySwipe {
         public func hasElapsed(at time: TimeInterval) -> Bool { deadline.map { time >= $0 } ?? false }
     }
 
+    /// The contacts on the trackpad during the swipe. Until the list opens they are Chromium's to judge, and it
+    /// follows any number of them: a thumb resting beside the two fingers keeps its arrow, so it keeps the hold (#3109).
+    public struct Contacts {
+        public enum Step: Equatable, Sendable { case follow, lift, interrupt }
+        public private(set) var count: Int?
+
+        public init() {}
+
+        /// `lifted`: one of them left, which ends the gesture. `landed`: one is new. The open list closes when the
+        /// contacts are no longer those it opened under.
+        public mutating func read(count: Int, lifted: Bool, landed: Bool, cancelled: Bool, listOpen: Bool) -> Step {
+            let more = listOpen && (landed || self.count.map { count > $0 } ?? false)
+            if cancelled || count < 1 || more { return .interrupt }
+            if lifted { return .lift }
+            if listOpen, let was = self.count, count != was { return .interrupt }
+            self.count = count
+            return .follow
+        }
+    }
+
+    /// What is left of a gesture once its list has closed: fingers that are still down, and the speed
+    /// they lift with. Chromium has let go of the swipe by then and would scroll the page with it
+    /// (#3110). The next gesture is the page's own again.
+    public struct Rest {
+        private var isListGesture = false
+
+        public init() {}
+
+        public mutating func listClosed() { isListGesture = true }
+
+        /// Whether to keep a scroll event from the page. `began`: it starts a new gesture. `moves`: it
+        /// carries a gesture's movement or its momentum, which a mouse wheel's clicks don't.
+        public mutating func takes(began: Bool, moves: Bool) -> Bool {
+            if began { isListGesture = false }
+            return isListGesture && moves
+        }
+    }
+
+    /// How far a Magic Mouse's finger has gone, in the trackpad's measure, for the scroll points it has sent since the
+    /// list opened (#3109). Its events carry no place on the mouse. A row of a short list is then 40 points.
+    /// `inverted`: natural scrolling, where the points follow the finger.
+    public static func mouseTravel(_ points: CGSize, inverted: Bool) -> CGPoint {
+        let share: CGFloat = (inverted ? 1 : -1) / 500
+        return CGPoint(x: points.width * share, y: -points.height * share)
+    }
+
+    /// Whether letting go of a Magic Mouse's swipe navigates, for AppKit's amount (-1 to 1): Chromium's 0.3.
+    public static func mouseIsFarEnough(_ amount: CGFloat) -> Bool { abs(amount) >= 0.3 }
+
     private let direction: BackForwardMenu.Direction
     private let rows: Int
     private let inverted: Bool
     private let rowTravel: CGFloat
-    public var travel = CGPoint.zero
+    public var travel = CGPoint.zero { didSet { reach = max(reach, abs(travel.y)) } }
+    /// The furthest the fingers have been along the list.
+    private var reach: CGFloat = 0
 
     public init(direction: BackForwardMenu.Direction, rows: Int, inverted: Bool, startY: CGFloat = 0.5) {
         self.direction = direction
@@ -50,9 +101,9 @@ public struct HeldHistorySwipe {
 
     private var offset: Int { min(max(0, Int(position.rounded())), max(0, rows - 1)) }
 
-    /// Slide past the starting end to clear the highlight without dismissing the menu.
+    /// The page a lift goes to. Past either end it stays the page there (#3110).
     public var selected: Int? {
-        guard rows > 0, !cancels(travel: travel), distance > -0.035 else { return nil }
+        guard rows > 0, !cancels(travel: travel) else { return nil }
         return direction == .back ? rows - 1 - offset : offset
     }
 
@@ -128,9 +179,10 @@ public struct HeldHistorySwipe {
     }
 
     /// A short horizontal pull towards the starting edge ends the gesture before lift.
-    /// Trackpad coordinates run from 0 to 1. Leave a little room for sideways drift.
+    /// Trackpad coordinates run from 0 to 1. Leave a little room for sideways drift, and more
+    /// after a long slide: fingers going up and down the list curve to the side (#3110).
     public func cancels(travel: CGPoint) -> Bool {
         let along = (direction == .back ? travel.x : -travel.x) * (inverted ? 1 : -1)
-        return along <= -0.04
+        return along <= -max(0.04, 0.25 * max(reach, abs(travel.y)))
     }
 }

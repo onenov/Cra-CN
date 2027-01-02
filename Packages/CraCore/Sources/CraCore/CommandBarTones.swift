@@ -24,6 +24,35 @@ public struct CommandBarTones: Equatable, Sendable {
         dark ? ArcThemeData.Color(RGB(26 / 255, 26 / 255, 26 / 255), 0.85) : ArcThemeData.Color(.white, 0.94)
     }
 
+    /// The lines round Arc's bar (GitHub #3240, read off Arc at 2x). Dark, over a dark, a purple and a light page: half a
+    /// point of near black at the very edge, whatever is behind it, and one point of light inside that, 17 to 23 % white.
+    /// They keep the bar's outline over a page as dark as the bar. Cra drew half a point of 9 % white and no dark line.
+    /// Light: half a point of 147 grey on all sides, over a page of 138 to 196, and nothing inside it. Cra's was 229.
+    public struct Rim: Equatable, Sendable {
+        public let outer: ArcThemeData.Color
+        public let outerWidth: Double
+        /// nil on the light bar, which has the one line.
+        public let inner: ArcThemeData.Color?
+        public let innerWidth: Double
+        /// What the inner line gains where a corner is at 45 degrees (ikoshura, #3293). Arc's keeps its weight there; drawn
+        /// one point wide all the way it looks thinner. 0.2 came within 4 levels of Arc's across the line, without it 15.
+        public let innerBulge: Double
+        /// How far the inner line runs on under the outer one. The layer's border eases into a corner on a slightly different
+        /// curve, and lines that only touch left a sliver of the bar between them there, 24 px from the corner at 2x
+        /// (ikoshura, #3293). With 0.1 the grey is within 2 levels of Arc's along that stretch; more wears the black line thin.
+        public let innerOverlap: Double
+        /// How far inside the bar's edge the middle of the inner line runs.
+        public var innerInset: Double { outerWidth + innerWidth / 2 }
+    }
+
+    /// The rim of the bar in the middle of the window, nil where it keeps its faint hairline: the panel at the sidebar's
+    /// address and a card's bar weren't measured, and Liquid Glass draws an edge of its own.
+    public static func rim(dark: Bool, centred: Bool, glass: Bool) -> Rim? {
+        guard centred, !glass else { return nil }
+        guard dark else { return Rim(outer: ArcThemeData.Color(.black, 0.42), outerWidth: 0.5, inner: nil, innerWidth: 0, innerBulge: 0, innerOverlap: 0) }
+        return Rim(outer: ArcThemeData.Color(.black, 0.98), outerWidth: 0.5, inner: ArcThemeData.Color(.white, 0.2), innerWidth: 1, innerBulge: 0.2, innerOverlap: 0.1)
+    }
+
     /// The panel's tint over Liquid Glass (Discussion #2011): the same colour, thin enough that the glass's refraction
     /// shows, still enough that the text and rows read over any page (white text on dark, black on light).
     public static func glassPanel(dark: Bool) -> ArcThemeData.Color {

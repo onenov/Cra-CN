@@ -1,0 +1,33 @@
+# promise: #3122
+# A mouse's back and forward buttons over a page on Safari's engine (Netflix, Spotify and other sites with protected
+# video) and over the reader go through that page's history, as over Chromium's pages. Chromium turns the buttons into
+# Back and Forward itself; WebKit doesn't, so nothing happened there. A link under the pointer stays closed.
+budget rss=1100 stalls50=40
+pace 0.5
+
+cra://debug?windowSize=1280x800
+cra://open?url=${WEBKIT}/page.html?n=wk1
+expect-log loaded localhost \(HTTP 200\)
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"location.href='${WEBKIT}/page.html?n=wk2'","userGesture":true}
+until-log cra://debug?back=start back start: selected=\S+n=wk2 back=1 today=1$
+cra://debug?cdp=Runtime.evaluate&params={"expression":"(a=>(a.href='${WEBKIT}/page.html?n=opened',a.textContent='link',a.style.cssText='position:fixed;inset:0;z-index:9;background:pink',document.body.append(a),'placed link'))(document.createElement('a'))"}
+expect-log Cra cdp Runtime.evaluate .*"value":"placed link"
+cra://debug?clickAt=760,400&sideButton=back
+until-log cra://debug?back=went back went: selected=\S+n=wk1 back=0 today=1$
+cra://debug?clickAt=760,400&sideButton=forward
+until-log cra://debug?back=again back again: selected=\S+n=wk2 back=1 today=1$
+
+# The reader over a page.
+cra://open?url=${ORIGIN}/page.html?n=before
+expect-log n=before HTTP
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"location.href='${ORIGIN}/reader-article.html'","userGesture":true}
+expect-log GET /reader-article.html HTTP
+wait 1
+cra://debug?key=r,15,1572864
+until-log cra://debug?reader=open reader open: offered=1 open=1 shown=1
+cra://debug?clickAt=760,400&sideButton=back
+until-log cra://debug?back=reader back reader: selected=\S+n=before back=0 today=2$
+cra://debug?reader=gone
+expect-log reader gone: offered=\d open=0

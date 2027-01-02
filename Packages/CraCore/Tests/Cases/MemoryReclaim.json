@@ -1,0 +1,15 @@
+{"format": 1, "source": "MemoryReclaim.swift", "functions": [
+{"id": "MemoryReclaim.quietInput", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "MemoryReclaim.retry", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "MemoryReclaim.runsNow(secondsSinceInput:)", "takes": [["secondsSinceInput", "Double"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"secondsSinceInput":1}, "out": true},
+  {"name": "from the tests 2", "in": {"secondsSinceInput":0.2}, "out": false}
+]},
+{"id": "MemoryReclaim.settle", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 5}
+]}
+]}

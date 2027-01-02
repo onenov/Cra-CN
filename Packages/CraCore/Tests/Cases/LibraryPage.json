@@ -1,0 +1,60 @@
+{"format": 1, "source": "LibraryPage.swift", "functions": [
+{"id": "LibraryPage.offered(incognito:)", "takes": [["incognito", "Bool"]], "gives": "[LibraryPage]", "cases": [
+  {"name": "edge 1", "in": {"incognito":false}, "out": ["media","downloads","easels","spaces","boosts","archive"]},
+  {"name": "edge 2", "in": {"incognito":true}, "out": ["media","downloads","easels"]}
+]},
+{"id": "LibraryPage.railIcon", "takes": [["self", "LibraryPage"]], "gives": "LibraryRailIcon", "cases": [
+  {"name": "edge 1", "in": {"self":"media"}, "out": "media"},
+  {"name": "edge 2", "in": {"self":"easels"}, "out": "easels"},
+  {"name": "edge 3", "in": {"self":"spaces"}, "out": "spaces"},
+  {"name": "edge 4", "in": {"self":"boosts"}, "out": "boosts"},
+  {"name": "edge 5", "in": {"self":"archive"}, "out": "archive"},
+  {"name": "edge 6", "in": {"self":"downloads"}, "out": "downloads"}
+]},
+{"id": "LibraryPage.remembered", "takes": [["self", "LibraryPage"]], "gives": "LibraryPage", "cases": [
+  {"name": "edge 1", "in": {"self":"media"}, "out": "media"},
+  {"name": "edge 2", "in": {"self":"easels"}, "out": "easels"},
+  {"name": "edge 3", "in": {"self":"spaces"}, "out": "spaces"},
+  {"name": "edge 4", "in": {"self":"boosts"}, "out": "media"},
+  {"name": "edge 5", "in": {"self":"archive"}, "out": "archive"},
+  {"name": "edge 6", "in": {"self":"downloads"}, "out": "downloads"}
+]},
+{"id": "LibraryPage.searchPrompt", "takes": [["self", "LibraryPage"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"media"}, "out": "Search Media…"},
+  {"name": "edge 2", "in": {"self":"easels"}, "out": "Search Easels…"},
+  {"name": "edge 3", "in": {"self":"spaces"}, "out": "Search Archive…"},
+  {"name": "edge 4", "in": {"self":"boosts"}, "out": "Search Boosts…"},
+  {"name": "edge 5", "in": {"self":"downloads"}, "out": "Search Downloads…"},
+  {"name": "edge 6", "in": {"self":"archive"}, "out": "Search Archive…"}
+]},
+{"id": "LibraryPage.shown(_:incognito:)", "takes": [["page", "LibraryPage"], ["incognito", "Bool"]], "gives": "LibraryPage", "cases": [
+  {"name": "edge 1", "in": {"incognito":false,"page":"media"}, "out": "media"},
+  {"name": "edge 2", "in": {"incognito":false,"page":"easels"}, "out": "easels"},
+  {"name": "edge 3", "in": {"incognito":false,"page":"spaces"}, "out": "spaces"},
+  {"name": "edge 4", "in": {"incognito":false,"page":"boosts"}, "out": "boosts"},
+  {"name": "edge 5", "in": {"incognito":false,"page":"archive"}, "out": "archive"},
+  {"name": "edge 6", "in": {"incognito":false,"page":"downloads"}, "out": "downloads"},
+  {"name": "edge 7", "in": {"incognito":true,"page":"media"}, "out": "media"},
+  {"name": "edge 8", "in": {"incognito":true,"page":"downloads"}, "out": "downloads"},
+  {"name": "edge 9", "in": {"incognito":true,"page":"easels"}, "out": "easels"},
+  {"name": "edge 10", "in": {"incognito":true,"page":"spaces"}, "out": "downloads"},
+  {"name": "edge 11", "in": {"incognito":true,"page":"boosts"}, "out": "downloads"},
+  {"name": "edge 12", "in": {"incognito":true,"page":"archive"}, "out": "downloads"}
+]},
+{"id": "LibraryPage.symbol", "takes": [["self", "LibraryPage"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"media"}, "out": "photo.on.rectangle"},
+  {"name": "edge 2", "in": {"self":"easels"}, "out": "pencil.and.scribble"},
+  {"name": "edge 3", "in": {"self":"spaces"}, "out": "square.on.square"},
+  {"name": "edge 4", "in": {"self":"boosts"}, "out": "paintbrush.pointed"},
+  {"name": "edge 5", "in": {"self":"archive"}, "out": "archivebox"},
+  {"name": "edge 6", "in": {"self":"downloads"}, "out": "arrow.down.circle"}
+]},
+{"id": "LibraryPage.title", "takes": [["self", "LibraryPage"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"media"}, "out": "Media"},
+  {"name": "edge 2", "in": {"self":"downloads"}, "out": "Downloads"},
+  {"name": "edge 3", "in": {"self":"easels"}, "out": "Easels"},
+  {"name": "edge 4", "in": {"self":"spaces"}, "out": "Spaces"},
+  {"name": "edge 5", "in": {"self":"boosts"}, "out": "Boosts"},
+  {"name": "edge 6", "in": {"self":"archive"}, "out": "Archived Tabs"}
+]}
+]}

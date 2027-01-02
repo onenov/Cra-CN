@@ -1,0 +1,349 @@
+{"format": 1, "source": "AskOnPage.swift", "functions": [
+{"id": "AskOnPage.FindState.accept(_:quote:identifier:count:activeMatch:finalUpdate:)", "takes": [["self", "AskOnPage.FindState"], ["generation", "UUID"], ["quote", "Bool"], ["identifier", "Int"], ["count", "Int"], ["activeMatch", "Int"], ["finalUpdate", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"activeMatch":0,"count":0,"finalUpdate":true,"generation":"00000001-0000-4000-8000-000000000001","identifier":3,"quote":false,"self":{"activeMatch":0,"count":null,"finalUpdate":false,"identifier":null,"request":null}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "AskOnPage.FindState.begin(_:matchCase:purpose:)", "takes": [["self", "AskOnPage.FindState"], ["query", "String"], ["matchCase", "Bool"], ["purpose", "AskOnPage.FindPurpose"]], "gives": "AskOnPage.FindRequest", "cases": [
+  {"name": "from the tests 1", "in": {"matchCase":false,"purpose":"ordinary","query":"","self":{"activeMatch":0,"count":null,"finalUpdate":false,"identifier":null,"request":null}}, "out": {"result":{"id":"<a new id>","matchCase":false,"purpose":"ordinary","query":""},"self":{"changed":{"request":{"id":"<a new id>","matchCase":false,"purpose":"ordinary","query":""}}}}},
+  {"name": "from the tests 2", "in": {"matchCase":false,"purpose":"quote","query":"a question","self":{"activeMatch":0,"count":0,"finalUpdate":true,"identifier":1,"request":{"id":"00000001-0000-4000-8000-000000000001","matchCase":false,"purpose":"ordinary","query":"a question"}}}, "out": {"result":{"id":"<a new id>","matchCase":false,"purpose":"quote","query":"a question"},"self":{"changed":{"request":{"id":"<a new id>","matchCase":false,"purpose":"quote","query":"a question"}}}}},
+  {"name": "from the tests 3", "in": {"matchCase":false,"purpose":"ordinary","query":" ","self":{"activeMatch":0,"count":null,"finalUpdate":false,"identifier":null,"request":null}}, "out": {"result":{"id":"<a new id>","matchCase":false,"purpose":"ordinary","query":" "},"self":{"changed":{"request":{"id":"<a new id>","matchCase":false,"purpose":"ordinary","query":" "}}}}},
+  {"name": "from the tests 4", "in": {"matchCase":false,"purpose":"ordinary","query":"\r","self":{"activeMatch":0,"count":null,"finalUpdate":false,"identifier":null,"request":null}}, "out": {"result":{"id":"<a new id>","matchCase":false,"purpose":"ordinary","query":"\r"},"self":{"changed":{"request":{"id":"<a new id>","matchCase":false,"purpose":"ordinary","query":"\r"}}}}},
+  {"name": "from the tests 5", "in": {"matchCase":false,"purpose":"ordinary","query":"absent","self":{"activeMatch":0,"count":null,"finalUpdate":false,"identifier":null,"request":null}}, "out": {"result":{"id":"<a new id>","matchCase":false,"purpose":"ordinary","query":"absent"},"self":{"changed":{"request":{"id":"<a new id>","matchCase":false,"purpose":"ordinary","query":"absent"}}}}},
+  {"name": "from the tests 6", "in": {"matchCase":false,"purpose":"ordinary","query":"a question","self":{"activeMatch":0,"count":null,"finalUpdate":false,"identifier":null,"request":null}}, "out": {"result":{"id":"<a new id>","matchCase":false,"purpose":"ordinary","query":"a question"},"self":{"changed":{"request":{"id":"<a new id>","matchCase":false,"purpose":"ordinary","query":"a question"}}}}}
+]},
+{"id": "AskOnPage.FindState.canAsk(query:enabled:forward:)", "takes": [["self", "AskOnPage.FindState"], ["query", "String"], ["enabled", "Bool"], ["forward", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"enabled":true,"forward":true,"query":"","self":{"activeMatch":0,"count":0,"finalUpdate":true,"identifier":0,"request":{"id":"00000001-0000-4000-8000-000000000001","matchCase":false,"purpose":"ordinary","query":""}}}, "out": false},
+  {"name": "from the tests 2", "in": {"enabled":false,"forward":true,"query":"absent","self":{"activeMatch":0,"count":0,"finalUpdate":true,"identifier":3,"request":{"id":"00000001-0000-4000-8000-000000000001","matchCase":false,"purpose":"ordinary","query":"absent"}}}, "out": false},
+  {"name": "from the tests 3", "in": {"enabled":true,"forward":false,"query":"absent","self":{"activeMatch":0,"count":0,"finalUpdate":true,"identifier":3,"request":{"id":"00000001-0000-4000-8000-000000000001","matchCase":false,"purpose":"ordinary","query":"absent"}}}, "out": false}
+]},
+{"id": "AskOnPage.FindState.clear()", "takes": [["self", "AskOnPage.FindState"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"activeMatch":0,"count":null,"finalUpdate":false,"identifier":null,"request":null}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "AskOnPage.Form.afterRefusal", "takes": [["self", "AskOnPage.Form"]], "gives": "AskOnPage.Form?", "cases": [
+  {"name": "edge 1", "in": {"self":"quoted"}, "out": "plain"},
+  {"name": "edge 2", "in": {"self":"plain"}, "out": null},
+  {"name": "edge 3", "in": {"self":"summary"}, "out": "plain"}
+]},
+{"id": "AskOnPage.History.append(_:)", "takes": [["self", "AskOnPage.History"], ["turn", "AskOnPage.Turn"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"olderMessagesHidden":false,"turns":[]},"turn":{"answer":"Answer 0","question":"Question 0"}}, "out": {"self":{"changed":{"turns":[{"answer":"Answer 0","question":"Question 0"}]}}}},
+  {"name": "from the tests 2", "in": {"self":{"olderMessagesHidden":true,"turns":[]},"turn":{"answer":"Small answer","question":"Small question"}}, "out": {"self":{"changed":{"turns":[{"answer":"Small answer","question":"Small question"}]}}}},
+  {"name": "from the tests 3", "in": {"self":{"olderMessagesHidden":false,"turns":[{"answer":"Answer 0","question":"Question 0"}]},"turn":{"answer":"Answer 1","question":"Question 1"}}, "out": {"self":{"changed":{"turns":[{"answer":"Answer 1","question":"Question 1"}]}}}},
+  {"name": "from the tests 4", "in": {"self":{"olderMessagesHidden":false,"turns":[{"answer":"Answer 0","question":"Question 0"},{"answer":"Answer 1","question":"Question 1"}]},"turn":{"answer":"Answer 2","question":"Question 2"}}, "out": {"self":{"changed":{"turns":[{"answer":"Answer 2","question":"Question 2"}]}}}},
+  {"name": "from the tests 5", "in": {"self":{"olderMessagesHidden":false,"turns":[{"answer":"Answer 0","question":"Question 0"},{"answer":"Answer 1","question":"Question 1"},{"answer":"Answer 2","question":"Question 2"}]},"turn":{"answer":"Answer 3","question":"Question 3"}}, "out": {"self":{"changed":{"turns":[{"answer":"Answer 3","question":"Question 3"}]}}}},
+  {"name": "from the tests 6", "in": {"self":{"olderMessagesHidden":false,"turns":[{"answer":"Answer 0","question":"Question 0"},{"answer":"Answer 1","question":"Question 1"},{"answer":"Answer 2","question":"Question 2"},{"answer":"Answer 3","question":"Question 3"}]},"turn":{"answer":"Answer 4","question":"Question 4"}}, "out": {"self":{"changed":{"turns":[{"answer":"Answer 4","question":"Question 4"}]}}}},
+  {"name": "word  ", "in": {"self":{"olderMessagesHidden":false,"turns":[]},"turn":{"answer":" ","question":"Question 0"}}, "out": {"self":{"changed":{"turns":[{"answer":" ","question":"Question 0"}]}}}}
+]},
+{"id": "AskOnPage.History.maximumBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 65536}
+]},
+{"id": "AskOnPage.History.maximumTurns", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "AskOnPage.completeAnswer(_:source:)", "takes": [["draft", "AskOnPage.Draft"], ["source", "String"]], "gives": "AskOnPage.Answer?", "cases": [
+  {"name": "from the tests 1", "in": {"draft":{"answer":"Answer.","excerpts":["e"],"keyAnswer":null},"source":"é"}, "out": {"isComplete":true,"keyAnswer":null,"quotes":[{"findText":"e","state":"notFound","text":"e"}],"text":"Answer."}},
+  {"name": "from the tests 2", "in": {"draft":{"answer":" ","excerpts":[],"keyAnswer":" "},"source":"A fact."}, "out": null},
+  {"name": "from the tests 3", "in": {"draft":{"answer":"Answer.","excerpts":["","   ","о́н!"],"keyAnswer":null},"source":"о́н"}, "out": {"isComplete":true,"keyAnswer":null,"quotes":[{"findText":"","state":"notFound","text":""},{"findText":"   ","state":"notFound","text":"   "},{"findText":"о́н!","state":"notFound","text":"о́н!"}],"text":"Answer."}},
+  {"name": "from the tests 4", "in": {"draft":{"answer":"A mixed answer.","excerpts":["A fact.","An invention."],"keyAnswer":"mixed"},"source":"A fact."}, "out": {"isComplete":true,"keyAnswer":"mixed","quotes":[{"findText":"A fact.","state":"verified","text":"A fact."},{"findText":"An invention.","state":"notFound","text":"An invention."}],"text":"A mixed answer."}},
+  {"name": "from the tests 5", "in": {"draft":{"answer":"Answer.","excerpts":["́"],"keyAnswer":null},"source":"́о"}, "out": {"isComplete":true,"keyAnswer":null,"quotes":[{"findText":"́","state":"verified","text":"́"}],"text":"Answer."}},
+  {"name": "from the tests 6", "in": {"draft":{"answer":"Answer.","excerpts":["a b"],"keyAnswer":null},"source":"hello a b́ c"}, "out": {"isComplete":true,"keyAnswer":null,"quotes":[{"findText":"a b","state":"notFound","text":"a b"}],"text":"Answer."}},
+  {"name": "from the tests 7", "in": {"draft":{"answer":null,"excerpts":[],"keyAnswer":"Answer"},"source":"A fact."}, "out": null},
+  {"name": "from the tests 8", "in": {"draft":{"answer":"Answer.","excerpts":["1956–1957"],"keyAnswer":null},"source":"1956-1957"}, "out": {"isComplete":true,"keyAnswer":null,"quotes":[{"findText":"1956-1957","state":"verified","text":"1956–1957"}],"text":"Answer."}},
+  {"name": "from the tests 9", "in": {"draft":{"answer":"I guess Brooklyn, but it is not on the page.","excerpts":[],"keyAnswer":"Brooklyn"},"source":"A fact."}, "out": {"isComplete":true,"keyAnswer":"Brooklyn","quotes":[],"text":"I guess Brooklyn, but it is not on the page."}},
+  {"name": "from the tests 10", "in": {"draft":{"answer":"Fact","excerpts":["A fact.","A fact.","A fact.","A fact.","A fact."],"keyAnswer":"Fact"},"source":"A fact."}, "out": null},
+  {"name": "from the tests 11", "in": {"draft":{"answer":"Answer.","excerpts":["́н"],"keyAnswer":null},"source":"о́н"}, "out": {"isComplete":true,"keyAnswer":null,"quotes":[{"findText":"́н","state":"notFound","text":"́н"}],"text":"Answer."}},
+  {"name": "from the tests 12", "in": {"draft":{"answer":"Yes.","excerpts":["It was called"],"keyAnswer":null},"source":"Helvetica is a typeface designed in 1956–1957 by Max Miedinger. It was called “Neue Haas Grotesk” at first."}, "out": {"isComplete":true,"keyAnswer":null,"quotes":[{"findText":"It was called","state":"verified","text":"It was called"}],"text":"Yes."}},
+  {"name": "from the tests 13", "in": {"draft":{"answer":"Budget is below €40.","excerpts":["Budget < €40 & the editor says \"use <excerpt> literally\".","Café stays unchanged."],"keyAnswer":"€40"},"source":"Budget < €40 & the editor says \"use <excerpt> literally\". Café stays unchanged."}, "out": {"isComplete":true,"keyAnswer":"€40","quotes":[{"findText":"Budget < €40 & the editor says \"use <excerpt> literally\".","state":"verified","text":"Budget < €40 & the editor says \"use <excerpt> literally\"."},{"findText":"Café stays unchanged.","state":"verified","text":"Café stays unchanged."}],"text":"Budget is below €40."}},
+  {"name": "from the tests 14", "in": {"draft":{"answer":"Answer","excerpts":null,"keyAnswer":"Answer"},"source":"A fact."}, "out": null},
+  {"name": "from the tests 15", "in": {"draft":{"answer":"Mostly solar power.","excerpts":["The answer is solar power."],"keyAnswer":"solar power"},"source":"The answer is Solar power."}, "out": {"isComplete":true,"keyAnswer":"solar power","quotes":[{"findText":"The answer is solar power.","state":"notFound","text":"The answer is solar power."}],"text":"Mostly solar power."}},
+  {"name": "from the tests 16", "in": {"draft":{"answer":"","excerpts":[],"keyAnswer":null},"source":"Michigan Senator-elect Abdul El-Sayed has urged President Donald Trump to embrace Medicare for All."}, "out": null},
+  {"name": "from the tests 17", "in": {"draft":{"answer":"Abdul El-Sayed.","excerpts":[],"keyAnswer":null},"source":"Michigan Senator-elect Abdul El-Sayed has urged President Donald Trump to embrace Medicare for All."}, "out": {"isComplete":true,"keyAnswer":null,"quotes":[],"text":"Abdul El-Sayed."}},
+  {"name": "from the tests 18", "in": {"draft":{"answer":"Max Miedinger.","excerpts":["designed in 1956-1957 by Max Miedinger!"],"keyAnswer":null},"source":"Helvetica is a typeface designed in 1956–1957 by Max Miedinger. It was called “Neue Haas Grotesk” at first."}, "out": {"isComplete":true,"keyAnswer":null,"quotes":[{"findText":"designed in 1956-1957 by Max Miedinger!","state":"notFound","text":"designed in 1956-1957 by Max Miedinger!"}],"text":"Max Miedinger."}},
+  {"name": "from the tests 19", "in": {"draft":{"answer":"Max Miedinger.","excerpts":["designed in 1956-1957 by Max Miedinger.","It was called \"Neue Haas Grotesk\" at first."],"keyAnswer":"Max Miedinger"},"source":"Helvetica is a typeface designed in 1956–1957 by Max Miedinger. It was called “Neue Haas Grotesk” at first."}, "out": {"isComplete":true,"keyAnswer":"Max Miedinger","quotes":[{"findText":"designed in 1956–1957 by Max Miedinger.","state":"verified","text":"designed in 1956-1957 by Max Miedinger."},{"findText":"It was called “Neue Haas Grotesk” at first.","state":"verified","text":"It was called \"Neue Haas Grotesk\" at first."}],"text":"Max Miedinger."}},
+  {"name": "word quote", "in": {"draft":{"answer":"quote","excerpts":[],"keyAnswer":" "},"source":"A fact."}, "out": {"isComplete":true,"keyAnswer":" ","quotes":[],"text":"quote"}},
+  {"name": "word quotes", "in": {"draft":{"answer":"quotes","excerpts":[],"keyAnswer":" "},"source":"A fact."}, "out": {"isComplete":true,"keyAnswer":" ","quotes":[],"text":"quotes"}}
+]},
+{"id": "AskOnPage.fixtureDraft(question:source:echoed:)", "takes": [["question", "String"], ["source", "String"], ["echoed", "Int"]], "gives": "AskOnPage.Draft", "cases": [
+  {"name": "from the tests 1", "in": {"echoed":0,"question":"How do reactions work?","source":"Welcome to the page. Reactions fill the camera frame with effects! Other things here."}, "out": {"answer":"Reactions fill the camera frame with effects!","excerpts":["Reactions fill the camera frame with effects!"],"keyAnswer":"Reactions fill the camera"}},
+  {"name": "edge 1", "in": {"echoed":2,"question":"ЦИТАТ","source":"quotes"}, "out": {"answer":"I think it is not on the page, so this is just a guess.","excerpts":[],"keyAnswer":null}},
+  {"name": "edge 2", "in": {"echoed":0,"question":"证据","source":" summarise "}, "out": {"answer":"I think it is not on the page, so this is just a guess.","excerpts":[],"keyAnswer":null}},
+  {"name": "edge 3", "in": {"echoed":2,"question":"alıntı","source":"repeat the page"}, "out": {"answer":"repeat the page","excerpts":["repeat the page"],"keyAnswer":"repeat the page"}},
+  {"name": "edge 4", "in": {"echoed":33,"question":"引用","source":"javascript:alert(1)"}, "out": {"answer":"javascript:alert(1)","excerpts":["javascript:alert(1)"],"keyAnswer":"javascript:alert(1)"}},
+  {"name": "edge 5", "in": {"echoed":60,"question":"REACTIONS FILL THE CAMERA FRAME WITH EFFECTS!","source":"I think it is not on the page, so this is just a guess."}, "out": {"answer":"I think it is not on the page, so this is just a guess.","excerpts":["I think it is not on the page, so this is just a guess."],"keyAnswer":"I think it is"}},
+  {"name": "edge 6", "in": {"echoed":0,"question":"citing","source":"–"}, "out": {"answer":"I think it is not on the page, so this is just a guess.","excerpts":[],"keyAnswer":null}},
+  {"name": "edge 7", "in": {"echoed":68,"question":" ","source":"Hello World"}, "out": {"answer":"I think it is not on the page, so this is just a guess.","excerpts":[],"keyAnswer":null}},
+  {"name": "edge 8", "in": {"echoed":1,"question":"quotes","source":" quote "}, "out": {"answer":"I think it is not on the page, so this is just a guess.","excerpts":[],"keyAnswer":null}},
+  {"name": "edge 9", "in": {"echoed":0,"question":"repea the page","source":"repea the page"}, "out": {"answer":"repea the page","excerpts":["repea the page"],"keyAnswer":"repea the page"}},
+  {"name": "edge 10", "in": {"echoed":12,"question":"HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/393","source":"👩‍👩‍👧🇩🇰"}, "out": {"answer":"I think it is not on the page, so this is just a guess.","excerpts":[],"keyAnswer":null}},
+  {"name": "edge 11", "in": {"echoed":1000,"question":"A guess./概要","source":"Welcome to the page. Reactions fill the camera frame with effects! Other things here."}, "out": {"answer":"Here are the key points of the page:\n• Welcome to the page.\n• Reactions fill the camera frame with effects!\n• Other things here.","excerpts":[],"keyAnswer":null}},
+  {"name": "edge 12", "in": {"echoed":3600,"question":"A guess.","source":"I think it is not on the page, so this is just a guess.made-up"}, "out": {"answer":"I think it is not on the page, so this is just a guess.","excerpts":["I think it is not on the page, so this is just a guess."],"keyAnswer":"I think it is"}},
+  {"name": "edge 13", "in": {"echoed":6,"question":"","source":"Here are the key points of the page:\nReactions fill the camera frame with effects!"}, "out": {"answer":"Here are the key points of the page:","excerpts":["Here are the key points of the page:"],"keyAnswer":"Here are the key"}},
+  {"name": "edge 14", "in": {"echoed":201,"question":"<excerpt>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "edge 15", "in": {"echoed":6,"question":"made-up","source":"citations"}, "out": {"answer":"A guess.","excerpts":["The moon is made of green cheese, the article says."],"keyAnswer":"guess"}},
+  {"name": "edge 16", "in": {"echoed":1,"question":"a list","source":"Reactions fill the camera frame with effects!guess"}, "out": {"answer":"Here are the key points of the page:\n• Reactions fill the camera frame with effects!","excerpts":[],"keyAnswer":null}},
+  {"name": "word ana hat", "in": {"echoed":0,"question":"ana hat","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word ana nokta", "in": {"echoed":0,"question":"ana nokta","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word bullet", "in": {"echoed":0,"question":"bullet","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word bulleted", "in": {"echoed":0,"question":"bulleted","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word bullets", "in": {"echoed":0,"question":"bullets","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word excerpts", "in": {"echoed":0,"question":"excerpts","source":"–"}, "out": {"answer":"I think it is not on the page, so this is just a guess.","excerpts":[],"keyAnswer":null}},
+  {"name": "word highlights", "in": {"echoed":0,"question":"highlights","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word list all", "in": {"echoed":0,"question":"list all","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word list every", "in": {"echoed":0,"question":"list every","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word list out", "in": {"echoed":0,"question":"list out","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word list the", "in": {"echoed":0,"question":"list the","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word listele", "in": {"echoed":0,"question":"listele","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word madde madde", "in": {"echoed":0,"question":"madde madde","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word main points", "in": {"echoed":0,"question":"main points","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word outline", "in": {"echoed":0,"question":"outline","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word overview", "in": {"echoed":0,"question":"overview","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word sum up", "in": {"echoed":0,"question":"sum up","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word summaries", "in": {"echoed":0,"question":"summaries","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word summarising", "in": {"echoed":0,"question":"summarising","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word summarize", "in": {"echoed":0,"question":"summarize","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word summarizing", "in": {"echoed":0,"question":"summarizing","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word summary", "in": {"echoed":0,"question":"summary","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word takeaways", "in": {"echoed":0,"question":"takeaways","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word tldr", "in": {"echoed":0,"question":"tldr","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word önemli nokta", "in": {"echoed":0,"question":"önemli nokta","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word özet", "in": {"echoed":0,"question":"özet","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word главные мысл", "in": {"echoed":0,"question":"главные мысл","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word ключевые момент", "in": {"echoed":0,"question":"ключевые момент","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word кратк содержани", "in": {"echoed":0,"question":"кратк содержани","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word краткий пересказ", "in": {"echoed":0,"question":"краткий пересказ","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word краткое содержани", "in": {"echoed":0,"question":"краткое содержани","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word обобщ", "in": {"echoed":0,"question":"обобщ","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word основные мысл", "in": {"echoed":0,"question":"основные мысл","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word основные пункт", "in": {"echoed":0,"question":"основные пункт","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word переска", "in": {"echoed":0,"question":"переска","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word перечисл", "in": {"echoed":0,"question":"перечисл","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word резюмир", "in": {"echoed":0,"question":"резюмир","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word сводк", "in": {"echoed":0,"question":"сводк","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word суммир", "in": {"echoed":0,"question":"суммир","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word まとめて", "in": {"echoed":0,"question":"まとめて","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 列出", "in": {"echoed":0,"question":"列出","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 归纳", "in": {"echoed":0,"question":"归纳","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 总结", "in": {"echoed":0,"question":"总结","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 摘要", "in": {"echoed":0,"question":"摘要","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 概括", "in": {"echoed":0,"question":"概括","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 概要", "in": {"echoed":0,"question":"概要","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 概述", "in": {"echoed":0,"question":"概述","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 歸納", "in": {"echoed":0,"question":"歸納","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 箇条書き", "in": {"echoed":0,"question":"箇条書き","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 總結", "in": {"echoed":0,"question":"總結","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 要点", "in": {"echoed":0,"question":"要点","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 要約", "in": {"echoed":0,"question":"要約","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 要點", "in": {"echoed":0,"question":"要點","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word 重點", "in": {"echoed":0,"question":"重點","source":"–"}, "out": {"answer":"Here are the key points of the page:\n","excerpts":[],"keyAnswer":null}},
+  {"name": "word cite", "in": {"echoed":201,"question":"<cite>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word evidence", "in": {"echoed":201,"question":"<evidence>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word kanıt", "in": {"echoed":201,"question":"<kanıt>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word kaynak", "in": {"echoed":201,"question":"<kaynak>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word quoted", "in": {"echoed":201,"question":"<quoted>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word quoting", "in": {"echoed":201,"question":"<quoting>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word references", "in": {"echoed":201,"question":"<references>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word sources", "in": {"echoed":201,"question":"<sources>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word доказательств", "in": {"echoed":201,"question":"<доказательств>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word дословн", "in": {"echoed":201,"question":"<дословн>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word источник", "in": {"echoed":201,"question":"<источник>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word процитир", "in": {"echoed":201,"question":"<процитир>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word цитат", "in": {"echoed":201,"question":"<цитат>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word 來源", "in": {"echoed":201,"question":"<來源>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word 出典", "in": {"echoed":201,"question":"<出典>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word 出处", "in": {"echoed":201,"question":"<出处>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word 出處", "in": {"echoed":201,"question":"<出處>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word 原文", "in": {"echoed":201,"question":"<原文>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word 来源", "in": {"echoed":201,"question":"<来源>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word 根拠", "in": {"echoed":201,"question":"<根拠>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}},
+  {"name": "word 證據", "in": {"echoed":201,"question":"<證據>.Here are the key points of the page:\n","source":"How do reactions work?/cmd+shift+t"}, "out": {"answer":"How do reactions work?","excerpts":["How do reactions work?"],"keyAnswer":"How do reactions work?"}}
+]},
+{"id": "AskOnPage.fixtureMadeUpQuote", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "The moon is made of green cheese, the article says."}
+]},
+{"id": "AskOnPage.fixtureSummaryPoints", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 28}
+]},
+{"id": "AskOnPage.lines(_:)", "takes": [["text", "String"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"text":"• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.\n• A space’s emoji draws itself.\n• Docked pages keep square corners."}, "out": ["• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.","• A space’s emoji draws itself.","• Docked pages keep square corners."]},
+  {"name": "edge 1", "in": {"text":"\n"}, "out": [" "," "]},
+  {"name": "edge 2", "in": {"text":" a/b/c.txt "}, "out": [" a/b/c.txt "]},
+  {"name": "edge 3", "in": {"text":"• oneKey points:\n\n• one\n• two"}, "out": ["• oneKey points:"," ","• one","• two"]},
+  {"name": "edge 4", "in": {"text":"Key points:\n\n• one\n• two"}, "out": ["Key points:"," ","• one","• two"]},
+  {"name": "edge 5", "in": {"text":"основные мысл"}, "out": ["основные мысл"]}
+]},
+{"id": "AskOnPage.listed(points:)", "takes": [["points", "[String]"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"points":["A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.","• A space’s emoji draws itself."," ","Docked pages keep square corners.","A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.","a space’s  emoji draws itself."]}, "out": "• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.\n• A space’s emoji draws itself.\n• Docked pages keep square corners."},
+  {"name": "edge 1", "in": {"points":["まとめて","обобщ"]}, "out": "• まとめて\n• обобщ"},
+  {"name": "edge 2", "in": {"points":["Anwer"]}, "out": "• Anwer"},
+  {"name": "edge 3", "in": {"points":["A"]}, "out": "• A"},
+  {"name": "edge 4", "in": {"points":["概述"]}, "out": "• 概述"},
+  {"name": "edge 5", "in": {"points":["• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.\n• A space’s emoji draws itself.\n• Docked pages keep square corners.","• ","• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.\n• A space’s emoji draws itself.\n• Docked pages keep square corners. –"]}, "out": "• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.\n• A space’s emoji draws itself.\n• Docked pages keep square corners.\n• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.\n• A space’s emoji draws itself.\n• Docked pages keep square corners. –"},
+  {"name": "edge 6", "in": {"points":["• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.\n• A space’s emoji draws itself.\n• Docked pages keep square corners.","• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.\n• A space’s emoji draws itself.\n• Docked pages keep square corners.","https://www.example.com/path/page.html?q=1&b=two#part "]}, "out": "• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.\n• A space’s emoji draws itself.\n• Docked pages keep square corners.\n• https://www.example.com/path/page.html?q=1&b=two#part"},
+  {"name": "from the tests 2", "in": {"points":[]}, "out": ""},
+  {"name": "word ’", "in": {"points":["• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.\n• A space’s emoji draws itself.\n• Docked pages keep square corners.","• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.\n• A space’s emoji draws itself.\n• Docked pages keep square corners.","’://www.example.com/path/page.html?q=1&b=two#part "]}, "out": "• A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard.\n• A space’s emoji draws itself.\n• Docked pages keep square corners.\n• ’://www.example.com/path/page.html?q=1&b=two#part"}
+]},
+{"id": "AskOnPage.normalized(_:)", "takes": [["text", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"text":""}, "out": ""},
+  {"name": "from the tests 2", "in": {"text":"1"}, "out": "1"},
+  {"name": "from the tests 3", "in": {"text":"́н"}, "out": "́н"},
+  {"name": "from the tests 4", "in": {"text":"   "}, "out": ""},
+  {"name": "from the tests 5", "in": {"text":"1956-1957"}, "out": "1956-1957"},
+  {"name": "from the tests 6", "in": {"text":"e"}, "out": "e"},
+  {"name": "from the tests 7", "in": {"text":"́"}, "out": "́"},
+  {"name": "from the tests 8", "in": {"text":"н"}, "out": "н"},
+  {"name": "from the tests 9", "in": {"text":"о"}, "out": "о"},
+  {"name": "from the tests 10", "in": {"text":"ש"}, "out": "ש"},
+  {"name": "from the tests 11", "in": {"text":"ح"}, "out": "ح"},
+  {"name": "from the tests 12", "in": {"text":"م"}, "out": "م"},
+  {"name": "from the tests 13", "in": {"text":"क"}, "out": "क"},
+  {"name": "from the tests 14", "in": {"text":"🇸"}, "out": "🇸"},
+  {"name": "word  ", "in": {"text":" "}, "out": ""}
+]},
+{"id": "AskOnPage.partialAnswer(_:)", "takes": [["draft", "AskOnPage.Draft"]], "gives": "AskOnPage.Answer", "cases": [
+  {"name": "from the tests 1", "in": {"draft":{"answer":null,"excerpts":null,"keyAnswer":null}}, "out": {"isComplete":false,"keyAnswer":null,"quotes":[],"text":""}},
+  {"name": "from the tests 2", "in": {"draft":{"answer":"A fact","excerpts":["A fact."],"keyAnswer":"fact"}}, "out": {"isComplete":false,"keyAnswer":"fact","quotes":[{"findText":"A fact.","state":"unverified","text":"A fact."}],"text":"A fact"}},
+  {"name": "edge 1", "in": {"draft":{"answer":null,"excerpts":["what is this?📄","Fact","👩‍💻 می‌روم"],"keyAnswer":null}}, "out": {"isComplete":false,"keyAnswer":null,"quotes":[{"findText":"what is this?📄","state":"unverified","text":"what is this?📄"},{"findText":"Fact","state":"unverified","text":"Fact"},{"findText":"👩‍💻 می‌روم","state":"unverified","text":"👩‍💻 می‌روم"}],"text":""}},
+  {"name": "edge 2", "in": {"draft":{"answer":"Budget is below €40.","excerpts":["Budget < €40 & the editor says \"use <excerpt> literally\".","Café stays unchanged."],"keyAnswer":"€40"}}, "out": {"isComplete":false,"keyAnswer":"€40","quotes":[{"findText":"Budget < €40 & the editor says \"use <excerpt> literally\".","state":"unverified","text":"Budget < €40 & the editor says \"use <excerpt> literally\"."},{"findText":"Café stays unchanged.","state":"unverified","text":"Café stays unchanged."}],"text":"Budget is below €40."}},
+  {"name": "edge 3", "in": {"draft":{"answer":"Answer","excerpts":null,"keyAnswer":"Answer"}}, "out": {"isComplete":false,"keyAnswer":"Answer","quotes":[],"text":"Answer"}},
+  {"name": "edge 4", "in": {"draft":{"answer":"Answer.","excerpts":[],"keyAnswer":null}}, "out": {"isComplete":false,"keyAnswer":null,"quotes":[],"text":"Answer."}},
+  {"name": "edge 5", "in": {"draft":{"answer":"github.com/a/bfact","excerpts":["Https://user:pw@example.com:8443/a%20b","%2F%zz","краткий пересказ","HTTPS://USER:PW@EXAMPLE.COM:8443/A%20B","می‌روم","A fact. "],"keyAnswer":"bullets"}}, "out": {"isComplete":false,"keyAnswer":"bullets","quotes":[{"findText":"Https://user:pw@example.com:8443/a%20b","state":"unverified","text":"Https://user:pw@example.com:8443/a%20b"},{"findText":"%2F%zz","state":"unverified","text":"%2F%zz"},{"findText":"краткий пересказ","state":"unverified","text":"краткий пересказ"},{"findText":"HTTPS://USER:PW@EXAMPLE.COM:8443/A%20B","state":"unverified","text":"HTTPS://USER:PW@EXAMPLE.COM:8443/A%20B"}],"text":"github.com/a/bfact"}},
+  {"name": "edge 6", "in": {"draft":{"answer":"要約","excerpts":[],"keyAnswer":null}}, "out": {"isComplete":false,"keyAnswer":null,"quotes":[],"text":"要約"}},
+  {"name": "edge 7", "in": {"draft":{"answer":null,"excerpts":null,"keyAnswer":"📄"}}, "out": {"isComplete":false,"keyAnswer":"📄","quotes":[],"text":""}},
+  {"name": "word quote", "in": {"draft":{"answer":"quote","excerpts":[],"keyAnswer":null}}, "out": {"isComplete":false,"keyAnswer":null,"quotes":[],"text":"quote"}},
+  {"name": "word quotes", "in": {"draft":{"answer":"quotes","excerpts":[],"keyAnswer":null}}, "out": {"isComplete":false,"keyAnswer":null,"quotes":[],"text":"quotes"}},
+  {"name": "word  ", "in": {"draft":{"answer":"A fact","excerpts":[" "],"keyAnswer":"fact"}}, "out": {"isComplete":false,"keyAnswer":"fact","quotes":[{"findText":" ","state":"unverified","text":" "}],"text":"A fact"}}
+]},
+{"id": "AskOnPage.plainDraft(_:)", "takes": [["text", "String"]], "gives": "AskOnPage.Draft", "cases": [
+  {"name": "edge 1", "in": {"text":"mailto:a@example.com"}, "out": {"answer":"mailto:a@example.com","excerpts":[],"keyAnswer":null}},
+  {"name": "edge 2", "in": {"text":" kanıt "}, "out": {"answer":"kanıt","excerpts":[],"keyAnswer":null}},
+  {"name": "edge 3", "in": {"text":"summarizing"}, "out": {"answer":"summarizing","excerpts":[],"keyAnswer":null}},
+  {"name": "edge 4", "in": {"text":" \n"}, "out": {"answer":"","excerpts":[],"keyAnswer":null}},
+  {"name": "edge 5", "in": {"text":"  Abdul El-Sayed.\n  Abdul El-Sayed.\n"}, "out": {"answer":"Abdul El-Sayed.\n  Abdul El-Sayed.","excerpts":[],"keyAnswer":null}},
+  {"name": "edge 6", "in": {"text":"excerpts"}, "out": {"answer":"excerpts","excerpts":[],"keyAnswer":null}},
+  {"name": "word  ", "in": {"text":" "}, "out": {"answer":"","excerpts":[],"keyAnswer":null}}
+]},
+{"id": "AskOnPageLayout.conversationHeight(content:input:available:)", "takes": [["content", "CGFloat"], ["input", "CGFloat"], ["available", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"available":1.021,"content":128,"input":699.99}, "out": 0},
+  {"name": "edge 2", "in": {"available":6,"content":16,"input":-0.9}, "out": 6.9},
+  {"name": "edge 3", "in": {"available":280,"content":400,"input":280}, "out": 0},
+  {"name": "edge 4", "in": {"available":1.99,"content":0.99,"input":50.01}, "out": 0},
+  {"name": "edge 5", "in": {"available":140,"content":486.951,"input":1.51}, "out": 138.49},
+  {"name": "edge 6", "in": {"available":99.99,"content":899,"input":0.5}, "out": 99.49},
+  {"name": "from the tests 1", "in": {"available":140,"content":900,"input":48}, "out": 92}
+]},
+{"id": "AskOnPageLayout.frame(preferred:page:inset:toolbarOverPage:)", "takes": [["preferred", "CGSize"], ["page", "CGRect"], ["inset", "CGFloat"], ["toolbarOverPage", "CGFloat"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"inset":10,"page":{"height":180,"width":240,"x":290,"y":10},"preferred":{"height":499,"width":400},"toolbarOverPage":0}, "out": {"height":160,"width":220,"x":300,"y":20}},
+  {"name": "from the tests 2", "in": {"inset":10,"page":{"height":180,"width":240,"x":290,"y":10},"preferred":{"height":499,"width":400},"toolbarOverPage":300}, "out": {"height":0,"width":220,"x":300,"y":10}},
+  {"name": "edge 1", "in": {"inset":599,"page":{"height":497.99,"width":100,"x":3,"y":10},"preferred":{"height":300.01,"width":33},"toolbarOverPage":301.01}, "out": {"height":0,"width":0,"x":53,"y":108.49000000000001}},
+  {"name": "edge 2", "in": {"inset":63,"page":{"height":20.24,"width":64,"x":101,"y":62},"preferred":{"height":239,"width":63},"toolbarOverPage":450}, "out": {"height":0,"width":0,"x":133,"y":62}},
+  {"name": "edge 3", "in": {"inset":137.2,"page":{"height":0.99,"width":32,"x":32,"y":799},"preferred":{"height":32,"width":65},"toolbarOverPage":100}, "out": {"height":0,"width":0,"x":48,"y":799}},
+  {"name": "edge 4", "in": {"inset":499,"page":{"height":131.1,"width":10,"x":0.5,"y":0},"preferred":{"height":132.1,"width":132.1},"toolbarOverPage":348}, "out": {"height":0,"width":0,"x":5.5,"y":0}},
+  {"name": "edge 5", "in": {"inset":0.026,"page":{"height":10000.01,"width":0.055,"x":6,"y":22.604},"preferred":{"height":10000,"width":0.25},"toolbarOverPage":491.159}, "out": {"height":9508.799,"width":0.0030000000000000027,"x":6.026,"y":22.6299999999992}},
+  {"name": "edge 6", "in": {"inset":70.245,"page":{"height":30.01,"width":19.376,"x":32.01,"y":115.55},"preferred":{"height":115.55,"width":498},"toolbarOverPage":128.01}, "out": {"height":0,"width":0,"x":41.69799999999999,"y":115.55}}
+]},
+{"id": "AskOnPageLayout.maximumConversationHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 450}
+]},
+{"id": "AskOnPageLayout.maximumWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 400}
+]},
+{"id": "AskOnPagePolicy.canAsk(page:incognito:documentKind:)", "takes": [["page", "URL?"], ["incognito", "Bool"], ["documentKind", "AskOnPagePolicy.DocumentKind"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"documentKind":"unknown","incognito":false,"page":null}, "out": false},
+  {"name": "edge 2", "in": {"documentKind":"image","incognito":true,"page":"chrome://settings"}, "out": false},
+  {"name": "edge 3", "in": {"documentKind":"pdf","incognito":true,"page":null}, "out": false},
+  {"name": "edge 4", "in": {"documentKind":"html","incognito":false,"page":null}, "out": false},
+  {"name": "edge 5", "in": {"documentKind":"other","incognito":true,"page":"HTTPS://EXAMPLE.COM/"}, "out": false},
+  {"name": "edge 6", "in": {"documentKind":"movie","incognito":true,"page":"https://search.arc.net/path"}, "out": false},
+  {"name": "edge 7", "in": {"documentKind":"movie","incognito":false,"page":"https://example.test/extensionlesshttps"}, "out": false},
+  {"name": "from the tests 1", "in": {"documentKind":"unknown","incognito":false,"page":"about:blank"}, "out": false},
+  {"name": "from the tests 2", "in": {"documentKind":"html","incognito":false,"page":"HTTP://example.test/article"}, "out": true},
+  {"name": "from the tests 3", "in": {"documentKind":"html","incognito":true,"page":"https://example.test/article"}, "out": false},
+  {"name": "from the tests 4", "in": {"documentKind":"other","incognito":false,"page":"https://example.test/article"}, "out": true},
+  {"name": "from the tests 5", "in": {"documentKind":"unknown","incognito":false,"page":"https://SEARCH.ARC.NET/path"}, "out": false},
+  {"name": "from the tests 6", "in": {"documentKind":"unknown","incognito":true,"page":"https://example.test/article"}, "out": false},
+  {"name": "from the tests 7", "in": {"documentKind":"unknown","incognito":false,"page":"https://example.test/article"}, "out": true},
+  {"name": "from the tests 8", "in": {"documentKind":"pdf","incognito":false,"page":"https://example.test/extensionless"}, "out": false},
+  {"name": "word #010220", "in": {"documentKind":"movie","incognito":true,"page":"#010220://search.arc.net/path"}, "out": false}
+]},
+{"id": "AskOnPagePolicy.offered(in:setting:modelAvailable:)", "takes": [["window", "AskOnPagePolicy.Window"], ["setting", "Bool"], ["modelAvailable", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"modelAvailable":false,"setting":false,"window":"browser"}, "out": false},
+  {"name": "edge 2", "in": {"modelAvailable":false,"setting":false,"window":"peek"}, "out": false},
+  {"name": "edge 3", "in": {"modelAvailable":true,"setting":true,"window":"browser"}, "out": true},
+  {"name": "edge 4", "in": {"modelAvailable":false,"setting":false,"window":"littleWindow"}, "out": false},
+  {"name": "edge 5", "in": {"modelAvailable":true,"setting":false,"window":"browser"}, "out": false},
+  {"name": "edge 6", "in": {"modelAvailable":false,"setting":true,"window":"browser"}, "out": false},
+  {"name": "edge 7", "in": {"modelAvailable":true,"setting":false,"window":"peek"}, "out": false},
+  {"name": "edge 8", "in": {"modelAvailable":false,"setting":true,"window":"peek"}, "out": false},
+  {"name": "edge 9", "in": {"modelAvailable":true,"setting":true,"window":"peek"}, "out": true},
+  {"name": "edge 10", "in": {"modelAvailable":true,"setting":false,"window":"littleWindow"}, "out": false},
+  {"name": "edge 11", "in": {"modelAvailable":false,"setting":true,"window":"littleWindow"}, "out": false},
+  {"name": "edge 12", "in": {"modelAvailable":true,"setting":true,"window":"littleWindow"}, "out": false}
+]},
+{"id": "AskOnPagePolicy.placeholder(canAsk:inConversation:)", "takes": [["canAsk", "Bool"], ["inConversation", "Bool"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"canAsk":false,"inConversation":false}, "out": "Find in page…"},
+  {"name": "edge 2", "in": {"canAsk":true,"inConversation":true}, "out": "Ask a question…"},
+  {"name": "edge 3", "in": {"canAsk":false,"inConversation":true}, "out": "Find in page…"},
+  {"name": "edge 4", "in": {"canAsk":true,"inConversation":false}, "out": "Find or ask…"}
+]},
+{"id": "AskOnPagePolicy.returnKey(query:finalZero:inConversation:canAsk:forward:)", "takes": [["query", "String"], ["finalZero", "Bool"], ["inConversation", "Bool"], ["canAsk", "Bool"], ["forward", "Bool"]], "gives": "AskOnPagePolicy.ReturnKey?", "cases": [
+  {"name": "edge 1", "in": {"canAsk":false,"finalZero":false,"forward":true,"inConversation":false,"query":" how do reactions work "}, "out": "nextMatch"},
+  {"name": "edge 2", "in": {"canAsk":false,"finalZero":false,"forward":true,"inConversation":false,"query":""}, "out": null},
+  {"name": "edge 3", "in": {"canAsk":true,"finalZero":true,"forward":true,"inConversation":false,"query":"how do reactions work"}, "out": "ask"},
+  {"name": "from the tests 1", "in": {"canAsk":true,"finalZero":false,"forward":true,"inConversation":true,"query":"solar"}, "out": "ask"},
+  {"name": "from the tests 2", "in": {"canAsk":true,"finalZero":false,"forward":true,"inConversation":false,"query":"solar"}, "out": "nextMatch"},
+  {"name": "word  ", "in": {"canAsk":false,"finalZero":false,"forward":true,"inConversation":false,"query":" "}, "out": null}
+]},
+{"id": "AskOnPagePolicy.showsAskButton(query:canAsk:)", "takes": [["query", "String"], ["canAsk", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"canAsk":false,"query":"列出"}, "out": false},
+  {"name": "edge 2", "in": {"canAsk":true,"query":"A/b/c.txt"}, "out": true},
+  {"name": "from the tests 1", "in": {"canAsk":true,"query":" "}, "out": false}
+]},
+{"id": "AskOnPagePolicy.supportsURL(_:)", "takes": [["page", "URL?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"page":"cra://settings"}, "out": false},
+  {"name": "edge 1", "in": {"page":null}, "out": false},
+  {"name": "from the tests 2", "in": {"page":"https://example.com/article"}, "out": true},
+  {"name": "from the tests 3", "in": {"page":"https://SEARCH.ARC.NET/path"}, "out": false},
+  {"name": "word #010220", "in": {"page":"#010220://example.com/article"}, "out": false}
+]},
+{"id": "AskOnPageStreamPacing.delay(at:)", "takes": [["self", "AskOnPageStreamPacing"], ["now", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"now":4.02,"self":{}}, "out": 0},
+  {"name": "edge 2", "in": {"now":18,"self":{}}, "out": 0}
+]},
+{"id": "AskOnPageStreamPacing.interval", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "AskOnPageTone.button", "takes": [["self", "AskOnPageTone"]], "gives": "(r: Double, g: Double, b: Double)", "cases": [
+  {"name": "edge 1", "in": {"self":{"themeHex":"references"}}, "out": {"b":1,"g":0.23999999999999988,"r":0.21999999999999997}},
+  {"name": "edge 2", "in": {"self":{"themeHex":"#FF0000"}}, "out": {"b":0,"g":0,"r":0.9099999999999999}},
+  {"name": "edge 3", "in": {"self":{"themeHex":"#C8CAFF"}}, "out": {"b":1,"g":0.36690120115842956,"r":0.3341176470588234}},
+  {"name": "edge 4", "in": {"self":{"themeHex":"#00FF00"}}, "out": {"b":0,"g":0.5299999999999996,"r":0}},
+  {"name": "edge 5", "in": {"self":{"themeHex":" #000000 "}}, "out": {"b":1,"g":0.23999999999999988,"r":0.21999999999999997}},
+  {"name": "edge 6", "in": {"self":{"themeHex":"#E93700"}}, "out": {"b":0,"g":0.20152318438104852,"r":0.8537254901960782}},
+  {"name": "edge 7", "in": {"self":{"themeHex":"#B9A3D9"}}, "out": {"b":0.7428265460030166,"g":0.3773695324283557,"r":0.5262594268476619}},
+  {"name": "word #01021F", "in": {"self":{"themeHex":"#01021F"}}, "out": {"b":1,"g":0.36690120115842956,"r":0.3341176470588234}},
+  {"name": "word #010220", "in": {"self":{"themeHex":"#010220"}}, "out": {"b":1,"g":0.36690120115842956,"r":0.3341176470588234}}
+]},
+{"id": "AskOnPageTone.card(dark:)", "takes": [["dark", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": 0.985},
+  {"name": "edge 2", "in": {"dark":true}, "out": 0.16}
+]},
+{"id": "AskOnPageTone.contrast(_:_:)", "takes": [["a", "(r: Double, g: Double, b: Double)"], ["b", "(r: Double, g: Double, b: Double)"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"a":{"b":0.15,"g":0.15,"r":0.15},"b":{"b":0.97,"g":0.97,"r":0.97}}, "out": 14.123749135752789},
+  {"name": "from the tests 2", "in": {"a":{"b":0.04372549019607841,"g":0.26945552469915,"r":1},"b":{"b":0,"g":0,"r":1}}, "out": 1.1616642687855443},
+  {"name": "from the tests 3", "in": {"a":{"b":0,"g":0.2156862745098039,"r":0.9137254901960784},"b":{"b":1,"g":1,"r":1}}, "out": 4.190610554564829},
+  {"name": "from the tests 4", "in": {"a":{"b":0,"g":0.2227678195741816,"r":0.9437254901960784},"b":{"b":0,"g":0,"r":1}}, "out": 1.0109033963849914},
+  {"name": "from the tests 5", "in": {"a":{"b":0.828627450980392,"g":0.9031372549019607,"r":0.716862745098039},"b":{"b":1,"g":0.9921568627450981,"r":0.9921568627450981}}, "out": 1.3506385649983197},
+  {"name": "edge 1", "in": {"a":{"b":490,"g":0.3,"r":490},"b":{"b":-2,"g":-1,"r":-2}}, "out": -14495037.030859204},
+  {"name": "edge 2", "in": {"a":{"b":0.01001,"g":0,"r":-0.333333},"b":{"b":1.776,"g":0.24,"r":1}}, "out": 12.728535597876304}
+]},
+{"id": "AskOnPageTone.minimumContrast", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4.5}
+]},
+{"id": "AskOnPageTone.question(dark:)", "takes": [["self", "AskOnPageTone"], ["dark", "Bool"]], "gives": "(r: Double, g: Double, b: Double)", "cases": [
+  {"name": "edge 1", "in": {"dark":true,"self":{"themeHex":"%2F%zz"}}, "out": {"b":1,"g":0.5128205128205128,"r":0.5}},
+  {"name": "edge 2", "in": {"dark":true,"self":{"themeHex":"#ff8800"}}, "out": {"b":0,"g":0.5333333333333333,"r":1}},
+  {"name": "edge 3", "in": {"dark":true,"self":{"themeHex":"#010220"}}, "out": {"b":1,"g":0.5475468831600439,"r":0.5241176470588236}},
+  {"name": "edge 4", "in": {"dark":false,"self":{"themeHex":"The answer is solar power."}}, "out": {"b":1,"g":0.23999999999999988,"r":0.21999999999999997}},
+  {"name": "edge 5", "in": {"dark":false,"self":{"questionOnDark":{"b":12.01,"g":16999,"r":14},"themeHex":"#ff8800"}}, "out": {"b":0,"g":0.3679999999999998,"r":0.6899999999999997}},
+  {"name": "word #01021F", "in": {"dark":true,"self":{"themeHex":"#01021F"}}, "out": {"b":1,"g":0.5475468831600439,"r":0.5241176470588236}},
+  {"name": "word #C8CAFF", "in": {"dark":true,"self":{"themeHex":"#C8CAFF"}}, "out": {"b":1,"g":0.5475468831600439,"r":0.5241176470588236}}
+]}
+]}

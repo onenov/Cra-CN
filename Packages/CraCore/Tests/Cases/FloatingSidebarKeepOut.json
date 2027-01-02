@@ -1,0 +1,107 @@
+{"format": 1, "source": "FloatingSidebarKeepOut.swift", "functions": [
+{"id": "FloatingSidebarKeepOut.popoverHangs(fromPanel:fromWindow:panelFrame:)", "takes": [["fromPanel", "[CGRect]"], ["fromWindow", "[CGRect]"], ["panelFrame", "CGRect?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"fromPanel":[{"height":200,"width":336.919,"x":800,"y":-500},{"height":499,"width":280,"x":400,"y":-500},{"height":260,"width":900,"x":-499.99,"y":-500},{"height":319.99,"width":200,"x":4,"y":255}],"fromWindow":[{"height":0.51,"width":800,"x":201,"y":0},{"height":9,"width":64,"x":12,"y":128}],"panelFrame":{"height":576,"width":0.094,"x":499.01,"y":-1}}, "out": true},
+  {"name": "edge 2", "in": {"fromPanel":[],"fromWindow":[{"height":256,"width":200,"x":0.25,"y":-0.75}],"panelFrame":null}, "out": false},
+  {"name": "edge 3", "in": {"fromPanel":[],"fromWindow":[{"height":499,"width":500,"x":1800,"y":499},{"height":500,"width":280,"x":99,"y":279}],"panelFrame":null}, "out": false},
+  {"name": "edge 4", "in": {"fromPanel":[{"height":4.01,"width":500.01,"x":0,"y":1},{"height":4,"width":701,"x":21,"y":10},{"height":899,"width":4.01,"x":0.009,"y":500.01},{"height":259,"width":0.51,"x":800,"y":499},{"height":0,"width":199,"x":4.02,"y":21},{"height":500.01,"width":810,"x":81.111,"y":30}],"fromWindow":[{"height":199.99,"width":710,"x":1.25,"y":13},{"height":280,"width":10,"x":7,"y":320},{"height":82.111,"width":500.01,"x":799,"y":259.99},{"height":0,"width":1.01,"x":0.01,"y":-700},{"height":0,"width":1,"x":24,"y":10},{"height":500.01,"width":8,"x":304,"y":901}],"panelFrame":{"height":321,"width":715.315,"x":-1,"y":900}}, "out": true},
+  {"name": "edge 5", "in": {"fromPanel":[],"fromWindow":[],"panelFrame":null}, "out": false},
+  {"name": "edge 6", "in": {"fromPanel":[],"fromWindow":[{"height":800,"width":800.01,"x":14.775,"y":3.952}],"panelFrame":{"height":14.775,"width":799,"x":14.775,"y":24.775}}, "out": true},
+  {"name": "edge 7", "in": {"fromPanel":[{"height":320,"width":760,"x":260,"y":260},{"height":320,"width":260,"x":0.1,"y":319.99}],"fromWindow":[{"height":260,"width":701,"x":1.333333,"y":320},{"height":320,"width":0,"x":1234.51,"y":280},{"height":759,"width":1.652,"x":279,"y":-319}],"panelFrame":{"height":1.5,"width":260,"x":201,"y":499}}, "out": true},
+  {"name": "edge 8", "in": {"fromPanel":[],"fromWindow":[],"panelFrame":{"height":14.775,"width":799,"x":14.775,"y":24.775}}, "out": false},
+  {"name": "edge 9", "in": {"fromPanel":[],"fromWindow":[{"height":1,"width":1,"x":10,"y":-1},{"height":7.01,"width":0,"x":0,"y":10.01}],"panelFrame":{"height":32,"width":0,"x":31,"y":3}}, "out": false},
+  {"name": "from the tests 1", "in": {"fromPanel":[],"fromWindow":[],"panelFrame":{"height":800,"width":260,"x":10,"y":10}}, "out": false},
+  {"name": "from the tests 2", "in": {"fromPanel":[],"fromWindow":[{"height":200,"width":300,"x":900,"y":700}],"panelFrame":{"height":800,"width":260,"x":10,"y":10}}, "out": false},
+  {"name": "from the tests 3", "in": {"fromPanel":[],"fromWindow":[{"height":280,"width":320,"x":200,"y":500}],"panelFrame":{"height":800,"width":260,"x":10,"y":10}}, "out": true},
+  {"name": "from the tests 4", "in": {"fromPanel":[{"height":200,"width":300,"x":900,"y":700}],"fromWindow":[],"panelFrame":{"height":800,"width":260,"x":10,"y":10}}, "out": true}
+]},
+{"id": "FloatingSidebarKeepOut.popupArrived", "takes": [["self", "FloatingSidebarKeepOut"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":{"height":2.9,"width":740.5,"x":2.9,"y":370},"popoverOpen":true,"popupAnchor":null,"popupAwaitedUntil":null,"revealedByKey":true,"sheetOpen":true,"siteControlsOpen":false}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"addressOpen":true,"folderPreviewOpen":true,"panelFrame":{"height":3,"width":1340,"x":-3,"y":3},"popoverOpen":true,"popupAnchor":{"x":-1,"y":-3},"popupAwaitedUntil":"2026-01-15T11:59:57Z","revealedByKey":false,"sheetOpen":true,"siteControlsOpen":false}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"addressOpen":true,"folderPreviewOpen":true,"panelFrame":null,"popoverOpen":true,"popupAnchor":{"x":599,"y":601},"popupAwaitedUntil":"2026-01-15T12:00:00Z","revealedByKey":false,"sheetOpen":true,"siteControlsOpen":false}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"addressOpen":true,"folderPreviewOpen":true,"panelFrame":null,"popoverOpen":false,"popupAnchor":null,"popupAwaitedUntil":null,"revealedByKey":true,"sheetOpen":true,"siteControlsOpen":false}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"addressOpen":true,"folderPreviewOpen":true,"panelFrame":null,"popoverOpen":false,"popupAnchor":{"x":3599,"y":1.1},"popupAwaitedUntil":"2026-01-15T12:00:30Z","revealedByKey":true,"sheetOpen":true,"siteControlsOpen":true}}, "out": true},
+  {"name": "edge 6", "in": {"self":{"addressOpen":true,"folderPreviewOpen":false,"panelFrame":{"height":51,"width":0.5,"x":59,"y":1},"popoverOpen":false,"popupAnchor":{"x":740,"y":599.99},"popupAwaitedUntil":"2026-01-18T12:00:00Z","revealedByKey":true,"sheetOpen":true,"siteControlsOpen":false}}, "out": true},
+  {"name": "edge 7", "in": {"self":{"addressOpen":true,"folderPreviewOpen":true,"panelFrame":{"height":1.9,"width":3,"x":255,"y":1.9},"popoverOpen":false,"popupAnchor":{"x":740,"y":3},"popupAwaitedUntil":"2026-01-15T12:00:00.500Z","revealedByKey":false,"sheetOpen":false,"siteControlsOpen":true}}, "out": true}
+]},
+{"id": "FloatingSidebarKeepOut.popupWait", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "FloatingSidebarKeepOut.revealEnds(by:openedByKey:panelFrame:)", "takes": [["end", "FloatingSidebarKeepOut.RevealEnd"], ["openedByKey", "Bool"], ["panelFrame", "CGRect?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"end":"escape","openedByKey":false,"panelFrame":{"height":39.225,"width":38.225,"x":38.225,"y":2.5}}, "out": false},
+  {"name": "edge 2", "in": {"end":{"click":[{"x":8.599,"y":799}]},"openedByKey":true,"panelFrame":null}, "out": true},
+  {"name": "edge 3", "in": {"end":"escape","openedByKey":true,"panelFrame":{"height":3,"width":12,"x":0.5,"y":0.5}}, "out": true},
+  {"name": "edge 4", "in": {"end":"escape","openedByKey":false,"panelFrame":{"height":123.99,"width":124,"x":248,"y":124}}, "out": false},
+  {"name": "edge 5", "in": {"end":{"click":[{"x":100,"y":7}]},"openedByKey":true,"panelFrame":{"height":46.37,"width":0,"x":-1,"y":0}}, "out": true},
+  {"name": "from the tests 1", "in": {"end":"escape","openedByKey":true,"panelFrame":{"height":800,"width":260,"x":0,"y":0}}, "out": true},
+  {"name": "from the tests 2", "in": {"end":"escape","openedByKey":false,"panelFrame":{"height":800,"width":260,"x":0,"y":0}}, "out": false},
+  {"name": "from the tests 3", "in": {"end":{"click":[{"x":120,"y":400}]},"openedByKey":true,"panelFrame":{"height":800,"width":260,"x":0,"y":0}}, "out": false},
+  {"name": "from the tests 4", "in": {"end":{"click":[{"x":700,"y":400}]},"openedByKey":true,"panelFrame":{"height":800,"width":260,"x":0,"y":0}}, "out": true},
+  {"name": "from the tests 5", "in": {"end":{"click":[{"x":700,"y":400}]},"openedByKey":false,"panelFrame":{"height":800,"width":260,"x":0,"y":0}}, "out": false}
+]},
+{"id": "FloatingSidebarKeepOut.revealHold", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "FloatingSidebarKeepOut.revealHolds(since:now:pointer:panelFrame:)", "takes": [["since", "Date?"], ["now", "Date"], ["pointer", "CGPoint"], ["panelFrame", "CGRect?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"now":"2026-01-15T12:00:00Z","panelFrame":{"height":0.5,"width":0.009999,"x":900,"y":65},"pointer":{"x":85.349,"y":64},"since":null}, "out": false},
+  {"name": "edge 2", "in": {"now":"2026-01-15T08:42:00Z","panelFrame":{"height":261,"width":261,"x":1439,"y":3.3},"pointer":{"x":1000.01,"y":6},"since":"2026-01-15T08:42:00Z"}, "out": true},
+  {"name": "edge 3", "in": {"now":"2026-01-15T11:00:00Z","panelFrame":null,"pointer":{"x":2.5,"y":2.49},"since":null}, "out": false},
+  {"name": "edge 4", "in": {"now":"2026-01-15T12:00:00.500Z","panelFrame":null,"pointer":{"x":100,"y":100},"since":"2025-01-15T12:00:00Z"}, "out": false},
+  {"name": "edge 5", "in": {"now":"2026-01-13T12:00:00Z","panelFrame":null,"pointer":{"x":262.5,"y":261.5},"since":"2026-01-15T11:59:59Z"}, "out": true},
+  {"name": "edge 6", "in": {"now":"2023-04-21T12:00:00Z","panelFrame":{"height":99,"width":50,"x":3,"y":-0.5},"pointer":{"x":12,"y":12},"since":null}, "out": false},
+  {"name": "edge 7", "in": {"now":"2025-12-16T12:00:00Z","panelFrame":{"height":900,"width":3.5,"x":-3.5,"y":361.317},"pointer":{"x":-2.5,"y":0.729},"since":"2026-01-15T11:45:00Z"}, "out": true},
+  {"name": "edge 8", "in": {"now":"2026-01-15T12:01:01.500Z","panelFrame":{"height":0.5,"width":3.31,"x":-0.01,"y":0},"pointer":{"x":0.373,"y":0.99},"since":"2026-01-15T12:00:02.500Z"}, "out": false},
+  {"name": "from the tests 1", "in": {"now":"2001-01-01T00:16:40Z","panelFrame":{"height":800,"width":260,"x":0,"y":0},"pointer":{"x":900,"y":400},"since":null}, "out": false},
+  {"name": "from the tests 2", "in": {"now":"2001-01-01T00:16:40.500Z","panelFrame":{"height":800,"width":260,"x":0,"y":0},"pointer":{"x":100,"y":400},"since":"2001-01-01T00:16:40Z"}, "out": false},
+  {"name": "from the tests 3", "in": {"now":"2001-01-01T00:16:42.500Z","panelFrame":{"height":800,"width":260,"x":0,"y":0},"pointer":{"x":900,"y":400},"since":"2001-01-01T00:16:40Z"}, "out": true},
+  {"name": "from the tests 4", "in": {"now":"2001-01-01T00:16:43.300Z","panelFrame":{"height":800,"width":260,"x":0,"y":0},"pointer":{"x":900,"y":400},"since":"2001-01-01T00:16:40Z"}, "out": false}
+]},
+{"id": "FloatingSidebarKeepOut.revealPressSlidesBack(revealOut:)", "takes": [["revealOut", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"revealOut":false}, "out": false},
+  {"name": "edge 2", "in": {"revealOut":true}, "out": true}
+]},
+{"id": "FloatingSidebarKeepOut.staysOut(now:)", "takes": [["self", "FloatingSidebarKeepOut"], ["now", "Date"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"now":"2026-01-15T11:59:57.100Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":{"height":0,"width":600.5,"x":32,"y":500.01},"popoverOpen":false,"popupAnchor":{"x":-0.5,"y":3.5},"popupAwaitedUntil":"2026-01-15T11:30:00Z","revealedByKey":false,"sheetOpen":false,"siteControlsOpen":true}}, "out": true},
+  {"name": "edge 2", "in": {"now":"2026-01-15T12:59:59Z","self":{"addressOpen":true,"folderPreviewOpen":false,"panelFrame":{"height":1.5,"width":269,"x":269,"y":60},"popoverOpen":false,"popupAnchor":{"x":2,"y":269},"popupAwaitedUntil":null,"revealedByKey":true,"sheetOpen":false,"siteControlsOpen":false}}, "out": true},
+  {"name": "edge 3", "in": {"now":"2026-01-12T12:00:00Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":{"height":129,"width":0,"x":33,"y":0},"popoverOpen":false,"popupAnchor":{"x":128,"y":2.9},"popupAwaitedUntil":"2026-01-15T11:00:00Z","revealedByKey":false,"sheetOpen":false,"siteControlsOpen":false}}, "out": false},
+  {"name": "edge 4", "in": {"now":"2026-01-15T11:48:20Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":{"height":101,"width":740,"x":0.01,"y":1},"popoverOpen":true,"popupAnchor":{"x":1.25,"y":599},"popupAwaitedUntil":"2026-01-15T12:00:00Z","revealedByKey":false,"sheetOpen":false,"siteControlsOpen":false}}, "out": true},
+  {"name": "edge 5", "in": {"now":"2027-01-04T12:00:00Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":null,"popoverOpen":false,"popupAnchor":{"x":2,"y":0},"popupAwaitedUntil":"2026-01-14T12:00:00Z","revealedByKey":true,"sheetOpen":true,"siteControlsOpen":true}}, "out": true},
+  {"name": "edge 6", "in": {"now":"2026-01-15T12:05:54Z","self":{"addressOpen":false,"folderPreviewOpen":true,"panelFrame":null,"popoverOpen":false,"popupAnchor":null,"popupAwaitedUntil":null,"revealedByKey":true,"sheetOpen":true,"siteControlsOpen":false}}, "out": true},
+  {"name": "edge 7", "in": {"now":"2026-01-16T00:00:00Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":null,"popoverOpen":false,"popupAnchor":{"x":100,"y":3.385},"popupAwaitedUntil":"2026-01-15T12:02:54Z","revealedByKey":false,"sheetOpen":false,"siteControlsOpen":false}}, "out": false},
+  {"name": "edge 8", "in": {"now":"2026-01-15T11:30:00Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":{"height":17,"width":269.01,"x":3,"y":4},"popoverOpen":false,"popupAnchor":null,"popupAwaitedUntil":null,"revealedByKey":false,"sheetOpen":true,"siteControlsOpen":true}}, "out": true},
+  {"name": "edge 9", "in": {"now":"2026-01-15T11:59:59Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":{"height":370,"width":702,"x":60,"y":701},"popoverOpen":false,"popupAnchor":null,"popupAwaitedUntil":"2026-01-14T23:40:00Z","revealedByKey":false,"sheetOpen":false,"siteControlsOpen":false}}, "out": false},
+  {"name": "edge 10", "in": {"now":"2026-01-15T11:55:28.100Z","self":{"addressOpen":true,"folderPreviewOpen":false,"panelFrame":{"height":109.769,"width":0.5,"x":354,"y":478.489},"popoverOpen":true,"popupAnchor":null,"popupAwaitedUntil":"2026-01-15T11:59:57.100Z","revealedByKey":true,"sheetOpen":false,"siteControlsOpen":true}}, "out": true},
+  {"name": "from the tests 1", "in": {"now":"2001-01-01T00:16:40Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":null,"popoverOpen":false,"popupAnchor":null,"popupAwaitedUntil":null,"revealedByKey":false,"sheetOpen":false,"siteControlsOpen":true}}, "out": true},
+  {"name": "from the tests 2", "in": {"now":"2001-01-01T00:16:40Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":null,"popoverOpen":false,"popupAnchor":null,"popupAwaitedUntil":null,"revealedByKey":false,"sheetOpen":false,"siteControlsOpen":false}}, "out": false},
+  {"name": "from the tests 3", "in": {"now":"2026-12-30T01:04:50.448Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":null,"popoverOpen":false,"popupAnchor":null,"popupAwaitedUntil":null,"revealedByKey":true,"sheetOpen":false,"siteControlsOpen":false}}, "out": true},
+  {"name": "from the tests 4", "in": {"now":"2026-12-30T01:04:50.448Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":null,"popoverOpen":false,"popupAnchor":null,"popupAwaitedUntil":null,"revealedByKey":false,"sheetOpen":false,"siteControlsOpen":false}}, "out": false},
+  {"name": "from the tests 5", "in": {"now":"2001-01-01T00:16:40Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":null,"popoverOpen":false,"popupAnchor":{"x":354,"y":740},"popupAwaitedUntil":null,"revealedByKey":false,"sheetOpen":false,"siteControlsOpen":false}}, "out": false},
+  {"name": "from the tests 6", "in": {"now":"2001-01-01T00:16:40Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":{"height":700,"width":269,"x":100,"y":100},"popoverOpen":false,"popupAnchor":null,"popupAwaitedUntil":null,"revealedByKey":false,"sheetOpen":true,"siteControlsOpen":false}}, "out": true},
+  {"name": "from the tests 7", "in": {"now":"2001-01-01T00:16:40Z","self":{"addressOpen":false,"folderPreviewOpen":false,"panelFrame":{"height":700,"width":269,"x":100,"y":100},"popoverOpen":true,"popupAnchor":null,"popupAwaitedUntil":null,"revealedByKey":false,"sheetOpen":false,"siteControlsOpen":false}}, "out": true},
+  {"name": "from the tests 8", "in": {"now":"2001-01-01T00:16:40Z","self":{"addressOpen":true,"folderPreviewOpen":false,"panelFrame":{"height":700,"width":269,"x":100,"y":100},"popoverOpen":false,"popupAnchor":null,"popupAwaitedUntil":null,"revealedByKey":false,"sheetOpen":false,"siteControlsOpen":false}}, "out": true}
+]},
+{"id": "SiteControlsPopupAnchor.buttonMidX(given:underPointer:sliders:pointerX:)", "takes": [["given", "CGRect?"], ["underPointer", "CGRect?"], ["sliders", "CGRect?"], ["pointerX", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"given":{"height":0.122,"width":915.99,"x":40,"y":1440.01},"pointerX":25,"sliders":{"height":0,"width":1441.01,"x":-28,"y":0.01},"underPointer":{"height":0,"width":5,"x":10,"y":316}}, "out": 497.995},
+  {"name": "edge 2", "in": {"given":null,"pointerX":900,"sliders":null,"underPointer":null}, "out": 900},
+  {"name": "edge 3", "in": {"given":{"height":0.51,"width":3.01,"x":2.5,"y":2.5},"pointerX":688.226,"sliders":null,"underPointer":null}, "out": 4.005},
+  {"name": "edge 4", "in": {"given":{"height":4,"width":3,"x":160.531,"y":160.521},"pointerX":4,"sliders":{"height":0,"width":4,"x":160.521,"y":160.531},"underPointer":null}, "out": 162.031},
+  {"name": "edge 5", "in": {"given":{"height":3.01,"width":3,"x":-1.5,"y":3},"pointerX":-0.5,"sliders":{"height":2,"width":0,"x":0.5,"y":300},"underPointer":{"height":32,"width":0.5,"x":748,"y":100.99}}, "out": 0},
+  {"name": "edge 6", "in": {"given":null,"pointerX":-0.656667,"sliders":null,"underPointer":{"height":1,"width":901,"x":15.99,"y":-0.666667}}, "out": 466.49},
+  {"name": "edge 7", "in": {"given":{"height":1865,"width":1865,"x":948,"y":1864},"pointerX":301,"sliders":null,"underPointer":{"height":2,"width":2,"x":1851.536,"y":899}}, "out": 1880.5},
+  {"name": "edge 8", "in": {"given":{"height":380,"width":760,"x":0.09,"y":900},"pointerX":4,"sliders":{"height":0.333333,"width":748,"x":31,"y":999},"underPointer":{"height":1,"width":35,"x":59,"y":35}}, "out": 380.09},
+  {"name": "from the tests 1", "in": {"given":null,"pointerX":0,"sliders":{"height":28,"width":32,"x":300,"y":748},"underPointer":null}, "out": 316},
+  {"name": "from the tests 2", "in": {"given":null,"pointerX":0,"sliders":{"height":28,"width":32,"x":300,"y":748},"underPointer":{"height":28,"width":32,"x":900,"y":760}}, "out": 916},
+  {"name": "from the tests 3", "in": {"given":{"height":28,"width":32,"x":900,"y":760},"pointerX":0,"sliders":{"height":28,"width":32,"x":300,"y":748},"underPointer":null}, "out": 916}
+]},
+{"id": "SiteControlsPopupAnchor.fromSidebar(showToolbar:openedInPaneBar:slidersFrame:urlFieldBottom:)", "takes": [["showToolbar", "Bool"], ["openedInPaneBar", "Bool"], ["slidersFrame", "CGRect?"], ["urlFieldBottom", "CGFloat?"]], "gives": "CGPoint?", "cases": [
+  {"name": "edge 1", "in": {"openedInPaneBar":true,"showToolbar":false,"slidersFrame":{"height":255,"width":0.1,"x":129,"y":129},"urlFieldBottom":29}, "out": null},
+  {"name": "edge 2", "in": {"openedInPaneBar":false,"showToolbar":false,"slidersFrame":{"height":20.99,"width":747,"x":747,"y":21},"urlFieldBottom":326}, "out": {"x":1494,"y":326}},
+  {"name": "edge 3", "in": {"openedInPaneBar":false,"showToolbar":true,"slidersFrame":null,"urlFieldBottom":-0.1}, "out": null},
+  {"name": "edge 4", "in": {"openedInPaneBar":true,"showToolbar":true,"slidersFrame":{"height":0.559,"width":4,"x":0.441,"y":32.01},"urlFieldBottom":null}, "out": null},
+  {"name": "edge 5", "in": {"openedInPaneBar":false,"showToolbar":false,"slidersFrame":null,"urlFieldBottom":null}, "out": null},
+  {"name": "edge 6", "in": {"openedInPaneBar":true,"showToolbar":true,"slidersFrame":{"height":10001,"width":799,"x":0.1,"y":8.01},"urlFieldBottom":null}, "out": null},
+  {"name": "from the tests 1", "in": {"openedInPaneBar":false,"showToolbar":false,"slidersFrame":null,"urlFieldBottom":742}, "out": null},
+  {"name": "from the tests 2", "in": {"openedInPaneBar":false,"showToolbar":true,"slidersFrame":{"height":28,"width":28,"x":326,"y":748},"urlFieldBottom":742}, "out": null},
+  {"name": "from the tests 3", "in": {"openedInPaneBar":false,"showToolbar":false,"slidersFrame":{"height":28,"width":28,"x":326,"y":748},"urlFieldBottom":742}, "out": {"x":354,"y":742}},
+  {"name": "from the tests 4", "in": {"openedInPaneBar":false,"showToolbar":false,"slidersFrame":{"height":28,"width":28,"x":326,"y":748},"urlFieldBottom":null}, "out": null}
+]}
+]}

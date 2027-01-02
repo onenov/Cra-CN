@@ -1,0 +1,50 @@
+{"format": 1, "source": "ExtensionInstallAsk.swift", "functions": [
+{"id": "ExtensionInstallAsk.Key.details", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "details"}
+]},
+{"id": "ExtensionInstallAsk.Key.extras", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "extras"}
+]},
+{"id": "ExtensionInstallAsk.Key.line", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "line"}
+]},
+{"id": "ExtensionInstallAsk.Key.name", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "name"}
+]},
+{"id": "ExtensionInstallAsk.Key.permissions", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "permissions"}
+]},
+{"id": "ExtensionInstallAsk.Key.type", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "type"}
+]},
+{"id": "ExtensionInstallDialogText.accept", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Add Extension"}
+]},
+{"id": "ExtensionInstallDialogText.acceptDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "ExtensionInstallDialogText.noPermissions", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "This extension requires no special permissions."}
+]},
+{"id": "ExtensionInstallDialogText.permissionsHeading", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "It can:"}
+]},
+{"id": "ExtensionInstallDialogText.takes(_:)", "takes": [["ask", "ExtensionInstallAsk"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"ask":{"extras":[],"kind":"other","name":"Snake","permissions":[]}}, "out": false},
+  {"name": "from the tests 2", "in": {"ask":{"extras":[],"kind":"other","name":"Snake","permissions":[{"details":[],"line":"Display notifications"}]}}, "out": false},
+  {"name": "from the tests 3", "in": {"ask":{"extras":[],"kind":"install","name":"Claude","permissions":[{"details":["claude.ai","anthropic.com","claude.com","a • b"],"line":"Read and change your data on a number of websites"},{"details":[],"line":"Display notifications"}]}}, "out": true},
+  {"name": "from the tests 4", "in": {"ask":{"extras":["siteAccess"],"kind":"other","name":"Snake","permissions":[]}}, "out": false},
+  {"name": "from the tests 5", "in": {"ask":{"extras":[],"kind":"remote","name":"Snake","permissions":[]}}, "out": false},
+  {"name": "from the tests 6", "in": {"ask":{"extras":[],"kind":"repair","name":"Snake","permissions":[]}}, "out": false},
+  {"name": "from the tests 7", "in": {"ask":{"extras":[],"kind":"request","name":"Snake","permissions":[]}}, "out": false},
+  {"name": "from the tests 8", "in": {"ask":{"extras":[],"kind":"external","name":"Snake","permissions":[]}}, "out": false},
+  {"name": "from the tests 9", "in": {"ask":{"extras":[],"kind":"install","name":"Snake","permissions":[]}}, "out": true},
+  {"name": "from the tests 10", "in": {"ask":{"extras":[],"kind":"reEnable","name":"Snake","permissions":[]}}, "out": false},
+  {"name": "from the tests 11", "in": {"ask":{"extras":[],"kind":"permissions","name":"Snake","permissions":[]}}, "out": false},
+  {"name": "from the tests 12", "in": {"ask":{"extras":["siteAccess"],"kind":"remote","name":"Snake","permissions":[]}}, "out": false},
+  {"name": "from the tests 13", "in": {"ask":{"extras":["siteAccess"],"kind":"repair","name":"Snake","permissions":[]}}, "out": false},
+  {"name": "from the tests 14", "in": {"ask":{"extras":["siteAccess"],"kind":"install","name":"Snake","permissions":[]}}, "out": false},
+  {"name": "from the tests 15", "in": {"ask":{"extras":["siteAccess"],"kind":"request","name":"Snake","permissions":[]}}, "out": false},
+  {"name": "from the tests 16", "in": {"ask":{"extras":["siteAccess"],"kind":"external","name":"Snake","permissions":[]}}, "out": false}
+]}
+]}

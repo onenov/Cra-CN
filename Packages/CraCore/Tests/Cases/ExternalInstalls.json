@@ -1,0 +1,19 @@
+{"format": 1, "source": "ExternalInstalls.swift", "functions": [
+{"id": "ExternalInstalls.isFromWebStore(settings:)", "takes": [["entry", "[String: Any]?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"entry":null}, "out": false},
+  {"name": "from the tests 2", "in": {"entry":{"location":2}}, "out": false},
+  {"name": "from the tests 3", "in": {"entry":{"from_webstore":true,"location":1}}, "out": false},
+  {"name": "edge 1", "in": {"entry":{"from_webstore":60,"loation":60,"location":{"from_webstore":[],"location":"from_webstore"}}}, "out": false},
+  {"name": "edge 2", "in": {"entry":{"a copy Cra loads from Extensions/":[{"location":["no location","a copy Cra loads from Extensions/","007"]},{"from_webstore":["from_webstore","no location","from_webstore-from_webstore"],"type":["ocation"]}]}}, "out": false},
+  {"name": "edge 3", "in": {"entry":{"from_webstore":[99,{"location":"from_webstore"}],"location":"[1,2]"}}, "out": false},
+  {"name": "edge 4", "in": {"entry":{"a copy Cra loads from Extensions/from_webstore":[1],"location":["#ff8800a copy Cra loads from Extensions/","from_webstore/a,b;c",1]}}, "out": false},
+  {"name": "edge 5", "in": {"entry":{"%2F%zz":"location","LOCATION":[false]}}, "out": false},
+  {"name": "edge 6", "in": {"entry":{"no loation":null,"not installed":"location"}}, "out": false},
+  {"name": "from the tests 4", "in": {"entry":{"from_webstore":true}}, "out": false},
+  {"name": "from the tests 5", "in": {"entry":{"from_webstore":true,"location":2}}, "out": true},
+  {"name": "from the tests 6", "in": {"entry":{"from_webstore":false,"location":6}}, "out": false}
+]},
+{"id": "ExternalInstalls.locations", "takes": [], "gives": "Set<Int>", "cases": [
+  {"name": "value", "out": [2,6]}
+]}
+]}

@@ -1,0 +1,10 @@
+{"format": 1, "source": "PageEngineOverrides.swift", "functions": [
+{"id": "PageEngineOverrides.allows(_:)", "takes": [["url", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"url":"https://"}, "out": false},
+  {"name": "from the tests 2", "in": {"url":"cra://home"}, "out": false},
+  {"name": "from the tests 3", "in": {"url":"https://example.org/page?q=a"}, "out": true}
+]},
+{"id": "PageEngineOverrides.engine(tab:url:)", "takes": [["self", "PageEngineOverrides"], ["tab", "UUID"], ["url", "String"]], "gives": "PageEngine?", "cases": [
+  {"name": "edge 1", "in": {"self":{},"tab":"00000003-0000-4000-8000-000000000003","url":"b"}, "out": null}
+]}
+]}

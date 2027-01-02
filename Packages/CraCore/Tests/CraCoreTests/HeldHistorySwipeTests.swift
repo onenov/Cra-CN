@@ -3,6 +3,51 @@ import CraCore
 import Testing
 
 struct HeldHistorySwipeTests {
+    /// Nothing opened on a held swipe, a held Back or a right-click, and cra.log didn't say why.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3109"))
+    func theLogSaysWhyNoHistoryOpened() {
+        #expect(BackForwardMenu.logLine(.back, rows: nil, error: "no DevTools session for this page")
+            == "back-forward menu: back, no history from the page (no DevTools session for this page)")
+        #expect(BackForwardMenu.logLine(.forward, rows: nil, error: nil) == "back-forward menu: forward, no history from the page (no reason given)")
+        #expect(BackForwardMenu.logLine(.back, rows: 2, error: nil) == "back-forward menu: back, 2 rows")
+    }
+
+    /// Chromium kept its arrow and went back on the lift, but the list never opened with a third contact on the trackpad.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3109"), arguments: [1, 2, 3, 4])
+    func aRestingThumbKeepsTheHold(contacts: Int) {
+        var hand = HeldHistorySwipe.Contacts()
+        for _ in 0..<3 {
+            #expect(hand.read(count: contacts, lifted: false, landed: false, cancelled: false, listOpen: false) == .follow)
+        }
+        #expect(hand.read(count: contacts, lifted: false, landed: false, cancelled: false, listOpen: true) == .follow)
+        #expect(hand.read(count: contacts, lifted: true, landed: false, cancelled: false, listOpen: true) == .lift)
+    }
+
+    @Test func theOpenListClosesWhenTheContactsChange() {
+        func open(under contacts: Int) -> HeldHistorySwipe.Contacts {
+            var hand = HeldHistorySwipe.Contacts()
+            _ = hand.read(count: contacts, lifted: false, landed: false, cancelled: false, listOpen: false)
+            return hand
+        }
+        var third = open(under: 2)
+        #expect(third.read(count: 3, lifted: false, landed: false, cancelled: false, listOpen: true) == .interrupt)
+        var landing = open(under: 2)
+        #expect(landing.read(count: 2, lifted: false, landed: true, cancelled: false, listOpen: true) == .interrupt)
+        var swapped = open(under: 2)
+        #expect(swapped.read(count: 3, lifted: true, landed: false, cancelled: false, listOpen: true) == .interrupt)
+        var gone = open(under: 3)
+        #expect(gone.read(count: 2, lifted: false, landed: false, cancelled: false, listOpen: true) == .interrupt)
+        // macOS can report two lifts one at a time: the first ends the gesture.
+        var one = open(under: 2)
+        #expect(one.read(count: 1, lifted: true, landed: false, cancelled: false, listOpen: true) == .lift)
+        // A system interruption is no lift, with the list open or not.
+        for listOpen in [true, false] {
+            var cut = open(under: 2)
+            #expect(cut.read(count: 2, lifted: true, landed: false, cancelled: true, listOpen: listOpen) == .interrupt)
+            #expect(cut.read(count: 0, lifted: false, landed: false, cancelled: false, listOpen: listOpen) == .interrupt)
+        }
+    }
+
     @Test(arguments: [BackForwardMenu.Direction.back, .forward])
     func everyPageCanBePickedInAShortWindowAtEitherEdge(direction: BackForwardMenu.Direction) {
         let count = BackForwardMenu.maxRows
@@ -201,8 +246,6 @@ struct HeldHistorySwipeTests {
         #expect(swipe.selected == 1)
         swipe.travel = .init(x: 0, y: -0.8)
         #expect(swipe.selected == 0)
-        swipe.travel = .init(x: 0, y: 0.07)
-        #expect(swipe.selected == nil)
     }
 
     @Test func forwardStartsAtTheTopAndSlidingUpPicksNewerPages() {
@@ -213,8 +256,6 @@ struct HeldHistorySwipeTests {
         #expect(swipe.selected == 1)
         swipe.travel = .init(x: 0, y: 0.6)
         #expect(swipe.selected == 2)
-        swipe.travel = .init(x: 0, y: -0.1)
-        #expect(swipe.selected == nil)
     }
 
     @Test(arguments: [true, false])
@@ -236,5 +277,87 @@ struct HeldHistorySwipeTests {
         forward.travel = .init(x: pull, y: 0)
         #expect(forward.selected == nil)
         #expect(HeldHistorySwipe(direction: .back, rows: 0, inverted: inverted).selected == nil)
+    }
+
+    /// The list closed under fingers that were still down, or they were lifted with speed left: the
+    /// rest of that gesture scrolled the page behind it.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3110"))
+    func theRestOfAGestureThatHadTheListNeverScrollsThePage() {
+        var rest = HeldHistorySwipe.Rest()
+        func takes(began: Bool, moves: Bool) -> Bool { rest.takes(began: began, moves: moves) }
+        #expect(!takes(began: false, moves: true))
+        rest.listClosed()
+        #expect(takes(began: false, moves: true))
+        // Its ending and a mouse wheel's clicks, which belong to no gesture, still arrive.
+        #expect(!takes(began: false, moves: false))
+        #expect(takes(began: false, moves: true))
+        // The next gesture is the page's own from its first event.
+        #expect(!takes(began: true, moves: false))
+        #expect(!takes(began: false, moves: true))
+    }
+
+    /// Slid past the end it opened at, the list lost its highlight and a lift went nowhere. It keeps the
+    /// nearest page, as it keeps the last one at the other end; a pull to the side is the way out.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3110"), arguments: [BackForwardMenu.Direction.back, .forward])
+    func aSlidePastEitherEndKeepsThePageThereHighlighted(direction: BackForwardMenu.Direction) {
+        let away: CGFloat = direction == .back ? -1 : 1
+        var swipe = HeldHistorySwipe(direction: direction, rows: 4, inverted: true)
+        let (nearest, last) = direction == .back ? (3, 0) : (0, 3)
+        for step in 0...50 {
+            swipe.travel = .init(x: 0, y: -away * CGFloat(step) * 0.01)
+            #expect(swipe.selected == nearest)
+        }
+        swipe.travel = .init(x: 0, y: away * 0.5)
+        #expect(swipe.selected == last)
+        // Pulled to the side from past the end, it still lets go of the page.
+        var pulled = HeldHistorySwipe(direction: direction, rows: 4, inverted: true)
+        pulled.travel = .init(x: away * 0.05, y: -away * 0.07)
+        #expect(pulled.selected == nil)
+    }
+
+    /// Fingers sliding along the list never move quite straight. The drift of a long slide closed the
+    /// list while it was still held; a pull to the side still closes it, wherever the fingers are.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3110"), arguments: [BackForwardMenu.Direction.back, .forward])
+    func aLongSlideThatDriftsSidewaysKeepsTheListOpen(direction: BackForwardMenu.Direction) {
+        let away: CGFloat = direction == .back ? -1 : 1
+        var swipe = HeldHistorySwipe(direction: direction, rows: 5, inverted: true)
+        // Along the whole list, a sixth as far to the side as along it.
+        for step in 1...40 {
+            let along = CGFloat(step) * 0.01
+            swipe.travel = .init(x: away * along / 6, y: away * along)
+            #expect(!swipe.cancels(travel: swipe.travel))
+            #expect(swipe.selected != nil)
+        }
+        // Back where it started, with the drift still there.
+        swipe.travel = .init(x: away * 0.065, y: 0)
+        #expect(!swipe.cancels(travel: swipe.travel))
+        #expect(swipe.selected == (direction == .back ? 4 : 0))
+        swipe.travel = .init(x: away * 0.11, y: 0)
+        #expect(swipe.cancels(travel: swipe.travel))
+        // A short pull is still enough before the fingers have gone anywhere.
+        let fresh = HeldHistorySwipe(direction: direction, rows: 5, inverted: true)
+        #expect(fresh.cancels(travel: .init(x: away * 0.041, y: 0)))
+    }
+
+    /// A Magic Mouse sends scroll points and no touches, so a swipe held with it never opened the list.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3109"), arguments: [true, false])
+    func aMagicMousesPointsMoveTheSelectionAsFingersDo(inverted: Bool) {
+        // The finger slides towards the user: with natural scrolling the points go down with it, without it up.
+        let down: CGFloat = inverted ? 1 : -1
+        var swipe = HeldHistorySwipe(direction: .back, rows: 3, inverted: inverted)
+        #expect(swipe.selected == 2, "the nearest page")
+        swipe.travel = HeldHistorySwipe.mouseTravel(CGSize(width: 0, height: 41 * down), inverted: inverted)
+        #expect(swipe.selected == 1, "a row is 40 points")
+        swipe.travel = HeldHistorySwipe.mouseTravel(CGSize(width: 3, height: 82 * down), inverted: inverted)
+        #expect(swipe.selected == 0)
+        // Points to the left take a swipe back away again, whichever way the finger went for them.
+        #expect(swipe.cancels(travel: HeldHistorySwipe.mouseTravel(CGSize(width: -60, height: 0), inverted: inverted)))
+        #expect(!swipe.cancels(travel: HeldHistorySwipe.mouseTravel(CGSize(width: 60, height: 0), inverted: inverted)))
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3109"))
+    func aMagicMousesSwipeHoldsOnceLettingGoWouldNavigate() {
+        #expect(HeldHistorySwipe.mouseIsFarEnough(0.3) && HeldHistorySwipe.mouseIsFarEnough(-0.4))
+        #expect(!HeldHistorySwipe.mouseIsFarEnough(0.29) && !HeldHistorySwipe.mouseIsFarEnough(-0.1))
     }
 }

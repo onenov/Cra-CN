@@ -1,0 +1,12 @@
+{"format": 1, "source": "InWindowOrder.swift", "functions": [
+{"id": "InWindowOrder.under(_:siblings:)", "takes": [["level", "CGFloat"], ["siblings", "[CGFloat]"]], "gives": "Int?", "cases": [
+  {"name": "from the tests 1", "in": {"level":0,"siblings":[]}, "out": null},
+  {"name": "from the tests 2", "in": {"level":800,"siblings":[0,900]}, "out": 1},
+  {"name": "from the tests 3", "in": {"level":800,"siblings":[0]}, "out": null},
+  {"name": "from the tests 4", "in": {"level":801,"siblings":[0,800,900]}, "out": 2},
+  {"name": "edge 1", "in": {"level":61,"siblings":[-0.5,-61,-0.5,4,0.1,-3,199]}, "out": 6},
+  {"name": "edge 2", "in": {"level":61,"siblings":[-0.5,-61,-0.5,4,0.1,0.846,-3,199]}, "out": 7},
+  {"name": "edge 3", "in": {"level":0,"siblings":[3.01]}, "out": 0},
+  {"name": "edge 4", "in": {"level":0,"siblings":[0.01,2.99]}, "out": 0}
+]}
+]}

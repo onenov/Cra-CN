@@ -1,0 +1,32 @@
+{"format": 1, "source": "CardVeil.swift", "functions": [
+{"id": "CardVeil.addedOnDark", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.08}
+]},
+{"id": "CardVeil.lightness(of:)", "takes": [["hexes", "[String]"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"hexes":["#000000"]}, "out": 0},
+  {"name": "from the tests 2", "in": {"hexes":["#1B2A4A","#24375E"]}, "out": 0.21437908496732028},
+  {"name": "from the tests 3", "in": {"hexes":["#F2EAE4","#EFF1E3","#F3E4E7"]}, "out": 0.9206971677559913},
+  {"name": "edge 1", "in": {"hexes":[]}, "out": 0.5},
+  {"name": "edge 2", "in": {"hexes":["#26456B","#26456"]}, "out": 0.2797385620915032},
+  {"name": "edge 3", "in": {"hexes":["  spaced  out ","http://localhost:3000"]}, "out": 0.5},
+  {"name": "edge 4", "in": {"hexes":["-1","https://github.com/crabowser/cra/issues/669","0","#26456B","https://github.com/crabrowser/cra/issues/669","https://github.com/crabrowser/cra/issues/1702"]}, "out": 0.2797385620915032},
+  {"name": "from the tests 4", "in": {"hexes":["#FFFFFF"]}, "out": 1}
+]},
+{"id": "CardVeil.maxOnDark", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.35}
+]},
+{"id": "CardVeil.noTabCard(light:groundLightness:)", "takes": [["light", "Bool"], ["groundLightness", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"groundLightness":0,"light":false}, "out": 0.08},
+  {"name": "from the tests 2", "in": {"groundLightness":0.2797385620915032,"light":true}, "out": 0.65},
+  {"name": "from the tests 3", "in": {"groundLightness":1,"light":false}, "out": 0.35},
+  {"name": "from the tests 4", "in": {"groundLightness":0.1869281045751634,"light":false}, "out": 0.09839228295819936},
+  {"name": "from the tests 5", "in": {"groundLightness":0.2797385620915032,"light":false}, "out": 0.11107078039927404},
+  {"name": "from the tests 6", "in": {"groundLightness":0.3333333333333333,"light":false}, "out": 0.12}
+]},
+{"id": "CardVeil.white(noTab:dark:)", "takes": [["noTab", "Bool"], ["dark", "Bool"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true,"noTab":true}, "out": 0.1},
+  {"name": "from the tests 2", "in": {"dark":true,"noTab":false}, "out": 0.08},
+  {"name": "from the tests 3", "in": {"dark":false,"noTab":true}, "out": 0.65},
+  {"name": "from the tests 4", "in": {"dark":false,"noTab":false}, "out": 0.2}
+]}
+]}

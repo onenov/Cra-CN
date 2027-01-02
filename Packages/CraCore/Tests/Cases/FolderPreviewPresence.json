@@ -1,0 +1,26 @@
+{"format": 1, "source": "FolderPreviewPresence.swift", "functions": [
+{"id": "FolderPreviewPresence.goesAtOnce(visible:)", "takes": [["visible", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"visible":true}, "out": false},
+  {"name": "from the tests 2", "in": {"visible":false}, "out": true}
+]},
+{"id": "FolderPreviewPresence.hasPanelToTakeAway(open:visible:attached:)", "takes": [["open", "Bool"], ["visible", "Bool"], ["attached", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"attached":true,"open":true,"visible":true}, "out": true},
+  {"name": "from the tests 2", "in": {"attached":true,"open":false,"visible":true}, "out": true},
+  {"name": "from the tests 3", "in": {"attached":true,"open":false,"visible":false}, "out": true},
+  {"name": "from the tests 4", "in": {"attached":false,"open":false,"visible":false}, "out": false},
+  {"name": "edge 1", "in": {"attached":false,"open":false,"visible":true}, "out": true},
+  {"name": "edge 2", "in": {"attached":false,"open":true,"visible":false}, "out": true},
+  {"name": "edge 3", "in": {"attached":true,"open":true,"visible":false}, "out": true},
+  {"name": "edge 4", "in": {"attached":false,"open":true,"visible":true}, "out": true}
+]},
+{"id": "FolderPreviewPresence.opensOnHover(naming:sidebarMoving:libraryShown:)", "takes": [["naming", "Bool"], ["sidebarMoving", "Bool"], ["libraryShown", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"libraryShown":false,"naming":false,"sidebarMoving":true}, "out": false},
+  {"name": "from the tests 2", "in": {"libraryShown":true,"naming":false,"sidebarMoving":false}, "out": false},
+  {"name": "from the tests 3", "in": {"libraryShown":false,"naming":true,"sidebarMoving":false}, "out": false},
+  {"name": "from the tests 4", "in": {"libraryShown":false,"naming":false,"sidebarMoving":false}, "out": true},
+  {"name": "edge 1", "in": {"libraryShown":true,"naming":false,"sidebarMoving":true}, "out": false},
+  {"name": "edge 2", "in": {"libraryShown":true,"naming":true,"sidebarMoving":false}, "out": false},
+  {"name": "edge 3", "in": {"libraryShown":false,"naming":true,"sidebarMoving":true}, "out": false},
+  {"name": "edge 4", "in": {"libraryShown":true,"naming":true,"sidebarMoving":true}, "out": false}
+]}
+]}

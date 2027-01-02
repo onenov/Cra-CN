@@ -1,0 +1,33 @@
+{"format": 1, "source": "DisplayDiagnostics.swift", "functions": [
+{"id": "DisplayDiagnostics.hz(interval:)", "takes": [["interval", "Double"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"interval":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"interval":0.008333333333333333}, "out": 120},
+  {"name": "from the tests 3", "in": {"interval":0.016683350016683352}, "out": 60},
+  {"name": "edge 1", "in": {"interval":1.01}, "out": 1},
+  {"name": "edge 2", "in": {"interval":0.333333}, "out": 3},
+  {"name": "edge 3", "in": {"interval":0.24}, "out": 4}
+]},
+{"id": "DisplayDiagnostics.line", "takes": [["self", "DisplayDiagnostics"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"builtIn":false,"height":1440,"main":false,"maximumHz":0,"minimumHz":200,"scale":1,"width":3440}}, "out": "external 3440x1440@1x, 0 Hz"},
+  {"name": "edge 2", "in": {"self":{"builtIn":true,"height":1169,"main":true,"maximumHz":120,"minimumHz":24,"scale":2,"width":1800}}, "out": "built-in 1800x1169@2x, 120 Hz (variable from 24), main"},
+  {"name": "edge 3", "in": {"self":{"builtIn":false,"height":0,"main":false,"maximumHz":200,"minimumHz":200,"scale":1,"width":3440}}, "out": "external 3440x0@1x, 200 Hz"},
+  {"name": "edge 4", "in": {"self":{"builtIn":false,"height":1440,"main":false,"maximumHz":60,"minimumHz":200,"scale":1,"width":3440}}, "out": "external 3440x1440@1x, 60 Hz"},
+  {"name": "edge 5", "in": {"self":{"builtIn":false,"height":1440,"main":false,"maximumHz":120,"minimumHz":200,"scale":1,"width":3440}}, "out": "external 3440x1440@1x, 120 Hz"},
+  {"name": "edge 6", "in": {"self":{"builtIn":false,"height":1440,"main":false,"maximumHz":0,"minimumHz":200,"scale":1,"width":2}}, "out": "external 2x1440@1x, 0 Hz"}
+]},
+{"id": "DisplayDiagnostics.mixedRates(_:)", "takes": [["displays", "[DisplayDiagnostics]"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"displays":[{"builtIn":true,"height":1169,"main":true,"maximumHz":120,"minimumHz":24,"scale":2,"width":1800}]}, "out": false},
+  {"name": "from the tests 2", "in": {"displays":[{"builtIn":true,"height":1169,"main":true,"maximumHz":120,"minimumHz":24,"scale":2,"width":1800},{"builtIn":false,"height":1440,"main":false,"maximumHz":0,"minimumHz":200,"scale":1,"width":3440}]}, "out": false},
+  {"name": "edge 1", "in": {"displays":[{"builtIn":false,"height":6,"main":true,"maximumHz":5,"minimumHz":12,"scale":11,"width":12},{"builtIn":true,"height":1169,"main":false,"maximumHz":120,"minimumHz":24,"scale":2,"width":1800},{"builtIn":true,"height":1169,"main":true,"maximumHz":120,"minimumHz":24,"scale":2,"width":12}]}, "out": true},
+  {"name": "edge 2", "in": {"displays":[]}, "out": false},
+  {"name": "edge 3", "in": {"displays":[{"builtIn":false,"height":1440,"main":false,"maximumHz":200,"minimumHz":200,"scale":1,"width":3440},{"builtIn":false,"height":-1,"main":false,"maximumHz":120,"minimumHz":200,"scale":1,"width":3440},{"builtIn":false,"height":1440,"main":false,"maximumHz":120,"minimumHz":200,"scale":1,"width":3440},{"builtIn":false,"height":1169,"main":true,"maximumHz":120,"minimumHz":24,"scale":2,"width":1800}]}, "out": true}
+]},
+{"id": "DisplayDiagnostics.summary(_:)", "takes": [["displays", "[DisplayDiagnostics]"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"displays":[{"builtIn":true,"height":1169,"main":true,"maximumHz":120,"minimumHz":24,"scale":2,"width":1800}]}, "out": "Displays: 1\n  built-in 1800x1169@2x, 120 Hz (variable from 24), main"},
+  {"name": "from the tests 2", "in": {"displays":[{"builtIn":true,"height":1169,"main":true,"maximumHz":120,"minimumHz":24,"scale":2,"width":1800},{"builtIn":false,"height":1440,"main":false,"maximumHz":200,"minimumHz":200,"scale":1,"width":3440}]}, "out": "Displays: 2, mixed refresh rates\n  built-in 1800x1169@2x, 120 Hz (variable from 24), main\n  external 3440x1440@1x, 200 Hz"},
+  {"name": "from the tests 3", "in": {"displays":[]}, "out": "Displays: none"},
+  {"name": "edge 1", "in": {"displays":[{"builtIn":false,"height":1169,"main":true,"maximumHz":120,"minimumHz":24,"scale":2,"width":1800},{"builtIn":true,"height":1169,"main":true,"maximumHz":120,"minimumHz":24,"scale":2,"width":1800},{"builtIn":true,"height":23,"main":false,"maximumHz":64,"minimumHz":23,"scale":1000,"width":24},{"builtIn":false,"height":1440,"main":false,"maximumHz":200,"minimumHz":200,"scale":1,"width":3440}]}, "out": "Displays: 4, mixed refresh rates\n  external 1800x1169@2x, 120 Hz (variable from 24), main\n  built-in 1800x1169@2x, 120 Hz (variable from 24), main\n  built-in 24x23@1000x, 64 Hz (variable from 23)\n  external 3440x1440@1x, 200 Hz"},
+  {"name": "edge 2", "in": {"displays":[{"builtIn":true,"height":1169,"main":true,"maximumHz":120,"minimumHz":24,"scale":2,"width":1800},{"builtIn":true,"height":1169,"main":false,"maximumHz":120,"minimumHz":24,"scale":2,"width":1800},{"builtIn":true,"height":1440,"main":false,"maximumHz":0,"minimumHz":200,"scale":1,"width":3440},{"builtIn":false,"height":1440,"main":false,"maximumHz":119,"minimumHz":200,"scale":1,"width":3440}]}, "out": "Displays: 4, mixed refresh rates\n  built-in 1800x1169@2x, 120 Hz (variable from 24), main\n  built-in 1800x1169@2x, 120 Hz (variable from 24)\n  built-in 3440x1440@1x, 0 Hz\n  external 3440x1440@1x, 119 Hz"},
+  {"name": "edge 3", "in": {"displays":[{"builtIn":true,"height":1169,"main":true,"maximumHz":120,"minimumHz":200,"scale":2,"width":1800},{"builtIn":true,"height":0,"main":true,"maximumHz":200,"minimumHz":24,"scale":199,"width":-32},{"builtIn":true,"height":-1,"main":true,"maximumHz":199,"minimumHz":10000,"scale":0,"width":5000}]}, "out": "Displays: 3, mixed refresh rates\n  built-in 1800x1169@2x, 120 Hz, main\n  built-in -32x0@199x, 200 Hz (variable from 24), main\n  built-in 5000x-1@0x, 199 Hz, main"}
+]}
+]}

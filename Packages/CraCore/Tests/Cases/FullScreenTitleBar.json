@@ -1,0 +1,20 @@
+{"format": 1, "source": "FullScreenTitleBar.swift", "functions": [
+{"id": "FullScreenTitleBar.backed(webKitFullscreen:)", "takes": [["state", "WebKitFullscreenClose.State"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"state":"out"}, "out": false},
+  {"name": "edge 2", "in": {"state":"exiting"}, "out": false},
+  {"name": "edge 3", "in": {"state":"entering"}, "out": false},
+  {"name": "edge 4", "in": {"state":"inFullscreen"}, "out": true}
+]},
+{"id": "FullScreenTitleBar.backed(windowFullScreen:pageFullscreen:)", "takes": [["windowFullScreen", "Bool"], ["pageFullscreen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"pageFullscreen":false,"windowFullScreen":false}, "out": false},
+  {"name": "edge 2", "in": {"pageFullscreen":false,"windowFullScreen":true}, "out": false},
+  {"name": "edge 3", "in": {"pageFullscreen":true,"windowFullScreen":false}, "out": false},
+  {"name": "edge 4", "in": {"pageFullscreen":true,"windowFullScreen":true}, "out": true}
+]},
+{"id": "FullScreenTitleBar.transparent(windowFullScreen:pageFullscreen:)", "takes": [["windowFullScreen", "Bool"], ["pageFullscreen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"pageFullscreen":false,"windowFullScreen":false}, "out": true},
+  {"name": "edge 2", "in": {"pageFullscreen":false,"windowFullScreen":true}, "out": true},
+  {"name": "edge 3", "in": {"pageFullscreen":true,"windowFullScreen":false}, "out": true},
+  {"name": "edge 4", "in": {"pageFullscreen":true,"windowFullScreen":true}, "out": false}
+]}
+]}

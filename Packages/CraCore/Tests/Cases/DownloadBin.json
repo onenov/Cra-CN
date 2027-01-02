@@ -1,0 +1,94 @@
+{"format": 1, "source": "DownloadBin.swift", "functions": [
+{"id": "DownloadBin.badgeSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 20}
+]},
+{"id": "DownloadBin.disc", "takes": [], "gives": "RGB", "cases": [
+  {"name": "value", "out": {"b":0.9882352941176471,"g":0.9137254901960784,"r":0.8980392156862745}}
+]},
+{"id": "DownloadBin.flies(asksWhereToSave:hasFileName:)", "takes": [["asksWhereToSave", "Bool"], ["hasFileName", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"asksWhereToSave":false,"hasFileName":false}, "out": true},
+  {"name": "edge 2", "in": {"asksWhereToSave":false,"hasFileName":true}, "out": true},
+  {"name": "edge 3", "in": {"asksWhereToSave":true,"hasFileName":false}, "out": false},
+  {"name": "edge 4", "in": {"asksWhereToSave":true,"hasFileName":true}, "out": true}
+]},
+{"id": "DownloadBin.flies(windowVisible:onActiveSpace:libraryShown:openedByAddress:)", "takes": [["windowVisible", "Bool"], ["onActiveSpace", "Bool"], ["libraryShown", "Bool"], ["openedByAddress", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"libraryShown":true,"onActiveSpace":true,"openedByAddress":true,"windowVisible":true}, "out": false},
+  {"name": "from the tests 2", "in": {"libraryShown":true,"onActiveSpace":true,"openedByAddress":false,"windowVisible":true}, "out": true},
+  {"name": "edge 1", "in": {"libraryShown":false,"onActiveSpace":false,"openedByAddress":false,"windowVisible":false}, "out": false},
+  {"name": "edge 2", "in": {"libraryShown":false,"onActiveSpace":false,"openedByAddress":true,"windowVisible":false}, "out": false},
+  {"name": "edge 3", "in": {"libraryShown":true,"onActiveSpace":false,"openedByAddress":false,"windowVisible":false}, "out": false},
+  {"name": "edge 4", "in": {"libraryShown":true,"onActiveSpace":false,"openedByAddress":true,"windowVisible":false}, "out": false},
+  {"name": "edge 5", "in": {"libraryShown":false,"onActiveSpace":true,"openedByAddress":false,"windowVisible":false}, "out": false},
+  {"name": "edge 6", "in": {"libraryShown":false,"onActiveSpace":true,"openedByAddress":true,"windowVisible":false}, "out": false},
+  {"name": "edge 7", "in": {"libraryShown":true,"onActiveSpace":true,"openedByAddress":false,"windowVisible":false}, "out": false},
+  {"name": "edge 8", "in": {"libraryShown":true,"onActiveSpace":true,"openedByAddress":true,"windowVisible":false}, "out": false},
+  {"name": "edge 9", "in": {"libraryShown":false,"onActiveSpace":false,"openedByAddress":false,"windowVisible":true}, "out": false},
+  {"name": "edge 10", "in": {"libraryShown":false,"onActiveSpace":false,"openedByAddress":true,"windowVisible":true}, "out": false},
+  {"name": "edge 11", "in": {"libraryShown":true,"onActiveSpace":false,"openedByAddress":false,"windowVisible":true}, "out": false},
+  {"name": "edge 12", "in": {"libraryShown":true,"onActiveSpace":false,"openedByAddress":true,"windowVisible":true}, "out": false},
+  {"name": "edge 13", "in": {"libraryShown":false,"onActiveSpace":true,"openedByAddress":false,"windowVisible":true}, "out": false},
+  {"name": "edge 14", "in": {"libraryShown":false,"onActiveSpace":true,"openedByAddress":true,"windowVisible":true}, "out": false}
+]},
+{"id": "DownloadBin.hidingTakesBin(_:binID:binPath:)", "takes": [["hidden", "DownloadList.Listed"], ["binID", "UInt32"], ["binPath", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"binID":256,"binPath":" a,b;c ","hidden":{"live":[{"bytesPerSecond":23,"failed":false,"hold":"dangerous","id":21,"moved":"2026-01-15T12:00:03Z","name":" a,b;c ","path":"a/b/c.txt","percent":3,"received":3,"sampleBytes":3,"started":"2026-01-12T12:00:00Z","total":1440,"updated":"2026-01-07T12:00:00Z"}]}}, "out": false},
+  {"name": "edge 2", "in": {"binID":4,"binPath":"192.168.0.1","hidden":{"finished":[{"date":"2027-01-15T08:03:19Z","id":"000000C8-0000-4000-8000-0000000000C8","path":"/Downloads/199"}]}}, "out": false},
+  {"name": "edge 3", "in": {"binID":8,"binPath":"","hidden":{"live":[{"bytesPerSecond":null,"cancelled":false,"failed":false,"hold":null,"host":null,"id":1,"incognito":false,"moved":"2027-01-15T08:00:00Z","name":"big.dmg","path":"/Downloads/big.dmg","paused":false,"percent":25,"received":500,"sampleAt":"distantPast","sampleBytes":0,"started":"2027-01-15T08:00:00Z","total":5,"updated":"2027-01-15T08:00:00Z","url":""}]}}, "out": false},
+  {"name": "edge 4", "in": {"binID":1,"binPath":"","hidden":{"live":[{"host":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","id":100,"incognito":false,"name":"/javascript:alert(1)","path":"a","paused":true,"percent":199,"received":100,"sampleBytes":2,"started":"2026-01-15T12:00:00Z","total":7,"updated":"2026-01-15T12:00:08Z"}]}}, "out": false},
+  {"name": "edge 5", "in": {"binID":127,"binPath":"HTTPS://USER:PW@EXAMPLE.COM:8443/A%20B","hidden":{"live":[{"bytesPerSecond":null,"cancelled":false,"failed":false,"hold":"blocked","host":null,"id":1,"incognito":false,"moved":"2026-12-29T21:23:20.665Z","name":"pack.zip","path":"/tmp/pack.zip","paused":false,"percent":100,"received":5,"sampleAt":"distantPast","sampleBytes":0,"started":"2026-12-29T21:23:20.665Z","total":5,"updated":"2026-12-29T21:23:20.665Z","url":""}]}}, "out": false},
+  {"name": "edge 6", "in": {"binID":1,"binPath":"/d/a.pdf","hidden":{"finished":[{"date":"2027-01-15T08:00:24Z","id":"00000019-0000-4000-8000-000000000019","path":"/Downloads/24","profile":""}]}}, "out": false},
+  {"name": "edge 7", "in": {"binID":3,"binPath":"A","hidden":{"finished":[{"date":"2026-01-13T12:00:00Z","id":"00000008-0000-4000-8000-000000000008","incognito":true,"path":"0"}]}}, "out": false},
+  {"name": "edge 8", "in": {"binID":3,"binPath":"/d/a.pdf","hidden":{"finished":[{"date":"2027-01-15T08:00:15Z","id":"00000010-0000-4000-8000-000000000010","path":"/Downloads/15","profile":"\nb\tc"}]}}, "out": false},
+  {"name": "edge 9", "in": {"binID":2,"binPath":"/d/a.pdf-1","hidden":{"live":[{"cancelled":true,"failed":true,"hold":"insecure","host":"#ff8800","id":4,"incognito":false,"moved":"2026-01-13T12:00:59Z","name":"/d/other.zip","path":"/d/other.zip","percent":10000,"received":5,"sampleAt":"1970-01-01T00:00:00Z","sampleBytes":7,"started":"2026-01-15T12:00:59Z","total":1,"updated":"2026-01-15T11:59:52Z","url":"true/d/b.pdf"}]}}, "out": false},
+  {"name": "from the tests 1", "in": {"binID":3,"binPath":"","hidden":{"finished":[{"date":"2026-12-30T01:04:50.261Z","id":"00000001-0000-4000-8000-000000000001","path":""}]}}, "out": false},
+  {"name": "from the tests 2", "in": {"binID":3,"binPath":"/d/a.pdf","hidden":{"finished":[{"date":"2026-12-30T01:04:50.261Z","id":"00000001-0000-4000-8000-000000000001","path":"/d/a.pdf"}]}}, "out": true},
+  {"name": "from the tests 3", "in": {"binID":3,"binPath":"/d/b.pdf","hidden":{"finished":[{"date":"2026-12-30T01:04:50.261Z","id":"00000001-0000-4000-8000-000000000001","path":"/d/a.pdf"}]}}, "out": false},
+  {"name": "from the tests 4", "in": {"binID":7,"binPath":"","hidden":{"live":[{"bytesPerSecond":null,"cancelled":true,"failed":false,"hold":null,"host":null,"id":7,"incognito":false,"moved":"2026-12-30T01:04:50.261Z","name":"big.zip","path":"/d/big.zip","paused":false,"percent":0,"received":1,"sampleAt":"distantPast","sampleBytes":0,"started":"2026-12-30T01:04:50.261Z","total":9,"updated":"2026-12-30T01:04:50.261Z","url":""}]}}, "out": true},
+  {"name": "from the tests 5", "in": {"binID":8,"binPath":"/d/other.zip","hidden":{"live":[{"bytesPerSecond":null,"cancelled":true,"failed":false,"hold":null,"host":null,"id":7,"incognito":false,"moved":"2026-12-30T01:04:50.261Z","name":"big.zip","path":"/d/big.zip","paused":false,"percent":0,"received":1,"sampleAt":"distantPast","sampleBytes":0,"started":"2026-12-30T01:04:50.261Z","total":9,"updated":"2026-12-30T01:04:50.261Z","url":""}]}}, "out": false}
+]},
+{"id": "DownloadBin.hoverArea(button:bin:binHasFile:)", "takes": [["button", "CGRect"], ["bin", "CGRect?"], ["binHasFile", "Bool"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"bin":{"height":2.5,"width":16,"x":0,"y":30},"binHasFile":true,"button":{"height":3.307,"width":800,"x":16,"y":16}}, "out": {"height":16.5,"width":816,"x":0,"y":16}},
+  {"name": "edge 2", "in": {"bin":null,"binHasFile":true,"button":{"height":255,"width":19,"x":7,"y":200.01}}, "out": {"height":255,"width":19,"x":7,"y":200.01}},
+  {"name": "edge 3", "in": {"bin":{"height":7,"width":99,"x":29,"y":7},"binHasFile":false,"button":{"height":1.01,"width":4.294,"x":4.294,"y":4.638}}, "out": {"height":1.01,"width":4.294,"x":4.294,"y":4.638}},
+  {"name": "edge 4", "in": {"bin":null,"binHasFile":true,"button":{"height":0,"width":1,"x":0,"y":0}}, "out": {"height":0,"width":1,"x":0,"y":0}},
+  {"name": "edge 5", "in": {"bin":null,"binHasFile":true,"button":{"height":30,"width":30.99,"x":-0.5,"y":31.99}}, "out": {"height":30,"width":30.99,"x":-0.5,"y":31.99}},
+  {"name": "edge 6", "in": {"bin":{"height":1,"width":28,"x":30,"y":29.99},"binHasFile":true,"button":{"height":0,"width":1,"x":0,"y":0}}, "out": {"height":30.99,"width":58,"x":0,"y":0}},
+  {"name": "edge 7", "in": {"bin":{"height":30,"width":32,"x":31,"y":255},"binHasFile":true,"button":{"height":254,"width":32,"x":255,"y":255}}, "out": {"height":254,"width":256,"x":31,"y":255}},
+  {"name": "edge 8", "in": {"bin":{"height":3.654,"width":0.010001,"x":99,"y":7},"binHasFile":false,"button":{"height":1.5,"width":1.5,"x":3.097,"y":1.5}}, "out": {"height":1.5,"width":1.5,"x":3.097,"y":1.5}},
+  {"name": "from the tests 1", "in": {"bin":{"height":32,"width":32,"x":7,"y":-14},"binHasFile":true,"button":{"height":28,"width":28,"x":0,"y":0}}, "out": {"height":42,"width":39,"x":0,"y":-14}},
+  {"name": "from the tests 2", "in": {"bin":{"height":32,"width":32,"x":7,"y":-14},"binHasFile":false,"button":{"height":28,"width":28,"x":0,"y":0}}, "out": {"height":28,"width":28,"x":0,"y":0}}
+]},
+{"id": "DownloadBin.ink", "takes": [], "gives": "RGB", "cases": [
+  {"name": "value", "out": {"b":1,"g":0.1803921568627451,"r":0.16470588235294117}}
+]},
+{"id": "DownloadBin.marksFinish(finished:)", "takes": [["finished", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"finished":true}, "out": false},
+  {"name": "from the tests 2", "in": {"finished":false}, "out": false}
+]},
+{"id": "DownloadBin.page(binShown:last:)", "takes": [["binShown", "Bool"], ["last", "LibraryPage"]], "gives": "LibraryPage", "cases": [
+  {"name": "edge 1", "in": {"binShown":false,"last":"media"}, "out": "media"},
+  {"name": "edge 2", "in": {"binShown":false,"last":"easels"}, "out": "easels"},
+  {"name": "edge 3", "in": {"binShown":false,"last":"spaces"}, "out": "spaces"},
+  {"name": "edge 4", "in": {"binShown":false,"last":"boosts"}, "out": "boosts"},
+  {"name": "edge 5", "in": {"binShown":false,"last":"archive"}, "out": "archive"},
+  {"name": "edge 6", "in": {"binShown":false,"last":"downloads"}, "out": "downloads"},
+  {"name": "edge 7", "in": {"binShown":true,"last":"media"}, "out": "downloads"},
+  {"name": "edge 8", "in": {"binShown":true,"last":"downloads"}, "out": "downloads"},
+  {"name": "edge 9", "in": {"binShown":true,"last":"easels"}, "out": "downloads"},
+  {"name": "edge 10", "in": {"binShown":true,"last":"spaces"}, "out": "downloads"},
+  {"name": "edge 11", "in": {"binShown":true,"last":"boosts"}, "out": "downloads"},
+  {"name": "edge 12", "in": {"binShown":true,"last":"archive"}, "out": "downloads"}
+]},
+{"id": "DownloadBin.ringWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "DownloadBin.rowBadgeSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "DownloadBin.showsFile(running:)", "takes": [["running", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"running":false}, "out": true},
+  {"name": "edge 2", "in": {"running":true}, "out": false}
+]},
+{"id": "DownloadBin.trackOpacity", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.3}
+]}
+]}

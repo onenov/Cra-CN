@@ -1,0 +1,12 @@
+{"format": 1, "source": "SpaceCardReorder.swift", "functions": [
+{"id": "SpaceCardReorder.preview(_:moving:x:width:gap:)", "takes": [["order", "[String]"], ["id", "String"], ["x", "Double"], ["width", "Double"], ["gap", "Double"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"gap":24,"id":"JAVASCRIPT:ALERT(1)","order":["A","A"],"width":99.99,"x":310}, "out": ["A","A"]},
+  {"name": "edge 2", "in": {"gap":1.5,"id":" B","order":["A"],"width":0.333333,"x":551}, "out": ["A"]},
+  {"name": "edge 3", "in": {"gap":0,"id":"A","order":["B","null","a,b;c"],"width":24.01,"x":240}, "out": ["B","null","a,b;c"]},
+  {"name": "edge 4", "in": {"gap":3,"id":"C","order":["A","B","cmd+shift+t","chrme://settings","a","cmd+shift+t","../../etc","3.5"],"width":1000.01,"x":1.99}, "out": ["A","B","cmd+shift+t","chrme://settings","a","cmd+shift+t","../../etc","3.5"]},
+  {"name": "edge 5", "in": {"gap":5,"id":"A","order":[],"width":240,"x":49.352}, "out": []},
+  {"name": "edge 6", "in": {"gap":238,"id":"../../etc","order":["a,b;c","*.example.com"],"width":286,"x":60}, "out": ["a,b;c","*.example.com"]},
+  {"name": "edge 7", "in": {"gap":10000,"id":"B","order":["B"," B ","B","B","B","B"],"width":10000.01,"x":10000}, "out": ["B"," B ","B","B","B","B"]},
+  {"name": "edge 8", "in": {"gap":0.5,"id":"file:///Users/me/a.pdf","order":["B","cmd+shift+t","a","cmd+shift+t","../../etc","3.5"],"width":1.896,"x":22.25}, "out": ["B","cmd+shift+t","a","cmd+shift+t","../../etc","3.5"]}
+]}
+]}

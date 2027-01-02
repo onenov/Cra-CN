@@ -1,0 +1,23 @@
+{"format": 1, "source": "MediaPause.swift", "functions": [
+{"id": "MediaPause.Scope.Names.isEmpty", "takes": [["self", "MediaPause.Scope.Names"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"spaces":["00000004-0000-4000-8000-000000000004","00000006-0000-4000-8000-000000000006","00000007-0000-4000-8000-000000000007"],"tabs":["00000004-0000-4000-8000-000000000004","00000007-0000-4000-8000-000000000007","00000005-0000-4000-8000-000000000005"],"windows":["00000004-0000-4000-8000-000000000004"]}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"spaces":["00000005-0000-4000-8000-000000000005"],"tabs":[],"windows":[]}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"spaces":["00000005-0000-4000-8000-000000000005","00000004-0000-4000-8000-000000000004"],"tabs":["00000003-0000-4000-8000-000000000003","00000008-0000-4000-8000-000000000008"],"windows":["00000005-0000-4000-8000-000000000005","00000007-0000-4000-8000-000000000007","00000003-0000-4000-8000-000000000003","00000002-0000-4000-8000-000000000002"]}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"spaces":["00000002-0000-4000-8000-000000000002"],"tabs":[],"windows":["00000002-0000-4000-8000-000000000002"]}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"spaces":[],"tabs":["00000002-0000-4000-8000-000000000002","00000006-0000-4000-8000-000000000006"],"windows":[]}}, "out": false},
+  {"name": "edge 6", "in": {"self":{"spaces":["00000008-0000-4000-8000-000000000008"],"tabs":[],"windows":["00000008-0000-4000-8000-000000000008","00000007-0000-4000-8000-000000000007"]}}, "out": false},
+  {"name": "edge 7", "in": {"self":{"spaces":["00000006-0000-4000-8000-000000000006","00000004-0000-4000-8000-000000000004","00000003-0000-4000-8000-000000000003","00000007-0000-4000-8000-000000000007","00000002-0000-4000-8000-000000000002"],"tabs":["00000005-0000-4000-8000-000000000005"],"windows":["00000004-0000-4000-8000-000000000004","00000003-0000-4000-8000-000000000003","00000007-0000-4000-8000-000000000007"]}}, "out": false}
+]},
+{"id": "MediaPause.checkDelay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "MediaPause.outcome(answer:playingBefore:playingAfter:)", "takes": [["answer", "MediaPause.EngineAnswer?"], ["playingBefore", "Bool"], ["playingAfter", "Bool"]], "gives": "MediaPause.Outcome", "cases": [
+  {"name": "edge 1", "in": {"answer":null,"playingAfter":false,"playingBefore":true}, "out": "paused"},
+  {"name": "edge 2", "in": {"answer":{"paused":2,"resisted":3,"session":true},"playingAfter":false,"playingBefore":true}, "out": "keptPlaying"},
+  {"name": "edge 3", "in": {"answer":{"paused":0,"resisted":-1,"session":false},"playingAfter":true,"playingBefore":false}, "out": "quiet"},
+  {"name": "from the tests 1", "in": {"answer":null,"playingAfter":false,"playingBefore":false}, "out": "quiet"},
+  {"name": "from the tests 2", "in": {"answer":{"paused":1,"resisted":0,"session":true},"playingAfter":true,"playingBefore":true}, "out": "keptPlaying"},
+  {"name": "from the tests 3", "in": {"answer":{"paused":0,"resisted":0,"session":true},"playingAfter":false,"playingBefore":true}, "out": "paused"},
+  {"name": "from the tests 4", "in": {"answer":{"paused":2,"resisted":0,"session":false},"playingAfter":false,"playingBefore":false}, "out": "paused"}
+]}
+]}

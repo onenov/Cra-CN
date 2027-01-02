@@ -1,0 +1,38 @@
+{"format": 1, "source": "SpaceThemeHex.swift", "functions": [
+{"id": "SpaceThemeHex.entered(_:key:wheel:)", "takes": [["text", "String"], ["key", "[String]"], ["wheel", "SpaceThemeWheel"]], "gives": "[String]?", "cases": [
+  {"name": "from the tests 1", "in": {"key":[],"text":"#3B5BA5","wheel":"complimentary"}, "out": ["#3B5BA5"]},
+  {"name": "from the tests 2", "in": {"key":["#FF0000","#00FFFF"],"text":"#3B5BA5","wheel":"complimentary"}, "out": ["#3B5BA5","#A58734"]},
+  {"name": "from the tests 3", "in": {"key":["#FF0000","#00FF00","#0000FF"],"text":"#3B5BA5","wheel":"analogous"}, "out": ["#3B5BA5","#6F40A5","#009BA2"]},
+  {"name": "from the tests 4", "in": {"key":["#FF0000"],"text":"#112233 #445566","wheel":"complimentary"}, "out": ["#112233","#445566"]},
+  {"name": "from the tests 5", "in": {"key":["#3B5BA5","#123456"],"text":"blue","wheel":"complimentary"}, "out": null},
+  {"name": "from the tests 6", "in": {"key":["#3B5BA5","#123456"],"text":"#3b5ba5","wheel":"complimentary"}, "out": ["#3B5BA5","#123456"]},
+  {"name": "edge 1", "in": {"key":["","a/b/c.txt","#FF0000","#3B5BA5/#","key=v"," #FF0000 "],"text":"#00FF00","wheel":"analogous"}, "out": ["#00FF00","#00FF8D","#E5FC00"]},
+  {"name": "edge 2", "in": {"key":["#ff0000","#3B5BA5","#"],"text":" #00FFFF ","wheel":"analogous"}, "out": ["#00FFFF","#68A2FF","#00FF9B"]},
+  {"name": "edge 3", "in": {"key":[",#00FFFF"],"text":"#3B5","wheel":"complimentary"}, "out": ["#33BB55"]},
+  {"name": "edge 4", "in": {"key":["#FF0000","#00ff00"],"text":"#","wheel":"complimentary"}, "out": null},
+  {"name": "edge 5", "in": {"key":["sub.example.co.uk","#3B5BA5","#123456"],"text":"#0000FF","wheel":"analogous"}, "out": ["#0000FF","#B300FE","#00A6FC"]},
+  {"name": "from the tests 7", "in": {"key":["#FF0000"],"text":"3b5ba5","wheel":"complimentary"}, "out": ["#3B5BA5"]}
+]},
+{"id": "SpaceThemeHex.parse(_:)", "takes": [["text", "String"]], "gives": "[String]?", "cases": [
+  {"name": "from the tests 1", "in": {"text":""}, "out": null},
+  {"name": "from the tests 2", "in": {"text":"#f0a"}, "out": ["#FF00AA"]},
+  {"name": "from the tests 3", "in": {"text":"#"}, "out": null},
+  {"name": "from the tests 4", "in": {"text":"#112233 #445566"}, "out": ["#112233","#445566"]},
+  {"name": "from the tests 5", "in": {"text":"#112233, #445566 #778899"}, "out": ["#112233","#445566","#778899"]},
+  {"name": "from the tests 6", "in": {"text":"red"}, "out": null},
+  {"name": "edge 1", "in": {"text":"  "}, "out": null},
+  {"name": "edge 2", "in": {"text":"3.5"}, "out": null},
+  {"name": "from the tests 7", "in": {"text":"blue"}, "out": null},
+  {"name": "from the tests 8", "in": {"text":"3b5ba5"}, "out": ["#3B5BA5"]},
+  {"name": "from the tests 9", "in": {"text":"#GG0000"}, "out": null},
+  {"name": "from the tests 10", "in": {"text":"#111 #222 #333 #444"}, "out": null}
+]},
+{"id": "SpaceThemeHex.shown(_:)", "takes": [["key", "[String]"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"key":[]}, "out": ""},
+  {"name": "from the tests 2", "in": {"key":["#3B5BA5","#123456"]}, "out": "#3B5BA5"},
+  {"name": "edge 1", "in": {"key":[""]}, "out": ""},
+  {"name": "edge 2", "in": {"key":["#112233","#3B5BA5","  "]}, "out": "#112233"},
+  {"name": "edge 3", "in": {"key":["javascript:alert(1)","a/b/c.txt","blue","javascript:alert(1)","cmd+shift+t",","]}, "out": "JAVASCRIPT:ALERT(1)"},
+  {"name": "edge 4", "in": {"key":["#123456/https://github.com/crabrowser/cra/issues/1453",",","A","Arc's line while Sync is off"]}, "out": "#123456/HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/1453"}
+]}
+]}

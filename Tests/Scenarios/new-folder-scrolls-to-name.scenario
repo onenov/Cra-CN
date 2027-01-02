@@ -1,0 +1,16 @@
+# A new folder starts with its name open for typing at the top of the pinned tabs: a list scrolled to its end
+# scrolls there, so the name being typed is in sight.
+budget rss=700 stalls50=20
+profile ${FIXTURES}/LongSidebarProfile
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+cra://debug?windowSize=1280x800
+wait 2
+cra://debug?listScroll=end
+wait 1
+cra://debug?listLines=end
+expect-log list lines end: top=1 bottom=0$
+cra://action/newFolder
+wait 1.5
+cra://debug?listLines=named
+expect-log list lines named: top=0 bottom=1$
+reject-log fault:

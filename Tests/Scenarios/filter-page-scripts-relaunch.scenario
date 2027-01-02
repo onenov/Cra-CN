@@ -1,0 +1,18 @@
+# The filter lists' scriptlets are kept (Blocklists/page-scriptlets.json), so the page a relaunch brings back has them from
+# its first load, before the lists are read again.
+port 47199
+pace 0.5
+budget rss=900 stalls50=30
+
+cra://debug?blockLists=http://127.0.0.1:47199/blocklist-page-rules-kept.txt
+expect-log block lists: [0-9]+ domains, 1 added list.*, 3 scriptlets
+expect-log filter page scripts: scriptlets on
+cra://open?url=http://127.0.0.1:47199/video-player.html?n=player
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"'first:'+inlineAds+','+parsedAds+','+fetchedAds"}
+expect-log Cra cdp Runtime.evaluate .*"value":"first:0,0,0"
+expect-file Blocklists/page-scriptlets.json 127\.0\.0\.1
+relaunch
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"'kept:'+inlineAds+','+parsedAds+','+fetchedAds"} Cra cdp Runtime.evaluate .*"value":"kept:0,0,0"
+reject-log fault:

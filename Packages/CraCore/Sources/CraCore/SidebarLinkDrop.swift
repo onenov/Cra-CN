@@ -78,9 +78,12 @@ public enum SidebarLinkDrop {
         "mp3", "m4a", "wav", "ogg", "oga", "opus", "flac", "aac",
     ]
 
-    /// `address` when it is a file:// URL naming a file (not a folder) Chromium shows.
+    /// `address` when it is a file:// URL naming a file (not a folder) Chromium shows. The Finder can name the file by
+    /// a reference (`file:///.file/id=…`), which Chromium can't open: that one becomes the file's path (#3247).
     static func shownFile(_ address: String) -> String? {
-        guard let url = URL(string: address), url.isFileURL, !address.hasSuffix("/"),
+        let isReference = address.hasPrefix("file:///.file/id=")
+        guard let address = isReference ? NSURL(string: address)?.filePathURL?.absoluteString : address,
+              let url = URL(string: address), url.isFileURL, !address.hasSuffix("/"),
               shownExtensions.contains(url.pathExtension.lowercased()) else { return nil }
         return address
     }

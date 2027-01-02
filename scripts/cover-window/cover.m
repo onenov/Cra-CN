@@ -13,7 +13,10 @@
 // With CRA_COVER_FULL=1 its window goes full screen, on a Space of its own, once the app is in front (#2888).
 // It is the app a link is clicked in (Slack): once Cra hands it the front (cra://debug?yieldTo=<its pid>), SIGUSR1
 // hands the front back to Cra, as LaunchServices brings Cra forward for a link clicked in Slack, before the link
-// arrives. macOS lets only the app in front do that. Built by scripts/scenario.sh's `cover` lines.
+// arrives. macOS lets only the app in front do that. SIGUSR2: once Cra's next window shows, its window goes right above
+// that one and stays there for 1.2 s (prints "over <window number>"), as the app a link came from, clicked while the
+// Little Window opens, whose last look at the browser window comes 0.3 s after it has grown in (#500).
+// Built by scripts/scenario.sh's `cover` lines.
 #import <AppKit/AppKit.h>
 
 // The first normal window in the window server's list (front to back).
@@ -116,6 +119,29 @@ int main(int argc, const char* argv[]) {
       }
     });
     dispatch_resume(link);
+    signal(SIGUSR2, SIG_IGN);
+    dispatch_source_t over = dispatch_source_create(DISPATCH_SOURCE_TYPE_SIGNAL, SIGUSR2, 0, dispatch_get_main_queue());
+    dispatch_source_set_event_handler(over, ^{
+      NSInteger before = [FrontWindow(pid)[(id)kCGWindowNumber] integerValue];
+      printf("waiting to go over\n");
+      fflush(stdout);
+      __block NSInteger next = 0;
+      __block NSTimeInterval until = 0;
+      [NSTimer scheduledTimerWithTimeInterval:0.02 repeats:YES block:^(NSTimer* t) {
+        NSTimeInterval now = NSProcessInfo.processInfo.systemUptime;
+        if (next == 0) {
+          NSInteger front = [FrontWindow(pid)[(id)kCGWindowNumber] integerValue];
+          if (front == 0 || front == before) return;
+          next = front;
+          until = now + 1.2;
+          printf("over %ld\n", (long)next);
+          fflush(stdout);
+        }
+        [w orderWindow:NSWindowAbove relativeTo:next];
+        if (now > until) [t invalidate];
+      }];
+    });
+    dispatch_resume(over);
     printf("covering %ld\n", (long)number);
     if (restart) {
       printf("restarted: pid=%d\n",

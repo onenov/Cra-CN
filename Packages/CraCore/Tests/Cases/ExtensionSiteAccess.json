@@ -1,0 +1,40 @@
+{"format": 1, "source": "ExtensionSiteAccess.swift", "functions": [
+{"id": "ExtensionSiteAccess.cantAccessTitle", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Can't Read or Change Site's Data"}
+]},
+{"id": "ExtensionSiteAccess.learnMorePage", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "https://support.google.com/chrome?p=enable_extensions"}
+]},
+{"id": "ExtensionSiteAccess.learnMoreTitle", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Learn More About Site Access"}
+]},
+{"id": "ExtensionSiteAccess.rows", "takes": [["self", "ExtensionSiteAccess"]], "gives": "[ExtensionSiteAccess.Row]", "cases": [
+  {"name": "edge 1", "in": {"self":{"choices":{"current":"onAllSites","enabled":["onClick","onAllSites"],"site":""}}}, "out": [{"checked":false,"choice":"onClick","enabled":true,"title":"When You Click the Extension"},{"checked":false,"choice":"onSite","enabled":false,"title":"On "},{"checked":true,"choice":"onAllSites","enabled":true,"title":"On All Sites"},{"checked":false,"choice":null,"enabled":false,"title":""},{"checked":false,"choice":null,"enabled":true,"title":"Learn More About Site Access"}]},
+  {"name": "edge 2", "in": {"self":"cantAccess"}, "out": []},
+  {"name": "edge 3", "in": {"self":{"choices":{"current":"onAllSites","enabled":["onSite"],"site":"about:blank"}}}, "out": [{"checked":false,"choice":"onClick","enabled":false,"title":"When You Click the Extension"},{"checked":false,"choice":"onSite","enabled":true,"title":"On about:blank"},{"checked":true,"choice":"onAllSites","enabled":false,"title":"On All Sites"},{"checked":false,"choice":null,"enabled":false,"title":""},{"checked":false,"choice":null,"enabled":true,"title":"Learn More About Site Access"}]},
+  {"name": "edge 4", "in": {"self":{"choices":{"current":null,"enabled":["onClick","onAllSites","onSite"],"site":"On All Sites"}}}, "out": [{"checked":false,"choice":"onClick","enabled":true,"title":"When You Click the Extension"},{"checked":false,"choice":"onSite","enabled":true,"title":"On On All Sites"},{"checked":false,"choice":"onAllSites","enabled":true,"title":"On All Sites"},{"checked":false,"choice":null,"enabled":false,"title":""},{"checked":false,"choice":null,"enabled":true,"title":"Learn More About Site Access"}]},
+  {"name": "edge 5", "in": {"self":{"choices":{"current":"onSite","enabled":[],"site":"Can't Read or Change Site's DataLearn More About Site Access"}}}, "out": [{"checked":false,"choice":"onClick","enabled":false,"title":"When You Click the Extension"},{"checked":true,"choice":"onSite","enabled":false,"title":"On Can't Read or Change Site's DataLearn More About Site Access"},{"checked":false,"choice":"onAllSites","enabled":false,"title":"On All Sites"},{"checked":false,"choice":null,"enabled":false,"title":""},{"checked":false,"choice":null,"enabled":true,"title":"Learn More About Site Access"}]},
+  {"name": "edge 6", "in": {"self":{"choices":{"current":"onClick","enabled":["onClick"],"site":"On "}}}, "out": [{"checked":true,"choice":"onClick","enabled":true,"title":"When You Click the Extension"},{"checked":false,"choice":"onSite","enabled":false,"title":"On On "},{"checked":false,"choice":"onAllSites","enabled":false,"title":"On All Sites"},{"checked":false,"choice":null,"enabled":false,"title":""},{"checked":false,"choice":null,"enabled":true,"title":"Learn More About Site Access"}]},
+  {"name": "edge 7", "in": {"self":{"choices":{"current":"onSite","enabled":["onClick","onSite","onAllSites"],"site":"On All Sites"}}}, "out": [{"checked":false,"choice":"onClick","enabled":true,"title":"When You Click the Extension"},{"checked":true,"choice":"onSite","enabled":true,"title":"On On All Sites"},{"checked":false,"choice":"onAllSites","enabled":true,"title":"On All Sites"},{"checked":false,"choice":null,"enabled":false,"title":""},{"checked":false,"choice":null,"enabled":true,"title":"Learn More About Site Access"}]}
+]},
+{"id": "ExtensionSiteAccess.submenuTitle", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "This Can Read and Change Site Data"}
+]},
+{"id": "ExtensionSiteAccess.title", "takes": [["self", "ExtensionSiteAccess"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"choices":{"current":"onSite","enabled":["onSite","onClick"],"site":"cantAccess"}}}, "out": "This Can Read and Change Site Data"},
+  {"name": "edge 2", "in": {"self":"cantAccess"}, "out": "Can't Read or Change Site's Data"},
+  {"name": "edge 3", "in": {"self":{"choices":{"current":"onSite","enabled":["onAllSites"],"site":"  spaced  out "}}}, "out": "This Can Read and Change Site Data"},
+  {"name": "edge 4", "in": {"self":{"choices":{"current":"onClick","enabled":[],"site":"WHEN YOU CLICK THE EXTENSION"}}}, "out": "This Can Read and Change Site Data"},
+  {"name": "edge 5", "in": {"self":{"choices":{"current":null,"enabled":["onAllSites","onClick","onSite"],"site":"This Can Read and Change Site Data"}}}, "out": "This Can Read and Change Site Data"},
+  {"name": "edge 6", "in": {"self":{"choices":{"current":"onClick","enabled":["onSite","onClick","onAllSites"],"site":"A"}}}, "out": "This Can Read and Change Site Data"},
+  {"name": "edge 7", "in": {"self":{"choices":{"current":"onAllSites","enabled":["onClick","onAllSites"],"site":"javascript:alert(1"}}}, "out": "This Can Read and Change Site Data"}
+]},
+{"id": "ExtensionSiteAccess.title(_:site:)", "takes": [["choice", "ExtensionSiteAccess.Choice"], ["site", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"choice":"onSite","site":"github.com"}, "out": "On github.com"},
+  {"name": "from the tests 2", "in": {"choice":"onClick","site":"github.com"}, "out": "When You Click the Extension"},
+  {"name": "from the tests 3", "in": {"choice":"onAllSites","site":"github.com"}, "out": "On All Sites"},
+  {"name": "from the tests 4", "in": {"choice":"onSite","site":"example.com"}, "out": "On example.com"},
+  {"name": "edge 1", "in": {"choice":"onSite","site":"Learn More About Site Access"}, "out": "On Learn More About Site Access"},
+  {"name": "edge 2", "in": {"choice":"onSite","site":"github.comWhen You Click the Extension"}, "out": "On github.comWhen You Click the Extension"}
+]}
+]}

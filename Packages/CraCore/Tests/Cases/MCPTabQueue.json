@@ -1,0 +1,16 @@
+{"format": 1, "source": "MCPTabQueue.swift", "functions": [
+{"id": "MCPTabQueue.hasWaiting(_:)", "takes": [["self", "MCPTabQueue"], ["tab", "UUID"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"tab":"00000005-0000-4000-8000-000000000005"}, "out": false}
+]},
+{"id": "MCPTabQueue.limitMs", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 12000}
+]},
+{"id": "MCPTabQueue.turn(for:held:inBatch:behindOthers:)", "takes": [["tool", "String"], ["held", "Bool"], ["inBatch", "Bool"], ["behindOthers", "Bool"]], "gives": "MCPTabQueue.Turn", "cases": [
+  {"name": "from the tests 1", "in": {"behindOthers":false,"held":true,"inBatch":true,"tool":"page_read"}, "out": "refuse"},
+  {"name": "from the tests 2", "in": {"behindOthers":false,"held":true,"inBatch":false,"tool":"page_drag"}, "out": "refuse"},
+  {"name": "from the tests 3", "in": {"behindOthers":false,"held":true,"inBatch":false,"tool":"page_read"}, "out": "wait"},
+  {"name": "from the tests 4", "in": {"behindOthers":true,"held":false,"inBatch":false,"tool":"page_drag"}, "out": "run"},
+  {"name": "from the tests 5", "in": {"behindOthers":true,"held":false,"inBatch":false,"tool":"page_read"}, "out": "wait"},
+  {"name": "from the tests 6", "in": {"behindOthers":false,"held":false,"inBatch":false,"tool":"page_read"}, "out": "run"}
+]}
+]}

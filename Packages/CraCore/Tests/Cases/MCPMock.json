@@ -1,0 +1,233 @@
+{"format": 1, "source": "MCPMock.swift", "functions": [
+{"id": "LoopbackOrigin.isSameOrigin(as:)", "takes": [["self", "LoopbackOrigin"], ["urlString", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"urlString":"https://localhost:443/api"},"urlString":"method must be one of "}, "out": false},
+  {"name": "edge 2", "in": {"self":{"urlString":"http://localhost:80"},"urlString":"Http://127.0.0.1"}, "out": false},
+  {"name": "edge 3", "in": {"self":{"urlString":"http://127.0.0.1"},"urlString":"http://localh"}, "out": false},
+  {"name": "edge 4", "in": {"self":{"urlString":"HTTP://LOCALHOST:80"},"urlString":"HTTP://LOCALHOST:80"}, "out": true},
+  {"name": "edge 5", "in": {"self":{"urlString":"https://localhost"},"urlString":"3.5http://localhost:80"}, "out": false},
+  {"name": "edge 6", "in": {"self":{"urlString":"https://localhost"},"urlString":"https://localhosthttp://localhost"}, "out": false},
+  {"name": "edge 7", "in": {"self":{"urlString":"http://127.0.0.1"},"urlString":"http://localhost:443-http://localhost"}, "out": false},
+  {"name": "edge 8", "in": {"self":{"urlString":"http://localhost:443"},"urlString":"https://user:pw@example.com:8443/a%20bhttps://localhost:443/api"}, "out": false},
+  {"name": "word [::1]", "in": {"self":{"urlString":"http://[::1]"},"urlString":"http://localh"}, "out": false},
+  {"name": "word ::1", "in": {"self":{"urlString":"http://[::1]"},"urlString":"http://localh"}, "out": false}
+]},
+{"id": "LoopbackOrigin.originString", "takes": [["self", "LoopbackOrigin"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"urlString":"http://127.0.0.1:3000"}}, "out": "http://127.0.0.1:3000"},
+  {"name": "edge 2", "in": {"self":{"urlString":"http://[::1]/%2F%zz"}}, "out": "http://[::1]"},
+  {"name": "edge 3", "in": {"self":{"urlString":"https://localhost:80"}}, "out": "https://localhost:80"},
+  {"name": "edge 4", "in": {"self":{"urlString":"http://127.0.0.1"}}, "out": "http://127.0.0.1"},
+  {"name": "edge 5", "in": {"self":{"urlString":"https://[::1]:8443"}}, "out": "https://[::1]:8443"},
+  {"name": "edge 6", "in": {"self":{"urlString":"http://localhost:443"}}, "out": "http://localhost:443"},
+  {"name": "word ::1", "in": {"self":{"urlString":"https://[::1]:8443"}}, "out": "https://[::1]:8443"}
+]},
+{"id": "MCPMock.Failure.errorDescription", "takes": [["self", "MCPMock.Failure"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":{"message":"*"}}, "out": "*"},
+  {"name": "edge 2", "in": {"self":{"message":"contentTypechrome://settings"}}, "out": "contentTypechrome://settings"},
+  {"name": "edge 3", "in": {"self":{"message":"/file:///Users/me/a.pdf"}}, "out": "/file:///Users/me/a.pdf"},
+  {"name": "edge 4", "in": {"self":{"message":"error cannot be combined with status, body, contentType or headers."}}, "out": "error cannot be combined with status, body, contentType or headers."},
+  {"name": "edge 5", "in": {"self":{"message":"METHOD"}}, "out": "METHOD"},
+  {"name": "edge 6", "in": {"self":{"message":"/ "}}, "out": "/ "},
+  {"name": "word te", "in": {"self":{"message":"error cannot be combined with status, te, contentType or headers."}}, "out": "error cannot be combined with status, te, contentType or headers."}
+]},
+{"id": "MCPMock.allowedErrorReasons", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["Failed","Aborted","TimedOut","ConnectionRefused","InternetDisconnected"]}
+]},
+{"id": "MCPMock.allowedMethods", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["DELETE","GET","HEAD","OPTIONS","PATCH","POST","PUT"]}
+]},
+{"id": "MCPMock.blockedHeaderNames", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["connection","content-length","host","keep-alive","proxy-authenticate","proxy-authorization","proxy-connection","te","trailer","transfer-encoding","upgrade"]}
+]},
+{"id": "MCPMock.defaultContentType", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "application/json; charset=utf-8"}
+]},
+{"id": "MCPMock.disabledReason", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "page_mock is off. The user can turn on Settings ▸ AI ▸ Agents ▸ Let agents run JavaScript in pages."}
+]},
+{"id": "MCPMock.globMatch(pattern:text:)", "takes": [["pattern", "String"], ["text", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"pattern":"http://localhost:3000/items?id=1","text":"a*-http://localhost:3000/items?id=1"}, "out": false},
+  {"name": "edge 2", "in": {"pattern":"https://example.com","text":"https://example.com"}, "out": true},
+  {"name": "edge 3", "in": {"pattern":"https://example.com/","text":"http://localhost:3000/items?id=1url"}, "out": false},
+  {"name": "edge 4", "in": {"pattern":"*","text":"||ads.example.com^"}, "out": true},
+  {"name": "edge 5", "in": {"pattern":"headers","text":"http://local"}, "out": false},
+  {"name": "edge 6", "in": {"pattern":"*","text":":"}, "out": true},
+  {"name": "edge 7", "in": {"pattern":"a*","text":"a"}, "out": true},
+  {"name": "edge 8", "in": {"pattern":"*","text":"👩‍👩‍👧🇩🇰"}, "out": true},
+  {"name": "edge 9", "in": {"pattern":"  spaced  out ","text":"  SPACED  OUT "}, "out": false},
+  {"name": "from the tests 1", "in": {"pattern":"http://localhost:3000/a**b","text":"http://localhost:3000/ab"}, "out": true},
+  {"name": "from the tests 2", "in": {"pattern":"http://localhost:3000/*","text":"http://localhost:3000/a/b?x=1"}, "out": true},
+  {"name": "from the tests 3", "in": {"pattern":"http://localhost:3000/api/*/detail","text":"http://localhost:3000/api/items/1"}, "out": false}
+]},
+{"id": "MCPMock.headersTypeError", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "headers must be an object mapping header names to strings."}
+]},
+{"id": "MCPMock.maxBodyBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 65536}
+]},
+{"id": "MCPMock.maxContentTypeBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 256}
+]},
+{"id": "MCPMock.maxHeaderCount", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "MCPMock.maxHeaderNameBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 128}
+]},
+{"id": "MCPMock.maxHeaderValueBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 2048}
+]},
+{"id": "MCPMock.maxListHeaderValueBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 128}
+]},
+{"id": "MCPMock.maxListPayloadBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 180000}
+]},
+{"id": "MCPMock.maxRulesPerTab", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 32}
+]},
+{"id": "MCPMock.maxTotalBodyBytesPerTab", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 262144}
+]},
+{"id": "MCPMock.maxURLPatternBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 2048}
+]},
+{"id": "MCPMock.parseRuleURL(_:tabOrigin:)", "takes": [["raw", "String"], ["tabOrigin", "LoopbackOrigin"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"raw":"*","tabOrigin":{"port":1800,"urlString":"https://localhost"}}, "out": null},
+  {"name": "edge 2", "in": {"raw":"/http://localhost:3000/","tabOrigin":{"urlString":"http://localhost:443"}}, "out": "http://localhost:443/http://localhost:3000/"},
+  {"name": "edge 3", "in": {"raw":"http://localhost:3000","tabOrigin":{"host":"/","urlString":"http://localhost:443"}}, "out": null},
+  {"name": "edge 4", "in": {"raw":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","tabOrigin":{"urlString":"http://[::1]/%2F%zz"}}, "out": null},
+  {"name": "edge 5", "in": {"raw":"clear","tabOrigin":{"scheme":"/-status","urlString":"HTTP://LOCALHOST:80"}}, "out": null},
+  {"name": "edge 6", "in": {"raw":"http://localhost:3000http://localhost:3000?a=1","tabOrigin":{"urlString":"http://localhost:443"}}, "out": null},
+  {"name": "edge 7", "in": {"raw":"https://[::1]:8443/v1/*","tabOrigin":{"urlString":"https://[::1]:8443"}}, "out": "https://[::1]:8443/v1/*"},
+  {"name": "edge 8", "in": {"raw":"//EVIL.COM/API","tabOrigin":{"scheme":"status","urlString":"http://127.0.0.1"}}, "out": null},
+  {"name": "edge 9", "in": {"raw":"https://user:pw@example.com:8443/a%20b","tabOrigin":{"urlString":"https://[::1]:8443"}}, "out": null},
+  {"name": "edge 10", "in": {"raw":"https://example.c","tabOrigin":{"port":63,"scheme":"status","urlString":"http://127.0.0.1"}}, "out": null},
+  {"name": "word ::1", "in": {"raw":"https://[::1]:8443/v1/*","tabOrigin":{"urlString":"https://[::1]:8443"}}, "out": "https://[::1]:8443/v1/*"}
+]},
+{"id": "MCPMock.problem(arguments:)", "takes": [["arguments", "[String: Any]"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":{"action":"set","body":"{\"ok\":true}","headers":{"X-Mock":"1"},"method":"POST","status":201,"tabId":"id","url":"/api/items"}}, "out": null},
+  {"name": "from the tests 2", "in": {"arguments":{"action":"set","error":"TimedOut","tabId":"id","url":"http://localhost:3000/api/*"}}, "out": null},
+  {"name": "from the tests 3", "in": {"arguments":{"action":"list","tabId":"id"}}, "out": null},
+  {"name": "from the tests 4", "in": {"arguments":{"action":"list","method":"get","tabId":"id"}}, "out": "list does not take url, method, status, body, contentType, headers or error."},
+  {"name": "from the tests 5", "in": {"arguments":{"action":"set","method":"get","tabId":"id","url":"/a"}}, "out": null},
+  {"name": "from the tests 6", "in": {"arguments":{"action":"clear","method":"GET","tabId":"id","url":"/api/*"}}, "out": null},
+  {"name": "from the tests 7", "in": {"arguments":{"action":"set","contentType":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","tabId":"id","url":"/api"}}, "out": null},
+  {"name": "from the tests 8", "in": {"arguments":{"action":"clear","method":"get","tabId":"id"}}, "out": "method in clear requires url."},
+  {"name": "from the tests 9", "in": {"arguments":{"action":"set","contentType":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","tabId":"id","url":"/api"}}, "out": "contentType must be at most 256 bytes."},
+  {"name": "from the tests 10", "in": {"arguments":{"action":"set","url":"/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}, "out": "url must be at most 2048 bytes."},
+  {"name": "edge 2", "in": {"arguments":{"0":null}}, "out": "page_mock has no argument 0."},
+  {"name": "edge 3", "in": {"arguments":{"clear-list":{"action":true,"list":"example","name":[1234.51,{"action":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","example":"::1"},["example.action","tabId","Status"]],"tab_update":" responses cannot have a body."}}}, "out": "page_mock has no argument clear-list."},
+  {"name": "from the tests 11", "in": {"arguments":{}}, "out": "page_mock needs action."},
+  {"name": "from the tests 12", "in": {"arguments":{"action":1}}, "out": "action must be a string."},
+  {"name": "from the tests 13", "in": {"arguments":{"action":"set"}}, "out": "set needs url."},
+  {"name": "from the tests 14", "in": {"arguments":{"action":"clear"}}, "out": null},
+  {"name": "from the tests 15", "in": {"arguments":{"action":"reset"}}, "out": "action must be one of set, list, clear."},
+  {"name": "from the tests 16", "in": {"arguments":{"action":"set","url":""}}, "out": "url must not be empty."},
+  {"name": "from the tests 17", "in": {"arguments":{"action":"list","bogus":1}}, "out": "page_mock has no argument bogus."},
+  {"name": "from the tests 18", "in": {"arguments":{"action":"clear","url":123}}, "out": "url must be a string."}
+]},
+{"id": "MCPMock.validHeadersObject(_:)", "takes": [["value", "Any"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"value":"bad"}, "out": false},
+  {"name": "from the tests 2", "in": {"value":{"X-Num":1}}, "out": false},
+  {"name": "edge 1", "in": {"value":["urlA",{"id":{"type":"0","url":"urlA"},"title":"0","url":[]}]}, "out": false},
+  {"name": "edge 2", "in": {"value":[{"x":true},0,null]}, "out": false},
+  {"name": "edge 3", "in": {"value":[152,"cleared",{"type":"//","x":1}]}, "out": false},
+  {"name": "edge 4", "in": {"value":{"name":400,"title":{},"type":[],"url":{"id":" bytes.Hello World","title":400,"type":{"x":["body","method*.example.com"]},"x":"Headers"}}}, "out": false},
+  {"name": "edge 5", "in": {"value":[[]]}, "out": false},
+  {"name": "edge 6", "in": {"value":{"id":false,"title":true}}, "out": false},
+  {"name": "edge 7", "in": {"value":{"id":"origin","name":{"id":1,"title":"origin"},"type":", -1","x":[]}}, "out": false},
+  {"name": "from the tests 3", "in": {"value":{"":"1"}}, "out": true}
+]},
+{"id": "MCPMockLifecycle.beginDisable(nextStore:)", "takes": [["self", "MCPMockLifecycle"], ["nextStore", "MCPMockStore"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"nextStore":{},"self":{"store":{}}}, "out": {"result":false,"self":{"changed":{"epoch":1}}}},
+  {"name": "edge 2", "in": {"nextStore":{},"self":{}}, "out": {"result":false,"self":{"changed":{"epoch":1}}}}
+]},
+{"id": "MCPMockLifecycle.beginEnable()", "takes": [["self", "MCPMockLifecycle"]], "gives": "MCPMockLifecycle.EnableAttempt", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"result":{"hadPreviousFetch":false,"previousParams":null,"startEpoch":0},"self":{"changed":{"dispatchID":1,"fetchMayBeEnabled":true}}}},
+  {"name": "edge 2", "in": {"self":{"store":{}}}, "out": {"result":{"hadPreviousFetch":false,"previousParams":null,"startEpoch":0},"self":{"changed":{"dispatchID":1,"fetchMayBeEnabled":true}}}}
+]},
+{"id": "MCPMockLifecycle.clearAll(browserClosed:)", "takes": [["self", "MCPMockLifecycle"], ["browserClosed", "Bool"]], "gives": "MCPMockLifecycle.Effect", "cases": [
+  {"name": "edge 1", "in": {"browserClosed":true,"self":{"store":{}}}, "out": {"result":"none","self":{"changed":{"epoch":1}}}},
+  {"name": "edge 2", "in": {"browserClosed":true,"self":{}}, "out": {"result":"none","self":{"changed":{"epoch":1}}}}
+]},
+{"id": "MCPMockLifecycle.clearOwner(_:attached:browserClosed:allowsScripts:)", "takes": [["self", "MCPMockLifecycle"], ["owner", "UUID"], ["attached", "Bool"], ["browserClosed", "Bool"], ["allowsScripts", "Bool"]], "gives": "MCPMockLifecycle.Effect", "cases": [
+  {"name": "edge 1", "in": {"allowsScripts":false,"attached":true,"browserClosed":true,"owner":"00000005-0000-4000-8000-000000000005","self":{}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"allowsScripts":true,"attached":true,"browserClosed":false,"owner":"00000008-0000-4000-8000-000000000008","self":{"store":{}}}, "out": {"result":"none","self":{"changed":{}}}}
+]},
+{"id": "MCPMockLifecycle.failDisable(browserClosed:)", "takes": [["self", "MCPMockLifecycle"], ["browserClosed", "Bool"]], "gives": "MCPMockLifecycle.Effect", "cases": [
+  {"name": "edge 1", "in": {"browserClosed":true,"self":{}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"browserClosed":true,"self":{"store":{}}}, "out": {"result":"none","self":{"changed":{}}}}
+]},
+{"id": "MCPMockLifecycle.failEnable(_:attached:browserClosed:allowsScripts:)", "takes": [["self", "MCPMockLifecycle"], ["attempt", "MCPMockLifecycle.EnableAttempt"], ["attached", "Bool"], ["browserClosed", "Bool"], ["allowsScripts", "Bool"]], "gives": "MCPMockLifecycle.Effect", "cases": [
+  {"name": "edge 1", "in": {"allowsScripts":true,"attached":true,"attempt":{"hadPreviousFetch":false,"previousParams":{},"startEpoch":4},"browserClosed":false,"self":{}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"allowsScripts":false,"attached":true,"attempt":{"hadPreviousFetch":false,"previousParams":{"http://localhost:3000/first":"GET","http://localhost:3000/first truncated":"||ads.example.com^/first","urlPattern":[{"body":"http://localhost:3000/first truncatedExpected .disable when detached during update","urlPattern":"page_mock only works on loopback http/https pages (localhost, 127.0.0.1, or ::1)."},true,"url must not contain a # fragment.http://localhost:3000/api/live"]},"startEpoch":6},"browserClosed":false,"self":{"store":{}}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"allowsScripts":true,"attached":true,"attempt":{"hadPreviousFetch":true,"previousParams":{"url":[6,"Expected .restoreEnable for remaining ownerB rule"]},"startEpoch":0},"browserClosed":false,"self":{}}, "out": {"result":{"restoreEnable":[{"url":[6,"Expected .restoreEnable for remaining ownerB rule"]}]},"self":{"changed":{"dispatchID":1}}}},
+  {"name": "edge 4", "in": {"allowsScripts":false,"attached":false,"attempt":{"hadPreviousFetch":false,"previousParams":{"example.com":{"patterns":", "},"urlPattern":{"1":1,"urlPattern":"/first"}},"startEpoch":0},"browserClosed":true,"self":{}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"allowsScripts":false,"attached":true,"attempt":{"hadPreviousFetch":true,"previousParams":{"a,b;c":"true"},"startEpoch":90000},"browserClosed":true,"self":{"store":{}}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"allowsScripts":true,"attached":false,"attempt":{"hadPreviousFetch":true,"previousParams":{"Expected .disable after failed first Fetch.enable":null,"patterns-GET":" // "},"startEpoch":1},"browserClosed":true,"self":{}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 7", "in": {"allowsScripts":true,"attached":false,"attempt":{"hadPreviousFetch":true,"previousParams":{"/\\":["key=value","1",true],"http://localhost:3000/api/live/a,b;c":true,"patterns":["./../etc",{"1":"/\\"}]},"startEpoch":599},"browserClosed":true,"self":{"store":{}}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 8", "in": {"allowsScripts":true,"attached":false,"attempt":{"hadPreviousFetch":false,"previousParams":{"":443," responseCode ":{"GET":{"body":"Expected .none when browser is closed","url":"#"},"patterns":"status","url":{"GET":"/first","id":"body","url":"Page_mock only works on loopback http/https pages (localhost, 127.0.0.1, or ::1).","urlPattern":"url must not contain a # fragment."}},"page_mock only works on loopback http/https pages (localhost, 127.0.0.1, or ::1).":{}},"startEpoch":1},"browserClosed":false,"self":{}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 9", "in": {"allowsScripts":true,"attached":true,"attempt":{"hadPreviousFetch":true,"previousParams":null,"startEpoch":0},"browserClosed":true,"self":{"store":{}}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 10", "in": {"allowsScripts":false,"attached":true,"attempt":{"hadPreviousFetch":true,"previousParams":{"/first":-0.009999},"startEpoch":1},"browserClosed":true,"self":{"store":{}}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 11", "in": {"allowsScripts":false,"attached":true,"attempt":{"hadPreviousFetch":true,"previousParams":{"Expected Fetch.requestPaused t":1,"http://localhost:3000/first":[true],"pat":"url"},"startEpoch":1},"browserClosed":true,"self":{"store":{}}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 12", "in": {"allowsScripts":true,"attached":false,"attempt":{"hadPreviousFetch":true,"previousParams":{"BODY MUST BE A STRING.":{"body":1,"patterns":"patterns"},"http://localhost:3000/api/live":[3600]},"startEpoch":63},"browserClosed":false,"self":{"store":{}}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 13", "in": {"allowsScripts":false,"attached":false,"attempt":{"hadPreviousFetch":false,"previousParams":{" ConnectionRefused ":{"1":["urlPattern"],"body":5000,"id":["127.0.0.1","https://www.example.com/path/page.html?q=1&b=two#part"],"url":["patterns/method","Expected .restoreEnable with previous pattern"]},"urlPatternhttp://localhost:3000/api/live":{"patterns":"||ADS.EXAMPLE.COM^"}},"startEpoch":1001},"browserClosed":true,"self":{}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 14", "in": {"allowsScripts":false,"attached":true,"attempt":{"hadPreviousFetch":false,"previousParams":{"Expected .restoreEnable for remaining ownerB rule":[{"1":"Expected .restoreEnable for remaining ownerB ruleExpected .disable after failed first Fetch.enable","body":" urlPattern ","type":"Expected .disable after failed first Fetch.enable"},true,"urlPattern"],"clear":{"1":2,"patterns":{"GET":"mailto:a@example.com","body":"1","title":"GET"},"url":["urlPattern","patte"],"urlPattern":{"x":"URL"}},"||ads.example.com^":16},"startEpoch":1},"browserClosed":true,"self":{}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"allowsScripts":true,"attached":false,"attempt":{"hadPreviousFetch":true,"previousParams":{"patterns":[{"requestStage":"Request","urlPattern":"http://localhost:3000/keep"}]},"startEpoch":4},"browserClosed":false,"self":{"dispatchID":8,"epoch":4,"fetchEnabled":true,"fetchMayBeEnabled":true,"store":{"origin":{"host":"localhost","port":3000,"scheme":"http"},"rules":[{"bodyBytes":1,"isExact":true,"literalCount":26,"method":null,"ownerID":"00000001-0000-4000-8000-000000000001","pattern":"http://localhost:3000/keep","response":{"fulfill":{"body":"2","headers":[{"name":"Content-Type","value":"application/json; charset=utf-8"}],"status":200}}}]}}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "word te", "in": {"allowsScripts":true,"attached":true,"attempt":{"hadPreviousFetch":true,"previousParams":{"url":[6,"Expected .restoreEnable for te ownerB rule"]},"startEpoch":0},"browserClosed":false,"self":{}}, "out": {"result":{"restoreEnable":[{"url":[6,"Expected .restoreEnable for te ownerB rule"]}]},"self":{"changed":{"dispatchID":1}}}}
+]},
+{"id": "MCPMockLifecycle.failRestoreEnable(dispatchID:browserClosed:)", "takes": [["self", "MCPMockLifecycle"], ["expectedDispatchID", "UInt64"], ["browserClosed", "Bool"]], "gives": "MCPMockLifecycle.Effect", "cases": [
+  {"name": "edge 1", "in": {"browserClosed":true,"expectedDispatchID":1,"self":{"store":{}}}, "out": {"result":"none","self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"browserClosed":false,"expectedDispatchID":0,"self":{}}, "out": {"result":"none","self":{"changed":{"epoch":1}}}}
+]},
+{"id": "MCPMockLifecycle.finishDisable()", "takes": [["self", "MCPMockLifecycle"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"store":{}}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPMockLifecycle.finishEnable(_:nextStore:attached:browserClosed:allowsScripts:)", "takes": [["self", "MCPMockLifecycle"], ["attempt", "MCPMockLifecycle.EnableAttempt"], ["nextStore", "MCPMockStore"], ["attached", "Bool"], ["browserClosed", "Bool"], ["allowsScripts", "Bool"]], "gives": "MCPMockLifecycle.FinishEnableResult", "cases": [
+  {"name": "edge 1", "in": {"allowsScripts":false,"attached":true,"attempt":{"hadPreviousFetch":true,"previousParams":null,"startEpoch":0},"browserClosed":false,"nextStore":{},"self":{}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"allowsScripts":true,"attached":false,"attempt":{"hadPreviousFetch":true,"previousParams":{"Expected .none when remaining ownerB rule already refreshed Fetch.enable":[1,"TRAILER"],"TRAILER":"Expected .none when "},"startEpoch":0},"browserClosed":true,"nextStore":{},"self":{}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"allowsScripts":true,"attached":false,"attempt":{"hadPreviousFetch":true,"previousParams":{"http://localhost:3000/api/live.contentType":false,"method":[48,"key=value",true],"methodExpected .disable when detached mid-enable":1},"startEpoch":3},"browserClosed":true,"nextStore":{},"self":{"store":{}}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"allowsScripts":true,"attached":false,"attempt":{"hadPreviousFetch":false,"previousParams":{" error ":"#FFF"},"startEpoch":1},"browserClosed":false,"nextStore":{},"self":{}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"allowsScripts":false,"attached":true,"attempt":{"hadPreviousFetch":false,"previousParams":{"1":{"GET":[" 1 "]},"method":"body/Expected .disable when Fetch.disable fails"},"startEpoch":0},"browserClosed":false,"nextStore":{},"self":{}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"allowsScripts":true,"attached":true,"attempt":{"hadPreviousFetch":true,"previousParams":null,"startEpoch":0},"browserClosed":false,"nextStore":{},"self":{"store":{}}}, "out": {"result":{"committed":true,"effect":"none"},"self":{"changed":{"epoch":1,"fetchEnabled":true}}}},
+  {"name": "edge 7", "in": {"allowsScripts":true,"attached":true,"attempt":{"hadPreviousFetch":true,"previousParams":{"/api/item":0,"What is this?":{"GET":null,"title":"url","url":1},"url":{"url":"url"}},"startEpoch":0},"browserClosed":true,"nextStore":{},"self":{"store":{}}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}},
+  {"name": "edge 8", "in": {"allowsScripts":false,"attached":false,"attempt":{"hadPreviousFetch":false,"previousParams":{"body":{"1":"2","url":null},"https":{"a":"url","id":"://","type":{"body":"-1","url":"contentType"},"url":{}}},"startEpoch":0},"browserClosed":false,"nextStore":{},"self":{}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}},
+  {"name": "edge 9", "in": {"allowsScripts":true,"attached":true,"attempt":{"hadPreviousFetch":false,"previousParams":{"a,b;c":[[],0,["bodya,b;c"]],"error must be one of ":[["/first"],["responseCode","example.com"," mock rules are allowed per tab."],{"body":"body","url":"Https://www.example.com/path/page.html?q=1&b=two#part"}],"url":{}},"startEpoch":0},"browserClosed":false,"nextStore":{},"self":{}}, "out": {"result":{"committed":true,"effect":"none"},"self":{"changed":{"epoch":1,"fetchEnabled":true}}}},
+  {"name": "edge 10", "in": {"allowsScripts":false,"attached":false,"attempt":{"hadPreviousFetch":true,"previousParams":{"  spaced  out ":"ody","a":{"a":["https://www.example.com/path/page.html?q=1&b=two#part","Content-Type","/a"],"body":"GET","id":"Expected .disable when scripts disabled mid-enable/a","url":["Expected .none when remaining ownerB rule already refreshed Fetch.enable//a"]}},"startEpoch":400},"browserClosed":false,"nextStore":{},"self":{"store":{}}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}},
+  {"name": "edge 11", "in": {"allowsScripts":true,"attached":false,"attempt":{"hadPreviousFetch":false,"previousParams":{"%2F%zz":false,"a":") or start with /.","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx":null},"startEpoch":99},"browserClosed":true,"nextStore":{},"self":{}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}},
+  {"name": "edge 12", "in": {"allowsScripts":false,"attached":false,"attempt":{"hadPreviousFetch":true,"previousParams":{"a,":[],"methoda":"GET"},"startEpoch":24},"browserClosed":true,"nextStore":{},"self":{"store":{}}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}},
+  {"name": "edge 13", "in": {"allowsScripts":false,"attached":true,"attempt":{"hadPreviousFetch":false,"previousParams":{"/keep":1.01,"1":1,"CMD+SHIFT+T":"a.url"},"startEpoch":2},"browserClosed":false,"nextStore":{},"self":{"store":{}}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"allowsScripts":true,"attached":true,"attempt":{"hadPreviousFetch":false,"previousParams":null,"startEpoch":1},"browserClosed":false,"nextStore":{"origin":{"host":"localhost","port":3000,"scheme":"http"},"rules":[{"bodyBytes":1,"isExact":true,"literalCount":30,"method":null,"ownerID":null,"pattern":"http://localhost:3000/api/item","response":{"fulfill":{"body":"1","headers":[{"name":"Content-Type","value":"application/json; charset=utf-8"}],"status":200}}}]},"self":{"dispatchID":1,"epoch":1,"fetchEnabled":false,"fetchMayBeEnabled":true,"store":{"origin":null,"rules":[]}}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}},
+  {"name": "word te", "in": {"allowsScripts":true,"attached":false,"attempt":{"hadPreviousFetch":false,"previousParams":{" error ":"te"},"startEpoch":1},"browserClosed":false,"nextStore":{},"self":{}}, "out": {"result":{"committed":false,"effect":"none"},"self":{"changed":{}}}}
+]},
+{"id": "MCPMockLifecycle.resolution(forURL:method:allowsScripts:)", "takes": [["self", "MCPMockLifecycle"], ["urlString", "String?"], ["method", "String"], ["allowsScripts", "Bool"]], "gives": "MCPMock.Resolution", "cases": [
+  {"name": "edge 1", "in": {"allowsScripts":false,"method":"//","self":{},"urlString":"second-tie"}, "out": "continueRequest"},
+  {"name": "edge 2", "in": {"allowsScripts":true,"method":"/","self":{"store":{}},"urlString":"/"}, "out": "continueRequest"},
+  {"name": "edge 3", "in": {"allowsScripts":true,"method":"name","self":{},"urlString":null}, "out": "continueRequest"},
+  {"name": "from the tests 1", "in": {"allowsScripts":true,"method":"GET","self":{"dispatchID":13,"epoch":2,"fetchEnabled":true,"fetchMayBeEnabled":false,"store":{"origin":{"host":"localhost","port":3000,"scheme":"http"},"rules":[{"bodyBytes":11,"isExact":true,"literalCount":30,"method":null,"ownerID":null,"pattern":"http://localhost:3000/api/live","response":{"fulfill":{"body":"{\"ok\":true}","headers":[{"name":"Content-Type","value":"application/json; charset=utf-8"}],"status":200}}}]}},"urlString":null}, "out": "continueRequest"},
+  {"name": "word Request", "in": {"allowsScripts":true,"method":"Request","self":{},"urlString":null}, "out": "continueRequest"}
+]},
+{"id": "MCPMockStore.cdpEnableParams()", "takes": [["self", "MCPMockStore"]], "gives": "[String: Any]?", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": null}
+]},
+{"id": "MCPMockStore.clear(ownerID:)", "takes": [["self", "MCPMockStore"], ["ownerID", "UUID"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"ownerID":"00000002-0000-4000-8000-000000000002","self":{}}, "out": {"result":0,"self":{"changed":{}}}}
+]},
+{"id": "MCPMockStore.clearAll()", "takes": [["self", "MCPMockStore"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPMockStore.listPayload()", "takes": [["self", "MCPMockStore"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"count":0,"rules":[],"totalBodyBytes":0}}
+]},
+{"id": "MCPMockStore.resolution(forURL:method:)", "takes": [["self", "MCPMockStore"], ["urlString", "String"], ["method", "String"]], "gives": "MCPMock.Resolution", "cases": [
+  {"name": "edge 1", "in": {"method":"url","self":{},"urlString":"0"}, "out": "continueRequest"},
+  {"name": "word Request", "in": {"method":"Request","self":{},"urlString":"0"}, "out": "continueRequest"}
+]},
+{"id": "MCPMockStore.shouldClearOnNavigation(to:)", "takes": [["self", "MCPMockStore"], ["urlString", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"urlString":"%2F%zz"}, "out": false}
+]},
+{"id": "MCPMockStore.totalBodyBytes", "takes": [["self", "MCPMockStore"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": 0}
+]}
+]}

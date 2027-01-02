@@ -1,0 +1,84 @@
+{"format": 1, "source": "PageMargin.swift", "functions": [
+{"id": "PageMargin.arc", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "PageMargin.besideSidebar(cardEdge:margin:fillsWindow:)", "takes": [["cardEdge", "Double"], ["margin", "Double"], ["fillsWindow", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"cardEdge":0,"fillsWindow":true,"margin":10}, "out": false},
+  {"name": "from the tests 2", "in": {"cardEdge":3,"fillsWindow":false,"margin":3}, "out": false},
+  {"name": "edge 1", "in": {"cardEdge":6.01,"fillsWindow":true,"margin":4}, "out": true},
+  {"name": "edge 2", "in": {"cardEdge":10.5,"fillsWindow":true,"margin":0.5}, "out": true},
+  {"name": "from the tests 3", "in": {"cardEdge":240,"fillsWindow":false,"margin":3}, "out": true},
+  {"name": "from the tests 4", "in": {"cardEdge":240,"fillsWindow":true,"margin":10}, "out": true}
+]},
+{"id": "PageMargin.cardRadius(margin:windowRadius:base:)", "takes": [["margin", "Double"], ["windowRadius", "Double"], ["base", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"base":6,"margin":3,"windowRadius":0}, "out": 6},
+  {"name": "edge 1", "in": {"base":49.99,"margin":50,"windowRadius":5}, "out": 49.99},
+  {"name": "edge 2", "in": {"base":0.005,"margin":29,"windowRadius":0.086}, "out": 0.005},
+  {"name": "edge 3", "in": {"base":8.1,"margin":9.1,"windowRadius":9.1}, "out": 8.1},
+  {"name": "edge 4", "in": {"base":0,"margin":-9.1,"windowRadius":1e-06}, "out": 0},
+  {"name": "from the tests 2", "in": {"base":6,"margin":1,"windowRadius":16}, "out": 15}
+]},
+{"id": "PageMargin.cardRadius(margin:windowRadius:base:roundness:)", "takes": [["margin", "Double"], ["windowRadius", "Double"], ["base", "Double"], ["roundness", "CornerRoundness"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"base":42,"margin":233.285,"roundness":{"percent":7},"windowRadius":8}, "out": 4.2},
+  {"name": "edge 2", "in": {"base":8.1,"margin":4,"roundness":{"percent":10000},"windowRadius":1.001}, "out": 16.2},
+  {"name": "edge 3", "in": {"base":0.1,"margin":269,"roundness":{"factor":0.087,"percent":100},"windowRadius":1}, "out": 0.1},
+  {"name": "edge 4", "in": {"base":11.812,"margin":11.812,"roundness":{"factor":11.802,"percent":12},"windowRadius":14.812}, "out": 1.1812},
+  {"name": "edge 5", "in": {"base":3599,"margin":7,"roundness":{"percent":3.5},"windowRadius":16}, "out": 0},
+  {"name": "edge 6", "in": {"base":16,"margin":-40,"roundness":{"percent":83.913},"windowRadius":-39}, "out": 12.8}
+]},
+{"id": "PageMargin.clamped(_:)", "takes": [["margin", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"margin":0}, "out": 1},
+  {"name": "from the tests 2", "in": {"margin":"NaN"}, "out": 10},
+  {"name": "from the tests 3", "in": {"margin":0.4}, "out": 1},
+  {"name": "from the tests 4", "in": {"margin":"Infinity"}, "out": 10},
+  {"name": "from the tests 5", "in": {"margin":2}, "out": 2},
+  {"name": "from the tests 6", "in": {"margin":3}, "out": 3}
+]},
+{"id": "PageMargin.inset(margin:fillsWindow:)", "takes": [["margin", "Double"], ["fillsWindow", "Bool"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"fillsWindow":true,"margin":1}, "out": 0},
+  {"name": "from the tests 2", "in": {"fillsWindow":false,"margin":"NaN"}, "out": 10},
+  {"name": "from the tests 3", "in": {"fillsWindow":false,"margin":0.4}, "out": 1},
+  {"name": "from the tests 4", "in": {"fillsWindow":false,"margin":"Infinity"}, "out": 10},
+  {"name": "from the tests 5", "in": {"fillsWindow":false,"margin":2}, "out": 2},
+  {"name": "from the tests 6", "in": {"fillsWindow":false,"margin":3}, "out": 3}
+]},
+{"id": "PageMargin.insideWindow(margin:windowRadius:)", "takes": [["margin", "Double"], ["windowRadius", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"margin":-7,"windowRadius":257}, "out": 254},
+  {"name": "edge 2", "in": {"margin":-0.01,"windowRadius":-1}, "out": 0},
+  {"name": "edge 3", "in": {"margin":2.01,"windowRadius":3.01}, "out": 0},
+  {"name": "edge 4", "in": {"margin":10,"windowRadius":50}, "out": 16},
+  {"name": "edge 5", "in": {"margin":256,"windowRadius":255}, "out": 221},
+  {"name": "edge 6", "in": {"margin":63.99,"windowRadius":62.99}, "out": 29},
+  {"name": "from the tests 1", "in": {"margin":1,"windowRadius":0}, "out": 0}
+]},
+{"id": "PageMargin.range", "takes": [], "gives": "ClosedRange<Double>", "cases": [
+  {"name": "value", "out": [1,10]}
+]},
+{"id": "PageMargin.revealInside(margin:fillsWindow:)", "takes": [["margin", "Double"], ["fillsWindow", "Bool"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"fillsWindow":false,"margin":1}, "out": 5},
+  {"name": "from the tests 2", "in": {"fillsWindow":true,"margin":10}, "out": 5},
+  {"name": "edge 1", "in": {"fillsWindow":false,"margin":0.99}, "out": 5},
+  {"name": "from the tests 3", "in": {"fillsWindow":false,"margin":6}, "out": 6},
+  {"name": "from the tests 4", "in": {"fillsWindow":false,"margin":7}, "out": 7},
+  {"name": "from the tests 5", "in": {"fillsWindow":false,"margin":8}, "out": 8}
+]},
+{"id": "PageMargin.splitGap(margin:fillsWindow:)", "takes": [["margin", "Double"], ["fillsWindow", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"fillsWindow":false,"margin":0.01}, "out": 6},
+  {"name": "edge 2", "in": {"fillsWindow":true,"margin":100}, "out": 6},
+  {"name": "edge 3", "in": {"fillsWindow":false,"margin":9}, "out": 9},
+  {"name": "edge 4", "in": {"fillsWindow":false,"margin":10}, "out": 10},
+  {"name": "edge 5", "in": {"fillsWindow":false,"margin":8}, "out": 8},
+  {"name": "edge 6", "in": {"fillsWindow":false,"margin":6.99}, "out": 7}
+]},
+{"id": "PageMargin.splitGapMinimum", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "PageMargin.titleStrip(margin:edgeToEdge:)", "takes": [["margin", "Double"], ["edgeToEdge", "Bool"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"edgeToEdge":true,"margin":3}, "out": 4},
+  {"name": "from the tests 2", "in": {"edgeToEdge":false,"margin":3}, "out": 7},
+  {"name": "edge 1", "in": {"edgeToEdge":true,"margin":1.25}, "out": 4},
+  {"name": "from the tests 3", "in": {"edgeToEdge":false,"margin":10}, "out": 14},
+  {"name": "edge 2", "in": {"edgeToEdge":false,"margin":0}, "out": 5},
+  {"name": "edge 3", "in": {"edgeToEdge":false,"margin":5.143}, "out": 9}
+]}
+]}

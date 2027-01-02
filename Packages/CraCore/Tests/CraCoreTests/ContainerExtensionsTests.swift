@@ -95,6 +95,51 @@ struct ContainerExtensionsTests {
         #expect(scopes.commandLineValue(forFolders: ["one"]) == "Default")
     }
 
+    /// Bitwarden from the store in Default, still the imported copy in Hobbies: a container that has the store's install
+    /// keeps it at the next launch, and one that doesn't loads the copy.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3172"))
+    func aCopyStaysOutOfAContainerWithTheStoresInstall() {
+        let scopes = ExtensionProfiles(folders: ["bitwarden": [hobbies], "own": [hobbies]])
+        let containers = [work.directoryName, bank.directoryName]
+        #expect(scopes.commandLineValue(forFolders: ["bitwarden", "own"], containers: containers,
+                                        storeInstalls: ["bitwarden": [work.directoryName]])
+                == [[hobbies, bank.directoryName], [hobbies] + containers].map { $0.sorted().joined(separator: "|") }.joined(separator: ","))
+        #expect(scopes.commandLineValue(forFolders: ["bitwarden"], containers: containers,
+                                        storeInstalls: ["bitwarden": Set(containers)]) == hobbies)
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3172"))
+    func onlyTheRetiredImportStopsCountingInAContainer() {
+        let directory = URL(fileURLWithPath: "/Cra/Extensions", isDirectory: true)
+        func retired(_ location: Int, _ path: String, copies: Set<String> = []) -> Bool {
+            ContainerExtensions.isRetiredCopy(["location": location, "path": path], id: "op", directory: directory, copies: copies)
+        }
+        #expect(retired(8, "/Cra/Extensions/op"))
+        #expect(!retired(8, "/Cra/Extensions/op", copies: ["op"]))
+        #expect(!retired(8, "/Other/Extensions/op"))
+        #expect(!retired(8, "/Cra/Extensions/another"))
+        #expect(!retired(4, "/Cra/Extensions/op"))
+        #expect(!retired(1, "op/1.0_0"))
+    }
+
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3172"))
+    func aRetiredImportIsKnownByItsRealPathInALinkedDataFolder() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent("retired-copy-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: root) }
+        let disk = root.appendingPathComponent("disk/Extensions", isDirectory: true)
+        try fm.createDirectory(at: disk, withIntermediateDirectories: true)
+        let link = root.appendingPathComponent("Cra", isDirectory: true)
+        try fm.createSymbolicLink(at: link, withDestinationURL: disk.deletingLastPathComponent())
+        let linked = link.appendingPathComponent("Extensions", isDirectory: true)
+        let entry: [String: Any] = ["location": 8, "path": disk.path + "/op"]
+        #expect(ContainerExtensions.isRetiredCopy(entry, id: "op", directory: linked, copies: []))
+        #expect(!ContainerExtensions.isRetiredCopy(entry, id: "op", directory: linked, copies: ["op"]))
+        // Someone's own unpacked extension, its drive not connected.
+        let own: [String: Any] = ["location": 8, "path": "/Volumes/Work/op"]
+        #expect(!ContainerExtensions.isRetiredCopy(own, id: "op", directory: linked, copies: []))
+    }
+
     @Test(.bug("https://github.com/crabrowser/cra/issues/1535"))
     func theRecordReadsWhatItWrites() throws {
         let record = ContainerExtensions(installed: [work.directoryName: ["op"]])

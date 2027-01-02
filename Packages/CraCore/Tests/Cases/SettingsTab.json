@@ -1,0 +1,119 @@
+{"format": 1, "source": "SettingsTab.swift", "functions": [
+{"id": "SettingsPage.id", "takes": [["self", "SettingsPage"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"addressBar"}, "out": "addressBar"},
+  {"name": "edge 2", "in": {"self":"max"}, "out": "max"},
+  {"name": "edge 3", "in": {"self":"pages"}, "out": "pages"},
+  {"name": "edge 4", "in": {"self":"views"}, "out": "views"},
+  {"name": "edge 5", "in": {"self":"about"}, "out": "about"},
+  {"name": "edge 6", "in": {"self":"agents"}, "out": "agents"},
+  {"name": "edge 7", "in": {"self":"sidebar"}, "out": "sidebar"},
+  {"name": "edge 8", "in": {"self":"appIcon"}, "out": "appIcon"},
+  {"name": "edge 9", "in": {"self":"newTabs"}, "out": "newTabs"},
+  {"name": "edge 10", "in": {"self":"reports"}, "out": "reports"},
+  {"name": "edge 11", "in": {"self":"previews"}, "out": "previews"},
+  {"name": "edge 12", "in": {"self":"behavior"}, "out": "behavior"},
+  {"name": "edge 13", "in": {"self":"commandBar"}, "out": "commandBar"},
+  {"name": "edge 14", "in": {"self":"containers"}, "out": "containers"},
+  {"name": "edge 15", "in": {"self":"environment"}, "out": "environment"}
+]},
+{"id": "SettingsPage.tab", "takes": [["self", "SettingsPage"]], "gives": "SettingsTab", "cases": [
+  {"name": "edge 1", "in": {"self":"addressBar"}, "out": "design"},
+  {"name": "edge 2", "in": {"self":"max"}, "out": "ai"},
+  {"name": "edge 3", "in": {"self":"about"}, "out": "system"},
+  {"name": "edge 4", "in": {"self":"previews"}, "out": "tabs"},
+  {"name": "edge 5", "in": {"self":"pages"}, "out": "design"},
+  {"name": "edge 6", "in": {"self":"views"}, "out": "tabs"},
+  {"name": "edge 7", "in": {"self":"agents"}, "out": "ai"},
+  {"name": "edge 8", "in": {"self":"sidebar"}, "out": "design"},
+  {"name": "edge 9", "in": {"self":"appIcon"}, "out": "design"},
+  {"name": "edge 10", "in": {"self":"newTabs"}, "out": "tabs"},
+  {"name": "edge 11", "in": {"self":"reports"}, "out": "system"},
+  {"name": "edge 12", "in": {"self":"behavior"}, "out": "tabs"},
+  {"name": "edge 13", "in": {"self":"commandBar"}, "out": "design"},
+  {"name": "edge 14", "in": {"self":"containers"}, "out": "tabs"},
+  {"name": "edge 15", "in": {"self":"environment"}, "out": "system"}
+]},
+{"id": "SettingsPage.title", "takes": [["self", "SettingsPage"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"addressBar"}, "out": "Address bar"},
+  {"name": "edge 2", "in": {"self":"sidebar"}, "out": "Sidebar"},
+  {"name": "edge 3", "in": {"self":"max"}, "out": "Max"},
+  {"name": "edge 4", "in": {"self":"pages"}, "out": "Pages"},
+  {"name": "edge 5", "in": {"self":"views"}, "out": "Views"},
+  {"name": "edge 6", "in": {"self":"about"}, "out": "About"},
+  {"name": "edge 7", "in": {"self":"agents"}, "out": "Agents"},
+  {"name": "edge 8", "in": {"self":"appIcon"}, "out": "App icon"},
+  {"name": "edge 9", "in": {"self":"newTabs"}, "out": "New tabs"},
+  {"name": "edge 10", "in": {"self":"reports"}, "out": "Reports"},
+  {"name": "edge 11", "in": {"self":"previews"}, "out": "Previews"},
+  {"name": "edge 12", "in": {"self":"behavior"}, "out": "Behavior"},
+  {"name": "edge 13", "in": {"self":"commandBar"}, "out": "Command bar"},
+  {"name": "edge 14", "in": {"self":"containers"}, "out": "Containers"},
+  {"name": "edge 15", "in": {"self":"environment"}, "out": "Environment"}
+]},
+{"id": "SettingsPlace.name", "takes": [["self", "SettingsPlace"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"page":"appIcon","tab":"sync"}}, "out": "sync"},
+  {"name": "edge 2", "in": {"self":{"page":"previews","tab":"tabs"}}, "out": "tabs/previews"},
+  {"name": "edge 3", "in": {"self":{"page":null,"tab":"profiles"}}, "out": "profiles"},
+  {"name": "edge 4", "in": {"self":{"page":"agents","tab":"shortcuts"}}, "out": "shortcuts"},
+  {"name": "edge 5", "in": {"self":{"page":"about","tab":"ai"}}, "out": "ai/max"},
+  {"name": "edge 6", "in": {"self":{"page":null,"tab":"design"}}, "out": "design/addressBar"},
+  {"name": "edge 7", "in": {"self":{"page":"max","tab":"extensions"}}, "out": "extensions"},
+  {"name": "edge 8", "in": {"self":{"page":"max","tab":"ai"}}, "out": "ai/max"}
+]},
+{"id": "SettingsTab.first", "takes": [], "gives": "SettingsTab", "cases": [
+  {"name": "value", "out": "sync"}
+]},
+{"id": "SettingsTab.id", "takes": [["self", "SettingsTab"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"sync"}, "out": "sync"},
+  {"name": "edge 2", "in": {"self":"ai"}, "out": "ai"},
+  {"name": "edge 3", "in": {"self":"tabs"}, "out": "tabs"},
+  {"name": "edge 4", "in": {"self":"design"}, "out": "design"},
+  {"name": "edge 5", "in": {"self":"system"}, "out": "system"},
+  {"name": "edge 6", "in": {"self":"general"}, "out": "general"},
+  {"name": "edge 7", "in": {"self":"privacy"}, "out": "privacy"},
+  {"name": "edge 8", "in": {"self":"profiles"}, "out": "profiles"},
+  {"name": "edge 9", "in": {"self":"shortcuts"}, "out": "shortcuts"},
+  {"name": "edge 10", "in": {"self":"extensions"}, "out": "extensions"}
+]},
+{"id": "SettingsTab.pages", "takes": [["self", "SettingsTab"]], "gives": "[SettingsPage]", "cases": [
+  {"name": "edge 1", "in": {"self":"sync"}, "out": []},
+  {"name": "edge 2", "in": {"self":"design"}, "out": ["addressBar","sidebar","pages","appIcon","commandBar"]},
+  {"name": "edge 3", "in": {"self":"tabs"}, "out": ["previews","behavior","newTabs","views","containers"]},
+  {"name": "edge 4", "in": {"self":"ai"}, "out": ["max","agents"]},
+  {"name": "edge 5", "in": {"self":"system"}, "out": ["about","environment","reports"]},
+  {"name": "edge 6", "in": {"self":"general"}, "out": []},
+  {"name": "edge 7", "in": {"self":"privacy"}, "out": []},
+  {"name": "edge 8", "in": {"self":"profiles"}, "out": []},
+  {"name": "edge 9", "in": {"self":"shortcuts"}, "out": []},
+  {"name": "edge 10", "in": {"self":"extensions"}, "out": []}
+]},
+{"id": "SettingsTab.syncSwitch", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Sync with iCloud"}
+]},
+{"id": "SettingsTab.title", "takes": [["self", "SettingsTab"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"general"}, "out": "General"},
+  {"name": "edge 2", "in": {"self":"sync"}, "out": "Cra"},
+  {"name": "edge 3", "in": {"self":"ai"}, "out": "AI"},
+  {"name": "edge 4", "in": {"self":"profiles"}, "out": "Profiles"},
+  {"name": "edge 5", "in": {"self":"tabs"}, "out": "Tabs & Links"},
+  {"name": "edge 6", "in": {"self":"design"}, "out": "Design"},
+  {"name": "edge 7", "in": {"self":"system"}, "out": "System"},
+  {"name": "edge 8", "in": {"self":"privacy"}, "out": "Privacy"},
+  {"name": "edge 9", "in": {"self":"shortcuts"}, "out": "Shortcuts"},
+  {"name": "edge 10", "in": {"self":"extensions"}, "out": "Extensions"}
+]},
+{"id": "SettingsTab.title(fullName:)", "takes": [["self", "SettingsTab"], ["fullName", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"fullName":"","self":"sync"}, "out": "Cra"},
+  {"name": "edge 1", "in": {"fullName":"chrome://settings","self":"ai"}, "out": "AI"},
+  {"name": "edge 2", "in": {"fullName":"System","self":"general"}, "out": "General"},
+  {"name": "edge 3", "in": {"fullName":"LINKS","self":"extensions"}, "out": "Extensions"},
+  {"name": "edge 4", "in": {"fullName":"Y","self":"shortcuts"}, "out": "Shortcuts"},
+  {"name": "edge 5", "in": {"fullName":"New tabs","self":"tabs"}, "out": "Tabs & Links"},
+  {"name": "edge 6", "in": {"fullName":"Weather.com","self":"sync"}, "out": "Weather.com"},
+  {"name": "edge 7", "in": {"fullName":"Command bar","self":"profiles"}, "out": "Profiles"},
+  {"name": "edge 8", "in": {"fullName":"Customize toolbar","self":"privacy"}, "out": "Privacy"},
+  {"name": "edge 9", "in": {"fullName":"https://x.example/p","self":"design"}, "out": "Design"},
+  {"name": "edge 10", "in": {"fullName":"https://today.example.https://github.com/crabrowser/cra/issues/1585","self":"system"}, "out": "System"},
+  {"name": "edge 11", "in": {"fullName":"A","self":"sync"}, "out": "A"}
+]}
+]}

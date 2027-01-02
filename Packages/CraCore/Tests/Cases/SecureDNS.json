@@ -1,0 +1,57 @@
+{"format": 1, "source": "SecureDNS.swift", "functions": [
+{"id": "SecureDNS.line", "takes": [["self", "SecureDNS"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"mode":"https://github.com/crabrowser/cra/issues/110","templates":"CleanBrowsing (Family Filter)"}}, "out": "https://github.com/crabrowser/cra/issues/110 via a custom server"},
+  {"name": "edge 2", "in": {"self":{"mode":"a1b2c3","servers":["a1b2c3"],"templates":"https://dns.google/dns-query{?dns}.javascript:alert(1)"}}, "out": "a1b2c3 via a1b2c3"},
+  {"name": "edge 3", "in": {"self":{"mode":"æøå É 日本語","templates":"Hello World"}}, "out": "æøå É 日本語 via a custom server"},
+  {"name": "edge 4", "in": {"self":{"mode":"👩‍👩‍👧🇩🇰","servers":["secure-null"],"templates":" a1b2c3 "}}, "out": "👩‍👩‍👧🇩🇰 via secure-null"},
+  {"name": "edge 5", "in": {"self":{"mode":"))))","templates":"Lookups go in plain text to the network’s resolver.off"}}, "out": ")))) via a custom server"},
+  {"name": "edge 6", "in": {"self":{"mode":"secure","templates":"👩‍👩‍👧🇩🇰"}}, "out": "secure via a custom server"},
+  {"name": "edge 7", "in": {"self":{"mode":"a1b2c3","servers":["a1b2c3","[1,2]","CleanBrowsing (Family Filter)"],"templates":"%2F%"}}, "out": "a1b2c3 via a1b2c3, [1,2], CleanBrowsing (Family Filter)"},
+  {"name": "edge 8", "in": {"self":{"mode":"3.5","servers":["  spaced  o","a,b;c","off","#FFF","secure","github.com/a/b"],"templates":"3.5"}}, "out": "3.5 via   spaced  o, a,b;c, off, #FFF, secure, github.com/a/b"},
+  {"name": "edge 9", "in": {"self":{"mode":"SYSTEM DNS USES THE NETWORK’S OWN RESOLVER, ENCRYPTED WHEN IT CAN.","servers":["æøå É 日本語","1","mailto:a@example.com"],"templates":"https://dns.google/dns-query{?dns}\nhttps://DNS.google/resolve  https://dns.quad9.net/dns-query-OpenDNS"}}, "out": "SYSTEM DNS USES THE NETWORK’S OWN RESOLVER, ENCRYPTED WHEN IT CAN. via æøå É 日本語, 1, mailto:a@example.com"},
+  {"name": "edge 10", "in": {"self":{"mode":"off","servers":[],"templates":""}}, "out": "off"},
+  {"name": "edge 11", "in": {"self":{"mode":"about:blank","servers":[],"templates":"automatic"}}, "out": "about:blank, no provider"}
+]},
+{"id": "SecureDNS.summary", "takes": [["self", "SecureDNS"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"mode":"about:blank","servers":["off OpenDNS","Automatic","chrome://settingsdns.google"],"templates":"https://chrome.cloudflare-dns.com/dns-query"}}, "out": "Encrypted through off OpenDNS, Automatic, chrome://settingsdns.google when it answers, else the network’s resolver."},
+  {"name": "edge 2", "in": {"self":{"mode":"Encrypted through ","servers":[" ","https://dns.google/dns-query{?dns}"],"templates":"true"}}, "out": "Encrypted through  , https://dns.google/dns-query{?dns} when it answers, else the network’s resolver."},
+  {"name": "edge 3", "in": {"self":{"mode":"off","servers":[],"templates":"<b class=\"x\">&amp;</b>"}}, "out": "Lookups go in plain text to the network’s resolver."},
+  {"name": "edge 4", "in": {"self":{"mode":". If it’s down, pages don’t load.","servers":[". IF IT’S DOWN, PAGES DON’T LOAD."],"templates":"Lookups go in plain text to the network’s resolver."}}, "out": "Encrypted through . IF IT’S DOWN, PAGES DON’T LOAD. when it answers, else the network’s resolver."},
+  {"name": "edge 5", "in": {"self":{"mode":"0","templates":" )) "}}, "out": "Encrypted through a custom server when it answers, else the network’s resolver."},
+  {"name": "edge 6", "in": {"self":{"mode":"","servers":["","https://dns.google/dns-query{?dns}No provider","true"],"templates":"System DNS uses the network’s own resolver- "}}, "out": ""},
+  {"name": "edge 7", "in": {"self":{"mode":"0","templates":"0"}}, "out": "Encrypted through a custom server when it answers, else the network’s resolver."},
+  {"name": "edge 8", "in": {"self":{"mode":"Hello World","templates":""}}, "out": "System DNS uses the network’s own resolver, encrypted when it can."},
+  {"name": "edge 9", "in": {"self":{"mode":"Google Public DNS","servers":["secure","https://doh.opendns.com/dns-query{?dns}secure","  ","chrome://settings","o"," :  "],"templates":"seure"}}, "out": "Encrypted through secure, https://doh.opendns.com/dns-query{?dns}secure,   , chrome://settings, o,  :   when it answers, else the network’s resolver."},
+  {"name": "edge 10", "in": {"self":{"mode":"secure","servers":["",""],"templates":""}}, "out": "Encrypted through , . If it’s down, pages don’t load."},
+  {"name": "edge 11", "in": {"self":{"mode":"mailto:a@example.com","templates":"👩‍👩‍👧🇩🇰"}}, "out": "Encrypted through a custom server when it answers, else the network’s resolver."},
+  {"name": "edge 12", "in": {"self":{"mode":"secure","servers":[],"templates":"ello World"}}, "out": "No provider set, so pages can’t load. Choose one."}
+]},
+{"id": "SecureDNSPrefs.choice", "takes": [["self", "SecureDNSPrefs"]], "gives": "SecureDNSChoice", "cases": [
+  {"name": "edge 1", "in": {"self":{"mode":"secure","templates":""}}, "out": "custom"},
+  {"name": "edge 2", "in": {"self":{"mode":"#ff8800","templates":"sub.example.co.uk"}}, "out": "automatic"},
+  {"name": "edge 3", "in": {"self":{"mode":"secure","templates":"https://dns.quad9.net/dns-query"}}, "out": {"provider":[{"name":"Quad9 (Threat Blocking)","template":"https://dns.quad9.net/dns-query"}]}},
+  {"name": "edge 4", "in": {"self":{"mode":"off","templates":"  spaced  out "}}, "out": "off"},
+  {"name": "edge 5", "in": {"self":{"mode":"secure","templates":"https://dns.google/dns-query{?dns}"}}, "out": {"provider":[{"name":"Google Public DNS","template":"https://dns.google/dns-query{?dns}"}]}},
+  {"name": "word automatic", "in": {"self":{"mode":"automatic","templates":""}}, "out": "automatic"}
+]},
+{"id": "SecureDNSPrefs.validTemplates(_:)", "takes": [["text", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"text":"  spaced out "}, "out": null},
+  {"name": "edge 2", "in": {"text":"https://example.com/"}, "out": "https://example.com/"},
+  {"name": "edge 3", "in": {"text":"https://dns.example/q}"}, "out": null},
+  {"name": "edge 4", "in": {"text":"https://a.example/dns-query\n  https://b.example/dns-query{?dns}https://"}, "out": "https://a.example/dns-query https://b.example/dns-query{?dns}https://"},
+  {"name": "edge 5", "in": {"text":"https://doh.cleanbrowsing.org/doh/family-filter{?dns}https://a.example/dns-query https://b.example/dns-query{?dns}"}, "out": "https://doh.cleanbrowsing.org/doh/family-filter{?dns}https://a.example/dns-query https://b.example/dns-query{?dns}"},
+  {"name": "edge 6", "in": {"text":""}, "out": null},
+  {"name": "edge 7", "in": {"text":"{"}, "out": null},
+  {"name": "edge 8", "in": {"text":"un"}, "out": null},
+  {"name": "edge 9", "in": {"text":"OPENDNS"}, "out": null},
+  {"name": "edge 10", "in": {"text":", no provider"}, "out": null},
+  {"name": "edge 11", "in": {"text":"https:// https://dns.nextdns.io/a1b2c3/My%20Mac"}, "out": null},
+  {"name": "from the tests 1", "in": {"text":"   "}, "out": null},
+  {"name": "from the tests 2", "in": {"text":"HTTPS://dns.example:8443/q"}, "out": "HTTPS://dns.example:8443/q"},
+  {"name": "from the tests 3", "in": {"text":"https://dns.example/q{?dns"}, "out": null},
+  {"name": "from the tests 4", "in": {"text":"https://dns.google/dns-query http://plain.example/q"}, "out": null}
+]},
+{"id": "SecureDNSProvider.all", "takes": [], "gives": "[SecureDNSProvider]", "cases": [
+  {"name": "value", "out": [{"name":"Google Public DNS","template":"https://dns.google/dns-query{?dns}"},{"name":"Cloudflare","template":"https://chrome.cloudflare-dns.com/dns-query"},{"name":"Cloudflare (Malware Filter)","template":"https://security.cloudflare-dns.com/dns-query"},{"name":"Quad9 (Threat Blocking)","template":"https://dns.quad9.net/dns-query"},{"name":"OpenDNS","template":"https://doh.opendns.com/dns-query{?dns}"},{"name":"CleanBrowsing (Family Filter)","template":"https://doh.cleanbrowsing.org/doh/family-filter{?dns}"},{"name":"DNS4EU (Protective)","template":"https://protective.joindns4.eu/dns-query{?dns}"}]}
+]}
+]}

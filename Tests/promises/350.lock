@@ -11,4 +11,4 @@
 #350   Packages/CraCore/Tests/CraCoreTests/FloatingSidebarGeometryTests.swift::theStripLeadsOutToo  964e38f91bde
 #350   Tests/FloatingSidebarTests.swift::pointerPastTheLeftEdge  9f493d2b7b17
 #350   Tests/FloatingSidebarTests.swift::thePanelsStayInsideTheWindow  73d72ca99e68
-#350   Tests/FloatingSidebarTests.swift::theRevealSwingsPastItsEdge  9009fb6ed80f
+#350   Tests/FloatingSidebarTests.swift::theRevealSwingsPastItsEdge  671e39b888f8

@@ -36,6 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read
     outputs:
       app: ${{ steps.diff.outputs.app }}
       ios: ${{ steps.diff.outputs.ios }}
@@ -54,8 +55,18 @@ jobs:
           # A pull request's run checks out the PR merged into main as it is now (refs/pull/<n>/merge): its first
           # parent is that main. pull_request.base.sha is main when the PR was opened or last pushed, so main's own
           # commits since then counted as the PR's (#2112 ran a Home Page scenario it never touched, 19 Dec 2026).
-          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
+          # A push to main compares with the last commit whose run passed, so what a cancelled run left out is built now.
+          # The daily run keeps no base, and neither does a push when GitHub's list can't be read: everything runs.
+          if [ "$EVENT" = push ]; then
+            BASE=$(gh api "repos/$GH_REPO/actions/workflows/ci.yml/runs?branch=main&status=success&per_page=100" \
+              --jq '.workflow_runs[] | "\(.event) \(.head_sha)"' | scripts/ci-base.sh)
+            echo "Compared with ${BASE:-nothing: everything runs}" >&2
+          fi
           all() { echo "app=true"; echo "ios=true"; echo "arch=true"; echo "mcp=true"; echo "scenarios="; }
           if [ -z "$BASE" ] || [ "$BASE" = 0000000000000000000000000000000000000000 ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             all >> "$GITHUB_OUTPUT"; exit 0
@@ -424,6 +435,7 @@ jobs:
         timeout-minutes: 5
         env:
           CRA_BUDGETS: report
+          CRA_TEST_REDUCE: "off"
         run: scripts/scenario.sh sleep-tabs 2>&1 | tee build/scenario.out
 
       # Budgets on a debug build stay notes, but a crash doesn't: engine -4 (pinned 67051cb13, 19 Dec 2026) crashed Cra
@@ -447,6 +459,8 @@ jobs:
         timeout-minutes: 15
         env:
           CRA_BUDGETS: report
+          # As in nightly.yml: these Macs have Reduce motion on, and the scenarios know the animations of one with it off.
+          CRA_TEST_REDUCE: "off"
           SCENARIOS: ${{ needs.changes.outputs.scenarios }}
         run: |
           rc=0
@@ -465,18 +479,22 @@ jobs:
         run: |
           rc=0
           echo "### MCP suites" >> "$GITHUB_STEP_SUMMARY"
-          for s in mcp_integration mcp_extended mcp_agent mcp_events mcp_cli mcp_repl; do
+          for s in mcp_integration mcp_extended mcp_agent mcp_events mcp_local mcp_cli mcp_repl; do
             if python3 "Tests/$s.py" --app build/Cra.app; then echo "- passed: $s" >> "$GITHUB_STEP_SUMMARY"
             else rc=1; echo "- FAILED: $s" >> "$GITHUB_STEP_SUMMARY"; fi
           done
           exit $rc
+
+      - name: Pack scenario logs
+        if: always() && (github.event_name != 'pull_request' || needs.changes.outputs.scenarios != '')
+        run: scripts/pack-scenario-logs.sh
 
       - name: Keep scenario logs
         if: always() && (github.event_name != 'pull_request' || needs.changes.outputs.scenarios != '')
         uses: actions/upload-artifact@v7
         with:
           name: scenario-logs
-          path: build/scenarios
+          path: build/scenario-logs.tar.gz
           if-no-files-found: ignore
 
   build-intel:

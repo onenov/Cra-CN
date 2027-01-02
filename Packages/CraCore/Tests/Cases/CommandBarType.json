@@ -1,0 +1,52 @@
+{"format": 1, "source": "CommandBarType.swift", "functions": [
+{"id": "CommandBarType.Arrow.arm", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5.5}
+]},
+{"id": "CommandBarType.Arrow.inkSize", "takes": [], "gives": "CGSize", "cases": [
+  {"name": "value", "out": {"height":12.4,"width":12.1}}
+]},
+{"id": "CommandBarType.Arrow.line", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.4}
+]},
+{"id": "CommandBarType.Arrow.shaft", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10.7}
+]},
+{"id": "CommandBarType.Arrow.strokes(centre:)", "takes": [["centre", "CGPoint"]], "gives": "[(CGPoint, CGPoint)]", "cases": [
+  {"name": "edge 1", "in": {"centre":{"x":6,"y":6}}, "out": [[{"x":0.6500000000000004,"y":6},{"x":11.35,"y":6}],[{"x":11.35,"y":6},{"x":5.85,"y":11.5}],[{"x":11.35,"y":6},{"x":5.85,"y":0.5}]]},
+  {"name": "edge 2", "in": {"centre":{"x":101,"y":2.75}}, "out": [[{"x":95.65,"y":2.75},{"x":106.35,"y":2.75}],[{"x":106.35,"y":2.75},{"x":100.85,"y":8.25}],[{"x":106.35,"y":2.75},{"x":100.85,"y":-2.75}]]},
+  {"name": "edge 3", "in": {"centre":{"x":-0.999,"y":0}}, "out": [[{"x":-6.348999999999999,"y":0},{"x":4.351,"y":0}],[{"x":4.351,"y":0},{"x":-1.149,"y":5.5}],[{"x":4.351,"y":0},{"x":-1.149,"y":-5.5}]]},
+  {"name": "edge 4", "in": {"centre":{"x":1233.5,"y":5.5}}, "out": [[{"x":1228.15,"y":5.5},{"x":1238.85,"y":5.5}],[{"x":1238.85,"y":5.5},{"x":1233.35,"y":11}],[{"x":1238.85,"y":5.5},{"x":1233.35,"y":0}]]},
+  {"name": "edge 5", "in": {"centre":{"x":3,"y":3}}, "out": [[{"x":-2.3499999999999996,"y":3},{"x":8.35,"y":3}],[{"x":8.35,"y":3},{"x":2.8499999999999996,"y":8.5}],[{"x":8.35,"y":3},{"x":2.8499999999999996,"y":-2.5}]]},
+  {"name": "edge 6", "in": {"centre":{"x":1.01,"y":1439}}, "out": [[{"x":-4.34,"y":1439},{"x":6.359999999999999,"y":1439}],[{"x":6.359999999999999,"y":1439},{"x":0.8599999999999994,"y":1444.5}],[{"x":6.359999999999999,"y":1439},{"x":0.8599999999999994,"y":1433.5}]]},
+  {"name": "from the tests 1", "in": {"centre":{"x":0,"y":0}}, "out": [[{"x":-5.35,"y":0},{"x":5.35,"y":0}],[{"x":5.35,"y":0},{"x":-0.15000000000000036,"y":5.5}],[{"x":5.35,"y":0},{"x":-0.15000000000000036,"y":-5.5}]]}
+]},
+{"id": "CommandBarType.fieldSelection", "takes": [], "gives": "CommandBarType.Selection", "cases": [
+  {"name": "value", "out": "subtitle"}
+]},
+{"id": "CommandBarType.fieldSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 18}
+]},
+{"id": "CommandBarType.fieldTop(mid:baseline:capHeight:scale:)", "takes": [["mid", "CGFloat"], ["baseline", "CGFloat"], ["capHeight", "CGFloat"], ["scale", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"baseline":12.682617,"capHeight":2,"mid":2,"scale":0.25}, "out": -8},
+  {"name": "edge 2", "in": {"baseline":-1,"capHeight":128,"mid":-1,"scale":0.01}, "out": 100},
+  {"name": "edge 3", "in": {"baseline":17.01,"capHeight":2.5,"mid":17.01,"scale":1439}, "out": 1.2501737317581654},
+  {"name": "edge 4", "in": {"baseline":0.084,"capHeight":1.084,"mid":0.084,"scale":0.084}, "out": 0},
+  {"name": "edge 5", "in": {"baseline":0,"capHeight":-0.5,"mid":0,"scale":-1440}, "out": -0.25},
+  {"name": "edge 6", "in": {"baseline":17,"capHeight":19,"mid":10.7,"scale":19}, "out": 3.210526315789474}
+]},
+{"id": "CommandBarType.fieldWeight", "takes": [], "gives": "CommandBarType.Weight", "cases": [
+  {"name": "value", "out": "medium"}
+]},
+{"id": "CommandBarType.titleSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "CommandBarType.titleWeight", "takes": [], "gives": "CommandBarType.Weight", "cases": [
+  {"name": "value", "out": "medium"}
+]},
+{"id": "CommandBarType.trailingSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "CommandBarType.trailingWeight", "takes": [], "gives": "CommandBarType.Weight", "cases": [
+  {"name": "value", "out": "medium"}
+]}
+]}

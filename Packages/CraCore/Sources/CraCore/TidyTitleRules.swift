@@ -61,6 +61,13 @@ public struct TidyTitleRules: Sendable {
         return title
     }
 
+    /// The title a tab's row shows: a name you gave as it is, else the page's title without the site's own words.
+    /// Tidy Tabs sorts by it too (`TidyTabs.title`, #2974).
+    public func shown(_ item: SidebarItem) -> String {
+        guard item.title == nil, let tab = item.tab else { return item.displayTitle }
+        return tidy(item.displayTitle, url: tab.url)
+    }
+
     static func fits(_ m: Match?, path: String, fragment: String) -> Bool {
         guard let m else { return true }
         if let p = m.pathEquals, path != p { return false }

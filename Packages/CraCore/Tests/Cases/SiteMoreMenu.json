@@ -1,0 +1,20 @@
+{"format": 1, "source": "SiteMoreMenu.swift", "functions": [
+{"id": "SiteMoreMenu.Row.title", "takes": [["self", "SiteMoreMenu.Row"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"clearCache"}, "out": "Clear Cache"},
+  {"name": "edge 2", "in": {"self":"newBoost"}, "out": "New Boost…"},
+  {"name": "edge 3", "in": {"self":"clearCookies"}, "out": "Clear Cookies"},
+  {"name": "edge 4", "in": {"self":"manageBoosts"}, "out": "Manage Boosts…"},
+  {"name": "edge 5", "in": {"self":"addExtension"}, "out": "Add Extension…"},
+  {"name": "edge 6", "in": {"self":"neverSuggest"}, "out": "Never Suggest"},
+  {"name": "edge 7", "in": {"self":"clearSiteData"}, "out": "Clear Site Data"},
+  {"name": "edge 8", "in": {"self":"allSiteSettings"}, "out": "All Site Settings"},
+  {"name": "edge 9", "in": {"self":"manageExtensions"}, "out": "Manage Extensions…"}
+]},
+{"id": "SiteMoreMenu.groups", "takes": [], "gives": "[[SiteMoreMenu.Row]]", "cases": [
+  {"name": "value", "out": [["clearCache","clearCookies","clearSiteData"],["manageBoosts","newBoost"],["manageExtensions","addExtension"],["allSiteSettings"]]}
+]},
+{"id": "SiteMoreMenu.groups(offersNeverSuggest:)", "takes": [["offersNeverSuggest", "Bool"]], "gives": "[[SiteMoreMenu.Row]]", "cases": [
+  {"name": "from the tests 1", "in": {"offersNeverSuggest":true}, "out": [["clearCache","clearCookies","clearSiteData"],["manageBoosts","newBoost"],["manageExtensions","addExtension"],["neverSuggest","allSiteSettings"]]},
+  {"name": "from the tests 2", "in": {"offersNeverSuggest":false}, "out": [["clearCache","clearCookies","clearSiteData"],["manageBoosts","newBoost"],["manageExtensions","addExtension"],["allSiteSettings"]]}
+]}
+]}

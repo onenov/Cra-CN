@@ -1,0 +1,31 @@
+# promise: #3240
+# The command bar's corners ease into its sides as Arc's and macOS' own do, and the lines round it follow them: near black
+# at the edge, and on the dark bar the light one right inside it, touching it (ikoshura, #3254). A plain arc left a dark
+# dot where a corner began. The panel over the developer bar has rounder corners at the bottom than at the top: its line is
+# carried round those two, where the corner's own mask cuts the border away.
+budget rss=900 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+cra://open?url=${PAGE}?n=corners
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://action/appearanceDark
+wait 1
+cra://debug?commandBarOpen=centred
+wait 0.5
+cra://debug?commandBarEdge=centred
+expect-log command bar edge centred: curve=continuous/continuous corners=12-12 outer=0\.5 carried=0 inner=0\.5\+1\.0$
+cra://dismiss
+wait 1
+cra://debug?commandBarOpen=sidebar
+wait 0.5
+cra://debug?commandBarEdge=sidebar
+expect-log command bar edge sidebar: curve=continuous/continuous corners=\d+-\d+ outer=0\.5 carried=0 inner=none$
+cra://dismiss
+wait 1
+cra://action/toggleDeveloperMode
+wait 1
+cra://debug?key=l,37,1048576
+wait 1
+cra://debug?commandBarEdge=developer
+expect-log command bar edge developer: curve=continuous/continuous corners=\d-10 outer=0\.5 carried=2 inner=none$
+cra://dismiss
+reject-log fault:

@@ -1,0 +1,183 @@
+{"format": 1, "source": "BackForwardMenu.swift", "functions": [
+{"id": "BackForwardMenu.Layout.cornerRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "BackForwardMenu.Layout.faviconRect(_:)", "takes": [["index", "Int"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"index":16}, "out": {"height":16,"width":16,"x":22,"y":672}},
+  {"name": "edge 2", "in": {"index":3599}, "out": {"height":16,"width":16,"x":22,"y":143992}},
+  {"name": "edge 3", "in": {"index":54}, "out": {"height":16,"width":16,"x":22,"y":2192}},
+  {"name": "edge 4", "in": {"index":0}, "out": {"height":16,"width":16,"x":22,"y":32}},
+  {"name": "edge 5", "in": {"index":861}, "out": {"height":16,"width":16,"x":22,"y":34472}},
+  {"name": "edge 6", "in": {"index":5000}, "out": {"height":16,"width":16,"x":22,"y":200032}}
+]},
+{"id": "BackForwardMenu.Layout.faviconSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "BackForwardMenu.Layout.faviconX", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "BackForwardMenu.Layout.fillHeight(rows:)", "takes": [["rows", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"rows":1441}, "out": 57656},
+  {"name": "edge 2", "in": {"rows":22}, "out": 896},
+  {"name": "edge 3", "in": {"rows":10000}, "out": 400016},
+  {"name": "edge 4", "in": {"rows":33}, "out": 1336},
+  {"name": "edge 5", "in": {"rows":30}, "out": 1216},
+  {"name": "edge 6", "in": {"rows":232}, "out": 9296}
+]},
+{"id": "BackForwardMenu.Layout.fillRect(rows:)", "takes": [["rows", "Int"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"rows":12}, "out": {"height":496,"width":220,"x":6,"y":12}},
+  {"name": "edge 2", "in": {"rows":220}, "out": {"height":8816,"width":220,"x":6,"y":12}},
+  {"name": "edge 3", "in": {"rows":32}, "out": {"height":1296,"width":220,"x":6,"y":12}},
+  {"name": "edge 4", "in": {"rows":16}, "out": {"height":656,"width":220,"x":6,"y":12}},
+  {"name": "edge 5", "in": {"rows":1441}, "out": {"height":57656,"width":220,"x":6,"y":12}},
+  {"name": "edge 6", "in": {"rows":299}, "out": {"height":11976,"width":220,"x":6,"y":12}}
+]},
+{"id": "BackForwardMenu.Layout.fillTop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "BackForwardMenu.Layout.gap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "BackForwardMenu.Layout.margin", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "BackForwardMenu.Layout.padding", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "BackForwardMenu.Layout.placeholderSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 14}
+]},
+{"id": "BackForwardMenu.Layout.placement(button:screen:rows:)", "takes": [["button", "CGRect"], ["screen", "CGRect"], ["rows", "Int"]], "gives": "(frame: CGRect, tailX: CGFloat)", "cases": [
+  {"name": "edge 1", "in": {"button":{"height":98.99,"width":0,"x":5,"y":20.01},"rows":8,"screen":{"height":1,"width":12,"x":3,"y":5}}, "out": {"frame":{"height":354,"width":232,"x":-215,"y":3},"tailX":208}},
+  {"name": "edge 2", "in": {"button":{"height":202,"width":221,"x":202,"y":201},"rows":24,"screen":{"height":117,"width":1,"x":3,"y":-8}}, "out": {"frame":{"height":994,"width":232,"x":-226,"y":-10},"tailX":208}},
+  {"name": "edge 3", "in": {"button":{"height":0.91,"width":4,"x":31,"y":2},"rows":50,"screen":{"height":1490,"width":16,"x":110,"y":219}}, "out": {"frame":{"height":2034,"width":232,"x":-104,"y":217},"tailX":137}},
+  {"name": "edge 4", "in": {"button":{"height":10,"width":0.323333,"x":3.5,"y":0.333333},"rows":32,"screen":{"height":754,"width":9,"x":18,"y":2}}, "out": {"frame":{"height":1314,"width":232,"x":-203,"y":0},"tailX":206.6616665}},
+  {"name": "edge 5", "in": {"button":{"height":0.825,"width":0.99,"x":-0.99,"y":-1.99},"rows":0,"screen":{"height":2,"width":1.01,"x":-0.5,"y":1.01}}, "out": {"frame":{"height":34,"width":232,"x":-229.49,"y":-0.9900000000000002},"tailX":208}},
+  {"name": "edge 6", "in": {"button":{"height":199.99,"width":7,"x":9.99,"y":0.086},"rows":197,"screen":{"height":1440.01,"width":198.99,"x":0,"y":299.99}}, "out": {"frame":{"height":7914,"width":232,"x":-31.00999999999999,"y":297.99},"tailX":44.49999999999999}},
+  {"name": "edge 7", "in": {"button":{"height":5.665,"width":11.702,"x":12.692,"y":11.692},"rows":232,"screen":{"height":5.665,"width":1127.569,"x":5.665,"y":11.692}}, "out": {"frame":{"height":9314,"width":232,"x":3.664999999999999,"y":9.692},"tailX":24}}
+]},
+{"id": "BackForwardMenu.Layout.rowCornerRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 7}
+]},
+{"id": "BackForwardMenu.Layout.rowHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "BackForwardMenu.Layout.rowInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "BackForwardMenu.Layout.rowRect(_:)", "takes": [["index", "Int"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"index":154}, "out": {"height":40,"width":204,"x":14,"y":6180}},
+  {"name": "edge 2", "in": {"index":800}, "out": {"height":40,"width":204,"x":14,"y":32020}},
+  {"name": "edge 3", "in": {"index":22}, "out": {"height":40,"width":204,"x":14,"y":900}},
+  {"name": "edge 4", "in": {"index":64}, "out": {"height":40,"width":204,"x":14,"y":2580}},
+  {"name": "edge 5", "in": {"index":136}, "out": {"height":40,"width":204,"x":14,"y":5460}},
+  {"name": "edge 6", "in": {"index":500}, "out": {"height":40,"width":204,"x":14,"y":20020}}
+]},
+{"id": "BackForwardMenu.Layout.screenMargin", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "BackForwardMenu.Layout.size(rows:)", "takes": [["rows", "Int"]], "gives": "CGSize", "cases": [
+  {"name": "edge 1", "in": {"rows":11}, "out": {"height":474,"width":232}},
+  {"name": "edge 2", "in": {"rows":4}, "out": {"height":194,"width":232}},
+  {"name": "edge 3", "in": {"rows":50}, "out": {"height":2034,"width":232}},
+  {"name": "edge 4", "in": {"rows":160}, "out": {"height":6434,"width":232}},
+  {"name": "edge 5", "in": {"rows":2}, "out": {"height":114,"width":232}},
+  {"name": "edge 6", "in": {"rows":3}, "out": {"height":154,"width":232}}
+]},
+{"id": "BackForwardMenu.Layout.tailHalfWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "BackForwardMenu.Layout.tailHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 7}
+]},
+{"id": "BackForwardMenu.Layout.tailMargin", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 18}
+]},
+{"id": "BackForwardMenu.Layout.titleTrailing", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 20}
+]},
+{"id": "BackForwardMenu.Layout.titleWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 160}
+]},
+{"id": "BackForwardMenu.Layout.titleX", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "BackForwardMenu.Layout.width", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 220}
+]},
+{"id": "BackForwardMenu.displayURL(_:)", "takes": [["url", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"url":"http://"}, "out": ""},
+  {"name": "edge 2", "in": {"url":"/"}, "out": ""},
+  {"name": "edge 3", "in": {"url":"what is this?"}, "out": "what is this?"},
+  {"name": "edge 4", "in": {"url":"[1,2]"}, "out": "[1,2]"},
+  {"name": "edge 5", "in": {"url":"https://github.com/crabrowser/cra/issues/416.Arc's window for one row, 6 pt of shadow all round"}, "out": "github.com/crabrowser/cra/issues/416.Arc's window for one row, 6 pt of shadow all round"},
+  {"name": "edge 6", "in": {"url":"https://user:pw@example.com:8443/a%20b"}, "out": "user:pw@example.com:8443/a%20b"},
+  {"name": "from the tests 1", "in": {"url":"file:///tmp/a.html"}, "out": "file:///tmp/a.html"},
+  {"name": "from the tests 2", "in": {"url":"https://b.com/page"}, "out": "b.com/page"},
+  {"name": "from the tests 3", "in": {"url":"https://x.com/p?q=1"}, "out": "x.com/p?q=1"},
+  {"name": "from the tests 4", "in": {"url":"https://example.com/"}, "out": "example.com"},
+  {"name": "from the tests 5", "in": {"url":"http://example.com/a/"}, "out": "example.com/a/"}
+]},
+{"id": "BackForwardMenu.logLine(_:rows:error:)", "takes": [["direction", "BackForwardMenu.Direction"], ["rows", "Int?"], ["error", "String?"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"direction":"forward","error":null,"rows":100}, "out": "back-forward menu: forward, 100 rows"},
+  {"name": "edge 2", "in": {"direction":"forward","error":", ","rows":null}, "out": "back-forward menu: forward, no history from the page (, )"},
+  {"name": "edge 3", "in": {"direction":"forward","error":null,"rows":null}, "out": "back-forward menu: forward, no history from the page (no reason given)"},
+  {"name": "edge 4", "in": {"direction":"back","error":"NO DEVTOOLS SESSION FOR THIS PAGE","rows":null}, "out": "back-forward menu: back, no history from the page (NO DEVTOOLS SESSION FOR THIS PAGE)"},
+  {"name": "edge 5", "in": {"direction":"forward","error":"ht","rows":99}, "out": "back-forward menu: forward, 99 rows"},
+  {"name": "edge 6", "in": {"direction":"back","error":"%2F%zzback-forward menu: back, no history from the page (no DevTools session for this page)","rows":null}, "out": "back-forward menu: back, no history from the page (%2F%zzback-forward menu: back, no history from the page (no DevTools session for this page))"}
+]},
+{"id": "BackForwardMenu.maxRows", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "BackForwardMenu.newTabPage(history:direction:)", "takes": [["json", "String"], ["direction", "BackForwardMenu.Direction"]], "gives": "BackForwardMenu.Row?", "cases": [
+  {"name": "edge 1", "in": {"direction":"forward","json":""}, "out": null},
+  {"name": "edge 2", "in": {"direction":"back","json":"\"currentIndex\":0"}, "out": null},
+  {"name": "from the tests 1", "in": {"direction":"back","json":"{\"currentIndex\":0,\"entries\":[\n  {\"id\":11,\"url\":\"https://a.com/\",\"title\":\"A\",\"userTypedURL\":\"\",\"transitionType\":\"typed\"},\n  {\"id\":12,\"url\":\"https://b.com/page\",\"title\":\"\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":13,\"url\":\"https://c.com/\",\"title\":\"C\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":14,\"url\":\"https://d.com/\",\"title\":\"  D  \",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":15,\"url\":\"https://e.com/\",\"title\":\"E\",\"userTypedURL\":\"\",\"transitionType\":\"link\"}]}"}, "out": null},
+  {"name": "from the tests 2", "in": {"direction":"back","json":"{\"currentIndex\":2,\"entries\":[\n  {\"id\":11,\"url\":\"https://a.com/\",\"title\":\"A\",\"userTypedURL\":\"\",\"transitionType\":\"typed\"},\n  {\"id\":12,\"url\":\"https://b.com/page\",\"title\":\"\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":13,\"url\":\"https://c.com/\",\"title\":\"C\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":14,\"url\":\"https://d.com/\",\"title\":\"  D  \",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":15,\"url\":\"https://e.com/\",\"title\":\"E\",\"userTypedURL\":\"\",\"transitionType\":\"link\"}]}"}, "out": {"entryID":12,"title":"","url":"https://b.com/page"}},
+  {"name": "from the tests 3", "in": {"direction":"forward","json":"{\"currentIndex\":2,\"entries\":[\n  {\"id\":11,\"url\":\"https://a.com/\",\"title\":\"A\",\"userTypedURL\":\"\",\"transitionType\":\"typed\"},\n  {\"id\":12,\"url\":\"https://b.com/page\",\"title\":\"\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":13,\"url\":\"https://c.com/\",\"title\":\"C\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":14,\"url\":\"https://d.com/\",\"title\":\"  D  \",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":15,\"url\":\"https://e.com/\",\"title\":\"E\",\"userTypedURL\":\"\",\"transitionType\":\"link\"}]}"}, "out": {"entryID":14,"title":"  D  ","url":"https://d.com/"}}
+]},
+{"id": "BackForwardMenu.newTabPage(history:entryID:)", "takes": [["json", "String"], ["entryID", "Int"]], "gives": "BackForwardMenu.Row?", "cases": [
+  {"name": "edge 1", "in": {"entryID":13,"json":"currentIndex"}, "out": null},
+  {"name": "from the tests 1", "in": {"entryID":11,"json":"{\"currentIndex\":2,\"entries\":[\n  {\"id\":11,\"url\":\"https://a.com/\",\"title\":\"A\",\"userTypedURL\":\"\",\"transitionType\":\"typed\"},\n  {\"id\":12,\"url\":\"https://b.com/page\",\"title\":\"\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":13,\"url\":\"https://c.com/\",\"title\":\"C\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":14,\"url\":\"https://d.com/\",\"title\":\"  D  \",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":15,\"url\":\"https://e.com/\",\"title\":\"E\",\"userTypedURL\":\"\",\"transitionType\":\"link\"}]}"}, "out": {"entryID":11,"title":"A","url":"https://a.com/"}},
+  {"name": "from the tests 2", "in": {"entryID":99,"json":"{\"currentIndex\":2,\"entries\":[\n  {\"id\":11,\"url\":\"https://a.com/\",\"title\":\"A\",\"userTypedURL\":\"\",\"transitionType\":\"typed\"},\n  {\"id\":12,\"url\":\"https://b.com/page\",\"title\":\"\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":13,\"url\":\"https://c.com/\",\"title\":\"C\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":14,\"url\":\"https://d.com/\",\"title\":\"  D  \",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":15,\"url\":\"https://e.com/\",\"title\":\"E\",\"userTypedURL\":\"\",\"transitionType\":\"link\"}]}"}, "out": null},
+  {"name": "word url", "in": {"entryID":11,"json":"{\"url\":2,\"entries\":[\n  {\"id\":11,\"url\":\"https://a.com/\",\"title\":\"A\",\"userTypedURL\":\"\",\"transitionType\":\"typed\"},\n  {\"id\":12,\"url\":\"https://b.com/page\",\"title\":\"\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":13,\"url\":\"https://c.com/\",\"title\":\"C\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":14,\"url\":\"https://d.com/\",\"title\":\"  D  \",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":15,\"url\":\"https://e.com/\",\"title\":\"E\",\"userTypedURL\":\"\",\"transitionType\":\"link\"}]}"}, "out": {"entryID":11,"title":"A","url":"https://a.com/"}},
+  {"name": "word id", "in": {"entryID":11,"json":"{\"currentIndex\":2,\"entries\":[\n  {\"id\":11,\"url\":\"https://a.com/\",\"title\":\"A\",\"userTypedURL\":\"\",\"transitionType\":\"typed\"},\n  {\"id\":12,\"url\":\"https://b.com/page\",\"title\":\"\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":13,\"url\":\"https://c.com/\",\"title\":\"C\",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":14,\"url\":\"https://d.com/\",\"title\":\"  D  \",\"userTypedURL\":\"\",\"transitionType\":\"link\"},\n  {\"id\":15,\"url\":\"https://e.com/\",\"title\":\"E\",\"userTypedURL\":\"\",\"transitionType\":\"link\"}]}"}, "out": {"entryID":11,"title":"A","url":"https://a.com/"}}
+]},
+{"id": "BackForwardMenu.opensNewTab(commandHeld:byMouse:)", "takes": [["commandHeld", "Bool"], ["byMouse", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"byMouse":false,"commandHeld":false}, "out": false},
+  {"name": "edge 2", "in": {"byMouse":false,"commandHeld":true}, "out": false},
+  {"name": "edge 3", "in": {"byMouse":true,"commandHeld":false}, "out": false},
+  {"name": "edge 4", "in": {"byMouse":true,"commandHeld":true}, "out": true}
+]},
+{"id": "BackForwardMenu.pick(commandHeld:)", "takes": [["commandHeld", "Bool"]], "gives": "BackForwardMenu.Pick", "cases": [
+  {"name": "edge 1", "in": {"commandHeld":false}, "out": "goThere"},
+  {"name": "edge 2", "in": {"commandHeld":true}, "out": "newTab"}
+]},
+{"id": "BackForwardMenu.rows(entries:currentIndex:direction:)", "takes": [["entries", "[BackForwardMenu.Row]"], ["currentIndex", "Int"], ["direction", "BackForwardMenu.Direction"]], "gives": "[BackForwardMenu.Row]", "cases": [
+  {"name": "edge 1", "in": {"currentIndex":1760,"direction":"back","entries":[{"entryID":2,"title":"A","url":":[]}"},{"entryID":32,"title":"b.com/pa","url":"https://www.exampl"},{"entryID":32,"title":"A","url":"/"}]}, "out": []},
+  {"name": "edge 2", "in": {"currentIndex":0,"direction":"forward","entries":[{"entryID":0,"title":"https://b.com/page","url":"https://github.com/crabrowser/cra/issues/416-D"},{"entryID":900,"title":"title","url":"https://b.com/"},{"entryID":60,"title":"u","url":":-1,"},{"entryID":1,"title":"a page without a title shows its address","url":"TITLE"},{"entryID":95,"title":"u","url":"  "},{"entryID":0,"title":"    ","url":" entries "}]}, "out": [{"entryID":900,"title":"title","url":"https://b.com/"},{"entryID":60,"title":"u","url":":-1,"},{"entryID":1,"title":"a page without a title shows its address","url":"TITLE"},{"entryID":95,"title":"u","url":"  "},{"entryID":0,"title":" entries ","url":" entries "}]},
+  {"name": "edge 3", "in": {"currentIndex":0,"direction":"forward","entries":[{"entryID":540,"title":"title","url":":"},{"entryID":2,"title":"mailto:a@example.com","url":":"},{"entryID":1,"title":"url","url":"MAILTO:A@EXAMPLE.COM"}]}, "out": [{"entryID":2,"title":"mailto:a@example.com","url":":"},{"entryID":1,"title":"url","url":"MAILTO:A@EXAMPLE.COM"}]},
+  {"name": "edge 4", "in": {"currentIndex":399,"direction":"forward","entries":[{"entryID":60,"title":" E ","url":"A"}]}, "out": []},
+  {"name": "edge 5", "in": {"currentIndex":2,"direction":"forward","entries":[{"entryID":0,"title":"/","url":"http://"},{"entryID":3,"title":"a,b;c","url":"Id"},{"entryID":3600,"title":"id","url":"https://d.com/-http://"},{"entryID":-96,"title":"||ads.example.com^","url":":"},{"entryID":-1,"title":"b.com/page","url":" }]} "},{"entryID":0,"title":"A","url":"E"}]}, "out": [{"entryID":0,"title":"A","url":"E"}]},
+  {"name": "edge 6", "in": {"currentIndex":502,"direction":"forward","entries":[]}, "out": []},
+  {"name": "edge 7", "in": {"currentIndex":401,"direction":"back","entries":[{"entryID":0,"title":"D","url":":[]}"},{"entryID":0,"title":"[1,2]","url":" title "}]}, "out": []},
+  {"name": "edge 8", "in": {"currentIndex":0,"direction":"forward","entries":[{"entryID":0,"title":"https://b.com/page","url":"https://github.com/crabrowser/cra/issues/416-D"},{"entryID":900,"title":"title","url":"https://b.com/"},{"entryID":60,"title":"u","url":":-1,"},{"entryID":1,"title":"a page without a title shows its address","url":"TITLE"},{"entryID":95,"title":"u","url":"  "},{"entryID":0,"title":"    ","url":" entries "},{"entryID":12,"title":"Github.com/a/b","url":"Github.co"}]}, "out": [{"entryID":900,"title":"title","url":"https://b.com/"},{"entryID":60,"title":"u","url":":-1,"},{"entryID":1,"title":"a page without a title shows its address","url":"TITLE"},{"entryID":95,"title":"u","url":"  "},{"entryID":0,"title":" entries ","url":" entries "},{"entryID":12,"title":"Github.com/a/b","url":"Github.co"}]},
+  {"name": "edge 9", "in": {"currentIndex":0,"direction":"back","entries":[{"entryID":10,"title":"b.com/page","url":":0,"},{"entryID":0,"title":"file:///Users/me/a.pdf","url":"A"},{"entryID":0,"title":"Https://d.com/","url":"  "}]}, "out": []},
+  {"name": "edge 10", "in": {"currentIndex":1,"direction":"back","entries":[{"entryID":95,"title":":1,","url":"https://example.com/"},{"entryID":401,"title":"https://","url":"https://example.com/"},{"entryID":95,"title":"{","url":"*.example.com"},{"entryID":0,"title":"/","url":"👩‍👩‍👧🇩🇰"},{"entryID":200,"title":":[{","url":"https://example.com/"},{"entryID":100,"title":"https://example.com/","url":"t"}]}, "out": [{"entryID":95,"title":":1,","url":"https://example.com/"}]},
+  {"name": "from the tests 1", "in": {"currentIndex":5,"direction":"back","entries":[]}, "out": []},
+  {"name": "from the tests 2", "in": {"currentIndex":0,"direction":"forward","entries":[{"entryID":1,"title":"A","url":"https://a.com/"}]}, "out": []},
+  {"name": "from the tests 3", "in": {"currentIndex":2,"direction":"back","entries":[{"entryID":11,"title":"A","url":"https://a.com/"},{"entryID":12,"title":"","url":"https://b.com/page"},{"entryID":13,"title":"C","url":"https://c.com/"},{"entryID":14,"title":"  D  ","url":"https://d.com/"},{"entryID":15,"title":"E","url":"https://e.com/"}]}, "out": [{"entryID":12,"title":"b.com/page","url":"https://b.com/page"},{"entryID":11,"title":"A","url":"https://a.com/"}]}
+]},
+{"id": "BackForwardMenu.rows(history:direction:)", "takes": [["json", "String"], ["direction", "BackForwardMenu.Direction"]], "gives": "[BackForwardMenu.Row]", "cases": [
+  {"name": "edge 1", "in": {"direction":"back","json":""}, "out": []},
+  {"name": "edge 2", "in": {"direction":"forward","json":":[{"}, "out": []},
+  {"name": "from the tests 1", "in": {"direction":"back","json":"{}"}, "out": []},
+  {"name": "from the tests 2", "in": {"direction":"forward","json":"{}"}, "out": []},
+  {"name": "from the tests 3", "in": {"direction":"back","json":"{\"currentIndex\":5,\"entries\":[]}"}, "out": []},
+  {"name": "from the tests 4", "in": {"direction":"forward","json":"{\"currentIndex\":5,\"entries\":[]}"}, "out": []},
+  {"name": "from the tests 5", "in": {"direction":"back","json":"{\"currentIndex\":-1,\"entries\":[{\"id\":1,\"url\":\"x\"}]}"}, "out": []},
+  {"name": "from the tests 6", "in": {"direction":"forward","json":"{\"currentIndex\":-1,\"entries\":[{\"id\":1,\"url\":\"x\"}]}"}, "out": []},
+  {"name": "from the tests 7", "in": {"direction":"back","json":"{\"currentIndex\":0,\"entries\":[{\"id\":1,\"url\":\"https://a.com/\",\"title\":\"A\"}]}"}, "out": []},
+  {"name": "from the tests 8", "in": {"direction":"forward","json":"{\"currentIndex\":0,\"entries\":[{\"id\":1,\"url\":\"https://a.com/\",\"title\":\"A\"}]}"}, "out": []}
+]}
+]}

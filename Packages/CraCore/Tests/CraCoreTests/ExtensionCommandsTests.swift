@@ -55,6 +55,34 @@ struct ExtensionCommandsTests {
         #expect(other == nil)
     }
 
+    /// asahasrabuddhe's three presses (#3229): ⌥⇧1 types "!", a Russian layout types "н" on the Y key, and AZERTY types "é"
+    /// on the 2 key. Each found no shortcut.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3229"))
+    func aShortcutIsFoundByItsKeysPlaceWhenTheCharacterDiffers() {
+        func bound(_ accelerator: String) -> String {
+            #""mac:\#(accelerator)":{"command_name":"\#(accelerator)","extension":"x","global":false}"#
+        }
+        let pref = "{" + ["Alt+Shift+1", "Command+Shift+Y", "Alt+2", "Alt+3", "Alt+M", "Alt+Q"].map(bound).joined(separator: ",") + "}"
+        let b = ExtensionCommands.bindings(prefJSON: pref)
+        #expect(b.count == 6)
+        func press(_ characters: String, _ keyCode: UInt16, _ modifiers: UInt, latin: Bool = true) -> String? {
+            ExtensionCommands.binding(in: b, characters: characters, keyCode: keyCode, modifiers: modifiers, typable: { _ in latin })?.command
+        }
+        #expect(press("!", 18, Self.option | Self.shift) == "Alt+Shift+1")
+        #expect(press("н", 16, Self.command | Self.shift, latin: false) == "Command+Shift+Y")
+        #expect(press("Н", 16, Self.command | Self.shift, latin: false) == "Command+Shift+Y")
+        #expect(press("é", 19, Self.option) == "Alt+2")
+        // The character wins over the place: a digit row in another order, and AZERTY's A on the Q key and comma on the M key.
+        #expect(press("3", 19, Self.option) == "Alt+3")
+        #expect(press("7", 19, Self.option) == nil)
+        #expect(press("a", 12, Self.option) == nil)
+        #expect(press(",", 46, Self.option) == nil)
+        #expect(press("m", 41, Self.option) == "Alt+M")
+        // Other modifiers are still another shortcut.
+        #expect(press("!", 18, Self.command | Self.shift) == nil)
+        #expect(press("н", 16, Self.command, latin: false) == nil)
+    }
+
     @Test(.bug("https://github.com/crabrowser/cra/issues/701"))
     func theActionCommandsOpenThePopup() {
         #expect(ExtensionCommands.opensPopup("_execute_action"))

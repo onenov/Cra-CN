@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>real input</title>
+<style>body { margin: 0; height: 6000px; font: 16px system-ui } input { position: absolute; left: 40px; top: 40px; width: 400px; height: 60px }</style>
+<!-- Text, so the page has painted something: Chromium passes no mouse on to a page that has not, for up to 5 s. -->
+<p>A page to click, type in and scroll.</p>
+<input id="field">
+<script>
+// What reached the page, by the events a hand makes: trusted ones only.
+window.keys = ''; window.clicks = 0; window.wheels = 0;
+addEventListener('keydown', e => { if (e.isTrusted && e.key.length === 1) keys += e.key; });
+addEventListener('mousedown', e => { if (e.isTrusted) clicks++; });
+addEventListener('wheel', e => { if (e.isTrusted) wheels++; }, {passive: true});
+</script>

@@ -1,0 +1,5 @@
+{"format": 1, "source": "TranslationFlush.swift", "functions": [
+{"id": "TranslationFlush.interval", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.3}
+]}
+]}

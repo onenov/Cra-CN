@@ -1,0 +1,37 @@
+# promise: #3043
+# Leaving the same playing video a second time respects the PiP menu's per-site pause.
+port 47297
+cra://open?url=http://127.0.0.1:47297/media.html?n=film
+expect-log loaded 127\.0\.0\.1
+wait 2
+cra://debug?cdp=Runtime.evaluate&params={"expression":"v.play().then(()=>'playing')","awaitPromise":true,"userGesture":true}
+expect-log Cra cdp Runtime.evaluate .*"value":"playing"
+wait 6
+cra://open?url=${PAGE}?n=other
+expect-log enters Picture in Picture
+wait 1
+cra://debug?pipButton=today
+expect-log minimizes Picture in Picture, keeps playing
+expect-log leaves Picture in Picture
+cra://debug?selectTab=n=film
+wait 1
+cra://debug?siteControls=1
+wait 1
+cra://debug?siteControlsRead=paused
+expect-log site controls rows paused: .*Automatic Picture-In-Picture, Blocked
+cra://debug?siteControls=1
+wait 1
+cra://debug?selectTab=n=other
+wait 3
+cra://debug?pip=blocked
+expect-log Cra pip blocked: windows=0
+cra://debug?selectTab=n=film
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"(v=>v.paused?'paused':v.requestPictureInPicture().then(()=>'manual'))(document.getElementById('v'))","awaitPromise":true,"userGesture":true}
+expect-log Cra cdp Runtime.evaluate .*"value":"manual"
+wait 1
+cra://debug?pipButton=indefinitely
+expect-log leaves Picture in Picture
+wait 1
+cra://debug?pip=disabled
+expect-log Cra pip disabled: windows=0

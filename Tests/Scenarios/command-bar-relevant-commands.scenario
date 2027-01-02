@@ -1,0 +1,76 @@
+# promise: #3207
+# ⌘T lists only the commands that can do something in the window in front, the ones its menu doesn't dim: "split" on a tab in
+# no split offers Add Split View, and Close this Split Pane, Separate Page from Split View, Flip and Expand only in a split, as
+# in Arc. So do Clear Archive with nothing archived, Close Little Windows with none open and Join Meeting with none on.
+# The rule is CraCore's (CommandNeedTests). Each text is asked once: reject-log reads the whole log.
+pace 0.5
+port 48737
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "autoArchiveEnabled": false}
+
+cra://open?url=${PAGE}?n=left
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+until-log cra://debug?selectedTab=left selected tab left: .*n=left
+
+# The bar itself, on a tab in no split.
+cra://commandbar?query=split
+until-log cra://debug?commandBarRows=alone Cra command bar rows alone: open=1 mode=newTab .*other:Add Split View
+reject-log Cra command bar rows alone: .*(Close this Split Pane|Separate Page|Flip Split|Expand Current)
+cra://debug?suggest=separate
+expect-log Cra suggest separate →
+reject-log Cra suggest separate → .*separateFromSplit
+cra://debug?suggest=clear%20archive
+expect-log Cra suggest clear archive →
+reject-log Cra suggest clear archive → .*command\("clearArchive"\)
+cra://debug?suggest=close%20little
+expect-log Cra suggest close little →
+reject-log Cra suggest close little → .*closeLittleWindows
+cra://debug?suggest=join%20meeting
+expect-log Cra suggest join meeting →
+reject-log Cra suggest join meeting → .*joinNextMeeting
+cra://debug?suggest=save%20page
+expect-log Cra suggest save page → .*command\("savePageAs"\)
+cra://dismiss
+
+# In a split they are listed, as the View menu has them on.
+cra://action/addSplitView
+cra://navigate?url=${PAGE}?n=right
+until-log cra://debug?split=made split made: panes=\S*n=left \| \S*n=right
+cra://debug?suggest=close%20this%20split
+expect-log Cra suggest close this split → .*command\("closeSplitPane"\)
+cra://debug?suggest=separate%20page
+expect-log Cra suggest separate page → .*command\("separateFromSplit"\)
+cra://debug?suggest=expand%20current
+expect-log Cra suggest expand current → .*command\("expandSplitPane"\)
+cra://debug?suggest=flip%20split
+expect-log Cra suggest flip split → .*command\("flipSplitOrientation"\)
+
+# A Little Window over that split takes the split's commands and does nothing, so its bar lists none, and it can be closed.
+cra://open?url=${PAGE}?n=little&little=1
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?suggest=separate%20page%20from
+expect-log Cra suggest separate page from →
+reject-log Cra suggest separate page from → .*separateFromSplit
+cra://debug?suggest=close%20little%20w
+expect-log Cra suggest close little w → .*command\("closeLittleWindows"\)
+cra://action/closeLittleWindows
+wait 1
+
+# Its pane closed, the tab is alone again and one page is archived.
+cra://action/closeSplitPane
+until-log cra://debug?split=closed split closed: panes=none selected=\S*n=left
+cra://debug?suggest=close%20this%20split%20p
+expect-log Cra suggest close this split p →
+reject-log Cra suggest close this split p → .*closeSplitPane
+cra://debug?suggest=clear%20archiv
+expect-log Cra suggest clear archiv → .*command\("clearArchive"\)
+
+# No tab at all: nothing to save or split.
+cra://action/closeTab
+until-log cra://debug?selectedTab=gone selected tab gone: none
+cra://debug?suggest=save%20page%20as
+expect-log Cra suggest save page as →
+reject-log Cra suggest save page as → .*savePageAs
+cra://debug?suggest=add%20split
+expect-log Cra suggest add split →
+reject-log Cra suggest add split → .*addSplitView

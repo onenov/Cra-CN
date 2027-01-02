@@ -166,8 +166,10 @@ extension MainWindowController {
     /// `shownBefore`: the extension whose popup was open as the command bar came up and took its focus (#1654).
     /// `withoutButton`: its keyboard shortcut, its command bar row or the menu bar's Extensions menu ran it, so its popup opens at the window's top left,
     /// as Arc's does (ExtensionPopupCorner, #1703).
+    /// `menuTitleAnchor`: where a popover hangs under the Extensions menu's title, for a pick made there while it is on screen (#2434).
     func runExtensionAction(_ id: String, buttonRightX: CGFloat? = nil, buttonBottomY: CGFloat? = nil,
-                            triggerFrame: NSRect? = nil, shownBefore: String? = nil, withoutButton: Bool = false) {
+                            triggerFrame: NSRect? = nil, shownBefore: String? = nil, withoutButton: Bool = false,
+                            menuTitleAnchor: NSPoint? = nil) {
         if let window, ExtensionPageWindow.closeIfShowing(id: id, owner: window) { return }
         // Its popup is open: running it again closes it, as Chrome's button does, however it was opened (#1654). A shared
         // extension's popup run in another profile gives way to this profile's instead (#1430).
@@ -179,16 +181,22 @@ extension MainWindowController {
             ExtensionPopupWindow.closeShown()
             return
         }
-        (NSApp.delegate as? AppDelegate)?.noteExtensionUse(profile: profileDirectoryName)
+        (NSApp.delegate as? AppDelegate)?.noteExtensionUse(in: self)
         let bar = toolbarBottomOnScreen()
         let browser = currentBrowser
         let actualTrigger = triggerFrame ?? (shell.focusedCard?.toolbarHost as? PaneToolbarView)?.extensionButtonFrameOnScreen(id)
-        let anchor = bar.map { bar in
+        let toolbarAnchor = bar.map { bar in
             // Under the URL bar, or under a grid pin lower down.
             buttonRightX.map { x in NSPoint(x: x, y: buttonBottomY ?? urlBarBottomOnScreen() ?? bar.y) } ?? extensionPopupAnchor(id) ?? NSPoint(x: bar.cardMaxX - 8, y: bar.y)
         }
-        // Without a button and with the toolbar hidden there is no icon to attach it to (#2434).
-        let style = ExtensionPopupWindow.style().shown(pressedButton: !withoutButton, toolbarShown: shell.panesShowBars)
+        // Without a button and with the toolbar hidden there is no icon to attach it to, but the Extensions menu's title (#2434).
+        let toolbarShown = shell.panesShowBars
+        let style = ExtensionPopupWindow.style().shown(pressedButton: !withoutButton, toolbarShown: toolbarShown,
+                                                       underMenuTitle: menuTitleAnchor != nil)
+        let underMenu = style == .popover && !toolbarShown ? menuTitleAnchor : nil
+        let anchor = underMenu ?? toolbarAnchor
+        // The menu bar is outside the browser window, which the popup is found by.
+        let inWindowAt = underMenu != nil ? window.map { ExtensionPopupCorner.anchor(inWindow: $0.frame) } : nil
         let corner = window.flatMap { window in
             ExtensionPopupCorner.hangsFromWindowCorner(pressedButton: !withoutButton, popover: style == .popover)
                 ? ExtensionPopupCorner.anchor(inWindow: window.frame) : nil
@@ -203,7 +211,7 @@ extension MainWindowController {
             let inDefaultProfile = profileDirectoryName == "Default"
             Task {
                 if await !ExtensionActions.shared.run(id, on: browser, anchor: corner ?? anchor, edge: corner != nil ? .topLeft : .topRight,
-                                                      style: style, inDefaultProfile: inDefaultProfile, profile: profile),
+                                                      inWindowAt: inWindowAt, style: style, inDefaultProfile: inDefaultProfile, profile: profile),
                    let e = available.first(where: { $0.id == id }) {
                     self.perform(ExtensionLaunch.fallback(e), anchor: anchor, corner: corner, style: style, triggerFrame: actualTrigger)
                 }
@@ -336,6 +344,9 @@ extension MainWindowController {
         openCommandBar(.editURL, fromSidebarAddress: fromSidebarAddress)
         return commandBar.isOpen ? commandHost.outlineReadout : "closed"
     }
+    var debugCommandBarLines: String { commandPanel.isVisible ? commandHost?.linesReadout ?? "none" : "closed" }
+    var debugCommandBarLineOverlap: String { commandPanel.isVisible ? commandHost?.overlapReadout ?? "none" : "closed" }
+    var debugCommandBarEdge: String { commandPanel.isVisible ? commandHost?.edgeReadout ?? "none" : "closed" }
     var debugCommandBarShadow: String? { commandPanel.isVisible ? commandHost?.shadowReadout : nil }
     /// cra://debug?commandBarBounce (#1302): what the open bar's last bounce dipped with it.
     var debugCommandBarBounce: String { commandPanel.isVisible ? commandHost?.bounceReadout ?? "none" : "closed" }
@@ -660,6 +671,7 @@ extension MainWindowController {
     /// Scenario hook (#1379): the pinned extension whose toolbar button is over `tip` (a popover's arrow), "over <id>",
     /// or "over no button".
     private func debugButton(under tip: NSPoint) -> String {
+        if let title = ExtensionsMenu.scenarioTitle, abs(title.midX - tip.x) <= 1, abs(title.minY - tip.y) <= 1 { return "under the Extensions menu" }
         guard let bar = shell.focusedCard?.toolbarHost as? PaneToolbarView else { return "no bar" }
         let id = bar.debugPinnedExtensionIDs.first { id in
             bar.extensionButtonFrameOnScreen(id).map { abs($0.midX - tip.x) <= 4 && abs($0.minY - tip.y) <= 16 } ?? false

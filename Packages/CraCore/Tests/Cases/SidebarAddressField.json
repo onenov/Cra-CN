@@ -1,0 +1,73 @@
+{"format": 1, "source": "SidebarAddressField.swift", "functions": [
+{"id": "SidebarAddressField.addressLeading", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "SidebarAddressField.fade(textWidth:room:)", "takes": [["textWidth", "Double"], ["room", "Double"]], "gives": "ClosedRange<Double>?", "cases": [
+  {"name": "from the tests 1", "in": {"room":10,"textWidth":80}, "out": [0,8]},
+  {"name": "from the tests 2", "in": {"room":75,"textWidth":60}, "out": null},
+  {"name": "edge 1", "in": {"room":-1234.5,"textWidth":7}, "out": [0,0]},
+  {"name": "edge 2", "in": {"room":12.904,"textWidth":12.904}, "out": null},
+  {"name": "from the tests 3", "in": {"room":75,"textWidth":130}, "out": [57,73]},
+  {"name": "edge 3", "in": {"room":60.01,"textWidth":129}, "out": [42.01,58.01]}
+]},
+{"id": "SidebarAddressField.fadeEndsBeforeButtons", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "SidebarAddressField.fadeWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "SidebarAddressField.glassArrives", "takes": [], "gives": "SidebarAddressField.GlassFade", "cases": [
+  {"name": "value", "out": {"from":0.4,"seconds":0.08,"to":1}}
+]},
+{"id": "SidebarAddressField.glassBox", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "SidebarAddressField.glassCentre", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 17.5}
+]},
+{"id": "SidebarAddressField.glassHandleEnd", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 11.15}
+]},
+{"id": "SidebarAddressField.glassLeaves", "takes": [], "gives": "SidebarAddressField.GlassFade", "cases": [
+  {"name": "value", "out": {"from":1,"seconds":0.055,"to":0}}
+]},
+{"id": "SidebarAddressField.glassRingCentre", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 5.4}
+]},
+{"id": "SidebarAddressField.glassRingRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4.65}
+]},
+{"id": "SidebarAddressField.glassStroke", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.4}
+]},
+{"id": "SidebarAddressField.lockPointSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "SidebarAddressField.lockSymbol", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "lock.slash.fill"}
+]},
+{"id": "SidebarAddressField.placeholder", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Search..."}
+]},
+{"id": "SidebarAddressField.reads(address:hasPage:searching:)", "takes": [["address", "String"], ["hasPage", "Bool"], ["searching", "Bool"]], "gives": "SidebarAddressField", "cases": [
+  {"name": "from the tests 1", "in": {"address":"","hasPage":false,"searching":false}, "out": {"showsGlass":true,"showsInsecureLock":false,"showsSafariEngine":false,"text":"Search...","textLeading":34}},
+  {"name": "from the tests 2", "in": {"address":"claude.ai","hasPage":true,"searching":false}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"claude.ai","textLeading":13}},
+  {"name": "from the tests 3", "in": {"address":"github.com","hasPage":true,"searching":false}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"github.com","textLeading":13}},
+  {"name": "from the tests 4", "in": {"address":"example.com","hasPage":true,"searching":false}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"example.com","textLeading":13}},
+  {"name": "edge 1", "in": {"address":"192.168..1","hasPage":true,"searching":false}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"192.168..1","textLeading":13}},
+  {"name": "edge 2", "in": {"address":"#FFF","hasPage":true,"searching":false}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"#FFF","textLeading":13}}
+]},
+{"id": "SidebarAddressField.reads(address:hasPage:searching:insecure:safariEngine:)", "takes": [["address", "String"], ["hasPage", "Bool"], ["searching", "Bool"], ["insecure", "Bool"], ["safariEngine", "Bool"]], "gives": "SidebarAddressField", "cases": [
+  {"name": "from the tests 1", "in": {"address":"","hasPage":false,"insecure":false,"safariEngine":false,"searching":false}, "out": {"showsGlass":true,"showsInsecureLock":false,"showsSafariEngine":false,"text":"Search...","textLeading":34}},
+  {"name": "from the tests 2", "in": {"address":"neverssl.com","hasPage":true,"insecure":true,"safariEngine":true,"searching":false}, "out": {"showsGlass":false,"showsInsecureLock":true,"showsSafariEngine":false,"text":"neverssl.com","textLeading":34}},
+  {"name": "from the tests 3", "in": {"address":"x","hasPage":true,"insecure":false,"safariEngine":false,"searching":false}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"x","textLeading":13}},
+  {"name": "from the tests 4", "in": {"address":"claude.ai","hasPage":true,"insecure":false,"safariEngine":false,"searching":false}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"claude.ai","textLeading":13}},
+  {"name": "from the tests 5", "in": {"address":"github.com","hasPage":true,"insecure":false,"safariEngine":false,"searching":false}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"github.com","textLeading":13}},
+  {"name": "from the tests 6", "in": {"address":"example.com","hasPage":true,"insecure":false,"safariEngine":false,"searching":false}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":false,"text":"example.com","textLeading":13}},
+  {"name": "from the tests 7", "in": {"address":"neverssl.com","hasPage":true,"insecure":true,"safariEngine":false,"searching":false}, "out": {"showsGlass":false,"showsInsecureLock":true,"showsSafariEngine":false,"text":"neverssl.com","textLeading":34}},
+  {"name": "from the tests 8", "in": {"address":"tv.apple.com","hasPage":true,"insecure":false,"safariEngine":true,"searching":false}, "out": {"showsGlass":false,"showsInsecureLock":false,"showsSafariEngine":true,"text":"tv.apple.com","textLeading":34}}
+]},
+{"id": "SidebarAddressField.slideDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.11}
+]}
+]}

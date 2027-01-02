@@ -1,0 +1,122 @@
+{"format": 1, "source": "LittleExtensionsMenu.swift", "functions": [
+{"id": "LittleAddressAccessory.padlockInLabel(showsProfile:insecure:)", "takes": [["showsProfile", "Bool"], ["insecure", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"insecure":false,"showsProfile":false}, "out": false},
+  {"name": "edge 2", "in": {"insecure":false,"showsProfile":true}, "out": false},
+  {"name": "edge 3", "in": {"insecure":true,"showsProfile":false}, "out": false},
+  {"name": "edge 4", "in": {"insecure":true,"showsProfile":true}, "out": true}
+]},
+{"id": "LittleAddressAccessory.pick(showsProfile:insecure:)", "takes": [["showsProfile", "Bool"], ["insecure", "Bool"]], "gives": "LittleAddressAccessory", "cases": [
+  {"name": "edge 1", "in": {"insecure":false,"showsProfile":false}, "out": "search"},
+  {"name": "edge 2", "in": {"insecure":true,"showsProfile":false}, "out": "insecureIcon"},
+  {"name": "edge 3", "in": {"insecure":false,"showsProfile":true}, "out": "profileIndicator"},
+  {"name": "edge 4", "in": {"insecure":true,"showsProfile":true}, "out": "profileIndicator"}
+]},
+{"id": "LittleExtensionsMenu.arrowGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2.5}
+]},
+{"id": "LittleExtensionsMenu.arrowHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5.5}
+]},
+{"id": "LittleExtensionsMenu.arrowX(buttonMidX:popoverMinX:)", "takes": [["buttonMidX", "CGFloat"], ["popoverMinX", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"buttonMidX":6,"popoverMinX":1}, "out": 17.5},
+  {"name": "edge 2", "in": {"buttonMidX":126,"popoverMinX":1.01}, "out": 124.99},
+  {"name": "edge 3", "in": {"buttonMidX":250.01,"popoverMinX":1712.51}, "out": 17.5},
+  {"name": "edge 4", "in": {"buttonMidX":56,"popoverMinX":12}, "out": 44},
+  {"name": "edge 5", "in": {"buttonMidX":326,"popoverMinX":129}, "out": 197},
+  {"name": "edge 6", "in": {"buttonMidX":46,"popoverMinX":0.01}, "out": 45.99},
+  {"name": "from the tests 1", "in": {"buttonMidX":1462.5,"popoverMinX":1337.5}, "out": 125}
+]},
+{"id": "LittleExtensionsMenu.bodyHeight(rows:)", "takes": [["rows", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"rows":25}, "out": 316},
+  {"name": "edge 2", "in": {"rows":4}, "out": 176},
+  {"name": "edge 3", "in": {"rows":1}, "out": 56},
+  {"name": "edge 4", "in": {"rows":2}, "out": 96},
+  {"name": "edge 5", "in": {"rows":0}, "out": 16},
+  {"name": "edge 6", "in": {"rows":5}, "out": 216}
+]},
+{"id": "LittleExtensionsMenu.bodyTop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "LittleExtensionsMenu.cornerRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "LittleExtensionsMenu.darkHighlight", "takes": [], "gives": "RGB", "cases": [
+  {"name": "value", "out": {"b":0.615686274509804,"g":0.2784313725490196,"r":0.23921568627450981}}
+]},
+{"id": "LittleExtensionsMenu.frame(rows:buttonMidX:stripBottom:windowWidth:)", "takes": [["rows", "Int"], ["buttonMidX", "CGFloat"], ["stripBottom", "CGFloat"], ["windowWidth", "CGFloat"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"buttonMidX":-250,"rows":20,"stripBottom":418,"windowWidth":-249}, "out": {"height":324,"width":250,"x":0,"y":418}},
+  {"name": "edge 2", "in": {"buttonMidX":21,"rows":1,"stripBottom":1,"windowWidth":6.99}, "out": {"height":64,"width":250,"x":0,"y":1}},
+  {"name": "edge 3", "in": {"buttonMidX":10324,"rows":10,"stripBottom":76.749,"windowWidth":38.3745}, "out": {"height":324,"width":250,"x":0,"y":76.749}},
+  {"name": "edge 4", "in": {"buttonMidX":421,"rows":422,"stripBottom":0,"windowWidth":12}, "out": {"height":324,"width":250,"x":0,"y":0}},
+  {"name": "edge 5", "in": {"buttonMidX":49.99,"rows":4,"stripBottom":49.98,"windowWidth":0.125}, "out": {"height":184,"width":250,"x":0,"y":49.98}},
+  {"name": "edge 6", "in": {"buttonMidX":119,"rows":8,"stripBottom":10,"windowWidth":13}, "out": {"height":324,"width":250,"x":0,"y":10}},
+  {"name": "from the tests 1", "in": {"buttonMidX":380,"rows":2,"stripBottom":46,"windowWidth":420}, "out": {"height":104,"width":250,"x":170,"y":46}},
+  {"name": "from the tests 2", "in": {"buttonMidX":1462.5,"rows":20,"stripBottom":47,"windowWidth":1688}, "out": {"height":324,"width":250,"x":1337.5,"y":47}}
+]},
+{"id": "LittleExtensionsMenu.iconSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "LittleExtensionsMenu.iconX", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "LittleExtensionsMenu.listBottom", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "LittleExtensionsMenu.listHeight(rows:)", "takes": [["rows", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"rows":1441}, "out": 300},
+  {"name": "edge 2", "in": {"rows":0}, "out": 0},
+  {"name": "edge 3", "in": {"rows":1}, "out": 40},
+  {"name": "edge 4", "in": {"rows":6}, "out": 240},
+  {"name": "edge 5", "in": {"rows":7}, "out": 280},
+  {"name": "edge 6", "in": {"rows":2}, "out": 80}
+]},
+{"id": "LittleExtensionsMenu.listTop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "LittleExtensionsMenu.maxListHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 300}
+]},
+{"id": "LittleExtensionsMenu.nameSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "LittleExtensionsMenu.nameX", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 39}
+]},
+{"id": "LittleExtensionsMenu.order(_:name:)", "takes": [["items", "[String]"], ["name", "(String) -> String"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"items":[],"name":{"else":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxhttps://beta.example/","table":[[["null"],"puzzlepiece.extension"],[["puzzlepiece.extension"],"x.exampleb"],[["x.exampleb"],"c"]]}}, "out": []},
+  {"name": "edge 2", "in": {"items":["mail.example","a","ALPHA.EXAMPLE","Æøå é 日本語"],"name":{"else":"puzzlepiece.extension","table":[[["Æøå é 日本語"],"a"],[["a"],"#ff8800"],[[" puzzlepiece.extension "],"HTTPS://BETA.EXAMPLE/"],[["mail.example"],"puzzlepiece.extension"],[["ALPHA.EXAMPLE"],"B"],[[""],"b"]]}}, "out": ["a","Æøå é 日本語","ALPHA.EXAMPLE","mail.example"]},
+  {"name": "edge 3", "in": {"items":["puzzlepiece.extension"],"name":{"else":"a","table":[[["puzzlepiece.extension"],"puzzlepiece.extension"]]}}, "out": ["puzzlepiece.extension"]},
+  {"name": "edge 4", "in": {"items":["b","mail.example"],"name":{"else":"beta.example","table":[]}}, "out": ["b","mail.example"]},
+  {"name": "edge 5", "in": {"items":[],"name":{"else":"null","table":[[["file"],"Sub.example.co.uk"]]}}, "out": []},
+  {"name": "edge 6", "in": {"items":["puzzlepiece.extension"],"name":{"else":"ba","table":[[["puzzlepiece.extension"],"null"],[[""],"BETA.EXAMPLE"]]}}, "out": ["puzzlepiece.extension"]},
+  {"name": "edge 7", "in": {"items":[],"name":{"else":"B","table":[[["a"]," #ff8800 "]]}}, "out": []},
+  {"name": "edge 8", "in": {"items":[],"name":{"else":"b","table":[[["b"],"b"],[["c"],"chrome://settings"]]}}, "out": []}
+]},
+{"id": "LittleExtensionsMenu.rowHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "LittleExtensionsMenu.rowInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "LittleExtensionsMenu.rowRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "LittleExtensionsMenu.rowRect(_:)", "takes": [["index", "Int"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"index":0}, "out": {"height":40,"width":234,"x":8,"y":0}},
+  {"name": "edge 2", "in": {"index":39}, "out": {"height":40,"width":234,"x":8,"y":1560}},
+  {"name": "edge 3", "in": {"index":1440}, "out": {"height":40,"width":234,"x":8,"y":57600}},
+  {"name": "edge 4", "in": {"index":234}, "out": {"height":40,"width":234,"x":8,"y":9360}},
+  {"name": "edge 5", "in": {"index":38}, "out": {"height":40,"width":234,"x":8,"y":1520}},
+  {"name": "edge 6", "in": {"index":156}, "out": {"height":40,"width":234,"x":8,"y":6240}}
+]},
+{"id": "LittleExtensionsMenu.showsButton(extensions:)", "takes": [["extensions", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"extensions":19}, "out": true},
+  {"name": "edge 2", "in": {"extensions":0}, "out": false}
+]},
+{"id": "LittleExtensionsMenu.symbol", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "puzzlepiece.extension"}
+]},
+{"id": "LittleExtensionsMenu.width", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 250}
+]}
+]}

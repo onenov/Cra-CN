@@ -1,0 +1,48 @@
+{"format": 1, "source": "SpaceIconSize.swift", "functions": [
+{"id": "SpaceIconSize.contentMetrics(rgba:width:height:)", "takes": [["rgba", "[UInt8]"], ["width", "Int"], ["height", "Int"]], "gives": "SpaceIconSize.ContentMetrics?", "cases": [
+  {"name": "edge 1", "in": {"height":7,"rgba":[15],"width":256}, "out": null},
+  {"name": "edge 2", "in": {"height":5,"rgba":[],"width":4}, "out": null},
+  {"name": "edge 3", "in": {"height":4,"rgba":[4,9,1,2,244,2],"width":4}, "out": null},
+  {"name": "edge 4", "in": {"height":0,"rgba":[1,1],"width":1}, "out": null},
+  {"name": "from the tests 1", "in": {"height":4,"rgba":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"width":4}, "out": null},
+  {"name": "from the tests 2", "in": {"height":10,"rgba":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"width":10}, "out": {"bounds":{"height":8,"width":1,"x":5,"y":1},"fillRatio":0.125}}
+]},
+{"id": "SpaceIconSize.dockTarget(cellWidth:)", "takes": [["cellWidth", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"cellWidth":1.5}, "out": 9},
+  {"name": "edge 2", "in": {"cellWidth":-100}, "out": 9},
+  {"name": "edge 3", "in": {"cellWidth":9999}, "out": 14},
+  {"name": "edge 4", "in": {"cellWidth":15.01}, "out": 12},
+  {"name": "edge 5", "in": {"cellWidth":16.01}, "out": 13},
+  {"name": "edge 6", "in": {"cellWidth":14}, "out": 11}
+]},
+{"id": "SpaceIconSize.emojiFontSize(target:sampleFontSize:metrics:)", "takes": [["target", "CGFloat"], ["sampleFontSize", "CGFloat"], ["metrics", "SpaceIconSize.ContentMetrics"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"metrics":{"bounds":{"height":0.99,"width":99,"x":99,"y":50},"fillRatio":5},"sampleFontSize":99,"target":12.01}, "out": 9.1276},
+  {"name": "edge 2", "in": {"metrics":{"bounds":{"height":101,"width":6,"x":15,"y":0.99},"fillRatio":15},"sampleFontSize":12,"target":128}, "out": 79.36},
+  {"name": "edge 3", "in": {"metrics":{"bounds":{"height":1.5,"width":0.95,"x":12,"y":13},"fillRatio":3},"sampleFontSize":0.95,"target":254}, "out": 157.48},
+  {"name": "edge 4", "in": {"metrics":{"bounds":{"height":0.5,"width":32,"x":17.15,"y":7.99},"fillRatio":-1},"sampleFontSize":16,"target":0}, "out": 0},
+  {"name": "edge 5", "in": {"metrics":{"bounds":{"height":7.01,"width":0.15,"x":0.5,"y":1.15},"fillRatio":2},"sampleFontSize":-7,"target":12}, "out": 12},
+  {"name": "edge 6", "in": {"metrics":{"bounds":{"height":0.1,"width":12,"x":14,"y":0.61},"fillRatio":0.95},"sampleFontSize":15.99,"target":1234.5}, "out": 1250.17815},
+  {"name": "edge 7", "in": {"metrics":{"bounds":{"height":13,"width":0.005,"x":16.99,"y":7.5},"fillRatio":0.096},"sampleFontSize":15.99,"target":0.95}, "out": 1.0924999999999998},
+  {"name": "from the tests 1", "in": {"metrics":{"bounds":{"height":32,"width":32,"x":16,"y":16},"fillRatio":0.25},"sampleFontSize":32,"target":14}, "out": 14}
+]},
+{"id": "SpaceIconSize.fittedRect(contentSize:inCanvas:fillRatio:)", "takes": [["contentSize", "CGSize"], ["canvas", "CGFloat"], ["fillRatio", "CGFloat"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"canvas":255.01,"contentSize":{"height":51,"width":255},"fillRatio":50}, "out": {"height":38.76152,"width":193.8076,"x":30.60119999999999,"y":108.12424}},
+  {"name": "edge 2", "in": {"canvas":33,"contentSize":{"height":31.99,"width":31.99},"fillRatio":-1}, "out": {"height":33,"width":33,"x":0,"y":0}},
+  {"name": "edge 3", "in": {"canvas":-0.71,"contentSize":{"height":0.7,"width":1},"fillRatio":0.037}, "out": {"height":0,"width":0,"x":0,"y":0}},
+  {"name": "edge 4", "in": {"canvas":3599,"contentSize":{"height":14,"width":3600},"fillRatio":-1}, "out": {"height":13.99611111111111,"width":3599,"x":0,"y":1792.5019444444445}},
+  {"name": "edge 5", "in": {"canvas":0.343333,"contentSize":{"height":100.01,"width":0.333333},"fillRatio":433.072}, "out": {"height":0.26093308,"width":0.0008696890946469352,"x":0.17123165545267655,"y":0.04119996000000001}},
+  {"name": "edge 6", "in": {"canvas":799,"contentSize":{"height":5.251,"width":1.15},"fillRatio":566.939}, "out": {"height":607.24,"width":132.9891449247762,"x":333.0054275376119,"y":95.88}},
+  {"name": "from the tests 1", "in": {"canvas":100,"contentSize":{"height":4,"width":4},"fillRatio":1}, "out": {"height":76,"width":76,"x":12,"y":12}}
+]},
+{"id": "SpaceIconSize.headerTarget", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 15}
+]},
+{"id": "SpaceIconSize.opticalScale(fillRatio:)", "takes": [["fillRatio", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"fillRatio":0.034}, "out": 1},
+  {"name": "edge 2", "in": {"fillRatio":99}, "out": 0.76},
+  {"name": "edge 3", "in": {"fillRatio":0.8}, "out": 0.7987096774193548},
+  {"name": "edge 4", "in": {"fillRatio":0.333333}, "out": 0.9793549677419355},
+  {"name": "edge 5", "in": {"fillRatio":0.427}, "out": 0.9430967741935484},
+  {"name": "edge 6", "in": {"fillRatio":0.45}, "out": 0.9341935483870968}
+]}
+]}

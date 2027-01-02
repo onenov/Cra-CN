@@ -194,7 +194,7 @@ try:
     none = agent.failure("page_wait", tabId=hidden, event="download", timeoutMs=300)
     check("a windowless tab without a download says so", "No page_download" in none["content"][0]["text"], none)
     started = agent.value("page_download", tabId=hidden, url=url + "/file.bin")
-    done = agent.value("page_wait", tabId=hidden, event="download")
+    done = agent.value("page_wait", tabId=hidden, event="download", timeoutMs=25000)
     check("page_download is waited for instead of polled", done["download"]["downloadId"] == started["downloadId"]
           and done["download"]["status"] == "completed" and Path(done["download"]["path"]).is_file(), done)
 

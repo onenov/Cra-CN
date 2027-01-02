@@ -1,0 +1,98 @@
+{"format": 1, "source": "PinnedExtensionGrid.swift", "functions": [
+{"id": "PinnedExtensionGrid.cellHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 28}
+]},
+{"id": "PinnedExtensionGrid.cellWidth", "takes": [["self", "PinnedExtensionGrid"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":100,"narrow":true,"width":-1}}, "out": -1},
+  {"name": "edge 2", "in": {"self":{"count":7,"narrow":false,"width":274}}, "out": 32.285714285714285},
+  {"name": "edge 3", "in": {"self":{"count":0,"narrow":true,"width":6}}, "out": 6},
+  {"name": "edge 4", "in": {"self":{"count":100,"narrow":true,"width":0}}, "out": 0},
+  {"name": "edge 5", "in": {"self":{"count":-36,"narrow":false,"width":28}}, "out": 28},
+  {"name": "edge 6", "in": {"self":{"count":800,"narrow":false,"width":1.314}}, "out": 1.314}
+]},
+{"id": "PinnedExtensionGrid.columns", "takes": [["self", "PinnedExtensionGrid"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":8,"narrow":true,"width":331}}, "out": 8},
+  {"name": "edge 2", "in": {"self":{"count":49,"narrow":true,"width":0.5}}, "out": 1},
+  {"name": "edge 3", "in": {"self":{"count":0,"narrow":false,"width":484}}, "out": 13},
+  {"name": "edge 4", "in": {"self":{"count":11,"narrow":true,"width":484}}, "out": 11},
+  {"name": "edge 5", "in": {"self":{"count":5,"narrow":false,"width":244}}, "out": 5},
+  {"name": "edge 6", "in": {"self":{"count":256,"narrow":false,"width":257}}, "out": 7}
+]},
+{"id": "PinnedExtensionGrid.favoritesOffset", "takes": [["self", "PinnedExtensionGrid"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":7,"narrow":true,"width":394}}, "out": 36},
+  {"name": "edge 2", "in": {"self":{"count":-10,"narrow":true,"width":185}}, "out": 8},
+  {"name": "edge 3", "in": {"self":{"count":0,"narrow":true,"width":185}}, "out": 0},
+  {"name": "edge 4", "in": {"self":{"count":166,"narrow":false,"width":0}}, "out": 5976},
+  {"name": "edge 5", "in": {"self":{"count":256,"narrow":false,"width":3.01}}, "out": 9216},
+  {"name": "edge 6", "in": {"self":{"count":-500,"narrow":true,"width":-500}}, "out": -15495}
+]},
+{"id": "PinnedExtensionGrid.fieldButtonWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 28}
+]},
+{"id": "PinnedExtensionGrid.fieldReserve", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 120}
+]},
+{"id": "PinnedExtensionGrid.fitsInURLField(count:fieldWidth:)", "takes": [["count", "Int"], ["fieldWidth", "CGFloat"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"count":3,"fieldWidth":224}, "out": true},
+  {"name": "edge 1", "in": {"count":3,"fieldWidth":0.029}, "out": false},
+  {"name": "from the tests 2", "in": {"count":4,"fieldWidth":224}, "out": false}
+]},
+{"id": "PinnedExtensionGrid.frame(at:)", "takes": [["self", "PinnedExtensionGrid"], ["index", "Int"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"index":0,"self":{"count":6,"narrow":true,"width":274}}, "out": {"height":28,"width":39,"x":0,"y":0}},
+  {"name": "from the tests 2", "in": {"index":1,"self":{"count":6,"narrow":true,"width":274}}, "out": {"height":28,"width":39,"x":47,"y":0}},
+  {"name": "from the tests 3", "in": {"index":0,"self":{"count":6,"narrow":false,"width":274}}, "out": {"height":28,"width":39,"x":0,"y":0}},
+  {"name": "edge 1", "in": {"index":1,"self":{"count":7,"narrow":false,"width":3.5}}, "out": {"height":28,"width":3.5,"x":0,"y":36}},
+  {"name": "edge 2", "in": {"index":18,"self":{"count":-255,"narrow":false,"width":274}}, "out": {"height":28,"width":32.285714285714285,"x":161.14285714285714,"y":72}},
+  {"name": "from the tests 4", "in": {"index":0,"self":{"count":7,"narrow":true,"width":244}}, "out": {"height":28,"width":28,"x":0,"y":0}},
+  {"name": "from the tests 5", "in": {"index":5,"self":{"count":11,"narrow":false,"width":145}}, "out": {"height":28,"width":30.25,"x":38.25,"y":36}}
+]},
+{"id": "PinnedExtensionGrid.gap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "PinnedExtensionGrid.height", "takes": [["self", "PinnedExtensionGrid"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":7,"narrow":true,"width":260}}, "out": 28},
+  {"name": "edge 2", "in": {"self":{"count":-5,"narrow":true,"width":331}}, "out": 0},
+  {"name": "edge 3", "in": {"self":{"count":250,"narrow":false,"width":274}}, "out": 1288},
+  {"name": "edge 4", "in": {"self":{"count":-5,"narrow":true,"width":0.005}}, "out": -158},
+  {"name": "edge 5", "in": {"self":{"count":11,"narrow":false,"width":224}}, "out": 64},
+  {"name": "edge 6", "in": {"self":{"count":260,"narrow":true,"width":260.01}}, "out": 679}
+]},
+{"id": "PinnedExtensionGrid.iconSize", "takes": [["self", "PinnedExtensionGrid"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":7,"narrow":true,"width":154}}, "out": 16},
+  {"name": "edge 2", "in": {"self":{"count":-2,"narrow":true,"width":-2}}, "out": 16},
+  {"name": "edge 3", "in": {"self":{"count":7,"narrow":false,"width":400}}, "out": 18},
+  {"name": "edge 4", "in": {"self":{"count":30,"narrow":false,"width":108.549}}, "out": 18}
+]},
+{"id": "PinnedExtensionGrid.iconSize(narrow:)", "takes": [["narrow", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"narrow":true}, "out": 16},
+  {"name": "from the tests 2", "in": {"narrow":false}, "out": 18}
+]},
+{"id": "PinnedExtensionGrid.minCellWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 28}
+]},
+{"id": "PinnedExtensionGrid.narrowGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "PinnedExtensionGrid.narrowMinCellWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 18}
+]},
+{"id": "PinnedExtensionGrid.narrowWidth", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 184}
+]},
+{"id": "PinnedExtensionGrid.rows", "takes": [["self", "PinnedExtensionGrid"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":11,"narrow":true,"width":484}}, "out": 1},
+  {"name": "edge 2", "in": {"self":{"count":8,"narrow":true,"width":3600.01}}, "out": 1},
+  {"name": "edge 3", "in": {"self":{"count":-1440,"narrow":true,"width":244}}, "out": -130},
+  {"name": "edge 4", "in": {"self":{"count":11,"narrow":false,"width":1}}, "out": 11},
+  {"name": "edge 5", "in": {"self":{"count":15,"narrow":true,"width":274}}, "out": 2},
+  {"name": "edge 6", "in": {"self":{"count":7,"narrow":false,"width":2}}, "out": 7}
+]},
+{"id": "PinnedExtensionGrid.spacing", "takes": [["self", "PinnedExtensionGrid"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"count":7,"narrow":false,"width":274}}, "out": 8},
+  {"name": "edge 2", "in": {"self":{"count":11,"narrow":true,"width":224}}, "out": 8},
+  {"name": "edge 3", "in": {"self":{"count":7,"narrow":true,"width":9.99}}, "out": 3},
+  {"name": "edge 4", "in": {"self":{"count":-175,"narrow":true,"width":244}}, "out": 3},
+  {"name": "edge 5", "in": {"self":{"count":11,"narrow":true,"width":206}}, "out": 7},
+  {"name": "edge 6", "in": {"self":{"count":7,"narrow":true,"width":224}}, "out": 4}
+]}
+]}

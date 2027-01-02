@@ -1,0 +1,9 @@
+# promise: #3112
+# With scroll bars always shown, a tall route still takes a click where + sits on a short route.
+arg -AppleShowScrollBars
+arg Always
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"linkRoutes":[{"id":"E0000000-0000-0000-0000-000000000001","match":"contains","text":"a.test","additionalTexts":["b.test","c.test","d.test","e.test","f.test","g.test","h.test","i.test","j.test","k.test","l.test"],"destination":{"mostRecentSpace":{}}}]}
+cra://open?url=${PAGE}
+expect-log loaded 127\.0\.0\.1
+cra://debug?airTrafficControl=/dev/null&airTrafficControlClick=478:121
+expect-log air traffic control addresses: a\.test \| .* \| l\.test \| $

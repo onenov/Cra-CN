@@ -9,6 +9,7 @@ enum CloudSyncMirrorTests {
     private static let easelID = UUID(uuidString: "6F1C2D8E-0B5A-4C1F-9E77-1A2B3C4D5E6F")!
 
     static func main() async throws {
+        try await aPinMadeDuringRefreshWins()
         try await twoMacsRoundTrip()
         try await bothChangedDownloadsBeforeUploading()
         try await aSaveAnotherMacBeatSavesNothing()
@@ -18,6 +19,7 @@ enum CloudSyncMirrorTests {
         try await aDeletedZoneGetsThisMacsBundleAgain()
         try await aDeletedEaselGoesAndConflictCopiesStay()
         try await theStateOutlivesTheMirror()
+        try await theArchivesRecordOutlivesTheMirror()
         try await aDamagedRecordIsNeverWritten()
         try await onlyARoundThatMovesABundleReadsItsFiles()
         try await theDocumentsCopyIsReadOnlyWhenSomethingChanged()
@@ -29,7 +31,43 @@ enum CloudSyncMirrorTests {
         try await recordsLeftByAFailedRoundAreDeletedByTheNextUpload()
         try aRecordsPathAndHashAreEncrypted()
         try theIPhoneAndTheMacReadEachOthersRecords()
+        try await unreadableManifestKeepsThePhonesCopy()
         print("CloudKit sync mirror: \(checks) checks passed")
+    }
+
+    private struct ManifestZone: SidebarZone {
+        let result: Result<CKRecord, Error>?
+        func files(_ names: [String]) async throws -> [MobileCloudSidebar.File] {
+            let id = CKRecord.ID(recordName: CloudSync.manifestRecordName)
+            return try CloudKitSidebarZone.files(for: [id], from: result.map { [id: $0] } ?? [:])
+        }
+        func save(_ file: MobileCloudSidebar.File) async throws {}
+    }
+
+    private static func unreadableManifestKeepsThePhonesCopy() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let folder = root.appendingPathComponent("bundle")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let sidebar = folder.appendingPathComponent(SettingsSync.sidebarName)
+        let saved = Data("kept".utf8)
+        try saved.write(to: sidebar)
+        try saved.write(to: folder.appendingPathComponent(SettingsSync.manifestName))
+        let record = CKRecord(recordType: CloudSync.manifestRecordType, recordID: CKRecord.ID(recordName: CloudSync.manifestRecordName))
+        let incomplete = SidebarBundle(folder: folder, zone: ManifestZone(result: nil))
+        check(await incomplete.refresh() == .failed, "a missing response keeps the bundle")
+        let phone = SidebarBundle(folder: folder, zone: ManifestZone(result: .success(record)))
+        check(await phone.refresh() == .failed, "an unreadable manifest isn't a deleted manifest")
+        let asset = root.appendingPathComponent("asset")
+        try saved.write(to: asset)
+        CloudKitSyncTransport.fill(record, path: SettingsSync.sidebarName, hash: SidebarBundle.hash(saved), payload: asset)
+        check(await phone.refresh() == .failed, "a manifest with the wrong path keeps the bundle")
+        record.encryptedValues[CloudSync.pathField] = SettingsSync.manifestName as NSString
+        try FileManager.default.removeItem(at: asset)
+        check(await phone.refresh() == .failed, "an unreadable asset keeps the bundle")
+        check(try Data(contentsOf: sidebar) == saved && phone.isThere, "the saved sidebar and manifest survive")
+        let absent = SidebarBundle(folder: folder, zone: ManifestZone(result: .failure(CKError(.unknownItem))))
+        check(await absent.refresh() == .changed && !absent.isThere, "a deleted manifest still clears the bundle")
     }
 
     // MARK: Checks
@@ -40,6 +78,53 @@ enum CloudSyncMirrorTests {
             exit(1)
         }
         checks += 1
+    }
+
+    private actor SlowPhoneZone: SidebarZone {
+        private var started: CheckedContinuation<Void, Never>?
+        private var saving = false
+        private(set) var saved: [Data] = []
+
+        func files(_ names: [String]) async throws -> [MobileCloudSidebar.File] { [] }
+
+        func waitForFirstSave() async {
+            if !saving { await withCheckedContinuation { started = $0 } }
+        }
+
+        func save(_ file: MobileCloudSidebar.File) async throws {
+            if !saving {
+                saving = true
+                started?.resume()
+                try await Task.sleep(nanoseconds: 150_000_000)
+            }
+            saved.append(file.data)
+        }
+    }
+
+    private static func aPinMadeDuringRefreshWins() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let folder = root.appendingPathComponent("bundle")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try Data().write(to: folder.appendingPathComponent(SettingsSync.manifestName))
+        let zone = SlowPhoneZone()
+        let phone = SidebarBundle(folder: folder, zone: zone)
+        let name = PhonePins.fileName(device: "phone")
+        let file = folder.appendingPathComponent(name)
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        let request = PhonePins.Request.pin(url: "https://example.org", title: "Page", spaceID: UUID(), at: Date())
+        let first = try encoder.encode(PhonePins(requests: [request]))
+        let latest = try encoder.encode(PhonePins(requests: []))
+        try first.write(to: file)
+        let refresh = Task { await phone.sendPins(name) }
+        await zone.waitForFirstSave()
+        try latest.write(to: file, options: .atomic)
+        await phone.sendPins(name)
+        await refresh.value
+        check(await zone.saved == [first, latest], "clearing the last pin during a save reaches the zone last")
+        await phone.sendPins(name)
+        check(await zone.saved.count == 2, "the sent hash belongs to the latest pins")
     }
 
     private final class Mac {
@@ -224,6 +309,16 @@ enum CloudSyncMirrorTests {
         check(again.state == a.mirror.state, "cloud-sync.json holds the token, the records and their tags")
         check(try await again.sync() == .idle, "a relaunch neither downloads nor uploads again")
         check(server.saves == 1, "one save")
+    }
+
+    private static func theArchivesRecordOutlivesTheMirror() async throws {
+        let server = InMemoryCloudSyncTransport.Server()
+        let a = try Mac(server)
+        let entry = ArchiveSync.Seen(id: UUID(), at: Date(timeIntervalSince1970: 1_000_000))
+        try a.mirror.rememberArchive(ArchiveSync.Local(seen: [entry]))
+        check(FileManager.default.fileExists(atPath: a.folder.appendingPathComponent("archive-sync.json").path), "what this Mac's archive held is kept in archive-sync.json")
+        let again = CloudSyncMirror(folder: a.folder, transport: InMemoryCloudSyncTransport(server: server))
+        check(again.archiveLocal == ArchiveSync.Local(seen: [entry]), "and a relaunch reads it back")
     }
 
     private static func aDamagedRecordIsNeverWritten() async throws {

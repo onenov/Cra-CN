@@ -1,0 +1,18 @@
+{"format": 1, "source": "PageFullscreenWindow.swift", "functions": [
+{"id": "ExclusiveAccessNotice.pageFullscreenToast(_:)", "takes": [["step", "PageFullscreenWindow.Step"]], "gives": "ExclusiveAccessNotice.Toast?", "cases": [
+  {"name": "edge 1", "in": {"step":"stay"}, "out": null},
+  {"name": "edge 2", "in": {"step":"enter"}, "out": "exitFullscreen"},
+  {"name": "edge 3", "in": {"step":"leave"}, "out": null}
+]},
+{"id": "PageFullscreenWindow.page(fullscreen:windowFullscreen:closing:)", "takes": [["self", "PageFullscreenWindow"], ["fullscreen", "Bool"], ["windowFullscreen", "Bool"], ["closing", "Bool"]], "gives": "PageFullscreenWindow.Step", "cases": [
+  {"name": "from the tests 1", "in": {"closing":true,"fullscreen":false,"self":{"enteredForPage":true},"windowFullscreen":true}, "out": {"result":"stay","self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"closing":false,"fullscreen":true,"self":{"enteredForPage":false},"windowFullscreen":false}, "out": {"result":"enter","self":{"changed":{"enteredForPage":true}}}},
+  {"name": "from the tests 3", "in": {"closing":false,"fullscreen":true,"self":{"enteredForPage":false},"windowFullscreen":true}, "out": {"result":"stay","self":{"changed":{}}}}
+]},
+{"id": "PageFullscreenWindow.windowFailedToEnterFullScreen()", "takes": [["self", "PageFullscreenWindow"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"enteredForPage":true}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "PageFullscreenWindow.windowLeftFullScreen()", "takes": [["self", "PageFullscreenWindow"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"enteredForPage":true}}, "out": {"self":{"changed":{}}}}
+]}
+]}

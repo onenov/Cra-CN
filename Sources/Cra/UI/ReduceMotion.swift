@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 
 /// System Settings ▸ Accessibility ▸ Display ▸ Reduce motion, read where an animation decides whether to move.
 /// cra://debug?reduceMotion=on|off stands in for the switch in a scenario (system goes back to macOS's): GitHub's
@@ -17,6 +18,13 @@ enum ReduceMotion {
     static var isOn: Bool { forced ?? NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
 
     @MainActor static func force(_ on: Bool?) { forced = on }
+}
+
+/// Reduce Motion in a SwiftUI view: `@ReducedMotion private var reduceMotion`. SwiftUI's own value, which redraws the view
+/// when the setting changes, and before it what a scenario set.
+@propertyWrapper struct ReducedMotion: DynamicProperty {
+    @Environment(\.accessibilityReduceMotion) private var system
+    var wrappedValue: Bool { ReduceMotion.forced ?? system }
 }
 
 extension CALayer {

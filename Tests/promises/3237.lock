@@ -1,0 +1,3 @@
+#3237  Packages/CraCore/Tests/CraCoreTests/EmptyTabTests.swift::aFavoriteAtAboutBlankIsAPageOfItsOwn  a601e19fcce1
+#3237  Tests/Scenarios/blank-favorite-new-tab.scenario  f231e07c2936
+#3237  Tests/StoreTests.swift::blankFavoriteKeepsItsPage  dce06bec76d9

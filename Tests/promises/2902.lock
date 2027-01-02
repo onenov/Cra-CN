@@ -1,3 +1,4 @@
 #2902  Packages/CraCore/Tests/CraCoreTests/DownloadMenuTests.swift::aLogoutIsNeverAnsweredWithACancel  b07b2f68432a
-#2902  Tests/Scenarios/quit-at-logout.scenario  e74da95d254e
+#2902  Tests/Scenarios/quit-at-logout.scenario  bab642a91091
+#2902  Tests/Scenarios/quit-busy-page-draft.scenario  4c1d760bef6b
 #2902  Tests/Scenarios/split-drafts-relaunch.scenario  b33b6f14e64c

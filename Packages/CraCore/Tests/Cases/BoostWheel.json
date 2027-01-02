@@ -1,0 +1,87 @@
+{"format": 1, "source": "BoostWheel.swift", "functions": [
+{"id": "BoostWheel.accent(hue:strength:darkHue:)", "takes": [["hue", "Double"], ["strength", "Double"], ["darkHue", "Double"]], "gives": "BoostWheel.HSB", "cases": [
+  {"name": "edge 1", "in": {"darkHue":65.01,"hue":64.01,"strength":41.845}, "out": {"brightness":0.35000000000000003,"hue":0.020000000000010232,"saturation":0.48}},
+  {"name": "edge 2", "in": {"darkHue":12,"hue":28,"strength":49}, "out": {"brightness":0.35000000000000003,"hue":0,"saturation":0.48}},
+  {"name": "edge 3", "in": {"darkHue":3,"hue":240,"strength":0.37}, "out": {"brightness":0.2714993288,"hue":0,"saturation":0.14557382931473908}},
+  {"name": "edge 4", "in": {"darkHue":1.875,"hue":1.25,"strength":-0.5}, "out": {"brightness":0.27,"hue":0,"saturation":0}},
+  {"name": "edge 5", "in": {"darkHue":255,"hue":216.25,"strength":216.25}, "out": {"brightness":0.35000000000000003,"hue":0.25,"saturation":0.48}},
+  {"name": "edge 6", "in": {"darkHue":46.5,"hue":2.49,"strength":2.49}, "out": {"brightness":0.35000000000000003,"hue":0.990000000000002,"saturation":0.48}},
+  {"name": "from the tests 1", "in": {"darkHue":0.125,"hue":0,"strength":0}, "out": {"brightness":0.27,"hue":0,"saturation":0}}
+]},
+{"id": "BoostWheel.accentOffset", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.125}
+]},
+{"id": "BoostWheel.bigHandleRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 16}
+]},
+{"id": "BoostWheel.connectorSweep(big:small:)", "takes": [["big", "CGPoint"], ["small", "CGPoint"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"big":{"x":88,"y":0.75},"small":{"x":51.262,"y":-5}}, "out": 6.1774322109212925},
+  {"name": "edge 2", "in": {"big":{"x":1,"y":0.01},"small":{"x":1441,"y":500}}, "out": 0.3239833275184983},
+  {"name": "edge 3", "in": {"big":{"x":0,"y":71},"small":{"x":0,"y":35.5}}, "out": 0},
+  {"name": "edge 4", "in": {"big":{"x":4.99,"y":88},"small":{"x":4.99,"y":1.937}}, "out": 5.139305074434075},
+  {"name": "edge 5", "in": {"big":{"x":46,"y":301},"small":{"x":-0.5,"y":301}}, "out": 0.15331170520703075},
+  {"name": "edge 6", "in": {"big":{"x":256,"y":256},"small":{"x":2.01,"y":0.111}}, "out": 5.552954988545569}
+]},
+{"id": "BoostWheel.darkHue(pickedAt:hue:)", "takes": [["offset", "CGPoint"], ["hue", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"hue":3600,"offset":{"x":24,"y":24}}, "out": 0.125},
+  {"name": "edge 2", "in": {"hue":0.75,"offset":{"x":1,"y":1}}, "out": 0.375},
+  {"name": "edge 3", "in": {"hue":0.988,"offset":{"x":164,"y":0.988}}, "out": 0.012958799887213712},
+  {"name": "edge 4", "in": {"hue":25,"offset":{"x":292,"y":0}}, "out": 0},
+  {"name": "edge 5", "in": {"hue":20,"offset":{"x":-0.8,"y":-0.81}}, "out": 0.6259885273072818},
+  {"name": "edge 6", "in": {"hue":-1234.5,"offset":{"x":0.99,"y":0.024}}, "out": 0.5038575460821448}
+]},
+{"id": "BoostWheel.grabbedHandle(at:big:small:)", "takes": [["point", "CGPoint"], ["big", "CGPoint"], ["small", "CGPoint"]], "gives": "BoostWheel.Handle", "cases": [
+  {"name": "edge 1", "in": {"big":{"x":0,"y":-0.75},"point":{"x":59,"y":0},"small":{"x":0,"y":-0.76}}, "out": "big"},
+  {"name": "edge 2", "in": {"big":{"x":0,"y":29},"point":{"x":-0.1,"y":-0.1},"small":{"x":1,"y":1}}, "out": "small"},
+  {"name": "edge 3", "in": {"big":{"x":0.51,"y":0},"point":{"x":11,"y":0},"small":{"x":0.51,"y":0}}, "out": "big"},
+  {"name": "edge 4", "in": {"big":{"x":24,"y":0.005},"point":{"x":101,"y":-101},"small":{"x":127,"y":-1}}, "out": "big"},
+  {"name": "edge 5", "in": {"big":{"x":-1.749,"y":799},"point":{"x":61,"y":-0.749},"small":{"x":0.251,"y":2.5}}, "out": "big"},
+  {"name": "edge 6", "in": {"big":{"x":127.99,"y":0},"point":{"x":1.5,"y":1.5},"small":{"x":-0.999,"y":127.99}}, "out": "big"}
+]},
+{"id": "BoostWheel.handles(hue:strength:darkHue:)", "takes": [["hue", "Double"], ["strength", "Double"], ["darkHue", "Double"]], "gives": "BoostWheel.Handles", "cases": [
+  {"name": "edge 1", "in": {"darkHue":-0.75,"hue":28,"strength":0.875}, "out": {"big":{"x":49,"y":-3.360430816860337e-13},"small":{"x":9.363323236265866e-13,"y":49}}},
+  {"name": "edge 2", "in": {"darkHue":3,"hue":10000,"strength":-0.542}, "out": {"big":{"x":40,"y":0},"small":{"x":40,"y":-2.9391523179536473e-14}}},
+  {"name": "edge 3", "in": {"darkHue":0,"hue":1000,"strength":-30}, "out": {"big":{"x":40,"y":0},"small":{"x":40,"y":0}}},
+  {"name": "edge 4", "in": {"darkHue":-0.586,"hue":0.984,"strength":0.323333}, "out": {"big":{"x":18.015227841722425,"y":-1.817214243487324},"small":{"x":-14.51369124347829,"y":10.826055065668456}}},
+  {"name": "edge 5", "in": {"darkHue":40.75,"hue":0.98,"strength":6}, "out": {"big":{"x":55.55842327361076,"y":-7.01866107960106},"small":{"x":-7.018661079604033,"y":-55.55842327361038}}},
+  {"name": "edge 6", "in": {"darkHue":0.4375,"hue":167,"strength":-1}, "out": {"big":{"x":40,"y":0},"small":{"x":-36.95518130045147,"y":15.307337294603595}}}
+]},
+{"id": "BoostWheel.maxRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 56}
+]},
+{"id": "BoostWheel.pick(_:)", "takes": [["offset", "CGPoint"]], "gives": "(hue: Double, strength: Double)", "cases": [
+  {"name": "edge 1", "in": {"offset":{"x":-1,"y":-0.99}}, "out": {"hue":0.6242002331484525,"strength":0.025127861802698416}},
+  {"name": "edge 2", "in": {"offset":{"x":12,"y":400}}, "out": {"hue":0.24522678332873485,"strength":1}},
+  {"name": "edge 3", "in": {"offset":{"x":40.51,"y":0}}, "out": {"hue":0,"strength":0.7233928571428571}},
+  {"name": "edge 4", "in": {"offset":{"x":1573.512,"y":57.5}}, "out": {"hue":0.005813326520090279,"strength":1}},
+  {"name": "edge 5", "in": {"offset":{"x":500,"y":0.748}}, "out": {"hue":0.00023809561724498114,"strength":1}},
+  {"name": "edge 6", "in": {"offset":{"x":57,"y":1.24}}, "out": {"hue":0.0034617720307898985,"strength":1}},
+  {"name": "from the tests 1", "in": {"offset":{"x":0,"y":-40}}, "out": {"hue":0.75,"strength":0.7142857142857143}}
+]},
+{"id": "BoostWheel.restRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "BoostWheel.ringGradient", "takes": [], "gives": "[(Double, Double, Double, Double)]", "cases": [
+  {"name": "value", "out": [[0,0.92,0.296,0.223],[0.042,0.916,0.389,0.211],[0.083,0.92,0.464,0.219],[0.125,0.937,0.558,0.251],[0.167,0.954,0.743,0.306],[0.208,0.967,0.929,0.357],[0.25,0.82,0.989,0.365],[0.292,0.641,0.988,0.381],[0.333,0.586,0.984,0.455],[0.375,0.524,0.984,0.536],[0.417,0.527,0.984,0.68],[0.458,0.524,0.98,0.807],[0.5,0.516,0.976,0.94],[0.542,0.369,0.714,0.959],[0.583,0.227,0.449,0.966],[0.625,0.083,0.192,0.95],[0.667,0.205,0.179,0.954],[0.708,0.356,0.204,0.958],[0.75,0.504,0.217,0.962],[0.792,0.743,0.214,0.878],[0.833,0.857,0.205,0.748],[0.875,0.849,0.201,0.564],[0.917,0.869,0.225,0.435],[0.958,0.892,0.237,0.307],[1,0.92,0.296,0.223]]}
+]},
+{"id": "BoostWheel.smallHandleRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "BoostWheel.tint(hue:strength:)", "takes": [["hue", "Double"], ["strength", "Double"]], "gives": "BoostWheel.HSB", "cases": [
+  {"name": "edge 1", "in": {"hue":64,"strength":68.01}, "out": {"brightness":0.76,"hue":0,"saturation":0.6}},
+  {"name": "edge 2", "in": {"hue":20,"strength":0}, "out": {"brightness":0.51,"hue":0,"saturation":0}},
+  {"name": "edge 3", "in": {"hue":104.5,"strength":0.237}, "out": {"brightness":0.94312,"hue":0.5,"saturation":0.09232601699099592}},
+  {"name": "edge 4", "in": {"hue":0.357,"strength":20}, "out": {"brightness":0.76,"hue":0.357,"saturation":0.6}},
+  {"name": "edge 5", "in": {"hue":1.42,"strength":0.864}, "out": {"brightness":0.79264,"hue":0.41999999999999993,"saturation":0.49615699160870247}},
+  {"name": "edge 6", "in": {"hue":0.135,"strength":0.135}, "out": {"brightness":0.9676,"hue":0.135,"saturation":0.044420674569154064}}
+]},
+{"id": "BoostWheel.turns(at:)", "takes": [["offset", "CGPoint"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"offset":{"x":1,"y":11}}, "out": 0.23557103081184777},
+  {"name": "edge 2", "in": {"offset":{"x":0.49,"y":-1}}, "out": 0.8225134833586092},
+  {"name": "edge 3", "in": {"offset":{"x":11.729,"y":0}}, "out": 0},
+  {"name": "edge 4", "in": {"offset":{"x":0.542,"y":0.733}}, "out": 0.148666050112944},
+  {"name": "edge 5", "in": {"offset":{"x":28.01,"y":27}}, "out": 0.12207819608074155},
+  {"name": "edge 6", "in": {"offset":{"x":-0.25,"y":-0.25}}, "out": 0.625},
+  {"name": "from the tests 1", "in": {"offset":{"x":-5,"y":-5}}, "out": 0.625}
+]}
+]}

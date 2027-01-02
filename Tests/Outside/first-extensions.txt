@@ -1,0 +1,19 @@
+AXWindow/AXStandardWindow title="Welcome to Cra" [0,0 928x544] AXRaise
+  AXGroup/AXHostingView [0,0 928x544]
+    AXButton label="Back" [32,22 44x16] AXPress
+    AXStaticText value="Import your extensions" [32,57 290x35]
+    AXStaticText value="Pick your essentials. Their settings and sign-ins come along from Arc." [32,104 414x41]
+    AXImage label="puzzlepiece.extension.fill" [704,117 12x10]
+    AXImage label="puzzlepiece.extension.fill" [728,117 12x10]
+    AXImage label="puzzlepiece.extension" [751,115 16x13]
+    AXScrollArea [32,166 440x292] AXScrollDownByPage,AXScrollLeftByPage,AXScrollRightByPage,AXScrollUpByPage
+      AXButton label="Fixture Client, 1.0 · Client" selected [32,174 440x52] AXPress
+      AXButton label="Fixture Everywhere, 1.0" selected [32,234 440x52] AXPress
+      AXButton label="Fixture Personal Off, Turned off in Arc" [32,294 440x52] AXPress
+    AXOpaqueProviderGroup/AXOpaqueProviderGrid [708,177 91x17] AXScrollToBottom,AXScrollToTop
+      AXImage label="puzzlepiece.extension.fill" [708,177 21x17] AXScrollToVisible
+      AXImage label="puzzlepiece.extension.fill" [778,177 21x17] AXScrollToVisible
+    AXButton label="Skip" [31,470 146x42] AXPress
+    AXButton label="Import 2 Extensions" [183,470 290x42] AXPress
+    AXImage [451,0 477x544]
+    AXImage [547,80 520x520]

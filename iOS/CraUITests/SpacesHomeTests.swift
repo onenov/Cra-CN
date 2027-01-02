@@ -194,6 +194,113 @@ final class SpacesHomeTests: BrowserTestCase {
                        "the Mac's file is untouched")
     }
 
+    /// A long press on a folder in the Spaces sheet (X, @jst_tan 30 Dec 2026): Rename… names it, Move to ▸ takes it to
+    /// another Space, and Delete Folder asks, then takes it out with its tabs. All show at once and go as requests.
+    func testALongPressOnAFolderRenamesMovesAndDeletesIt() throws {
+        let folder = try macFolder()
+        let mac = try Self.withASecondSpace(SpacesTests.macSidebar)
+        try mac.write(to: folder.appendingPathComponent("sidebar.json"))
+        launch(["-CraOpenURL", Self.page("First"), "-CraSearch", "NO", "-CraSyncDir", folder.path])
+        waitForPage("First")
+        openSpacesFromTheTabRow()
+        passSharePrompt()
+        let projects = app.buttons["space-folder-Projects"]
+        XCTAssertTrue(projects.waitForExistence(timeout: 8))
+        projects.press(forDuration: 1.2)
+        XCTAssertTrue(app.buttons["space-folder-rename"].waitForExistence(timeout: 5), "the menu came up")
+        keep("space-folder-menu")
+        app.buttons["space-folder-rename"].tap()
+        let field = app.alerts.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, "Projects", "the name it has")
+        field.tap()
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 10) + "Papers")
+        app.buttons["Save"].tap()
+        let papers = app.buttons["space-folder-Papers"]
+        XCTAssertTrue(papers.waitForExistence(timeout: 5), "the new name, at once")
+
+        papers.press(forDuration: 1.2)
+        XCTAssertTrue(app.buttons["space-folder-move"].waitForExistence(timeout: 5))
+        app.buttons["space-folder-move"].tap()
+        // The submenu's row, which iOS gives no identifier, not the Space's icon in the bar.
+        let play = app.buttons.matching(NSPredicate(format: "label == 'Play' AND identifier != 'space-icon-Play'")).firstMatch
+        XCTAssertTrue(play.waitForExistence(timeout: 5), "the Spaces to move it to")
+        keep("space-folder-move")
+        play.tap()
+        XCTAssertTrue(papers.waitForNonExistence(timeout: 5), "gone from Work")
+
+        let old = app.buttons["space-folder-Old"]
+        old.press(forDuration: 1.2)
+        XCTAssertTrue(app.buttons["space-folder-delete"].waitForExistence(timeout: 5))
+        app.buttons["space-folder-delete"].tap()
+        XCTAssertTrue(app.alerts["Delete “Old”?"].waitForExistence(timeout: 5), "it holds a tab, so it asks")
+        keep("space-folder-delete")
+        app.alerts.buttons["Cancel"].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(old.exists, "Cancel keeps it")
+        old.press(forDuration: 1.2)
+        XCTAssertTrue(app.buttons["space-folder-delete"].waitForExistence(timeout: 5))
+        app.buttons["space-folder-delete"].tap()
+        XCTAssertTrue(app.alerts.buttons["Delete Folder"].waitForExistence(timeout: 5))
+        app.alerts.buttons["Delete Folder"].tap()
+        XCTAssertTrue(old.waitForNonExistence(timeout: 5), "gone from the list")
+        XCTAssertEqual(try requests(in: folder, count: 3).map(\.action), [.renameFolder, .moveFolder, .deleteFolder])
+        XCTAssertEqual(try Data(contentsOf: folder.appendingPathComponent("sidebar.json")), mac, "the Mac's file is untouched")
+
+        app.swipeLeft()
+        XCTAssertTrue(papers.waitForExistence(timeout: 5), "in Play, with its new name")
+        keep("space-folder-moved")
+    }
+
+    /// The Mac's sidebar with a folder "Old" that holds a tab in its Space, and an empty "Play" after it.
+    private static func withASecondSpace(_ sidebar: String) throws -> Data {
+        var document = try XCTUnwrap(MobileSpaces.document(from: Data(sidebar.utf8)))
+        let pinned = try XCTUnwrap(document.items.firstIndex { $0.id == document.spaces[0].pinnedContainerID })
+        var old = SidebarItem.folder("Old", parent: document.items[pinned].id)
+        let page = SidebarItem.tab("https://old.example/", title: "Old page", parent: old.id)
+        old.children = [page.id]
+        document.items[pinned].children.append(old.id)
+        let id = UUID()
+        let boxes = [SidebarItem.container(.favorites(spaceID: id)), .container(.pinned(spaceID: id)), .container(.today(spaceID: id))]
+        document.items += [old, page] + boxes
+        document.spaces.append(Space(id: id, title: "Play", emoji: "🎮", theme: document.spaces[0].theme, favoritesContainerID: boxes[0].id,
+                                     pinnedContainerID: boxes[1].id, todayContainerID: boxes[2].id, createdAt: Date()))
+        document.spaceOrder.append(id)
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        return try encoder.encode(document)
+    }
+
+    // promise: #3127
+    /// Edit… saved with the name untouched asks the Mac for nothing: the tab keeps following its page's title.
+    func testSavingAnUntouchedNameAsksForNothing() throws {
+        let folder = try macFolder()
+        launch(["-CraOpenURL", Self.page("First"), "-CraSearch", "NO", "-CraSyncDir", folder.path])
+        waitForPage("First")
+        openSpacesFromTheTabRow()
+        passSharePrompt()
+        let inbox = app.buttons["space-tab-Inbox"]
+        XCTAssertTrue(inbox.waitForExistence(timeout: 8))
+        inbox.press(forDuration: 1.2)
+        XCTAssertTrue(app.buttons["space-tab-edit"].waitForExistence(timeout: 5))
+        app.buttons["space-tab-edit"].tap()
+        XCTAssertTrue(app.alerts.textFields.firstMatch.waitForExistence(timeout: 5))
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(inbox.exists)
+        // A name that is typed goes, and it is the only request: the untouched one never went.
+        inbox.press(forDuration: 1.2)
+        XCTAssertTrue(app.buttons["space-tab-edit"].waitForExistence(timeout: 5))
+        app.buttons["space-tab-edit"].tap()
+        let field = app.alerts.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("2")
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.buttons["space-tab-Inbox2"].waitForExistence(timeout: 5))
+        XCTAssertEqual(try requests(in: folder).map(\.title), ["Inbox2"])
+    }
+
     /// This phone's requests beside the Mac's bundle, once there are `count` of them (or after a few seconds).
     private func requests(in folder: URL, count: Int = 1) throws -> [PhonePins.Request] {
         let decoder = JSONDecoder()

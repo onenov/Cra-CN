@@ -1,0 +1,46 @@
+{"format": 1, "source": "PermissionPrompt.swift", "functions": [
+{"id": "PermissionPrompt.host(_:)", "takes": [["origin", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"origin":"https://maps.example"}, "out": "maps.example"},
+  {"name": "from the tests 2", "in": {"origin":"http://127.0.0.1:47127/"}, "out": "127.0.0.1:47127"},
+  {"name": "edge 1", "in": {"origin":"/"}, "out": ""},
+  {"name": "from the tests 3", "in": {"origin":"https://odd.example/"}, "out": "odd.example"},
+  {"name": "from the tests 4", "in": {"origin":"https://chat.example/"}, "out": "chat.example"},
+  {"name": "from the tests 5", "in": {"origin":"https://meet.google.com/"}, "out": "meet.google.com"}
+]},
+{"id": "PermissionPrompt.message(origin:kinds:)", "takes": [["origin", "String"], ["kinds", "UInt"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"kinds":0,"origin":"https://www.messenger.com/"}, "out": "https://www.messenger.com/ is asking for a browser permission"},
+  {"name": "from the tests 2", "in": {"kinds":3,"origin":"https://www.messenger.com/"}, "out": "https://www.messenger.com/ wants to use your camera and microphone"},
+  {"name": "from the tests 3", "in": {"kinds":8,"origin":"https://www.messenger.com/"}, "out": "https://www.messenger.com/ wants to show notifications"},
+  {"name": "from the tests 4", "in": {"kinds":4,"origin":"https://www.messenger.com/"}, "out": "https://www.messenger.com/ wants to use your location"},
+  {"name": "from the tests 5", "in": {"kinds":42,"origin":"https://calendar.google.com/"}, "out": "https://calendar.google.com/ wants to use your microphone, show notifications and see text and images copied to the clipboard"},
+  {"name": "from the tests 6", "in": {"kinds":24,"origin":"https://www.messenger.com/"}, "out": "https://www.messenger.com/ wants to show notifications and use another browser permission"},
+  {"name": "edge 1", "in": {"kinds":29,"origin":"browser permission"}, "out": "browser permission wants to use your camera and location, show notifications and use another browser permission"},
+  {"name": "edge 2", "in": {"kinds":10001,"origin":"show notifications"}, "out": "show notifications wants to use your camera, access other apps and services on this device, use its cookies and site data on this page, let the sites it embeds use their cookies and site data, control and reprogram your MIDI devices and use another browser permission"},
+  {"name": "edge 3", "in": {"kinds":999,"origin":"pianokeys"}, "out": "pianokeys wants to use your camera, microphone and location, see text and images copied to the clipboard, manage windows on all your displays, access other devices on your local network, access other apps and services on this device and use its cookies and site data on this page"},
+  {"name": "from the tests 7", "in": {"kinds":7,"origin":"https://www.messenger.com/"}, "out": "https://www.messenger.com/ wants to use your camera, microphone and location"},
+  {"name": "from the tests 8", "in": {"kinds":9,"origin":"https://www.messenger.com/"}, "out": "https://www.messenger.com/ wants to use your camera and show notifications"},
+  {"name": "from the tests 9", "in": {"kinds":16,"origin":"https://www.messenger.com/"}, "out": "https://www.messenger.com/ is asking for a browser permission"}
+]},
+{"id": "PermissionPrompt.question(origin:kinds:)", "takes": [["origin", "String"], ["kinds", "UInt"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"kinds":4,"origin":"https://maps.example"}, "out": "Allow maps.example to access your location?"},
+  {"name": "from the tests 2", "in": {"kinds":16,"origin":"https://odd.example/"}, "out": "Allow odd.example to use a browser permission?"},
+  {"name": "from the tests 3", "in": {"kinds":10,"origin":"https://chat.example/"}, "out": "Allow chat.example to access your microphone and show notifications?"},
+  {"name": "from the tests 4", "in": {"kinds":8192,"origin":"http://127.0.0.1:47127/"}, "out": "Allow 127.0.0.1:47127 to control and reprogram your MIDI devices?"},
+  {"name": "from the tests 5", "in": {"kinds":3,"origin":"https://meet.google.com/"}, "out": "Allow meet.google.com to access your camera, microphone?"},
+  {"name": "edge 1", "in": {"kinds":11,"origin":"HTTP://127.0.0.1:47127/"}, "out": "Allow 127.0.0.1:47127 to access your camera, microphone and show notifications?"},
+  {"name": "edge 2", "in": {"kinds":501,"origin":"cmd+shift+thttps://github.com/crabrowser/cra/issues/943"}, "out": "Allow github.com to access your camera, location, see text and images copied to the clipboard, manage windows on all your displays, access other devices on your local network, access other apps and services on this device and use another browser permission?"},
+  {"name": "edge 3", "in": {"kinds":99,"origin":"A\nB\tC"}, "out": "Allow A\nB\tC to access your camera, microphone, see text and images copied to the clipboard and manage windows on all your displays?"},
+  {"name": "edge 4", "in": {"kinds":250,"origin":"/"}, "out": "Allow  to access your microphone, show notifications, see text and images copied to the clipboard, manage windows on all your displays, access other devices on your local network and use another browser permission?"}
+]},
+{"id": "PermissionPrompt.requests", "takes": [], "gives": "[(kind: UInt, wants: String)]", "cases": [
+  {"name": "value", "out": [{"kind":8,"wants":"show notifications"},{"kind":32,"wants":"see text and images copied to the clipboard"},{"kind":64,"wants":"manage windows on all your displays"},{"kind":128,"wants":"access other devices on your local network"},{"kind":256,"wants":"access other apps and services on this device"},{"kind":512,"wants":"use its cookies and site data on this page"},{"kind":1024,"wants":"let the sites it embeds use their cookies and site data"},{"kind":2048,"wants":"use the fonts on your computer"},{"kind":4096,"wants":"know when you're actively using this device"},{"kind":8192,"wants":"control and reprogram your MIDI devices"},{"kind":16384,"wants":"download multiple files"},{"kind":32768,"wants":"override some keys on your keyboard, like Esc"},{"kind":65536,"wants":"lock and use your mouse"},{"kind":131072,"wants":"play protected content"},{"kind":262144,"wants":"open a kind of link, like email or calendar links"},{"kind":524288,"wants":"create a 3D map of your surroundings and track camera position"},{"kind":1048576,"wants":"use virtual reality devices and data"},{"kind":2097152,"wants":"track your hands"},{"kind":4194304,"wants":"use your motion sensors"},{"kind":8388608,"wants":"store files on this device"},{"kind":16777216,"wants":"use your accounts to log in to websites"},{"kind":33554432,"wants":"scroll and zoom the contents of your shared tab"},{"kind":67108864,"wants":"install web apps"},{"kind":134217728,"wants":"edit files on this device"},{"kind":268435456,"wants":"sign you in automatically"}]}
+]},
+{"id": "PermissionPrompt.symbol(kinds:)", "takes": [["kinds", "UInt"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"kinds":2}, "out": "mic.fill"},
+  {"name": "from the tests 2", "in": {"kinds":3}, "out": "camera.fill"},
+  {"name": "from the tests 3", "in": {"kinds":8192}, "out": "pianokeys"},
+  {"name": "from the tests 4", "in": {"kinds":67108864}, "out": "hand.raised.fill"},
+  {"name": "edge 1", "in": {"kinds":500}, "out": "location.fill"},
+  {"name": "edge 2", "in": {"kinds":1440}, "out": "doc.on.clipboard.fill"}
+]}
+]}

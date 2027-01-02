@@ -1,0 +1,20 @@
+{"format": 1, "source": "MCPFieldReadback.swift", "functions": [
+{"id": "MCPFieldReadback.browserFillable(autocomplete:autofilled:)", "takes": [["autocomplete", "String"], ["autofilled", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"autocomplete":"","autofilled":false}, "out": false},
+  {"name": "edge 2", "in": {"autocomplete":"off","autofilled":false}, "out": false},
+  {"name": "edge 3", "in": {"autocomplete":"o","autofilled":false}, "out": true},
+  {"name": "edge 4", "in": {"autocomplete":"on","autofilled":false}, "out": true},
+  {"name": "edge 5", "in": {"autocomplete":"off em","autofilled":false}, "out": true},
+  {"name": "edge 6", "in": {"autocomplete":" *.example.com ","autofilled":false}, "out": true},
+  {"name": "edge 7", "in": {"autocomplete":"OFF off\tEMAIL\n","autofilled":false}, "out": true},
+  {"name": "from the tests 1", "in": {"autocomplete":"","autofilled":true}, "out": true}
+]},
+{"id": "MCPFieldReadback.qualifies(kind:inputType:)", "takes": [["kind", "String"], ["inputType", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"inputType":"original!","kind":""}, "out": false},
+  {"name": "edge 2", "in": {"inputType":"field","kind":"field"}, "out": false},
+  {"name": "edge 3", "in": {"inputType":"","kind":"field"}, "out": true}
+]},
+{"id": "MCPFieldReadback.read(node:document:value:)", "takes": [["self", "MCPFieldReadback"], ["node", "Int"], ["document", "String"], ["value", "String"]], "gives": "MCPFieldReadback.Reading", "cases": [
+  {"name": "edge 1", "in": {"document":"secret! a","node":25,"self":{},"value":"HTTP://LOCALHOST:3000"}, "out": "notTouched"}
+]}
+]}

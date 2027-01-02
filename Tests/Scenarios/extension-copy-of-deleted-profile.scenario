@@ -1,0 +1,13 @@
+# promise: #3172
+# An extension imported from another browser stays a copy in each profile until the store has installed it there. A
+# profile deleted before that kept the copy waiting for good. Now the copy goes at launch when no profile is left that
+# waits for it. The profile named here is in neither the sidebar nor the Chromium folder.
+budget rss=700
+seed extension-profiles.json {"caklagheakgjegjifmfmjligclngmikg":["Profile 3F1C0D52-7A1E-4B0B-9C52-31720000A001"]}
+extension ${FIXTURES}/WebStoreCopy/${WEB_STORE_COPY_ID}
+cra://open?url=${PAGE}?n=gone
+expect-log extension ${WEB_STORE_COPY_ID}: its imported copy no longer waits for a deleted profile$
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+until-log cra://debug?extensionSections=after extension sections after: 
+reject-log caklagheakgjegjifmfmjligclngmikg@
+reject-log fault:

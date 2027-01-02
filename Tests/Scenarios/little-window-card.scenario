@@ -4,6 +4,7 @@
 # typed turns the same window into the full Little Window, its top-right corner where the card's
 # was. Esc closes the card. Before, ⌥⌘N opened a 1400 × 900 pt window in the middle of the screen
 # with the strip, a blank page and the bar a third of the way down.
+requires keyboard a Little Window
 budget rss=700 stalls50=20
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
 pace 0.5

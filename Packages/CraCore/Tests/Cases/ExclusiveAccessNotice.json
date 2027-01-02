@@ -1,0 +1,38 @@
+{"format": 1, "source": "ExclusiveAccessNotice.swift", "functions": [
+{"id": "ExclusiveAccessNotice.Toast.text", "takes": [["self", "ExclusiveAccessNotice.Toast"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"exitFullscreen"}, "out": "To exit full screen, press ⎋."},
+  {"name": "edge 2", "in": {"self":"pointerHidden"}, "out": "Your cursor is hidden. Press 'esc' to show cursor."}
+]},
+{"id": "ExclusiveAccessNotice.toast(inLittleWindow:)", "takes": [["self", "ExclusiveAccessNotice"], ["inLittleWindow", "Bool"]], "gives": "ExclusiveAccessNotice.Toast?", "cases": [
+  {"name": "edge 1", "in": {"inLittleWindow":false,"self":"none"}, "out": null},
+  {"name": "edge 2", "in": {"inLittleWindow":false,"self":"fullscreen"}, "out": "exitFullscreen"},
+  {"name": "edge 3", "in": {"inLittleWindow":false,"self":"fullscreenPointerLock"}, "out": "pointerHidden"},
+  {"name": "edge 4", "in": {"inLittleWindow":true,"self":"fullscreen"}, "out": null},
+  {"name": "edge 5", "in": {"inLittleWindow":false,"self":"pointerLock"}, "out": "pointerHidden"},
+  {"name": "edge 6", "in": {"inLittleWindow":false,"self":"keyboardLock"}, "out": "exitFullscreen"},
+  {"name": "edge 7", "in": {"inLittleWindow":false,"self":"browserFullscreen"}, "out": null},
+  {"name": "edge 8", "in": {"inLittleWindow":false,"self":"extensionFullscreen"}, "out": null},
+  {"name": "edge 9", "in": {"inLittleWindow":true,"self":"none"}, "out": null},
+  {"name": "edge 10", "in": {"inLittleWindow":true,"self":"fullscreenPointerLock"}, "out": "pointerHidden"},
+  {"name": "edge 11", "in": {"inLittleWindow":true,"self":"pointerLock"}, "out": "pointerHidden"},
+  {"name": "edge 12", "in": {"inLittleWindow":true,"self":"keyboardLock"}, "out": null},
+  {"name": "edge 13", "in": {"inLittleWindow":true,"self":"browserFullscreen"}, "out": null},
+  {"name": "edge 14", "in": {"inLittleWindow":true,"self":"extensionFullscreen"}, "out": null}
+]},
+{"id": "ExclusiveAccessNotices.update(_:force:inLittleWindow:)", "takes": [["self", "ExclusiveAccessNotices"], ["notice", "ExclusiveAccessNotice"], ["force", "Bool"], ["inLittleWindow", "Bool"]], "gives": "ExclusiveAccessNotice.Toast?", "cases": [
+  {"name": "edge 1", "in": {"force":false,"inLittleWindow":true,"notice":"keyboardLock","self":{}}, "out": {"result":null,"self":{"changed":{"current":"keyboardLock"}}}},
+  {"name": "edge 2", "in": {"force":false,"inLittleWindow":false,"notice":"none","self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"force":true,"inLittleWindow":false,"notice":"pointerLock","self":{}}, "out": {"result":"pointerHidden","self":{"changed":{"current":"pointerLock"}}}},
+  {"name": "edge 4", "in": {"force":false,"inLittleWindow":false,"notice":"keyboardLock","self":{}}, "out": {"result":"exitFullscreen","self":{"changed":{"current":"keyboardLock"}}}},
+  {"name": "edge 5", "in": {"force":true,"inLittleWindow":true,"notice":"extensionFullscreen","self":{}}, "out": {"result":null,"self":{"changed":{"current":"extensionFullscreen"}}}},
+  {"name": "edge 6", "in": {"force":true,"inLittleWindow":false,"notice":"fullscreen","self":{}}, "out": {"result":"exitFullscreen","self":{"changed":{"current":"fullscreen"}}}},
+  {"name": "edge 7", "in": {"force":true,"inLittleWindow":true,"notice":"browserFullscreen","self":{}}, "out": {"result":null,"self":{"changed":{"current":"browserFullscreen"}}}},
+  {"name": "edge 8", "in": {"force":true,"inLittleWindow":false,"notice":"fullscreenPointerLock","self":{}}, "out": {"result":"pointerHidden","self":{"changed":{"current":"fullscreenPointerLock"}}}}
+]},
+{"id": "KeyboardLockEscape.againKeys", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "⎋"}
+]},
+{"id": "KeyboardLockEscape.againText", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "again to exit fullscreen"}
+]}
+]}

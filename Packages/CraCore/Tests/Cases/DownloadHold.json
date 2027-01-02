@@ -1,0 +1,48 @@
+{"format": 1, "source": "DownloadHold.swift", "functions": [
+{"id": "DownloadHold.Answer.menuAction", "takes": [["self", "DownloadHold.Answer"]], "gives": "DownloadMenu.Action", "cases": [
+  {"name": "edge 1", "in": {"self":"keep"}, "out": "keep"},
+  {"name": "edge 2", "in": {"self":"discard"}, "out": "discard"}
+]},
+{"id": "DownloadHold.Answer.title", "takes": [["self", "DownloadHold.Answer"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"keep"}, "out": "Keep"},
+  {"name": "edge 2", "in": {"self":"discard"}, "out": "Discard"}
+]},
+{"id": "DownloadHold.menuAnswers", "takes": [["self", "DownloadHold"]], "gives": "[DownloadHold.Answer]", "cases": [
+  {"name": "edge 1", "in": {"self":"insecure"}, "out": ["keep","discard"]},
+  {"name": "edge 2", "in": {"self":"blocked"}, "out": ["discard"]},
+  {"name": "edge 3", "in": {"self":"dangerous"}, "out": ["keep","discard"]}
+]},
+{"id": "DownloadHold.rowAnswers", "takes": [["self", "DownloadHold"]], "gives": "[DownloadHold.Answer]", "cases": [
+  {"name": "edge 1", "in": {"self":"insecure"}, "out": ["keep","discard"]},
+  {"name": "edge 2", "in": {"self":"dangerous"}, "out": ["discard"]},
+  {"name": "edge 3", "in": {"self":"blocked"}, "out": ["discard"]}
+]},
+{"id": "DownloadHold.showsMore", "takes": [["self", "DownloadHold"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"insecure"}, "out": false},
+  {"name": "edge 2", "in": {"self":"blocked"}, "out": false},
+  {"name": "edge 3", "in": {"self":"dangerous"}, "out": true}
+]},
+{"id": "DownloadHold.text", "takes": [["self", "DownloadHold"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"insecure"}, "out": "Insecure download"},
+  {"name": "edge 2", "in": {"self":"blocked"}, "out": "Blocked download"},
+  {"name": "edge 3", "in": {"self":"dangerous"}, "out": "Dangerous download"}
+]},
+{"id": "DownloadHoldButtons.corner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "DownloadHoldButtons.fill(hovered:light:)", "takes": [["hovered", "Bool"], ["light", "Bool"]], "gives": "ToolbarColor.Fill", "cases": [
+  {"name": "from the tests 1", "in": {"hovered":true,"light":true}, "out": {"alpha":0.13,"white":0}},
+  {"name": "from the tests 2", "in": {"hovered":false,"light":true}, "out": {"alpha":0.045,"white":0}},
+  {"name": "from the tests 3", "in": {"hovered":true,"light":false}, "out": {"alpha":0.13,"white":1}},
+  {"name": "from the tests 4", "in": {"hovered":false,"light":false}, "out": {"alpha":0.07,"white":1}}
+]},
+{"id": "DownloadHoldButtons.gap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "DownloadHoldButtons.height", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "DownloadHoldButtons.padding", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]}
+]}

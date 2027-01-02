@@ -211,6 +211,48 @@ public enum MobileSuggestions {
             return passed == 0 ? typed : rows[passed - 1].text
         }
 
+        /// Where the field's texts are drawn, off the field's own place (positive is down).
+        public struct Ride: Equatable, Sendable {
+            /// How far `fieldText` is from its place.
+            public let shift: CGFloat
+            /// The text on its way in or out beside it, and how far that is from the field's place.
+            public let neighbor: Neighbor?
+            /// The caret leaves and comes back with what was typed; a row's text has it only at rest.
+            public let showsCaret: Bool
+
+            public init(shift: CGFloat, neighbor: Neighbor?, showsCaret: Bool) {
+                self.shift = shift
+                self.neighbor = neighbor
+                self.showsCaret = showsCaret
+            }
+
+            public struct Neighbor: Equatable, Sendable {
+                public let text: String
+                public let shift: CGFloat
+
+                public init(text: String, shift: CGFloat) {
+                    self.text = text
+                    self.shift = shift
+                }
+            }
+
+            public static let resting = Ride(shift: 0, neighbor: nil, showsCaret: true)
+        }
+
+        /// The texts ride through the field with the rows, one row's height apart, and the field's edges cut them off.
+        /// In 60fps.design's clip the two keep their distance to 0.05 px over 168 frames, at full brightness, the
+        /// beginning they share included, and past either end the text goes on with the list.
+        public static func ride(typed: String, rows: [Row], offset: CGFloat, rowHeight: CGFloat) -> Ride {
+            guard rowHeight > 0, !rows.isEmpty else { return .resting }
+            let passed = passedRows(offset: offset, rowHeight: rowHeight, count: rows.count)
+            let shift = CGFloat(passed) * rowHeight - offset
+            guard shift != 0 else { return .resting }
+            let next = shift > 0 ? passed - 1 : passed + 1
+            let neighbor = (0...rows.count).contains(next)
+                ? Ride.Neighbor(text: next == 0 ? typed : rows[next - 1].text, shift: shift > 0 ? shift - rowHeight : shift + rowHeight) : nil
+            return Ride(shift: shift, neighbor: neighbor, showsCaret: passed == 0)
+        }
+
         /// Where a flick comes to rest: on a whole row, between the top and the last row in the field.
         public static func restingOffset(_ proposed: CGFloat, rowHeight: CGFloat, count: Int) -> CGFloat {
             guard rowHeight > 0 else { return 0 }
@@ -222,6 +264,19 @@ public enum MobileSuggestions {
             // A single row (what was typed) has nowhere to go.
             count > 1 ? CGFloat(count) * rowHeight + visibleHeight : CGFloat(count) * rowHeight
         }
+    }
+
+    /// The row a long press at `y` down the list is on, scrolled or not; nil below the last one.
+    public static func heldRow(at y: CGFloat, rowHeight: CGFloat, count: Int) -> Int? {
+        guard rowHeight > 0, y >= 0 else { return nil }
+        let row = Int(y / rowHeight)
+        return row < count ? row : nil
+    }
+
+    /// What a row held puts in the field to type on from (#3147): its text, or a page's address, as its title leads nowhere.
+    public static func textToEdit(_ row: Row) -> String {
+        if case .site(let url) = row.kind { return url }
+        return row.text
     }
 
     /// Where a row goes: the address itself, or the engine's results for the text.

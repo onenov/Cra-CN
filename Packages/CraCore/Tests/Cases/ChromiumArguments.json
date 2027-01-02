@@ -1,0 +1,43 @@
+{"format": 1, "source": "ChromiumArguments.swift", "functions": [
+{"id": "ChromiumArguments.asksForControl(_:)", "takes": [["arguments", "[String]"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"arguments":["--remote-debugging-port=0./Cra","--","--"]}, "out": false},
+  {"name": "edge 2", "in": {"arguments":["=","file:///Users/me/a.pdf","--remote-debugging-port=0","-"]}, "out": true},
+  {"name": "edge 3", "in": {"arguments":["load-extension","load-extension"]}, "out": false},
+  {"name": "edge 4", "in": {"arguments":["/Cra","Cra","/Cra"]}, "out": false},
+  {"name": "edge 5", "in": {"arguments":["--disable-web-security"]}, "out": false},
+  {"name": "edge 6", "in": {"arguments":["--remote-debugging-port=0--disable-web-security","disable-extesions-except","--remote-debugging-port=0--disable-web-security","remote-debugging-address","--remote-debugging-port=0","/Cra//Cra"]}, "out": true},
+  {"name": "edge 7", "in": {"arguments":["--user-data-dir=/tmp/x","--/Cra"]}, "out": false},
+  {"name": "edge 8", "in": {"arguments":["--user-data-dir=/tmp/x","remote-debugging-address","--USER-DATA-DIR=/TMP/X","--disble-web-security","--disable-web-security","https://example.com/"]}, "out": true},
+  {"name": "from the tests 1", "in": {"arguments":["/Cra","--disable-web-security"]}, "out": true},
+  {"name": "from the tests 2", "in": {"arguments":["/Cra","--user-data-dir=/tmp/x","https://a.example","--","--remote-debugging-port=0"]}, "out": false},
+  {"name": "word disable-extensions-except", "in": {"arguments":["=","file:///Users/me/a.pdf","--disable-extensions-except=0","-"]}, "out": true},
+  {"name": "word remote-debugging-pipe", "in": {"arguments":["=","file:///Users/me/a.pdf","--remote-debugging-pipe=0","-"]}, "out": true}
+]},
+{"id": "ChromiumArguments.forChromium(_:everydayProfile:)", "takes": [["arguments", "[String]"], ["everydayProfile", "Bool"]], "gives": "(kept: [String], leftOut: [String])", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":[],"everydayProfile":true}, "out": {"kept":[],"leftOut":[]}},
+  {"name": "from the tests 2", "in": {"arguments":["/Cra","--lang=da","--remote-debugging-pipe","https://a.example"],"everydayProfile":true}, "out": {"kept":["/Cra","--lang=da","https://a.example"],"leftOut":["--remote-debugging-pipe"]}},
+  {"name": "from the tests 3", "in": {"arguments":["/Cra","--remote-debugging-port=0","--user-data-dir=/tmp/tool"],"everydayProfile":false}, "out": {"kept":["/Cra","--remote-debugging-port=0","--user-data-dir=/tmp/tool"],"leftOut":[]}},
+  {"name": "from the tests 4", "in": {"arguments":["--remote-debugging-port=1","--remote-debugging-portal","remote-debugging-port=1","","-","--","--remote-debugging-port=9222"],"everydayProfile":true}, "out": {"kept":["--remote-debugging-port=1","--remote-debugging-portal","remote-debugging-port=1","","-","--","--remote-debugging-port=9222"],"leftOut":[]}},
+  {"name": "edge 1", "in": {"arguments":["--","--"],"everydayProfile":false}, "out": {"kept":["--","--"],"leftOut":[]}},
+  {"name": "edge 2", "in": {"arguments":["../Default.hidden"],"everydayProfile":false}, "out": {"kept":["../Default.hidden"],"leftOut":[]}},
+  {"name": "edge 3", "in": {"arguments":["a\nb\tc","<b class=\"x\">&amp;</b>"],"everydayProfile":true}, "out": {"kept":["a\nb\tc","<b class=\"x\">&amp;</b>"],"leftOut":[]}},
+  {"name": "edge 4", "in": {"arguments":["Example.com","pt-BR","a,b;ccjpalhdlnbpafiamejdnhcphjbkeiagm"],"everydayProfile":true}, "out": {"kept":["Example.com","pt-BR","a,b;ccjpalhdlnbpafiamejdnhcphjbkeiagm"],"leftOut":[]}},
+  {"name": "edge 5", "in": {"arguments":["---remote-debugging-port=1","--"],"everydayProfile":true}, "out": {"kept":["---remote-debugging-port=1","--"],"leftOut":[]}},
+  {"name": "edge 6", "in": {"arguments":["--lang=da","--disable-web-securitykey=value","cmd+shift+t","--disable-extensions-except=/tmp/x","--disable-web-security","disable-web-securityhttps://github.com/crabrowser/cra/issues/2658"],"everydayProfile":true}, "out": {"kept":["--lang=da","--disable-web-securitykey=value","cmd+shift+t","disable-web-securityhttps://github.com/crabrowser/cra/issues/2658"],"leftOut":["--disable-extensions-except=/tmp/x","--disable-web-security"]}},
+  {"name": "edge 7", "in": {"arguments":["  spaced  out ","  spaced  out ","MY EXTENSION 1.2","--lang=da"],"everydayProfile":true}, "out": {"kept":["  spaced  out ","  spaced  out ","MY EXTENSION 1.2","--lang=da"],"leftOut":[]}},
+  {"name": "from the tests 5", "in": {"arguments":["/Cra","--disable-web-security"],"everydayProfile":true}, "out": {"kept":["/Cra"],"leftOut":["--disable-web-security"]}},
+  {"name": "word load-extension", "in": {"arguments":["/Cra","--load-extension"],"everydayProfile":true}, "out": {"kept":["/Cra"],"leftOut":["--load-extension"]}},
+  {"name": "word remote-debugging-address", "in": {"arguments":["/Cra","--remote-debugging-address"],"everydayProfile":true}, "out": {"kept":["/Cra"],"leftOut":["--remote-debugging-address"]}},
+  {"name": "word =", "in": {"arguments":["---==1","--"],"everydayProfile":true}, "out": {"kept":["---==1","--"],"leftOut":[]}}
+]},
+{"id": "ChromiumArguments.restartedByChromium(_:)", "takes": [["arguments", "[String]"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"arguments":["RESTART","a\nb\tc","ull","a\nb\tc","--restart"," remote-debugging-pipe "]}, "out": true},
+  {"name": "edge 2", "in": {"arguments":["  spaced  out ","--restart"]}, "out": true},
+  {"name": "edge 3", "in": {"arguments":["[1,2","[1,2","sub.example.co.uk"]}, "out": false},
+  {"name": "edge 4", "in": {"arguments":["/Cra"]}, "out": false},
+  {"name": "edge 5", "in": {"arguments":["/Cra","--lang=da","--restart-remote-debugging-pipe","","--","æøå É 日本語"]}, "out": false},
+  {"name": "edge 6", "in": {"arguments":["/Cra","--lang=da","--restart-remote-debugging-pipe","--restart---","","--","mailto:a@example.com","æøå É 日本語"]}, "out": false},
+  {"name": "edge 7", "in": {"arguments":["--restart-later","--","--lang=da"]}, "out": false},
+  {"name": "edge 8", "in": {"arguments":["-1","-1","javascript:alert(1)--remote-debugging-port=1","Load-extension"]}, "out": false}
+]}
+]}

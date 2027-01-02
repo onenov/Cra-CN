@@ -109,10 +109,10 @@ extension MainWindowController {
         let page = offeredLibraryPage(page)
         sidebarUI.lastLibraryPage = page.remembered
         let opening = sidebarUI.libraryPage == nil
-        if opening { FolderPreviewController.shared.sidebarWillMove(sidebarUI) }
+        if opening { closeSidebarHoverCards() }
         let resize = !opening && sidebarUI.libraryPage.map(libraryWidth) != libraryWidth(page)
         if sidebarUI.libraryPage != page { dismissSpaceStyleEditor() }
-        withAnimation(.easeOut(duration: 0.05)) { sidebarUI.libraryPage = page }
+        withMotion(.easeOut(duration: 0.05)) { sidebarUI.libraryPage = page }
         if resize {
             shell.sidebarWidth = libraryWidth(page)
             shell.animateSidebar(visible: true, floating: false, fullscreen: shell.contentFullscreen, width: shell.sidebarWidth, duration: 0.1)
@@ -148,7 +148,7 @@ extension MainWindowController {
     func closeLibrary(focusingPage: Bool = true) {
         guard sidebarUI.libraryPage != nil else { return }
         dismissSpaceStyleEditor()
-        withAnimation(.easeOut(duration: 0.1)) { sidebarUI.libraryPage = nil }
+        withMotion(.easeOut(duration: 0.1)) { sidebarUI.libraryPage = nil }
         shell.sidebarResizable = true
         let width = CGFloat(store.prefs.sidebarWidth)
         shell.sidebarWidth = width
@@ -351,8 +351,9 @@ extension MainWindowController {
         let floating = clicked === floatingSidebar?.panelWindow || floatingSidebar?.contentRoot.map { root in
             root.window === clicked && clicked.contentView?.superview?.hitTest(event.locationInWindow)?.isDescendant(of: root) == true
         } == true
-        if SidebarAddressOutsideClick.closesBar(barOpen: commandBar.isOpen, inFloatingSidebar: floating) {
-            if event.type == .leftMouseDown { commandBarClosingClick.panelClosed(byMouseDownAt: event.timestamp) }
+        if SidebarAddressOutsideClick.closesBar(barOpen: commandBar.isOpen, inFloatingSidebar: floating),
+           !pressKeepsCommandBarOpen(event) {
+            if event.type == .leftMouseDown { commandBarClosingClick.panelClosed(byMouseDownAt: event.timestamp, newTabBar: newTabClosesCommandBar) }
             commandBarLostKeysTo = .barsWindow
             commandBar.close()
         }
@@ -371,6 +372,9 @@ extension MainWindowController {
     func installChildClickMonitor() {
         childClickMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) { [weak self] event in
             if let self, self.pressEndsSpaceSwipe(event) { return nil }
+            // Keep the press's own NSEvent.timestamp, the same clock panelClosed(byMouseDownAt:) records, so a
+            // release on macOS 27 recognizes the click that closed the bar (#3240).
+            if event.type == .leftMouseDown { self?.lastMouseDownAt = event.timestamp }
             self?.sidebarAddressOutsideClick(event)
             // A press on a Peek's card drawn in this window gives its page the keys, as making its own window key did.
             if let self, event.window === self.window, let peek = self.peeks.first(where: { $0.inWindowTakes(event) }), !peek.hasKeysInWindow { peek.focusPage() }
@@ -431,7 +435,7 @@ extension MainWindowController {
             return
         }
         let group = sidebarUI.group(for: id, in: store)
-        withAnimation(.snappy(duration: 0.22, extraBounce: 0)) {
+        withMotion(.snappy(duration: 0.22, extraBounce: 0)) {
             if group.count == 1, store.isPinned(id), selectedTabID != id {
                 store.archiveTab(id, reason: .manual)
             } else {
@@ -580,8 +584,16 @@ extension MainWindowController {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
     }
 
-    private func beginSpaceSwipe() {
+    /// The cards beside the sidebar's rows go before the sidebar slides, to the Library or another space: they stay where
+    /// they are, and a pointer that holds still never leaves their row (#3210).
+    private func closeSidebarHoverCards() {
         FolderPreviewController.shared.sidebarWillMove(sidebarUI)
+        TabHoverCardController.shared.sidebarWillMove(sidebarUI)
+        FavoritePreviewCard.shared.sidebarWillMove(in: window)
+    }
+
+    private func beginSpaceSwipe() {
+        closeSidebarHoverCards()
         swipeKnobReveal?.cancel()
         swipeKnobReveal = nil
         listKnob.beganSpaceSwipe()
@@ -772,6 +784,7 @@ extension MainWindowController {
     /// A mouse's back button over the floating sidebar: the same way in, from rest.
     private func slideLibraryFromHidden() {
         guard hiddenLibrary == nil else { return }
+        closeSidebarHoverCards()
         prepareHiddenLibraryReveal(sidebarUI.lastLibraryPage)
         guard hiddenLibrary != nil else { return showLibrary(sidebarUI.lastLibraryPage) }
         settleLibrary(from: 0, velocity: 0, to: 1)
@@ -947,6 +960,7 @@ extension MainWindowController {
         }
         let from: CGFloat = sidebarUI.libraryPage == nil ? 0 : 1
         guard from != target else { return }
+        closeSidebarHoverCards()
         prepareLibraryReveal(sidebarUI.libraryPage ?? sidebarUI.lastLibraryPage, fade: .button)
         setLibraryReveal(from)
         settleLibrary(from: from, velocity: 0, to: target)
@@ -1121,7 +1135,7 @@ extension MainWindowController {
         let page = menu
             ? WheelSpaceSwitch.menuTarget(step: step, index: index, count: order.count, inLibrary: inLibrary, libraryAllowed: libraryAllowed)
             : WheelSpaceSwitch.target(step: step, index: index, count: order.count, inLibrary: inLibrary, libraryAllowed: libraryAllowed)
-        if page != nil { FolderPreviewController.shared.sidebarWillMove(sidebarUI) }
+        if page != nil { closeSidebarHoverCards() }
         switch page {
         case .space(let i): store.focusSpace(order[i], window: windowID)
         case .openLibrary where shell.floatingSidebar: slideLibraryFromHidden()
@@ -1170,16 +1184,19 @@ extension MainWindowController {
 
     /// A space swipe of `steps` trackpad samples `dx` apart, 8 ms apart (cra://debug?swipe=).
     /// `stall` holds the main thread that many milliseconds right after the release, as a busy space switch does (#613).
+    /// Each sample has the time the fingers were there, as a trackpad's event does, however late a busy Mac gets to it:
+    /// stamped as they ran, samples that ran together had no speed, and the flick went back (GitHub's virtual Mac, #1700).
     func debugSpaceSwipe(dx: CGFloat, steps: Int, stall: Int = 0, dockRelease: String? = nil, interruptVeil: Int? = nil, hold: Int = 0) {
         beginSpaceSwipe()
+        let began = ProcessInfo.processInfo.systemUptime
         for i in 1...max(1, steps) {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.008 * Double(i)) { [weak self] in
-                self?.trackSpaceSwipe(by: dx, at: ProcessInfo.processInfo.systemUptime)
+                self?.trackSpaceSwipe(by: dx, at: began + 0.008 * Double(i))
             }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.008 * Double(steps + 1) + Double(hold) / 1000) { [weak self] in
             // The lift comes when the fingers leave, after any hold, as a trackpad's ended event does.
-            self?.swipeLiftTime = ProcessInfo.processInfo.systemUptime
+            self?.swipeLiftTime = began + 0.008 * Double(steps + 1) + Double(hold) / 1000
             // How far out the strip stood as the fingers left, in pages: what the settle has left to slide (#1700).
             if let pages = self?.sidebarUI.spaceSwipe { CraLog.note("space swipe lifted \(String(format: "%.2f", Double(abs(pages)))) pages out") }
             self?.endSpaceSwipe()
@@ -1443,7 +1460,7 @@ extension MainWindowController {
         creationOrigin = nil
         creationDone = nil
         let id = store.createSpace(title: draft.createdTitle, emoji: draft.icon.emoji, symbol: draft.icon.symbol,
-                                   iconImage: draft.icon.image, tintsIconImage: draft.icon.image.map(SpaceIconImage.isOneColour) ?? false,
+                                   iconImage: draft.icon.image, tintsIconImage: draft.icon.image.map { SpaceIconImage.isInInk($0, open: true) } ?? false,
                                    theme: draft.theme, focus: false).id
         if let profile = draft.profile { store.setProfile(profile, forSpace: id) }
         store.setSearchEngine(draft.searchEngine, forSpace: id)

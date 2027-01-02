@@ -1,0 +1,152 @@
+{"format": 1, "source": "DownloadMotion.swift", "functions": [
+{"id": "DownloadFlightPath.apexHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 90}
+]},
+{"id": "DownloadFlightPath.diameter(at:)", "takes": [["self", "DownloadFlightPath"], ["t", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"end":{"x":0,"y":1.5},"landed":34,"start":{"x":0.5,"y":0.5}},"t":1}, "out": 8.703434776425802},
+  {"name": "edge 2", "in": {"self":{"end":{"x":0,"y":64},"landed":0.01,"start":{"x":0,"y":301}},"t":1}, "out": 4},
+  {"name": "edge 3", "in": {"self":{"end":{"x":49,"y":1.99},"landed":31.99,"start":{"x":49,"y":1.1}},"t":31.99}, "out": 4},
+  {"name": "edge 4", "in": {"self":{"end":{"x":-0.666667,"y":47},"landed":16,"start":{"x":9,"y":8.922}},"t":300}, "out": 4},
+  {"name": "edge 5", "in": {"self":{"end":{"x":10.489,"y":1e-06},"landed":0.01,"start":{"x":31,"y":31}},"t":0.01}, "out": 32.52746078369141},
+  {"name": "edge 6", "in": {"self":{"end":{"x":183.911,"y":0.1},"landed":183.921,"start":{"x":0.01,"y":727}},"t":0.11}, "out": 34.233012201868966}
+]},
+{"id": "DownloadFlightPath.gone(below:)", "takes": [["self", "DownloadFlightPath"], ["bottom", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"bottom":800,"self":{"end":{"x":31,"y":200},"landed":1.25,"start":{"x":0.3,"y":-0.7}}}, "out": 1.0855416254287062},
+  {"name": "edge 2", "in": {"bottom":2,"self":{"end":{"x":30,"y":0.01},"landed":30,"start":{"x":255,"y":209}}}, "out": 0.7620709448408212},
+  {"name": "edge 3", "in": {"bottom":-0.985,"self":{"end":{"x":0.5,"y":0.5},"landed":2.99,"start":{"x":3,"y":0}}}, "out": 0.5246959317084201},
+  {"name": "edge 4", "in": {"bottom":0.9,"self":{"end":{"x":23,"y":0.45},"landed":0.5,"start":{"x":0.9,"y":1.5}}}, "out": 0.528283438241272},
+  {"name": "edge 5", "in": {"bottom":1000,"self":{"end":{"x":64,"y":-0.5},"landed":0.0075,"start":{"x":1001,"y":67}}}, "out": 1.257562192534583},
+  {"name": "edge 6", "in": {"bottom":150.045,"self":{"end":{"x":0.0225,"y":0.0225},"landed":0.247,"start":{"x":1.000001,"y":1.000001}}}, "out": 0.6920369065475336}
+]},
+{"id": "DownloadFlightPath.gravity", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2630}
+]},
+{"id": "DownloadFlightPath.point(at:)", "takes": [["self", "DownloadFlightPath"], ["t", "CGFloat"]], "gives": "CGPoint", "cases": [
+  {"name": "edge 1", "in": {"self":{"end":{"x":400,"y":119.712},"landed":600,"start":{"x":0,"y":-0.01}},"t":12}, "out": {"x":7262.0825409225545,"y":181103.5016423506}},
+  {"name": "edge 2", "in": {"self":{"end":{"x":-0.9,"y":7.437},"landed":0.085,"start":{"x":870,"y":100.711}},"t":43}, "out": {"x":-58110.10389040589,"y":2389316.3401761707}},
+  {"name": "edge 3", "in": {"self":{"end":{"x":11,"y":0.29},"landed":42,"start":{"x":0,"y":32}},"t":23}, "out": {"x":447.12192650837545,"y":677264.2028376119}},
+  {"name": "edge 4", "in": {"self":{"end":{"x":11,"y":0.29},"landed":42,"landing":100,"start":{"x":0,"y":32}},"t":0}, "out": {"x":0,"y":32}},
+  {"name": "edge 5", "in": {"self":{"end":{"x":13.036,"y":100.01},"landed":100.01,"start":{"x":100.01,"y":889}},"t":99.01}, "out": {"x":-7879.394815502389,"y":12678913.597254917}},
+  {"name": "edge 6", "in": {"self":{"end":{"x":891,"y":600},"landed":-210,"start":{"x":9.99,"y":-210}},"t":601}, "out": {"x":486267.0092957163,"y":474565592.54142106}}
+]},
+{"id": "DownloadLanding.duration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.4}
+]},
+{"id": "DownloadLanding.fade", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "DownloadLanding.glyphOffsets", "takes": [], "gives": "[CGFloat]", "cases": [
+  {"name": "value", "out": [0,6,6,-1,0]}
+]},
+{"id": "DownloadLanding.offsets", "takes": [], "gives": "[CGFloat]", "cases": [
+  {"name": "value", "out": [-6,12,12,-2,0]}
+]},
+{"id": "DownloadLanding.times", "takes": [], "gives": "[Double]", "cases": [
+  {"name": "value", "out": [0,0.375,0.5,0.825,1]}
+]},
+{"id": "DownloadLandingButton.badge", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 21}
+]},
+{"id": "DownloadLandingButton.badgeCentre(on:sidebarOnRight:)", "takes": [["button", "CGRect"], ["sidebarOnRight", "Bool"]], "gives": "CGPoint", "cases": [
+  {"name": "from the tests 1", "in": {"button":{"height":46,"width":46,"x":30,"y":30},"sidebarOnRight":false}, "out": {"x":71,"y":72}},
+  {"name": "from the tests 2", "in": {"button":{"height":46,"width":46,"x":1124,"y":30},"sidebarOnRight":true}, "out": {"x":1129,"y":72}},
+  {"name": "edge 1", "in": {"button":{"height":44.99,"width":129,"x":1.51,"y":1},"sidebarOnRight":true}, "out": {"x":6.51,"y":41.99}},
+  {"name": "edge 2", "in": {"button":{"height":0.25,"width":1129.01,"x":30,"y":29.99},"sidebarOnRight":false}, "out": {"x":1154.01,"y":26.24}},
+  {"name": "edge 3", "in": {"button":{"height":1028,"width":99.01,"x":200,"y":72},"sidebarOnRight":true}, "out": {"x":205,"y":1096}},
+  {"name": "edge 4", "in": {"button":{"height":31,"width":300,"x":46,"y":600},"sidebarOnRight":true}, "out": {"x":51,"y":627}}
+]},
+{"id": "DownloadLandingButton.corner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 11}
+]},
+{"id": "DownloadLandingButton.fill", "takes": [], "gives": "RGB", "cases": [
+  {"name": "value", "out": {"b":0.3137254901960784,"g":0.023529411764705882,"r":0.043137254901960784}}
+]},
+{"id": "DownloadLandingButton.frame(onPage:sidebarOnRight:)", "takes": [["page", "CGRect"], ["sidebarOnRight", "Bool"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"page":{"height":780,"width":1180,"x":10,"y":10},"sidebarOnRight":true}, "out": {"height":46,"width":46,"x":1124,"y":30}},
+  {"name": "edge 1", "in": {"page":{"height":72,"width":124.655,"x":88,"y":124.645},"sidebarOnRight":true}, "out": {"height":46,"width":46,"x":146.655,"y":144.64499999999998}},
+  {"name": "edge 2", "in": {"page":{"height":1.5,"width":0.5,"x":1.51,"y":233.642},"sidebarOnRight":true}, "out": {"height":46,"width":46,"x":-63.99,"y":253.642}},
+  {"name": "edge 3", "in": {"page":{"height":47.729,"width":2631,"x":2630,"y":1180},"sidebarOnRight":true}, "out": {"height":46,"width":46,"x":5195,"y":1200}},
+  {"name": "edge 4", "in": {"page":{"height":32,"width":780.01,"x":780.01,"y":218.067},"sidebarOnRight":false}, "out": {"height":46,"width":46,"x":800.01,"y":238.067}},
+  {"name": "from the tests 2", "in": {"page":{"height":780,"width":1180,"x":10,"y":10},"sidebarOnRight":false}, "out": {"height":46,"width":46,"x":30,"y":30}}
+]},
+{"id": "DownloadLandingButton.inset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 20}
+]},
+{"id": "DownloadLandingButton.size", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 46}
+]},
+{"id": "DownloadLandingButton.slide", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]},
+{"id": "DownloadLandingButton.stays", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "DownloadLandingButton.target(sidebarOnScreen:pageFullScreen:)", "takes": [["sidebarOnScreen", "Bool"], ["pageFullScreen", "Bool"]], "gives": "DownloadLandingButton.Target", "cases": [
+  {"name": "from the tests 1", "in": {"pageFullScreen":false,"sidebarOnScreen":true}, "out": "sidebar"},
+  {"name": "from the tests 2", "in": {"pageFullScreen":true,"sidebarOnScreen":false}, "out": "none"},
+  {"name": "from the tests 3", "in": {"pageFullScreen":false,"sidebarOnScreen":false}, "out": "page"},
+  {"name": "edge 1", "in": {"pageFullScreen":true,"sidebarOnScreen":true}, "out": "sidebar"}
+]},
+{"id": "DownloadTuck.after", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "DownloadTuck.bounceDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]},
+{"id": "DownloadTuck.bouncePeak", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.23}
+]},
+{"id": "DownloadTuck.duration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "DownloadTuck.scale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "DownloadTuck.turn", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 45}
+]},
+{"id": "DownloadsTrayMotion.closeDelay(pointerInDock:)", "takes": [["pointerInDock", "Bool"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"pointerInDock":true}, "out": 0.5},
+  {"name": "from the tests 2", "in": {"pointerInDock":false}, "out": 0.07}
+]},
+{"id": "DownloadsTrayMotion.closeDelay(row:)", "takes": [["row", "Int"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"row":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"row":1}, "out": 0.015},
+  {"name": "from the tests 3", "in": {"row":2}, "out": 0.03},
+  {"name": "from the tests 4", "in": {"row":3}, "out": 0.045},
+  {"name": "edge 1", "in": {"row":49}, "out": 0.735},
+  {"name": "edge 2", "in": {"row":24}, "out": 0.36}
+]},
+{"id": "DownloadsTrayMotion.closeDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.11}
+]},
+{"id": "DownloadsTrayMotion.closeOffset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 56}
+]},
+{"id": "DownloadsTrayMotion.openDelay(binShown:)", "takes": [["binShown", "Bool"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"binShown":true}, "out": 0},
+  {"name": "from the tests 2", "in": {"binShown":false}, "out": 0.125}
+]},
+{"id": "DownloadsTrayMotion.openDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.3}
+]},
+{"id": "DownloadsTrayMotion.openOffset(row:)", "takes": [["row", "Int"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"row":0}, "out": 24},
+  {"name": "from the tests 2", "in": {"row":1}, "out": 66},
+  {"name": "from the tests 3", "in": {"row":2}, "out": 108},
+  {"name": "from the tests 4", "in": {"row":3}, "out": 150},
+  {"name": "edge 1", "in": {"row":32}, "out": 1368},
+  {"name": "edge 2", "in": {"row":108}, "out": 4560}
+]},
+{"id": "DownloadsTrayMotion.openOmega", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 45}
+]},
+{"id": "DownloadsTrayMotion.returnsToButton(running:)", "takes": [["running", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"running":true}, "out": true},
+  {"name": "from the tests 2", "in": {"running":false}, "out": false}
+]},
+{"id": "DownloadsTrayMotion.shadeDelay(opening:)", "takes": [["opening", "Bool"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"opening":true}, "out": 0},
+  {"name": "from the tests 2", "in": {"opening":false}, "out": 0.11}
+]}
+]}

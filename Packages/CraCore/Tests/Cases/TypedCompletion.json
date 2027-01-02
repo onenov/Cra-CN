@@ -1,0 +1,55 @@
+{"format": 1, "source": "TypedCompletion.swift", "functions": [
+{"id": "TypedCompletion.key(_:)", "takes": [["url", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"url":"www."}, "out": "www."},
+  {"name": "edge 2", "in": {"url":":"}, "out": ":"},
+  {"name": "edge 3", "in": {"url":"about:blank"}, "out": "about:blank"},
+  {"name": "edge 4", "in": {"url":"/"}, "out": "/"},
+  {"name": "edge 5", "in": {"url":"NULL"}, "out": "NULL"},
+  {"name": "edge 6", "in": {"url":"https://github.com/crabrowser/cra/issues/667http://127.0.0.1:8123/"}, "out": "https://github.com/crabrowser/cra/issues/667http://127.0.0.1:8123/"},
+  {"name": "from the tests 1", "in": {"url":"http://example.org/"}, "out": "http://example.org/"},
+  {"name": "from the tests 2", "in": {"url":"https://example.com"}, "out": "https://example.com/"},
+  {"name": "from the tests 3", "in": {"url":"https://youtube.com"}, "out": "https://youtube.com/"},
+  {"name": "from the tests 4", "in": {"url":"https://example.com/"}, "out": "https://example.com/"},
+  {"name": "from the tests 5", "in": {"url":"http://127.0.0.1:8123"}, "out": "http://127.0.0.1:8123/"},
+  {"name": "from the tests 6", "in": {"url":"https://news.example/"}, "out": "https://news.example/"}
+]},
+{"id": "TypedCompletion.lead(for:pages:excluding:)", "takes": [["query", "String"], ["pages", "[TypedCompletion.Page]"], ["exclusions", "CommandBarExclusions"]], "gives": "(url: String, completion: String)?", "cases": [
+  {"name": "edge 1", "in": {"exclusions":{"sites":["www.youtube.com","/","a typed www. keeps it","semrush","{a\":1}","www.youtube.com"]},"pages":[{"typedCount":5,"url":"http://example.com:8080/"}],"query":"HTTPS://EXAMPLE.COM/"}, "out": null},
+  {"name": "edge 2", "in": {"exclusions":{"sites":["https://example.com./","https://mail.example.com/a","www."]},"pages":[{"typedCount":5,"url":"http://example.com:8080/"},{"typedCount":9,"url":"https://www.example.com/"},{"typedCount":9,"url":"www.https://youtube.com/"}],"query":""}, "out": null},
+  {"name": "edge 3", "in": {"exclusions":{"sites":["://"]},"pages":[{"typedCount":9,"url":"https://www.example.com/"},{"typedCount":2,"url":"https://example.org/"}],"query":"/"}, "out": null},
+  {"name": "edge 4", "in": {"exclusions":{"sites":["https://www.news.example.com/a"]},"pages":[{"typedCount":400,"url":"https://example.org/"},{"typedCount":2,"url":"https://example.org/"},{"typedCount":19,"url":"https://github.com/crabrowser/cra/issues/667"}],"query":""}, "out": null},
+  {"name": "edge 5", "in": {"exclusions":{"sites":["http://127.0.0.1:8080/","http://127.0.0.1:8080/"]},"pages":[{"typedCount":100,"url":"https://www.example.com/path/page.html?q=1&b=two#part"},{"typedCount":5,"url":"http://example.com:8080/"},{"typedCount":9,"url":"https://www.example.com/"}],"query":"yout"}, "out": null},
+  {"name": "edge 6", "in": {"exclusions":{"sites":[","]},"pages":[{"typedCount":9,"url":"https://youtube.com/"},{"typedCount":10,"url":"https://youtrack.example/"},{"typedCount":5,"url":"http://example.com:8080/"}],"query":"youtube"}, "out": {"completion":"youtube.com","url":"https://youtube.com/"}},
+  {"name": "edge 7", "in": {"exclusions":{"sites":["https://example.com/","https://example.com/","HTTPS://EXAMPLE.COM/","007"]},"pages":[{"typedCount":2,"url":"https://example.org/"},{"typedCount":542,"url":"https://www.youtube.com"},{"typedCount":9,"url":"https://www.example.com/"}],"query":"chrome://settings"}, "out": null},
+  {"name": "edge 8", "in": {"exclusions":{"sites":["www.youtube.comhttps://youtrack.example/","www."]},"pages":[{"typedCount":2,"url":"https://example.org/"}],"query":"WWW."}, "out": null},
+  {"name": "edge 9", "in": {"exclusions":{"sites":["-","https://example.com/","."]},"pages":[{"typedCount":2,"url":"https://example.org/"},{"typedCount":542,"url":"https://www.youtube.com"},{"typedCount":9,"url":"https://youtube.com/watch?v=3"}],"query":"https://youtube.com/watch?v=3"}, "out": null},
+  {"name": "edge 10", "in": {"exclusions":{"sites":["https://example.com","chrome://settings","https://example.com"]},"pages":[{"typedCount":541,"url":"HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/667"},{"typedCount":41,"url":"http://example.com:8080/"}],"query":"👩‍👩‍👧🇩🇰tube"}, "out": null},
+  {"name": "edge 11", "in": {"exclusions":{"sites":["https://github.com/rabrowser/cra/issues/667"]},"pages":[{"typedCount":2,"url":"https://example.org/"},{"typedCount":9,"url":"https://www.example.com/"},{"typedCount":0,"url":"https://github.com/crabrowser/cra/issues/667"},{"typedCount":800,"url":"https://www.example.com/"},{"typedCount":5,"url":"http://example.com:8080/"},{"typedCount":4,"url":"https://www.example.com/"}],"query":"github.com/a/b"}, "out": null},
+  {"name": "edge 12", "in": {"exclusions":{"sites":["://"]},"pages":[{"typedCount":9,"url":"https://www.example.com/"},{"typedCount":2,"url":"https://example.org/"},{"typedCount":2,"url":"https://youtrack.example/  "}],"query":"/"}, "out": null},
+  {"name": "edge 13", "in": {"exclusions":{"sites":["WWW.","www.",""]},"pages":[{"typedCount":9,"url":"https://www.example.com/"},{"typedCount":5,"url":"http://example.com:8080/"},{"typedCount":5,"url":"http://example.com:8080/"}],"query":"a host only completes from its start"}, "out": null},
+  {"name": "edge 14", "in": {"exclusions":{"sites":["https://example.com/","https://example.com/","HTTPS://EXAMPLE.COM/","007"]},"pages":[{"typedCount":5,"url":"http://example.com:8080/"},{"typedCount":9,"url":"https://www.example.com/"},{"typedCount":50,"url":"www.https://youtube.com/"}],"query":"youtube"}, "out": {"completion":"youtube.com","url":"www.https://youtube.com/"}}
+]},
+{"id": "TypedCompletion.returnRunsRow(completion:openTab:rowURL:)", "takes": [["completion", "String"], ["openTab", "Bool"], ["rowURL", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"completion":"localhost:8000","openTab":false,"rowURL":"https://www.router.lan/"}, "out": false},
+  {"name": "edge 2", "in": {"completion":"youtube.com","openTab":false,"rowURL":"[::1]"}, "out": false},
+  {"name": "edge 3", "in": {"completion":"sub.example.co.uk","openTab":false,"rowURL":"https://example.com/"}, "out": false},
+  {"name": "edge 4", "in": {"completion":"www.","openTab":true,"rowURL":null}, "out": true},
+  {"name": "edge 5", "in": {"completion":"/","openTab":false,"rowURL":"http://localhost:8000/"}, "out": false},
+  {"name": "edge 6", "in": {"completion":"Nas.local","openTab":false,"rowURL":"https://nas.local/admin"}, "out": false},
+  {"name": "edge 7", "in": {"completion":"https://nas.local/admin","openTab":false,"rowURL":"https://nas.local/admin"}, "out": false},
+  {"name": "edge 8", "in": {"completion":"a/b/c.txt","openTab":false,"rowURL":"www."}, "out": true},
+  {"name": "edge 9", "in": {"completion":"[::1]:8443/STATUS?ID=Q#TOP","openTab":false,"rowURL":"[::1]:8443/STATUS?ID=Q#TOP"}, "out": false}
+]},
+{"id": "TypedCompletion.savedHTTPSAddress(for:rowURL:)", "takes": [["completion", "String"], ["rowURL", "String?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"completion":"www.router.lan","rowURL":"https://www.router.l"}, "out": null},
+  {"name": "edge 2", "in": {"completion":"[::1]:8443/Status?id=Q#top","rowURL":"Https://www.router.lan/"}, "out": null},
+  {"name": "edge 3", "in": {"completion":"[::1]:8443/Status?id=Q#top","rowURL":"https://www.router.lan/https://router.lan/"}, "out": null},
+  {"name": "edge 4", "in": {"completion":"nas.local","rowURL":"https://nas.local/admin"}, "out": null},
+  {"name": "edge 5", "in": {"completion":"/","rowURL":"https://www.router.lan/"}, "out": null},
+  {"name": "edge 6", "in": {"completion":"CHROME://SETTINGS","rowURL":"https://[::1]:8443/"}, "out": null},
+  {"name": "edge 7", "in": {"completion":"nas.local","rowURL":"https://[::1]:8443/Status/?id=Q#top-https://example.com/"}, "out": null},
+  {"name": "edge 8", "in": {"completion":"nas.local","rowURL":"https://"}, "out": null},
+  {"name": "edge 9", "in": {"completion":"a/b/c.txtrouter.lan","rowURL":"https://www.router.lan/"}, "out": null},
+  {"name": "edge 10", "in": {"completion":" github.com/a/b ","rowURL":null}, "out": null}
+]}
+]}

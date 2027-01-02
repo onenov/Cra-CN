@@ -1,0 +1,74 @@
+{"format": 1, "source": "FolderIconSuggestion.swift", "functions": [
+{"id": "FolderIconSuggestion.gridOpensOn(current:rowShown:)", "takes": [["current", "String?"], ["rowShown", "Bool"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"current":null,"rowShown":false}, "out": null},
+  {"name": "from the tests 2", "in": {"current":"music.note","rowShown":true}, "out": null},
+  {"name": "from the tests 3", "in": {"current":"music.note","rowShown":false}, "out": "music.note"},
+  {"name": "edge 1", "in": {"current":"\n","rowShown":false}, "out": "\n"},
+  {"name": "edge 2", "in": {"current":"","rowShown":false}, "out": ""},
+  {"name": "edge 3", "in": {"current":"music.note.*.example.com","rowShown":false}, "out": "music.note.*.example.com"}
+]},
+{"id": "FolderIconSuggestion.keywordInstructions", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "You help pick an icon for a folder of tabs in a web browser. You get the folder's name and the titles of its tabs. Answer with up to 5 short English words for things an icon could show for this folder, the best first: objects or signs, such as airplane, book, music or cart. One word each, also when the name is in another language."}
+]},
+{"id": "FolderIconSuggestion.keywordPrompt(_:)", "takes": [["input", "FolderIconSuggestion.Input"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"input":{"name":"","titles":["Tram 28"]}}, "out": "Folder name: none\nTab titles:\n- Tram 28"},
+  {"name": "from the tests 2", "in": {"input":{"name":"Travel","titles":["Lisbon - Wikipedia","Tram 28"]}}, "out": "Folder name: Travel\nTab titles:\n- Lisbon - Wikipedia\n- Tram 28"},
+  {"name": "edge 1", "in": {"input":{"name":"Lisbon - Wikipediasuit case","titles":[""," d","FOLDER NAME: NONE\n","Folder name: Travel\nTab titles:\n- Lisbon - Wikipedia\n- Tram 28  d"]}}, "out": "Folder name: Lisbon - Wikipediasuit case\nTab titles:\n- \n-  d\n- FOLDER NAME: NONE\n\n- Folder name: Travel\nTab titles:\n- Lisbon - Wikipedia\n- Tram 28  d"},
+  {"name": "edge 2", "in": {"input":{"name":null,"titles":["Tram 28"]}}, "out": "Folder name: none\nTab titles:\n- Tram 28"},
+  {"name": "edge 3", "in": {"input":{"name":"- ","titles":["Lisbon - Wikipedia","Tram 28"]}}, "out": "Folder name: -\nTab titles:\n- Lisbon - Wikipedia\n- Tram 28"},
+  {"name": "edge 4", "in": {"input":{"name":"?!","titles":["  ","airplane","airplane"," ",", ","Airplane"]}}, "out": "Folder name: ?!\nTab titles:\n-   \n- airplane\n- airplane\n-  \n- , \n- Airplane"},
+  {"name": "edge 5", "in": {"input":{"name":"  ","titles":["  ","airplane","#ff8800","airplane"," ",", ","Airplane"]}}, "out": "Folder name: none\nTab titles:\n-   \n- airplane\n- #ff8800\n- airplane\n-  \n- , \n- Airplane"},
+  {"name": "edge 6", "in": {"input":{"name":" ","titles":["Lisbon - Wikipedia","Tram 28"]}}, "out": "Folder name: none\nTab titles:\n- Lisbon - Wikipedia\n- Tram 28"},
+  {"name": "word none", "in": {"input":{"name":"","titles":["none"]}}, "out": "Folder name: none\nTab titles:\n- none"}
+]},
+{"id": "FolderIconSuggestion.keywords(_:)", "takes": [["answer", "[String]"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"answer":["a","b","c","d","e","f"]}, "out": ["a","b","c","d","e"]},
+  {"name": "from the tests 2", "in": {"answer":["Airplane"," suit-case! ","airplane","","?!","map"]}, "out": ["airplane","suit case","map"]},
+  {"name": "edge 1", "in": {"answer":["Tab titles:","zzqqxx"]}, "out": ["tab titles","zzqqxx"]},
+  {"name": "edge 2", "in": {"answer":["rocketmap"]}, "out": ["rocketmap"]},
+  {"name": "edge 3", "in": {"answer":["a\nb\tc","a\nb\tc"]}, "out": ["a b c"]},
+  {"name": "edge 4", "in": {"answer":[" "]}, "out": []},
+  {"name": "edge 5", "in": {"answer":["  "]}, "out": []},
+  {"name": "edge 6", "in": {"answer":["\n","e","tram","A","A","Folder name: "]}, "out": ["e","tram","a","folder name"]},
+  {"name": "edge 7", "in": {"answer":["%2F%zzmap","https://user:pw@example.com:8443/a%20b","https://user:pw@example.com:8443/a%20b"]}, "out": ["2f zzmap","https user pw example com 8443 a 20b"]}
+]},
+{"id": "FolderIconSuggestion.maximumCandidates", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "FolderIconSuggestion.maximumKeywords", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "FolderIconSuggestion.maximumSuggestions", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "FolderIconSuggestion.offered(enabled:available:)", "takes": [["enabled", "Bool"], ["available", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"available":true,"enabled":true}, "out": true},
+  {"name": "from the tests 2", "in": {"available":false,"enabled":true}, "out": false},
+  {"name": "from the tests 3", "in": {"available":true,"enabled":false}, "out": false},
+  {"name": "edge 1", "in": {"available":false,"enabled":false}, "out": false}
+]},
+{"id": "FolderIconSuggestion.pickInstructions", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "You pick icons for a folder of tabs in a web browser. You get the folder's name, the titles of its tabs and a list of SF Symbols names. Answer with the names that fit the folder, the best first, at most 5, only from the list."}
+]},
+{"id": "FolderIconSuggestion.pickPrompt(_:candidates:)", "takes": [["input", "FolderIconSuggestion.Input"], ["candidates", "[String]"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"candidates":["airplane","tram"],"input":{"name":"Travel","titles":["Lisbon - Wikipedia","Tram 28"]}}, "out": "Folder name: Travel\nTab titles:\n- Lisbon - Wikipedia\n- Tram 28\nSymbols: airplane, tram"},
+  {"name": "edge 1", "in": {"candidates":["htps://example.com/","htps://example.com/"," ",""],"input":{"name":"","titles":["Tram 28"]}}, "out": "Folder name: none\nTab titles:\n- Tram 28\nSymbols: htps://example.com/, htps://example.com/,  , "},
+  {"name": "edge 2", "in": {"candidates":["Airplane"],"input":{"name":null,"titles":["Folder name: Travel\nTab titles:\n- Lisbon - Wikipedia\n- Tram 28\nSymbols: airplane, tramLisbon - Wikipedia",", ","","Airplane"]}}, "out": "Folder name: none\nTab titles:\n- Folder name: Travel\nTab titles:\n- Lisbon - Wikipedia\n- Tram 28\nSymbols: airplane, tramLisbon - Wikipedia\n- , \n- \n- Airplane\nSymbols: Airplane"},
+  {"name": "edge 3", "in": {"candidates":["- ","\nSymols: "],"input":{"name":", ","titles":[" ","Tram 28","\nSymols: ","about:blank"]}}, "out": "Folder name: ,\nTab titles:\n-  \n- Tram 28\n- \nSymols: \n- about:blank\nSymbols: - , \nSymols: "},
+  {"name": "edge 4", "in": {"candidates":["Travel"],"input":{"name":"file:///Users/me/a.pdf","titles":["Lisbon - Wikipedia","Tram 28"]}}, "out": "Folder name: file:///Users/me/a.pdf\nTab titles:\n- Lisbon - Wikipedia\n- Tram 28\nSymbols: Travel"},
+  {"name": "edge 5", "in": {"candidates":[""],"input":{"name":null,"titles":["Tab title"]}}, "out": "Folder name: none\nTab titles:\n- Tab title\nSymbols: "},
+  {"name": "edge 6", "in": {"candidates":["","ke","","Hello World","\nSymbols: "],"input":{"name":"-1","titles":["Tram 28"]}}, "out": "Folder name: -1\nTab titles:\n- Tram 28\nSymbols: , ke, , Hello World, \nSymbols: "},
+  {"name": "edge 7", "in": {"candidates":[],"input":{"name":"Folder name: Travel\nTab titles:\n- Lisbon - Wikipedia\n- Tram 28","titles":[]}}, "out": "Folder name: Folder name: Travel Tab titles: - Lisbon - Wikipedia - Tram 28\nTab titles:\nSymbols: "},
+  {"name": "word none", "in": {"candidates":["none"],"input":{"name":null,"titles":["Tab title"]}}, "out": "Folder name: none\nTab titles:\n- Tab title\nSymbols: none"}
+]},
+{"id": "FolderIconSuggestion.suggestions(_:candidates:)", "takes": [["answer", "[String]"], ["candidates", "[String]"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"answer":[],"candidates":["airplane","suitcase","map","tram","bed.double","globe"]}, "out": []},
+  {"name": "from the tests 2", "in": {"answer":["map","rocket","airplane","map"],"candidates":["airplane","suitcase","map","tram","bed.double","globe"]}, "out": ["map","airplane"]},
+  {"name": "from the tests 3", "in": {"answer":["airplane","suitcase","map","tram","bed.double","globe"],"candidates":["airplane","suitcase","map","tram","bed.double","globe"]}, "out": ["airplane","suitcase","map","tram","bed.double"]},
+  {"name": "edge 1", "in": {"answer":["file:///Users/me/a.pdf","globe","","Tab titles:"," ","map"],"candidates":["","||ads.example.com^"]}, "out": [""]},
+  {"name": "edge 2", "in": {"answer":[""],"candidates":[]}, "out": []},
+  {"name": "edge 3", "in": {"answer":["rockettram"],"candidates":["rocketbed.double"]}, "out": []},
+  {"name": "edge 4", "in": {"answer":["tram","<b class=\"x\">&amp;</b>suitcase"],"candidates":["airplane","airplane-a/b/c.txt","airplanetram","","","tram"]}, "out": ["tram"]},
+  {"name": "edge 5", "in": {"answer":["globe"," Tab titles: ","sub.example.co.uk","0"],"candidates":["Tab titles:","key=valuesuitcase","airplane","sub.example.co.uk","globe","æøå É 日本語"]}, "out": ["globe","sub.example.co.uk"]}
+]}
+]}

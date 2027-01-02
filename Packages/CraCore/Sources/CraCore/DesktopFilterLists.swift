@@ -453,6 +453,7 @@ public struct DesktopHidingRules {
             ?? Array(value.utf8).withUnsafeBufferPointer { supportsBytes($0, scoped: scoped) }
     }
 
+    private static let baitExclusionBytes = Array(":not(.adsbox)".utf8)
     private static let hideSuffixBytes = Array("{display:none!important}".utf8)
     private static let collapsedSlots = [".ad-container", ".dfp-slot", #"[id^="div-gpt-ad"]"#]
     private static let slotCollapseSuffixBytes = Array("{min-block-size:0!important;max-block-size:0!important;overflow:clip!important}".utf8)
@@ -556,6 +557,7 @@ public struct DesktopHidingRules {
             if i > 0 { bytes.append(0x0A) }
             starts.append(bytes.count)
             bytes.append(contentsOf: sel.utf8)
+            if Self.needsBaitExclusion(sel) { bytes.append(contentsOf: Self.baitExclusionBytes) }
             bytes.append(contentsOf: Self.hideSuffixBytes)
             if case .some(let sets)? = globalRaw[sel] {
                 globalExclusions[i] = sets
@@ -586,6 +588,15 @@ public struct DesktopHidingRules {
             bytes.append(contentsOf: Self.slotCollapseSuffixBytes)
         }
         globalBaseCSS = String(decoding: bytes, as: UTF8.self)
+    }
+
+    /// `.adsbox` is the class ad blocker checks give the element they put in to see whether it gets hidden; no real ad has
+    /// it. Lists narrow a site-less rule they had to take back (`#@#.ad-unit`) to `.ad-unit:not(.textads)`, and with several
+    /// lists on, one that forgets `.adsbox` there brings the check's "Ad blocker detected" back (#3115).
+    /// The rule keeps its own text for exceptions; only the stylesheet gets the addition.
+    private static func needsBaitExclusion(_ selector: String) -> Bool {
+        guard selector.utf8.last == 0x29 else { return false } // ')'
+        return selector.contains(":not(.") && !selector.contains(":not(.adsbox)")
     }
 
     private static func lowerBound(_ target: String, in sorted: [String]) -> Int {

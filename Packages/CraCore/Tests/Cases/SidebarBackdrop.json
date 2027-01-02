@@ -1,0 +1,173 @@
+{"format": 1, "source": "SidebarBackdrop.swift", "functions": [
+{"id": "SidebarBackdrop.floatingCover(dark:glass:reduced:lift:)", "takes": [["dark", "Bool"], ["glass", "Bool"], ["reduced", "Bool"], ["lift", "Double"]], "gives": "(white: Double, alpha: Double)", "cases": [
+  {"name": "edge 1", "in": {"dark":false,"glass":true,"lift":0.15,"reduced":false}, "out": {"alpha":0.5579999999999999,"white":0.7952688172043011}},
+  {"name": "edge 2", "in": {"dark":true,"glass":false,"lift":-1,"reduced":true}, "out": {"alpha":1,"white":-0.6}},
+  {"name": "edge 3", "in": {"dark":false,"glass":false,"lift":0.3,"reduced":true}, "out": {"alpha":1,"white":0.804}},
+  {"name": "edge 4", "in": {"dark":false,"glass":true,"lift":255,"reduced":false}, "out": {"alpha":133.07999999999998,"white":1.2565193868349867}},
+  {"name": "edge 5", "in": {"dark":true,"glass":true,"lift":-0.85,"reduced":false}, "out": {"alpha":0.038000000000000034,"white":-17.694736842105247}},
+  {"name": "edge 6", "in": {"dark":false,"glass":true,"lift":11.474,"reduced":false}, "out": {"alpha":6.44648,"white":1.218368101661682}},
+  {"name": "from the tests 1", "in": {"dark":true,"glass":true,"lift":0,"reduced":true}, "out": {"alpha":1,"white":0.2}},
+  {"name": "from the tests 2", "in": {"dark":true,"glass":true,"lift":0,"reduced":false}, "out": {"alpha":0.48,"white":0.2}},
+  {"name": "from the tests 3", "in": {"dark":false,"glass":false,"lift":0,"reduced":false}, "out": {"alpha":1,"white":0.72}},
+  {"name": "from the tests 4", "in": {"dark":true,"glass":false,"lift":0.15,"reduced":false}, "out": {"alpha":1,"white":0.32}}
+]},
+{"id": "SidebarBackdrop.floatingEdgeAlpha(dark:enabled:)", "takes": [["dark", "Bool"], ["enabled", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"dark":false,"enabled":false}, "out": 0},
+  {"name": "edge 2", "in": {"dark":true,"enabled":true}, "out": 0.3},
+  {"name": "edge 3", "in": {"dark":false,"enabled":true}, "out": 0},
+  {"name": "edge 4", "in": {"dark":true,"enabled":false}, "out": 0}
+]},
+{"id": "SidebarBackdrop.floatingEdgeWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "SidebarBackdrop.floatingGround(solid:glass:active:reduceTransparency:lightMaterial:darkGradient:oneColour:macOSDark:)", "takes": [["solid", "Bool"], ["glass", "Bool"], ["active", "Bool"], ["reduceTransparency", "Bool"], ["lightMaterial", "Bool"], ["darkGradient", "Bool"], ["oneColour", "Bool"], ["macOSDark", "Bool"]], "gives": "SidebarBackdrop?", "cases": [
+  {"name": "edge 1", "in": {"active":true,"darkGradient":true,"glass":false,"lightMaterial":false,"macOSDark":true,"oneColour":true,"reduceTransparency":true,"solid":true}, "out": null},
+  {"name": "edge 2", "in": {"active":true,"darkGradient":true,"glass":false,"lightMaterial":false,"macOSDark":true,"oneColour":true,"reduceTransparency":false,"solid":true}, "out": {"dim":0.585,"liftBottom":0.157,"liftTop":0.157,"source":"blur"}},
+  {"name": "edge 3", "in": {"active":false,"darkGradient":false,"glass":false,"lightMaterial":false,"macOSDark":true,"oneColour":true,"reduceTransparency":false,"solid":true}, "out": {"dim":1,"liftBottom":0.1,"liftTop":0.1,"source":"none"}},
+  {"name": "edge 4", "in": {"active":true,"darkGradient":false,"glass":false,"lightMaterial":false,"macOSDark":true,"oneColour":true,"reduceTransparency":false,"solid":true}, "out": {"dim":0.5955,"liftBottom":0.137,"liftTop":0.137,"source":"blur"}},
+  {"name": "edge 5", "in": {"active":true,"darkGradient":true,"glass":false,"lightMaterial":false,"macOSDark":true,"oneColour":false,"reduceTransparency":false,"solid":true}, "out": {"dim":0.585,"liftBottom":0.157,"liftTop":0.157,"source":"blur"}},
+  {"name": "edge 6", "in": {"active":false,"darkGradient":true,"glass":false,"lightMaterial":false,"macOSDark":true,"oneColour":false,"reduceTransparency":false,"solid":true}, "out": {"dim":1,"liftBottom":0.108,"liftTop":0.108,"source":"none"}},
+  {"name": "from the tests 1", "in": {"active":false,"darkGradient":false,"glass":false,"lightMaterial":false,"macOSDark":true,"oneColour":false,"reduceTransparency":false,"solid":true}, "out": null}
+]},
+{"id": "SidebarBackdrop.floatingGroundBase(live:settled:)", "takes": [["live", "Bool"], ["settled", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"live":false,"settled":false}, "out": 0},
+  {"name": "edge 2", "in": {"live":true,"settled":false}, "out": 1},
+  {"name": "edge 3", "in": {"live":false,"settled":true}, "out": 0},
+  {"name": "edge 4", "in": {"live":true,"settled":true}, "out": 0}
+]},
+{"id": "SidebarBackdrop.floatingGroundBaseFade", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.08}
+]},
+{"id": "SidebarBackdrop.floatingGroundBaseHold", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.04}
+]},
+{"id": "SidebarBackdrop.floatingLift(dark:reduceTransparency:lift:)", "takes": [["dark", "Bool"], ["reduceTransparency", "Bool"], ["lift", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"dark":true,"lift":1,"reduceTransparency":false}, "out": 0.15},
+  {"name": "edge 2", "in": {"dark":false,"lift":17,"reduceTransparency":true}, "out": 0},
+  {"name": "edge 3", "in": {"dark":true,"lift":0.2,"reduceTransparency":false}, "out": 0.15},
+  {"name": "edge 4", "in": {"dark":false,"lift":400,"reduceTransparency":false}, "out": 400},
+  {"name": "edge 5", "in": {"dark":false,"lift":801,"reduceTransparency":false}, "out": 801},
+  {"name": "edge 6", "in": {"dark":false,"lift":8,"reduceTransparency":false}, "out": 8},
+  {"name": "from the tests 1", "in": {"dark":false,"lift":0.35,"reduceTransparency":true}, "out": 0},
+  {"name": "from the tests 2", "in": {"dark":false,"lift":0.35,"reduceTransparency":false}, "out": 0.35}
+]},
+{"id": "SidebarBackdrop.floatingMaterialDark(paletteDark:overMaterial:lightMaterial:)", "takes": [["paletteDark", "Bool"], ["overMaterial", "Bool"], ["lightMaterial", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"lightMaterial":false,"overMaterial":false,"paletteDark":false}, "out": false},
+  {"name": "edge 2", "in": {"lightMaterial":false,"overMaterial":true,"paletteDark":false}, "out": true},
+  {"name": "edge 3", "in": {"lightMaterial":true,"overMaterial":false,"paletteDark":false}, "out": false},
+  {"name": "edge 4", "in": {"lightMaterial":true,"overMaterial":true,"paletteDark":false}, "out": false},
+  {"name": "edge 5", "in": {"lightMaterial":false,"overMaterial":false,"paletteDark":true}, "out": true},
+  {"name": "edge 6", "in": {"lightMaterial":true,"overMaterial":false,"paletteDark":true}, "out": true},
+  {"name": "edge 7", "in": {"lightMaterial":false,"overMaterial":true,"paletteDark":true}, "out": true},
+  {"name": "edge 8", "in": {"lightMaterial":true,"overMaterial":true,"paletteDark":true}, "out": false}
+]},
+{"id": "SidebarBackdrop.grey(over:)", "takes": [["self", "SidebarBackdrop"], ["desktop", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"desktop":3,"self":{"dim":1,"liftBottom":0.63,"liftTop":0.63,"source":"none"}}, "out": 0.63},
+  {"name": "edge 2", "in": {"desktop":-0.843,"self":{"dim":1,"liftBottom":0.9,"liftTop":0.9,"source":"none"}}, "out": 0.9},
+  {"name": "edge 3", "in": {"desktop":6824262,"self":{"dim":10109726,"liftBottom":6824263,"liftTop":10109726,"source":"blur"}}, "out": 5.841498382125221e+20},
+  {"name": "edge 4", "in": {"desktop":11842739,"self":{"dim":1,"liftBottom":0.9,"liftTop":12,"source":"none"}}, "out": 6.45},
+  {"name": "edge 5", "in": {"desktop":11842739,"self":{"dim":1,"liftBottom":11842740,"liftTop":8,"source":"desktopTint"}}, "out": 5921374},
+  {"name": "edge 6", "in": {"desktop":101,"self":{"dim":38.084,"liftBottom":0.3,"liftTop":40,"source":"desktopTint"}}, "out": 71746.16859999999},
+  {"name": "from the tests 1", "in": {"desktop":0.5,"self":{"dim":0.36,"liftBottom":0.37,"liftTop":0.35,"source":"blur"}}, "out": 0.5648}
+]},
+{"id": "SidebarBackdrop.lightImportActive", "takes": [], "gives": "SidebarBackdrop", "cases": [
+  {"name": "value", "out": {"dim":0.36,"liftBottom":0.37,"liftTop":0.35,"source":"blur"}}
+]},
+{"id": "SidebarBackdrop.logLine(active:reduceTransparency:)", "takes": [["self", "SidebarBackdrop"], ["active", "Bool"], ["reduceTransparency", "Bool"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"active":true,"reduceTransparency":false,"self":{"dim":1,"liftBottom":0.63,"liftTop":0.63,"source":"blur"}}, "out": "blur, active, dim 1.00"},
+  {"name": "edge 2", "in": {"active":false,"reduceTransparency":false,"self":{"dim":0.01,"liftBottom":12,"liftTop":0,"source":"desktopTint"}}, "out": "desktop tint, inactive, dim 0.01"},
+  {"name": "edge 3", "in": {"active":false,"reduceTransparency":true,"self":{"dim":0.64,"liftBottom":2.5,"liftTop":24,"source":"desktopTint"}}, "out": "desktop tint, inactive, dim 0.64, reduce transparency"},
+  {"name": "edge 4", "in": {"active":false,"reduceTransparency":true,"self":{"dim":64,"liftBottom":2,"liftTop":2,"source":"blur"}}, "out": "blur, inactive, dim 64.00, reduce transparency"},
+  {"name": "edge 5", "in": {"active":true,"reduceTransparency":false,"self":{"dim":1,"liftBottom":0.63,"liftTop":0.63,"source":"none"}}, "out": "flat, active, dim 1.00"},
+  {"name": "edge 6", "in": {"active":true,"reduceTransparency":false,"self":{"dim":0.63,"liftBottom":0.9,"liftTop":0.9,"source":"none"}}, "out": "flat, active, dim 0.63"},
+  {"name": "from the tests 1", "in": {"active":true,"reduceTransparency":true,"self":{"dim":1,"liftBottom":0.63,"liftTop":0.63,"source":"none"}}, "out": "flat, active, dim 1.00, reduce transparency"},
+  {"name": "from the tests 2", "in": {"active":false,"reduceTransparency":false,"self":{"dim":1,"liftBottom":0.83,"liftTop":0.83,"source":"none"}}, "out": "flat, inactive, dim 1.00"},
+  {"name": "from the tests 3", "in": {"active":true,"reduceTransparency":false,"self":{"dim":0.3,"liftBottom":0.26,"liftTop":0.26,"source":"blur"}}, "out": "blur, active, dim 0.30"},
+  {"name": "from the tests 4", "in": {"active":true,"reduceTransparency":false,"self":{"dim":0.3,"liftBottom":0.26,"liftTop":0.26,"source":"desktopTint"}}, "out": "desktop tint, active, dim 0.30"}
+]},
+{"id": "SidebarBackdrop.resolve(solid:active:fullscreen:reduceTransparency:tintAvailable:vibrant:lightMaterial:darkGradient:oneColour:macOSDark:)", "takes": [["solid", "Bool"], ["active", "Bool"], ["fullscreen", "Bool"], ["reduceTransparency", "Bool"], ["tintAvailable", "Bool"], ["vibrant", "SidebarBackdrop.Vibrant"], ["lightMaterial", "Bool"], ["darkGradient", "Bool"], ["oneColour", "Bool"], ["macOSDark", "Bool"]], "gives": "SidebarBackdrop", "cases": [
+  {"name": "from the tests 1", "in": {"active":true,"darkGradient":false,"fullscreen":false,"lightMaterial":false,"macOSDark":false,"oneColour":false,"reduceTransparency":true,"solid":true,"tintAvailable":true,"vibrant":{"dim":0.5,"dimInactive":1,"liftBottom":0.2,"liftInactive":0.9,"liftTop":0.2}}, "out": {"dim":1,"liftBottom":0.63,"liftTop":0.63,"source":"none"}},
+  {"name": "from the tests 2", "in": {"active":true,"darkGradient":false,"fullscreen":false,"lightMaterial":false,"macOSDark":false,"oneColour":false,"reduceTransparency":true,"solid":false,"tintAvailable":true,"vibrant":{"dim":0.5,"dimInactive":1,"liftBottom":0.2,"liftInactive":0.9,"liftTop":0.2}}, "out": {"dim":1,"liftBottom":0.9,"liftTop":0.9,"source":"none"}},
+  {"name": "edge 1", "in": {"active":true,"darkGradient":false,"fullscreen":true,"lightMaterial":true,"macOSDark":false,"oneColour":true,"reduceTransparency":false,"solid":false,"tintAvailable":true,"vibrant":{"dim":0.5,"dimInactive":2.49,"liftBottom":0.2,"liftInactive":0.9,"liftTop":0.2}}, "out": {"dim":0.5,"liftBottom":0.2,"liftTop":0.2,"source":"desktopTint"}},
+  {"name": "edge 2", "in": {"active":false,"darkGradient":true,"fullscreen":true,"lightMaterial":false,"macOSDark":true,"oneColour":false,"reduceTransparency":false,"solid":true,"tintAvailable":true,"vibrant":{"dim":0.5,"dimInactive":1,"liftBottom":0.2,"liftInactive":0.9,"liftTop":62.99}}, "out": {"dim":1,"liftBottom":0.108,"liftTop":0.108,"source":"none"}},
+  {"name": "edge 3", "in": {"active":true,"darkGradient":false,"fullscreen":true,"lightMaterial":false,"macOSDark":false,"oneColour":false,"reduceTransparency":false,"solid":true,"tintAvailable":false,"vibrant":{"dim":166,"dimInactive":98.808,"liftBottom":99.808,"liftInactive":99.808,"liftTop":165}}, "out": {"dim":0.3,"liftBottom":0.26,"liftTop":0.26,"source":"blur"}},
+  {"name": "edge 4", "in": {"active":true,"darkGradient":false,"fullscreen":true,"lightMaterial":true,"macOSDark":false,"oneColour":false,"reduceTransparency":false,"solid":false,"tintAvailable":true,"vibrant":{"dim":2,"dimInactive":0.1,"liftBottom":1,"liftInactive":25,"liftTop":1}}, "out": {"dim":2,"liftBottom":1,"liftTop":1,"source":"none"}},
+  {"name": "edge 5", "in": {"active":true,"darkGradient":false,"fullscreen":true,"lightMaterial":false,"macOSDark":true,"oneColour":true,"reduceTransparency":false,"solid":true,"tintAvailable":false,"vibrant":{"dim":29,"dimInactive":1.36,"liftBottom":200,"liftInactive":29,"liftTop":29}}, "out": {"dim":0.5955,"liftBottom":0.137,"liftTop":0.137,"source":"blur"}},
+  {"name": "edge 6", "in": {"active":true,"darkGradient":true,"fullscreen":true,"lightMaterial":false,"macOSDark":true,"oneColour":true,"reduceTransparency":false,"solid":false,"tintAvailable":true,"vibrant":{"dim":0.5,"dimInactive":1,"liftBottom":0.2,"liftInactive":0.9,"liftTop":0}}, "out": {"dim":0.5,"liftBottom":0.2,"liftTop":0,"source":"desktopTint"}},
+  {"name": "edge 7", "in": {"active":true,"darkGradient":true,"fullscreen":true,"lightMaterial":false,"macOSDark":true,"oneColour":true,"reduceTransparency":false,"solid":true,"tintAvailable":true,"vibrant":{"dim":0.5,"dimInactive":1,"liftBottom":0.2,"liftInactive":0.9,"liftTop":0.2}}, "out": {"dim":0.585,"liftBottom":0.157,"liftTop":0.157,"source":"desktopTint"}},
+  {"name": "edge 8", "in": {"active":true,"darkGradient":false,"fullscreen":true,"lightMaterial":true,"macOSDark":true,"oneColour":true,"reduceTransparency":false,"solid":true,"tintAvailable":false,"vibrant":{"dim":0.5,"dimInactive":0.9,"liftBottom":0.2,"liftInactive":0.9,"liftTop":0.2}}, "out": {"dim":0.1,"liftBottom":0.65,"liftTop":0.65,"source":"blur"}},
+  {"name": "edge 9", "in": {"active":false,"darkGradient":true,"fullscreen":true,"lightMaterial":false,"macOSDark":false,"oneColour":true,"reduceTransparency":false,"solid":true,"tintAvailable":false,"vibrant":{"dim":1,"dimInactive":4,"liftBottom":0.01,"liftInactive":66,"liftTop":0.742}}, "out": {"dim":1,"liftBottom":0.83,"liftTop":0.83,"source":"none"}},
+  {"name": "edge 10", "in": {"active":false,"darkGradient":false,"fullscreen":true,"lightMaterial":false,"macOSDark":true,"oneColour":false,"reduceTransparency":false,"solid":true,"tintAvailable":true,"vibrant":{"dim":0.5,"dimInactive":1,"liftBottom":0.2,"liftInactive":0.9,"liftTop":0.2}}, "out": {"dim":1,"liftBottom":0.83,"liftTop":0.83,"source":"none"}},
+  {"name": "edge 11", "in": {"active":false,"darkGradient":false,"fullscreen":true,"lightMaterial":false,"macOSDark":true,"oneColour":true,"reduceTransparency":false,"solid":true,"tintAvailable":false,"vibrant":{"dim":1,"dimInactive":4,"liftBottom":0.01,"liftInactive":66,"liftTop":1.529}}, "out": {"dim":1,"liftBottom":0.1,"liftTop":0.1,"source":"none"}},
+  {"name": "edge 12", "in": {"active":false,"darkGradient":true,"fullscreen":true,"lightMaterial":true,"macOSDark":false,"oneColour":true,"reduceTransparency":false,"solid":true,"tintAvailable":false,"vibrant":{"dim":0.5,"dimInactive":1,"liftBottom":0.2,"liftInactive":-0.711,"liftTop":0.2}}, "out": {"dim":1,"liftBottom":0.99,"liftTop":0.99,"source":"none"}},
+  {"name": "from the tests 3", "in": {"active":true,"darkGradient":false,"fullscreen":false,"lightMaterial":false,"macOSDark":true,"oneColour":true,"reduceTransparency":false,"solid":true,"tintAvailable":false,"vibrant":{"dim":1,"dimInactive":1,"liftBottom":0,"liftInactive":0,"liftTop":0}}, "out": {"dim":0.5955,"liftBottom":0.137,"liftTop":0.137,"source":"blur"}},
+  {"name": "from the tests 4", "in": {"active":true,"darkGradient":true,"fullscreen":false,"lightMaterial":false,"macOSDark":true,"oneColour":false,"reduceTransparency":false,"solid":true,"tintAvailable":false,"vibrant":{"dim":1,"dimInactive":1,"liftBottom":0,"liftInactive":0,"liftTop":0}}, "out": {"dim":0.585,"liftBottom":0.157,"liftTop":0.157,"source":"blur"}},
+  {"name": "from the tests 5", "in": {"active":false,"darkGradient":false,"fullscreen":false,"lightMaterial":false,"macOSDark":true,"oneColour":true,"reduceTransparency":false,"solid":true,"tintAvailable":false,"vibrant":{"dim":1,"dimInactive":1,"liftBottom":0,"liftInactive":0,"liftTop":0}}, "out": {"dim":1,"liftBottom":0.1,"liftTop":0.1,"source":"none"}},
+  {"name": "from the tests 6", "in": {"active":false,"darkGradient":true,"fullscreen":false,"lightMaterial":false,"macOSDark":true,"oneColour":false,"reduceTransparency":false,"solid":true,"tintAvailable":false,"vibrant":{"dim":1,"dimInactive":1,"liftBottom":0,"liftInactive":0,"liftTop":0}}, "out": {"dim":1,"liftBottom":0.108,"liftTop":0.108,"source":"none"}},
+  {"name": "from the tests 7", "in": {"active":true,"darkGradient":false,"fullscreen":false,"lightMaterial":false,"macOSDark":false,"oneColour":false,"reduceTransparency":false,"solid":true,"tintAvailable":false,"vibrant":{"dim":0,"dimInactive":1,"liftBottom":0,"liftInactive":0,"liftTop":0}}, "out": {"dim":0.3,"liftBottom":0.26,"liftTop":0.26,"source":"blur"}},
+  {"name": "from the tests 8", "in": {"active":true,"darkGradient":false,"fullscreen":true,"lightMaterial":false,"macOSDark":false,"oneColour":false,"reduceTransparency":false,"solid":true,"tintAvailable":true,"vibrant":{"dim":0.5,"dimInactive":1,"liftBottom":0.2,"liftInactive":0.8,"liftTop":0.2}}, "out": {"dim":0.3,"liftBottom":0.26,"liftTop":0.26,"source":"desktopTint"}},
+  {"name": "from the tests 9", "in": {"active":true,"darkGradient":false,"fullscreen":true,"lightMaterial":false,"macOSDark":true,"oneColour":true,"reduceTransparency":true,"solid":true,"tintAvailable":true,"vibrant":{"dim":0.36,"dimInactive":1,"liftBottom":0.37,"liftInactive":0.28,"liftTop":0.35}}, "out": {"dim":1,"liftBottom":0.63,"liftTop":0.63,"source":"none"}},
+  {"name": "from the tests 10", "in": {"active":true,"darkGradient":false,"fullscreen":false,"lightMaterial":true,"macOSDark":true,"oneColour":true,"reduceTransparency":false,"solid":true,"tintAvailable":true,"vibrant":{"dim":0.36,"dimInactive":1,"liftBottom":0.37,"liftInactive":0.28,"liftTop":0.35}}, "out": {"dim":0.1,"liftBottom":0.65,"liftTop":0.65,"source":"blur"}}
+]},
+{"id": "SidebarBackdrop.solidActive", "takes": [], "gives": "SidebarBackdrop", "cases": [
+  {"name": "value", "out": {"dim":0.3,"liftBottom":0.26,"liftTop":0.26,"source":"blur"}}
+]},
+{"id": "SidebarBackdrop.solidActiveDarkGradient", "takes": [], "gives": "SidebarBackdrop", "cases": [
+  {"name": "value", "out": {"dim":0.585,"liftBottom":0.157,"liftTop":0.157,"source":"blur"}}
+]},
+{"id": "SidebarBackdrop.solidActiveDarkOneColour", "takes": [], "gives": "SidebarBackdrop", "cases": [
+  {"name": "value", "out": {"dim":0.5955,"liftBottom":0.137,"liftTop":0.137,"source":"blur"}}
+]},
+{"id": "SidebarBackdrop.solidActiveLight", "takes": [], "gives": "SidebarBackdrop", "cases": [
+  {"name": "value", "out": {"dim":0.1,"liftBottom":0.65,"liftTop":0.65,"source":"blur"}}
+]},
+{"id": "SidebarBackdrop.solidInactive", "takes": [], "gives": "SidebarBackdrop", "cases": [
+  {"name": "value", "out": {"dim":1,"liftBottom":0.83,"liftTop":0.83,"source":"none"}}
+]},
+{"id": "SidebarBackdrop.solidInactiveDark", "takes": [], "gives": "SidebarBackdrop", "cases": [
+  {"name": "value", "out": {"dim":1,"liftBottom":0.1,"liftTop":0.1,"source":"none"}}
+]},
+{"id": "SidebarBackdrop.solidInactiveDarkGradient", "takes": [], "gives": "SidebarBackdrop", "cases": [
+  {"name": "value", "out": {"dim":1,"liftBottom":0.108,"liftTop":0.108,"source":"none"}}
+]},
+{"id": "SidebarBackdrop.solidInactiveLight", "takes": [], "gives": "SidebarBackdrop", "cases": [
+  {"name": "value", "out": {"dim":1,"liftBottom":0.99,"liftTop":0.99,"source":"none"}}
+]},
+{"id": "SidebarBackdrop.solidReduced", "takes": [], "gives": "SidebarBackdrop", "cases": [
+  {"name": "value", "out": {"dim":1,"liftBottom":0.63,"liftTop":0.63,"source":"none"}}
+]},
+{"id": "SidebarBackdrop.windowActive(appActive:miniaturized:holdsKeyOrMain:activeAppearance:extensionPopupHoldsKeys:)", "takes": [["appActive", "Bool"], ["miniaturized", "Bool"], ["holdsKeyOrMain", "Bool"], ["activeAppearance", "Bool"], ["extensionPopupHoldsKeys", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"activeAppearance":false,"appActive":false,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":false,"miniaturized":false}, "out": false},
+  {"name": "edge 2", "in": {"activeAppearance":false,"appActive":true,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":false,"miniaturized":false}, "out": false},
+  {"name": "edge 3", "in": {"activeAppearance":false,"appActive":false,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":false,"miniaturized":false}, "out": false},
+  {"name": "edge 4", "in": {"activeAppearance":true,"appActive":false,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":false,"miniaturized":false}, "out": true},
+  {"name": "edge 5", "in": {"activeAppearance":true,"appActive":false,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":false,"miniaturized":false}, "out": false},
+  {"name": "edge 6", "in": {"activeAppearance":false,"appActive":false,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":true,"miniaturized":false}, "out": false},
+  {"name": "edge 7", "in": {"activeAppearance":false,"appActive":false,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":true,"miniaturized":false}, "out": false},
+  {"name": "edge 8", "in": {"activeAppearance":true,"appActive":false,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":true,"miniaturized":false}, "out": true},
+  {"name": "edge 9", "in": {"activeAppearance":true,"appActive":false,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":true,"miniaturized":false}, "out": false},
+  {"name": "edge 10", "in": {"activeAppearance":false,"appActive":false,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":false,"miniaturized":true}, "out": false},
+  {"name": "edge 11", "in": {"activeAppearance":false,"appActive":false,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":false,"miniaturized":true}, "out": false},
+  {"name": "edge 12", "in": {"activeAppearance":true,"appActive":false,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":false,"miniaturized":true}, "out": false},
+  {"name": "edge 13", "in": {"activeAppearance":true,"appActive":false,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":false,"miniaturized":true}, "out": false},
+  {"name": "edge 14", "in": {"activeAppearance":false,"appActive":false,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":true,"miniaturized":true}, "out": false},
+  {"name": "edge 15", "in": {"activeAppearance":false,"appActive":false,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":true,"miniaturized":true}, "out": false},
+  {"name": "edge 16", "in": {"activeAppearance":true,"appActive":false,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":true,"miniaturized":true}, "out": false},
+  {"name": "edge 17", "in": {"activeAppearance":true,"appActive":false,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":true,"miniaturized":true}, "out": false},
+  {"name": "edge 18", "in": {"activeAppearance":false,"appActive":true,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":false,"miniaturized":false}, "out": false},
+  {"name": "edge 19", "in": {"activeAppearance":true,"appActive":true,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":false,"miniaturized":false}, "out": true},
+  {"name": "edge 20", "in": {"activeAppearance":true,"appActive":true,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":false,"miniaturized":false}, "out": false},
+  {"name": "edge 21", "in": {"activeAppearance":false,"appActive":true,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":true,"miniaturized":false}, "out": true},
+  {"name": "edge 22", "in": {"activeAppearance":false,"appActive":true,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":true,"miniaturized":false}, "out": false},
+  {"name": "edge 23", "in": {"activeAppearance":true,"appActive":true,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":true,"miniaturized":false}, "out": true},
+  {"name": "edge 24", "in": {"activeAppearance":true,"appActive":true,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":true,"miniaturized":false}, "out": false},
+  {"name": "edge 25", "in": {"activeAppearance":false,"appActive":true,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":false,"miniaturized":true}, "out": false},
+  {"name": "edge 26", "in": {"activeAppearance":false,"appActive":true,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":false,"miniaturized":true}, "out": false},
+  {"name": "edge 27", "in": {"activeAppearance":true,"appActive":true,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":false,"miniaturized":true}, "out": false},
+  {"name": "edge 28", "in": {"activeAppearance":true,"appActive":true,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":false,"miniaturized":true}, "out": false},
+  {"name": "edge 29", "in": {"activeAppearance":false,"appActive":true,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":true,"miniaturized":true}, "out": false},
+  {"name": "edge 30", "in": {"activeAppearance":false,"appActive":true,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":true,"miniaturized":true}, "out": false},
+  {"name": "edge 31", "in": {"activeAppearance":true,"appActive":true,"extensionPopupHoldsKeys":false,"holdsKeyOrMain":true,"miniaturized":true}, "out": false},
+  {"name": "edge 32", "in": {"activeAppearance":true,"appActive":true,"extensionPopupHoldsKeys":true,"holdsKeyOrMain":true,"miniaturized":true}, "out": false}
+]}
+]}

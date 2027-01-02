@@ -1,0 +1,16 @@
+{"format": 1, "source": "UpdateChangelog.swift", "functions": [
+{"id": "UpdateChangelog.changes(in:)", "takes": [["body", "String"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"body":"**Highlights**\n- **Spaces** now sync"}, "out": ["**Spaces** now sync"]},
+  {"name": "edge 2", "in": {"body":"**Sync** — Details## Cra 1.0.1\r\nDownloads: Cra.zip\r\n**Sync** (#12)\r\nDetails\r\n**Tabs**\r\n- Fixed dragging"}, "out": ["**Sync** — Downloads: Cra.zip","**Sync** — Details","Fixed dragging"]},
+  {"name": "edge 3", "in": {"body":"a,b;c"}, "out": []},
+  {"name": "edge 4", "in": {"body":"## Cra 1.0.1\r\nDownloads: Cra.zip\r\n**Sync** (#12)\r\nDetails\r\n**Tabs**\r\n- Fixed dragging"}, "out": ["**Sync** — Details","Fixed dragging"]},
+  {"name": "edge 5", "in": {"body":"## Cra 1.0.1\r\nDownloads: Cra.zip\r\n**Sync** (#12)\r\nDetails\r\n**Tabs**\r\n- Fixed dragging## Cra 1.0.1\r\nDownloads: Cra.zip\r\n**Sync** (#12)\r\nDetails\r\n**Tabs**\r\n- Fixed dragging"}, "out": ["**Sync** — Details","Fixed dragging## Cra 1.0.1","**Sync** — Details","Fixed dragging"]},
+  {"name": "edge 6", "in": {"body":"*"}, "out": []},
+  {"name": "edge 7", "in": {"body":"**"}, "out": []}
+]},
+{"id": "UpdateChangelog.url(version:)", "takes": [["version", "String"]], "gives": "URL?", "cases": [
+  {"name": "edge 1", "in": {"version":"## Cra 1.0.1\r\nDownloads: Cra.zip\r\n**Sync** (#12)\r\nDetails\r\n**Tabs**\r\n- Fixed dragging"}, "out": null},
+  {"name": "edge 2", "in": {"version":"11.0.1"}, "out": "https://api.github.com/repos/crabrowser/cra/releases/tags/v11.0.1"},
+  {"name": "edge 3", "in": {"version":"1.0.1"}, "out": "https://api.github.com/repos/crabrowser/cra/releases/tags/v1.0.1"}
+]}
+]}

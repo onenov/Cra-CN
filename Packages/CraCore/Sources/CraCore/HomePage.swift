@@ -22,7 +22,12 @@ public enum NewTabPage {
     public static func address(typed: String) -> String {
         let text = typed.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !text.contains(" ") else { return chromeNewTab }
-        let withScheme = text.contains("://") || text.hasPrefix("about:") ? text : "https://" + text
+        let withScheme: String
+        if text.range(of: "about:", options: [.anchored, .caseInsensitive]) != nil {
+            withScheme = TypedURL.fromInput(text)
+        } else {
+            withScheme = text.contains("://") ? text : "https://" + text
+        }
         guard let url = URL(string: withScheme), url.scheme != nil else { return chromeNewTab }
         return url.absoluteString
     }
@@ -118,7 +123,10 @@ public struct HomePageChoices: Codable, Equatable, Sendable {
     /// the row is full (`canAdd`): a ninth would be saved and never shown.
     public mutating func add(_ site: FrequentSites.Site) {
         guard canAdd(site) else { return }
-        pinnedSites = pinnedSites.filter { $0.host != site.host } + [site]
+        var row = HomeSpaceSites(pinned: pinnedSites, order: siteOrder)
+        row.add(site)
+        pinnedSites = row.pinned
+        siteOrder = row.order
         sites = true
     }
 

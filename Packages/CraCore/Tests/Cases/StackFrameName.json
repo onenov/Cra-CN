@@ -1,0 +1,11 @@
+{"format": 1, "source": "StackFrameName.swift", "functions": [
+{"id": "StackFrameName.short(_:)", "takes": [["line", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"line":" "}, "out": "?"},
+  {"name": "edge 2", "in": {"line":"?"}, "out": "?"},
+  {"name": "edge 3", "in": {"line":"  spaced  out "}, "out": "?"},
+  {"name": "edge 4", "in": {"line":"Cra+0x19c1f4/12  Cra                                 0x0000000104a3c1f4 Cra + 16"}, "out": "Cra+0x10"},
+  {"name": "edge 5", "in": {"line":"3   Cra                                 0x0000000104a3c1f4 $s3Cra11AppDelegateC4testyyF + 124"}, "out": "$s3Cra11AppDelegateC4testyyF"},
+  {"name": "edge 6", "in": {"line":"3   Cra                                 0x0000000104a3c1f4 $s3Cra11AppDelegateC4testyyF + 1243   Cra                                 0x0000000104a3c1f4 Cra + 1688052"}, "out": "$s3Cra11AppDelegateC4testyyF"},
+  {"name": "from the tests 1", "in": {"line":"3   Cra                                 0x0000000104a3c1f4 Cra + 1688052"}, "out": "Cra+0x19c1f4"}
+]}
+]}

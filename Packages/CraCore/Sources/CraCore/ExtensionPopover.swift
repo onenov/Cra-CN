@@ -14,8 +14,10 @@ public enum ExtensionPopupStyle: String, Equatable, Sendable {
 
     /// How one popup shows with this setting. Run without a button (its shortcut, the command bar, the menu bar's Extensions
     /// menu) while no toolbar shows, a popover has no icon to point at: the popup opens as with the setting off (#2434).
-    public func shown(pressedButton: Bool, toolbarShown: Bool) -> ExtensionPopupStyle {
-        pressedButton || toolbarShown ? self : .window
+    /// Picked in the Extensions menu it points at that menu's title instead, when the title is on screen
+    /// (`underMenuTitle`, ExtensionPopover.anchor(underMenuTitle:screen:visible:barHides:)). Not in Arc; Victor's yes, 30 Dec 2026.
+    public func shown(pressedButton: Bool, toolbarShown: Bool, underMenuTitle: Bool = false) -> ExtensionPopupStyle {
+        pressedButton || toolbarShown || underMenuTitle ? self : .window
     }
 }
 
@@ -60,6 +62,15 @@ public enum ExtensionPopover {
         let low = cornerRadius + arrowWidth / 2, high = size.width - cornerRadius - arrowWidth / 2
         let arrowX = low <= high ? min(max(tip.x - frame.minX, low), high) : size.width / 2
         return Layout(frame: frame, tip: tip, arrowX: arrowX, body: CGRect(x: 0, y: 0, width: page.width, height: page.height))
+    }
+
+    /// Where a popover hangs from for an extension picked in the menu bar's Extensions menu (#2434): its tip goes under the
+    /// middle of the menu's `title`, at the bottom of the menu bar. `screen` and `visible` are the frame and visible frame
+    /// of the screen the title is on. Nil when there is no title to point at: macOS gives no size for it, or the menu bar
+    /// doesn't stay (`barHides`: full screen, or hidden until the pointer is there), so it is gone once the pick is made.
+    public static func anchor(underMenuTitle title: CGRect, screen: CGRect, visible: CGRect, barHides: Bool) -> CGPoint? {
+        guard !barHides, title.width > 0, title.height > 0, visible.maxY < screen.maxY, title.midY > visible.maxY else { return nil }
+        return CGPoint(x: title.midX + buttonHalfWidth, y: visible.maxY)
     }
 
     /// The popover's outline in a window of `size`: the body's rounded rect and, on its top edge at `arrowX`, the

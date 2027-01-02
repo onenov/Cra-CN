@@ -1,0 +1,11 @@
+{"format": 1, "source": "EmptyPaneBar.swift", "functions": [
+{"id": "EmptyPaneBar.paneToClose(openedFor:closing:stillEmpty:)", "takes": [["openedFor", "UUID?"], ["closing", "EmptyPaneBar.Closing"], ["stillEmpty", "Bool"]], "gives": "UUID?", "cases": [
+  {"name": "from the tests 1", "in": {"closing":"dismissed","openedFor":null,"stillEmpty":true}, "out": null},
+  {"name": "from the tests 2", "in": {"closing":"pick","openedFor":"00000001-0000-4000-8000-000000000001","stillEmpty":true}, "out": null},
+  {"name": "from the tests 3", "in": {"closing":"dismissed","openedFor":"00000001-0000-4000-8000-000000000001","stillEmpty":true}, "out": "00000001-0000-4000-8000-000000000001"},
+  {"name": "edge 1", "in": {"closing":"dismissed","openedFor":"00000004-0000-4000-8000-000000000004","stillEmpty":true}, "out": "00000004-0000-4000-8000-000000000004"},
+  {"name": "edge 2", "in": {"closing":"dismissed","openedFor":"00000003-0000-4000-8000-000000000003","stillEmpty":true}, "out": "00000003-0000-4000-8000-000000000003"},
+  {"name": "edge 3", "in": {"closing":"dismissed","openedFor":"00000007-0000-4000-8000-000000000007","stillEmpty":true}, "out": "00000007-0000-4000-8000-000000000007"},
+  {"name": "from the tests 4", "in": {"closing":"dismissed","openedFor":"00000001-0000-4000-8000-000000000001","stillEmpty":false}, "out": null}
+]}
+]}

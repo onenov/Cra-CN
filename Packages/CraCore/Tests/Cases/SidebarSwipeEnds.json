@@ -1,0 +1,19 @@
+{"format": 1, "source": "SidebarSwipeEnds.swift", "functions": [
+{"id": "SidebarSwipeEnds.dragging(row:overList:pressedMouseButtons:)", "takes": [["row", "Bool"], ["overList", "Bool"], ["pressedMouseButtons", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"overList":true,"pressedMouseButtons":3,"row":false}, "out": true},
+  {"name": "edge 2", "in": {"overList":false,"pressedMouseButtons":0,"row":false}, "out": false},
+  {"name": "from the tests 1", "in": {"overList":false,"pressedMouseButtons":0,"row":true}, "out": true},
+  {"name": "from the tests 2", "in": {"overList":false,"pressedMouseButtons":1,"row":false}, "out": true}
+]},
+{"id": "SidebarSwipeEnds.library(dragging:reveal:inLibrary:)", "takes": [["self", "SidebarSwipeEnds"], ["dragging", "Bool"], ["reveal", "CGFloat?"], ["inLibrary", "Bool"]], "gives": "SidebarSwipeEnds.Library", "cases": [
+  {"name": "edge 1", "in": {"dragging":true,"inLibrary":true,"reveal":1.4,"self":{}}, "out": {"result":"open","self":{"changed":{"closed":true}}}},
+  {"name": "edge 2", "in": {"dragging":true,"inLibrary":false,"reveal":0.3,"self":{}}, "out": {"result":{"goesBack":{"from":0.3}},"self":{"changed":{"closed":true}}}},
+  {"name": "edge 3", "in": {"dragging":true,"inLibrary":false,"reveal":null,"self":{}}, "out": {"result":"closed","self":{"changed":{"closed":true}}}},
+  {"name": "edge 4", "in": {"dragging":false,"inLibrary":false,"reveal":1440,"self":{}}, "out": {"result":"open","self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"dragging":true,"inLibrary":false,"reveal":0,"self":{"closed":true}}, "out": {"result":{"goesBack":{"from":0}},"self":{"changed":{"closed":true}}}},
+  {"name": "edge 6", "in": {"dragging":true,"inLibrary":false,"reveal":127,"self":{}}, "out": {"result":{"goesBack":{"from":127}},"self":{"changed":{"closed":true}}}},
+  {"name": "from the tests 1", "in": {"dragging":true,"inLibrary":true,"reveal":1,"self":{"closed":false}}, "out": {"result":"open","self":{"changed":{"closed":true}}}},
+  {"name": "from the tests 2", "in": {"dragging":false,"inLibrary":false,"reveal":0.4,"self":{"closed":false}}, "out": {"result":"open","self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"dragging":false,"inLibrary":false,"reveal":null,"self":{"closed":true}}, "out": {"result":"open","self":{"changed":{}}}}
+]}
+]}

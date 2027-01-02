@@ -1,0 +1,10 @@
+{"format": 1, "source": "IconPickerEscape.swift", "functions": [
+{"id": "IconPickerEscape.outcome(keyCode:modifiers:isRepeat:searchText:hasMarkedText:showsTones:)", "takes": [["keyCode", "UInt16"], ["modifiers", "UInt"], ["isRepeat", "Bool"], ["searchText", "String"], ["hasMarkedText", "Bool"], ["showsTones", "Bool"]], "gives": "IconPickerEscape.Outcome?", "cases": [
+  {"name": "edge 1", "in": {"hasMarkedText":false,"isRepeat":false,"keyCode":50,"modifiers":16,"searchText":"ねこ","showsTones":true}, "out": null},
+  {"name": "edge 2", "in": {"hasMarkedText":false,"isRepeat":false,"keyCode":53,"modifiers":53,"searchText":"ねこ","showsTones":false}, "out": "clearSearch"},
+  {"name": "edge 3", "in": {"hasMarkedText":false,"isRepeat":false,"keyCode":53,"modifiers":3600,"searchText":" example.com ","showsTones":true}, "out": "closeTones"},
+  {"name": "from the tests 1", "in": {"hasMarkedText":false,"isRepeat":true,"keyCode":53,"modifiers":0,"searchText":"","showsTones":true}, "out": null},
+  {"name": "from the tests 2", "in": {"hasMarkedText":false,"isRepeat":false,"keyCode":53,"modifiers":0,"searchText":"","showsTones":false}, "out": "close"},
+  {"name": "from the tests 3", "in": {"hasMarkedText":false,"isRepeat":false,"keyCode":53,"modifiers":131072,"searchText":"","showsTones":false}, "out": null}
+]}
+]}

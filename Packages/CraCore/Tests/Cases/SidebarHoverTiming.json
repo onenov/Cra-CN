@@ -1,0 +1,22 @@
+{"format": 1, "source": "SidebarHoverTiming.swift", "functions": [
+{"id": "SidebarHoverTiming.control", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "SidebarHoverTiming.spaceDock", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]},
+{"id": "SidebarHoverTiming.spaceDockCurve", "takes": [], "gives": "(x1: Double, y1: Double, x2: Double, y2: Double)", "cases": [
+  {"name": "value", "out": {"x1":0.25,"x2":0.25,"y1":0.1,"y2":1}}
+]},
+{"id": "SidebarHoverTiming.tabRowButton", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "SidebarHoverTiming.time(reaching:curve:)", "takes": [["progress", "Double"], ["c", "(x1: Double, y1: Double, x2: Double, y2: Double)"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"c":{"x1":23,"x2":14.99,"y1":1,"y2":200},"progress":7.5}, "out": 6.82821047174746},
+  {"name": "edge 2", "in": {"c":{"x1":8.204,"x2":6.284,"y1":4,"y2":4.38},"progress":9.204}, "out": 1},
+  {"name": "edge 3", "in": {"c":{"x1":12,"x2":3,"y1":3,"y2":1.99},"progress":3}, "out": 1},
+  {"name": "edge 4", "in": {"c":{"x1":60,"x2":0,"y1":0.26,"y2":999},"progress":0}, "out": 0},
+  {"name": "edge 5", "in": {"c":{"x1":9.99,"x2":0.11,"y1":3,"y2":235},"progress":-0.75}, "out": 0},
+  {"name": "edge 6", "in": {"c":{"x1":10,"x2":2.01,"y1":2,"y2":29},"progress":2}, "out": 3.143087559409712}
+]}
+]}

@@ -51,9 +51,9 @@ public struct SiteSearchHistory: Equatable, Sendable {
     /// The words `address` searched the site for; nil when it isn't one of the site's searches.
     public func words(in address: String) -> String? {
         // Most of a history is on other sites: they go before the address is taken apart.
-        guard let scheme = ["https://", "http://"].first(where: address.hasPrefix) else { return nil }
+        guard let scheme = ["https://", "http://"].first(where: { Self.starts(address[...], with: $0) }) else { return nil }
         let rest = address.dropFirst(scheme.count)
-        guard hosts.contains(where: rest.hasPrefix),
+        guard hosts.contains(where: { Self.starts(rest, with: $0) }),
               let page = URLComponents(string: address), let host = page.host?.lowercased(),
               hosts.contains(host), Self.nonDefaultPort(page) == port else { return nil }
         let raw: Substring?
@@ -66,7 +66,9 @@ public struct SiteSearchHistory: Equatable, Sendable {
             raw = page.percentEncodedPath.dropFirst(prefix.count).prefix { $0 != "/" }
         case .fragment(let prefix):
             guard Self.trimmed(page.percentEncodedPath) == path, let fragment = page.percentEncodedFragment, fragment.hasPrefix(prefix) else { return nil }
-            raw = fragment.dropFirst(prefix.count).prefix { $0 != "/" }
+            // An & ends a parameter value (such as #/find?q=…&sort=date), but is text in Gmail's #search/…/thread.
+            let parameter = prefix.last(where: { "/?&=".contains($0) }) == "="
+            raw = fragment.dropFirst(prefix.count).prefix { $0 != "/" && !(parameter && $0 == "&") }
         }
         guard let raw else { return nil }
         // Replace + before percent decoding so %2B always stays a literal plus.
@@ -78,6 +80,20 @@ public struct SiteSearchHistory: Equatable, Sendable {
         guard let words = encoded.removingPercentEncoding?
             .split(whereSeparator: \.isWhitespace).joined(separator: " "), !words.isEmpty, words.count <= Self.longest else { return nil }
         return words
+    }
+
+    /// Check the common ASCII prefixes without copying or lowercasing every address on each keystroke.
+    private static func starts(_ text: Substring, with lower: String) -> Bool {
+        var bytes = text.utf8.makeIterator()
+        for wanted in lower.utf8 {
+            guard let byte = bytes.next() else { return false }
+            if byte == wanted { continue }
+            if byte >= 128 || wanted >= 128 {
+                return text.prefix(lower.count).lowercased() == lower
+            }
+            guard (UInt8(ascii: "A")...UInt8(ascii: "Z")).contains(byte), byte + 32 == wanted else { return false }
+        }
+        return true
     }
 
     /// Maps also uses country domains such as google.ch and google.co.uk. A name like google.com.example isn't one.

@@ -6,6 +6,8 @@ requires screen
 requires macos 26 Navigation glass uses NSGlassEffectView.
 budget rss=900 stalls50=35
 seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"showToolbar":false,"disabledDefaultDeveloperHosts":["127.0.0.1"],"liquidGlassSidebarControls":true,"liquidGlassSidebarButtons":true,"glassStyle":"tinted"}
+# The light theme's glass, also on a Mac in dark mode: a dark theme draws it over a fill (sidebar-glass-buttons-dark).
+cra://debug?systemAppearance=light
 cra://debug?windowSize=1200x800
 cra://debug?sidebarWidth=228
 cra://debug?reduceTransparency=off

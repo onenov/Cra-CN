@@ -1,0 +1,26 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+CALayer bounds.size.width 1120 ms keyframes 4 linear for ever
+CALayer position.x 1120 ms keyframes 4 linear for ever
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+FavoritesDropStrip strokeColor 250 ms curve 0.25,0.10,0.25,1.00
+LoadingIndicatorView bounds.size.width 300 ms curve 0.42,0.00,1.00,1.00
+LoadingIndicatorView bounds.size.width 350 ms curve 0.00,0.00,0.58,1.00
+LoadingIndicatorView opacity *→0.00 300 ms curve 0.42,0.00,1.00,1.00
+LoadingIndicatorView opacity 0.00→1.00 150 ms linear
+LoadingIndicatorView opacity 1600 ms keyframes 4 linear for ever
+NSImageView group 150 ms: opacity 0.00→1.00 150 ms linear
+NSImageView group 150 ms: opacity 1.00→0.00 150 ms linear
+NSImageView group 150 ms: transform 150 ms linear
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+PaneToolbarView backgroundColor 180 ms curve 0.42,0.00,0.58,1.00
+SpaceListDocument backgroundColor 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+TabRowView position 220 ms curve 0.25,0.10,0.25,1.00

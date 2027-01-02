@@ -614,6 +614,7 @@ private enum LiveFolderPluginUpdateTests {
             ("store-rejects-malformed-folder", storeUpdateRejectsOneMalformedFolderBeforeMovingFiles),
             ("store-rejects-disappeared-folder", disappearedFolderRefusesBeforeMovingFiles),
             ("store-preserves-disabled-state", disabledPluginStaysDisabledAfterUpdate),
+            ("store-keeps-what-is-off", turningAPluginOffIsKept),
             ("store-load-failure-rollback", loadedPackageFailureRollsBackTheStoreState),
             ("store-save-failure-rollback", saveFailureRollsBackTheProductionStoreState),
             ("store-pending-recovery", aPendingJournalRecoversBeforeTheNormalScan),
@@ -811,6 +812,18 @@ private enum LiveFolderPluginUpdateTests {
         expectEqual(try fixture.installedContents(), "new", "installed package after disabled update")
         expect(fixture.store.packages.contains(where: { $0.script == "new" }), "disabled package was not published")
         expect(fixture.store.entries["example.plugin"] == nil, "disabled entry was published")
+    }
+
+    /// disabled-live-folder-plugins.json holds the plugins turned off, and one turned on again leaves it.
+    private static func turningAPluginOffIsKept() async throws {
+        let fixture = try await StoreFixture.make()
+        let file = "disabled-live-folder-plugins.json"
+        await fixture.store.setEnabled(false, id: "example.plugin")
+        expectEqual(SavedFiles.byName[file] as? [String], ["example.plugin"], "the file after turning the plugin off")
+        expect(!fixture.store.isEnabled("example.plugin"), "the plugin stayed on")
+        await fixture.store.setEnabled(true, id: "example.plugin")
+        expectEqual(SavedFiles.byName[file] as? [String], [], "the file after turning the plugin on again")
+        expect(fixture.store.isEnabled("example.plugin"), "the plugin stayed off")
     }
 
     private static func loadedPackageFailureRollsBackTheStoreState() async throws {

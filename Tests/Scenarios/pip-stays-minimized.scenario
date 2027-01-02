@@ -1,0 +1,54 @@
+# promise: #3108
+# Minimize on an automatic Picture in Picture window means "not now": leaving that page again brought the window right back
+# (ansidev). It stays away until Picture in Picture is opened by hand or the page goes on to another address, as YouTube
+# does for the next video.
+requires alone Picture in Picture has one window on the whole Mac, and another copy's page can take the sound.
+budget rss=900 stalls50=40
+pace 0.5
+
+cra://open?url=${ORIGIN}/sound-video.html
+expect-log loaded 127\.0\.0\.1
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"unmute()","userGesture":true,"awaitPromise":true}
+expect-log Cra cdp Runtime.evaluate .*"value":"unmuted"
+# The unmute's own activation runs out after five seconds.
+wait 6
+cra://open?url=${PAGE}?n=away
+until-log cra://debug?pip=left Cra.pip.left:.windows=1
+cra://debug?pipButton=minimize
+expect-log minimizes Picture in Picture, keeps playing
+until-log cra://debug?pip=minimized Cra.pip.minimized:.windows=0
+# Back on the video and away again, twice: no window.
+cra://debug?selectTab=sound-video
+wait 1
+cra://debug?selectTab=n=away
+wait 3
+cra://debug?pip=again
+expect-log Cra pip again: windows=0
+cra://debug?selectTab=sound-video
+wait 1
+cra://debug?selectTab=n=away
+wait 3
+cra://debug?pip=third
+expect-log Cra pip third: windows=0
+# The next video on the same site: the window comes by itself again.
+cra://debug?selectTab=sound-video
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"history.pushState(0,'','?v=next'),location.search"}
+expect-log Cra cdp Runtime.evaluate .*"value":"\?v=next"
+wait 1
+cra://debug?selectTab=n=away
+until-log cra://debug?pip=next Cra.pip.next:.windows=1
+# Minimized once more, then opened by hand and put back: leaving opens it again.
+cra://debug?pipButton=minimize
+until-log cra://debug?pip=minimized2 Cra.pip.minimized2:.windows=0
+cra://debug?selectTab=sound-video
+wait 1
+cra://action/pictureInPicture
+until-log cra://debug?pip=byhand Cra.pip.byhand:.windows=1
+cra://debug?pipButton=back
+until-log cra://debug?pip=home Cra.pip.home:.windows=0
+wait 1
+cra://debug?selectTab=n=away
+until-log cra://debug?pip=trusted Cra.pip.trusted:.windows=1
+reject-log fault:

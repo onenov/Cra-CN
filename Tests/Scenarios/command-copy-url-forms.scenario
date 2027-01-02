@@ -1,0 +1,29 @@
+# Copy URL as Markdown and Copy URL as Quote, by their commands: the page's title and address as a link, and the selected
+# text with a link to it. With nothing selected Quote copies nothing and says what it needs.
+budget rss=700 stalls50=15
+env CRA_TEST_PASTEBOARD=cra.scenario.copy-url-forms
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+cra://open?url=${PAGE}?n=form
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://action/copyURLMarkdown
+wait 0.5
+cra://debug?toastShown=markdown
+expect-log toast shown markdown: yes 'Copied URL as Markdown'
+cra://debug?pasteboard=markdown
+expect-log pasteboard markdown: \[Fixture form\]\(http://127\.0\.0\.1:[0-9]+/page\.html\?n=form\)$
+cra://action/copyURLQuote
+wait 0.5
+cra://debug?toastShown=nothing
+expect-log toast shown nothing: yes 'Select Text to Copy as a Quote'
+cra://debug?pasteboard=kept
+expect-log pasteboard kept: \[Fixture form\]
+cra://debug?cdp=Runtime.evaluate&params={"expression":"document.body.prepend(Object.assign(document.createElement('p'),{id:'q',textContent:'Quoted words'})),getSelection().selectAllChildren(document.getElementById('q'))"}
+wait 0.5
+cra://action/copyURLQuote
+wait 0.5
+cra://debug?toastShown=quote
+expect-log toast shown quote: yes 'Copied URL as Quote'
+cra://debug?pasteboard=quote
+expect-log pasteboard quote: .*Quoted words
+reject-log fault:

@@ -1,0 +1,18 @@
+{"format": 1, "source": "ListRefresh.swift", "functions": [
+{"id": "ListRefresh.inPlace(old:new:)", "takes": [["old", "[String?]"], ["new", "[String?]"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"new":[null],"old":[null,null]}, "out": false},
+  {"name": "edge 2", "in": {"new":[" d:a1 h:Today",null],"old":[" d:a1 "," d:a1 h:Today",null,null,"h:Today","h:Today"]}, "out": false},
+  {"name": "edge 3", "in": {"new":["D:a1"],"old":[]}, "out": false},
+  {"name": "edge 4", "in": {"new":["3.5",null,"192.168.0.1"],"old":[null,null,"https://github.com/crabrowser/cra/issues/1172",null,null,"cmd+shift+t"]}, "out": false},
+  {"name": "edge 5", "in": {"new":[null,null,null],"old":[null,null,"h:Today"," "]}, "out": false},
+  {"name": "edge 6", "in": {"new":["D:live-7","D:live-7"],"old":["h:Today","d:live-7"]}, "out": false},
+  {"name": "edge 7", "in": {"new":[" https://github.com/crabrowser/cra/issues/1172 "],"old":["h:Today"]}, "out": false},
+  {"name": "edge 8", "in": {"new":["H:TODAY","007",null,"007",null,"h:Today.../../etc"],"old":[null,"d:a"]}, "out": false},
+  {"name": "edge 9", "in": {"new":["https://github.com/crabrowser/cra/issues/1172h:Today","https://user:pw@example.com:8443/a%20b","||ads.example.com^","d:a","0",null],"old":["H:TODAY","d:a","{\"a\":1}"]}, "out": false},
+  {"name": "from the tests 1", "in": {"new":[],"old":[]}, "out": false},
+  {"name": "from the tests 2", "in": {"new":[null],"old":[null]}, "out": false},
+  {"name": "from the tests 3", "in": {"new":["h:Today",null],"old":["h:Today",null]}, "out": false},
+  {"name": "from the tests 4", "in": {"new":["h:Today","d:a1"],"old":["h:Today","d:live-7","d:a1"]}, "out": false},
+  {"name": "from the tests 5", "in": {"new":["h:Today","d:live-7","d:a1"],"old":["h:Today","d:live-7","d:a1"]}, "out": true}
+]}
+]}

@@ -1,0 +1,10 @@
+{"format": 1, "source": "WebKitPictureInPicture.swift", "functions": [
+{"id": "WebKitPictureInPicture.followsPageAnswer(_:automatic:)", "takes": [["answer", "String?"], ["automatic", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"answer":"noneok","automatic":false}, "out": true},
+  {"name": "edge 2", "in": {"answer":"","automatic":true}, "out": false},
+  {"name": "edge 3", "in": {"answer":"ok","automatic":true}, "out": false},
+  {"name": "edge 4", "in": {"answer":null,"automatic":false}, "out": true},
+  {"name": "from the tests 1", "in": {"answer":null,"automatic":true}, "out": true},
+  {"name": "from the tests 2", "in": {"answer":"none","automatic":true}, "out": true}
+]}
+]}

@@ -1,0 +1,14 @@
+{"format": 1, "source": "FrameLinkHover.swift", "functions": [
+{"id": "FrameLinkHover.pageCommitted()", "takes": [["self", "FrameLinkHover"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"result":null,"self":{"changed":{}}}}
+]},
+{"id": "FrameLinkHover.report(_:frame:top:)", "takes": [["self", "FrameLinkHover"], ["link", "String"], ["frame", "String"], ["top", "Bool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"frame":"","link":"https://a.example//inner","self":{},"top":true}, "out": {"result":"https://a.example//inner","self":{"changed":{"link":"https://a.example//inner"}}}},
+  {"name": "edge 2", "in": {"frame":"","link":"","self":{},"top":false}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"frame":"https://a.example/","link":"top","self":{},"top":false}, "out": {"result":"top","self":{"changed":{"inFrame":true,"link":"top"}}}},
+  {"name": "edge 4", "in": {"frame":"https://a.example/","link":"","self":{},"top":true}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"frame":"inner.top","link":"innerhttps://www.example.com/path/page.html?q=1&b=two#part","self":{},"top":false}, "out": {"result":"innerhttps://www.example.com/path/page.html?q=1&b=two#part","self":{"changed":{"inFrame":true,"link":"innerhttps://www.example.com/path/page.html?q=1&b=two#part"}}}},
+  {"name": "edge 6", "in": {"frame":"https://a.example/","link":"https://a.example/","self":{},"top":true}, "out": {"result":"https://a.example/","self":{"changed":{"link":"https://a.example/"}}}},
+  {"name": "from the tests 1", "in": {"frame":"top","link":"https://b.example/","self":{"inFrame":false,"link":""},"top":true}, "out": {"result":"https://b.example/","self":{"changed":{"link":"https://b.example/"}}}}
+]}
+]}

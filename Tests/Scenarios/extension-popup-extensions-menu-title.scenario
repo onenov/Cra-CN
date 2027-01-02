@@ -1,0 +1,45 @@
+# promise: #2434
+# "Attach popups to their icon" with the toolbar hidden: an extension picked in the menu bar's Extensions menu has its popup
+# attached to that menu, a popover whose arrow points at the word "Extensions". It opened as Arc's titled window at the
+# browser window's top left. Its shortcut has nothing to point at and still opens it there, and so does the menu with the
+# setting off. With no tab open, where the popup's page shows in Cra's own window, it is attached to the menu too. The
+# decisions are ExtensionPopover.anchor(underMenuTitle:) and ExtensionPopupStyle.shown. In extension-popup-no-icon
+# the menu's title isn't on screen.
+requires alone popups need their pages loaded in time (the 30 s watch), as extension-popup-toggle
+budget rss=900 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "searchSuggestions": false, "extensionPopupsAttachedToIcon": true}
+cra://debug?installExtension=${FIXTURES}/CommandsExtension
+relaunch
+cra://debug?windowSize=1200x800
+
+# No tab: Cra's own window for the popup's page.
+cra://debug?extensionsMenuPick=${COMMANDS_EXTENSION_ID}&menuTitle=1
+expect-log extension popup page in its own window
+expect-log extension page window revealed
+until-log cra://debug?extensionPageWindow=no-tab extension page window no-tab: popover, tip under the Extensions menu, top=0 movable=0
+cra://debug?extensionsMenuPick=${COMMANDS_EXTENSION_ID}&menuTitle=1
+expect-log extension page window toggled closed
+
+cra://open?url=${PAGE}?n=menu-title
+wait 3
+
+# Picked with a tab open, then picked again: closed.
+cra://debug?extensionsMenuPick=${COMMANDS_EXTENSION_ID}&menuTitle=1
+until-log cra://debug?extensionPopup=menu extension popup menu geometry: popover tip=0,0 left=0 right=0 bottom=0 top=0
+expect-log extension popup menu tip: under the Extensions menu
+cra://debug?extensionsMenuPick=${COMMANDS_EXTENSION_ID}&menuTitle=1
+until-log cra://debug?extensionPopup=menu-closed extension popup menu-closed: closed
+
+# Its shortcut.
+cra://debug?key=Y,16,655360
+expect-log extension command [a-p]{8}: opens its popup
+until-log cra://debug?extensionPopup=shortcut extension popup shortcut corner: edge=topLeft x=40 y=10
+cra://debug?extensionAction=${COMMANDS_EXTENSION_ID}
+until-log cra://debug?extensionPopup=shortcut-closed extension popup shortcut-closed: closed
+
+# With the setting off: Arc's window.
+cra://debug?extensionPopupsAttachedOn=0
+cra://debug?extensionsMenuPick=${COMMANDS_EXTENSION_ID}&menuTitle=1
+until-log cra://debug?extensionPopup=off extension popup off corner: edge=topLeft x=40 y=10
+reject-log fault:

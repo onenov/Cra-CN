@@ -1,0 +1,13 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+DesignGalleryWindow.body SwiftUI 100 ms curve 0.00,0.00,0.58,1.00
+DesignGalleryWindow.body SwiftUI 120 ms curve 0.00,0.00,0.58,1.00
+DesignGalleryWindow.body SwiftUI 150 ms curve 0.00,0.00,0.58,1.00
+DesignGalleryWindow.body SwiftUI 150 ms curve 0.00,0.00,0.58,1.00 (place 2)
+DesignGalleryWindow.body SwiftUI 200 ms curve 0.00,0.00,0.58,1.00
+DesignGalleryWindow.body SwiftUI 260 ms curve 0.00,0.00,0.58,1.00
+DialogComponents.body SwiftUI 100 ms curve 0.00,0.00,0.58,1.00
+ImportFlowArt.body SwiftUI 450 ms curve 0.42,0.00,0.58,1.00
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+SettingsKit.body SwiftUI 600 ms curve 0.00,0.00,0.58,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00

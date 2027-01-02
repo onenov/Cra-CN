@@ -1,0 +1,32 @@
+# promise: #3106
+# Stage Manager on: a window as wide as the screen comes back at its size after a relaunch and after it was closed. macOS
+# places each window it shows beside the strip of recent apps, so this one came back 218 pt narrower, and Cra saved that.
+# `cover` is the app in the strip.
+requires screen
+env CRA_TEST_BACKGROUND=0
+budget rss=900 stalls50=60
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+cra://open?url=${PAGE}?n=one
+wait 2
+cover stage
+stage on
+cra://debug?yieldTo=${COVER}
+wait 2
+cra://debug?activate=1
+wait 1
+cra://debug?windowSize=1700x900
+cra://debug?windowAtEdge=left
+wait 1
+until-log cra://debug?browserWindows=sized browser window sizes sized: 1700x900$
+relaunch
+expect-log stage manager: the window came back at 1[45][0-9][0-9]x900, keeps its 1700x900
+until-log cra://debug?browserWindows=relaunched browser window sizes relaunched: 1700x900$
+# Still so once macOS has settled the stage.
+wait 2
+until-log cra://debug?browserWindows=settled browser window sizes settled: 
+reject-log browser window sizes settled: 1[0-6][0-9][0-9]x
+cra://action/closeWindow
+until-log cra://debug?browserWindows=closed browser windows closed: count=0
+cra://debug?reopen=1
+until-log cra://debug?browserWindows=reopened browser window sizes reopened: 1700x900$
+expect-file windows.json \{1700, 900\}

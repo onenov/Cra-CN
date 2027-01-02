@@ -3,6 +3,7 @@
 # (#2902). The page is typed in just before: its history is read about a second later, inside AppKit's modal wait, where a
 # plain timer never runs. 1600 ms is the deadline, when Cra quits with whatever is saved.
 # promise: #2902
+requires real-mac GitHub's virtual Mac doesn't let the test send the quit event (-1744)
 budget rss=900 stalls50=40
 cra://open?url=${PAGE}?n=logout
 expect-log GET /page.html\?n=logout

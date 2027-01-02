@@ -1,0 +1,14 @@
+{"format": 1, "source": "FindBarPlacement.swift", "functions": [
+{"id": "FindBarPlacement.frame(page:visibleMaxX:size:inset:toolbarOverPage:)", "takes": [["page", "CGRect"], ["visibleMaxX", "CGFloat?"], ["size", "CGSize"], ["inset", "CGFloat"], ["toolbarOverPage", "CGFloat"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"inset":23,"page":{"height":300.5,"width":8,"x":3,"y":200},"size":{"height":320,"width":630},"toolbarOverPage":700,"visibleMaxX":8.952}, "out": {"height":320,"width":630,"x":-644.048,"y":-542.5}},
+  {"name": "edge 2", "in": {"inset":2,"page":{"height":382,"width":450,"x":339,"y":290},"size":{"height":290,"width":449},"toolbarOverPage":999,"visibleMaxX":1279.99}, "out": {"height":290,"width":449,"x":338,"y":-619}},
+  {"name": "edge 3", "in": {"inset":419.99,"page":{"height":0,"width":1890,"x":334,"y":290},"size":{"height":448,"width":320},"toolbarOverPage":272.326,"visibleMaxX":null}, "out": {"height":448,"width":320,"x":1484.01,"y":-850.316}},
+  {"name": "edge 4", "in": {"inset":99,"page":{"height":33,"width":3600,"x":369,"y":421},"size":{"height":0,"width":661},"toolbarOverPage":2,"visibleMaxX":0}, "out": {"height":0,"width":661,"x":-391,"y":353}},
+  {"name": "edge 5", "in": {"inset":319,"page":{"height":1400,"width":1.5,"x":1400,"y":1401},"size":{"height":0,"width":0},"toolbarOverPage":700,"visibleMaxX":null}, "out": {"height":0,"width":0,"x":1082.5,"y":1782}},
+  {"name": "edge 6", "in": {"inset":980.01,"page":{"height":236.47,"width":1,"x":1100,"y":1099.99},"size":{"height":299,"width":9},"toolbarOverPage":980,"visibleMaxX":9}, "out": {"height":299,"width":9,"x":110.99000000000001,"y":-922.55}},
+  {"name": "edge 7", "in": {"inset":0.007,"page":{"height":0.5,"width":0.99,"x":0.01,"y":0.01},"size":{"height":0.25,"width":16},"toolbarOverPage":123.226,"visibleMaxX":299}, "out": {"height":0.25,"width":16,"x":-15.007,"y":-122.973}},
+  {"name": "from the tests 1", "in": {"inset":10,"page":{"height":700,"width":1000,"x":290,"y":10},"size":{"height":38,"width":300},"toolbarOverPage":0,"visibleMaxX":1100}, "out": {"height":38,"width":300,"x":790,"y":662}},
+  {"name": "from the tests 2", "in": {"inset":10,"page":{"height":700,"width":1000,"x":290,"y":10},"size":{"height":38,"width":300},"toolbarOverPage":0,"visibleMaxX":1400}, "out": {"height":38,"width":300,"x":980,"y":662}},
+  {"name": "from the tests 3", "in": {"inset":10,"page":{"height":700,"width":1000,"x":290,"y":10},"size":{"height":38,"width":300},"toolbarOverPage":0,"visibleMaxX":null}, "out": {"height":38,"width":300,"x":980,"y":662}}
+]}
+]}

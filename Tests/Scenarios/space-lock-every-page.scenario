@@ -19,6 +19,10 @@ cra://debug?spaceLockAnswer=no
 cra://debug?siteControls=1
 wait 1
 cra://debug?siteControlsPress=More:Manage Extensions…
+# A pick closes it, before the next press on a slow Mac.
+wait 1
+cra://debug?siteControls=1
+wait 1
 cra://debug?siteControlsPress=More:Add Extension…
 expect-log site controls more menu picked Add Extension…
 cra://debug?clearContainerData=Vault

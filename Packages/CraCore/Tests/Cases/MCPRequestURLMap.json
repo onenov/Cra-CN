@@ -1,0 +1,22 @@
+{"format": 1, "source": "MCPRequestURLMap.swift", "functions": [
+{"id": "MCPRequestURLMap.count", "takes": [["self", "MCPRequestURLMap"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{"capacity":1000}}, "out": 0}
+]},
+{"id": "MCPRequestURLMap.defaultCapacity", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 1000}
+]},
+{"id": "MCPRequestURLMap.isEmpty", "takes": [["self", "MCPRequestURLMap"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"capacity":-1}}, "out": true}
+]},
+{"id": "MCPRequestURLMap.removeAll()", "takes": [["self", "MCPRequestURLMap"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"capacity":3}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPRequestURLMap.removeValue(forKey:)", "takes": [["self", "MCPRequestURLMap"], ["requestID", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"requestID":"r4.r1","self":{"capacity":2}}, "out": {"result":null,"self":{"changed":{}}}}
+]},
+{"id": "MCPRequestURLMap.set(_:for:)", "takes": [["self", "MCPRequestURLMap"], ["url", "String"], ["requestID", "String"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"requestID":"missing","self":{"capacity":50},"url":"https://three.example"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"requestID":"","self":{"capacity":1},"url":"https://th"}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"requestID":"r1","self":{"capacity":9223372036854775807},"url":"https://a.example"}, "out": {"self":{"changed":{}}}}
+]}
+]}

@@ -1,0 +1,50 @@
+{"format": 1, "source": "ExtensionPulse.swift", "functions": [
+{"id": "ExtensionPulse.Restarts.interval", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 600}
+]},
+{"id": "ExtensionPulse.Restarts.patience", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "ExtensionPulse.canHoldPages(manifest:)", "takes": [["manifest", "[String: Any]?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"manifest":{}}, "out": false},
+  {"name": "edge 2", "in": {"manifest":{"/":"webRequestBlocking","permissions":{"permissions":"B"},"service worker":"Manifest_version"}}, "out": false},
+  {"name": "edge 3", "in": {"manifest":{"192.168.0.1":1798000001,"permissions":false}}, "out": false},
+  {"name": "edge 4", "in": {"manifest":{")[webRequestBlocking":1798000000}}, "out": false},
+  {"name": "edge 5", "in": {"manifest":{"#ff8800":"Webrequestblocking","%2F%zz":"manifest_version","<b class=\"x\">&amp;</b>":{"manifest_version":50,"usbDevices":{"webRequest":null},"webRequestBlocking":null}}}, "out": false},
+  {"name": "edge 6", "in": {"manifest":{" ms":"webRequestBlocking","answered in ":[{"manifest_version":true,"tabs":[],"type":["background page","webRequestBlocking"],"webRequest":[]},true],"https://github.com/crabrowser/cra/issues/1766":"background page"}}, "out": false},
+  {"name": "edge 7", "in": {"manifest":{" manifest_version ":"manifest_vers",")":[false],"1":" } ?? permissions"}}, "out": false},
+  {"name": "edge 8", "in": {"manifest":{"Hello World":[{"manifest_version":[],"webRequest":500},500],"usbDevices":"a,b;c"}}, "out": false},
+  {"name": "edge 9", "in": {"manifest":{"MANIFEST_VERSION.HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/1766":1,"manifest_version.https://github.com/crabrowser/cra/issues/1766":"æøå É 日本語","work":{"title":{"manifest_version":{}}}}}, "out": false},
+  {"name": "from the tests 1", "in": {"manifest":null}, "out": false},
+  {"name": "from the tests 2", "in": {"manifest":{"manifest_version":2,"permissions":["webRequest","tabs"]}}, "out": false},
+  {"name": "from the tests 3", "in": {"manifest":{"manifest_version":3,"permissions":["webRequestBlocking"]}}, "out": false},
+  {"name": "from the tests 4", "in": {"manifest":{"manifest_version":2,"permissions":["webRequest","webRequestBlocking"]}}, "out": true},
+  {"name": "from the tests 5", "in": {"manifest":{"manifest_version":2,"permissions":[{"usbDevices":[]},"webRequestBlocking"]}}, "out": true}
+]},
+{"id": "ExtensionPulse.line(_:name:answer:)", "takes": [["target", "ExtensionPulse.Target"], ["name", "String?"], ["answer", "ExtensionPulse.Answer"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"answer":{"answered":{"ms":800}},"name":null,"target":{"contextID":"manifest_version","extensionID":"https://github.com/crabrowser/cra/issues/1766NO TARGET","kind":"backgroundPage","targetID":"NO TARGET"}}, "out": "extension [https://github.com/crabrowser/cra/issues/1766NO TARGET] background page: answered in 800 ms"},
+  {"name": "edge 2", "in": {"answer":{"answered":{"ms":31}},"name":null,"target":{"contextID":null,"extensionID":" ","kind":"serviceWorker","targetID":" "}}, "out": "extension [ ] service worker: answered in 31 ms"},
+  {"name": "edge 3", "in": {"answer":"none","name":"C","target":{"contextID":null,"extensionID":"No target: ","kind":"backgroundPage","targetID":"<b class=\"x\">&amp;</b>"}}, "out": "extension C [No target: ] background page: no answer in 3 s (busy or hung)"},
+  {"name": "edge 4", "in": {"answer":{"failed":[" extension uBlock Origin [ "]},"name":"targetId","target":{"contextID":"webRequestBlocking","extensionID":": ","kind":"serviceWorker","targetID":"B"}}, "out": "extension targetId [: ] service worker: couldn't be asked ( extension uBlock Origin [ )"},
+  {"name": "edge 5", "in": {"answer":{"answered":{"ms":1440}},"name":"/","target":{"contextID":" github.com/a/b ","extensionID":"uBlock Origin","kind":"serviceWorker","targetID":"uBlock Origin"}}, "out": "extension / [uBlock Origin] service worker: answered in 1440 ms"},
+  {"name": "edge 6", "in": {"answer":{"answered":{"ms":2}},"name":")","target":{"contextID":null,"extensionID":" s (busy or hung)","kind":"backgroundPage","targetID":")"}}, "out": "extension ) [ s (busy or hung)] background page: answered in 2 ms"},
+  {"name": "from the tests 1", "in": {"answer":{"failed":["No target"]},"name":null,"target":{"contextID":null,"extensionID":"abc","kind":"serviceWorker","targetID":"C"}}, "out": "extension [abc] service worker: couldn't be asked (No target)"},
+  {"name": "word background page", "in": {"answer":{"answered":{"ms":2}},"name":"background page","target":{"contextID":null,"extensionID":" s (busy or hung)","kind":"backgroundPage","targetID":")"}}, "out": "extension background page [ s (busy or hung)] background page: answered in 2 ms"}
+]},
+{"id": "ExtensionPulse.targets(in:)", "takes": [["infos", "[[String: Any]]"]], "gives": "[ExtensionPulse.Target]", "cases": [
+  {"name": "edge 1", "in": {"infos":[{}]}, "out": []},
+  {"name": "edge 2", "in": {"infos":[{"Url":null,"chrome-extension":"B"},{"couldn't be asked (":"chrome-extension"}]}, "out": []},
+  {"name": "edge 3", "in": {"infos":[{},{"a/b/c.tx":false},{"background_page":["background_page","targetId-background_page"]},{"background_page":600},{"background page":null,"background_page":"F"},{"Background_page":{"targetId":600},"background pagepage":1}]}, "out": []},
+  {"name": "edge 4", "in": {"infos":[{"https://github.com/crabrowser/cra/issues/166":4,"service_worker":"permissions","work":{"type":{},"url":4}},{" webRequestBlocking ":[{"B":"FE","C":"  spacd  out ","aeblfdkhhhdcdjpifhhbdiojplfjncoa":"FE","page":"service worker"}]}]}, "out": []},
+  {"name": "edge 5", "in": {"infos":[{"service_worker":{"id":"/popup.html"}}]}, "out": []},
+  {"name": "edge 6", "in": {"infos":[{"PERMISSIONS":{"E":["B"],"targetId":2},"targetId":[" ) "]},{"3.":99.01,"background_page":"] /background.html"}]}, "out": []},
+  {"name": "edge 7", "in": {"infos":[{"B":["","3.5","url"],"E":{"B":{"aeblfdkhhhdcdjpifhhbdiojplfjncoa":"F"},"url":{"browserContextId":"0","chrome-extension":"C","targetId":"aeblfdkhhhdcdjpifhhbdiojplfjncoa","type":""}}}]}, "out": []},
+  {"name": "edge 8", "in": {"infos":[{")[":"browserConextId","E)[":[["url","||ads.example.com^"]],"NULL":[]}]}, "out": []},
+  {"name": "edge 9", "in": {"infos":[{"manifest_ve":"targetIdurl","targetId":": "},{"chrome://settings":"answered in "},{},{"/background.h":4,"Page":2,"URL":"] "},{": ":true,"aeblfdkhhhdcdjpifhhbdiojplfjncoa":[{}]},{":":"007"}]}, "out": []},
+  {"name": "edge 10", "in": {"infos":[{"  ":"browserContextId","BROWSERCONTEXTID":null},{"BACKGROUND_PAGE":200,"about:blank":null,"chrome://settingswork":{"chrome-extension":"targetId","x":2}},{},{"BACKGROUND_PAGE":[],"F":"chrome://settingswork","👩‍👩‍👧🇩🇰type":{"type":" msB"}}]}, "out": []},
+  {"name": "from the tests 1", "in": {"infos":[{"targetId":"A","type":"page","url":"https://example.com/"},{"browserContextId":"work","targetId":"B","type":"background_page","url":"chrome-extension://cjpalhdlnbpafiamejdnhcphjbkeiagm/background.html"},{"targetId":"C","type":"service_worker","url":"chrome-extension://aeblfdkhhhdcdjpifhhbdiojplfjncoa/background.js"},{"targetId":"D","type":"service_worker","url":"https://example.com/sw.js"},{"targetId":"E","type":"page","url":"chrome-extension://cjpalhdlnbpafiamejdnhcphjbkeiagm/popup.html"},{"targetId":"F","type":"background_page"},{"type":"background_page","url":"chrome-extension://cjpalhdlnbpafiamejdnhcphjbkeiagm/background.html"}]}, "out": [{"contextID":"work","extensionID":"cjpalhdlnbpafiamejdnhcphjbkeiagm","kind":"backgroundPage","targetID":"B"},{"contextID":null,"extensionID":"aeblfdkhhhdcdjpifhhbdiojplfjncoa","kind":"serviceWorker","targetID":"C"}]}
+]},
+{"id": "ExtensionPulse.timeout", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 3}
+]}
+]}

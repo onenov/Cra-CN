@@ -1,0 +1,39 @@
+{"format": 1, "source": "ExtensionPopupPlacement.swift", "functions": [
+{"id": "ExtensionPopupPlacement.keepsLooking(elapsed:pageLoading:)", "takes": [["elapsed", "Double"], ["pageLoading", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"elapsed":10000,"pageLoading":true}, "out": false},
+  {"name": "edge 2", "in": {"elapsed":2.91,"pageLoading":false}, "out": true},
+  {"name": "from the tests 1", "in": {"elapsed":4,"pageLoading":true}, "out": true},
+  {"name": "from the tests 2", "in": {"elapsed":0,"pageLoading":false}, "out": true},
+  {"name": "from the tests 3", "in": {"elapsed":3,"pageLoading":false}, "out": false}
+]},
+{"id": "ExtensionPopupPlacement.whilePageLoads", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "ExtensionPopupPlacement.window(_:holds:)", "takes": [["frame", "CGRect"], ["anchor", "CGPoint"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"anchor":{"x":90,"y":-1.5},"frame":{"height":1719.99,"width":1061,"x":3,"y":-0.5}}, "out": false},
+  {"name": "edge 2", "in": {"anchor":{"x":20,"y":4},"frame":{"height":6.99,"width":1,"x":-0.01,"y":25}}, "out": false},
+  {"name": "edge 3", "in": {"anchor":{"x":1720,"y":1720},"frame":{"height":6,"width":60,"x":61,"y":29.01}}, "out": false},
+  {"name": "edge 4", "in": {"anchor":{"x":0.659,"y":840},"frame":{"height":4.138,"width":29,"x":7.99,"y":97.83}}, "out": false},
+  {"name": "edge 5", "in": {"anchor":{"x":210.01,"y":68.99},"frame":{"height":2.99,"width":30,"x":0.99,"y":67.99}}, "out": false},
+  {"name": "edge 6", "in": {"anchor":{"x":999.99,"y":999},"frame":{"height":1729,"width":1000,"x":747.407,"y":-747.407}}, "out": false},
+  {"name": "from the tests 1", "in": {"anchor":{"x":210,"y":872},"frame":{"height":920,"width":1512,"x":0,"y":25}}, "out": true},
+  {"name": "from the tests 2", "in": {"anchor":{"x":1600,"y":872},"frame":{"height":920,"width":1512,"x":0,"y":25}}, "out": false},
+  {"name": "from the tests 3", "in": {"anchor":{"x":1720,"y":1118},"frame":{"height":1117,"width":1728,"x":0,"y":0}}, "out": false},
+  {"name": "from the tests 4", "in": {"anchor":{"x":210,"y":872},"frame":{"height":840,"width":1080,"x":330,"y":60}}, "out": false}
+]},
+{"id": "ExtensionPopupPlacement.windows(_:hold:)", "takes": [["frames", "[CGRect]"], ["anchor", "CGPoint"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"anchor":{"x":840.01,"y":879},"frames":[{"height":1,"width":331,"x":331,"y":1},{"height":2,"width":1,"x":873,"y":17},{"height":213,"width":0,"x":871.99,"y":3.128},{"height":212,"width":1300,"x":871,"y":2}]}, "out": false},
+  {"name": "edge 2", "in": {"anchor":{"x":25.254,"y":100},"frames":[{"height":0,"width":101.01,"x":-0.1,"y":-0.75}]}, "out": false},
+  {"name": "edge 3", "in": {"anchor":{"x":330,"y":-3},"frames":[{"height":60,"width":99,"x":871.99,"y":4.99},{"height":100,"width":100,"x":871.99,"y":1744}]}, "out": false},
+  {"name": "edge 4", "in": {"anchor":{"x":1080,"y":3600},"frames":[]}, "out": false},
+  {"name": "edge 5", "in": {"anchor":{"x":500,"y":0.01},"frames":[]}, "out": false},
+  {"name": "edge 6", "in": {"anchor":{"x":872,"y":880},"frames":[{"height":500.01,"width":1179,"x":-1,"y":-1080},{"height":200,"width":500.01,"x":3,"y":3}]}, "out": false},
+  {"name": "edge 7", "in": {"anchor":{"x":643.799,"y":643.799},"frames":[{"height":16,"width":880,"x":16,"y":16},{"height":16,"width":1316,"x":-99,"y":15},{"height":0.91,"width":0,"x":1080,"y":1.5}]}, "out": false},
+  {"name": "edge 8", "in": {"anchor":{"x":210.01,"y":1.26},"frames":[{"height":2.5,"width":31,"x":210,"y":50},{"height":1439.99,"width":500,"x":209,"y":880},{"height":1.25,"width":1081.5,"x":0.25,"y":-1},{"height":30,"width":1,"x":32,"y":4}]}, "out": false},
+  {"name": "from the tests 1", "in": {"anchor":{"x":210,"y":872},"frames":[{"height":840,"width":1080,"x":330,"y":60},{"height":920,"width":1512,"x":0,"y":25}]}, "out": true},
+  {"name": "from the tests 2", "in": {"anchor":{"x":1600,"y":872},"frames":[{"height":840,"width":1080,"x":330,"y":60},{"height":920,"width":1512,"x":0,"y":25}]}, "out": false}
+]},
+{"id": "ExtensionPopupPlacement.withoutPage", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 3}
+]}
+]}

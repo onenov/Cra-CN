@@ -1,0 +1,23 @@
+{"format": 1, "source": "ThemeOverlay.swift", "functions": [
+{"id": "ThemeOverlay read and written", "takes": [["json", "ThemeOverlay"]], "gives": "ThemeOverlay", "cases": [
+  {"name": "edge 1", "in": {"json":"grain"}, "out": "grain"},
+  {"name": "edge 2", "in": {"json":"sand"}, "out": "sand"},
+  {"name": "edge 3", "in": {"json":"denim"}, "out": "denim"},
+  {"name": "edge 4", "in": {"json":"tweed"}, "out": "tweed"}
+]},
+{"id": "ThemeOverlay.dial", "takes": [], "gives": "[ThemeOverlay]", "cases": [
+  {"name": "value", "out": ["grain","sand","denim","tweed"]}
+]},
+{"id": "ThemeOverlay.isVisible(opacity:)", "takes": [["opacity", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"opacity":0.323333}, "out": true},
+  {"name": "edge 2", "in": {"opacity":255}, "out": true},
+  {"name": "edge 3", "in": {"opacity":-1}, "out": false},
+  {"name": "from the tests 1", "in": {"opacity":0.00196078431372549}, "out": false}
+]},
+{"id": "ThemeOverlay.next", "takes": [["self", "ThemeOverlay"]], "gives": "ThemeOverlay", "cases": [
+  {"name": "edge 1", "in": {"self":"grain"}, "out": "sand"},
+  {"name": "edge 2", "in": {"self":"sand"}, "out": "denim"},
+  {"name": "edge 3", "in": {"self":"denim"}, "out": "tweed"},
+  {"name": "edge 4", "in": {"self":"tweed"}, "out": "grain"}
+]}
+]}

@@ -1,0 +1,14 @@
+{"format": 1, "source": "ReloadMenuRows.swift", "functions": [
+{"id": "ReloadMenuRows.sections", "takes": [], "gives": "[[String]]", "cases": [
+  {"name": "value", "out": [["reload","hardReload"],["clearCookies"],["viewSource","devTools"]]}
+]},
+{"id": "ReloadMenuRows.shown(developerMode:)", "takes": [["developerMode", "Bool"]], "gives": "[[String]]", "cases": [
+  {"name": "edge 1", "in": {"developerMode":false}, "out": [["reload","hardReload"],["clearCookies"],["viewSource","devTools"]]},
+  {"name": "edge 2", "in": {"developerMode":true}, "out": [["reload","hardReload"],["clearCookies"],["viewSource","devTools"]]}
+]},
+{"id": "ReloadMenuRows.title(_:)", "takes": [["id", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"id":"hardReload"}, "out": "Refresh (Ignore Cache)"},
+  {"name": "edge 2", "in": {"id":"devToolsdevTools"}, "out": null},
+  {"name": "edge 3", "in": {"id":"reload"}, "out": "Reload"}
+]}
+]}

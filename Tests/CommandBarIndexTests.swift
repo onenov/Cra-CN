@@ -31,11 +31,14 @@ enum CommandBarIndexTests {
         crasOwnEnginesTakeTab()
         customSearchEnginesTakeTab()
         changedSiteShortcutTakesTab()
+        anAddedAmazonWinsOverTheBuiltInOne()
         dynamicAliasKeepsItsArgumentSeparator()
         oneWordHostFollowsTheProfilesHistory()
         siteSearchSeedWaitsForTheRows()
         actionsListsEveryCommand()
+        actionRowsShowTheirSymbols()
         arcsWordsFindCommands()
+        folderRowsAreNamedByTheirSection()
         lockCommandsFollowTheSpace()
         searchTabsHoldsMoreThanItShows()
         changedSiteShortcutHoldsOnceSeeded()
@@ -523,6 +526,30 @@ enum CommandBarIndexTests {
         withExtendedLifetime(bindings) {}
     }
 
+    // promise: #3216
+    /// amazon.in added in Settings ▸ Profiles is what Tab searches from "amazon", not the built-in amazon.com; removed, the
+    /// built-in one is back.
+    @MainActor
+    private static func anAddedAmazonWinsOverTheBuiltInOne() {
+        let store = AppComposition(clock: ManualScheduler()).store
+        let bindings = KeyBindingRegistry()
+        let engine = SuggestionEngine(store: store, bindings: bindings)
+        func search(_ typed: String) -> String? {
+            guard case .site(let site) = engine.suggestions(for: typed, mode: .newTab, currentTabID: nil).scope else { return nil }
+            return site.searchURL("lamp")
+        }
+        guard case .success(let added) = SearchEngines.shared.addCustom("https://www.amazon.in/s?k=%s", profileID: nil, store: store) else {
+            return check(false, "amazon.in is added")
+        }
+        engine.resetIndex()
+        check(search("amazon") == "https://www.amazon.in/s?k=lamp", "amazon searches amazon.in, the engine added")
+        check(search("amazon.com") == "https://www.amazon.com/s?k=lamp", "amazon.com typed out searches amazon.com")
+        SearchEngines.shared.removeCustom(added.id, store: store)
+        engine.resetIndex()
+        check(search("amazon") == "https://www.amazon.com/s?k=lamp", "removed, the built-in Amazon is back")
+        withExtendedLifetime(bindings) {}
+    }
+
     // promise: #2344
     /// "go/docs" opens once go was entered as an address in the bar's profile, and is searched again once that is gone.
     @MainActor
@@ -679,6 +706,20 @@ enum CommandBarIndexTests {
         check(ids("split").count > 5, "and every one the text names")
     }
 
+    // promise: #3208
+    /// Each action's row shows its own symbol, as in Arc: none has the plain ⌘ every row without one fell back to.
+    @MainActor
+    private static func actionRowsShowTheirSymbols() {
+        let store = AppComposition(clock: ManualScheduler()).store
+        let bindings = KeyBindingRegistry()
+        let engine = SuggestionEngine(store: store, bindings: bindings)
+        let rows = engine.suggestions(forActionsMatching: "", currentTabID: nil).items
+        let plain = rows.filter { $0.symbol == nil || $0.symbol == ActionSymbols.fallback }.map(\.id)
+        check(plain.isEmpty && rows.count > 60, "every action's row has its symbol (without: \(plain))")
+        let closeTab = engine.suggestions(for: "close tab", mode: .newTab, currentTabID: nil, folderSpace: nil).items.first { $0.id == "cmd:closeTab" }
+        check(closeTab?.symbol == "archivebox", "also outside Actions (\(String(describing: closeTab?.symbol)))")
+    }
+
     // promise: #929
     /// Typing "lock" offers what the space in front can do (Discussion #929), in the bar and in Actions.
     @MainActor
@@ -724,6 +765,43 @@ enum CommandBarIndexTests {
         check(bar.contains("cmd:clearToday"), "the unscoped bar knows Arc's words too (\(bar))")
         let window = engine.suggestions(for: "close wi", mode: .newTab, currentTabID: nil).items.map(\.id)
         check(!window.contains("cmd:closeWindow"), "Close Window stays out of the unscoped bar")
+    }
+
+    // promise: #2536
+    /// Open folders on cards ▸ Cards in Today only: a pinned folder is a Folder in the bar, with Arc's folder, and a group in Today
+    /// a Group with its first tab's icon. New Folder makes a pinned folder, so it has that name, and New Group with Tab
+    /// is still there. With cards everywhere all of them are groups, and turning the choice on while the bar is open shows.
+    @MainActor
+    private static func folderRowsAreNamedByTheirSection() {
+        let store = AppComposition(clock: ManualScheduler()).store
+        store.settings.folderCards = true
+        defer { store.settings.folderCards = false; store.settings.folderCardsTodayOnly = false }
+        let space = store.createSpace(title: "Bar folders", emoji: "🗂️", focus: true)
+        let folder = store.createFolder(named: "Zephyr pinned", in: space.pinnedContainerID).id
+        store.createTab(url: "https://pinned.example/bar-folders", in: space.id, select: false, parent: folder, index: 0)
+        let group = store.createFolder(named: "Zephyr", in: space.todayContainerID).id
+        store.createTab(url: "https://today.example/bar-folders", in: space.id, select: false, parent: group, index: 0)
+        let open = store.createTab(url: "https://open.example/bar-folders", in: space.id, select: true).id
+        let bindings = KeyBindingRegistry()
+        let engine = SuggestionEngine(store: store, bindings: bindings)
+        func row(_ id: String, for query: String) -> Suggestion? {
+            engine.suggestions(for: query, mode: .newTab, currentTabID: open, folderSpace: space.id).items.first { $0.id == id }
+        }
+        func command(_ id: String) -> String? {
+            engine.suggestions(forActionsMatching: "new", currentTabID: open).items.first { $0.id == "cmd:\(id)" }?.title
+        }
+        check(row("reveal:\(folder)", for: "zephyr pinned")?.subtitle == "Group" && row("folder:\(folder)", for: "zephyr pinned")?.subtitle == "Group",
+              "on cards everywhere a pinned folder is a Group")
+        check(command("newFolder") == "New Group", "and New Folder is New Group")
+
+        store.settings.folderCardsTodayOnly = true
+        let pinned = row("reveal:\(folder)", for: "zephyr pinned"), today = row("reveal:\(group)", for: "zephyr")
+        check(pinned?.subtitle == "Folder" && pinned?.faviconKey == nil && pinned?.symbol == "folder",
+              "with Cards in Today only a pinned folder is a Folder with Arc's folder (\(String(describing: pinned)))")
+        check(today?.subtitle == "Group" && today?.faviconKey != nil, "a group in Today is a Group with its tab's icon (\(String(describing: today)))")
+        check(row("folder:\(folder)", for: "zephyr pinned")?.subtitle == "Folder", "Pin to, which lists pinned folders, says Folder")
+        check(command("newFolder") == "New Folder", "New Folder is New Folder again")
+        check(command("newGroupWithTab") == "New Group with Tab", "and New Group with Tab is offered")
     }
 
     // promise: #2563

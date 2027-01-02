@@ -1,0 +1,18 @@
+{"format": 1, "source": "LocalAgentsSwitch.swift", "functions": [
+{"id": "LocalAgentsSwitch.after(asked:listening:wasSaved:)", "takes": [["asked", "Bool"], ["listening", "Bool"], ["wasSaved", "Bool"]], "gives": "LocalAgentsSwitch", "cases": [
+  {"name": "edge 1", "in": {"asked":false,"listening":false,"wasSaved":false}, "out": {"relinks":false,"saved":false}},
+  {"name": "edge 2", "in": {"asked":true,"listening":false,"wasSaved":false}, "out": {"relinks":false,"saved":false}},
+  {"name": "edge 3", "in": {"asked":false,"listening":false,"wasSaved":true}, "out": {"relinks":true,"saved":false}},
+  {"name": "edge 4", "in": {"asked":false,"listening":true,"wasSaved":false}, "out": {"relinks":false,"saved":false}},
+  {"name": "edge 5", "in": {"asked":false,"listening":true,"wasSaved":true}, "out": {"relinks":true,"saved":false}},
+  {"name": "edge 6", "in": {"asked":true,"listening":false,"wasSaved":true}, "out": {"relinks":true,"saved":false}},
+  {"name": "edge 7", "in": {"asked":true,"listening":true,"wasSaved":false}, "out": {"relinks":true,"saved":true}},
+  {"name": "edge 8", "in": {"asked":true,"listening":true,"wasSaved":true}, "out": {"relinks":false,"saved":true}}
+]},
+{"id": "LocalAgentsSwitch.keepsToThisRun(commandLine:dataFolder:)", "takes": [["commandLine", "Bool"], ["dataFolder", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"commandLine":false,"dataFolder":"/tmp/cra-scenario.x"}, "out": true},
+  {"name": "edge 2", "in": {"commandLine":false,"dataFolder":null}, "out": false},
+  {"name": "from the tests 1", "in": {"commandLine":true,"dataFolder":null}, "out": true},
+  {"name": "from the tests 2", "in": {"commandLine":true,"dataFolder":"/tmp/cra-scenario.x"}, "out": true}
+]}
+]}

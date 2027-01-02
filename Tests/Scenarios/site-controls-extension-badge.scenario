@@ -1,0 +1,19 @@
+# The pin badge on an extension's tile in the Site Control Center fades in with the pointer and out after it, over a tenth
+# of a second (#1815). Nothing else is hovered here, so nothing else in the panel fades (Tests/Motions).
+env CRA_TEST_REDUCE=off
+budget rss=800 stalls50=10
+extension ${FIXTURES}/Extension
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+cra://debug?windowSize=1280x800
+cra://open?url=${PAGE}?n=badge
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?siteControls=1
+until-log cra://debug?siteControlsRead=rest site controls names rest:
+cra://debug?siteControlsPress=Hover:Cra%20Scenario%20Fixture
+expect-log site controls fill Hover:Cra Scenario Fixture: 0\.10$
+wait 0.5
+cra://debug?siteControlsPress=Unhover:Cra%20Scenario%20Fixture
+expect-log site controls fill Unhover:Cra Scenario Fixture: 0\.10$
+wait 0.5
+reject-log fault:

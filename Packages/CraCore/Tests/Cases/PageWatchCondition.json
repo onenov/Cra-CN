@@ -1,0 +1,66 @@
+{"format": 1, "source": "PageWatchCondition.swift", "functions": [
+{"id": "PageWatchCondition read and written", "takes": [["json", "PageWatchCondition"]], "gives": "PageWatchCondition", "cases": [
+  {"name": "edge 1", "in": {"json":{"isReduction":false,"kind":"increases","limit":500,"quantity":"0reduction","question":"a limit without its amount"}}, "out": {"kind":"increases","limit":500,"quantity":"0reduction","question":"a limit without its amount"}},
+  {"name": "edge 2", "in": {"json":{"isReduction":true,"kind":"other","limit":300.01,"quantity":"A","question":"A"}}, "out": {"kind":"other","limit":300.01,"quantity":"A","question":"A"}},
+  {"name": "edge 3", "in": {"json":{"isReduction":false,"kind":"increases","quantity":"","question":"a\nb\tc"}}, "out": {"kind":"increases","quantity":"","question":"a b c"}},
+  {"name": "edge 4", "in": {"json":{"isReduction":true,"kind":"decreases","limit":617.25,"quantity":"0","question":""}}, "out": {"kind":"decreases","limit":617.25,"quantity":"0","question":""}},
+  {"name": "edge 5", "in": {"json":{"isReduction":false,"kind":"below","limit":100.99,"quantity":"true","question":"TRUE"}}, "out": {"kind":"below","limit":100.99,"quantity":"true","question":"TRUE"}},
+  {"name": "edge 6", "in": {"json":{"isReduction":true,"kind":"increases","limit":300.01,"quantity":"<b class=\"x\">&amp;</b>","question":""}}, "out": {"kind":"increases","limit":300.01,"quantity":"<b class=\"x\">&amp;</b>","question":""}},
+  {"name": "edge 7", "in": {"json":{"isReduction":false,"kind":"increases","limit":null,"quantity":"0reduction","question":"a limit without its amount"}}, "out": {"kind":"increases","quantity":"0reduction","question":"a limit without its amount"}},
+  {"name": "edge 8", "in": {"json":{"isReduction":true,"kind":"increases","limit":300.01,"quantity":"<b class=\"x\">&amp;</b>","question":"<b class=\"x\">&amp;</b>"}}, "out": {"kind":"increases","limit":300.01,"quantity":"<b class=\"x\">&amp;</b>","question":"<b class=\"x\">&amp;</b>"}},
+  {"name": "edge 9", "in": {"json":{"isReduction":true,"kind":"other","quantity":"👩‍👩‍👧🇩🇰/a limit without its amount","question":""}}, "out": {"kind":"other","quantity":"👩‍👩‍👧🇩🇰/a limit without its amount","question":""}},
+  {"name": "edge 10", "in": {"json":{"isReduction":true,"kind":"increases","limit":-400,"quantity":"[1,2]","question":"a limit without its amount"}}, "out": {"kind":"increases","limit":-400,"quantity":"[1,2]","question":"a limit without its amount"}}
+]},
+{"id": "PageWatchCondition.Kind read and written", "takes": [["json", "PageWatchCondition.Kind"]], "gives": "PageWatchCondition.Kind", "cases": [
+  {"name": "edge 1", "in": {"json":"below"}, "out": "below"},
+  {"name": "edge 2", "in": {"json":"decreases"}, "out": "decreases"},
+  {"name": "edge 3", "in": {"json":"above"}, "out": "above"},
+  {"name": "edge 4", "in": {"json":"increases"}, "out": "increases"},
+  {"name": "edge 5", "in": {"json":"other"}, "out": "other"}
+]},
+{"id": "PageWatchCondition.decide(before:after:)", "takes": [["self", "PageWatchCondition"], ["before", "Double?"], ["after", "Double?"]], "gives": "Bool?", "cases": [
+  {"name": "edge 1", "in": {"after":348.99,"before":1,"self":{"isReduction":false,"kind":"above","limit":11,"quantity":"under it already, and rising","question":"a drop that stays abovethe price rises"}}, "out": true},
+  {"name": "edge 2", "in": {"after":350.99,"before":0.99,"self":{"isReduction":false,"kind":"increases","limit":0.49,"quantity":"q","question":""}}, "out": true},
+  {"name": "edge 3", "in": {"after":null,"before":null,"self":{"isReduction":false,"kind":"decreases","limit":150,"quantity":"","question":"EU 42"}}, "out": null},
+  {"name": "edge 4", "in": {"after":0,"before":null,"self":{"isReduction":false,"kind":"above","limit":1000,"quantity":"a further drop","question":""}}, "out": false},
+  {"name": "edge 5", "in": {"after":-24,"before":33,"self":{"isReduction":false,"kind":"other","limit":256,"quantity":"#ff8800","question":"{\"a\":1}"}}, "out": null},
+  {"name": "edge 6", "in": {"after":29,"before":-300,"self":{"isReduction":false,"kind":"decreases","quantity":"q","question":""}}, "out": false},
+  {"name": "edge 7", "in": {"after":null,"before":1000,"self":{"isReduction":false,"kind":"decreases","quantity":"q","question":"q"}}, "out": null},
+  {"name": "edge 8", "in": {"after":null,"before":60.01,"self":{"isReduction":true,"kind":"increases","limit":60.01,"quantity":"","question":"price"}}, "out": null},
+  {"name": "edge 9", "in": {"after":319.99,"before":318.99,"self":{"isReduction":false,"kind":"below","limit":1.5,"quantity":"Reduction","question":"Reduction"}}, "out": false},
+  {"name": "edge 10", "in": {"after":2.49,"before":31,"self":{"isReduction":true,"kind":"below","limit":269.99,"quantity":"the price dops below $300","question":"#ff8800"}}, "out": true},
+  {"name": "edge 11", "in": {"after":1.5,"before":36.78,"self":{"isReduction":false,"kind":"increases","limit":35.78,"quantity":"a\nb\tc","question":"a limit without its amount"}}, "out": false},
+  {"name": "edge 12", "in": {"after":12,"before":null,"self":{"isReduction":true,"kind":"below","limit":379.99,"quantity":"","question":"price"}}, "out": true},
+  {"name": "edge 13", "in": {"after":null,"before":1000,"self":{"isReduction":false,"kind":"decreases","limit":null,"quantity":"q","question":"q"}}, "out": null},
+  {"name": "from the tests 1", "in": {"after":2,"before":1,"self":{"kind":"other","quantity":"","question":"q"}}, "out": null},
+  {"name": "from the tests 2", "in": {"after":300,"before":null,"self":{"kind":"decreases","quantity":"","question":"q"}}, "out": null},
+  {"name": "from the tests 3", "in": {"after":300,"before":null,"self":{"kind":"increases","quantity":"","question":"q"}}, "out": null},
+  {"name": "from the tests 4", "in": {"after":29,"before":25,"self":{"kind":"above","limit":30,"quantity":"","question":"q"}}, "out": false},
+  {"name": "from the tests 5", "in": {"after":31,"before":25,"self":{"kind":"above","limit":30,"quantity":"","question":"q"}}, "out": true},
+  {"name": "from the tests 6", "in": {"after":33,"before":35,"self":{"kind":"above","limit":30,"quantity":"","question":"q"}}, "out": false},
+  {"name": "from the tests 7", "in": {"after":319.99,"before":349.99,"self":{"kind":"decreases","quantity":"","question":"q"}}, "out": true},
+  {"name": "from the tests 8", "in": {"after":349.99,"before":349.99,"self":{"kind":"increases","quantity":"","question":"q"}}, "out": false}
+]},
+{"id": "PageWatchCondition.isNumeric", "takes": [["self", "PageWatchCondition"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"isReduction":true,"kind":"decreases","limit":-0.01,"quantity":" ","question":" it is back\nin stock .no name for the number: the sentence"}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"isReduction":false,"kind":"other","quantity":"  ","question":""}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"isReduction":false,"kind":"other","limit":null,"quantity":"  ","question":""}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"isReduction":true,"kind":"decreases","limit":400,"quantity":"a","question":""}}, "out": true},
+  {"name": "edge 5", "in": {"self":{"isReduction":false,"kind":"above","limit":0,"quantity":"#ff8800","question":""}}, "out": true},
+  {"name": "edge 6", "in": {"self":{"isReduction":true,"kind":"other","limit":399,"quantity":"a\nb\tc","question":"a\nb\tc"}}, "out": false},
+  {"name": "edge 7", "in": {"self":{"isReduction":false,"kind":"below","limit":64,"quantity":"Hello World","question":"q {\"a\":1}"}}, "out": true},
+  {"name": "edge 8", "in": {"self":{"isReduction":true,"kind":"other","limit":399,"quantity":"a\nb\tc","question":"it gets cheaper"}}, "out": false}
+]},
+{"id": "PageWatchCondition.judgedAtBaseline", "takes": [["self", "PageWatchCondition"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"isReduction":false,"kind":"below","limit":3600,"quantity":"Did it?.{\"a\":1}","question":"Did it?.{\"a\":1}"}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"isReduction":false,"kind":"decreases","quantity":"st","question":"a"}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"isReduction":true,"kind":"increases","limit":1.25,"quantity":"","question":"a\nb\tc"}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"isReduction":false,"kind":"below","limit":5,"quantity":"?","question":"a"}}, "out": true},
+  {"name": "edge 5", "in": {"self":{"isReduction":true,"kind":"below","limit":3600,"quantity":" ","question":""}}, "out": true},
+  {"name": "edge 6", "in": {"self":{"isReduction":true,"kind":"increases","limit":null,"quantity":"price","question":"price"}}, "out": false},
+  {"name": "edge 7", "in": {"self":{"isReduction":true,"kind":"above","limit":5,"quantity":"?","question":"<b class=\"x\">&amp;</b>"}}, "out": true}
+]},
+{"id": "PageWatchCondition.maximumTextLength", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 300}
+]}
+]}

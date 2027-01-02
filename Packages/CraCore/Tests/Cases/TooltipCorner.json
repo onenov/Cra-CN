@@ -1,0 +1,12 @@
+{"format": 1, "source": "TooltipCorner.swift", "functions": [
+{"id": "TooltipCorner.pointed(followsPointer:above:pushedSideways:)", "takes": [["followsPointer", "Bool"], ["above", "Bool"], ["pushedSideways", "Bool"]], "gives": "TooltipCorner?", "cases": [
+  {"name": "edge 1", "in": {"above":false,"followsPointer":false,"pushedSideways":false}, "out": "topLeading"},
+  {"name": "edge 2", "in": {"above":false,"followsPointer":false,"pushedSideways":true}, "out": null},
+  {"name": "edge 3", "in": {"above":true,"followsPointer":false,"pushedSideways":false}, "out": "bottomLeading"},
+  {"name": "edge 4", "in": {"above":true,"followsPointer":false,"pushedSideways":true}, "out": null},
+  {"name": "edge 5", "in": {"above":false,"followsPointer":true,"pushedSideways":false}, "out": "topLeading"},
+  {"name": "edge 6", "in": {"above":false,"followsPointer":true,"pushedSideways":true}, "out": "topLeading"},
+  {"name": "edge 7", "in": {"above":true,"followsPointer":true,"pushedSideways":false}, "out": "bottomLeading"},
+  {"name": "edge 8", "in": {"above":true,"followsPointer":true,"pushedSideways":true}, "out": "bottomLeading"}
+]}
+]}

@@ -78,13 +78,13 @@ final class FolderPreviewController {
     /// The controller is shared, so a transition in another browser window leaves it alone.
     func sidebarWillMove(_ ui: SidebarUIState) {
         if pendingList?.ui === ui {
-            pendingList?.clearFolderPreviewHover()
+            pendingList?.clearHover()
             showWork?.cancel()
             showWork = nil
             pendingList = nil
         }
         if list?.ui === ui {
-            list?.clearFolderPreviewHover()
+            list?.clearHover()
             close(keepingNext: true, animated: false)
         }
     }
@@ -125,7 +125,8 @@ final class FolderPreviewController {
         guard !items.isEmpty else { return }
         let group: TabGroupCards.Group = folder.isLiveFolder ? .liveFolder : folder.isTabGroup ? .tidyTabs
             : folder.isLinkGroup ? .linkGroup : .folder
-        let adds = TabGroupCards.previewAddsTab(group, cards: list.store.settings.folderCards)
+        let cards = list.store.cards(for: id)
+        let adds = TabGroupCards.previewAddsTab(group, cards: cards)
         let wasOpen = isOpen
         closeWork?.cancel()
         self.list = list
@@ -134,7 +135,7 @@ final class FolderPreviewController {
         extended = false
         let panel = self.panel ?? FolderPreviewPanel()
         self.panel = panel
-        let untitled = TabGroupEdits.containerName(cards: list.store.settings.folderCards)
+        let untitled = TabGroupEdits.containerName(cards: cards)
         panel.preview.show(title: folder.title ?? untitled, items: items, adds: adds)
         // Right of the sidebar (left of one on the right, #464), centred on the folder, kept 18 pt inside the window.
         let size = NSSize(width: FolderPreviewMetrics.width, height: FolderPreviewMetrics.height(rows: items.count + (adds ? 1 : 0)))

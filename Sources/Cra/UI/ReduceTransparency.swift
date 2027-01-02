@@ -14,6 +14,8 @@ final class ReduceTransparency: @unchecked Sendable {
     static let changed = Notification.Name("CraReduceTransparencyChanged")
     /// Written on the main thread only.
     private(set) var isOn = ReduceTransparency.testOff ? false : NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+    /// Why it is on, for Settings (#3105); nil while it is off.
+    private(set) var reason: FlatLook.Reason?
     @ObservationIgnored private var forced: Bool? = ReduceTransparency.testOff ? false : nil
     /// CRA_TEST_REDUCE=off: off from the start in a test copy, as ReduceMotion (GitHub's virtual Mac has it on).
     private static var testOff: Bool { ProcessInfo.processInfo.environment["CRA_TEST_REDUCE"] == "off" }
@@ -44,8 +46,10 @@ final class ReduceTransparency: @unchecked Sendable {
     }
 
     @MainActor private func update() {
-        let on = FlatLook.draws(reduceTransparency: forced ?? NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency,
-                                powerSaving: savesPower)
+        let why = FlatLook.reason(reduceTransparency: forced ?? NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency,
+                                  powerSaving: savesPower)
+        if why != reason { reason = why }
+        let on = why != nil
         guard on != isOn else { return }
         isOn = on
         NotificationCenter.default.post(name: Self.changed, object: nil)

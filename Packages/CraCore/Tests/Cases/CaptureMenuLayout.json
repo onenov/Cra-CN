@@ -1,0 +1,94 @@
+{"format": 1, "source": "CaptureMenuLayout.swift", "functions": [
+{"id": "CaptureMenuLayout.bottom", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5.5}
+]},
+{"id": "CaptureMenuLayout.defaultRow(_:filter:)", "takes": [["sections", "[[CaptureMenuLayout.Row]]"], ["filter", "String"]], "gives": "CaptureMenuLayout.Row?", "cases": [
+  {"name": "edge 1", "in": {"filter":"Retake","sections":[[{"item":"save","title":""},{"item":"edit","title":"mov.mov"}],[{"item":"message","title":"{\"a\":1}"},{"item":"message","title":""},{"item":"save","title":"mov.-1"},{"item":"newEasel","title":"https://github.com/crabrowser/cra/issues/822.a"}],[{"item":"newEasel","title":"mov"}],[{"item":"message","title":" https://github.com/crabrowser/cra/issues/822 "},{"item":"message","title":"what is this?"},{"item":"save","title":"x"},{"item":"copy","title":"  https://github.com/crabrowser/cra/issues/822  "},{"item":"message","title":"https://example.com/"},{"item":"message","title":"Untitled Easel"}]]}, "out": {"item":"save","title":""}},
+  {"name": "edge 2", "in": {"filter":"A","sections":[[],[{"item":"copy","title":" mov "}],[{"item":{"easel":["00000002-0000-4000-8000-000000000002"]},"title":"A"},{"item":"edit","title":""},{"item":{"easel":["00000004-0000-4000-8000-000000000004"]},"title":" 0 "}]]}, "out": null},
+  {"name": "edge 3", "in": {"filter":"mov","sections":[[{"item":"library","title":"mov"}]]}, "out": {"item":"library","title":"mov"}},
+  {"name": "edge 4", "in": {"filter":"","sections":[[{"item":"edit","title":"mov"},{"item":"library","title":"RETAKE"}],[{"item":"message","title":"null"}]]}, "out": null},
+  {"name": "edge 5", "in": {"filter":"MOV","sections":[[{"item":"copy","title":"  "},{"item":"save","title":"Saved to Library"}]]}, "out": {"item":"copy","title":"  "}},
+  {"name": "edge 6", "in": {"filter":"mov","sections":[]}, "out": null},
+  {"name": "edge 7", "in": {"filter":"Saved to Library","sections":[[{"item":"save","title":"Save to Library"},{"item":"message","title":"æøå É 日本語"},{"item":"edit","title":"Edit"}],[{"item":"save","title":"mov"},{"item":"save","title":"  "},{"item":"newEasel","title":"[1,2]"}],[],[{"item":"newEasel","title":"Saved to Library"}],[{"item":"save","title":"æ"},{"item":"save","title":"sub.example.co"},{"item":"library","title":"mov"}],[{"item":{"easel":["00000003-0000-4000-8000-000000000003"]},"title":"mov"}]]}, "out": {"item":"save","title":"Save to Library"}},
+  {"name": "edge 8", "in": {"filter":"mov","sections":[[{"item":"edit","title":""},{"item":"edit","title":""}],[{"item":{"easel":["00000007-0000-4000-8000-000000000007"]},"title":"  "},{"item":{"easel":["00000008-0000-4000-8000-000000000008"]},"title":""},{"item":"library","title":"https://github.com/crabrowser/cra/issues/822"}],[{"item":"library","title":""},{"item":"newEasel","title":"mov"}],[{"item":"newEasel","title":"007"},{"item":"save","title":"Retakemov"},{"item":"edit","title":""}]]}, "out": {"item":"edit","title":""}},
+  {"name": "from the tests 1", "in": {"filter":"mov","sections":[[{"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":"Movies"}]]}, "out": {"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":"Movies"}},
+  {"name": "from the tests 2", "in": {"filter":"","sections":[[{"item":"library","title":"Save to Library"},{"item":"copy","title":"Copy"},{"item":"save","title":"Save..."},{"item":"message","title":"Send via iMessage..."}],[{"item":"edit","title":"Edit"},{"item":"retake","title":"Retake"}],[{"item":"newEasel","title":"New Easel"},{"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":"Test"}]]}, "out": null}
+]},
+{"id": "CaptureMenuLayout.easelLimit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "CaptureMenuLayout.fieldGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 7.5}
+]},
+{"id": "CaptureMenuLayout.fieldHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "CaptureMenuLayout.fieldInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "CaptureMenuLayout.fieldKeeps(commandKey:)", "takes": [["commandKey", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"commandKey":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "out": false},
+  {"name": "edge 2", "in": {"commandKey":"z"}, "out": true},
+  {"name": "word a", "in": {"commandKey":"a"}, "out": true},
+  {"name": "word v", "in": {"commandKey":"v"}, "out": true},
+  {"name": "word x", "in": {"commandKey":"x"}, "out": true}
+]},
+{"id": "CaptureMenuLayout.fieldTop", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "CaptureMenuLayout.header", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 49.5}
+]},
+{"id": "CaptureMenuLayout.height(_:)", "takes": [["sections", "[[CaptureMenuLayout.Row]]"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"sections":[[{"item":"retake","title":"Copy"},{"item":"save","title":"moveasel 8"},{"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":"A"}],[{"item":"library","title":""},{"item":"save","title":"-1"},{"item":"edit","title":"||ads.example.com^"},{"item":{"easel":["00000002-0000-4000-8000-000000000002"]},"title":"mov"}]]}, "out": 344},
+  {"name": "edge 2", "in": {"sections":[[{"item":"library","title":"mov"},{"item":"message","title":"Easel "}],[{"item":"retake","title":"Saved to Library"}],[{"item":"message","title":"Easel 8"}],[{"item":"edit","title":"mov"},{"item":"copy","title":"  spaced  out "},{"item":"newEasel","title":"Easel 8/Send via iMessage..."}],[{"item":"save","title":"mov"}],[{"item":"message","title":"Untitled Easel"},{"item":"edit","title":"Easel "},{"item":"newEasel","title":""},{"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":"Untitled Easeleasel 8"}]]}, "out": 580},
+  {"name": "edge 3", "in": {"sections":[[{"item":"copy","title":"keyvalue"}]]}, "out": 95},
+  {"name": "edge 4", "in": {"sections":[[{"item":"newEasel","title":"SAVE..."},{"item":"copy","title":"Untitled Easel"},{"item":"edit","title":"Untitled Easel"}]]}, "out": 175},
+  {"name": "edge 5", "in": {"sections":[[{"item":"message","title":""},{"item":"save","title":"Mov"}],[]]}, "out": 144},
+  {"name": "edge 6", "in": {"sections":[[{"item":"message","title":"Untitled Easel"},{"item":"retake","title":"Untitled Easel"},{"item":{"easel":["00000005-0000-4000-8000-000000000005"]},"title":"Easel 8"}],[{"item":"save","title":"%2F%zz"},{"item":"library","title":"Untitled Easel"},{"item":"save","title":"ov"},{"item":"newEasel","title":""}],[{"item":"save","title":"mov"},{"item":"save","title":"  "},{"item":"copy","title":"Easel "},{"item":"library","title":"movmov"}],[{"item":"retake","title":"mov"},{"item":"edit","title":"mov"}]]}, "out": 602},
+  {"name": "edge 7", "in": {"sections":[[{"item":"edit","title":" 0 "},{"item":"save","title":" 0 "},{"item":{"easel":["00000005-0000-4000-8000-000000000005"]},"title":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}],[{"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":"0"},{"item":"message","title":" a "},{"item":"save","title":"z"}],[{"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":"easel 8mov"},{"item":"library","title":"Easel 8"},{"item":"retake","title":"what is this?"},{"item":"newEasel","title":"https://example.com/"},{"item":"newEasel","title":"COPY"},{"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":"Copy"}],[{"item":"save","title":"mov"}],[{"item":"newEasel","title":"what is this?"}],[{"item":"library","title":"0"},{"item":"copy","title":"Easel "},{"item":"save","title":"Copy"},{"item":{"easel":["00000004-0000-4000-8000-000000000004"]},"title":"Retake"}]]}, "out": 820},
+  {"name": "edge 8", "in": {"sections":[]}, "out": 55},
+  {"name": "edge 9", "in": {"sections":[[{"item":"library","title":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},{"item":"save","title":"Easel "}],[{"item":"newEasel","title":""},{"item":"retake","title":"mov/Easel "},{"item":"message","title":"mov"},{"item":"newEasel","title":"x"},{"item":"message","title":"x"},{"item":"retake","title":"a"}],[{"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":" ||ads.example.com^ "}],[{"item":"message","title":" "},{"item":"retake","title":""}],[{"item":"message","title":"||ads.example.com^"}],[{"item":"save","title":""},{"item":"edit","title":"007"},{"item":"retake","title":"Edit"}]]}, "out": 700},
+  {"name": "from the tests 1", "in": {"sections":[[{"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":"Movies"}]]}, "out": 95}
+]},
+{"id": "CaptureMenuLayout.keepsCaptureOpen(_:)", "takes": [["item", "CaptureMenuLayout.Item"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"item":"copy"}, "out": true},
+  {"name": "from the tests 2", "in": {"item":{"easel":["00000001-0000-4000-8000-000000000001"]}}, "out": false},
+  {"name": "from the tests 3", "in": {"item":"edit"}, "out": false},
+  {"name": "from the tests 4", "in": {"item":"save"}, "out": true},
+  {"name": "from the tests 5", "in": {"item":"retake"}, "out": false},
+  {"name": "from the tests 6", "in": {"item":"message"}, "out": true},
+  {"name": "from the tests 7", "in": {"item":"newEasel"}, "out": false},
+  {"name": "edge 1", "in": {"item":"library"}, "out": true}
+]},
+{"id": "CaptureMenuLayout.rowHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "CaptureMenuLayout.sectionGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 9}
+]},
+{"id": "CaptureMenuLayout.sections(easels:filter:maxHeight:inLibrary:)", "takes": [["easels", "[CaptureMenuLayout.Destination]"], ["filter", "String"], ["maxHeight", "CGFloat"], ["inLibrary", "Bool"]], "gives": "[[CaptureMenuLayout.Row]]", "cases": [
+  {"name": "edge 1", "in": {"easels":[{"id":"00000007-0000-4000-8000-000000000007","title":"Save..."},{"id":"00000005-0000-4000-8000-000000000005","title":"Save..."},{"id":"00000004-0000-4000-8000-000000000004","title":"SAVE TO LIBRARY"}],"filter":"Save...","inLibrary":false,"maxHeight":2.01}, "out": [[{"item":"save","title":"Save..."}]]},
+  {"name": "edge 2", "in": {"easels":[{"id":"00000001-0000-4000-8000-000000000001","title":"New Easel a,b;c"},{"id":"00000001-0000-4000-8000-000000000001","title":"x"}],"filter":"  ","inLibrary":false,"maxHeight":11}, "out": [[{"item":"library","title":"Save to Library"},{"item":"copy","title":"Copy"},{"item":"save","title":"Save..."},{"item":"message","title":"Send via iMessage..."}],[{"item":"edit","title":"Edit"},{"item":"retake","title":"Retake"}],[{"item":"newEasel","title":"New Easel"}]]},
+  {"name": "edge 3", "in": {"easels":[{"id":"00000007-0000-4000-8000-000000000007","title":"Sendvia iMessage..."},{"id":"00000007-0000-4000-8000-000000000007","title":""},{"id":"00000001-0000-4000-8000-000000000001","title":" Copy "}],"filter":"","inLibrary":false,"maxHeight":1}, "out": [[{"item":"library","title":"Save to Library"},{"item":"copy","title":"Copy"},{"item":"save","title":"Save..."},{"item":"message","title":"Send via iMessage..."}],[{"item":"edit","title":"Edit"},{"item":"retake","title":"Retake"}],[{"item":"newEasel","title":"New Easel"}]]},
+  {"name": "edge 4", "in": {"easels":[],"filter":" mov ","inLibrary":false,"maxHeight":-1}, "out": []},
+  {"name": "edge 5", "in": {"easels":[{"id":"00000005-0000-4000-8000-000000000005","title":"New Easel"},{"id":"00000002-0000-4000-8000-000000000002","title":"Save to Library"},{"id":"00000003-0000-4000-8000-000000000003","title":"New Ease"}],"filter":"New Easel","inLibrary":false,"maxHeight":3.5}, "out": [[{"item":"newEasel","title":"New Easel"}]]},
+  {"name": "edge 6", "in": {"easels":[{"id":"00000003-0000-4000-8000-000000000003","title":"Save to Library"},{"id":"00000004-0000-4000-8000-000000000004","title":"Save..."},{"id":"00000003-0000-4000-8000-000000000003","title":"Save..."},{"id":"00000008-0000-4000-8000-000000000008","title":"Edit"}],"filter":"SAVE TO LIBRARY","inLibrary":false,"maxHeight":273}, "out": [[{"item":"library","title":"Save to Library"}],[{"item":{"easel":["00000003-0000-4000-8000-000000000003"]},"title":"Save to Library"}]]},
+  {"name": "edge 7", "in": {"easels":[{"id":"00000001-0000-4000-8000-000000000001","title":"zzz"}],"filter":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","inLibrary":false,"maxHeight":500}, "out": []},
+  {"name": "edge 8", "in": {"easels":[{"id":"00000004-0000-4000-8000-000000000004","title":"zzz"}],"filter":"","inLibrary":false,"maxHeight":500}, "out": [[{"item":"library","title":"Save to Library"},{"item":"copy","title":"Copy"},{"item":"save","title":"Save..."},{"item":"message","title":"Send via iMessage..."}],[{"item":"edit","title":"Edit"},{"item":"retake","title":"Retake"}],[{"item":"newEasel","title":"New Easel"},{"item":{"easel":["00000004-0000-4000-8000-000000000004"]},"title":"zzz"}]]},
+  {"name": "edge 9", "in": {"easels":[{"id":"00000003-0000-4000-8000-000000000003","title":"Send via iMessage..."},{"id":"00000001-0000-4000-8000-000000000001","title":"New Easel"},{"id":"00000002-0000-4000-8000-000000000002","title":"New Easel"}],"filter":"key=value","inLibrary":true,"maxHeight":499}, "out": []},
+  {"name": "edge 10", "in": {"easels":[{"id":"00000003-0000-4000-8000-000000000003","title":"Save..."},{"id":"00000004-0000-4000-8000-000000000004","title":"Save..."},{"id":"00000003-0000-4000-8000-000000000003","title":"Save to Library"},{"id":"00000008-0000-4000-8000-000000000008","title":"Edit"}],"filter":"Save...","inLibrary":false,"maxHeight":273}, "out": [[{"item":"save","title":"Save..."}],[{"item":{"easel":["00000003-0000-4000-8000-000000000003"]},"title":"Save..."},{"item":{"easel":["00000004-0000-4000-8000-000000000004"]},"title":"Save..."}]]},
+  {"name": "edge 11", "in": {"easels":[{"id":"00000006-0000-4000-8000-000000000006","title":"Hello World"},{"id":"00000008-0000-4000-8000-000000000008","title":"👩‍👩‍👧🇩🇰"},{"id":"00000006-0000-4000-8000-000000000006","title":" New Easel "},{"id":"00000006-0000-4000-8000-000000000006","title":""},{"id":"00000006-0000-4000-8000-000000000006","title":"Edit"},{"id":"00000003-0000-4000-8000-000000000003","title":""}],"filter":" mov .Edit","inLibrary":false,"maxHeight":1}, "out": []},
+  {"name": "from the tests 1", "in": {"easels":[],"filter":"","inLibrary":true,"maxHeight":"Infinity"}, "out": [[{"item":"library","title":"Saved to Library"},{"item":"copy","title":"Copy"},{"item":"save","title":"Save..."},{"item":"message","title":"Send via iMessage..."}],[{"item":"edit","title":"Edit"},{"item":"retake","title":"Retake"}],[{"item":"newEasel","title":"New Easel"}]]},
+  {"name": "from the tests 2", "in": {"easels":[],"filter":"","inLibrary":false,"maxHeight":"Infinity"}, "out": [[{"item":"library","title":"Save to Library"},{"item":"copy","title":"Copy"},{"item":"save","title":"Save..."},{"item":"message","title":"Send via iMessage..."}],[{"item":"edit","title":"Edit"},{"item":"retake","title":"Retake"}],[{"item":"newEasel","title":"New Easel"}]]},
+  {"name": "from the tests 3", "in": {"easels":[],"filter":"save","inLibrary":true,"maxHeight":"Infinity"}, "out": [[{"item":"library","title":"Saved to Library"},{"item":"save","title":"Save..."}]]},
+  {"name": "from the tests 4", "in": {"easels":[{"id":"00000001-0000-4000-8000-000000000001","title":""}],"filter":"","inLibrary":false,"maxHeight":"Infinity"}, "out": [[{"item":"library","title":"Save to Library"},{"item":"copy","title":"Copy"},{"item":"save","title":"Save..."},{"item":"message","title":"Send via iMessage..."}],[{"item":"edit","title":"Edit"},{"item":"retake","title":"Retake"}],[{"item":"newEasel","title":"New Easel"},{"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":"Untitled Easel"}]]},
+  {"name": "from the tests 5", "in": {"easels":[{"id":"00000001-0000-4000-8000-000000000001","title":"Test"}],"filter":"","inLibrary":false,"maxHeight":"Infinity"}, "out": [[{"item":"library","title":"Save to Library"},{"item":"copy","title":"Copy"},{"item":"save","title":"Save..."},{"item":"message","title":"Send via iMessage..."}],[{"item":"edit","title":"Edit"},{"item":"retake","title":"Retake"}],[{"item":"newEasel","title":"New Easel"},{"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":"Test"}]]},
+  {"name": "from the tests 6", "in": {"easels":[{"id":"00000001-0000-4000-8000-000000000001","title":"Test"}],"filter":"zzz","inLibrary":false,"maxHeight":"Infinity"}, "out": []},
+  {"name": "from the tests 7", "in": {"easels":[{"id":"00000001-0000-4000-8000-000000000001","title":"Test"},{"id":"00000002-0000-4000-8000-000000000002","title":"Movies"}],"filter":"E","inLibrary":false,"maxHeight":"Infinity"}, "out": [[{"item":"library","title":"Save to Library"},{"item":"save","title":"Save..."},{"item":"message","title":"Send via iMessage..."}],[{"item":"edit","title":"Edit"},{"item":"retake","title":"Retake"}],[{"item":"newEasel","title":"New Easel"},{"item":{"easel":["00000001-0000-4000-8000-000000000001"]},"title":"Test"},{"item":{"easel":["00000002-0000-4000-8000-000000000002"]},"title":"Movies"}]]},
+  {"name": "from the tests 8", "in": {"easels":[{"id":"00000001-0000-4000-8000-000000000001","title":"Test"},{"id":"00000002-0000-4000-8000-000000000002","title":"Movies"}],"filter":"mov","inLibrary":false,"maxHeight":"Infinity"}, "out": [[{"item":{"easel":["00000002-0000-4000-8000-000000000002"]},"title":"Movies"}]]}
+]},
+{"id": "CaptureMenuLayout.width", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 273}
+]}
+]}

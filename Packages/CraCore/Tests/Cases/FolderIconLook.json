@@ -1,0 +1,64 @@
+{"format": 1, "source": "FolderIconLook.swift", "functions": [
+{"id": "FolderIconLook.drawn(_:enabled:)", "takes": [["folder", "SidebarItem"], ["enabled", "Bool"]], "gives": "FolderIconLook", "cases": [
+  {"name": "from the tests 1", "in": {"enabled":true,"folder":{"children":[],"createdAt":"2026-12-29T21:23:14.424Z","data":{"folder":{}},"folderEmoji":"🍕","id":"00000001-0000-4000-8000-000000000001","isUnread":false,"title":"Food"}}, "out": {"pick":{"emoji":["🍕"]},"replacesFolder":false}},
+  {"name": "from the tests 2", "in": {"enabled":true,"folder":{"children":[],"createdAt":"2026-12-29T21:23:20.405Z","data":{"folder":{}},"id":"00000001-0000-4000-8000-000000000001","isUnread":false,"liveFolder":{"filter":{"attributes":7,"hiddenRepositories":[]},"hiddenItems":[],"source":"gitlab","ssoOrganizations":[]},"parentID":"00000002-0000-4000-8000-000000000002","title":"Merge Requests"}}, "out": {"pick":null,"replacesFolder":false}},
+  {"name": "from the tests 3", "in": {"enabled":true,"folder":{"children":[],"createdAt":"2026-12-29T21:23:20.377Z","data":{"folder":{}},"folderSymbol":"star","id":"00000001-0000-4000-8000-000000000001","isUnread":false,"parentID":"00000002-0000-4000-8000-000000000002","title":"Star"}}, "out": {"pick":{"arc":["star"]},"replacesFolder":false}},
+  {"name": "from the tests 4", "in": {"enabled":true,"folder":{"children":[],"createdAt":"2026-12-29T21:23:14.424Z","data":{"folder":{}},"folderIconReplaces":true,"id":"00000001-0000-4000-8000-000000000001","isUnread":false,"title":"Food"}}, "out": {"pick":null,"replacesFolder":false}},
+  {"name": "from the tests 5", "in": {"enabled":false,"folder":{"children":[],"createdAt":"2026-12-29T21:23:14.450Z","data":{"folder":{}},"folderEmoji":"🍕","folderIconReplaces":true,"id":"00000001-0000-4000-8000-000000000001","isUnread":false,"title":"Food"}}, "out": {"pick":null,"replacesFolder":false}},
+  {"name": "from the tests 6", "in": {"enabled":false,"folder":{"children":[],"createdAt":"2026-12-29T21:23:14.450Z","data":{"folder":{}},"folderIconReplaces":true,"folderSystemSymbol":"fork.knife","id":"00000001-0000-4000-8000-000000000001","isUnread":false,"title":"Food"}}, "out": {"pick":{"system":["fork.knife"]},"replacesFolder":false}},
+  {"name": "from the tests 7", "in": {"enabled":true,"folder":{"children":[],"createdAt":"2026-12-29T21:23:20.405Z","data":{"folder":{}},"id":"00000001-0000-4000-8000-000000000001","isUnread":false,"parentID":"00000002-0000-4000-8000-000000000002","pluginFolder":{"filter":{"attributes":7,"hiddenRepositories":[]},"hiddenItems":[],"plugin":{"filters":[],"id":"cra.github","sessionOrigins":[],"settings":{},"state":{}},"source":"plugin","ssoOrganizations":[]},"title":"Pull Requests"}}, "out": {"pick":null,"replacesFolder":false}},
+  {"name": "from the tests 8", "in": {"enabled":true,"folder":{"children":["00000001-0000-4000-8000-000000000001"],"createdAt":"2026-12-29T21:23:14.952Z","data":{"folder":{}},"id":"00000002-0000-4000-8000-000000000002","isUnread":false,"parentID":"00000003-0000-4000-8000-000000000003","title":"Work folder"}}, "out": {"pick":null,"replacesFolder":false}},
+  {"name": "edge 1", "in": {"enabled":true,"folder":{"children":[],"createdAt":"2026-01-22T12:00:00Z","data":{"folder":{}},"folderSystemSymbol":"Food.Food","id":"00000001-0000-4000-8000-000000000001","isUnread":false}}, "out": {"pick":{"system":["Food.Food"]},"replacesFolder":false}},
+  {"name": "edge 2", "in": {"enabled":false,"folder":{"children":[],"createdAt":"2025-01-15T12:00:00Z","data":{"tab":{"_0":{}}},"folderEmoji":"file:///Users/me/a.pdffork.knife","folderIcon":"white","id":"00000001-0000-4000-8000-000000000001","isUnread":true,"linkGroup":true}}, "out": {"pick":null,"replacesFolder":false}},
+  {"name": "from the tests 9", "in": {"enabled":true,"folder":{"children":[],"createdAt":"2026-12-30T01:04:49.824Z","data":{"folder":{}},"folderEmoji":"🍕","folderIconReplaces":true,"id":"00000001-0000-4000-8000-000000000001","isUnread":false,"title":"Food"}}, "out": {"pick":{"emoji":["🍕"]},"replacesFolder":true}},
+  {"name": "from the tests 10", "in": {"enabled":true,"folder":{"children":[],"createdAt":"2026-12-30T01:05:07.943Z","data":{"folder":{}},"id":"00000001-0000-4000-8000-000000000001","isUnread":false,"parentID":"00000002-0000-4000-8000-000000000002","title":"Specs"}}, "out": {"pick":null,"replacesFolder":false}},
+  {"name": "from the tests 11", "in": {"enabled":false,"folder":{"children":[],"createdAt":"2026-12-30T01:05:21.602Z","data":{"folder":{}},"folderIcon":"white","id":"00000001-0000-4000-8000-000000000001","isUnread":false,"parentID":"00000002-0000-4000-8000-000000000002","title":"Plain"}}, "out": {"pick":null,"replacesFolder":false}},
+  {"name": "from the tests 12", "in": {"enabled":false,"folder":{"children":[],"createdAt":"2026-12-30T01:05:21.602Z","data":{"folder":{}},"folderSymbol":"star","id":"00000001-0000-4000-8000-000000000001","isUnread":false,"parentID":"00000002-0000-4000-8000-000000000002","title":"Star"}}, "out": {"pick":{"arc":["star"]},"replacesFolder":false}},
+  {"name": "from the tests 13", "in": {"enabled":true,"folder":{"children":["00000001-0000-4000-8000-000000000001"],"createdAt":"2026-11-17T09:00:00Z","data":{"folder":{}},"id":"00000002-0000-4000-8000-000000000002","isUnread":false,"parentID":"00000003-0000-4000-8000-000000000003","title":"Odd"}}, "out": {"pick":null,"replacesFolder":false}},
+  {"name": "from the tests 14", "in": {"enabled":true,"folder":{"children":[],"createdAt":"2026-12-30T01:05:21.607Z","data":{"folder":{}},"folderSystemSymbol":"chevron.left.forwardslash.chevron.right","id":"00000001-0000-4000-8000-000000000001","isUnread":false,"parentID":"00000002-0000-4000-8000-000000000002","title":"Code"}}, "out": {"pick":{"system":["chevron.left.forwardslash.chevron.right"]},"replacesFolder":false}},
+  {"name": "from the tests 15", "in": {"enabled":false,"folder":{"children":[],"createdAt":"2026-12-30T01:05:21.607Z","data":{"folder":{}},"folderSystemSymbol":"chevron.left.forwardslash.chevron.right","id":"00000001-0000-4000-8000-000000000001","isUnread":false,"parentID":"00000002-0000-4000-8000-000000000002","title":"Code"}}, "out": {"pick":{"system":["chevron.left.forwardslash.chevron.right"]},"replacesFolder":false}},
+  {"name": "from the tests 16", "in": {"enabled":true,"folder":{"children":["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002"],"createdAt":"2026-12-30T01:05:07.943Z","data":{"folder":{}},"id":"00000003-0000-4000-8000-000000000003","isUnread":false,"parentID":"00000004-0000-4000-8000-000000000004","title":"Docs"}}, "out": {"pick":null,"replacesFolder":false}}
+]},
+{"id": "IconPickerWidth.arc", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 272}
+]},
+{"id": "IconPickerWidth.column", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 31}
+]},
+{"id": "IconPickerWidth.columns(in:)", "takes": [["width", "Double"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"width":272}, "out": 8},
+  {"name": "edge 1", "in": {"width":2.456}, "out": 8},
+  {"name": "from the tests 2", "in": {"width":303}, "out": 9},
+  {"name": "from the tests 3", "in": {"width":340}, "out": 10},
+  {"name": "edge 2", "in": {"width":1235.5}, "out": 39},
+  {"name": "edge 3", "in": {"width":401}, "out": 12}
+]},
+{"id": "IconPickerWidth.fitting(header:footer:)", "takes": [["header", "Double"], ["footer", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"footer":0,"header":190}, "out": 272},
+  {"name": "edge 1", "in": {"footer":60.01,"header":53}, "out": 272},
+  {"name": "edge 2", "in": {"footer":236.288,"header":236.288}, "out": 272},
+  {"name": "from the tests 2", "in": {"footer":0,"header":273}, "out": 303},
+  {"name": "from the tests 3", "in": {"footer":290,"header":0}, "out": 314},
+  {"name": "edge 3", "in": {"footer":400,"header":400}, "out": 424}
+]},
+{"id": "IconPickerWidth.segments(ideals:total:gap:)", "takes": [["ideals", "[Double]"], ["total", "Double"], ["gap", "Double"]], "gives": "[Double]", "cases": [
+  {"name": "from the tests 1", "in": {"gap":2,"ideals":[],"total":160}, "out": []},
+  {"name": "from the tests 2", "in": {"gap":2,"ideals":[48,40,52],"total":208}, "out": [68,68,68]},
+  {"name": "from the tests 3", "in": {"gap":2,"ideals":[61,58,99],"total":160}, "out": [43.65137614678899,41.5045871559633,70.8440366972477]},
+  {"name": "from the tests 4", "in": {"gap":2,"ideals":[61,58,99],"total":233}, "out": [64.66666666666667,61.666666666666664,102.66666666666667]},
+  {"name": "edge 1", "in": {"gap":272,"ideals":[10000,4],"total":68}, "out": [0,0]},
+  {"name": "edge 2", "in": {"gap":-68,"ideals":[272],"total":158.675}, "out": [158.675]},
+  {"name": "edge 3", "in": {"gap":-0.52,"ideals":[-0.52,232],"total":232}, "out": [1.021405182655144e-14,232.52]},
+  {"name": "edge 4", "in": {"gap":-160,"ideals":[5.837,4.837],"total":52.01}, "out": [106.005,106.005]},
+  {"name": "edge 5", "in": {"gap":62.01,"ideals":[0.99,61.01,8.01,233],"total":24}, "out": [0,0,0,0]}
+]},
+{"id": "IconPickerWidth.tabs(labels:standard:)", "takes": [["labels", "[Double]"], ["standard", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"labels":[51.2,48],"standard":108}, "out": 134},
+  {"name": "from the tests 2", "in": {"labels":[35,35,39],"standard":160}, "out": 160},
+  {"name": "from the tests 3", "in": {"labels":[34.6,26.8,38.7],"standard":160}, "out": 160},
+  {"name": "edge 1", "in": {"labels":[289.99],"standard":800}, "out": 800},
+  {"name": "edge 2", "in": {"labels":[7,51.2,201,30,202,202,10000,1.5],"standard":1.5}, "out": 10832},
+  {"name": "edge 3", "in": {"labels":[],"standard":0}, "out": 0},
+  {"name": "edge 4", "in": {"labels":[7,51.2,201,30,202,202],"standard":10.01}, "out": 796}
+]}
+]}

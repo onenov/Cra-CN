@@ -95,6 +95,33 @@ enum TestGesture {
         post(e)
     }
 
+    /// A force click at a point of the window, through the app's event queue: a press, the pressure a Force Touch
+    /// trackpad reports as it deepens to its second stage, and half a second later the finger's
+    /// release.
+    static func forceClick(at point: NSPoint, in window: NSWindow) {
+        button(.leftMouseDown, at: point, in: window)
+        let screenPoint = window.convertPoint(toScreen: point)
+        pressure(.began, stage: 1, at: screenPoint, to: window).map(post)
+        pressure(.changed, stage: 2, at: screenPoint, to: window).map(post)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            pressure(.ended, stage: 0, at: screenPoint, to: window).map(post)
+            button(.leftMouseUp, at: point, in: window)
+        }
+    }
+
+    /// A trackpad's pressure event: a gesture (type 29) of the force kind (IOHIDEventType 32), which AppKit reads as
+    /// `.pressure`, at `point` on screen and addressed to the window as `trackpadMagnify`'s is. AppKit drops one without a
+    /// phase before it reaches the window.
+    private static func pressure(_ phase: TrackpadPhase, stage: Int64, at point: NSPoint, to window: NSWindow) -> NSEvent? {
+        guard let e = CGEvent(source: nil), let gesture = CGEventType(rawValue: 29) else { return nil }
+        e.type = gesture
+        e.setIntegerValueField(CGEventField(rawValue: 110)!, value: 32)                              // the gesture's kind: force
+        e.setIntegerValueField(CGEventField(rawValue: 132)!, value: phase.rawValue)                  // its phase
+        e.setIntegerValueField(CGEventField(rawValue: 143)!, value: stage)                           // its stage
+        e.setIntegerValueField(CGEventField(rawValue: 51)!, value: Int64(window.windowNumber))       // its window
+        return event(e, at: point)
+    }
+
     /// A left-button press at a point of the window, moved by `delta` in `steps` drags and released
     /// there, through the app's event queue as `click`'s are: the view under the press gets the
     /// drags, as the pointer's would (a drag on the sidebar's empty space, #547).

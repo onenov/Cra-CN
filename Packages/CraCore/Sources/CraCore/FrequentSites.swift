@@ -71,6 +71,7 @@ public enum FrequentSites {
            !["|", " - ", " — ", " – ", ":", "·", "(", "@"].contains(where: t.contains) {
             return t
         }
+        if TypedURL.isIPv4(host) { return host }
         var parts = host.split(separator: ".").map(String.init)
         if parts.count > 1 { parts.removeLast() }
         // A two-letter second level (co.uk, com.au) goes too.

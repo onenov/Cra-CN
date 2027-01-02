@@ -1,0 +1,17 @@
+{"format": 1, "source": "L10nPlurals.swift", "functions": [
+{"id": "L10nPlurals.readsOneNumber(_:)", "takes": [["format", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"format":"tab"}, "out": true},
+  {"name": "from the tests 2", "in": {"format":"%lld tab"}, "out": true},
+  {"name": "edge 1", "in": {"format":"%1$lld tabs, %1$lld!"}, "out": true},
+  {"name": "edge 2", "in": {"format":"%1$lld tabs, %1$lld!%lld good"}, "out": true},
+  {"name": "edge 3", "in": {"format":"%2$lld tabs%@ tabs"}, "out": false},
+  {"name": "edge 4", "in": {"format":"one tab100 % sure"}, "out": false},
+  {"name": "from the tests 3", "in": {"format":"%lld of %lld"}, "out": false},
+  {"name": "word d", "in": {"format":"%d tab"}, "out": true},
+  {"name": "word i", "in": {"format":"%i tab"}, "out": true},
+  {"name": "word ld", "in": {"format":"%ld tab"}, "out": true},
+  {"name": "word li", "in": {"format":"%li tab"}, "out": true},
+  {"name": "word lld", "in": {"format":"%lld tab"}, "out": true},
+  {"name": "word lli", "in": {"format":"%lli tab"}, "out": true}
+]}
+]}

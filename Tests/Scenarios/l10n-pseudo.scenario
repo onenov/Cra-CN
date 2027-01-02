@@ -1,3 +1,4 @@
+# promise: #3204
 # Discussion #240: Cra's own text in other languages. In the pseudo-language (CRA_PSEUDO_L10N=1) every string that
 # goes through L10n comes back accented, longer and in [brackets]; text that never went through it stays plain
 # English. The menu bar, two levels down, has none: a new menu item written without L10n.tr fails here.

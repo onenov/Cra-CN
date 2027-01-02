@@ -145,4 +145,14 @@ struct OutlookPreviewTests {
         #expect(SidebarTabPreview.calendar.turnOffTitle == "Disable Live Calendar")
         #expect(SidebarTabPreview.gmail.turnOffTitle == nil)
     }
+
+    /// Show Hover Preview in the Calendar favorite's menu ("calendarHoverPreview") takes the card away and leaves the tile live.
+    @Test func calendarHoverPreviewOffLeavesTheTileLive() {
+        var s = AppSettings()
+        let calendar = "https://calendar.google.com/calendar/u/0/r"
+        #expect(SidebarTabPreview.kind(for: calendar, settings: s) == .calendar)
+        s.calendarHoverPreview = false
+        #expect(SidebarTabPreview.kind(for: calendar, settings: s) == nil)
+        #expect(s.liveCalendar)
+    }
 }

@@ -1,0 +1,51 @@
+{"format": 1, "source": "UBlockOrigin.swift", "functions": [
+{"id": "CrxPackage.extensionID(_:)", "takes": [["bytes", "[UInt8]"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"bytes":[15,40,15,1]}, "out": null},
+  {"name": "edge 2", "in": {"bytes":[9]}, "out": null},
+  {"name": "edge 3", "in": {"bytes":[10,24]}, "out": null},
+  {"name": "from the tests 1", "in": {"bytes":[67,114,50,52,3,0,0,0,69,2,0,0,18,172,4,10,166,2,48,130,1,34,48,13,6,9,42,134,72,134,247,13,1,1,1,5,0,3,130,1]}, "out": null},
+  {"name": "from the tests 2", "in": {"bytes":[67,114,50,52,3,0,0,0,69,2,0,0,18,172,4,10,166,2,48,130,1,34,48,13,6,9,42,134,72,134,247,13,1,1,1,5,0,3,130,1,15,0,48,130,1,10,2,130,1,1,0,178,7,100,36,113,23,243,17,192,202,214,50,221,24,161,170,126,69,161,79,220,108,242,161,162,138,228,8,43,32,23,193,209,219,45,142,73,97,140,212,232,235,154,122,244,121,184,12,245,96,53,166,93,97,175,80,166,56,126,195,142,4,21,41,24,115,6,50,187,253,150,250,69,82,77,61,81,132,66,245,125,9,208,148,192,228,202,178,237,106,64,100,91,142,111,89,252,57,24,198,11,186,7,107,11,163,70,105,67,242,1,178,96,111,179,225,70,71,128,170,173,106,218,240,102,79,194,126,231,220,88,155,122,140,92,2,181,162,3,31,57,55,99,178,137,167,159,216,103,178,182,138,32,226,20,190,35,145,108,223,41,138,144,71,147,96,205,237,205,224,180,83,153,217,211,93,11,10,121,80,123,71,16,221,64,206,174,143,21,204,186,44,186,22,177,2,202,207,20,74,200,57,242,20,126,245,119,176,216,80,38,188,146,170,8,162,245,123,250,69,100,252,76,141,233,28,189,114,141,235,202,41,60,77,111,101,91,62,84,206,139,147,50,204,250,48,89,95,33,28,145,14,147,10,182,117,2,3,1,0,1,18,128,2,145,213,110,130,226,231,30,147,220,192,204,169,16,48,150,36,92,200,194,100,152,245,252,18,147,54,211,134,251,108,242,29,207,212,98,219,131,203,149,149,223,4,203,44,204,8,143,91,52,220,94,39,72,149,158,31,243,247,125,254,250,83,11,2,235,21,26,124,77,132,145,39,139,146,146,109,52,77,26,39,160,193,69,22,1,67,176,26,181,1,250,89,115,169,246,177,127,194,29,43,30,84,162,174,51,78,94,231,240,95,69,198,121,100,24,145,151,214,183,204,191,143,85,160,124,188,63,118,190,40,206,210,103,58,42,91,77,164,32,43,173,24,116,162,19,2,172,129,53,154,97,62,43,42,19,40,35,86,66,70,93,2,164,33,225,61,180,169,33,240,19,93,106,59,34,212,9,247,238,169,105,71,104,22,207,52,218,37,166,121,59,114,218,104,55,121,75,26,168,103,180,174,90,3,99,88,27,92,117,112,161,134,117,83,28,78,104,111,149,161,61,114,119,40,31,252,119,252,102,188,8,98,221,59,127,90,43,160,13,73,138,108,200,81,169,88,191,7,146,164,62,119,91,123,197,181,130,241,4,18,10,16,90,106,129,9,117,20,251,148,4,83,213,212,99,41,236,167]}, "out": "fkgkibajhfbepljeaefdnfnegdcjomkh"}
+]},
+{"id": "UBlockOrigin.copies(current:old:)", "takes": [["current", "Set<String>"], ["old", "Set<String>"]], "gives": "UBlockOrigin.Copies", "cases": [
+  {"name": "edge 1", "in": {"current":["/gorhill/uBlock/releases/download/","Key=value","chrome-extension://"],"old":["Profile 1","1"]}, "out": "current"},
+  {"name": "edge 2", "in": {"current":[],"old":[]}, "out": "none"},
+  {"name": "edge 3", "in": {"current":["/","Default","A,B;C"],"old":["Default","\\"]}, "out": "both"},
+  {"name": "edge 4", "in": {"current":["/dashboard.html#1p-filters.html-Profile 1"],"old":[]}, "out": "current"},
+  {"name": "edge 5", "in": {"current":["chrome-extension://"],"old":["chrome-extension://||ads.example^\n"]}, "out": "current"},
+  {"name": "edge 6", "in": {"current":["/dashboard.htm#1p-filters.html"],"old":["no profile has twothe old copy is off next to the new one","sub.example.co.uk","nullchrome-extension://"]}, "out": "current"},
+  {"name": "edge 7", "in": {"current":["example.com","/dashboard.html#1p-filters.html","a,b;c","a","abcdefghijklmnop"],"old":["abcdefghijklmnop","/dashboard.html#1p-filters.html %2F%zz","no profile has two",".."]}, "out": "both"},
+  {"name": "edge 8", "in": {"current":["Profile 1","https"],"old":["app","Updatecheck","chrome-extension://"]}, "out": "current"},
+  {"name": "edge 9", "in": {"current":[],"old":["/","Profile 1","no profile has two"," #FFF "," \\ ","a\nb\tc"]}, "out": "old"}
+]},
+{"id": "UBlockOrigin.extensionID", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "fkgkibajhfbepljeaefdnfnegdcjomkh"}
+]},
+{"id": "UBlockOrigin.package(updateManifest:)", "takes": [["xml", "String"]], "gives": "(url: URL, version: String)?", "cases": [
+  {"name": "edge 1", "in": {"xml":""}, "out": null},
+  {"name": "edge 2", "in": {"xml":"<b class=\"x\">&amp;</b>"}, "out": null},
+  {"name": "from the tests 1", "in": {"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gupdate xmlns=\"http://www.google.com/update2/response\" protocol=\"2.0\">\n  <app appid=\"fkgkibajhfbepljeaefdnfnegdcjomkh\">\n    <updatecheck version=\"1.77.4\" />\n  </app>\n</gupdate>"}, "out": null},
+  {"name": "from the tests 2", "in": {"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gupdate xmlns=\"http://www.google.com/update2/response\" protocol=\"2.0\">\n  <app appid=\"fkgkibajhfbepljeaefdnfnegdcjomkh\">\n    <updatecheck codebase=\"\" version=\"1.77.4\" />\n  </app>\n</gupdate>"}, "out": null},
+  {"name": "from the tests 3", "in": {"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gupdate xmlns=\"http://www.google.com/update2/response\" protocol=\"2.0\">\n  <app appid=\"fkgkibajhfbepljeaefdnfnegdcjomkh\">\n    <updatecheck codebase=\"https://github.com/gorhill/uBlock/releases/download/\" version=\"1.77.4\" />\n  </app>\n</gupdate>"}, "out": null},
+  {"name": "from the tests 4", "in": {"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gupdate xmlns=\"http://www.google.com/update2/response\" protocol=\"2.0\">\n  <app appid=\"fkgkibajhfbepljeaefdnfnegdcjomkh\">\n    <updatecheck codebase=\"https://github.com/gorhill/uBlock/releases/download/1.77.4/\" version=\"1.77.4\" />\n  </app>\n</gupdate>"}, "out": null},
+  {"name": "from the tests 5", "in": {"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gupdate xmlns=\"http://www.google.com/update2/response\" protocol=\"2.0\">\n  <app appid=\"fkgkibajhfbepljeaefdnfnegdcjomkh\">\n    <updatecheck codebase=\"https://github.com/gorhill/uBlock/releases/download/1.77.4/.\" version=\"1.77.4\" />\n  </app>\n</gupdate>"}, "out": null},
+  {"name": "from the tests 6", "in": {"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gupdate xmlns=\"http://www.google.com/update2/response\" protocol=\"2.0\">\n  <app appid=\"fkgkibajhfbepljeaefdnfnegdcjomkh\">\n    <updatecheck codebase=\"https://github.com/gorhill/uBlock/releases/download/./uBlock0.crx\" version=\"1.77.4\" />\n  </app>\n</gupdate>"}, "out": null},
+  {"name": "from the tests 7", "in": {"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gupdate xmlns=\"http://www.google.com/update2/response\" protocol=\"2.0\">\n  <app appid=\"fkgkibajhfbepljeaefdnfnegdcjomkh\">\n    <updatecheck codebase=\"https://github.com/gorhill/uBlock/releases/download/../uBlock0.crx\" version=\"1.77.4\" />\n  </app>\n</gupdate>"}, "out": null},
+  {"name": "from the tests 8", "in": {"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gupdate xmlns=\"http://www.google.com/update2/response\" protocol=\"2.0\">\n  <app appid=\"fkgkibajhfbepljeaefdnfnegdcjomkh\">\n    <updatecheck codebase=\"https://github.com/gorhill/uBlock/releases/download/1.77.4/uBlock0.crx \" version=\"1.77.4\" />\n  </app>\n</gupdate>"}, "out": null}
+]},
+{"id": "UBlockOrigin.switches(for:hasCurrent:hasOld:)", "takes": [["choice", "AdBlocker"], ["hasCurrent", "Bool"], ["hasOld", "Bool"]], "gives": "[String: Bool]", "cases": [
+  {"name": "edge 1", "in": {"choice":"cra","hasCurrent":false,"hasOld":false}, "out": {}},
+  {"name": "edge 2", "in": {"choice":"uBlockOrigin","hasCurrent":false,"hasOld":false}, "out": {}},
+  {"name": "edge 3", "in": {"choice":"cra","hasCurrent":false,"hasOld":true}, "out": {"cjpalhdlnbpafiamejdnhcphjbkeiagm":false}},
+  {"name": "edge 4", "in": {"choice":"cra","hasCurrent":true,"hasOld":true}, "out": {"cjpalhdlnbpafiamejdnhcphjbkeiagm":false,"fkgkibajhfbepljeaefdnfnegdcjomkh":false}},
+  {"name": "edge 5", "in": {"choice":"uBlockOrigin","hasCurrent":false,"hasOld":true}, "out": {"cjpalhdlnbpafiamejdnhcphjbkeiagm":true}},
+  {"name": "edge 6", "in": {"choice":"cra","hasCurrent":true,"hasOld":false}, "out": {"fkgkibajhfbepljeaefdnfnegdcjomkh":false}},
+  {"name": "edge 7", "in": {"choice":"uBlockOrigin","hasCurrent":true,"hasOld":false}, "out": {"fkgkibajhfbepljeaefdnfnegdcjomkh":true}},
+  {"name": "edge 8", "in": {"choice":"uBlockOrigin","hasCurrent":true,"hasOld":true}, "out": {"cjpalhdlnbpafiamejdnhcphjbkeiagm":false,"fkgkibajhfbepljeaefdnfnegdcjomkh":true}}
+]},
+{"id": "UBlockOrigin.updateManifest", "takes": [], "gives": "URL", "cases": [
+  {"name": "value", "out": "https://cdn.jsdelivr.net/gh/gorhill/uBlock@master/dist/chromium/update.xml"}
+]},
+{"id": "UBlockOrigin.webStoreID", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "cjpalhdlnbpafiamejdnhcphjbkeiagm"}
+]}
+]}

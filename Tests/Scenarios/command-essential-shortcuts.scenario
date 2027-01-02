@@ -1,0 +1,12 @@
+# Help ▸ Essential Keyboard Shortcuts opens its window; asked for again, the same one comes forward.
+requires screen
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+wait 2
+cra://action/essentialShortcuts
+wait 1
+cra://action/essentialShortcuts
+wait 1
+cra://debug?appWindows=shown
+expect-log app window shown: \S+ 475x462 at 
+reject-log fault:

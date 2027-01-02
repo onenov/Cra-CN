@@ -1,0 +1,52 @@
+{"format": 1, "source": "SafariEngineNotice.swift", "functions": [
+{"id": "SafariEngineNotice.delay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.6}
+]},
+{"id": "SafariEngineNotice.drop()", "takes": [["self", "SafariEngineNotice"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "SafariEngineNotice.fold(now:)", "takes": [["self", "SafariEngineNotice"], ["now", "Date"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"now":"2025-01-15T12:00:00Z","self":{}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"now":"2026-01-15T12:00:00.500Z","self":{}}, "out": {"result":null,"self":{"changed":{}}}}
+]},
+{"id": "SafariEngineNotice.foldsAfter", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 3}
+]},
+{"id": "SafariEngineNotice.foldsAt", "takes": [["self", "SafariEngineNotice"]], "gives": "Date?", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": null}
+]},
+{"id": "SafariEngineNotice.follow(tab:service:)", "takes": [["self", "SafariEngineNotice"], ["tab", "UUID?"], ["service", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"service":"Netflix- plays with Safari's engine","tab":"00000002-0000-4000-8000-000000000002"}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{},"service":" PLAYS WITH SAFARI'S ENGINE","tab":null}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"self":{},"service":null,"tab":null}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"self":{"notice":{"service":"Apple TV","shownAt":null,"tab":"00000001-0000-4000-8000-000000000001"}},"service":null,"tab":"00000002-0000-4000-8000-000000000002"}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "SafariEngineNotice.offer(tab:service:told:webEngine:switchedForOneVideo:)", "takes": [["self", "SafariEngineNotice"], ["tab", "UUID?"], ["service", "String?"], ["told", "Bool"], ["webEngine", "PageEngine"], ["switchedForOneVideo", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{},"service":"Netfl","switchedForOneVideo":false,"tab":"00000005-0000-4000-8000-000000000005","told":false,"webEngine":"chromium"}, "out": {"result":true,"self":{"changed":{"notice":{"service":"Netfl","shownAt":null,"tab":"00000005-0000-4000-8000-000000000005"}}}}},
+  {"name": "edge 2", "in": {"self":{},"service":"Apple TV","switchedForOneVideo":false,"tab":"00000005-0000-4000-8000-000000000005","told":true,"webEngine":"webKit"}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"self":{},"service":"https://www.example.com/path/page.html?q=1&b=two#part","switchedForOneVideo":true,"tab":null,"told":true,"webEngine":"chromium"}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"self":{},"service":null,"switchedForOneVideo":true,"tab":null,"told":true,"webEngine":"webKit"}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"self":{},"service":" plays with Safari's engine","switchedForOneVideo":false,"tab":"00000005-0000-4000-8000-000000000005","told":false,"webEngine":"chromium"}, "out": {"result":true,"self":{"changed":{"notice":{"service":" plays with Safari's engine","shownAt":null,"tab":"00000005-0000-4000-8000-000000000005"}}}}},
+  {"name": "edge 6", "in": {"self":{},"service":"Apple TV plays with S","switchedForOneVideo":false,"tab":"00000007-0000-4000-8000-000000000007","told":false,"webEngine":"chromium"}, "out": {"result":true,"self":{"changed":{"notice":{"service":"Apple TV plays with S","shownAt":null,"tab":"00000007-0000-4000-8000-000000000007"}}}}},
+  {"name": "from the tests 1", "in": {"self":{"notice":null},"service":null,"switchedForOneVideo":false,"tab":"00000001-0000-4000-8000-000000000001","told":false,"webEngine":"chromium"}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "SafariEngineNotice.show(tab:service:now:)", "takes": [["self", "SafariEngineNotice"], ["tab", "UUID?"], ["service", "String?"], ["now", "Date"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"now":"2026-01-15T12:00:01Z","self":{},"service":"Apple TV","tab":"00000003-0000-4000-8000-000000000003"}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"now":"2026-01-15T12:01:20Z","self":{},"service":null,"tab":null}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"now":"2026-01-14T12:00:00Z","self":{},"service":null,"tab":"00000004-0000-4000-8000-000000000004"}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"now":"2026-01-15T11:59:59.500Z","self":{},"service":null,"tab":"00000006-0000-4000-8000-000000000006"}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "SafariEngineNotice.showsCompass(service:webEngine:)", "takes": [["service", "String?"], ["webEngine", "PageEngine"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"service":" plays with Safari's engine","webEngine":"chromium"}, "out": true},
+  {"name": "edge 2", "in": {"service":"Apple TV","webEngine":"webKit"}, "out": false},
+  {"name": "edge 3", "in": {"service":null,"webEngine":"chromium"}, "out": false}
+]},
+{"id": "SafariEngineNotice.text(service:)", "takes": [["service", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"service":"||ads.example.com^"}, "out": "||ads.example.com^ plays with Safari's engine"},
+  {"name": "edge 2", "in": {"service":"Search..."}, "out": "Search... plays with Safari's engine"},
+  {"name": "edge 3", "in": {"service":"file:///tmp/a.html"}, "out": "file:///tmp/a.html plays with Safari's engine"},
+  {"name": "edge 4", "in": {"service":" "}, "out": "  plays with Safari's engine"},
+  {"name": "edge 5", "in": {"service":" plays with Safari's engine"}, "out": " plays with Safari's engine plays with Safari's engine"},
+  {"name": "edge 6", "in": {"service":"EXAMPLE.COM"}, "out": "EXAMPLE.COM plays with Safari's engine"}
+]}
+]}

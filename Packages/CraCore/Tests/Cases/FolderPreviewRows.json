@@ -1,0 +1,44 @@
+{"format": 1, "source": "FolderPreviewRows.swift", "functions": [
+{"id": "FolderPreviewRows.keyboardRow(_:tabs:adds:)", "takes": [["row", "Int"], ["tabs", "Int"], ["adds", "Bool"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"adds":true,"row":0,"tabs":46}, "out": 0},
+  {"name": "edge 2", "in": {"adds":false,"row":6,"tabs":0}, "out": null},
+  {"name": "edge 3", "in": {"adds":false,"row":1,"tabs":400}, "out": 1},
+  {"name": "edge 4", "in": {"adds":true,"row":3,"tabs":2}, "out": 2},
+  {"name": "edge 5", "in": {"adds":true,"row":129,"tabs":128}, "out": 128},
+  {"name": "edge 6", "in": {"adds":false,"row":256,"tabs":50}, "out": 49}
+]},
+{"id": "FolderPreviewRows.listInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "FolderPreviewRows.pick(_:tabs:adds:)", "takes": [["row", "Int"], ["tabs", "Int"], ["adds", "Bool"]], "gives": "FolderPreviewRows.Pick?", "cases": [
+  {"name": "edge 1", "in": {"adds":false,"row":2,"tabs":3}, "out": {"tab":[2]}},
+  {"name": "edge 2", "in": {"adds":true,"row":0,"tabs":-1}, "out": null},
+  {"name": "edge 3", "in": {"adds":true,"row":255,"tabs":255}, "out": "newTab"},
+  {"name": "edge 4", "in": {"adds":false,"row":1,"tabs":4}, "out": {"tab":[1]}},
+  {"name": "edge 5", "in": {"adds":false,"row":256,"tabs":257}, "out": {"tab":[256]}},
+  {"name": "edge 6", "in": {"adds":false,"row":0,"tabs":10}, "out": {"tab":[0]}},
+  {"name": "from the tests 1", "in": {"adds":false,"row":0,"tabs":0}, "out": null}
+]},
+{"id": "FolderPreviewRows.row(atY:offset:height:count:)", "takes": [["y", "CGFloat"], ["offset", "CGFloat"], ["height", "CGFloat"], ["count", "Int"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"count":5000,"height":48,"offset":2,"y":2}, "out": 0},
+  {"name": "edge 2", "in": {"count":100,"height":5.01,"offset":3,"y":3}, "out": 0},
+  {"name": "edge 3", "in": {"count":135,"height":3,"offset":0.1,"y":0.1}, "out": null},
+  {"name": "edge 4", "in": {"count":95,"height":-1,"offset":2.095,"y":48.9}, "out": null},
+  {"name": "edge 5", "in": {"count":271,"height":6.79,"offset":-0.5,"y":-0.5}, "out": null},
+  {"name": "edge 6", "in": {"count":500,"height":254.99,"offset":254.99,"y":200}, "out": 10},
+  {"name": "from the tests 1", "in": {"count":0,"height":271,"offset":0,"y":10}, "out": null},
+  {"name": "from the tests 2", "in": {"count":10,"height":271,"offset":0,"y":2}, "out": null},
+  {"name": "from the tests 3", "in": {"count":10,"height":271,"offset":0,"y":271}, "out": null}
+]},
+{"id": "FolderPreviewRows.rowPitch", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 45}
+]},
+{"id": "FolderPreviewRows.step(from:by:tabs:adds:)", "takes": [["row", "Int"], ["delta", "Int"], ["tabs", "Int"], ["adds", "Bool"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"adds":false,"delta":0,"row":100,"tabs":0}, "out": null},
+  {"name": "edge 2", "in": {"adds":true,"delta":800,"row":9,"tabs":500}, "out": 308},
+  {"name": "edge 3", "in": {"adds":true,"delta":0,"row":1,"tabs":0}, "out": 0},
+  {"name": "edge 4", "in": {"adds":false,"delta":998,"row":999,"tabs":999}, "out": 997},
+  {"name": "edge 5", "in": {"adds":true,"delta":0,"row":127,"tabs":126}, "out": 126},
+  {"name": "edge 6", "in": {"adds":true,"delta":0,"row":25,"tabs":8}, "out": 8}
+]}
+]}

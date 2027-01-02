@@ -1,0 +1,26 @@
+# promise: #3253
+# Settings ▸ Profiles ▸ "Check spelling while typing" reaches the profile's containers: one with a page open at once,
+# and one opened later as its folder loads. Before, only the profile itself followed the switch, and Chromium's own
+# switch is hidden in favour of Cra's, so a container's text fields kept their red lines whatever you chose.
+budget rss=900 stalls50=20
+cra://open?url=${PAGE}?n=work
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?rowContainer=moved&row=n=work&move=Work
+until-log cra://debug?rowContainer=work&row=n=work row container work: Work .*folder=container Work$
+cra://debug?spellCheck=state&container=Work
+expect-log spell check in container Work: on$
+# Off while Work is open: Work's pages stop checking too.
+cra://debug?spellCheck=off
+expect-log spell check setting: off$
+cra://debug?spellCheck=state&container=Work
+expect-log spell check in container Work: off$
+# Shopping opens for the first time after that, and takes the profile's choice as it loads.
+cra://open?url=${PAGE}?n=shop
+wait 1
+cra://debug?rowContainer=moved&row=n=shop&move=Shopping
+until-log cra://debug?rowContainer=shop&row=n=shop row container shop: Shopping .*folder=container Shopping$
+until-log cra://debug?spellCheck=state&container=Shopping spell check in container Shopping: off$
+# On again reaches both.
+cra://debug?spellCheck=on
+until-log cra://debug?spellCheck=state&container=Work spell check in container Work: on$
+until-log cra://debug?spellCheck=state&container=Shopping spell check in container Shopping: on$

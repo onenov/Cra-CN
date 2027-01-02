@@ -1,0 +1,66 @@
+{"format": 1, "source": "SidebarClose.swift", "functions": [
+{"id": "SidebarClose.Button.minus", "takes": [["self", "SidebarClose.Button"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"action":"archive","help":"javascript:alert(1)"}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"action":"keep","help":" (⌘W)"}}, "out": true}
+]},
+{"id": "SidebarClose.PaneButton.help", "takes": [["self", "SidebarClose.PaneButton"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"close":[{"action":"keep","help":"shown under a closed folder/https://github.com/crabrowser/cra/issues/1539"}]}}, "out": "shown under a closed folder/https://github.com/crabrowser/cra/issues/1539"},
+  {"name": "edge 2", "in": {"self":"separate"}, "out": "Separate from Split View"},
+  {"name": "edge 3", "in": {"self":{"close":[{"action":"archive","help":""}]}}, "out": ""},
+  {"name": "edge 4", "in": {"self":{"close":[{"action":"archive","help":"away from its page, in the backgroundloaded or not, on its own page"}]}}, "out": "away from its page, in the backgroundloaded or not, on its own page"},
+  {"name": "edge 5", "in": {"self":{"close":[{"action":"keep","help":" Archive this item "}]}}, "out": " Archive this item "},
+  {"name": "edge 6", "in": {"self":{"close":[{"action":"archive","help":"Close and Keep Pinned (⌘W)"}]}}, "out": "Close and Keep Pinned (⌘W)"}
+]},
+{"id": "SidebarClose.commandW(anyToday:)", "takes": [["anyToday", "Bool"]], "gives": "SidebarClose.Action", "cases": [
+  {"name": "from the tests 1", "in": {"anyToday":true}, "out": "archive"},
+  {"name": "from the tests 2", "in": {"anyToday":false}, "out": "keep"}
+]},
+{"id": "SidebarClose.split(pinned:current:)", "takes": [["pinned", "Bool"], ["current", "Bool"]], "gives": "SidebarClose.SplitButtons", "cases": [
+  {"name": "from the tests 1", "in": {"current":true,"pinned":true}, "out": {"row":[{"action":"keep","help":"Close this item (⌘W)"}]}},
+  {"name": "from the tests 2", "in": {"current":true,"pinned":false}, "out": {"perPane":[{"action":"archive","help":"Archive this item"}]}},
+  {"name": "from the tests 3", "in": {"current":false,"pinned":true}, "out": {"row":[{"action":"archive","help":"Archive this item"}]}},
+  {"name": "from the tests 4", "in": {"current":false,"pinned":false}, "out": {"row":[{"action":"archive","help":"Archive this item"}]}}
+]},
+{"id": "SidebarClose.splitPane(_:option:)", "takes": [["close", "SidebarClose.Button"], ["option", "Bool"]], "gives": "SidebarClose.PaneButton", "cases": [
+  {"name": "from the tests 1", "in": {"close":{"action":"archive","help":"Archive this item"},"option":true}, "out": "separate"},
+  {"name": "from the tests 2", "in": {"close":{"action":"archive","help":"Archive this item"},"option":false}, "out": {"close":[{"action":"archive","help":"Archive this item"}]}},
+  {"name": "edge 1", "in": {"close":{"action":"keep","help":"Separate from Split View"},"option":true}, "out": "separate"},
+  {"name": "edge 2", "in": {"close":{"action":"keep","help":"Separate from Split View"},"option":false}, "out": {"close":[{"action":"keep","help":"Separate from Split View"}]}},
+  {"name": "edge 3", "in": {"close":{"action":"archive","help":"Archive this tab"},"option":false}, "out": {"close":[{"action":"archive","help":"Archive this tab"}]}},
+  {"name": "edge 4", "in": {"close":{"action":"archive","help":"an open Today split has a button in every panehttps://github.com/crabrowser/cra/issues/139"},"option":false}, "out": {"close":[{"action":"archive","help":"an open Today split has a button in every panehttps://github.com/crabrowser/cra/issues/139"}]}}
+]},
+{"id": "SidebarClose.tab(pinned:current:navigatedAway:peeked:command:)", "takes": [["pinned", "Bool"], ["current", "Bool"], ["navigatedAway", "Bool"], ["peeked", "Bool"], ["command", "Bool"]], "gives": "SidebarClose.Button", "cases": [
+  {"name": "from the tests 1", "in": {"command":false,"current":false,"navigatedAway":false,"peeked":true,"pinned":true}, "out": {"action":"keep","help":"Close and Keep Pinned"}},
+  {"name": "from the tests 2", "in": {"command":false,"current":false,"navigatedAway":true,"peeked":true,"pinned":false}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "from the tests 3", "in": {"command":false,"current":true,"navigatedAway":false,"peeked":false,"pinned":true}, "out": {"action":"keep","help":"Close and Keep Pinned (⌘W)"}},
+  {"name": "from the tests 4", "in": {"command":false,"current":false,"navigatedAway":true,"peeked":false,"pinned":true}, "out": {"action":"keep","help":"Close and Keep Pinned"}},
+  {"name": "from the tests 5", "in": {"command":false,"current":false,"navigatedAway":false,"peeked":false,"pinned":true}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "from the tests 6", "in": {"command":false,"current":true,"navigatedAway":false,"peeked":false,"pinned":false}, "out": {"action":"archive","help":"Archive this tab (⌘W)"}},
+  {"name": "edge 1", "in": {"command":false,"current":false,"navigatedAway":false,"peeked":false,"pinned":false}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "edge 2", "in": {"command":false,"current":false,"navigatedAway":false,"peeked":true,"pinned":false}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "edge 3", "in": {"command":false,"current":false,"navigatedAway":true,"peeked":false,"pinned":false}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "edge 4", "in": {"command":false,"current":true,"navigatedAway":false,"peeked":true,"pinned":false}, "out": {"action":"archive","help":"Archive this tab (⌘W)"}},
+  {"name": "edge 5", "in": {"command":false,"current":true,"navigatedAway":true,"peeked":false,"pinned":false}, "out": {"action":"archive","help":"Archive this tab (⌘W)"}},
+  {"name": "edge 6", "in": {"command":false,"current":true,"navigatedAway":true,"peeked":true,"pinned":false}, "out": {"action":"archive","help":"Archive this tab (⌘W)"}},
+  {"name": "edge 7", "in": {"command":false,"current":false,"navigatedAway":true,"peeked":true,"pinned":true}, "out": {"action":"keep","help":"Close and Keep Pinned"}},
+  {"name": "edge 8", "in": {"command":false,"current":true,"navigatedAway":false,"peeked":true,"pinned":true}, "out": {"action":"keep","help":"Close and Keep Pinned (⌘W)"}},
+  {"name": "edge 9", "in": {"command":false,"current":true,"navigatedAway":true,"peeked":false,"pinned":true}, "out": {"action":"keep","help":"Close and Keep Pinned (⌘W)"}},
+  {"name": "edge 10", "in": {"command":false,"current":true,"navigatedAway":true,"peeked":true,"pinned":true}, "out": {"action":"keep","help":"Close and Keep Pinned (⌘W)"}},
+  {"name": "⌘ held, from the tests 1", "in": {"command":true,"current":false,"navigatedAway":false,"peeked":true,"pinned":true}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "⌘ held, from the tests 2", "in": {"command":true,"current":false,"navigatedAway":true,"peeked":true,"pinned":false}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "⌘ held, from the tests 3", "in": {"command":true,"current":true,"navigatedAway":false,"peeked":false,"pinned":true}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "⌘ held, from the tests 4", "in": {"command":true,"current":false,"navigatedAway":true,"peeked":false,"pinned":true}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "⌘ held, from the tests 5", "in": {"command":true,"current":false,"navigatedAway":false,"peeked":false,"pinned":true}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "⌘ held, from the tests 6", "in": {"command":true,"current":true,"navigatedAway":false,"peeked":false,"pinned":false}, "out": {"action":"archive","help":"Archive this tab (⌘W)"}},
+  {"name": "⌘ held, edge 1", "in": {"command":true,"current":false,"navigatedAway":false,"peeked":false,"pinned":false}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "⌘ held, edge 2", "in": {"command":true,"current":false,"navigatedAway":false,"peeked":true,"pinned":false}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "⌘ held, edge 3", "in": {"command":true,"current":false,"navigatedAway":true,"peeked":false,"pinned":false}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "⌘ held, edge 4", "in": {"command":true,"current":true,"navigatedAway":false,"peeked":true,"pinned":false}, "out": {"action":"archive","help":"Archive this tab (⌘W)"}},
+  {"name": "⌘ held, edge 5", "in": {"command":true,"current":true,"navigatedAway":true,"peeked":false,"pinned":false}, "out": {"action":"archive","help":"Archive this tab (⌘W)"}},
+  {"name": "⌘ held, edge 6", "in": {"command":true,"current":true,"navigatedAway":true,"peeked":true,"pinned":false}, "out": {"action":"archive","help":"Archive this tab (⌘W)"}},
+  {"name": "⌘ held, edge 7", "in": {"command":true,"current":false,"navigatedAway":true,"peeked":true,"pinned":true}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "⌘ held, edge 8", "in": {"command":true,"current":true,"navigatedAway":false,"peeked":true,"pinned":true}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "⌘ held, edge 9", "in": {"command":true,"current":true,"navigatedAway":true,"peeked":false,"pinned":true}, "out": {"action":"archive","help":"Archive this tab"}},
+  {"name": "⌘ held, edge 10", "in": {"command":true,"current":true,"navigatedAway":true,"peeked":true,"pinned":true}, "out": {"action":"archive","help":"Archive this tab"}}
+]}
+]}

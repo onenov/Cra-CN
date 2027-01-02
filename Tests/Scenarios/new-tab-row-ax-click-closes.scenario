@@ -1,0 +1,20 @@
+# promise: #3240
+# Pressing "+ New Tab" through Accessibility closes the open ⌘T bar, as ⌘T does, even when the press did not take the
+# keys from the bar (GitHub #3240). No screen needed: press New Tab is an AXPress, and commandBarLeavesCra leaves the
+# bar open without the keys, as on a start before Cra is active.
+budget rss=700 stalls50=10
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "searchSuggestions": false}
+cra://debug?windowSize=1200x760
+cra://open?url=${PAGE}?n=ax-new-tab
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://action/appearanceDark
+wait 1
+cra://debug?commandBarLeavesCra=ax
+expect-log command bar leaves cra ax: opened
+cra://debug?commandBarKeys=before
+expect-log command bar keys before: open=1 panelKey=0
+cra://debug?commandBarRows=before
+expect-log Cra command bar rows before: open=1 mode=newTab
+press New Tab
+until-log cra://debug?commandBarRows=after Cra command bar rows after: open=0
+reject-log fault:

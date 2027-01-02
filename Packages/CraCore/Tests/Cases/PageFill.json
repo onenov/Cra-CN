@@ -1,0 +1,12 @@
+{"format": 1, "source": "PageFill.swift", "functions": [
+{"id": "PageFill.frames(page:cornerRadius:toolbar:)", "takes": [["page", "CGRect"], ["cornerRadius", "CGFloat"], ["toolbar", "Bool"]], "gives": "PageFill.Frames", "cases": [
+  {"name": "from the tests 1", "in": {"cornerRadius":0,"page":{"height":600,"width":800,"x":0,"y":0},"toolbar":true}, "out": {"round":{"height":600,"width":800,"x":0,"y":0},"sides":null}},
+  {"name": "from the tests 2", "in": {"cornerRadius":10,"page":{"height":600,"width":800,"x":0,"y":0},"toolbar":true}, "out": {"round":{"height":599,"width":798,"x":1,"y":1},"sides":{"height":590,"width":800,"x":0,"y":10}}},
+  {"name": "edge 1", "in": {"cornerRadius":1,"page":{"height":600,"width":0.99,"x":2.99,"y":1.99},"toolbar":false}, "out": {"round":"null","sides":{"height":598,"width":0.99,"x":2.99,"y":2.99}}},
+  {"name": "edge 2", "in": {"cornerRadius":800,"page":{"height":800,"width":16,"x":0.002,"y":0.903},"toolbar":false}, "out": {"round":{"height":798,"width":14,"x":1.002,"y":1.903},"sides":null}},
+  {"name": "edge 3", "in": {"cornerRadius":599,"page":{"height":101,"width":550.436,"x":599,"y":599},"toolbar":false}, "out": {"round":{"height":99,"width":548.436,"x":600,"y":600},"sides":null}},
+  {"name": "edge 4", "in": {"cornerRadius":-7906.53,"page":{"height":598,"width":0.419,"x":0.419,"y":7906.53},"toolbar":false}, "out": {"round":{"height":598,"width":0.419,"x":0.419,"y":7906.53},"sides":null}},
+  {"name": "from the tests 3", "in": {"cornerRadius":10,"page":{"height":15,"width":800,"x":0,"y":0},"toolbar":false}, "out": {"round":{"height":13,"width":798,"x":1,"y":1},"sides":null}},
+  {"name": "from the tests 4", "in": {"cornerRadius":10,"page":{"height":600,"width":800,"x":0,"y":0},"toolbar":false}, "out": {"round":{"height":598,"width":798,"x":1,"y":1},"sides":{"height":580,"width":800,"x":0,"y":10}}}
+]}
+]}

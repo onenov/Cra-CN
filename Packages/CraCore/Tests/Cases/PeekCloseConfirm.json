@@ -1,0 +1,78 @@
+{"format": 1, "source": "PeekCloseConfirm.swift", "functions": [
+{"id": "PeekCloseHold.after(_:holding:capturingMedia:)", "takes": [["attempt", "PeekCloseAttempt"], ["holding", "PeekCloseHold?"], ["capturingMedia", "Bool"]], "gives": "PeekCloseHold?", "cases": [
+  {"name": "from the tests 1", "in": {"attempt":"swipe","capturingMedia":true,"holding":null}, "out": "mediaInput"},
+  {"name": "from the tests 2", "in": {"attempt":"swipe","capturingMedia":false,"holding":"escape"}, "out": null},
+  {"name": "from the tests 3", "in": {"attempt":{"escape":{"prefersConfirmation":false}},"capturingMedia":true,"holding":null}, "out": null},
+  {"name": "from the tests 4", "in": {"attempt":{"escape":{"prefersConfirmation":true}},"capturingMedia":false,"holding":null}, "out": "escape"},
+  {"name": "from the tests 5", "in": {"attempt":"background","capturingMedia":true,"holding":null}, "out": "mediaInput"},
+  {"name": "from the tests 6", "in": {"attempt":"closeButton","capturingMedia":true,"holding":null}, "out": "mediaInput"},
+  {"name": "from the tests 7", "in": {"attempt":"closeShortcut","capturingMedia":true,"holding":null}, "out": "mediaInput"},
+  {"name": "from the tests 8", "in": {"attempt":"swipe","capturingMedia":true,"holding":"mediaInput"}, "out": "mediaInput"},
+  {"name": "from the tests 9", "in": {"attempt":"closeButton","capturingMedia":true,"holding":"escape"}, "out": null},
+  {"name": "from the tests 10", "in": {"attempt":"swipe","capturingMedia":false,"holding":null}, "out": null},
+  {"name": "from the tests 11", "in": {"attempt":"background","capturingMedia":false,"holding":null}, "out": null},
+  {"name": "from the tests 12", "in": {"attempt":"closeButton","capturingMedia":false,"holding":null}, "out": null},
+  {"name": "from the tests 13", "in": {"attempt":"closeShortcut","capturingMedia":false,"holding":null}, "out": null},
+  {"name": "from the tests 14", "in": {"attempt":"background","capturingMedia":false,"holding":"escape"}, "out": null},
+  {"name": "from the tests 15", "in": {"attempt":"closeShortcut","capturingMedia":true,"holding":"escape"}, "out": null},
+  {"name": "from the tests 16", "in": {"attempt":"background","capturingMedia":true,"holding":"mediaInput"}, "out": "mediaInput"},
+  {"name": "from the tests 17", "in": {"attempt":"closeButton","capturingMedia":true,"holding":"mediaInput"}, "out": null}
+]},
+{"id": "PeekCloseHold.fill", "takes": [], "gives": "RGB", "cases": [
+  {"name": "value", "out": {"b":0.078,"g":0.216,"r":0.961}}
+]},
+{"id": "PeekCloseHold.help", "takes": [["self", "PeekCloseHold"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"escape"}, "out": "Close"},
+  {"name": "edge 2", "in": {"self":"mediaInput"}, "out": "Hang up"}
+]},
+{"id": "PeekCloseHold.ink", "takes": [], "gives": "RGB", "cases": [
+  {"name": "value", "out": {"b":1,"g":1,"r":1}}
+]},
+{"id": "PeekCloseHold.padding", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "PeekCloseHold.pillWidth(textWidth:button:)", "takes": [["textWidth", "CGFloat"], ["button", "CGSize"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"button":{"height":33,"width":34},"textWidth":52}, "out": 90},
+  {"name": "edge 1", "in": {"button":{"height":8,"width":13},"textWidth":0.01}, "out": 17.01},
+  {"name": "edge 2", "in": {"button":{"height":0.068,"width":8},"textWidth":1.068}, "out": 13.068},
+  {"name": "edge 3", "in": {"button":{"height":0.377,"width":0.9},"textWidth":29.99}, "out": 34.89},
+  {"name": "edge 4", "in": {"button":{"height":29,"width":1.5},"textWidth":8}, "out": 13.5},
+  {"name": "edge 5", "in": {"button":{"height":90,"width":30.01},"textWidth":30.01}, "out": 64.02000000000001}
+]},
+{"id": "PeekCloseHold.spacing", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "PeekCloseHold.spring", "takes": [], "gives": "PeekControlLook.Spring", "cases": [
+  {"name": "value", "out": {"dampingFraction":0.8,"response":0.25}}
+]},
+{"id": "PeekCloseHold.symbol", "takes": [["self", "PeekCloseHold"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"escape"}, "out": "xmark"},
+  {"name": "edge 2", "in": {"self":"mediaInput"}, "out": "phone.down.fill"}
+]},
+{"id": "PeekCloseHold.text", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Confirm"}
+]},
+{"id": "PeekCloseHold.textMinX(button:)", "takes": [["button", "CGSize"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"button":{"height":33,"width":34}}, "out": 30},
+  {"name": "edge 1", "in": {"button":{"height":52,"width":30.01}}, "out": 26.01},
+  {"name": "edge 2", "in": {"button":{"height":5,"width":4}}, "out": 0},
+  {"name": "edge 3", "in": {"button":{"height":64.01,"width":64.01}}, "out": 60.010000000000005},
+  {"name": "edge 4", "in": {"button":{"height":30,"width":98}}, "out": 94},
+  {"name": "edge 5", "in": {"button":{"height":90,"width":90}}, "out": 86}
+]},
+{"id": "PeekCloseHold.textSize", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 13}
+]},
+{"id": "PeekCloseHold.timeout", "takes": [["self", "PeekCloseHold"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":"escape"}, "out": 1},
+  {"name": "edge 2", "in": {"self":"mediaInput"}, "out": 10}
+]},
+{"id": "PeekEscapePresses.answerTime", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "PeekEscapePresses.isEscape(keyCode:modifiers:)", "takes": [["keyCode", "UInt16"], ["modifiers", "UInt"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"keyCode":8,"modifiers":8}, "out": false},
+  {"name": "edge 2", "in": {"keyCode":53,"modifiers":1}, "out": true},
+  {"name": "from the tests 1", "in": {"keyCode":53,"modifiers":131072}, "out": false}
+]}
+]}

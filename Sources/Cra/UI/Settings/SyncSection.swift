@@ -83,6 +83,11 @@ struct SyncSection: View {
             }
             if sync.location != nil {
                 SettingsCardDivider()
+                SettingsToggleRow("Sync settings", detail: "Turn off to keep this Mac’s settings its own.",
+                                  isOn: Binding(get: { sync.automaticallySyncsPreferences }, set: { on in
+                                      if on { askToSyncSettings() } else { notice = sync.setAutomaticPreferenceSync(false) }
+                                  }), enabled: sync.canChangePreferenceSync)
+                SettingsCardDivider()
                 SettingsCardRow {
                     Text(status).font(.system(size: 13)).foregroundStyle(sync.error == nil ? .secondary : Color.red)
                 } trailing: {
@@ -105,7 +110,9 @@ struct SyncSection: View {
                     .disabled(sync.transferring)
             }
         }
-        SettingsFootnote(notice ?? L10n.tr("Spaces, tabs, settings and shortcuts sync. Logins and history stay on each Mac."))
+        SettingsFootnote(notice ?? (sync.location == nil || sync.automaticallySyncsPreferences
+            ? L10n.tr("Spaces, tabs, settings and shortcuts sync. Logins and history stay on each Mac.")
+            : L10n.tr("Spaces, tabs and shortcuts sync. Settings, logins and history stay on each Mac.")))
     }
 
     static let appleAccountSettings = URL(string: "x-apple.systempreferences:com.apple.systempreferences.AppleIDSettings")!
@@ -128,6 +135,16 @@ struct SyncSection: View {
     private static func describe(_ s: SyncBundleSummary) -> String {
         let when = s.writtenAt.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: L10n.dateLocale()))
         return L10n.tr("\(s.device) saved \(L10n.plural("%lld spaces", s.spaces)) and \(L10n.plural("%lld tabs", s.tabs)) on \(when).")
+    }
+
+    /// Syncing settings again replaces this Mac's own: asked first.
+    private func askToSyncSettings() {
+        guard let window = AppDialog.parentWindow else { return }
+        AppDialog(title: L10n.tr("Use your synced settings on this Mac?"), message: L10n.tr("They replace the settings on this Mac."),
+                  actions: [DialogAction(L10n.tr("Use Synced Settings")), .cancel]).present(over: window) {
+            guard $0 == .alertFirstButtonReturn else { return }
+            notice = sync.setAutomaticPreferenceSync(true)
+        }
     }
 
     private func enableICloud() {

@@ -38,21 +38,31 @@ final class CloudKitSidebarZone: SidebarZone {
         let ids = names.map { CKRecord.ID(recordName: $0, zoneID: zoneID) }
         do {
             let results = try await container.privateCloudDatabase.configuredWith(configuration: Self.limits) { try await $0.records(for: ids) }
-            var found: [MobileCloudSidebar.File] = []
-            for (_, result) in results {
-                switch result {
-                case .success(let record): Self.file(record).map { found.append($0) }
-                case .failure(let error) where Self.isAbsent(error): break
-                case .failure(let error): throw error
-                }
-            }
-            return found
+            return try Self.files(for: ids, from: results)
         } catch where Self.isAbsent(error) {
             return []
         } catch let error as CKError where error.code == .notAuthenticated {
             // Asked this way, not by accountStatus(), which can hang and has no limit of its own.
             throw SidebarZoneNoAccount()
         }
+    }
+
+    static func files(for ids: [CKRecord.ID], from results: [CKRecord.ID: Result<CKRecord, Error>]) throws -> [MobileCloudSidebar.File] {
+        var found: [MobileCloudSidebar.File] = []
+        for id in ids {
+            guard let result = results[id] else { throw CocoaError(.fileReadUnknown) }
+            switch result {
+            case .success(let record):
+                // Only a confirmed absence may clear the copy on the phone.
+                guard let file = Self.file(record),
+                      id.recordName != CloudSync.manifestRecordName || file.path == SettingsSync.manifestName
+                else { throw CocoaError(.fileReadCorruptFile) }
+                found.append(file)
+            case .failure(let error) where Self.isAbsent(error): break
+            case .failure(let error): throw error
+            }
+        }
+        return found
     }
 
     func save(_ file: MobileCloudSidebar.File) async throws {

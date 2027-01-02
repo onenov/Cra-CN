@@ -1,0 +1,37 @@
+{"format": 1, "source": "Design/DesignGallery.swift", "functions": [
+{"id": "DesignGallery.InkPair.arc(light:)", "takes": [["self", "DesignGallery.InkPair"], ["onLight", "Bool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"onLight":false,"self":{"dark":{"alpha":25,"white":0},"darkArc":"cmd+shift+t","light":{"alpha":0.045,"white":0},"lightArc":"cmd+shift+t","role":"Card in the window","source":"-1"}}, "out": "cmd+shift+t"},
+  {"name": "edge 2", "in": {"onLight":true,"self":{"dark":{"alpha":11,"white":0.99},"darkArc":null,"light":{"alpha":11.99,"white":12},"lightArc":null,"role":"Arc 1.172.2","source":"ToolbarColor"}}, "out": null},
+  {"name": "edge 3", "in": {"onLight":false,"self":{"dark":{"alpha":0.05,"white":0},"darkArc":"007","light":{"alpha":0.04,"white":-0.92},"lightArc":"Page card","role":"  spaced  out ","source":"Arc 1.174"}}, "out": "007"},
+  {"name": "edge 4", "in": {"onLight":true,"self":{"dark":{"alpha":1.377,"white":0},"darkArc":null,"light":{"alpha":0.377,"white":0},"lightArc":"TolbarColor","role":"Hover card","source":"DownloadsTrayRow"}}, "out": "TolbarColor"},
+  {"name": "edge 5", "in": {"onLight":false,"self":{"dark":{"alpha":0.06,"white":0},"darkArc":"SETTINGS, AGENT TILE","light":{"alpha":0.13,"white":0},"lightArc":"CraMetrics.tileCorner","role":"DownloadsTrayRow","source":"ShinyToast"}}, "out": "SETTINGS, AGENT TILE"},
+  {"name": "edge 6", "in": {"onLight":true,"self":{"dark":{"alpha":9,"white":10},"darkArc":"CraMetrics.titleSizehttps://example.com/","light":{"alpha":0.045,"white":11},"lightArc":"Popover","role":" github.com/a/b ","source":"a\nb\tcToolbarColor"}}, "out": "Popover"},
+  {"name": "from the tests 1", "in": {"onLight":true,"self":{"dark":{"alpha":0.1,"white":1},"darkArc":"Arc 1.176.1","light":{"alpha":0.06,"white":0},"lightArc":null,"role":"Find bar","source":"FindBarButtons"}}, "out": null},
+  {"name": "from the tests 2", "in": {"onLight":false,"self":{"dark":{"alpha":0.1,"white":1},"darkArc":"Arc 1.176.1","light":{"alpha":0.06,"white":0},"lightArc":null,"role":"Find bar","source":"FindBarButtons"}}, "out": "Arc 1.176.1"},
+  {"name": "from the tests 3", "in": {"onLight":true,"self":{"dark":{"alpha":0.1,"white":1},"darkArc":null,"light":{"alpha":0.05,"white":0},"lightArc":"Arc 1.174","role":"Token: page toolbar","source":"ToolbarColor"}}, "out": "Arc 1.174"}
+]},
+{"id": "DesignGallery.InkPair.fill(light:)", "takes": [["self", "DesignGallery.InkPair"], ["onLight", "Bool"]], "gives": "ToolbarColor.Fill", "cases": [
+  {"name": "edge 1", "in": {"onLight":false,"self":{"dark":{"alpha":0.045,"white":3600},"darkArc":null,"light":{"alpha":0.13,"white":1},"lightArc":"SpacePalette","role":"Arc","source":"Caption"}}, "out": {"alpha":0.045,"white":3600}},
+  {"name": "edge 2", "in": {"onLight":true,"self":{"dark":{"alpha":0.09,"white":0},"darkArc":null,"light":{"alpha":0.13,"white":1},"lightArc":null,"role":" 007 ","source":"Menu row"}}, "out": {"alpha":0.13,"white":1}},
+  {"name": "edge 3", "in": {"onLight":true,"self":{"dark":{"alpha":0.06,"white":0},"darkArc":null,"light":{"alpha":7,"white":7},"lightArc":null,"role":"Hover","source":"DialogButton"}}, "out": {"alpha":7,"white":7}},
+  {"name": "edge 4", "in": {"onLight":true,"self":{"dark":{"alpha":1000,"white":0.08},"darkArc":"<b class=\"x\">&amp;</b>","light":{"alpha":0.09,"white":0.1},"lightArc":"SpacePalette","role":"SpacePalette","source":"cra://design"}}, "out": {"alpha":0.09,"white":0.1}},
+  {"name": "edge 5", "in": {"onLight":true,"self":{"dark":{"alpha":0.12,"white":1},"darkArc":null,"light":{"alpha":0.07,"white":0},"lightArc":null,"role":"👩‍👩‍👧🇩🇰","source":"/0"}}, "out": {"alpha":0.07,"white":0}},
+  {"name": "edge 6", "in": {"onLight":false,"self":{"dark":{"alpha":0,"white":0},"darkArc":"PermissionPopover","light":{"alpha":0.89,"white":0.04},"lightArc":"Sidebar slide","role":"ToolbarColor","source":"https://www.example.com/path/page.html?q=1&b=two#part"}}, "out": {"alpha":0,"white":0}}
+]},
+{"id": "DesignGallery.address", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "cra://design"}
+]},
+{"id": "DesignGallery.glyphHoversToday", "takes": [], "gives": "[DesignGallery.InkPair]", "cases": [
+  {"name": "value", "out": [{"dark":{"alpha":0.1,"white":1},"darkArc":null,"light":{"alpha":0.05,"white":0},"lightArc":"Arc 1.174","role":"Token: page toolbar","source":"ToolbarColor"},{"dark":{"alpha":0.1,"white":1},"darkArc":"Arc 1.176.1","light":{"alpha":0.06,"white":0},"lightArc":null,"role":"Find bar","source":"FindBarButtons"},{"dark":{"alpha":0.05,"white":1},"darkArc":"Arc","light":{"alpha":0.06,"white":0},"lightArc":null,"role":"Little Arc strip","source":"LittleChromeTones"},{"dark":{"alpha":0.08,"white":1},"darkArc":null,"light":{"alpha":0.08,"white":0},"lightArc":null,"role":"Extension side panel","source":"ExtensionSidePanel"}]}
+]},
+{"id": "DesignGallery.inks", "takes": [], "gives": "[DesignGallery.InkPair]", "cases": [
+  {"name": "value", "out": [{"dark":{"alpha":0.1,"white":1},"darkArc":null,"light":{"alpha":0.05,"white":0},"lightArc":"Arc 1.174","role":"Glyph hover","source":"ToolbarColor"},{"dark":{"alpha":0.07,"white":1},"darkArc":null,"light":{"alpha":0.045,"white":0},"lightArc":"Arc 1.170","role":"Row hover","source":"SpacePalette"},{"dark":{"alpha":0.12,"white":1},"darkArc":null,"light":{"alpha":0.09,"white":0},"lightArc":null,"role":"Separator","source":"SpacePalette"},{"dark":{"alpha":0.92,"white":1},"darkArc":null,"light":{"alpha":0.85,"white":0},"lightArc":null,"role":"Text, primary","source":"SpacePalette"},{"dark":{"alpha":0.6,"white":1},"darkArc":null,"light":{"alpha":0.5,"white":0},"lightArc":null,"role":"Text, secondary","source":"SpacePalette"},{"dark":{"alpha":0.38,"white":1},"darkArc":null,"light":{"alpha":0.38,"white":0},"lightArc":null,"role":"Text, tertiary","source":"SpacePalette"}]}
+]},
+{"id": "DesignGallery.isGallery(_:)", "takes": [["url", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"url":"a\nb\tccra://design/x"}, "out": false},
+  {"name": "edge 2", "in": {"url":"CRA://Designcra://design/"}, "out": false},
+  {"name": "edge 3", "in": {"url":"cra://design"}, "out": true},
+  {"name": "from the tests 1", "in": {"url":"cra://design/"}, "out": true},
+  {"name": "from the tests 2", "in": {"url":"chrome://design"}, "out": true}
+]}
+]}

@@ -188,7 +188,10 @@ private struct PictureChoiceTile<Picture: View>: View {
         let row = "\(group) ▸ \(title)"
         VStack(spacing: 4) {
             picture
-                .onAppear { SettingsShownRows.appeared(row); SettingsShownRows.pictureAppeared(row) }
+                .onAppear {
+                    SettingsShownRows.appeared(row); SettingsShownRows.pictureAppeared(row)
+                    if DialogClick.recording { DialogClick.picks[row] = pick }
+                }
                 .onDisappear { SettingsShownRows.disappeared(row); SettingsShownRows.pictureDisappeared(row) }
                 .scaleEffect(Self.scale, anchor: .topLeading)
                 .frame(width: 88 * Self.scale, height: 56 * Self.scale, alignment: .topLeading)
@@ -204,10 +207,12 @@ private struct PictureChoiceTile<Picture: View>: View {
             Text(detail).font(.system(size: 11)).foregroundStyle(.secondary)
         }
         .contentShape(Rectangle())
-        .onTapGesture { withAnimation(.easeOut(duration: 0.15)) { choose() } }
+        .onTapGesture { pick() }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
         .accessibilityAction { choose() }
     }
+
+    private func pick() { withMotion(.easeOut(duration: 0.15)) { choose() } }
 }

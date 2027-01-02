@@ -1,0 +1,30 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+CAShapeLayer opacity 0.00→1.00 220 ms curve 0.00,0.00,0.58,1.00
+CAShapeLayer transform.rotation.z 850 ms spring mass=1.00 stiffness=110 damping=16.3
+CommandBarView transform 100 ms spring mass=1.00 stiffness=81 damping=16.2 and back
+CommandBarView.body SwiftUI 1200 ms curve 0.00,0.00,0.58,1.00
+DialogComponents.body SwiftUI 100 ms curve 0.00,0.00,0.58,1.00
+DividerRowView bounds 220 ms curve 0.20,0.90,0.25,1.00
+DividerRowView bounds 220 ms curve 0.25,0.10,0.25,1.00
+NSView backgroundColor 240 ms spring mass=1.00 stiffness=987 damping=56.5
+NSView opacity 1000 ms keyframes 14 linear
+NSView position.y 400 ms keyframes 25 linear
+NSView shadowOpacity 240 ms spring mass=1.00 stiffness=987 damping=56.5
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+NewTabRowView position 220 ms curve 0.25,0.10,0.25,1.00
+RiseCapsule opacity 0.00→1.00 520 ms spring mass=1.00 stiffness=247 damping=26.7
+RiseCapsule transform 520 ms spring mass=1.00 stiffness=247 damping=26.7
+RiseSiteTile opacity 0.00→1.00 520 ms spring mass=1.00 stiffness=247 damping=26.7
+RiseSiteTile opacity 1.00→0.00 520 ms spring mass=1.00 stiffness=247 damping=26.7
+RiseSiteTile transform 520 ms spring mass=1.00 stiffness=247 damping=26.7
+RiseSiteTile transform 550 ms spring mass=1.00 stiffness=439 damping=25.1
+SidebarLabel transform.translation.x 110 ms curve 0.00,0.00,0.58,1.00
+SidebarURLPill opacity 1.00→0.00 60 ms curve 0.42,0.00,1.00,1.00
+SidebarURLPill transform.translation.x 60 ms curve 0.00,0.00,0.58,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+TabRowView opacity 220 ms curve 0.25,0.10,0.25,1.00
+TabRowView position 220 ms curve 0.25,0.10,0.25,1.00

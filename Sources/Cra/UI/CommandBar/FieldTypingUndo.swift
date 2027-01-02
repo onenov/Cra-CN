@@ -51,6 +51,13 @@ final class FieldTypingUndo: NSObject {
     /// new step.
     func interrupted() { steps.close() }
 
+    /// A completion was accepted or collapsed into the field: keep it as what redo restores and close the current step
+    /// so further typing starts a new undo step instead of merging with what came before.
+    func settled(to text: String) {
+        current = text
+        steps.close()
+    }
+
     /// The field starts over with `text` (the bar opened, or put text in itself): nothing before it can be undone.
     func reset(text: String) {
         current = text

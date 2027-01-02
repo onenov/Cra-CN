@@ -1,0 +1,95 @@
+{"format": 1, "source": "WebApps.swift", "functions": [
+{"id": "InstalledWebApp read and written", "takes": [["json", "InstalledWebApp"]], "gives": "InstalledWebApp", "cases": [
+  {"name": "edge 1", "in": {"json":{"id":"http","name":"{\"a\":1}","profile":"w","scope":"1","startURL":"/"}}, "out": {"id":"http","name":"{\"a\":1}","profile":"w","scope":"1","startURL":"/"}},
+  {"name": "edge 2", "in": {"json":{"id":"http","name":"a\nb\tc/www.","profile":"a\nb\tc/www. ","scope":"a\nb\tc/www.","startURL":"a\nb\tc/www."}}, "out": {"id":"http","name":"a\nb\tc/www.","profile":"a\nb\tc/www. ","scope":"a\nb\tc/www.","startURL":"a\nb\tc/www."}},
+  {"name": "edge 3", "in": {"json":{"id":"null","name":"https","profile":"chrome://settings","scope":"tay in the App","startURL":"Open in Craa\nb\tc"}}, "out": {"id":"null","name":"https","profile":"chrome://settings","scope":"tay in the App","startURL":"Open in Craa\nb\tc"}},
+  {"name": "edge 4", "in": {"json":{"id":"-1","name":"/","profile":"{\"a","scope":"/","startURL":"-1"}}, "out": {"id":"-1","name":"/","profile":"{\"a","scope":"/","startURL":"-1"}},
+  {"name": "edge 5", "in": {"json":{"id":"<b class=\"x\">&amp;</b>","name":"/","profile":"/","scope":"<b class=\"x\">&amp;</b>a","startURL":"/"}}, "out": {"id":"<b class=\"x\">&amp;</b>","name":"/","profile":"/","scope":"<b class=\"x\">&amp;</b>a","startURL":"/"}},
+  {"name": "edge 6", "in": {"json":{"id":" %2F%zz ","name":"Open in Cra","profile":"http","scope":"a/b/c.txt/www.","startURL":"HTTP"}}, "out": {"id":" %2F%zz ","name":"Open in Cra","profile":"http","scope":"a/b/c.txt/www.","startURL":"HTTP"}},
+  {"name": "edge 7", "in": {"json":{"id":"/","name":" <b class=\"x\">&amp;</b> ","profile":"https://user:pw@example.com:8443/a%20b","scope":"Web Appabout:blank","startURL":""}}, "out": {"id":"/","name":" <b class=\"x\">&amp;</b> ","profile":"https://user:pw@example.com:8443/a%20b","scope":"Web Appabout:blank","startURL":""}},
+  {"name": "edge 8", "in": {"json":{"id":"/","name":"http","profile":"/","scope":"Web app","startURL":"nullhttps"}}, "out": {"id":"/","name":"http","profile":"/","scope":"Web app","startURL":"nullhttps"}},
+  {"name": "edge 9", "in": {"json":{"id":"^","name":"/1","profile":"/1","scope":"/","startURL":"http"}}, "out": {"id":"^","name":"/1","profile":"/1","scope":"/","startURL":"http"}},
+  {"name": "edge 10", "in": {"json":{"id":"htp","name":"about:blank","profile":" http ","scope":"htp","startURL":"[1,2]about:blank"}}, "out": {"id":"htp","name":"about:blank","profile":" http ","scope":"htp","startURL":"[1,2]about:blank"}}
+]},
+{"id": "InstalledWebApp.sorted(_:)", "takes": [["apps", "[InstalledWebApp]"]], "gives": "[InstalledWebApp]", "cases": [
+  {"name": "edge 1", "in": {"apps":[{"id":"c","name":"https://mail.google.com/aDefault","profile":"Gmaild","scope":"b","startURL":"c.Gmail"}]}, "out": [{"id":"c","name":"https://mail.google.com/aDefault","profile":"Gmaild","scope":"b","startURL":"c.Gmail"}]},
+  {"name": "edge 2", "in": {"apps":[{"id":"d Default","name":"github.com/a/b","profile":"what is this?","scope":"https","startURL":"true"},{"id":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","name":"d","profile":"HTTPS","scope":"example.com","startURL":" / "}]}, "out": [{"id":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","name":"d","profile":"HTTPS","scope":"example.com","startURL":" / "},{"id":"d Default","name":"github.com/a/b","profile":"what is this?","scope":"https","startURL":"true"}]},
+  {"name": "edge 3", "in": {"apps":[{"id":"a","name":"d/a","profile":"d","scope":" d/a ","startURL":"/"},{"id":"/","name":"bhttp://localhost:3000","profile":"c","scope":"Dfault.a","startURL":"Default.a"},{"id":"HTTPS://MAIL.GOOGLE.COM/A","name":"https","profile":"httpshttps://mail.google.com/","scope":"https://mail.google.com/","startURL":"Default-https"},{"id":"https://mail.google.com/","name":"B","profile":"b","scope":"D","startURL":"#ff8800"}]}, "out": [{"id":"https://mail.google.com/","name":"B","profile":"b","scope":"D","startURL":"#ff8800"},{"id":"/","name":"bhttp://localhost:3000","profile":"c","scope":"Dfault.a","startURL":"Default.a"},{"id":"a","name":"d/a","profile":"d","scope":" d/a ","startURL":"/"},{"id":"HTTPS://MAIL.GOOGLE.COM/A","name":"https","profile":"httpshttps://mail.google.com/","scope":"https://mail.google.com/","startURL":"Default-https"}]},
+  {"name": "edge 4", "in": {"apps":[{"id":"Default","name":"d{\"a\":1}","profile":"Gmail ","scope":"a","startURL":"c"},{"id":"d","name":"b","profile":"Default","scope":"07","startURL":"Default"},{"id":"https://mail.google.com/https://mail.google.com/a","name":"https://mail.google.com/","profile":" sub.example.co.uk ","scope":" ","startURL":"a"},{"id":" ","name":" ","profile":"a.https://mail.google.com/","scope":"d","startURL":"https"},{"id":" d ","name":"%2F%zz","profile":"what isthis?","scope":"Defaultd","startURL":"/https://mail.google.com/a"},{"id":"https://mail.google.com/","name":"a","profile":"d","scope":"db","startURL":"https"}]}, "out": [{"id":" ","name":" ","profile":"a.https://mail.google.com/","scope":"d","startURL":"https"},{"id":" d ","name":"%2F%zz","profile":"what isthis?","scope":"Defaultd","startURL":"/https://mail.google.com/a"},{"id":"https://mail.google.com/","name":"a","profile":"d","scope":"db","startURL":"https"},{"id":"d","name":"b","profile":"Default","scope":"07","startURL":"Default"},{"id":"Default","name":"d{\"a\":1}","profile":"Gmail ","scope":"a","startURL":"c"},{"id":"https://mail.google.com/https://mail.google.com/a","name":"https://mail.google.com/","profile":" sub.example.co.uk ","scope":" ","startURL":"a"}]},
+  {"name": "edge 5", "in": {"apps":[{"id":"  SPACED  OUT ","name":"HTTPS://EXAMPLE.COM/","profile":"Defaut","scope":"/","startURL":"HTTPS://MAIL.GOOGLE.COM/"},{"id":"Defaut","name":"^","profile":"http","scope":"||ads.example.com^","startURL":"b -1"},{"id":"a","name":"b -1","profile":"HTTPS://EXAMPLE.COM/","scope":"a\nb\tc","startURL":"Default"}]}, "out": [{"id":"Defaut","name":"^","profile":"http","scope":"||ads.example.com^","startURL":"b -1"},{"id":"a","name":"b -1","profile":"HTTPS://EXAMPLE.COM/","scope":"a\nb\tc","startURL":"Default"},{"id":"  SPACED  OUT ","name":"HTTPS://EXAMPLE.COM/","profile":"Defaut","scope":"/","startURL":"HTTPS://MAIL.GOOGLE.COM/"}]},
+  {"name": "edge 6", "in": {"apps":[{"id":"/","name":"/","profile":"Default","scope":"b","startURL":"/"},{"id":" / ","name":"/","profile":"d","scope":"d","startURL":"d"}]}, "out": [{"id":"/","name":"/","profile":"Default","scope":"b","startURL":"/"},{"id":" / ","name":"/","profile":"d","scope":"d","startURL":"d"}]},
+  {"name": "from the tests 1", "in": {"apps":[{"id":"c","name":"app 10","profile":"Default","scope":"https://c/","startURL":"https://c/"},{"id":"b","name":"App 2","profile":"Default","scope":"https://b/","startURL":"https://b/"},{"id":"a","name":"Gmail","profile":"Work","scope":"https://mail.google.com/","startURL":"https://mail.google.com/b"},{"id":"d","name":"Gmail","profile":"Default","scope":"https://mail.google.com/","startURL":"https://mail.google.com/a"}]}, "out": [{"id":"b","name":"App 2","profile":"Default","scope":"https://b/","startURL":"https://b/"},{"id":"c","name":"app 10","profile":"Default","scope":"https://c/","startURL":"https://c/"},{"id":"d","name":"Gmail","profile":"Default","scope":"https://mail.google.com/","startURL":"https://mail.google.com/a"},{"id":"a","name":"Gmail","profile":"Work","scope":"https://mail.google.com/","startURL":"https://mail.google.com/b"}]}
+]},
+{"id": "WebAppLinkPolicy read and written", "takes": [["json", "WebAppLinkPolicy"]], "gives": "WebAppLinkPolicy", "cases": [
+  {"name": "edge 1", "in": {"json":"openInCra"}, "out": "openInCra"},
+  {"name": "edge 2", "in": {"json":"stayInApp"}, "out": "stayInApp"}
+]},
+{"id": "WebAppLinkPolicy.default", "takes": [], "gives": "WebAppLinkPolicy", "cases": [
+  {"name": "value", "out": "openInCra"}
+]},
+{"id": "WebAppLinkPolicy.id", "takes": [["self", "WebAppLinkPolicy"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"openInCra"}, "out": "openInCra"},
+  {"name": "edge 2", "in": {"self":"stayInApp"}, "out": "stayInApp"}
+]},
+{"id": "WebAppLinkPolicy.label", "takes": [["self", "WebAppLinkPolicy"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"openInCra"}, "out": "Open in Cra"},
+  {"name": "edge 2", "in": {"self":"stayInApp"}, "out": "Stay in the App"}
+]},
+{"id": "WebAppLinks.destination(for:scope:policy:newTab:)", "takes": [["url", "String"], ["scope", "String"], ["policy", "WebAppLinkPolicy"], ["newTab", "Bool"]], "gives": "WebAppLinkDestination", "cases": [
+  {"name": "edge 1", "in": {"newTab":false,"policy":"openInCra","scope":"app 10app 10","url":"http"}, "out": "app"},
+  {"name": "edge 2", "in": {"newTab":false,"policy":"stayInApp","scope":"mailto:a@b.c","url":"https://mail.google.com/mail/"}, "out": "app"},
+  {"name": "edge 3", "in": {"newTab":false,"policy":"stayInApp","scope":"https://github.com/crabrowser/cra/discussions/470","url":"https://github.com/crabrowser/cra/discussions/470"}, "out": "app"},
+  {"name": "edge 4", "in": {"newTab":true,"policy":"openInCra","scope":"httphttps://github.com/crabrowser/cra/discussions/470","url":"https://mail.google.com/mail/u/0/#inbox/123-Default"}, "out": "cra"},
+  {"name": "from the tests 1", "in": {"newTab":false,"policy":"openInCra","scope":"https://mail.google.com/mail/","url":"https://www.youtube.com/watch?v=1"}, "out": "cra"}
+]},
+{"id": "WebAppName.cleaned(_:)", "takes": [["typed", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"typed":"Web Apphttps://github.com/crabrowser/cra/discussions/470"}, "out": "Web Apphttps://github.com/crabrowser/cra/discussions/470"},
+  {"name": "edge 2", "in": {"typed":""}, "out": null},
+  {"name": "edge 3", "in": {"typed":"-/"}, "out": "-/"},
+  {"name": "edge 4", "in": {"typed":" "}, "out": null},
+  {"name": "edge 5", "in": {"typed":"x"}, "out": "x"},
+  {"name": "edge 6", "in": {"typed":"https"}, "out": "https"},
+  {"name": "edge 7", "in": {"typed":"Stay in the Apphttps://github.com/crabrowser/cra/discussions/470"}, "out": "Stay in the Apphttps://github.com/crabrowser/cra/discussions"},
+  {"name": "from the tests 1", "in": {"typed":"  My   Mail \n"}, "out": "My Mail"}
+]},
+{"id": "WebAppName.maxLength", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 60}
+]},
+{"id": "WebAppName.suggested(title:url:)", "takes": [["title", "String"], ["url", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"title":"","url":"^"}, "out": "Web App"},
+  {"name": "edge 2", "in": {"title":"My Mail","url":" "}, "out": "My Mail"},
+  {"name": "edge 3", "in": {"title":"^","url":"/"}, "out": "^"},
+  {"name": "edge 4", "in": {"title":"-1","url":"Web app"}, "out": "-1"},
+  {"name": "edge 5", "in": {"title":"   spaced  out  ","url":"null"}, "out": "spaced out"},
+  {"name": "edge 6", "in": {"title":"(4)","url":"(4)"}, "out": "Web App"},
+  {"name": "from the tests 1", "in": {"title":"","url":"https://www.example.com/a"}, "out": "example.com"},
+  {"name": "from the tests 2", "in": {"title":"(4)","url":"https://news.example.org/"}, "out": "news.example.org"},
+  {"name": "from the tests 3", "in": {"title":"Gmail","url":"https://mail.google.com/mail/u/0/"}, "out": "Gmail"},
+  {"name": "from the tests 4", "in": {"title":"(99+) Feed","url":"https://www.linkedin.com/feed/"}, "out": "Feed"},
+  {"name": "from the tests 5", "in": {"title":"2024 (draft) plan","url":"https://docs.example.com/"}, "out": "2024 (draft) plan"},
+  {"name": "from the tests 6", "in": {"title":"(3) Inbox - me@example.com - Gmail","url":"https://mail.google.com/mail/u/0/"}, "out": "Inbox - me@example.com - Gmail"},
+  {"name": "from the tests 7", "in": {"title":"  Plain   Site\nWithout Manifest ","url":"http://127.0.0.1:8080/nomanifest-app.html"}, "out": "Plain Site Without Manifest"}
+]},
+{"id": "WebAppScope.contains(_:scope:)", "takes": [["url", "String"], ["scope", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"scope":"/","url":"/https://example.com/"}, "out": false},
+  {"name": "edge 2", "in": {"scope":"https://exa","url":"https://exa"}, "out": true},
+  {"name": "edge 3", "in": {"scope":"http://127.0.0.1:5000/nomanifest-app.html-www.","url":"http://127.0.0.1:5001/webapp/second.html"}, "out": false},
+  {"name": "edge 4", "in": {"scope":"htps://example.com/","url":"htps://example.com/"}, "out": true},
+  {"name": "from the tests 1", "in": {"scope":"https://example.com/","url":"https://example.com"}, "out": true},
+  {"name": "from the tests 2", "in": {"scope":"https://mail.google.com/mail/","url":"https://mail.google.com/mail/"}, "out": true},
+  {"name": "from the tests 3", "in": {"scope":"https://mail.google.com/mail/","url":"https://mail.google.com/calendar/"}, "out": false},
+  {"name": "from the tests 4", "in": {"scope":"https://mail.google.com/mail/","url":"https://mail.google.com:443/mail/x"}, "out": true},
+  {"name": "from the tests 5", "in": {"scope":"https://mail.google.com/mail/","url":"https://mail.google.com:8443/mail/"}, "out": false},
+  {"name": "from the tests 6", "in": {"scope":"http://127.0.0.1:5000/webapp/","url":"http://127.0.0.1:5000/webapp/second.html"}, "out": true}
+]},
+{"id": "WebAppScope.fallback(for:)", "takes": [["url", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"url":"https://example.com//https"}, "out": "https://example.com//"},
+  {"name": "edge 2", "in": {"url":"key=alue"}, "out": null},
+  {"name": "edge 3", "in": {"url":"http://127.0.0.1:5000//"}, "out": "http://127.0.0.1:5000//"},
+  {"name": "edge 4", "in": {"url":"https://example.com/"}, "out": "https://example.com/"},
+  {"name": "edge 5", "in": {"url":"http://"}, "out": "http:///"},
+  {"name": "edge 6", "in": {"url":"http://127.0.0.1:5000/"}, "out": "http://127.0.0.1:5000/"},
+  {"name": "from the tests 1", "in": {"url":"https://example.com"}, "out": "https://example.com/"},
+  {"name": "from the tests 2", "in": {"url":"https://example.com/docs/page.html?x=1#y"}, "out": "https://example.com/docs/"}
+]}
+]}

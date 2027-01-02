@@ -1,0 +1,42 @@
+# With ⌥ held, the ✕ of a tab that can't join the open page closes it as it does without (#3255): the open tab itself has
+# no page to go beside. One that can join shows the join glyph, and its click opens it there instead of closing it. With ⌘
+# held as well it is an ✕ again. The pointer rests on the row (tabHoverCardRow) while the keys go down through the app's
+# event queue (524288 is ⌥, 1572864 ⌥⌘).
+budget rss=950 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "autoArchiveEnabled": false}
+
+cra://open?url=${PAGE}?n=first
+expect-log n=first HTTP
+cra://open?url=${PAGE}?n=second
+expect-log n=second HTTP
+cra://open?url=${PAGE}?n=third
+expect-log n=third HTTP
+wait 1
+
+# The open tab.
+cra://debug?tabHoverCardRow=n=third
+cra://debug?modifierFlags=524288
+cra://debug?rowCloses=open
+expect-log row closes open: (.* \| )?\S+n=third xmark "Archive this tab \(⌘W\)"
+cra://debug?rowClosePress=n=third&keys=524288
+wait 1
+cra://debug?modifierFlags=0
+cra://debug?itemParent=n=third
+expect-log Cra: item parent n=third: none$
+
+# One beside which the open page is.
+cra://debug?selectTab=n=first
+until-log cra://debug?split=solo split solo: panes=none selected=\S*n=first
+cra://debug?tabHoverCardRow=n=second
+cra://debug?modifierFlags=524288
+cra://debug?rowCloses=other
+expect-log row closes other: (.* \| )?\S+n=second join "Open in Split View"
+cra://debug?modifierFlags=1572864
+cra://debug?rowCloses=both
+expect-log row closes both: (.* \| )?\S+n=second xmark "Archive this tab"
+cra://debug?modifierFlags=524288
+cra://debug?rowClosePress=n=second&keys=524288
+until-log cra://debug?split=pair split pair: panes=\S*n=first \| \S*n=second selected=\S*n=second
+cra://debug?modifierFlags=0
+reject-log fault:

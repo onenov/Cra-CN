@@ -1,0 +1,14 @@
+# The other way round from bundled-filter-selection: with AdAway off and Anudeep's list on, only Anudeep's blocks.
+port 47202
+pace 0.5
+arg --host-resolver-rules=MAP cra-fixture.247realmedia.com 127.0.0.1, MAP 002-slq-470.mktoresp.com 127.0.0.1
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"adAwayEnabled":false,"anudeepEnabled":true}
+cra://open?url=${PAGE}?n=adaway-off
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+expect-log block lists: [1-9][0-9]* domains, 0 added lists
+cra://debug?cdp=Runtime.evaluate&params={"expression":"fetch('http://002-slq-470.mktoresp.com:47202/page.html?probe=anudeep',{mode:'no-cors'}).then(()=>'sent',e=>'anudeep:'+e.name)","awaitPromise":true}
+expect-log Cra cdp Runtime.evaluate .*"value":"anudeep:TypeError"
+reject-log GET /page\.html\?probe=anudeep
+cra://debug?cdp=Runtime.evaluate&params={"expression":"fetch('http://cra-fixture.247realmedia.com:47202/page.html?probe=adaway',{mode:'no-cors'}).then(()=>'adaway:sent',e=>e.name)","awaitPromise":true}
+expect-log Cra cdp Runtime.evaluate .*"value":"adaway:sent"
+expect-log GET /page\.html\?probe=adaway

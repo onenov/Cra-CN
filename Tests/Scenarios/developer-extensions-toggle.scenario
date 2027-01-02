@@ -5,6 +5,9 @@ env CRA_TEST_BACKGROUND=0
 budget rss=900 stalls50=20   # turning developer mode on stalls (a reload)
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": true}
 cra://debug?windowSize=1280x800
+# Low and at the left: macOS's notifications come in at the top right, and a dictation app's overlay lies over the top
+# middle of the screen. Either can take a click there.
+cra://debug?mainFrame=40,440,1100,620
 cra://open?url=${PAGE}?n=devext
 wait 3
 cra://action/toggleDeveloperMode

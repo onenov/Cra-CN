@@ -5,8 +5,9 @@ import AppKit
 /// with the page's icon, the tab's full name and its site over Pin, Add to Favorites, Split View and (with Ask on Page on)
 /// Ask on Page.
 /// It takes the pointer, and goes once the pointer has left both the row and the card; a click on a button, a press on
-/// the row, its menu, a scroll, the row leaving the list, Cra going to the back or the row's window closing take it away
-/// at once. The timing is Arc's Previews card's (TabHoverCardMotion) until Dia's is measured.
+/// the row, its menu, a scroll, the sidebar sliding to the Library or another space, the row leaving the list, Cra going
+/// to the back or the row's window closing take it away at once. The timing is Arc's Previews card's (TabHoverCardMotion)
+/// until Dia's is measured.
 @MainActor
 final class TabHoverCardController {
     static let shared = TabHoverCardController()
@@ -91,6 +92,14 @@ final class TabHoverCardController {
     /// with any other one up or on its way.
     func cancel(_ row: SidebarRowView) {
         guard row === anchor || row === next else { return }
+        dismiss()
+    }
+
+    /// The sidebar of `ui`'s window is about to slide, to the Library or another space (#3210): its card, up or on its way,
+    /// goes. One in another window stays.
+    func sidebarWillMove(_ ui: SidebarUIState) {
+        guard let list = [anchor?.list, next?.list].lazy.compactMap({ $0 }).first(where: { $0.ui === ui }) else { return }
+        list.clearHover()
         dismiss()
     }
 

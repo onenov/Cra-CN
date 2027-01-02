@@ -1,0 +1,31 @@
+# A double-click on the toolbar's address with the real mouse: the first click opens the command bar, the second selects the
+# word under it (DismissingClick). Its press took the keys from the bar and closed it, and the release left it closed.
+# address-double-click sends the same clicks itself and passed, because their times were on another clock than the
+# mouse's. Not with Cra behind other apps: there the second press doesn't take the keys as a hand's does.
+requires screen
+env CRA_TEST_BACKGROUND=0
+budget rss=850 stalls50=35
+port 47951
+arg --host-resolver-rules=MAP beta.apple.com 127.0.0.1
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"showToolbar":true,"editAddressInPlace":false}
+cra://debug?windowSize=1200x800
+cra://open?url=http://beta.apple.com:47951/page.html
+expect-log loaded beta.apple.com \(HTTP 200\)
+wait 2
+cra://debug?activate=1
+wait 1
+click toolbar-button address double
+wait 1
+cra://debug?commandBarCommands=noop&label=double
+expect-log command bar commands double: .*selected=7\+4$
+cra://dismiss
+wait 1
+# One click on the address while the bar is open still closes it, and it stays closed (#88).
+click toolbar-button address
+wait 1
+cra://debug?commandBarKeys=opened
+expect-log command bar keys opened: open=1
+click toolbar-button address
+wait 1
+cra://debug?commandBarKeys=again
+expect-log command bar keys again: open=0

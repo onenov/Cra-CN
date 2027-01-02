@@ -1,0 +1,22 @@
+{"format": 1, "source": "LittleAddress.swift", "functions": [
+{"id": "LittleAddress.host(of:)", "takes": [["url", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"url":"https://www.xn--90afbaegsvtbbvj3lm.xn--p1ai/a"}, "out": "мысдобройодежды.рф"},
+  {"name": "from the tests 2", "in": {"url":""}, "out": null},
+  {"name": "from the tests 3", "in": {"url":"http://127.0.0.1:52011/page.html?n=one"}, "out": "127.0.0.1"},
+  {"name": "from the tests 4", "in": {"url":"https://en.wikipedia.org/wiki/Arc_(web_browser)"}, "out": "en.wikipedia.org"},
+  {"name": "edge 1", "in": {"url":"https://example.com.한국.kr"}, "out": "example.com.한국.kr"},
+  {"name": "edge 2", "in": {"url":"http://[::1]:8080/index.html"}, "out": "[::1]"},
+  {"name": "from the tests 5", "in": {"url":"about:blank"}, "out": null},
+  {"name": "from the tests 6", "in": {"url":"https://example.com"}, "out": "example.com"},
+  {"name": "from the tests 7", "in": {"url":"https://www.example.com/x"}, "out": "example.com"},
+  {"name": "from the tests 8", "in": {"url":"https://wwwx.example.com/"}, "out": "wwwx.example.com"},
+  {"name": "from the tests 9", "in": {"url":"https://news.www.example.com/"}, "out": "news.www.example.com"},
+  {"name": "from the tests 10", "in": {"url":"https://www.github.com/VictorKildahl/cra"}, "out": "github.com"},
+  {"name": "from the tests 11", "in": {"url":"http://cra-measure.lvh.me:47110/page?e=link1"}, "out": "cra-measure.lvh.me"}
+]},
+{"id": "LittleAddress.isInsecure(_:)", "takes": [["url", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"url":"http"}, "out": false},
+  {"name": "edge 2", "in": {"url":"HTTP://EXAMPLE.COM/"}, "out": true},
+  {"name": "from the tests 1", "in": {"url":"http:"}, "out": false}
+]}
+]}

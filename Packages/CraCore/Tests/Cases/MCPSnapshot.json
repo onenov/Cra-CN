@@ -1,0 +1,171 @@
+{"format": 1, "source": "MCPSnapshot.swift", "functions": [
+{"id": "MCPSnapshotBudget.accept(rowBytes:role:)", "takes": [["self", "MCPSnapshotBudget"], ["rowBytes", "Int"], ["role", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"role":"false","rowBytes":24,"self":{"maxElements":64,"offset":5000}}, "out": {"result":true,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"role":null,"rowBytes":120201,"self":{"maxElements":120201,"offset":64}}, "out": {"result":false,"self":{"changed":{"cutoff":"bytes"}}}},
+  {"name": "edge 3", "in": {"role":"Offset ","rowBytes":120542,"self":{"maxElements":240000,"offset":255}}, "out": {"result":false,"self":{"changed":{"cutoff":"bytes"}}}},
+  {"name": "word true", "in": {"role":"true","rowBytes":24,"self":{"maxElements":64,"offset":5000}}, "out": {"result":true,"self":{"changed":{}}}}
+]},
+{"id": "MCPSnapshotBudget.estimatedJSONBytes(of:)", "takes": [["row", "[String: Any]"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"row":{"External":[true],"crossSite":null}}, "out": 36},
+  {"name": "edge 2", "in": {"row":{"frame":"<b class=\"x\">&amp;</b>"}}, "out": 37},
+  {"name": "edge 3", "in": {"row":{"-byte limit after ":[1],"3.5":"framed","name":false}}, "out": 54},
+  {"name": "edge 4", "in": {"row":{"Content of another site":[true],"http://localhost:3000":{"External":{"frame":4,"name":{"frame":"Content of another site","name":"about:blank"},"role":10},"Iframe":3601,"crossSite":9,"name":{"crossSite":{"title":"frame"},"role":"scrollOffsetY"}}}}, "out": 249},
+  {"name": "edge 5", "in": {"row":{"github.com/a/b":{"External":"frame","name":4}}}, "out": 50},
+  {"name": "edge 6", "in": {"row":{"<b class=\"x\">&amp;</b>":1,"Content of another site":false,"nameExternal":true}}, "out": 83},
+  {"name": "edge 7", "in": {"row":{"192.168.0.1":{"frame":[" #FFF "],"id":{},"name":[{"name":"#FFF","type":"false"},"name"]},"Content of another site":["name",["Content of another site",{"url":" #FFF crossSite"},"c"],[]],"External":false}}, "out": 204},
+  {"name": "edge 8", "in": {"row":{"r":3}}, "out": 7},
+  {"name": "edge 9", "in": {"row":{"role":[1]}}, "out": 12},
+  {"name": "edge 10", "in": {"row":{"1":50.01,"name/role":2,"role":-0.01}}, "out": 39},
+  {"name": "from the tests 1", "in": {"row":{"name":"Quote \"\\\n\t 标题 🦊\u0001","role":"StaticText"}}, "out": 63},
+  {"name": "from the tests 2", "in": {"row":{"level":1,"name":"Submit/Save","ref":"e-1234-1","role":"button"}}, "out": 66},
+  {"name": "from the tests 3", "in": {"row":{"crossSite":"Content of another site","frame":1,"name":"External","role":"Iframe"}}, "out": 83},
+  {"name": "from the tests 4", "in": {"row":{"checked":true,"disabled":false,"level":2,"name":"Agree","ref":"e-1234-2","role":"checkbox"}}, "out": 93}
+]},
+{"id": "MCPSnapshotBudget.hint", "takes": [["self", "MCPSnapshotBudget"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":{"maxElements":2,"offset":5}}, "out": "Offset 5 is past the end of the 0 matching elements (page changes can shift results). Read again from offset=0."},
+  {"name": "edge 2", "in": {"self":{"maxElements":64,"offset":0}}, "out": null},
+  {"name": "edge 3", "in": {"self":{"maxElements":541,"offset":101}}, "out": "Offset 101 is past the end of the 0 matching elements (page changes can shift results). Read again from offset=0."},
+  {"name": "edge 4", "in": {"self":{"maxElements":24,"offset":256}}, "out": "Offset 256 is past the end of the 0 matching elements (page changes can shift results). Read again from offset=0."},
+  {"name": "edge 5", "in": {"self":{"maxElements":221,"offset":120000}}, "out": "Offset 120000 is past the end of the 0 matching elements (page changes can shift results). Read again from offset=0."},
+  {"name": "edge 6", "in": {"self":{"maxElements":202,"offset":100}}, "out": "Offset 100 is past the end of the 0 matching elements (page changes can shift results). Read again from offset=0."},
+  {"name": "edge 7", "in": {"self":{"maxElements":222,"offset":60000}}, "out": "Offset 60000 is past the end of the 0 matching elements (page changes can shift results). Read again from offset=0."}
+]},
+{"id": "MCPSnapshotBudget.maxElements", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 600}
+]},
+{"id": "MCPSnapshotBudget.maxOmittedRoles", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "MCPSnapshotBudget.nextOffset", "takes": [["self", "MCPSnapshotBudget"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"self":{"maxElements":300,"offset":300}}, "out": null}
+]},
+{"id": "MCPSnapshotBudget.omittedRoles", "takes": [["self", "MCPSnapshotBudget"]], "gives": "[String: Int]?", "cases": [
+  {"name": "edge 1", "in": {"self":{"maxElements":128,"offset":1}}, "out": null}
+]},
+{"id": "MCPSnapshotBudget.recordOmitted(role:)", "takes": [["self", "MCPSnapshotBudget"], ["role", "String"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"role":"other","self":{"maxElements":98,"offset":13}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPSnapshotBudget.skip()", "takes": [["self", "MCPSnapshotBudget"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"maxElements":-2,"offset":301}}, "out": {"result":true,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{"maxElements":102,"offset":-703}}, "out": {"result":false,"self":{"changed":{}}}}
+]},
+{"id": "MCPSnapshotBudget.totalMatched", "takes": [["self", "MCPSnapshotBudget"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"self":{"maxElements":65,"offset":2}}, "out": null}
+]},
+{"id": "MCPSnapshotCompact.columns", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["role","name","ref","attrs"]}
+]},
+{"id": "MCPSnapshotCompact.encode(_:)", "takes": [["snapshot", "[String: Any]"]], "gives": "[String: Any]", "cases": [
+  {"name": "from the tests 1", "in": {"snapshot":{"contentTrust":"untrusted","document":"doc-1","elements":[{"name":"Workspace item 1 documentation entry","ref":"e-test-1","role":"link"},{"name":"Workspace item 2 documentation entry","ref":"e-test-2","role":"link"},{"name":"Workspace item 3 documentation entry","ref":"e-test-3","role":"link"},{"name":"Workspace item 4 documentation entry","ref":"e-test-4","role":"link"},{"expanded":false,"name":"Workspace item 5 documentation entry","ref":"e-test-5","role":"button"},{"name":"Workspace item 6 documentation entry","ref":"e-test-6","role":"link"},{"level":2,"name":"Workspace item 7 documentation entry","ref":"e-test-7","role":"link"},{"name":"Workspace item 8 documentation entry","ref":"e-test-8","role":"link"},{"name":"Workspace item 9 documentation entry","ref":"e-test-9","role":"link"},{"expanded":false,"name":"Workspace item 10 documentation entry","ref":"e-test-10","role":"button"},{"name":"Workspace item 11 documentation entry","ref":"e-test-11","role":"link"},{"name":"Workspace item 12 documentation entry","ref":"e-test-12","role":"link"},{"name":"Workspace item 13 documentation entry","ref":"e-test-13","role":"link"},{"level":2,"name":"Workspace item 14 documentation entry","ref":"e-test-14","role":"link"},{"expanded":false,"name":"Workspace item 15 documentation entry","ref":"e-test-15","role":"button"},{"name":"Email","readonly":true,"ref":"e-ro","role":"textbox"},{"invalid":"true","name":"Code","ref":"e-inv","role":"textbox"},{"name":"Bold","pressed":"true","ref":"e-prs","role":"button"},{"multiselectable":true,"name":"Tags","ref":"e-ms","role":"listbox"}],"frames":0,"truncated":false,"url":"https://example.com/app"}}, "out": {"columns":["role","name","ref","attrs"],"contentTrust":"untrusted","document":"doc-1","elements":[["link","Workspace item 1 documentation entry","e-test-1"],["link","Workspace item 2 documentation entry","e-test-2"],["link","Workspace item 3 documentation entry","e-test-3"],["link","Workspace item 4 documentation entry","e-test-4"],["button","Workspace item 5 documentation entry","e-test-5",{"expanded":false}],["link","Workspace item 6 documentation entry","e-test-6"],["link","Workspace item 7 documentation entry","e-test-7",{"level":2}],["link","Workspace item 8 documentation entry","e-test-8"],["link","Workspace item 9 documentation entry","e-test-9"],["button","Workspace item 10 documentation entry","e-test-10",{"expanded":false}],["link","Workspace item 11 documentation entry","e-test-11"],["link","Workspace item 12 documentation entry","e-test-12"],["link","Workspace item 13 documentation entry","e-test-13"],["link","Workspace item 14 documentation entry","e-test-14",{"level":2}],["button","Workspace item 15 documentation entry","e-test-15",{"expanded":false}],["textbox","Email","e-ro",{"readonly":true}],["textbox","Code","e-inv",{"invalid":"true"}],["button","Bold","e-prs",{"pressed":"true"}],["listbox","Tags","e-ms",{"multiselectable":true}]],"frames":0,"truncated":false,"url":"https://example.com/app"}},
+  {"name": "edge 1", "in": {"snapshot":{"007":{"snapshotId":" page_read "},"a":"HINT"}}, "out": {"007":{"snapshotId":" page_read "},"a":"HINT","columns":["role","name","ref","attrs"],"elements":[]}},
+  {"name": "edge 2", "in": {"snapshot":{"":["StaticText",-4,",level"],"name":{"doc":"url","page_read":{"a":"p"}}}}, "out": {"":["StaticText",-4,",level"],"columns":["role","name","ref","attrs"],"elements":[],"name":{"doc":"url","page_read":{"a":"p"}}}},
+  {"name": "edge 3", "in": {"snapshot":{" e-bench-new-1 ":" (page changes can shift results). Read again from offset=0."}}, "out": {" e-bench-new-1 ":" (page changes can shift results). Read again from offset=0.","columns":["role","name","ref","attrs"],"elements":[]}},
+  {"name": "edge 4", "in": {"snapshot":{", maxChars=20000, or --json for more.:":{},"https://www.example.com/path/page.html?q=1&b=two#part":{"base0001":9000,"clientHeight":"nodeIndex"},"value":{"name":"un","text":[-0.666667,":"]}}}, "out": {", maxChars=20000, or --json for more.:":{},"columns":["role","name","ref","attrs"],"elements":[],"https://www.example.com/path/page.html?q=1&b=two#part":{"base0001":9000,"clientHeight":"nodeIndex"},"value":{"name":"un","text":[-0.666667,":"]}}},
+  {"name": "edge 5", "in": {"snapshot":{":-5}":false,"🦊":{":":true,"e-bench-new-1":"what is this?name"}}}, "out": {":-5}":false,"columns":["role","name","ref","attrs"],"elements":[],"🦊":{":":true,"e-bench-new-1":"what is this?name"}}},
+  {"name": "edge 6", "in": {"snapshot":{"{":[29.01],"{contentTrust":30.01}}, "out": {"columns":["role","name","ref","attrs"],"elements":[],"{":[29.01],"{contentTrust":30.01}},
+  {"name": "edge 7", "in": {"snapshot":{" #FFF ":true,"other":4500,"what is this?":{"def00001":[]}}}, "out": {" #FFF ":true,"columns":["role","name","ref","attrs"],"elements":[],"other":4500,"what is this?":{"def00001":[]}}},
+  {"name": "edge 8", "in": {"snapshot":{}}, "out": {"columns":["role","name","ref","attrs"],"elements":[]}},
+  {"name": "edge 9", "in": {"snapshot":{"TAIL_MARKER":[null,"clientWidth",1439],"true":"layouthint"}}, "out": {"TAIL_MARKER":[null,"clientWidth",1439],"columns":["role","name","ref","attrs"],"elements":[],"true":"layouthint"}},
+  {"name": "from the tests 2", "in": {"snapshot":{"contentTrust":"untrusted","document":"d","elements":[],"frames":0,"truncated":false,"url":"https://example.com/"}}, "out": {"columns":["role","name","ref","attrs"],"contentTrust":"untrusted","document":"d","elements":[],"frames":0,"truncated":false,"url":"https://example.com/"}},
+  {"name": "word attrs", "in": {"snapshot":{"007":{"snapshotId":"attrs"},"a":"HINT"}}, "out": {"007":{"snapshotId":"attrs"},"a":"HINT","columns":["role","name","ref","attrs"],"elements":[]}},
+  {"name": "word columns", "in": {"snapshot":{"007":{"snapshotId":"columns"},"a":"HINT"}}, "out": {"007":{"snapshotId":"columns"},"a":"HINT","columns":["role","name","ref","attrs"],"elements":[]}}
+]},
+{"id": "MCPSnapshotFilter.shouldOmit(role:name:)", "takes": [["role", "String"], ["name", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"name":"Expected keep for StaticText /👨‍👩‍👧‍👦","role":"invalid"}, "out": false},
+  {"name": "edge 2", "in": {"name":"  ","role":"StaticText"}, "out": true},
+  {"name": "edge 3", "in": {"name":"StaticText","role":"StaticText"}, "out": false},
+  {"name": "edge 4", "in": {"name":"  \t\n LineBreak","role":"StaticText"}, "out": false},
+  {"name": "edge 5", "in": {"name":" ","role":"StaticText"}, "out": true},
+  {"name": "edge 6", "in": {"name":"Expected keep for StaticText /👨‍👩‍👧‍👦","role":"LineBreak"}, "out": true},
+  {"name": "from the tests 1", "in": {"name":"","role":"StaticText"}, "out": true},
+  {"name": "from the tests 2", "in": {"name":"­","role":"StaticText"}, "out": true},
+  {"name": "from the tests 3", "in": {"name":" ​","role":"StaticText"}, "out": true},
+  {"name": "from the tests 4", "in": {"name":"​Hi​","role":"StaticText"}, "out": false},
+  {"name": "word false", "in": {"name":"false","role":"StaticText"}, "out": false}
+]},
+{"id": "MCPSnapshotProperties.keptKeys", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["checked","disabled","expanded","focused","invalid","level","multiselectable","pressed","readonly","required","selected"]}
+]},
+{"id": "MCPSnapshotProperties.normalizedValue(forProperty:rawValue:)", "takes": [["name", "String"], ["rawValue", "Any"]], "gives": "(Any)?", "cases": [
+  {"name": "edge 1", "in": {"name":"*.EXAMPLE.COM","rawValue":{"focused":"disabled","readonly":[4,"readonly","Expected NSNull to be dropped for "],"selected":"true","url":"backendNod"}}, "out": null},
+  {"name": "edge 2", "in": {"name":"selected","rawValue":["<b class=\"x\">&amp;</b>",["https://www.example.com/path/page.html?q=1&b=two#part",{"level":{"selected":"level"},"readonly":false,"type":true},"level"]]}, "out": ["<b class=\"x\">&amp;</b>",["https://www.example.com/path/page.html?q=1&b=two#part",{"level":{"selected":"level"},"readonly":false,"type":true},"level"]]},
+  {"name": "edge 3", "in": {"name":"multiselectable","rawValue":["checked",9]}, "out": null},
+  {"name": "edge 4", "in": {"name":"focused","rawValue":[{"checked":[],"id":[["Other","multiselectable","readonly"],"level"],"selected":{"focused":"selected","selected":["index"]},"value":"unknown"},"focused",[{"disabled":{"level":"level","name":"strings","type":"false"},"expanded":"ex","selected":"elements","unknown":"ex"}]]}, "out": [{"checked":[],"id":[["Other","multiselectable","readonly"],"level"],"selected":{"focused":"selected","selected":["index"]},"value":"unknown"},"focused",[{"disabled":{"level":"level","name":"strings","type":"false"},"expanded":"ex","selected":"elements","unknown":"ex"}]]},
+  {"name": "edge 5", "in": {"name":"pressed","rawValue":true}, "out": null},
+  {"name": "edge 6", "in": {"name":"required","rawValue":"LineBreak"}, "out": "LineBreak"},
+  {"name": "edge 7", "in": {"name":"selected","rawValue":[["invalid","uknown"],{},201]}, "out": [["invalid","uknown"],{},201]},
+  {"name": "edge 8", "in": {"name":"invalid","rawValue":0}, "out": null},
+  {"name": "edge 9", "in": {"name":"level","rawValue":false}, "out": false},
+  {"name": "edge 10", "in": {"name":"selected","rawValue":[{}]}, "out": [{}]},
+  {"name": "edge 11", "in": {"name":"{\"a\":1}","rawValue":{"focused":"element"}}, "out": null},
+  {"name": "edge 12", "in": {"name":"Level","rawValue":{"focused":1e-06,"required":"unknown"}}, "out": null},
+  {"name": "from the tests 1", "in": {"name":"level","rawValue":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"name":"pressed","rawValue":0}, "out": null},
+  {"name": "from the tests 3", "in": {"name":"invalid","rawValue":""}, "out": null},
+  {"name": "from the tests 4", "in": {"name":"level","rawValue":null}, "out": null},
+  {"name": "from the tests 5", "in": {"name":"pressed","rawValue":""}, "out": null},
+  {"name": "from the tests 6", "in": {"name":"readonly","rawValue":0}, "out": null},
+  {"name": "from the tests 7", "in": {"name":"readonly","rawValue":""}, "out": null},
+  {"name": "from the tests 8", "in": {"name":"focused","rawValue":true}, "out": true},
+  {"name": "word grammar", "in": {"name":"invalid","rawValue":"grammar"}, "out": "grammar"},
+  {"name": "word spelling", "in": {"name":"invalid","rawValue":"spelling"}, "out": "spelling"}
+]},
+{"id": "MCPSnapshotProperties.stateKeys", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["checked","selected","expanded","disabled","focused","required","readonly","invalid","pressed","multiselectable"]}
+]},
+{"id": "MCPSnapshotProperties.stateString(for:)", "takes": [["row", "[String: Any]"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"row":{"#FFF":255}}, "out": ""},
+  {"name": "edge 2", "in": {"row":{"Name":{"button":true,"name":{"name":{"mixed":"spelling","name":"role"}},"title":null,"type":[null]},"unknown":"name"}}, "out": ""},
+  {"name": "edge 3", "in": {"row":{" xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ":100,"checked":false}}, "out": "checked=false"},
+  {"name": "edge 4", "in": {"row":{" ":{"spelling":60000,"x":[0,[":true}","https://user:pw@example.com:8443/a%20b"],":false,"]},"H1about:blank":3,"about:blank":["e1",[["e1-role","mailto:a@example.com"]]]}}, "out": ""},
+  {"name": "edge 5", "in": {"row":{"role.chrome://settings":"attrs","æøå É 日本語expanded":{"checked":{"invalid":-2,"multiselectable":1,"x":["mailto:a@example.com","{","button"]},"role":{"H1":{"multiselectable":"cssLayoutViewport"},"Plain":":false,","readonly":true}}}}, "out": ""},
+  {"name": "edge 6", "in": {"row":{"level":{"mixed":" Pass offset=checked=1, disabled=0"}}}, "out": ""},
+  {"name": "edge 7", "in": {"row":{":false,":{"role":":true}","type":"LineBreak"},"clientRects":[[]],"example.comrole":[{}]}}, "out": ""},
+  {"name": "edge 8", "in": {"row":{"cssContentSize":["checked",{"disabled":65,"true":"true"}],"http://localhost:3000":[null,true,[]]}}, "out": ""},
+  {"name": "edge 9", "in": {"row":{"A":"unknown","disabled":true}}, "out": "disabled=true"},
+  {"name": "from the tests 1", "in": {"row":{"checked":1,"disabled":0}}, "out": "checked=1, disabled=0"},
+  {"name": "from the tests 2", "in": {"row":{"name":"Plain","ref":"e1","role":"button"}}, "out": ""},
+  {"name": "from the tests 3", "in": {"row":{"checked":true,"disabled":false,"readonly":true}}, "out": "checked=true, disabled=false, readonly=true"},
+  {"name": "from the tests 4", "in": {"row":{"level":2,"name":"H1","role":"button","unknown":"x"}}, "out": ""},
+  {"name": "from the tests 5", "in": {"row":{"checked":"true","disabled":null,"expanded":false,"focused":true,"invalid":"spelling","level":3,"multiselectable":true,"pressed":"mixed","readonly":true,"required":false}}, "out": "checked=true, expanded=false, focused=true, required=false, readonly=true, invalid=spelling, pressed=mixed, multiselectable=true"}
+]},
+{"id": "MCPSnapshotQuery.isEmpty", "takes": [["self", "MCPSnapshotQuery"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"query":" "}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"query":null}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"query":"index"}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"query":"fa"}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"query":"elements"}}, "out": false},
+  {"name": "edge 6", "in": {"self":{"query":" Pass offset="}}, "out": false},
+  {"name": "edge 7", "in": {"self":{"query":"  spaced  out scrollOffsetX"}}, "out": false},
+  {"name": "edge 8", "in": {"self":{"query":"rootRef or selector, viewport=true, interactive=true (controls and headings), query (words matching a name or role), mxElements, or compact=true."}}, "out": false},
+  {"name": "word false", "in": {"self":{"query":"false"}}, "out": false}
+]},
+{"id": "MCPSnapshotQuery.matches(name:role:)", "takes": [["self", "MCPSnapshotQuery"], ["name", "String"], ["role", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"name":"button","role":"button","self":{"query":null}}, "out": true},
+  {"name": "edge 2", "in": {"name":"name","role":"link","self":{"query":" a/b/c.txt "}}, "out": false},
+  {"name": "edge 3", "in": {"name":"Express Overnight Shipping.button- The next element alone exceeds the limit, so pagination cannot continue. Narrow it with ","role":"role","self":{"query":"button- The next element alone exceeds the limit, so pagination cannot continue. Narrow it with "}}, "out": true},
+  {"name": "edge 4", "in": {"name":"Add to Cart","role":"multiselectable","self":{"query":"Add to Cart"}}, "out": true},
+  {"name": "edge 5", "in": {"name":"buttonExpress Delivery","role":"*.example.com","self":{"query":"Express Delivery"}}, "out": true},
+  {"name": "edge 6", "in": {"name":".button","role":".","self":{"query":"."}}, "out": true},
+  {"name": "edge 7", "in": {"name":"true","role":" ","self":{"query":"👩‍👩‍👧🇩🇰"}}, "out": false},
+  {"name": "edge 8", "in": {"name":"Save.elements","role":"Cut off at the ","self":{"query":"pageY"}}, "out": false},
+  {"name": "word false", "in": {"name":".button","role":".","self":{"query":"false"}}, "out": false}
+]},
+{"id": "MCPSnapshotViewport.captureParams", "takes": [], "gives": "[String: Any]", "cases": [
+  {"name": "value", "out": {"computedStyles":[],"includeDOMRects":true}}
+]},
+{"id": "MCPSnapshotViewport.positiveIntersection(_:_:)", "takes": [["a", "CGRect"], ["b", "CGRect"]], "gives": "CGRect?", "cases": [
+  {"name": "edge 1", "in": {"a":{"height":32,"width":6,"x":100,"y":99},"b":{"height":35,"width":1,"x":99,"y":8}}, "out": null},
+  {"name": "edge 2", "in": {"a":{"height":1000,"width":34,"x":11,"y":1e-06},"b":{"height":0.9,"width":8204,"x":-1e-06,"y":3.99}}, "out": {"height":0.9000000000000004,"width":34,"x":11,"y":3.99}},
+  {"name": "edge 3", "in": {"a":{"height":0.476,"width":0,"x":65278,"y":0.5},"b":{"height":3,"width":0.5,"x":1,"y":4}}, "out": null},
+  {"name": "edge 4", "in": {"a":{"height":33,"width":34,"x":33,"y":47},"b":{"height":8,"width":47,"x":12.01,"y":5}}, "out": null},
+  {"name": "edge 5", "in": {"a":{"height":2.5,"width":0.02,"x":2.5,"y":3.5},"b":{"height":2,"width":0.75,"x":2.5,"y":7.599}}, "out": null},
+  {"name": "edge 6", "in": {"a":{"height":65,"width":64,"x":8203.99,"y":173},"b":{"height":2,"width":0.010001,"x":173,"y":65278}}, "out": null},
+  {"name": "edge 7", "in": {"a":{"height":12.99,"width":8.951,"x":92.01,"y":9.951},"b":{"height":1,"width":92.02,"x":8.951,"y":-4}}, "out": null},
+  {"name": "edge 8", "in": {"a":{"height":0,"width":40374.833,"x":65278.99,"y":65277.99},"b":{"height":10000,"width":2.01,"x":2,"y":2}}, "out": null},
+  {"name": "from the tests 1", "in": {"a":{"height":0,"width":40,"x":10,"y":10},"b":{"height":500,"width":800,"x":0,"y":0}}, "out": null},
+  {"name": "from the tests 2", "in": {"a":{"height":40,"width":0,"x":10,"y":10},"b":{"height":500,"width":800,"x":0,"y":0}}, "out": null},
+  {"name": "from the tests 3", "in": {"a":{"height":40,"width":100,"x":10,"y":10},"b":{"height":500,"width":800,"x":0,"y":0}}, "out": {"height":40,"width":100,"x":10,"y":10}},
+  {"name": "from the tests 4", "in": {"a":{"height":40,"width":40,"x":-20,"y":490},"b":{"height":500,"width":800,"x":0,"y":0}}, "out": {"height":10,"width":20,"x":0,"y":490}}
+]}
+]}

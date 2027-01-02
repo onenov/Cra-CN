@@ -1,0 +1,53 @@
+{"format": 1, "source": "PictureInPicturePinchHelper.swift", "functions": [
+{"id": "PictureInPicturePinchLine.text", "takes": [["self", "PictureInPicturePinchLine"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"magnify":{"at":{"x":700.25,"y":0.0123},"by":699.25,"phase":254}}}, "out": "magnify 254 699.25 700.25 0.0123"},
+  {"name": "edge 2", "in": {"self":"returned"}, "out": "returned"},
+  {"name": "edge 3", "in": {"self":{"touch":[{"height":1,"width":4,"x":499,"y":0}]}}, "out": "touch 499.0 0.0 4.0 1.0"},
+  {"name": "edge 4", "in": {"self":{"magnify":{"at":{"x":317.546,"y":4},"by":8,"phase":0}}}, "out": "magnify 0 8.0 317.546 4.0"},
+  {"name": "edge 5", "in": {"self":{"magnify":{"at":{"x":400.01,"y":0.0123},"by":2,"phase":2}}}, "out": "magnify 2 2.0 400.01 0.0123"},
+  {"name": "edge 6", "in": {"self":{"magnify":{"at":{"x":11,"y":699},"by":2,"phase":699}}}, "out": "magnify 699 2.0 11.0 699.0"}
+]},
+{"id": "PictureInPicturePinchTurn.cameForward(_:)", "takes": [["self", "PictureInPicturePinchTurn"], ["app", "Int32"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"app":20,"self":{"lender":20}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "PictureInPicturePinchTurn.giveBack(active:topmost:)", "takes": [["self", "PictureInPicturePinchTurn"], ["active", "Bool"], ["topmost", "Int32?"]], "gives": "PictureInPicturePinchTurn.Return?", "cases": [
+  {"name": "from the tests 1", "in": {"active":true,"self":{"lender":20},"topmost":20}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"active":true,"self":{"lender":30},"topmost":null}, "out": {"result":null,"self":{"changed":{}}}}
+]},
+{"id": "PictureInPicturePinchTurn.heir(topmost:)", "takes": [["self", "PictureInPicturePinchTurn"], ["topmost", "Int32?"]], "gives": "Int32?", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"lender":20},"topmost":20}, "out": null},
+  {"name": "from the tests 2", "in": {"self":{"lender":20},"topmost":null}, "out": null}
+]},
+{"id": "PictureInPicturePinchTurn.leftFront()", "takes": [["self", "PictureInPicturePinchTurn"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"lender":20}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "PictureInPicturePinchTurn.linger", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.6}
+]},
+{"id": "PictureInPicturePinchTurn.pinched(at:)", "takes": [["self", "PictureInPicturePinchTurn"], ["now", "Double"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"now":12,"self":{"lender":20}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 1", "in": {"now":9.1,"self":{"lender":20}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "PictureInPicturePinchTurn.remaining(at:)", "takes": [["self", "PictureInPicturePinchTurn"], ["now", "Double"]], "gives": "Double?", "cases": [
+  {"name": "from the tests 1", "in": {"now":11,"self":{"lender":20}}, "out": null},
+  {"name": "from the tests 2", "in": {"now":10.7,"self":{"lender":20}}, "out": null}
+]},
+{"id": "PictureInPicturePinchTurn.spaceChanged()", "takes": [["self", "PictureInPicturePinchTurn"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"lender":20}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "PictureInPicturePinchTurn.takes(fingers:craInFront:clicked:helperInFront:)", "takes": [["fingers", "Int"], ["craInFront", "Bool"], ["clicked", "Bool"], ["helperInFront", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"clicked":true,"craInFront":true,"fingers":2,"helperInFront":false}, "out": false},
+  {"name": "from the tests 2", "in": {"clicked":false,"craInFront":false,"fingers":2,"helperInFront":true}, "out": true},
+  {"name": "from the tests 3", "in": {"clicked":false,"craInFront":false,"fingers":0,"helperInFront":true}, "out": false},
+  {"name": "from the tests 4", "in": {"clicked":true,"craInFront":false,"fingers":2,"helperInFront":false}, "out": true},
+  {"name": "from the tests 5", "in": {"clicked":false,"craInFront":false,"fingers":2,"helperInFront":false}, "out": false}
+]},
+{"id": "PictureInPicturePinchTurn.touched(front:helper:at:)", "takes": [["self", "PictureInPicturePinchTurn"], ["front", "Int32?"], ["helper", "Int32"], ["now", "Double"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"front":10,"helper":10,"now":10.1,"self":{"lender":20}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"front":20,"helper":10,"now":10,"self":{"lender":null}}, "out": {"result":true,"self":{"changed":{"lender":20}}}},
+  {"name": "edge 1", "in": {"front":null,"helper":0,"now":700.25,"self":{"lender":7}}, "out": {"result":true,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"front":0,"helper":309,"now":1439.99,"self":{"lender":null}}, "out": {"result":true,"self":{"changed":{"lender":0}}}},
+  {"name": "edge 3", "in": {"front":12,"helper":6,"now":11.7,"self":{"lender":null}}, "out": {"result":true,"self":{"changed":{"lender":12}}}},
+  {"name": "edge 4", "in": {"front":256,"helper":1,"now":1200.01,"self":{"lender":1200}}, "out": {"result":true,"self":{"changed":{"lender":256}}}}
+]}
+]}

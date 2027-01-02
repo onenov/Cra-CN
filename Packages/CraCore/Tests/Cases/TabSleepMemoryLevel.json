@@ -1,0 +1,39 @@
+{"format": 1, "source": "TabSleepMemoryLevel.swift", "functions": [
+{"id": "AppSettings.tabSleepForMemory", "takes": [["self", "AppSettings"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"tabContainersEnabled":false,"tabHoverCard":true,"tabSleepAfter":"twoHours","tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":false,"tabSleepTimerEnabled":false,"tabSwitcherRingsAcrossSpaces":true,"tabTextSize":254}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"tabSleepAfter":"eightHours","tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":false,"tabSleepTimerEnabled":true,"tabSwitcherRingsAcrossSpaces":true,"tabTextSize":29.99}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"tabSleepAfter":"eightHours","tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":false,"tabSleepTimerEnabled":true,"tabSwitcherRingsAcrossSpaces":false,"tabTextSize":6.433}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":false,"tabSleepTimerEnabled":true,"tabSwitcherRingsAcrossSpaces":true,"tabTextSize":-1,"tidyDownloads":true,"tidyGroupNames":false,"tidyTabTitles":true}}, "out": false},
+  {"name": "edge 6", "in": {"self":{"tabContainersEnabled":false,"tabHoverCard":true,"tabSleepAfter":"fifteenMinutes","tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":false}}, "out": false},
+  {"name": "edge 7", "in": {"self":{"tabColors":true,"tabContainersEnabled":false,"tabHoverCard":true,"tabSleepAfter":"eightHours","tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":false,"tabSleepTimerEnabled":false,"tabSwitcherRingsAcrossSpaces":false,"tabTextSize":0}}, "out": false}
+]},
+{"id": "AppSettings.tabSleepMemoryLevel", "takes": [["self", "AppSettings"]], "gives": "TabSleepMemoryLevel", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": "critical"},
+  {"name": "edge 2", "in": {"self":{"tabColors":false,"tabContainersEnabled":false,"tabHoverCard":true,"tabSleepAfter":"fifteenMinutes","tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":true,"tabSleepTimerEnabled":false,"tabSwitcherRingsAcrossSpaces":false,"tabTextSize":24}}, "out": "warning"},
+  {"name": "edge 3", "in": {"self":{"tabColors":false,"tabContainersEnabled":true,"tabHoverCard":false,"tabSleepAfter":"fifteenMinutes","tabSleepAtCriticalMemory":true,"tabSleepOnMemoryPressure":true,"tabSleepTimerEnabled":true,"tabSwitcherRingsAcrossSpaces":true}}, "out": "warning"},
+  {"name": "edge 4", "in": {"self":{"tabHoverCard":false,"tabSleepAfter":"fourHours","tabSleepAtCriticalMemory":true,"tabSleepOnMemoryPressure":true,"tabSleepTimerEnabled":false,"tabSwitcherRingsAcrossSpaces":false,"tabTextSize":50}}, "out": "warning"},
+  {"name": "edge 5", "in": {"self":{"suggestionsUnderToolbarAddress":true,"swipeBetweenSpaces":false,"switchTabsFromBehind":false,"tabColors":false,"tabContainersEnabled":true,"tabHoverCard":false,"tabSleepAfter":"fourHours","tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":true}}, "out": "warning"},
+  {"name": "edge 6", "in": {"self":{"tabSleepOnMemoryPressure":true,"tabSleepTimerEnabled":false,"tabSwitcherRingsAcrossSpaces":true,"tabTextSize":1441,"tidyDownloads":true,"tidyGroupNames":false,"tidyTabTitles":true}}, "out": "warning"},
+  {"name": "edge 7", "in": {"self":{"tabSleepAfter":"oneHour","tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":true,"tabSleepTimerEnabled":false,"tabSwitcherRingsAcrossSpaces":true,"tabTextSize":799.659}}, "out": "warning"},
+  {"name": "edge 8", "in": {"self":{"swipeBetweenSpaces":false,"switchTabsFromBehind":true,"tabColors":true,"tabContainersEnabled":true,"tabHoverCard":true,"tabSleepAfter":"eightHours","tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":true,"tabSleepTimerEnabled":true}}, "out": "warning"}
+]},
+{"id": "AppSettings.tabsSleep(under:)", "takes": [["self", "AppSettings"], ["pressure", "PerfSystemSample.Pressure"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"pressure":"warning","self":{"tabHeight":40,"tabHoverCard":false,"tabSleepAfter":"fourHours","tabSleepAtCriticalMemory":true,"tabSleepOnMemoryPressure":true}}, "out": true},
+  {"name": "from the tests 2", "in": {"pressure":"warning","self":{}}, "out": false},
+  {"name": "edge 1", "in": {"pressure":"unknown","self":{}}, "out": false},
+  {"name": "edge 2", "in": {"pressure":"critical","self":{}}, "out": true},
+  {"name": "edge 3", "in": {"pressure":"unknown","self":{"tabHoverCard":false,"tabSleepAfter":"oneHour","tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":true,"tabSleepTimerEnabled":true,"tabSwitcherRingsAcrossSpaces":true,"tabTextSize":800,"tidyDownloads":true}}, "out": true},
+  {"name": "edge 4", "in": {"pressure":"normal","self":{}}, "out": false},
+  {"name": "edge 5", "in": {"pressure":"warning","self":{"tabSleepAfter":"fifteenMinutes","tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":true,"tabSleepTimerEnabled":true,"tabSwitcherRingsAcrossSpaces":false,"tabTextSize":32}}, "out": true},
+  {"name": "edge 6", "in": {"pressure":"critical","self":{"switchTabsFromBehind":false,"tabColors":true,"tabContainersEnabled":false,"tabHoverCard":false,"tabSleepAfter":"fifteenMinutes","tabSleepAtCriticalMemory":false,"tabSleepOnMemoryPressure":false,"tabSleepTimerEnabled":false}}, "out": false}
+]},
+{"id": "TabSleepMemoryLevel.id", "takes": [["self", "TabSleepMemoryLevel"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"critical"}, "out": "critical"},
+  {"name": "edge 2", "in": {"self":"warning"}, "out": "warning"}
+]},
+{"id": "TabSleepMemoryLevel.label", "takes": [["self", "TabSleepMemoryLevel"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"critical"}, "out": "Critically low"},
+  {"name": "edge 2", "in": {"self":"warning"}, "out": "Running low"}
+]}
+]}

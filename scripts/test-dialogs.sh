@@ -18,7 +18,7 @@ done
 xcrun swiftc "${swift_flags[@]}" \
   "${CRACORE[@]}" \
   Sources/Cra/UI/Colors.swift Sources/Cra/UI/BrandMark.swift \
-  Sources/Cra/UI/Windows/DialogComponents.swift Sources/Cra/UI/Windows/AppDialog.swift Sources/Cra/UI/Windows/DialogClick.swift \
+  Sources/Cra/UI/Design/Motion.swift Sources/Cra/Perf/MotionLog.swift Sources/Cra/UI/Windows/DialogComponents.swift Sources/Cra/UI/Windows/AppDialog.swift Sources/Cra/UI/Windows/DialogClick.swift \
   Sources/Cra/Services/Scheduler.swift Sources/Cra/Services/ExtensionInstallPrompts.swift Sources/Cra/Services/PasswordSavePrompts.swift Tests/Support/ManualScheduler.swift \
   Tests/DialogTests.swift -o "$TEST_DIR/dialog-tests"
 "$TEST_DIR/dialog-tests"

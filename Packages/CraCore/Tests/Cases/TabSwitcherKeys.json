@@ -1,0 +1,141 @@
+{"format": 1, "source": "TabSwitcherKeys.swift", "functions": [
+{"id": "SwitcherCloseSlide.curve", "takes": [], "gives": "(x1: Float, y1: Float, x2: Float, y2: Float)", "cases": [
+  {"name": "value", "out": {"x1":0.22,"x2":0.36,"y1":1,"y2":1}}
+]},
+{"id": "SwitcherCloseSlide.duration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.22}
+]},
+{"id": "SwitcherCloseSlide.places(before:after:)", "takes": [["before", "[String]"], ["after", "[String]"]], "gives": "[Int]", "cases": [
+  {"name": "edge 1", "in": {"after":["anteater","Recenttab"],"before":["a,b;c","anteater","a,b;c"]}, "out": [1,2]},
+  {"name": "edge 2", "in": {"after":["sun"],"before":["a,b;c","sun","a,b;c"]}, "out": [1]},
+  {"name": "edge 3", "in": {"after":["anteater","never to the right","moon.sun"],"before":["the last one: nothing is after it","pie recentTabAllSpacesBackward","recentTabBackward"]}, "out": [3,3,3]},
+  {"name": "edge 4", "in": {"after":["recen"],"before":[]}, "out": [0]},
+  {"name": "edge 5", "in": {"after":["never to the right"],"before":["the last one: nothing is after it"]}, "out": [1]},
+  {"name": "edge 6", "in": {"after":["pan","%2F%zz"],"before":["recentTabBackward"," a/b/c.txt ","anteater","%2F%zz","recentTabBackward","%2F%ZZ"]}, "out": [6,2]},
+  {"name": "edge 7", "in": {"after":["sun","SUN","sun"],"before":["sun","sun","never to the right","sun"]}, "out": [0,3,0]},
+  {"name": "edge 8", "in": {"after":["sunhttps://github.com/crabrowser/cra/issues/2473","sunhttps://github.com/crabrowser/cra/issues/2473"," recentTabBackward ","Recenttaballspaces"],"before":["#FFF","the last one: nothing is after itrecentTabAllSpaces"]}, "out": [2,2,2,2]}
+]},
+{"id": "SwitcherEscapeWatch.interval", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.015}
+]},
+{"id": "SwitcherEscapeWatch.isLatePress(keyCode:pressedAt:isRepeat:closedAt:)", "takes": [["keyCode", "UInt16"], ["pressedAt", "Double"], ["isRepeat", "Bool"], ["closedAt", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"closedAt":53,"isRepeat":false,"keyCode":49,"pressedAt":50}, "out": false},
+  {"name": "edge 2", "in": {"closedAt":99.96,"isRepeat":true,"keyCode":53,"pressedAt":52}, "out": true},
+  {"name": "edge 3", "in": {"closedAt":-1,"isRepeat":false,"keyCode":53,"pressedAt":0}, "out": false},
+  {"name": "edge 4", "in": {"closedAt":0.25,"isRepeat":false,"keyCode":199,"pressedAt":101.4}, "out": false},
+  {"name": "from the tests 1", "in": {"closedAt":100,"isRepeat":false,"keyCode":2,"pressedAt":99.97}, "out": false},
+  {"name": "from the tests 2", "in": {"closedAt":100,"isRepeat":false,"keyCode":53,"pressedAt":100.4}, "out": false},
+  {"name": "from the tests 3", "in": {"closedAt":100,"isRepeat":false,"keyCode":53,"pressedAt":99.97}, "out": true}
+]},
+{"id": "SwitcherEscapeWatch.needed(hold:)", "takes": [["hold", "UInt"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"hold":0}, "out": false},
+  {"name": "from the tests 1", "in": {"hold":1048576}, "out": true}
+]},
+{"id": "SwitcherHighlight.point(at:)", "takes": [["self", "SwitcherHighlight"], ["card", "Int"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"card":0,"self":{"card":1}}, "out": {"self":{"changed":{"card":0}}}},
+  {"name": "from the tests 2", "in": {"card":4,"self":{"card":2}}, "out": {"self":{"changed":{"card":4}}}},
+  {"name": "edge 1", "in": {"card":-1,"self":{"card":2}}, "out": {"self":{"changed":{"card":-1}}}},
+  {"name": "edge 2", "in": {"card":1,"self":{"card":199}}, "out": {"self":{"changed":{"card":1}}}},
+  {"name": "edge 3", "in": {"card":2,"self":{"card":4}}, "out": {"self":{"changed":{"card":2}}}},
+  {"name": "edge 4", "in": {"card":100,"self":{"card":0}}, "out": {"self":{"changed":{"card":100}}}}
+]},
+{"id": "SwitcherHighlight.step(_:count:)", "takes": [["self", "SwitcherHighlight"], ["delta", "Int"], ["count", "Int"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"count":0,"delta":1,"self":{"card":4}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"count":5,"delta":1,"self":{"card":0}}, "out": {"self":{"changed":{"card":1}}}},
+  {"name": "from the tests 3", "in": {"count":5,"delta":1,"self":{"card":4}}, "out": {"self":{"changed":{"card":0}}}},
+  {"name": "from the tests 4", "in": {"count":5,"delta":-1,"self":{"card":0}}, "out": {"self":{"changed":{"card":4}}}},
+  {"name": "from the tests 5", "in": {"count":5,"delta":-1,"self":{"card":4}}, "out": {"self":{"changed":{"card":3}}}},
+  {"name": "edge 1", "in": {"count":26,"delta":53,"self":{"card":1}}, "out": {"self":{"changed":{"card":2}}}}
+]},
+{"id": "TabSwitcherKeys.action(keyCode:shift:)", "takes": [["keyCode", "UInt16"], ["shift", "Bool"]], "gives": "TabSwitcherKeys.Action?", "cases": [
+  {"name": "edge 1", "in": {"keyCode":49,"shift":false}, "out": null},
+  {"name": "edge 2", "in": {"keyCode":48,"shift":true}, "out": {"move":[-1]}},
+  {"name": "edge 3", "in": {"keyCode":53,"shift":true}, "out": "cancel"},
+  {"name": "edge 4", "in": {"keyCode":36,"shift":false}, "out": "commit"},
+  {"name": "edge 5", "in": {"keyCode":10,"shift":true}, "out": {"move":[1]}},
+  {"name": "edge 6", "in": {"keyCode":124,"shift":true}, "out": {"move":[1]}},
+  {"name": "edge 7", "in": {"keyCode":123,"shift":false}, "out": {"move":[-1]}},
+  {"name": "from the tests 1", "in": {"keyCode":10,"shift":false}, "out": {"move":[-1]}},
+  {"name": "from the tests 2", "in": {"keyCode":48,"shift":false}, "out": {"move":[1]}}
+]},
+{"id": "TabSwitcherKeys.closes(_:hold:chords:typable:)", "takes": [["press", "KeyChord.Press"], ["hold", "UInt"], ["chords", "[KeyChord]"], ["typable", "(String) -> Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"chords":[{"key":"\t","modifiers":262144},{"key":"0","modifiers":1048576},{"key":"","modifiers":16},{"key":"\t","modifiers":1001},{"key":"1","modifiers":262144},{"key":"w","modifiers":53}],"hold":1000,"press":{"characters":".","keyCode":52,"modifiers":1179648},"typable":{"else":false,"table":[]}}, "out": false},
+  {"name": "edge 2", "in": {"chords":[{"key":"\u001b","modifiers":200}],"hold":1,"press":{"characters":"http://localhost:3000","keyCode":1,"modifiers":6},"typable":{"else":true,"table":[[["http://localhost:3000"],false],[["||ADS.EXAMPLE.COM^"],true]]}}, "out": false},
+  {"name": "edge 3", "in": {"chords":[{"key":"s","modifiers":1048576},{"key":"#FFF","modifiers":13}],"hold":255,"press":{"characters":"w","keyCode":33,"modifiers":1048576},"typable":{"else":false,"table":[[["w"],false],[["ww"],true]]}}, "out": false},
+  {"name": "edge 4", "in": {"chords":[{"key":"<b lass=\"x\">&amp;</b>","modifiers":21},{"key":"s","modifiers":1179648},{"key":"w","modifiers":51},{"key":"a\nb\tc","modifiers":0},{"key":"=","modifiers":1179648},{"key":"\t","modifiers":262144}],"hold":12,"press":{"characters":"y","keyCode":17,"modifiers":1048576},"typable":{"else":false,"table":[[["w"],true]]}}, "out": false},
+  {"name": "edge 5", "in": {"chords":[],"hold":25,"press":{"characters":"","keyCode":111,"modifiers":8388608},"typable":{"else":false,"table":[[["a\nb\tc"],false],[["w"],false]]}}, "out": false},
+  {"name": "edge 6", "in": {"chords":[{"key":"w","modifiers":400},{"key":"<b class=\"x\">&amp;</b>","modifiers":2},{"key":"","modifiers":0},{"key":"","modifiers":99},{"key":"[","modifiers":1048576},{"key":"RECENTTABALLSPACES","modifiers":13}],"hold":14,"press":{"characters":"recentTabAllSpaces","keyCode":51,"modifiers":1179648},"typable":{"else":true,"table":[[["q"],false],[["RECENTTABALLSPACES"],false],[["recent"],false],[["w"],true],[["\u007f"],true],[["example.comw"],false],[["https://example.com/"],true],[["w.[1,2]"],false]]}}, "out": false},
+  {"name": "edge 7", "in": {"chords":[{"key":"a/b/c.txt","modifiers":6},{"key":" ","modifiers":0}],"hold":0,"press":{"characters":"a/b/c.txt","keyCode":8,"modifiers":12},"typable":{"else":true,"table":[[["a/b/c.txt"],false]]}}, "out": true},
+  {"name": "edge 8", "in": {"chords":[],"hold":0,"press":{"characters":"-1","keyCode":27,"modifiers":1048576},"typable":{"else":false,"table":[[["-1"],false]]}}, "out": false},
+  {"name": "edge 9", "in": {"chords":[{"key":"recentTabAllSpaces","modifiers":127},{"key":" ","modifiers":64},{"key":"c","modifiers":1179648},{"key":"recentTabBackward","modifiers":1048576}],"hold":100,"press":{"characters":"ב","keyCode":8,"modifiers":1179648},"typable":{"else":false,"table":[[["recentTabBackward"],true]]}}, "out": true},
+  {"name": "edge 10", "in": {"chords":[{"key":"⇥space2","modifiers":12}],"hold":6,"press":{"characters":"👩‍👩‍👧🇩🇰","keyCode":1001,"modifiers":50},"typable":{"else":true,"table":[[["👩‍👩‍👧🇩🇰"],false],[["recentTabAllSpaces"],false],[["\u007f"],false]]}}, "out": false},
+  {"name": "from the tests 1", "in": {"chords":[],"hold":262144,"press":{"characters":"w","keyCode":13,"modifiers":262144},"typable":{"else":false,"table":[]}}, "out": false},
+  {"name": "from the tests 2", "in": {"chords":[{"key":"w","modifiers":1048576}],"hold":262144,"press":{"characters":"w","keyCode":13,"modifiers":262144},"typable":{"else":false,"table":[]}}, "out": true},
+  {"name": "from the tests 3", "in": {"chords":[{"key":"w","modifiers":1048576}],"hold":262144,"press":{"characters":"w","keyCode":13,"modifiers":393216},"typable":{"else":false,"table":[]}}, "out": false},
+  {"name": "from the tests 4", "in": {"chords":[{"key":"\b","modifiers":1179648}],"hold":262144,"press":{"characters":"w","keyCode":13,"modifiers":262144},"typable":{"else":false,"table":[]}}, "out": false},
+  {"name": "from the tests 5", "in": {"chords":[{"key":"\b","modifiers":1179648}],"hold":262144,"press":{"characters":"\u007f","keyCode":51,"modifiers":393216},"typable":{"else":false,"table":[]}}, "out": true},
+  {"name": "from the tests 6", "in": {"chords":[{"key":"w","modifiers":1048576}],"hold":262144,"press":{"characters":"q","keyCode":12,"modifiers":1310720},"typable":{"else":false,"table":[]}}, "out": false},
+  {"name": "from the tests 7", "in": {"chords":[{"key":"w","modifiers":1048576}],"hold":262144,"press":{"characters":"w","keyCode":13,"modifiers":1310720},"typable":{"else":false,"table":[]}}, "out": true},
+  {"name": "from the tests 8", "in": {"chords":[{"key":"\b","modifiers":1179648}],"hold":262144,"press":{"characters":"\u007f","keyCode":51,"modifiers":1441792},"typable":{"else":false,"table":[]}}, "out": true}
+]},
+{"id": "TabSwitcherKeys.direction(of:shortcuts:typable:)", "takes": [["press", "KeyChord.Press"], ["chords", "(String) -> [KeyChord]"], ["typable", "(String) -> Bool"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"chords":{"else":[],"table":[]},"press":{"characters":" a/b/c.txt ","keyCode":0,"modifiers":100},"typable":{"else":false,"table":[[[" a/b/c.txt "],true]]}}, "out": null},
+  {"name": "edge 2", "in": {"chords":{"else":[{"key":"recentTab","modifiers":30}],"table":[[["a,;c"],[{"key":"recentTab","modifiers":77}]],[["recentTab"],[{"key":"","modifiers":38},{"key":"recentTabAllSpacesBackward","modifiers":0}]]]},"press":{"characters":"a,;c","keyCode":126,"modifiers":49},"typable":{"else":true,"table":[[["recentTabAllSpacesBackward"],true]]}}, "out": null},
+  {"name": "edge 3", "in": {"chords":{"else":[{"key":"1","modifiers":262144},{"key":"","modifiers":0}],"table":[[["\t"],[{"key":"recentTabAllSpaces","modifiers":128},{"key":"file:///Users/me/a.pdf","modifiers":1}]]]},"press":{"characters":"","keyCode":1,"modifiers":8388608},"typable":{"else":true,"table":[]}}, "out": 1},
+  {"name": "edge 4", "in": {"chords":{"else":[],"table":[[["mailto:a@example.com"],[{"key":"4","modifiers":8},{"key":"[","modifiers":1048576},{"key":"-","modifiers":1048576},{"key":" \t ","modifiers":99},{"key":"github.com/a/b","modifiers":1179648},{"key":"","modifiers":1048576}]],[["\u0019"],[]],[["github.com/a/b"],[{"key":" \t \t","modifiers":262144},{"key":"recentTabAllSpaces","modifiers":126},{"key":"1","modifiers":1048576},{"key":"\u0019\t","modifiers":1179648},{"key":"[","modifiers":1},{"key":"s","modifiers":1179648}]],[[" \t "],[]]]},"press":{"characters":"å","keyCode":0,"modifiers":4},"typable":{"else":true,"table":[]}}, "out": null},
+  {"name": "edge 5", "in": {"chords":{"else":[{"key":"\"","modifiers":262144},{"key":"a\nb\t","modifiers":8},{"key":"","modifiers":256},{"key":"","modifiers":0},{"key":"\t","modifiers":262144},{"key":"recentTabAllSpaces","modifiers":127}],"table":[[["\t"],[{"key":"n","modifiers":1835008},{"key":"s","modifiers":127}]]]},"press":{"characters":"ğ","keyCode":33,"modifiers":126},"typable":{"else":false,"table":[[["recentTabAllSpacesBackward"],true],[["\t"],false],[["recentTabAllSpaces"],false]]}}, "out": null},
+  {"name": "edge 6", "in": {"chords":{"else":[{"key":"w","modifiers":0}],"table":[]},"press":{"characters":"recentTabAllSpacesBackward","keyCode":0,"modifiers":0},"typable":{"else":false,"table":[[["recentTabAllSpacesBackward"],false],[["recentTab"],true]]}}, "out": null},
+  {"name": "edge 7", "in": {"chords":{"else":[],"table":[[["æøå É 日本語"],[{"key":"\t","modifiers":0}]],[[],[]],[[],[]],[[],[]],[[],[]],[[],[]]]},"press":{"characters":"æøå É 日本語","keyCode":24,"modifiers":1048576},"typable":{"else":false,"table":[[[],true],[[],false]]}}, "out": null},
+  {"name": "edge 8", "in": {"chords":{"else":[{"key":"w","modifiers":51},{"key":"\u0019\t","modifiers":393216}],"table":[]},"press":{"characters":"!","keyCode":18,"modifiers":393216},"typable":{"else":false,"table":[]}}, "out": null},
+  {"name": "edge 9", "in": {"chords":{"else":[{"key":"w","modifiers":0},{"key":"\t","modifiers":262144},{"key":"\\","modifiers":262144}],"table":[[["#ff8800"],[{"key":"+null","modifiers":0},{"key":"https://github.com/crabrowser/cra/issues/2366","modifiers":1572864},{"key":"-","modifiers":126},{"key":"=","modifiers":1048576},{"key":"\t","modifiers":1},{"key":"s","modifiers":1179648}]]]},"press":{"characters":",","keyCode":13,"modifiers":1},"typable":{"else":false,"table":[[["\t"],true],[["#ff8800"],true],[["https://github.com/crabrowser/cra/issues/2366"],true],[["*.example.com"],false]]}}, "out": 1},
+  {"name": "from the tests 1", "in": {"chords":{"else":[],"table":[[["recentTab"],[{"key":"\t","modifiers":262144}]]]},"press":{"characters":"\t","keyCode":48,"modifiers":262144},"typable":{"else":false,"table":[]}}, "out": 1},
+  {"name": "from the tests 2", "in": {"chords":{"else":[],"table":[[["recentTab"],[{"key":"","modifiers":1179648}]]]},"press":{"characters":"","keyCode":126,"modifiers":11665408},"typable":{"else":false,"table":[]}}, "out": 1},
+  {"name": "from the tests 3", "in": {"chords":{"else":[],"table":[[["recentTab"],[{"key":"\t","modifiers":262144}]],[["recentTabBackward"],[{"key":"\t","modifiers":393216}]]]},"press":{"characters":"\u0019","keyCode":48,"modifiers":393216},"typable":{"else":false,"table":[]}}, "out": -1},
+  {"name": "from the tests 4", "in": {"chords":{"else":[],"table":[[["recentTab"],[{"key":"\t","modifiers":262144}]],[["recentTabBackward"],[{"key":"\t","modifiers":393216}]],[["recentTabAllSpaces"],[{"key":"\t","modifiers":786432}]]]},"press":{"characters":"\t","keyCode":48,"modifiers":786432},"typable":{"else":false,"table":[]}}, "out": 1},
+  {"name": "from the tests 5", "in": {"chords":{"else":[],"table":[[["recentTab"],[{"key":"\t","modifiers":262144}]],[["recentTabBackward"],[{"key":"\t","modifiers":393216}]],[["recentTabAllSpaces"],[{"key":"\t","modifiers":786432}]],[["recentTabAllSpacesBackward"],[{"key":"\t","modifiers":917504}]]]},"press":{"characters":"\t","keyCode":48,"modifiers":1048576},"typable":{"else":false,"table":[]}}, "out": null}
+]},
+{"id": "TabSwitcherKeys.selection(afterClosing:count:)", "takes": [["index", "Int"], ["count", "Int"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"count":10,"index":2}, "out": 2},
+  {"name": "edge 2", "in": {"count":0,"index":0}, "out": null},
+  {"name": "edge 3", "in": {"count":50,"index":3600}, "out": 49},
+  {"name": "edge 4", "in": {"count":23,"index":0}, "out": 0},
+  {"name": "edge 5", "in": {"count":256,"index":16}, "out": 16},
+  {"name": "edge 6", "in": {"count":2,"index":5}, "out": 1}
+]},
+{"id": "TabSwitcherReveal.delay", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.13}
+]},
+{"id": "TabSwitcherReveal.wait(pressedAt:now:)", "takes": [["pressedAt", "Double?"], ["now", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"now":101.01,"pressedAt":null}, "out": 0.13},
+  {"name": "edge 2", "in": {"now":108.986,"pressedAt":100}, "out": 0},
+  {"name": "edge 3", "in": {"now":2,"pressedAt":100}, "out": 0.13},
+  {"name": "edge 4", "in": {"now":102.05,"pressedAt":101.05}, "out": 0},
+  {"name": "edge 5", "in": {"now":104.01,"pressedAt":104}, "out": 0.11999999999999489},
+  {"name": "edge 6", "in": {"now":100.21,"pressedAt":100.2}, "out": 0.1200000000000091},
+  {"name": "from the tests 1", "in": {"now":104,"pressedAt":100}, "out": 0},
+  {"name": "from the tests 2", "in": {"now":100,"pressedAt":null}, "out": 0.13}
+]},
+{"id": "TabSwitcherRing.rings(changedSpace:ringsAcrossSpaces:)", "takes": [["changedSpace", "Bool"], ["ringsAcrossSpaces", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"changedSpace":false,"ringsAcrossSpaces":false}, "out": false},
+  {"name": "edge 2", "in": {"changedSpace":false,"ringsAcrossSpaces":true}, "out": false},
+  {"name": "edge 3", "in": {"changedSpace":true,"ringsAcrossSpaces":false}, "out": false},
+  {"name": "edge 4", "in": {"changedSpace":true,"ringsAcrossSpaces":true}, "out": true}
+]},
+{"id": "TabSwitcherRing.stays(on:isTab:selected:)", "takes": [["ringed", "UUID"], ["isTab", "Bool"], ["selected", "UUID?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"isTab":false,"ringed":"00000001-0000-4000-8000-000000000001","selected":"00000002-0000-4000-8000-000000000002"}, "out": true},
+  {"name": "edge 2", "in": {"isTab":true,"ringed":"00000004-0000-4000-8000-000000000004","selected":null}, "out": false},
+  {"name": "from the tests 1", "in": {"isTab":true,"ringed":"00000001-0000-4000-8000-000000000001","selected":"00000001-0000-4000-8000-000000000001"}, "out": true},
+  {"name": "from the tests 2", "in": {"isTab":true,"ringed":"00000001-0000-4000-8000-000000000001","selected":"00000002-0000-4000-8000-000000000002"}, "out": false}
+]},
+{"id": "TabSwitcherScope.allSpaces(action:inCurrentSpace:)", "takes": [["action", "String"], ["inCurrentSpace", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"action":"recentTab","inCurrentSpace":true}, "out": false},
+  {"name": "from the tests 2", "in": {"action":"recentTabAllSpaces","inCurrentSpace":true}, "out": true},
+  {"name": "from the tests 3", "in": {"action":"recentTab","inCurrentSpace":false}, "out": true},
+  {"name": "word recentTabAllSpacesBackward", "in": {"action":"recentTabAllSpacesBackward","inCurrentSpace":true}, "out": true}
+]},
+{"id": "TabSwitcherScope.labelsSpaces(action:)", "takes": [["action", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"action":"recentTab"}, "out": false},
+  {"name": "from the tests 2", "in": {"action":"recentTabAllSpaces"}, "out": true},
+  {"name": "word recentTabAllSpacesBackward", "in": {"action":"recentTabAllSpacesBackward"}, "out": true}
+]}
+]}

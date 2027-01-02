@@ -1,0 +1,8 @@
+{"format": 1, "source": "FullScreenWindowClose.swift", "functions": [
+{"id": "FullScreenWindowClose.firstStyledWhileEntering", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 27}
+]},
+{"id": "FullScreenWindowClose.longestWait", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 3}
+]}
+]}

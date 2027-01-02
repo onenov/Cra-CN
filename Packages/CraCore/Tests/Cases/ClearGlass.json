@@ -1,0 +1,204 @@
+{"format": 1, "source": "ClearGlass.swift", "functions": [
+{"id": "ClearGlass.controlShadows(dark:)", "takes": [["dark", "Bool"]], "gives": "[ClearGlass.Shadow]", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": [{"alpha":0.05,"drop":1,"radius":4},{"alpha":0.04,"drop":0.5,"radius":1}]},
+  {"name": "edge 2", "in": {"dark":true}, "out": [{"alpha":0.1,"drop":1,"radius":4},{"alpha":0.08,"drop":0.5,"radius":1}]}
+]},
+{"id": "ClearGlass.controlStrength", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "ClearGlass.controlTint(_:dark:)", "takes": [["state", "ClearGlass.State"], ["dark", "Bool"]], "gives": "ArcThemeData.Color", "cases": [
+  {"name": "edge 1", "in": {"dark":false,"state":"rest"}, "out": {"alpha":0.0075,"rgb":{"b":0,"g":0,"r":0}}},
+  {"name": "edge 2", "in": {"dark":false,"state":"lit"}, "out": {"alpha":0.015,"rgb":{"b":0,"g":0,"r":0}}},
+  {"name": "edge 3", "in": {"dark":false,"state":"active"}, "out": {"alpha":0.045,"rgb":{"b":0,"g":0,"r":0}}},
+  {"name": "edge 4", "in": {"dark":false,"state":"pressed"}, "out": {"alpha":0.0225,"rgb":{"b":0,"g":0,"r":0}}},
+  {"name": "edge 5", "in": {"dark":true,"state":"rest"}, "out": {"alpha":0.015,"rgb":{"b":1,"g":1,"r":1}}},
+  {"name": "edge 6", "in": {"dark":true,"state":"lit"}, "out": {"alpha":0.03,"rgb":{"b":1,"g":1,"r":1}}},
+  {"name": "edge 7", "in": {"dark":true,"state":"pressed"}, "out": {"alpha":0.045,"rgb":{"b":1,"g":1,"r":1}}},
+  {"name": "edge 8", "in": {"dark":true,"state":"active"}, "out": {"alpha":0.09,"rgb":{"b":1,"g":1,"r":1}}}
+]},
+{"id": "ClearGlass.iconSide", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 32}
+]},
+{"id": "ClearGlass.isColourful(_:)", "takes": [["hex", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"hex":"Clear"}, "out": false},
+  {"name": "edge 2", "in": {"hex":null}, "out": false},
+  {"name": "edge 3", "in": {"hex":"#FFF"}, "out": false},
+  {"name": "edge 4", "in": {"hex":"#ff8800"}, "out": true},
+  {"name": "from the tests 1", "in": {"hex":"#808080"}, "out": false}
+]},
+{"id": "ClearGlass.ring(mainColor:)", "takes": [["hex", "String?"]], "gives": "ArcThemeData.Color", "cases": [
+  {"name": "edge 1", "in": {"hex":"grey is no"}, "out": {"alpha":0.3,"rgb":{"b":1,"g":1,"r":1}}},
+  {"name": "edge 2", "in": {"hex":"#ff8800"}, "out": {"alpha":0.9,"rgb":{"b":0,"g":0.5333333333333333,"r":1}}},
+  {"name": "edge 3", "in": {"hex":null}, "out": {"alpha":0.3,"rgb":{"b":1,"g":1,"r":1}}},
+  {"name": "edge 4", "in": {"hex":"#808080 Clear"}, "out": {"alpha":0.3,"rgb":{"b":1,"g":1,"r":1}}},
+  {"name": "from the tests 1", "in": {"hex":"#808080"}, "out": {"alpha":0.3,"rgb":{"b":1,"g":1,"r":1}}}
+]},
+{"id": "ClearGlass.ringBlur", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "ClearGlass.ringMargin", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 15}
+]},
+{"id": "ClearGlass.ringSpread", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2.5}
+]},
+{"id": "ClearGlass.ringWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "ClearGlass.sheenEnd", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.6}
+]},
+{"id": "ClearGlass.sheenTop(dark:)", "takes": [["dark", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": 0.4},
+  {"name": "edge 2", "in": {"dark":true}, "out": 0.12}
+]},
+{"id": "ClearGlass.tileHover(dark:)", "takes": [["dark", "Bool"]], "gives": "ArcThemeData.Color", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": {"alpha":0.55,"rgb":{"b":1,"g":1,"r":1}}},
+  {"name": "edge 2", "in": {"dark":true}, "out": {"alpha":0.16,"rgb":{"b":1,"g":1,"r":1}}}
+]},
+{"id": "ClearGlass.tileRest(dark:)", "takes": [["dark", "Bool"]], "gives": "ArcThemeData.Color", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": {"alpha":0.05,"rgb":{"b":0,"g":0,"r":0}}},
+  {"name": "edge 2", "in": {"dark":true}, "out": {"alpha":0.1,"rgb":{"b":1,"g":1,"r":1}}}
+]},
+{"id": "ClearGlass.washColour(mean:)", "takes": [["c", "RGB"]], "gives": "ArcThemeData.Color?", "cases": [
+  {"name": "edge 1", "in": {"c":{"b":0.9472250281782715,"g":0.9270839743498109,"r":0.9492117350834871}}, "out": {"alpha":0.03319164110051426,"rgb":{"b":0.9986395453820673,"g":0.9848473802574464,"r":1}}},
+  {"name": "edge 2", "in": {"c":{"b":0.9999999780208326,"g":0.9999999780208326,"r":0.9999999780208326}}, "out": null},
+  {"name": "edge 3", "in": {"c":{"b":1,"g":0.5,"r":1}}, "out": {"alpha":0.75,"rgb":{"b":1,"g":0.675,"r":1}}},
+  {"name": "edge 4", "in": {"c":{"b":0.9999999999999999,"g":0.9999999560416654,"r":1}}, "out": {"alpha":6.593750195849069e-08,"rgb":{"b":0.9999999999999999,"g":0.9999999714270825,"r":1}}},
+  {"name": "edge 5", "in": {"c":{"b":0.349190178945946,"g":-0.7,"r":0.34919016210468473}}, "out": {"alpha":1,"rgb":{"b":1,"g":-0.9530148825303393,"r":0.999999968650837}}},
+  {"name": "edge 6", "in": {"c":{"b":0.0196078431372549,"g":0.7372549019607844,"r":0.984313725490196}}, "out": {"alpha":1,"rgb":{"b":0.3629482071713147,"g":0.8368525896414343,"r":1}}},
+  {"name": "from the tests 1", "in": {"c":{"b":0,"g":0,"r":1}}, "out": {"alpha":1,"rgb":{"b":0.35,"g":0.35,"r":1}}}
+]},
+{"id": "ClearGlass.washOpacity(dark:)", "takes": [["dark", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": 0.3},
+  {"name": "edge 2", "in": {"dark":true}, "out": 0.35}
+]},
+{"id": "GlassControlsChoice.applied(to:)", "takes": [["self", "GlassControlsChoice"], ["settings", "AppSettings"]], "gives": "AppSettings", "cases": [
+  {"name": "edge 1", "in": {"self":"clear","settings":{"adAwayEnabled":false,"adBlocker":"uBlockOrigin","allowAppleEventsJavaScript":true,"anudeepEnabled":false,"appLinks":"stayInApp","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":true,"askedToStar":false,"autoArchiveDays":37}}, "out": {"adAwayEnabled":false,"adBlocker":"uBlockOrigin","allowAppleEventsJavaScript":true,"anudeepEnabled":false,"appLinks":"stayInApp","askOnPage":true,"askToCleanUpTabs":{},"askedToShare":true,"askedToStar":false,"autoArchive":"thirtyDays","autoArchiveDays":90,"autoArchiveEnabled":true,"autoArchiveToast":true,"autoHideLittleWindowToolbar":false,"autoHidePeekToolbar":false,"autoHideToolbar":false,"autoPictureInPicture":true,"autoPictureInPictureOnMinimize":true,"autoPictureInPictureOnSpaceSwitch":false,"autoPictureInPicturePausedUntil":{},"autoPictureInPictureSites":{},"autoTidyTabs":false,"backgroundTabsBelowCurrent":true,"backgroundTabsBelowCurrentDefaultMigrated":true,"blockCookieBanners":false,"boostsEnabled":true,"calendarHoverPreview":true,"calendarMeetingLink":"twoMinutes","calendarTimeToNextMeeting":true,"chatGPTInCommandBar":false,"chromeEngine":true,"commandBarCurrentSpaceOnly":true,"commandBarExcludedSites":[],"commandBarRecentRows":5,"commandBarRows":15,"commandBarScopeMigrated":true,"commandBarSiteColor":false,"cornerRoundness":100,"crashReports":"ask","customBlocklists":[],"customSearchEngines":[],"darkenWebsites":false,"defaultLinkDestination":{"littleWindow":{}},"developerHosts":[],"dialogsInSpaceColor":false,"disableSidebarEmptyWindowDrag":false,"disabledCustomBlocklists":[],"disabledDefaultDeveloperHosts":[],"downloadLocations":{},"edgeToEdgeContent":false,"edgeToEdgeRoundedCorners":false,"editAddressInPlace":false,"extensionPopupsAttachedToIcon":false,"fadeUnloadedFavorites":false,"fadeUnloadedPinnedTabs":false,"fadeUnloadedTodayTabs":false,"favoriteLogoOutline":false,"favoritePreviews":true,"favoritesInDraggedOutWindows":false,"favoritesPerRow":4,"fingerprintingProtection":false,"fiveSecondPreviews":false,"floatingSidebarOutline":true,"folderCards":false,"folderCardsTodayOnly":false,"folderPreviews":true,"followSidebarOrderOnClose":false,"fullscreenVideosOwnSpace":false,"glassStyle":"clear","groupAutoColor":false,"groupCommandClickedLinks":false,"groupEmoji":false,"hapticFeedbackOnReorder":true,"hapticFeedbackOnSpaceSwipe":true,"hasSeenImportPrompt":false,"homeHiddenSites":[],"homePage":{"greeting":false,"pinnedSites":[],"siteOrder":[],"sites":false,"whatsNew":true},"httpsOnly":false,"ignoreCacheHosts":[],"instantLinks":false,"introPlayed":false,"keepActiveSites":[],"keepInMenuBar":false,"libraryClickBesideCloses":false,"linkRoutes":[{"destination":{"mostRecentSpace":{}},"id":"<a new id>","match":"contains","text":"meet.google.com"}],"linksStayInPinnedFolders":false,"liquidGlassCommandBar":false,"liquidGlassSidebarButtons":false,"liquidGlassSidebarControls":true,"littleWindowArchiveAfter":"sixHours","littleWindowInSpaceColor":false,"littleWindowOnOptionCommandClick":true,"littleWindowOnOptionCommandClickDefaultMigrated":true,"littleWindowShortcutEverywhere":true,"liveCalendar":true,"loadPinnedTabsOnLaunch":false,"manualTabHeaders":false,"mediaFolders":["documents","desktop","screenshots","captures","downloads"],"mediaHidden":[],"mediaLibraryEnabled":false,"moreFolderIcons":false,"narrowSidebar":false,"newDocumentApps":{},"newFoldersAtTop":false,"newTabButtonAtTop":true,"newTabButtonDefaultMigrated":true,"newTabOpens":"commandBar","newTabPageAddress":"","newTabsAtTop":true,"normalizeSpaceIconSize":false,"notifyMe":false,"notionCalendarPreviews":true,"nowPlayingArtworkGradient":false,"nowPlayingStyle":"arc","nowPlayingTint":"arc","oldTabsCardAnswers":{},"openLinksInForeground":false,"openPinnedTabsInToday":false,"optionShiftClickOpensTabInGroup":false,"outlookCalendarPreviews":true,"outlookMailPreviews":true,"pageMargin":10,"pageTopWindowDrag":true,"peekClosesOnBack":false,"peekExpandInSourceTab":false,"peekInEveryTab":false,"peekLinksToOtherSites":true,"peekOnForceClick":true,"peekOnShiftClick":true,"perfHidesSiteNames":false,"perfRecording":true,"personalFiltersEnabled":true,"pictureInPictureTucksAway":false,"powerSavingLowBatteryOnly":false,"powerSavingMode":false,"powerSavingOnBatteryOnly":false,"profileAutoArchive":{},"pullRequestPreviews":true,"readerFont":"serif","readerTextSize":19,"readerTheme":"automatic","readerWidth":"medium","recentGroupColors":[],"recentPagesPreviews":true,"recentTabsInCurrentSpace":false,"renamedPinnedTabsShowPage":false,"reopenClosedTabCurrentSpaceOnly":false,"reopenClosedTabKeepsSelection":false,"resetPinnedTabsOnLaunch":false,"responsiveTabTitles":false,"restoreWindows":true,"reuseExistingTabs":false,"revealHiddenSidebarAtOnce":false,"revealToolbarAtOnce":false,"searchEngine":"google","searchSuggestions":true,"selectedTabGlow":"off","sendAnonymousData":true,"shareThemeWithWebsites":true,"shareUsageStats":false,"sharedFavorites":false,"showLaunchAnimation":true,"showLoadedTabsInClosedFolders":false,"showReaderButton":false,"showSpaceHeader":true,"showSpaceHeaderOnSingleSpace":true,"showStatusBar":true,"showToolbar":false,"showVerificationCodeBar":true,"sidePanelHeaderAbove":false,"sidebarCloseDirection":"below","sidebarDensity":"arc","sidebarDragMakesSplits":true,"sidebarFollowsPage":false,"sidebarGlassActiveOnly":false,"sidebarGlassMonochromeTint":false,"sidebarGlassOpacity":65,"sidebarPlayer":true,"sidebarSide":"left","siteIconsOnFolders":true,"siteSearchAddresses":{},"siteSearchHistory":true,"siteSearchHistoryDefaultMigrated":true,"soundEffects":true,"splitGrid":false,"splitMiddleClickAddsPane":false,"splitMorePanes":false,"splitStacks":true,"splitStacksDefaultMigrated":true,"startOnNewTab":false,"stretchLastFavoritesRow":false,"strictListsVersion":1,"suggestionsUnderToolbarAddress":false,"swipeBetweenSpaces":true,"switchTabsFromBehind":false,"tabColors":false,"tabContainersEnabled":true,"tabHeight":40,"tabHoverCard":false,"tabSleepAfter":"fourHours","tabSleepAtCriticalMemory":true,"tabSleepOnMemoryPressure":false,"tabSleepTimerEnabled":true,"tabSwitcherRingsAcrossSpaces":false,"tabTextSize":14,"tidyDownloads":false,"tidyGroupNames":false,"tidyTabTitles":false,"tidyTabs":true,"toolbarDefaultMigrated":false,"toolbarShowsFullURL":false,"translateWithGoogle":false,"translucentSidebar":false,"warnBeforeQuitting":true,"warnBeforeQuittingDefaultMigrated":true,"websiteAppearance":"automatic"}}
+]},
+{"id": "GlassControlsChoice.title", "takes": [["self", "GlassControlsChoice"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"off"}, "out": "Off"},
+  {"name": "edge 2", "in": {"self":"clear"}, "out": "Clear"},
+  {"name": "edge 3", "in": {"self":"tinted"}, "out": "Tinted"}
+]},
+{"id": "GlassStyle read and written", "takes": [["json", "GlassStyle"]], "gives": "GlassStyle", "cases": [
+  {"name": "edge 1", "in": {"json":"tinted"}, "out": "tinted"},
+  {"name": "edge 2", "in": {"json":"clear"}, "out": "clear"}
+]},
+{"id": "GlassStyle.title", "takes": [["self", "GlassStyle"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"tinted"}, "out": "Tinted"},
+  {"name": "edge 2", "in": {"self":"clear"}, "out": "Clear"}
+]},
+{"id": "SelectedTabGlow read and written", "takes": [["json", "SelectedTabGlow"]], "gives": "SelectedTabGlow", "cases": [
+  {"name": "edge 1", "in": {"json":"off"}, "out": "off"},
+  {"name": "edge 2", "in": {"json":"soft"}, "out": "soft"},
+  {"name": "edge 3", "in": {"json":"full"}, "out": "full"}
+]},
+{"id": "SelectedTabGlow.title", "takes": [["self", "SelectedTabGlow"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"off"}, "out": "Off"},
+  {"name": "edge 2", "in": {"self":"soft"}, "out": "Soft"},
+  {"name": "edge 3", "in": {"self":"full"}, "out": "Full"}
+]},
+{"id": "SelectedTabGlowFade.enoughRoom", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 28}
+]},
+{"id": "SelectedTabGlowFade.fade(fillTop:fillBottom:visibleTop:visibleBottom:reach:room:)", "takes": [["fillTop", "Double"], ["fillBottom", "Double"], ["visibleTop", "Double"], ["visibleBottom", "Double"], ["reach", "Double"], ["room", "Double"]], "gives": "SelectedTabGlowFade", "cases": [
+  {"name": "from the tests 1", "in": {"fillBottom":36,"fillTop":4,"reach":60.5,"room":0,"visibleBottom":600,"visibleTop":0}, "out": {"bottom":null,"top":{"clear":0,"full":4}}},
+  {"name": "from the tests 2", "in": {"fillBottom":42,"fillTop":6,"reach":60.5,"room":43,"visibleBottom":50,"visibleTop":0}, "out": {"bottom":{"clear":50,"full":42},"top":null}},
+  {"name": "from the tests 3", "in": {"fillBottom":42,"fillTop":6,"reach":60.5,"room":43,"visibleBottom":600,"visibleTop":0}, "out": {"bottom":null,"top":null}},
+  {"name": "edge 1", "in": {"fillBottom":-0.885,"fillTop":0.115,"reach":1000,"room":0,"visibleBottom":255,"visibleTop":-1.885}, "out": {"bottom":{"clear":255,"full":-0.885},"top":{"clear":-1.885,"full":0.115}}},
+  {"name": "edge 2", "in": {"fillBottom":255,"fillTop":35.99,"reach":36.99,"room":255,"visibleBottom":22,"visibleTop":6}, "out": {"bottom":null,"top":null}},
+  {"name": "edge 3", "in": {"fillBottom":1,"fillTop":400.01,"reach":42,"room":1233.5,"visibleBottom":1.5,"visibleTop":0.51}, "out": {"bottom":{"clear":1.5,"full":1},"top":null}},
+  {"name": "edge 4", "in": {"fillBottom":-0.06,"fillTop":-0.06,"reach":0,"room":-0.013,"visibleBottom":-0.25,"visibleTop":5.94}, "out": {"bottom":null,"top":null}}
+]},
+{"id": "SelectedTabGlowFade.spill(fillTop:fillBottom:visibleTop:room:)", "takes": [["fillTop", "Double"], ["fillBottom", "Double"], ["visibleTop", "Double"], ["room", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"fillBottom":42,"fillTop":6,"room":4,"visibleTop":0}, "out": 0},
+  {"name": "edge 1", "in": {"fillBottom":30,"fillTop":49.99,"room":0,"visibleTop":49.99}, "out": 0},
+  {"name": "edge 2", "in": {"fillBottom":0.76,"fillTop":400,"room":0.216,"visibleTop":-0.25}, "out": 0},
+  {"name": "edge 3", "in": {"fillBottom":42.99,"fillTop":44,"room":0,"visibleTop":87}, "out": 0},
+  {"name": "from the tests 2", "in": {"fillBottom":36,"fillTop":0,"room":43,"visibleTop":0}, "out": 1},
+  {"name": "from the tests 3", "in": {"fillBottom":27,"fillTop":-9,"room":43,"visibleTop":0}, "out": 0.75},
+  {"name": "from the tests 4", "in": {"fillBottom":0,"fillTop":-36,"room":43,"visibleTop":0}, "out": 0}
+]},
+{"id": "SelectedTabLook.glowDrop", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "SelectedTabLook.hairlineWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "SelectedTabLook.look(_:dark:)", "takes": [["mode", "SelectedTabGlow"], ["dark", "Bool"]], "gives": "SelectedTabLook?", "cases": [
+  {"name": "edge 1", "in": {"dark":false,"mode":"off"}, "out": null},
+  {"name": "edge 2", "in": {"dark":false,"mode":"soft"}, "out": {"glow":{"alpha":0.054,"rgb":{"b":0,"g":0,"r":0}},"glowDrop":0.5,"glowRadius":7.5,"hairlineBottom":{"alpha":0.06,"rgb":{"b":0,"g":0,"r":0}},"hairlineTop":{"alpha":0.98,"rgb":{"b":1,"g":1,"r":1}}}},
+  {"name": "edge 3", "in": {"dark":true,"mode":"soft"}, "out": {"glow":{"alpha":0.0675,"rgb":{"b":1,"g":1,"r":1}},"glowDrop":0.5,"glowRadius":9,"hairlineBottom":{"alpha":0.15,"rgb":{"b":1,"g":1,"r":1}},"hairlineTop":{"alpha":0.15,"rgb":{"b":1,"g":1,"r":1}}}},
+  {"name": "edge 4", "in": {"dark":false,"mode":"full"}, "out": {"glow":{"alpha":0.12,"rgb":{"b":0,"g":0,"r":0}},"glowDrop":0.5,"glowRadius":12.5,"hairlineBottom":{"alpha":0.06,"rgb":{"b":0,"g":0,"r":0}},"hairlineTop":{"alpha":0.98,"rgb":{"b":1,"g":1,"r":1}}}},
+  {"name": "edge 5", "in": {"dark":true,"mode":"off"}, "out": null},
+  {"name": "edge 6", "in": {"dark":true,"mode":"full"}, "out": {"glow":{"alpha":0.15,"rgb":{"b":1,"g":1,"r":1}},"glowDrop":0.5,"glowRadius":15,"hairlineBottom":{"alpha":0.15,"rgb":{"b":1,"g":1,"r":1}},"hairlineTop":{"alpha":0.15,"rgb":{"b":1,"g":1,"r":1}}}}
+]},
+{"id": "SelectionGlide.controlPoints", "takes": [], "gives": "(x1: Double, y1: Double, x2: Double, y2: Double)", "cases": [
+  {"name": "value", "out": {"x1":0.23,"x2":0.32,"y1":1,"y2":1}}
+]},
+{"id": "SelectionGlide.duration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.165}
+]},
+{"id": "SelectionGlide.minimumTravel", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "SelectionGlide.offset(from:to:)", "takes": [["from", "CGRect"], ["to", "CGRect"]], "gives": "(dx: CGFloat, dy: CGFloat, sx: CGFloat, sy: CGFloat)", "cases": [
+  {"name": "from the tests 1", "in": {"from":{"height":36,"width":224,"x":8,"y":132},"to":{"height":36,"width":224,"x":8,"y":132}}, "out": {"dx":0,"dy":0,"sx":1,"sy":1}},
+  {"name": "edge 1", "in": {"from":{"height":212,"width":132,"x":0.85,"y":101},"to":{"height":132,"width":1440,"x":11.534,"y":87.123}}, "out": {"dx":-664.684,"dy":53.87700000000001,"sx":0.09166666666666666,"sy":1.606060606060606}},
+  {"name": "edge 2", "in": {"from":{"height":50,"width":1,"x":0.5,"y":132},"to":{"height":254,"width":255,"x":0,"y":21}}, "out": {"dx":-126.5,"dy":9,"sx":0.00392156862745098,"sy":0.1968503937007874}},
+  {"name": "edge 3", "in": {"from":{"height":9999,"width":0.835,"x":133,"y":20},"to":{"height":8,"width":133,"x":9999,"y":0.257}}, "out": {"dx":-9932.0825,"dy":5015.243,"sx":0.006278195488721805,"sy":1249.875}},
+  {"name": "edge 4", "in": {"from":{"height":0,"width":0.0825,"x":-1,"y":16},"to":{"height":0.357,"width":0.0825,"x":0.034,"y":35}}, "out": {"dx":-1.034,"dy":-19.1785,"sx":1,"sy":0}},
+  {"name": "edge 5", "in": {"from":{"height":1.999,"width":0.999,"x":1.999,"y":0.6},"to":{"height":3,"width":0.999,"x":212,"y":0.5}}, "out": {"dx":-210.001,"dy":-0.4005000000000001,"sx":1,"sy":0.6663333333333333}},
+  {"name": "edge 6", "in": {"from":{"height":0.15,"width":212.363,"x":0.363,"y":37},"to":{"height":10.01,"width":211.363,"x":0.068,"y":0.863}}, "out": {"dx":0.7950000000000017,"dy":31.207,"sx":1.0047311970401631,"sy":0.014985014985014984}},
+  {"name": "edge 7", "in": {"from":{"height":0.001,"width":0.001,"x":1909.048,"y":-0.85},"to":{"height":0.15,"width":1.165,"x":0.001,"y":1909.048}}, "out": {"dx":1908.4650000000001,"dy":-1909.9725,"sx":0.0008583690987124463,"sy":0.006666666666666667}},
+  {"name": "from the tests 2", "in": {"from":{"height":36,"width":224,"x":8,"y":50},"to":{"height":36,"width":212,"x":20,"y":132}}, "out": {"dx":-6,"dy":-82,"sx":1.0566037735849056,"sy":1}}
+]},
+{"id": "SelectionGlide.progress(at:)", "takes": [["t", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"t":0}, "out": 1.364242052658772e-12},
+  {"name": "from the tests 2", "in": {"t":1}, "out": 1},
+  {"name": "from the tests 3", "in": {"t":0.5}, "out": 0.965982560265797},
+  {"name": "edge 1", "in": {"t":1e-06}, "out": 4.34782357092596e-06},
+  {"name": "from the tests 4", "in": {"t":0.6}, "out": 0.9858766886636257},
+  {"name": "from the tests 5", "in": {"t":0.3333333333333333}, "out": 0.8768976147382055}
+]},
+{"id": "SelectionGlide.shown(_:dx:dy:sx:sy:)", "takes": [["rect", "CGRect"], ["dx", "CGFloat"], ["dy", "CGFloat"], ["sx", "CGFloat"], ["sy", "CGFloat"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"dx":-6,"dy":-82,"rect":{"height":36,"width":212,"x":20,"y":132},"sx":1.0566037735849056,"sy":1}, "out": {"height":36,"width":224,"x":8,"y":50}},
+  {"name": "edge 1", "in": {"dx":5.538,"dy":8,"rect":{"height":65,"width":36.01,"x":17,"y":1001},"sx":0,"sy":240}, "out": {"height":15600,"width":0,"x":40.54299999999999,"y":-6758.5}},
+  {"name": "edge 2", "in": {"dx":224,"dy":16,"rect":{"height":224,"width":51,"x":224,"y":51},"sx":-500,"sy":15}, "out": {"height":3360,"width":-25500,"x":13223.5,"y":-1501}},
+  {"name": "edge 3", "in": {"dx":240.01,"dy":7,"rect":{"height":60,"width":49,"x":0.45,"y":0.45},"sx":0,"sy":0}, "out": {"height":0,"width":0,"x":264.96,"y":37.45}},
+  {"name": "edge 4", "in": {"dx":60.01,"dy":0.5,"rect":{"height":60.01,"width":60.01,"x":276,"y":60.01},"sx":-2,"sy":0.527}, "out": {"height":31.62527,"width":-120.02,"x":426.025,"y":74.702365}},
+  {"name": "edge 5", "in": {"dx":-0.4,"dy":-0.96,"rect":{"height":1.5,"width":0.04,"x":1234.5,"y":1234.5},"sx":0.05,"sy":9}, "out": {"height":13.5,"width":0.002,"x":1234.119,"y":1227.54}}
+]},
+{"id": "SelectionGlide.start(_:)", "takes": [["m", "SelectionGlide.Moment"]], "gives": "CGRect?", "cases": [
+  {"name": "from the tests 1", "in": {"m":{"dragging":false,"from":null,"glow":"full","listMoving":false,"paging":false,"reduceMotion":false,"rowGlass":false,"shown":{"height":600,"width":240,"x":0,"y":0},"to":{"height":36,"width":224,"x":8,"y":132}}}, "out": null},
+  {"name": "from the tests 2", "in": {"m":{"dragging":false,"from":{"height":36,"width":224,"x":8,"y":132},"glow":"soft","listMoving":false,"paging":false,"reduceMotion":false,"rowGlass":false,"shown":{"height":600,"width":240,"x":0,"y":0},"to":{"height":36,"width":224,"x":8,"y":50}}}, "out": {"height":36,"width":224,"x":8,"y":132}},
+  {"name": "from the tests 3", "in": {"m":{"dragging":false,"from":{"height":36,"width":224,"x":8,"y":132.5},"glow":"full","listMoving":false,"paging":false,"reduceMotion":false,"rowGlass":false,"shown":{"height":600,"width":240,"x":0,"y":0},"to":{"height":36,"width":224,"x":8,"y":132}}}, "out": null},
+  {"name": "edge 1", "in": {"m":{"dragging":true,"from":{"height":212,"width":257,"x":0.51,"y":0.091},"glow":"full","listMoving":true,"paging":false,"reduceMotion":true,"rowGlass":false,"shown":{"height":8.513,"width":106,"x":64.01,"y":1},"to":{"height":59,"width":1000.01,"x":0.25,"y":36}}}, "out": null},
+  {"name": "edge 2", "in": {"m":{"dragging":false,"from":null,"glow":"full","listMoving":true,"paging":true,"reduceMotion":true,"rowGlass":true,"shown":{"height":339,"width":899.99,"x":-0.5,"y":0.5},"to":{"height":1234.51,"width":1,"x":0.5,"y":-1234.5}}}, "out": null},
+  {"name": "edge 3", "in": {"m":{"dragging":false,"from":null,"glow":"full","listMoving":true,"paging":true,"reduceMotion":true,"rowGlass":true,"shown":{"height":1.001,"width":1.005,"x":0.01,"y":0.005},"to":{"height":1234.51,"width":1,"x":0.5,"y":-1234.5}}}, "out": null},
+  {"name": "edge 4", "in": {"m":{"dragging":false,"from":{"height":132,"width":255,"x":1.1,"y":-132},"glow":"soft","listMoving":true,"paging":false,"reduceMotion":false,"rowGlass":false,"shown":{"height":132,"width":36,"x":0,"y":-2},"to":{"height":36,"width":239,"x":1.16,"y":2}}}, "out": null},
+  {"name": "edge 5", "in": {"m":{"dragging":false,"from":{"height":2.5,"width":99.01,"x":0,"y":-0.009},"glow":"soft","listMoving":false,"paging":false,"reduceMotion":false,"rowGlass":false,"shown":{"height":600,"width":240,"x":0,"y":0},"to":{"height":36,"width":224,"x":8,"y":50}}}, "out": {"height":2.5,"width":99.01,"x":0,"y":-0.009}},
+  {"name": "edge 6", "in": {"m":{"dragging":true,"from":{"height":49.889,"width":132,"x":50.01,"y":64},"glow":"soft","listMoving":true,"paging":false,"reduceMotion":false,"rowGlass":true,"shown":{"height":1.001,"width":5,"x":-0.009,"y":-600},"to":{"height":49.889,"width":49.879,"x":35.99,"y":0.255}}}, "out": null},
+  {"name": "from the tests 4", "in": {"m":{"dragging":false,"from":{"height":36,"width":224,"x":8,"y":50},"glow":"full","listMoving":false,"paging":false,"reduceMotion":false,"rowGlass":true,"shown":{"height":600,"width":240,"x":0,"y":0},"to":{"height":36,"width":224,"x":8,"y":132}}}, "out": null}
+]},
+{"id": "TileIcon.classify(_:)", "takes": [["pixels", "[(r: Double, g: Double, b: Double, a: Double)]"]], "gives": "TileIcon?", "cases": [
+  {"name": "from the tests 1", "in": {"pixels":[{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":1,"b":0,"g":0,"r":1},{"a":0.5,"b":1,"g":0,"r":0}]}, "out": {"mean":{"b":0,"g":0,"r":1},"spread":0}},
+  {"name": "from the tests 2", "in": {"pixels":[]}, "out": null},
+  {"name": "from the tests 3", "in": {"pixels":[{"a":0.5,"b":1,"g":0,"r":0}]}, "out": null},
+  {"name": "edge 1", "in": {"pixels":[{"a":1.000001,"b":1,"g":501,"r":1},{"a":8,"b":1,"g":1.216,"r":-0.75}]}, "out": {"mean":{"b":1,"g":251.108,"r":0.125},"spread":249.8935319070904}},
+  {"name": "edge 2", "in": {"pixels":[{"a":3600,"b":240.01,"g":-1,"r":-12}]}, "out": {"mean":{"b":240.01,"g":-1,"r":-12},"spread":0}},
+  {"name": "edge 3", "in": {"pixels":[{"a":0.51,"b":0.16,"g":0.5,"r":0.4},{"a":13,"b":1.16,"g":1234.49,"r":82.458},{"a":1.5,"b":49,"g":50,"r":50}]}, "out": {"mean":{"b":25.08,"g":642.245,"r":66.229},"spread":592.9499868167635}},
+  {"name": "edge 4", "in": {"pixels":[{"a":0.5,"b":3.5,"g":37,"r":37}]}, "out": null},
+  {"name": "edge 5", "in": {"pixels":[{"a":50,"b":50,"g":224,"r":224},{"a":49.99,"b":16.882,"g":225,"r":0.13},{"a":1.1,"b":36,"g":1.4,"r":50},{"a":0,"b":255,"g":1e-06,"r":232},{"a":49,"b":224,"g":1.99,"r":0},{"a":50,"b":0.25,"g":36,"r":399}]}, "out": {"mean":{"b":65.42639999999999,"g":97.678,"r":134.626},"spread":197.32807643013177}},
+  {"name": "edge 6", "in": {"pixels":[{"a":7,"b":100,"g":0,"r":1}]}, "out": {"mean":{"b":100,"g":0,"r":1},"spread":0}},
+  {"name": "edge 7", "in": {"pixels":[{"a":-0.9,"b":1.16,"g":3.5,"r":0}]}, "out": null}
+]},
+{"id": "TileIcon.colourful", "takes": [["self", "TileIcon"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"mean":{"b":0,"g":0,"r":1},"spread":0}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"mean":{"b":0.25,"g":0.25,"r":1},"spread":0.99}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"mean":{"b":0,"g":0,"r":0.5},"spread":0}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"mean":{"b":0,"g":0,"r":1},"spread":0.05}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"mean":{"b":0.25,"g":1.04,"r":10.728},"spread":-1}}, "out": false}
+]}
+]}

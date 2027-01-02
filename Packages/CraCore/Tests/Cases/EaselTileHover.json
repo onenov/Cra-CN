@@ -1,0 +1,39 @@
+{"format": 1, "source": "EaselTileHover.swift", "functions": [
+{"id": "EaselTileHover.duration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "EaselTileHover.fill(hovering:)", "takes": [["hovering", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"hovering":true}, "out": 0.08},
+  {"name": "from the tests 2", "in": {"hovering":false}, "out": 0.04}
+]},
+{"id": "EaselTileHover.frame(_:hovering:)", "takes": [["rect", "CGRect"], ["hovering", "Bool"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"hovering":true,"rect":{"height":132,"width":132,"x":0,"y":0}}, "out": {"height":139.92000000000002,"width":139.92000000000002,"x":-3.9600000000000035,"y":-3.9600000000000035}},
+  {"name": "from the tests 2", "in": {"hovering":true,"rect":{"height":128.6,"width":128.6,"x":143,"y":180}}, "out": {"height":136.316,"width":136.316,"x":139.142,"y":176.142}},
+  {"name": "edge 1", "in": {"hovering":false,"rect":{"height":132,"width":132,"x":0,"y":0}}, "out": {"height":132,"width":132,"x":0,"y":0}},
+  {"name": "edge 2", "in": {"hovering":false,"rect":{"height":1,"width":131,"x":0.454,"y":52}}, "out": {"height":1,"width":131,"x":0.454,"y":52}},
+  {"name": "edge 3", "in": {"hovering":false,"rect":{"height":2,"width":136.3,"x":0,"y":-0.96}}, "out": {"height":2,"width":136.3,"x":0,"y":-0.96}},
+  {"name": "edge 4", "in": {"hovering":true,"rect":{"height":0.11,"width":0.1,"x":0.08,"y":0.1}}, "out": {"height":0.11660000000000001,"width":0.10600000000000001,"x":0.077,"y":0.09670000000000001}},
+  {"name": "edge 5", "in": {"hovering":false,"rect":{"height":188,"width":68.15,"x":136.3,"y":136.3}}, "out": {"height":188,"width":68.15,"x":136.3,"y":136.3}}
+]},
+{"id": "EaselTileHover.hoverFill", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.08}
+]},
+{"id": "EaselTileHover.overhang(side:)", "takes": [["side", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"side":132}, "out": 5},
+  {"name": "edge 1", "in": {"side":-50}, "out": 0},
+  {"name": "edge 2", "in": {"side":2.06}, "out": 2},
+  {"name": "edge 3", "in": {"side":0}, "out": 1},
+  {"name": "edge 4", "in": {"side":800.01}, "out": 26},
+  {"name": "edge 5", "in": {"side":500}, "out": 17}
+]},
+{"id": "EaselTileHover.restFill", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.04}
+]},
+{"id": "EaselTileHover.scale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.06}
+]},
+{"id": "EaselTileHover.scale(hovering:)", "takes": [["hovering", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"hovering":true}, "out": 1.06},
+  {"name": "from the tests 2", "in": {"hovering":false}, "out": 1}
+]}
+]}

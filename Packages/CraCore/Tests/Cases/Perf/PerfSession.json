@@ -1,0 +1,50 @@
+{"format": 1, "source": "Perf/PerfSession.swift", "functions": [
+{"id": "PerfPreviousSession read and written", "takes": [["json", "PerfPreviousSession"]], "gives": "PerfPreviousSession", "cases": [
+  {"name": "edge 1", "in": {"json":{"abnormal":true,"craVersion":"0.1.26","endedAt":null,"id":"abc","launch":3,"startedAt":"2026-10-26T07:33:20Z"}}, "out": {"abnormal":true,"craVersion":"0.1.26","id":"abc","launch":3,"startedAt":"2026-10-26T07:33:20Z"}},
+  {"name": "edge 2", "in": {"json":{"abnormal":false,"craVersion":"0.1.25","endedAt":"2026-10-26T07:33:20Z","id":"old","launch":101,"startedAt":"2026-10-26T07:33:20Z"}}, "out": {"abnormal":false,"craVersion":"0.1.25","endedAt":"2026-10-26T07:33:20Z","id":"old","launch":101,"startedAt":"2026-10-26T07:33:20Z"}},
+  {"name": "edge 3", "in": {"json":{"abnormal":false,"craVersion":"CRA_PERF","id":"CRA_PERF","launch":3,"startedAt":"2026-01-15T12:00:00.500Z"}}, "out": {"abnormal":false,"craVersion":"CRA_PERF","id":"CRA_PERF","launch":3,"startedAt":"2026-01-15T12:00:00.500Z"}},
+  {"name": "edge 4", "in": {"json":{"abnormal":false,"craVersion":"0","endedAt":"2026-01-15T12:01:00Z","id":"0{\"a\":1}","launch":10000,"startedAt":"2026-01-13T12:00:00Z"}}, "out": {"abnormal":false,"craVersion":"0","endedAt":"2026-01-15T12:01:00Z","id":"0{\"a\":1}","launch":10000,"startedAt":"2026-01-13T12:00:00Z"}},
+  {"name": "edge 5", "in": {"json":{"abnormal":true,"craVersion":"0","endedAt":"2026-01-22T12:00:00.500Z","id":"Hello World","launch":1,"startedAt":"2026-01-15T12:00:00.500Z"}}, "out": {"abnormal":true,"craVersion":"0","endedAt":"2026-01-22T12:00:00.500Z","id":"Hello World","launch":1,"startedAt":"2026-01-15T12:00:00.500Z"}},
+  {"name": "edge 6", "in": {"json":{"abnormal":true,"craVersion":"0.1.26","endedAt":"2026-01-15T12:00:59Z","id":"x","launch":1,"startedAt":"2026-10-26T07:33:20Z"}}, "out": {"abnormal":true,"craVersion":"0.1.26","endedAt":"2026-01-15T12:00:59Z","id":"x","launch":1,"startedAt":"2026-10-26T07:33:20Z"}},
+  {"name": "edge 7", "in": {"json":{"abnormal":true,"craVersion":"","id":"../../etc../../etc","launch":3600,"startedAt":"2026-01-15T11:58:59Z"}}, "out": {"abnormal":true,"craVersion":"","id":"../../etc../../etc","launch":3600,"startedAt":"2026-01-15T11:58:59Z"}},
+  {"name": "edge 8", "in": {"json":{"abnormal":true,"craVersion":"0","id":"x","launch":1,"startedAt":"2026-10-26T07:33:20Z"}}, "out": {"abnormal":true,"craVersion":"0","id":"x","launch":1,"startedAt":"2026-10-26T07:33:20Z"}},
+  {"name": "edge 9", "in": {"json":{"abnormal":true,"craVersion":"0.1.26","id":"x","launch":1,"startedAt":"2026-10-26T07:33:20Z"}}, "out": {"abnormal":true,"craVersion":"0.1.26","id":"x","launch":1,"startedAt":"2026-10-26T07:33:20Z"}},
+  {"name": "edge 10", "in": {"json":{"abnormal":false,"craVersion":"0.1.26","id":"abc","launch":3,"startedAt":"2026-10-26T07:33:20Z"}}, "out": {"abnormal":false,"craVersion":"0.1.26","id":"abc","launch":3,"startedAt":"2026-10-26T07:33:20Z"}}
+]},
+{"id": "PerfSessionMarker read and written", "takes": [["json", "PerfSessionMarker"]], "gives": "PerfSessionMarker", "cases": [
+  {"name": "edge 1", "in": {"json":{"craVersion":"0.1.26","id":"abc","launch":3,"pid":42,"startedAt":"2026-10-26T07:33:20Z"}}, "out": {"craVersion":"0.1.26","id":"abc","launch":3,"pid":42,"startedAt":"2026-10-26T07:33:20Z"}},
+  {"name": "edge 2", "in": {"json":{"craVersion":"0","id":"a\nb\tc.CRA_PERF","launch":0,"pid":9,"startedAt":"2026-01-15T12:00:00Z"}}, "out": {"craVersion":"0","id":"a\nb\tc.CRA_PERF","launch":0,"pid":9,"startedAt":"2026-01-15T12:00:00Z"}},
+  {"name": "edge 3", "in": {"json":{"craVersion":"CRA_PERF","id":"{\"a\":1}","launch":15,"pid":400,"startedAt":"2026-01-16T12:00:00Z"}}, "out": {"craVersion":"CRA_PERF","id":"{\"a\":1}","launch":15,"pid":400,"startedAt":"2026-01-16T12:00:00Z"}},
+  {"name": "edge 4", "in": {"json":{"craVersion":"192.168.0.1 ","id":"CRA_PERF","launch":7,"pid":3,"startedAt":"2026-01-15T12:00:00.500Z"}}, "out": {"craVersion":"192.168.0.1 ","id":"CRA_PERF","launch":7,"pid":3,"startedAt":"2026-01-15T12:00:00.500Z"}},
+  {"name": "edge 5", "in": {"json":{"craVersion":"0.1.26","id":"abc","launch":3,"pid":42,"startedAt":"2026-01-15T12:00:00Z"}}, "out": {"craVersion":"0.1.26","id":"abc","launch":3,"pid":42,"startedAt":"2026-01-15T12:00:00Z"}},
+  {"name": "edge 6", "in": {"json":{"craVersion":"0","id":"0","launch":-30,"pid":2,"startedAt":"2026-01-15T12:00:00Z"}}, "out": {"craVersion":"0","id":"0","launch":-30,"pid":2,"startedAt":"2026-01-15T12:00:00Z"}},
+  {"name": "edge 7", "in": {"json":{"craVersion":"0.1.26","id":"abc","launch":3,"pid":42,"startedAt":"2025-12-16T12:00:00Z"}}, "out": {"craVersion":"0.1.26","id":"abc","launch":3,"pid":42,"startedAt":"2025-12-16T12:00:00Z"}},
+  {"name": "edge 8", "in": {"json":{"craVersion":"0","id":"abc","launch":3,"pid":42,"startedAt":"2026-10-26T07:33:20Z"}}, "out": {"craVersion":"0","id":"abc","launch":3,"pid":42,"startedAt":"2026-10-26T07:33:20Z"}},
+  {"name": "edge 9", "in": {"json":{"craVersion":"0.1.26","id":"abc","launch":3,"pid":200,"startedAt":"2026-10-26T07:33:20Z"}}, "out": {"craVersion":"0.1.26","id":"abc","launch":3,"pid":200,"startedAt":"2026-10-26T07:33:20Z"}},
+  {"name": "edge 10", "in": {"json":{"craVersion":"0.1.26","id":"abc","launch":1441,"pid":42,"startedAt":"2026-10-26T07:33:20Z"}}, "out": {"craVersion":"0.1.26","id":"abc","launch":1441,"pid":42,"startedAt":"2026-10-26T07:33:20Z"}}
+]},
+{"id": "PerfSessionRules.previous(marker:history:)", "takes": [["marker", "PerfSessionMarker?"], ["history", "PerfHistory"]], "gives": "PerfPreviousSession?", "cases": [
+  {"name": "from the tests 1", "in": {"history":{"buckets":{"capacity":288,"elements":[]},"launches":0},"marker":null}, "out": null},
+  {"name": "from the tests 2", "in": {"history":{"buckets":{"capacity":288,"elements":[]},"lastSession":{"abnormal":false,"craVersion":"0.1.25","endedAt":"2026-10-26T07:33:20Z","id":"old","launch":2,"startedAt":"2026-10-26T07:33:20Z"},"launches":0},"marker":null}, "out": {"abnormal":false,"craVersion":"0.1.25","endedAt":"2026-10-26T07:33:20Z","id":"old","launch":2,"startedAt":"2026-10-26T07:33:20Z"}},
+  {"name": "from the tests 3", "in": {"history":{"buckets":{"capacity":288,"elements":[]},"lastSession":{"abnormal":false,"craVersion":"0.1.25","endedAt":"2026-10-26T07:33:20Z","id":"old","launch":2,"startedAt":"2026-10-26T07:33:20Z"},"launches":0},"marker":{"craVersion":"0.1.26","id":"abc","launch":3,"pid":42,"startedAt":"2026-10-26T07:33:20Z"}}, "out": {"abnormal":true,"craVersion":"0.1.26","id":"abc","launch":3,"startedAt":"2026-10-26T07:33:20Z"}},
+  {"name": "edge 1", "in": {"history":{},"marker":{"craVersion":"0","id":"0.1.26","launch":9999,"pid":31,"startedAt":"2026-01-15T12:20:00Z"}}, "out": {"abnormal":true,"craVersion":"0","id":"0.1.26","launch":9999,"startedAt":"2026-01-15T12:20:00Z"}},
+  {"name": "edge 2", "in": {"history":{"firstLaunchAt":"2025-11-16T12:00:00Z","launches":21},"marker":null}, "out": null},
+  {"name": "edge 3", "in": {"history":{"buckets":{"capacity":288,"elements":[{"cpuPct":15,"footprintMB":300,"liveTabs":3,"longStalls":1,"longTasks":4,"rendererCrashes":1,"samples":2,"stalls":3,"start":"2026-10-26T07:30:00Z"}]},"lastSession":{"abnormal":true,"craVersion":"0.1.26","id":"abc","launch":3,"startedAt":"2026-10-26T07:33:20Z"},"launches":0},"marker":null}, "out": {"abnormal":true,"craVersion":"0.1.26","id":"abc","launch":3,"startedAt":"2026-10-26T07:33:20Z"}},
+  {"name": "edge 4", "in": {"history":{"buckets":{"capacity":288,"elements":[{"cpuPct":15,"footprintMB":300,"liveTabs":3,"longStalls":1,"longTasks":4,"rendererCrashes":1,"samples":2,"stalls":3,"start":"2026-10-26T07:30:00Z"},{"cpuPct":1,"footprintMB":0,"liveTabs":0,"longStalls":0,"longTasks":0,"rendererCrashes":0,"samples":1,"stalls":0,"start":"2026-10-26T07:40:00Z"},{"cpuPct":1,"footprintMB":0,"liveTabs":0,"longStalls":0,"longTasks":0,"rendererCrashes":0,"samples":1,"stalls":0,"start":"2026-10-26T06:30:00Z"}]},"firstLaunchAt":"2025-11-16T12:00:00Z","launches":0},"marker":null}, "out": null},
+  {"name": "edge 5", "in": {"history":{"buckets":{"capacity":288,"elements":[{"cpuPct":15,"footprintMB":300,"liveTabs":3,"longStalls":1,"longTasks":4,"rendererCrashes":1,"samples":2,"stalls":3,"start":"2026-10-26T07:30:00Z"},{"cpuPct":1,"footprintMB":0,"liveTabs":0,"longStalls":0,"longTasks":0,"rendererCrashes":0,"samples":1,"stalls":0,"start":"2026-10-26T07:40:00Z"}]},"launches":0},"marker":null}, "out": null},
+  {"name": "edge 6", "in": {"history":{"launches":255},"marker":null}, "out": null}
+]},
+{"id": "PerfSessionRules.recording(setting:environment:)", "takes": [["setting", "Bool"], ["environment", "[String: String]"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"environment":{},"setting":true}, "out": true},
+  {"name": "from the tests 2", "in": {"environment":{"CRA_PERF":"0"},"setting":true}, "out": false},
+  {"name": "edge 1", "in": {"environment":{"chrome://settings":"0","https://github.com/crabrowser/cra/issues/91":"CRA_PERF","true":"0."},"setting":true}, "out": true},
+  {"name": "edge 2", "in": {"environment":{"*.example.com":"old","https://github.com/crabrowser/cra/issues/91":"file:///Users/me/a.pdf"},"setting":true}, "out": true},
+  {"name": "from the tests 3", "in": {"environment":{},"setting":false}, "out": false}
+]},
+{"id": "PerfSessionRules.writesFiles(owner:recording:)", "takes": [["owner", "Bool"], ["recording", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"owner":true,"recording":true}, "out": true},
+  {"name": "from the tests 2", "in": {"owner":false,"recording":true}, "out": false},
+  {"name": "from the tests 3", "in": {"owner":true,"recording":false}, "out": false},
+  {"name": "edge 1", "in": {"owner":false,"recording":false}, "out": false}
+]}
+]}

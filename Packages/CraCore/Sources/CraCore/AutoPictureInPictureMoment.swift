@@ -9,6 +9,16 @@ public enum AutoPictureInPictureMoment {
         !minimized || onMinimize || capturing
     }
 
+    /// Minimize on the window says "not now" for that page: leaving it again doesn't bring the window back (#3108). Until
+    /// the page goes on to another address (the next video), or the user opens Picture in Picture themselves. What comes
+    /// after a # is a place on the same page.
+    /// `minimizedAt`: the address the page had when its window was minimized, nil when it wasn't.
+    public static func staysMinimized(minimizedAt: String?, address: String) -> Bool {
+        guard let minimizedAt else { return false }
+        func page(_ url: String) -> Substring { url.prefix { $0 != "#" } }
+        return page(minimizedAt) == page(address)
+    }
+
     /// `from`: the space whose pages were on screen; `to`: the space on screen now. Without a space before (the
     /// window's first pages), it's an ordinary switch.
     /// `alsoOnSpaceSwitch`: Settings ▸ Advanced's "Also when you switch spaces" (#1044, not in Arc, off by default): a

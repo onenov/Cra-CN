@@ -1,0 +1,27 @@
+# The first start's choices that take a pointer, clicked for real and filmed from outside (outside-first-start has the rest).
+# Nothing is asked of macOS: the default browser step's Continue is never pressed.
+requires real-mac films the window, which GitHub's virtual Mac draws at another rate
+requires screen
+env CRA_TEST_BACKGROUND=0
+env CRA_ARC_DIR=${FIXTURES}/ArcLongSpace
+fresh
+budget rss=600 stalls50=40
+pace 0.3
+wait 4
+cra://debug?systemAppearance=light
+app front
+until-log cra://debug?importPreview=pick import preview pick: step=source
+cra://debug?importPreview=show
+wait 1
+film first-folder-opens 1 click 700,312
+wait 0.5
+film first-folder-closes 1 click 700,312
+cra://debug?importStep=pinnedTabs
+wait 1
+film first-pin-picked 1 click 84,215
+cra://debug?importStep=personalization
+wait 1
+film first-layout-toolbar 1 click 365,340
+wait 0.5
+film first-theme 1 click 184,190
+reject-log fault:

@@ -1,0 +1,13 @@
+{"format": 1, "source": "ExtensionPopupToggle.swift", "functions": [
+{"id": "ExtensionPopupToggle.closes(requested:shown:requestedProfile:shownProfile:)", "takes": [["requested", "String"], ["shown", "String?"], ["requestedProfile", "String?"], ["shownProfile", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"requested":"3.5","requestedProfile":"eimadpbc","shown":"Another's popup: this one opens","shownProfile":"mailto:a@exampe.com"}, "out": false},
+  {"name": "edge 2", "in": {"requested":"","requestedProfile":"007","shown":null,"shownProfile":null}, "out": false},
+  {"name": "edge 3", "in": {"requested":"aeblfdkh","requestedProfile":null,"shown":null,"shownProfile":null}, "out": false},
+  {"name": "edge 4", "in": {"requested":"3.5eimadpbc","requestedProfile":null,"shown":"3.5eimadpbc","shownProfile":"chrome://settings"}, "out": true},
+  {"name": "from the tests 1", "in": {"requested":"","requestedProfile":null,"shown":"","shownProfile":null}, "out": false},
+  {"name": "from the tests 2", "in": {"requested":"eimadpbc","requestedProfile":null,"shown":"eimadpbc","shownProfile":null}, "out": true},
+  {"name": "from the tests 3", "in": {"requested":"eimadpbc","requestedProfile":"Default","shown":"eimadpbc","shownProfile":null}, "out": true},
+  {"name": "from the tests 4", "in": {"requested":"eimadpbc","requestedProfile":"Default","shown":"eimadpbc","shownProfile":"Profile 2"}, "out": false},
+  {"name": "from the tests 5", "in": {"requested":"eimadpbc","requestedProfile":"Profile 2","shown":"eimadpbc","shownProfile":"Profile 2"}, "out": true}
+]}
+]}

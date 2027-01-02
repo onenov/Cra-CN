@@ -1,0 +1,124 @@
+# promise: #2536
+# Settings ▸ Design ▸ Sidebar ▸ Folders ▸ Open folders on cards ▸ Cards in Today only (Discussion #2536): the groups in Today sit on
+# colored cards, and pinned folders are as with cards off: no card, no color, Arc's folder and Arc's menu, and a pinned
+# tab's menu has Move to Folder ▸. A drag is the section's it is over: Arc's line in Pinned, Dia's gap in Today. A pinned
+# folder dragged into Today becomes a card, still a folder with its tabs, and a group dragged or pinned into Pinned goes
+# off its card, open as it was. Close Group and New Group with Tab work on Today's tabs, New Folder makes a pinned folder,
+# and the choice shows in Settings only while cards are on. The rule is CraCore's (AppSettings.cards(inToday:),
+# TabGroupCardsTests), the store's part todayOnlyTakesPinnedFoldersOffCards.
+budget rss=900 stalls50=30
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "autoArchiveEnabled": false, "tabHeight": 32, "tabTextSize": 12, "folderCards": true, "folderCardsTodayOnly": true}
+seed windows.json {"expandedFolders":["F0000000-0000-0000-0000-000000000001","F0000000-0000-0000-0000-000000000003"]}
+seed sidebar.json {"version":1,"spaceOrder":["A0000000-0000-0000-0000-000000000001"],"spaces":[{"id":"A0000000-0000-0000-0000-000000000001","title":"Home","emoji":"🏠","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]},"favoritesContainerID":"C0000000-0000-0000-0000-000000000011","pinnedContainerID":"C0000000-0000-0000-0000-000000000012","todayContainerID":"C0000000-0000-0000-0000-000000000013","createdAt":"2026-11-06T08:00:00Z"}],"items":[{"id":"C0000000-0000-0000-0000-000000000011","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000012","children":["F0000000-0000-0000-0000-000000000001","F0000000-0000-0000-0000-000000000002","E0000000-0000-0000-0000-000000000004"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000013","children":["F0000000-0000-0000-0000-000000000003","E0000000-0000-0000-0000-000000000007","E0000000-0000-0000-0000-000000000008"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"F0000000-0000-0000-0000-000000000001","parentID":"C0000000-0000-0000-0000-000000000012","title":"Project","groupColor":"blue","children":["E0000000-0000-0000-0000-000000000001","E0000000-0000-0000-0000-000000000002"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"folder":{}}},{"id":"E0000000-0000-0000-0000-000000000001","parentID":"F0000000-0000-0000-0000-000000000001","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=overview","savedTitle":"Overview","savedURL":"http://127.0.0.1:9/?n=overview"}}}},{"id":"E0000000-0000-0000-0000-000000000002","parentID":"F0000000-0000-0000-0000-000000000001","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=mock","savedTitle":"Mock","savedURL":"http://127.0.0.1:9/?n=mock"}}}},{"id":"F0000000-0000-0000-0000-000000000002","parentID":"C0000000-0000-0000-0000-000000000012","title":"Docs","children":["E0000000-0000-0000-0000-000000000003"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"folder":{}}},{"id":"E0000000-0000-0000-0000-000000000003","parentID":"F0000000-0000-0000-0000-000000000002","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=manual","savedTitle":"Manual","savedURL":"http://127.0.0.1:9/?n=manual"}}}},{"id":"E0000000-0000-0000-0000-000000000004","parentID":"C0000000-0000-0000-0000-000000000012","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=mail","savedTitle":"Mail","savedURL":"http://127.0.0.1:9/?n=mail"}}}},{"id":"F0000000-0000-0000-0000-000000000003","parentID":"C0000000-0000-0000-0000-000000000013","title":"Trip","groupColor":"red","children":["E0000000-0000-0000-0000-000000000005","E0000000-0000-0000-0000-000000000006"],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"folder":{}}},{"id":"E0000000-0000-0000-0000-000000000005","parentID":"F0000000-0000-0000-0000-000000000003","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=alpha","savedTitle":"Alpha"}}}},{"id":"E0000000-0000-0000-0000-000000000006","parentID":"F0000000-0000-0000-0000-000000000003","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=beta","savedTitle":"Beta"}}}},{"id":"E0000000-0000-0000-0000-000000000007","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=loose","savedTitle":"Loose"}}}},{"id":"E0000000-0000-0000-0000-000000000008","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-11-06T08:00:00Z","data":{"tab":{"_0":{"url":"http://127.0.0.1:9/?n=other","savedTitle":"Other"}}}}]}
+wait 3
+cra://debug?windowSize=1280x800
+cra://debug?selectTab=n=loose
+until-log cra://debug?folderCards=on folder cards on: Trip L0 8,[0-9]+ [0-9]+x[0-9]+ rows: Trip\+4, Alpha\+4, Beta\+4$
+cra://debug?groupColors=on
+expect-log group colors on: Project card=none name=neutral chevron=none, Docs card=none name=neutral chevron=none, Trip card=red name=red chevron=red \|
+# No page loads here, so a group's first tab has the globe.
+cra://debug?groupIcons=on
+expect-log group icons on: Project=folder, Docs=folder, Trip=globe$
+
+# The menus: Arc's on a pinned folder and a pinned tab, Dia's on a group and a tab in Today.
+cra://debug?folderMenu=1&label=pinned
+expect-log folder menu pinned: Open All in New Tabs\|──\|Change Icon…\|Rename…\|New Folder Inside\|Turn “[^|]*” into Space\|Icon Color ▸\|──\|Share Folder…[^|]*\|Duplicate\|Move to ▸\|──\|Delete Folder \(archives tabs\)$
+cra://debug?folderMenu=3&label=today
+expect-log folder menu today: Colors [^|]*ring=red x=red\|──\|Rename…\|Change Icon…\|──\|Pin\|──\|New Tab in Group\|New Group\|──\|.*\|Share Group…[^|]*\|Move to ▸\|──\|Close$
+cra://debug?tabMenu=3&label=mail
+expect-log tab menu mail: .*\|Move to Folder ▸\|
+reject-log tab menu mail: .*Group
+cra://debug?tabMenu=6&label=loose
+expect-log tab menu loose: .*\|New Group with Tab\|Move to Group ▸\|
+expect-log tab menu loose Move to Group: Project\|Docs\|Trip$
+reject-log tab menu loose: .*Move to Folder
+# Several picked: a folder of pinned tabs only, a group once one is in Today.
+cra://debug?pickedMenu=3&label=all-pinned
+expect-log picked menu all-pinned: .*\|New Folder with 3 Items\|
+cra://debug?pickedMenu=4&label=one-today
+expect-log picked menu one-today: .*\|New Group with 4 Tabs\|
+cra://debug?clickRow=E0000000-0000-0000-0000-000000000007
+until-log cra://debug?picks=cleared picks cleared: 0$
+# Docs, closed: its preview lists its tab with no + row, and the space's own menu has New Folder.
+cra://debug?folderPreview=F0000000-0000-0000-0000-000000000002
+until-log cra://debug?folderPreviewRows=pinned Cra folderPreview pinned: rows=Manual$
+cra://debug?folderPreview=close
+cra://debug?listMenu=space
+expect-log list menu space: .*\|New Folder\|.*\|Export “Home” into Folder ▸\|
+
+# Loose, from Today, held over the pinned Mail: the line, no gap. Back over Other: the gap.
+cra://debug?reorder=up&drag=E0000000-0000-0000-0000-000000000007&path=E0000000-0000-0000-0000-000000000004:0.1&hold=0&keep=1
+expect-log reorder up: ticks=1 places=insert 2$
+until-log cra://debug?dragGap=up drag gap up: none line=shown$
+cra://debug?reorder=down&drag=E0000000-0000-0000-0000-000000000007&path=E0000000-0000-0000-0000-000000000008:0.9&hold=0&keep=1
+expect-log reorder down: ticks=1 places=insert 3$
+until-log cra://debug?dragGap=down drag gap down: gap 33 d0 after Other before end .*line=none$
+cra://debug?dragDrop=down
+expect-log drag drop down: insert 3$
+# Mail, pinned, over the pinned Project: the line. Over Trip's first tab: the gap opens in its card.
+cra://debug?reorder=still&drag=E0000000-0000-0000-0000-000000000004&path=F0000000-0000-0000-0000-000000000001:0.1&hold=0&keep=1
+expect-log reorder still: ticks=1 places=insert 0$
+until-log cra://debug?dragGap=still drag gap still: none line=shown$
+cra://debug?reorder=into&drag=E0000000-0000-0000-0000-000000000004&path=E0000000-0000-0000-0000-000000000005:0.1&hold=0&keep=1
+expect-log reorder into: ticks=1 places=insert 0$
+until-log cra://debug?dragGap=into drag gap into: gap 33 d1 after Trip before Alpha .*line=none$
+cra://debug?dragDrop=into
+expect-log drag drop into: insert 0$
+until-log cra://debug?folderCards=into folder cards into: Trip L0 8,[0-9]+ [0-9]+x[0-9]+ rows: Trip\+4, Mail\+4, Alpha\+4, Beta\+4$
+
+# Project, open and pinned, dropped after Trip's group in Today: a card in its own color, open, with its tabs.
+cra://debug?reorder=today&drag=F0000000-0000-0000-0000-000000000001&path=E0000000-0000-0000-0000-000000000008:0.1&hold=0&apply=1
+expect-log reorder today: ticks=1 places=insert 1$
+until-log cra://debug?folderCards=moved folder cards moved: Trip L0 .* \| Project L0 .* rows: Trip\+4, Mail\+4, Alpha\+4, Beta\+4, Project\+4, Overview\+4, Mock\+4$
+cra://debug?groupColors=moved
+expect-log group colors moved: Docs card=none name=neutral chevron=none, Trip card=red name=red chevron=red, Project card=blue name=blue chevron=blue \|
+cra://debug?groupIcons=moved
+expect-log group icons moved: Docs=folder, Trip=globe, Project=globe$
+# Trip, open, dropped on the pinned Docs' top edge: a folder of Arc's, open, with its tabs.
+cra://debug?reorder=pinned&drag=F0000000-0000-0000-0000-000000000003&path=F0000000-0000-0000-0000-000000000002:0.1&hold=0&apply=1
+expect-log reorder pinned: ticks=1 places=insert 0$
+until-log cra://debug?folderCards=swapped folder cards swapped: Project L0 8,[0-9]+ [0-9]+x[0-9]+ rows: Project\+4, Overview\+4, Mock\+4$
+cra://debug?groupRows=swapped
+expect-log group rows swapped: Trip d0, Mail d1, Alpha d1, Beta d1, Docs d0, Project d0, Overview d1, Mock d1, Other d0, Loose d0$
+cra://debug?groupIcons=swapped
+expect-log group icons swapped: Trip=folder, Docs=folder, Project=globe$
+# Pin in Project's menu does the same.
+cra://debug?folderMenu=3&label=pin&run=Pin
+until-log cra://debug?folderCards=none folder cards none: none rows: none$
+cra://debug?groupRows=none
+expect-log group rows none: Project d0, Overview d1, Mock d1, Trip d0, .*, Docs d0, Other d0, Loose d0$
+
+# With no group in Today, New Group with Tab still makes a card there, and Close Group closes it. Neither touches Pinned.
+cra://action/newGroupWithTab
+wait 1
+cra://debug?key=%1B,53,0
+until-log cra://debug?folderCards=made folder cards made: Group 1 L0 8,[0-9]+ [0-9]+x[0-9]+ rows: Group 1\+4, Loose\+4$
+cra://action/closeGroup
+until-log cra://debug?groupRows=closed group rows closed: Project d0, Overview d1, Mock d1, Trip d0, Mail d1, Alpha d1, Beta d1, Docs d0, Other d0$
+# New Folder: Arc's, at the end of Pinned.
+cra://debug?menuPress=Tabs/New%20Folder%E2%80%A6
+wait 1
+cra://debug?key=%1B,53,0
+until-log cra://debug?todayOrder=folder&section=pinned today order folder: Project\{.*\} \| Trip\{.*\} \| Docs\{.*\} \| New Folder\{\}$
+
+# In Settings the choice sits under Open folders on cards, and goes with it.
+cra://action/settings
+wait 1
+cra://debug?settingsPane=design/sidebar
+wait 1
+until-log cra://debug?settingsRows=on&find=Open%20folders%20on%20cards|Cards%20in%20Today%20only settings rows on: Open folders on cards=shown, Cards in Today only=shown$
+cra://debug?folderCardsOn=0
+wait 1
+until-log cra://debug?settingsRows=off&find=Open%20folders%20on%20cards|Cards%20in%20Today%20only settings rows off: Open folders on cards=shown, Cards in Today only=hidden$
+
+# Off, every folder is Arc's; on again, Cards in Today only is as it was, after a relaunch too; without it all are on cards.
+cra://debug?folderCards=off
+expect-log folder cards off: none rows: none$
+cra://debug?folderCardsOn=1
+relaunch
+wait 3
+until-log cra://debug?folderCards=relaunched folder cards relaunched: none rows: none$
+cra://debug?folderCardsTodayOnlyOn=0
+until-log cra://debug?folderCards=all folder cards all: Project L0 .* \| Trip L0 .* \| New Folder L0 .* rows: Project\+4, Overview\+4, Mock\+4, Trip\+4, Mail\+4, Alpha\+4, Beta\+4, New Folder\+4$
+cra://debug?checkStore=1
+reject-log fault:

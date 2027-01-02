@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import sys
 import plistlib
+import re
 import shutil
 import socket
 import struct
@@ -586,7 +587,7 @@ try:
     check("dismissing the re-prompted agent closes its connection", eventually(lambda: auto.proc.poll() is not None))
 
     advertised = client.call("tools/list")["result"]["tools"]
-    check("40 tools advertised (history off)", len(advertised) == 40 and any(t["name"] == "page_mock" for t in advertised) and any(t["name"] == "tab_handoff" for t in advertised) and any(t["name"] == "browser_headers" for t in advertised), [tool["name"] for tool in advertised])
+    check("42 tools advertised (history off)", len(advertised) == 42 and any(t["name"] == "page_mock" for t in advertised) and any(t["name"] == "tab_handoff" for t in advertised) and any(t["name"] == "browser_headers" for t in advertised), [tool["name"] for tool in advertised])
     command("cra://debug?mcpScripts=off")
     eventually(lambda: len(client.call("tools/list")["result"]["tools"]) == 37)
     off_names = [t["name"] for t in client.call("tools/list")["result"]["tools"]]
@@ -596,7 +597,7 @@ try:
           and "page_mock is off" in failure(client.tool("page_mock", tabId="x", action="list"))
           and "browser_headers is off" in failure(client.tool("browser_headers", action="list")))
     command("cra://debug?mcpScripts=on")
-    eventually(lambda: len(client.call("tools/list")["result"]["tools"]) == 40)
+    eventually(lambda: len(client.call("tools/list")["result"]["tools"]) == 42)
     def js(tab, expression):
         return value(client.tool("page_evaluate", tabId=tab, expression=expression))["result"].get("value")
     def events(tab):
@@ -667,7 +668,18 @@ try:
 
     # Everything below happens in the hidden tab.
     hidden_cursor_baseline = sum("mcp cursor:" in line for line in (folder / "browser.log").read_text(errors="replace").splitlines())
-    value(client.tool("page_click", tabId=tab, selector="#bottom"))
+    clicked = client.tool("page_click", tabId=tab, selector="#bottom")
+    value(clicked)
+    # An input tool, a reading and a list, each level of the JSON as it was written (#3324).
+    unsorted = []
+    def in_order(pairs):
+        names = [name for name, _ in pairs]
+        if names != sorted(names, key=str.lower):
+            unsorted.append(names)
+        return dict(pairs)
+    for answer in (clicked, client.tool("page_read", tabId=tab), client.tool("tabs_search", query="http")):
+        json.loads(answer["result"]["content"][0]["text"], object_pairs_hook=in_order)
+    check("a tool's JSON has its keys in the same order every time", not unsorted, unsorted)
     check("click in a hidden tab", "bottom clicked" in events(tab))
     shot = client.tool("page_screenshot", tabId=tab)["result"]
     image = base64.b64decode(shot["content"][0]["data"])
@@ -898,6 +910,27 @@ try:
     check("same-site iframe click by ref", eventually(lambda: "frame click trusted=true" in events(tab)))
     value(client.tool("page_type", tabId=tab, ref=ref("Frame input"), text="in frame"))
     check("same-site iframe typing by ref", eventually(lambda: "frame input=in frame" in events(tab)))
+    # The same checks as the main document, for refs in a same-site frame placed away from the origin, one element
+    # of it under a parent-page overlay (bug-hunt rows 2a-2e).
+    frame_tab = value(client.tool("tab_open", url=url + "/frame-checks.html"))["tabId"]
+    frame_refs = {}
+    def frame_ref(name):
+        if name not in frame_refs:
+            elements = value(client.tool("page_snapshot", tabId=frame_tab, interactive=True))["elements"]
+            frame_refs.update({e.get("name"): e["ref"] for e in elements if e.get("ref")})
+        return frame_refs[name]
+    eventually(lambda: frame_ref("Count"))
+    inner = lambda expression: js(frame_tab, "document.getElementById('f').contentWindow." + expression)
+    clicks = lambda: (js(frame_tab, "window.cover"), inner("n"))
+    check("a disabled button in a same-site frame is refused", "disabled or inert" in (failure(client.tool("page_click", tabId=frame_tab, ref=frame_ref("Disabled pay"))) or "") and clicks() == (0, 0), clicks())
+    check("a frame button under a parent-page overlay is refused", "covered by another element" in (failure(client.tool("page_click", tabId=frame_tab, ref=frame_ref("Under cover"))) or "") and clicks() == (0, 0), clicks())
+    check("Enter on an unfocused frame button is refused", "unfocused non-editable" in (failure(client.tool("page_press", tabId=frame_tab, ref=frame_ref("Count"), key="Enter")) or "") and clicks() == (0, 0), clicks())
+    value(client.tool("page_type", tabId=frame_tab, ref=frame_ref("long"), text="X"))
+    check("typing into a pre-filled frame input appends", inner("document.getElementById('long').value") == "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJX")
+    check("a frame input's readback catches a rejected edit", "differs from the requested edit" in (failure(client.tool("page_fill", tabId=frame_tab, ref=frame_ref("short"), text="abcdef")) or ""))
+    counted = value(client.tool("page_click", tabId=frame_tab, ref=frame_ref("Count")))
+    check("a ref click in a frame at an offset lands once and is counted", clicks() == (0, 1) and counted["trustedEvents"].get("click", 0) >= 1 and "doesn't count" not in counted.get("note", ""), counted)
+    value(client.tool("tab_close", tabId=frame_tab))
     js(tab, "window.events = []")
     frame = js(tab, "(() => { const f = document.getElementById('cross'); f.scrollIntoView({block:'center'}); const r = f.getBoundingClientRect(); return [r.left, r.top]; })()")
     at = value(client.tool("page_click", tabId=tab, x=frame[0] + 40, y=frame[1] + 15))
@@ -1184,6 +1217,7 @@ try:
     opened = value(panel)
     check("the outcome survives adding changes", panel["result"]["structuredContent"]["input"] ==
           {"status": "completed", "dispatchAttempted": True})
+    check("structured content reports the same changes", panel["result"]["structuredContent"]["changes"] == opened["changes"])
     added = opened["changes"].get("added", [])
     check("a click reports the elements it revealed, with refs", any(line.startswith('textbox "Panel title"') and " e-" in line for line in added), opened["changes"])
     posted = value(client.tool("page_click", tabId=tab, selector="#post"))
@@ -1260,6 +1294,7 @@ try:
     check("page_batch indexes the failure and the skipped step",
           [(r["step"], r["tool"], r["status"], r["contentStart"], r["contentCount"]) for r in rows] ==
           [(1, "page_fill", "succeeded", 0, 1), (2, "page_click", "failed", 1, 1), (3, "page_read", "not_run", 2, 1)], rows)
+    check("page_batch includes the fill result", rows[0]["result"] == json.loads(texts[0].removeprefix("1. page_fill: ")))
     check("page_batch runs steps in order and stops at a failure", batch["result"]["isError"] and texts[0].startswith("1. page_fill: ")
           and texts[1].startswith("2. page_click failed") and texts[2] == "3. page_read: not run" and js(tab, "document.getElementById('kb').value") == "batched", texts)
 
@@ -2147,6 +2182,19 @@ try:
           "another tab" in failure(client.tool("tab_move", tabId=spare, folder="Agent work", after=spare.upper()))
           and (row()["space"], row()["section"], row().get("folder")) == (origin["space"], origin["section"], origin.get("folder")),
           row())
+    anchor = value(client.tool("tab_open", url=url + "/index.html?move-anchor"))["tabId"]
+    pane = value(client.tool("tab_open", url=url + "/index.html?move-pane", splitWith=anchor))["tabId"]
+    before = row()
+    for options in ({}, {"section": "pinned"}):
+        response = client.tool("tab_move", tabId=spare, after=anchor, **options)
+        rows = {t["id"]: t for t in value(client.tool("tabs_list"))}
+        moved = rows[spare]
+        check("tab_move refuses after a split pane" + (" before pinning" if options else ""),
+              "split" in (failure(response) or "") and "splitId" not in moved
+              and (moved["space"], moved["section"], moved.get("folder")) == (before["space"], before["section"], before.get("folder"))
+              and rows[anchor].get("splitPaneCount") == 2, [response, moved, rows[anchor]])
+    value(client.tool("tab_close", tabId=pane))
+    value(client.tool("tab_close", tabId=anchor))
     # promise: #2133
     # Folders an agent makes can be renamed and deleted; a delete never archives the user's tabs unasked.
     value(client.tool("tab_move", tabId=spare, folder="Agent work"))
@@ -2155,6 +2203,21 @@ try:
     gone = value(client.tool("folder_delete", folder="Agent done", moveTabsToToday=True))
     check("folder_delete moves its tabs to Today, open", gone["movedToToday"] == 1 and row()["section"] == "today" and "folder" not in row() and row()["loaded"])
     check("the folder is gone", "No folder is called Agent done" in failure(client.tool("folder_rename", folder="Agent done", name="x")))
+
+    # Two folders with one name (Discussion #1856): refused with their IDs, never the first of the two.
+    value(client.tool("folder_create", name="Agent twin", tabIds=[spare]))
+    value(client.tool("folder_create", name="Agent twin"))
+    twins = failure(client.tool("folder_delete", folder="Agent twin"))
+    ids = re.findall(r"Agent twin \((\d+) tabs?\): ([0-9A-F-]{36})", twins)
+    check("a name two folders have is refused with their IDs", "2 folders are called Agent twin" in twins and sorted(n for n, _ in ids) == ["0", "1"], twins)
+    check("so are folder_rename and tab_move", all("2 folders are called" in failure(r) for r in (
+        client.tool("folder_rename", folder="Agent twin", name="Wrong one"), client.tool("tab_move", tabId=spare, folder="Agent twin"))))
+    by_count = dict(ids)
+    value(client.tool("folder_rename", folder=by_count["0"], name="Agent empty"))
+    check("an ID renames the one meant", row().get("folder") == "Agent twin")
+    value(client.tool("folder_delete", folder="Agent empty"))
+    value(client.tool("folder_delete", folder=by_count["1"], moveTabsToToday=True))
+    check("and deletes the one meant", row()["section"] == "today" and "No folder is called Agent twin" in failure(client.tool("folder_rename", folder="Agent twin", name="x")))
 
     # Pages can't tell an agent is there. (Console capture's Runtime domain stays off until asked;
     # Chromium 156 no longer reads the Error.stack bait pages once used to spot it, so it isn't checked.)

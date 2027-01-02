@@ -86,6 +86,37 @@ struct PickedTabsMenuTests {
         #expect(FolderShareLink.url(for: FolderShareLink.picked([settings])) == nil)
     }
 
+    /// Two picks of which one can't be shared leave a folder of one: "1 Item", not "1 Items".
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3203"))
+    func aSharedFolderOfOneSaysItem() throws {
+        let page = SidebarItem.tab("https://news.example/story", title: "Story", parent: nil)
+        let settings = SidebarItem.tab("cra://settings", title: "Settings", parent: nil)
+        let one = [page, settings], two = [page, page]
+        #expect(FolderShareLink.picked(one).title == "1 Item")
+        #expect(FolderShareLink.picked(two).title == "2 Items")
+
+        let root = try L10nTests.folder([
+            "en.lproj/Localizable.stringsdict": L10nTests.stringsdict([L10nTests.plural("%lld Items", ["one": "%lld Item", "other": "%lld Items"])]),
+            // Counts by its own rules, and still has the text from before.
+            "de.lproj/Localizable.strings": "\"%@ Items\" = \"%@ alt\";",
+            "de.lproj/Localizable.stringsdict": L10nTests.stringsdict([L10nTests.plural("%lld Items", ["one": "%lld Objekt", "other": "%lld Objekte"])]),
+            // Has only the text from before: it stays in that language.
+            "fr.lproj/Localizable.strings": "\"%@ Items\" = \"%@ éléments\";",
+            // Has neither: English, in the form for the number.
+            "th.lproj/Localizable.strings": "\"Close Tab\" = \"ปิดแท็บ\";",
+        ])
+        defer { try? FileManager.default.removeItem(at: root) }
+        func titles(_ language: String) -> [String] {
+            L10n.using(L10nCatalog.load(language: language, from: root)) {
+                [FolderShareLink.picked(one).title, FolderShareLink.picked(two).title]
+            }
+        }
+        #expect(titles("en") == ["1 Item", "2 Items"])
+        #expect(titles("de") == ["1 Objekt", "2 Objekte"])
+        #expect(titles("fr") == ["1 éléments", "2 éléments"])
+        #expect(titles("th") == ["1 Item", "2 Items"])
+    }
+
     /// Share N Items… with a folder picked (#1972): the folder goes in as a folder of its own, its tabs inside, and
     /// counts as one item.
     @Test(.bug("https://github.com/crabrowser/cra/issues/1972"))

@@ -1,0 +1,23 @@
+{"format": 1, "source": "ListKnobGate.swift", "functions": [
+{"id": "ListKnobGate.beganSpaceSwipe()", "takes": [["self", "ListKnobGate"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{"hidden":true,"swiping":true}}}}
+]},
+{"id": "ListKnobGate.listScrolled(at:)", "takes": [["self", "ListKnobGate"], ["time", "Double"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{},"time":101.01}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{},"time":60}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "ListKnobGate.reveal()", "takes": [["self", "ListKnobGate"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "ListKnobGate.shownAfterScroll", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "ListKnobGate.shows(legacy:)", "takes": [["self", "ListKnobGate"], ["legacy", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"legacy":false,"self":{}}, "out": true},
+  {"name": "edge 2", "in": {"legacy":true,"self":{}}, "out": true}
+]},
+{"id": "ListKnobGate.touched(at:)", "takes": [["self", "ListKnobGate"], ["time", "Double"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{},"time":1}, "out": {"self":{"changed":{"hidden":true}}}},
+  {"name": "edge 2", "in": {"self":{},"time":101.4}, "out": {"self":{"changed":{"hidden":true}}}}
+]}
+]}

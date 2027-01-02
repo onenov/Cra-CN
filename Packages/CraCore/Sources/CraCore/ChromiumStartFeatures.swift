@@ -81,6 +81,18 @@ public enum ChromiumStartFeatures {
         "PMWithheldFromViewVoter",
     ]
 
+    /// Chrome's scores for its own address bar's suggestions, which Cra has no use for: its command bar ranks its own. A
+    /// right-click on a selection asks that address bar what the text is, and with the scores on it matched every selected
+    /// word against the address found in it: seconds for a long text, and out of memory for a longer one, which ended Cra
+    /// (crash-page-menu-long-selection).
+    public static let off = ["MlUrlScoring"]
+
+    /// The command line for the engine: `own` (what ChromiumArguments kept) with `off` turned off. Right after the program, since Chromium
+    /// reads nothing after a "--" as a switch; the engine joins it with the other lists of features to turn off.
+    public static func arguments(_ own: [String]) -> [String] {
+        Array(own.prefix(1)) + ["--disable-features=" + off.joined(separator: ",")] + own.dropFirst()
+    }
+
     /// Full feature set Cra passes to the engine at launch.
     public static func launch(macOSMajor: Int, notificationCenterUsable: Bool) -> [String] {
         forEngine(macOSMajor: macOSMajor, notificationCenterUsable: notificationCenterUsable) + backgroundWebGLMemory

@@ -97,18 +97,18 @@ public enum MCPProtocol {
         tool("page_screenshot", "Capture viewport (hidden tabs ok) as inline JPEG max 1280px; no disk write unless saveToFile=true (new private mcp-exports file, bypasses 750 KB inline limit up to 32 MiB; returns path, bytes, width, height and coords). nativeResolution=true keeps native pixels. fullPage not with ref/selector (same-site iframes/open shadow roots ok). Only viewport screenshots update x/y coords for page_click, page_hover, page_scroll, page_upload, page_drag.", ["tabId": "string", "fullPage": "boolean", "ref": "string", "selector": "string", "format": "string", "nativeResolution": "boolean", "saveToFile": "boolean"], ["tabId"]),
         tool("page_pdf", "Print page to a new private PDF in mcp-exports. Never overwrites.", ["tabId": "string"], ["tabId"]),
         tool("page_evaluate", "Run JS for inspection/scripting. Never use JS clicks or value assignment; use input tools.", ["tabId": "string", "expression": "string"], ["tabId", "expression"]),
-        tool("page_click", "Click with Chromium mouse events (ref/selector checked visible & uncovered, or x/y for iframes/canvas). clickCount 2 double-clicks; modifiers like Meta or Shift+Alt. Returns what changed (URL, title, elements/refs, form posts).", point.merging(["button": "string", "clickCount": "integer", "modifiers": "string"].merging(acting) { _, v in v }) { _, v in v }, ["tabId"]),
-        tool("page_hover", "Move pointer to ref, selector or x/y without clicking.", point.merging(["humanize": "boolean"]) { _, v in v }, ["tabId"]),
+        tool("page_click", "Click with Chromium mouse events (ref/selector checked visible & uncovered, or x/y for iframes/canvas). locator {role, name, exact?} finds by snapshot role + part of name (exact: whole), looking again until one match is usable or timeoutMs (default 5000); several = error. clickCount 2 double-clicks; modifiers like Meta or Shift+Alt. Returns what changed (URL, title, elements/refs, form posts).", point.merging(["locator": "object", "timeoutMs": "integer", "button": "string", "clickCount": "integer", "modifiers": "string"].merging(acting) { _, v in v }) { _, v in v }, ["tabId"]),
+        tool("page_hover", "Move pointer to ref, selector, locator (see page_click) or x/y without clicking.", point.merging(["locator": "object", "timeoutMs": "integer", "humanize": "boolean"]) { _, v in v }, ["tabId"]),
         tool("page_scroll", "Wheel-scroll at ref, selector or x/y (default: viewport center); nonzero dy or dx.", point.merging(["dy": "integer", "dx": "integer", "humanize": "boolean"]) { _, v in v }, ["tabId"]),
-        tool("page_type", "Type text via keyboard events (clicks unfocused target; appends on touched field; no target uses focus for rich editors/iframes). <=20k chars (<=100 key-by-key); \\n presses Enter.", target.merging(["text": "string"].merging(acting) { _, v in v }) { _, v in v }, ["tabId", "text"]),
-        tool("page_fill", "Replace field/editor content (select all, clear, type; empty clears; <=20k chars). Direct values for date, time, datetime-local, month, week, color, range. One ref or selector required.", target.merging(["text": "string"].merging(acting) { _, v in v }) { _, v in v }, ["tabId", "text"]),
+        tool("page_type", "Type text via keyboard events (clicks unfocused target; appends on touched field; no target uses focus for rich editors/iframes). <=20k chars (<=100 key-by-key); \\n presses Enter.", target.merging(["text": "string", "locator": "object", "timeoutMs": "integer"].merging(acting) { _, v in v }) { _, v in v }, ["tabId", "text"]),
+        tool("page_fill", "Replace field/editor content (select all, clear, type; empty clears; <=20k chars). Direct values for date, time, datetime-local, month, week, color, range. One ref, selector or locator required.", target.merging(["text": "string", "locator": "object", "timeoutMs": "integer"].merging(acting) { _, v in v }) { _, v in v }, ["tabId", "text"]),
         tool("page_press", "Press key with optional +-joined modifiers (Shift/Control/Alt/Meta): Enter, Tab, Escape, arrows, Backspace, Delete, Home, End, PageUp, PageDown, Space, F1-F12, or one char; Mac editing shortcuts supported. Omit target for focus.", target.merging(["key": "string", "modifiers": "string"].merging(acting) { _, v in v }) { _, v in v }, ["tabId", "key"]),
         tool("page_drag", "Drag visible ref/selector to targetRef/targetSelector, or trace path of 2-200 {x,y} points (replaces targets). No local file drag; use page_upload.", target.merging(["targetRef": "string", "targetSelector": "string", "path": "array"].merging(acting) { _, v in v }) { _, v in v }, ["tabId"]),
         tool("page_upload", "Attach 1-8 absolute local regular files via Chromium (button/label/drop zone host finds hidden input in open shadow roots/same-site iframes; x/y works for unref'd labels). No symlinks; 2 GiB/file, 8 GiB/tab. Does not submit.", point.merging(["paths": "array", "changes": "boolean"]) { _, v in v }, ["tabId", "paths"]),
         tool("page_download", "Download HTTP(S) URL via a windowless tab. One active/tab, max 64 MiB/60s, 8/tab. Completed private files persist.", ["tabId": "string", "url": "string"], ["tabId", "url"]),
         tool("download_status", "Inspect a windowless tab's download. Path exposed only when completed; failed/cancelled partials removed.", ["tabId": "string", "downloadId": "string"], ["tabId", "downloadId"]),
         tool("download_cancel", "Cancel active download on a windowless tab and remove its partial file.", ["tabId": "string", "downloadId": "string"], ["tabId", "downloadId"]),
-        tool("page_select", "Select option by value or label (native <select> or custom dropdown). Exactly one ref or selector.", target.merging(["value": "string", "label": "string"].merging(acting) { _, v in v }) { _, v in v }, ["tabId"]),
+        tool("page_select", "Select option by value or label (native <select> or custom dropdown). Exactly one ref, selector or locator.", target.merging(["value": "string", "label": "string", "locator": "object", "timeoutMs": "integer"].merging(acting) { _, v in v }) { _, v in v }, ["tabId"]),
         tool("page_dialog", "Answer open JS dialog (alert/confirm/prompt/Leave site?); promptText fills prompts. Blocks all other page tools until answered.", ["tabId": "string", "action": "string", "promptText": "string"], ["tabId", "action"]),
         tool("page_batch", "Run 1-50 {tool, arguments} steps on this tab in order (tabId filled in; other tab refused); stops on first failure or partial outcome. compact=true returns final result only.", ["tabId": "string", "steps": "array", "compact": "boolean"], ["tabId", "steps"]),
         tool("page_network", "Read tab network requests (untrusted; credentials/tokens redacted; default omits headers/bodies). First call starts capture (or captureNetwork=true on tab_open/page_navigate). writesOnly=true keeps POST/PUT/PATCH/DELETE; clear=true empties log after reading. id not with writesOnly, failedOnly, clear, resourceTypes, urlFilter.", ["tabId": "string", "writesOnly": "boolean", "failedOnly": "boolean", "resourceTypes": "array", "urlFilter": "string", "clear": "boolean", "id": "integer", "body": "boolean"], ["tabId"]),
@@ -117,11 +117,13 @@ public enum MCPProtocol {
         tool("tab_move", "Move a tab in sidebar (space, section, folder in pinned, or after tabId). Pinned tabs move too.", ["tabId": "string", "space": "string", "section": "string", "folder": "string", "after": "string"], ["tabId"]),
         tool("tab_update", "Update tab: title (empty restores page title), sleep (visible tab won't sleep), or muted.", ["tabId": "string", "title": "string", "sleep": "boolean", "muted": "boolean"], ["tabId"]),
         tool("folder_create", "Create a folder in pinned section (current or named space) and move tabIds in.", ["name": "string", "space": "string", "tabIds": "array"], ["name"]),
-        tool("folder_rename", "Rename a folder (current or named space).", ["folder": "string", "space": "string", "name": "string"], ["folder", "name"]),
-        tool("folder_delete", "Delete an empty folder (current or named space); moveTabsToToday=true moves its tabs to Today first. ⇧⌘T brings it back.", ["folder": "string", "space": "string", "moveTabsToToday": "boolean"], ["folder"]),
+        tool("folder_rename", "Rename a folder (name or ID; current or named space).", ["folder": "string", "space": "string", "name": "string"], ["folder", "name"]),
+        tool("folder_delete", "Delete an empty folder (name or ID; current or named space); moveTabsToToday=true moves its tabs to Today first. ⇧⌘T brings it back.", ["folder": "string", "space": "string", "moveTabsToToday": "boolean"], ["folder"]),
         tool("page_console", "Read tab console (untrusted; first call starts capture including prior Chromium messages; hasMore marks truncated/nested/multi-frame entries). clear=true empties buffer after reading. id not with level, clear, sinceId.", ["tabId": "string", "level": "string", "clear": "boolean", "id": "integer", "sinceId": "integer"], ["tabId"]),
         tool("page_styles", "Inspect computed styles and matched CSS rules without running JS (untrusted). Exactly one of ref (open shadow roots/same-site iframes ok) or selector. Omitted properties returns key layout/visual and matched-rule properties.", ["tabId": "string", "ref": "string", "selector": "string", "properties": "array", "box": "boolean", "includeInherited": "boolean", "includeUserAgent": "boolean", "offset": "integer", "limit": "integer"], ["tabId"]),
         tool("page_mock", "Mock HTTP(S) requests on loopback tabs (localhost, 127.0.0.1, ::1; requires JS setting). set installs/replaces, list inspects, clear removes one/all. error not with status, body, contentType, headers. Rules clear on cross-origin navigation.", ["tabId": "string", "action": "string", "url": "string", "method": "string", "status": "integer", "body": "string", "contentType": "string", "headers": "object", "error": "string"], ["tabId", "action"]),
+        tool("page_init_script", "Run JS (main world, function scope) before a loopback page's own scripts on every load (requires JS setting). add returns id and starts at the next load; remove without id removes all yours. Clears on cross-origin navigation.", ["tabId": "string", "action": "string", "script": "string", "id": "string"], ["tabId", "action"]),
+        tool("page_recording", "Record a loopback tab's same-origin HTTP and its loopback WebSockets, and replay them without the server (requires JS setting). start (payloads=true keeps redacted bodies, needed for replay), events (cursor sinceId), status, stop (saves HAR + socket timeline locally, returns recording id; ends a replay with its mismatches), replay (strict=true default: unrecorded requests fail). Reload after start and replay.", ["tabId": "string", "action": "string", "payloads": "boolean", "sinceId": "integer", "recording": "string", "strict": "boolean"], ["tabId", "action"]),
         tool("tab_handoff", "Hand off a handoffCapable background tab to the user in a non-focus-stealing Little Window (start), poll status (status), wait for user return (wait, optional handoffId; timedOut=true on timeout without disconnecting), consume return once (resume, optional handoffId), or cancel and destroy (cancel). Persistent MCP only; refuses CLI.", ["tabId": "string", "action": "string", "reason": "string", "handoffId": "string", "timeoutMs": "integer"], ["tabId", "action"]),
         tool("browser_headers", "Inject/override/remove HTTP headers via DNR session rules (requires JS setting). Scoped via condition.tabIds strictly to this session's attached tabs; in-memory, clears on disconnect, Take Over, Abort, or quit. Blocked security/credential/transport headers: Host, Cookie, Authorization, Origin, Referer, Sec-*, Set-Cookie, Content-Security-Policy, Access-Control-Allow-*, Access-Control-Expose-Headers, X-Frame-Options, X-Content-Type-Options, Permissions-Policy, Strict-Transport-Security, Cross-Origin-*, Clear-Site-Data, Location, Refresh, etc. Reports wire mismatches and Abort proactively.", ["action": "string", "id": "string", "domains": "array", "urlFilter": "string", "requestHeaders": "object", "responseHeaders": "object"], ["action"]),
         tool("browser_repl", "Run async JS via cra.<tool>(), cra.sleep, cra.help(), args & state (sandboxed; REPL setting).", ["code": "string", "args": "object", "reset": "boolean", "timeoutMs": "integer"], ["code"])
@@ -180,7 +182,7 @@ public enum MCPProtocol {
         } else {
             fields["section"]?["enum"] = ["favorites", "pinned", "today"]
         }
-        fields["action"]?["enum"] = name == "page_dialog" ? ["accept", "dismiss"] : name == "site_notes" ? ["get", "set", "append", "delete", "list"] : (name == "page_mock" || name == "browser_headers") ? ["set", "list", "clear"] : name == "tab_handoff" ? MCPHandoffValidation.allowedActions : ["back", "forward", "reload"]
+        fields["action"]?["enum"] = name == "page_dialog" ? ["accept", "dismiss"] : name == "site_notes" ? ["get", "set", "append", "delete", "list"] : (name == "page_mock" || name == "browser_headers") ? ["set", "list", "clear"] : name == "page_init_script" ? MCPInitScript.actions : name == "page_recording" ? MCPRecording.actions : name == "tab_handoff" ? MCPHandoffValidation.allowedActions : ["back", "forward", "reload"]
         if name == "tab_handoff" {
             fields["handoffId"]?["format"] = "uuid"
             fields["handoffId"]?["maxLength"] = 36
@@ -251,6 +253,14 @@ public enum MCPProtocol {
             fields["headers"]?["description"] = "Up to 16 headers (no hop-by-hop/Content-Length/Host; same-origin Location)."
             fields["error"]?["enum"] = MCPMock.allowedErrorReasons
             fields["error"]?["description"] = "Simulate error instead of status/body/contentType/headers."
+        }
+        if name == "page_init_script" {
+            fields["script"]?["maxLength"] = MCPInitScript.maxScriptBytes
+            fields["id"]?["maxLength"] = MCPInitScript.maxIDLength
+        }
+        if name == "page_recording" { fields["recording"]?["maxLength"] = MCPRecording.idLength }
+        if MCPLocator.tools.contains(name) {
+            fields["timeoutMs"]?["minimum"] = 0; fields["timeoutMs"]?["maximum"] = waitTimeoutLimitMs
         }
         if name == "browser_headers" {
             fields["action"]?["description"] = "set, list or clear."
@@ -371,6 +381,8 @@ public enum MCPProtocol {
                 }
             } else if type == "array" {
                 guard let paths = value as? [String], (1...8).contains(paths.count), paths.allSatisfy({ $0.hasPrefix("/") && !$0.contains("\0") && $0.utf8.count <= 4096 }) else { return "paths must be 1–8 absolute file paths." }
+            } else if type == "object" && key == "locator" {
+                if let issue = MCPLocator.problem(value) { return issue }
             } else if type == "object" && key == "headers" {
                 guard MCPMock.validHeadersObject(value) else { return MCPMock.headersTypeError }
             } else if type == "object" && (key == "requestHeaders" || key == "responseHeaders") {
@@ -470,6 +482,8 @@ public enum MCPProtocol {
         if name == "page_screenshot", let issue = MCPScreenshot.problem(arguments: arguments) { return issue }
         if name == "page_styles", let issue = MCPStyles.problem(arguments: arguments) { return issue }
         if name == "page_mock", let issue = MCPMock.problem(arguments: arguments) { return issue }
+        if name == "page_init_script", let issue = MCPInitScript.problem(arguments: arguments) { return issue }
+        if name == "page_recording", let issue = MCPRecording.problem(arguments: arguments) { return issue }
         if name == "browser_headers", let issue = BrowserHeaders.problem(arguments: arguments) { return issue }
         if name == "browser_repl" {
             guard let code = arguments["code"] as? String else { return "code must be a string." }
@@ -481,8 +495,9 @@ public enum MCPProtocol {
             }
         }
         if inputTools.contains(name), !(name == "page_drag" && arguments["path"] != nil) {
-            let count = (arguments["selector"] == nil ? 0 : 1) + (arguments["ref"] == nil ? 0 : 1) + (arguments["x"] == nil ? 0 : 1)
+            let count = (arguments["selector"] == nil ? 0 : 1) + (arguments["ref"] == nil ? 0 : 1) + (arguments["x"] == nil ? 0 : 1) + (arguments["locator"] == nil ? 0 : 1)
             if count > 1 { return "Give one target: ref, selector or x/y." }
+            if arguments["timeoutMs"] != nil, arguments["locator"] == nil { return "timeoutMs goes with locator. For a condition on the page, use page_wait." }
             if count == 0 && !untargetedTools.contains(name) { return "\(name) needs a target: " + (pointTools.contains(name) ? "ref, selector or x/y." : "ref or selector.") }
             if let ref = arguments["ref"] as? String, ref.isEmpty || ref.count > 100 { return "ref is not one page_snapshot returned." }
             if let text = arguments["text"] as? String, !MCPInputPlan.validText(text) {
@@ -724,6 +739,12 @@ public enum MCPProtocol {
 
     static func encodeReply(_ reply: [String: Any]) throws -> Data {
         try JSONSerialization.data(withJSONObject: reply, options: [.sortedKeys, .withoutEscapingSlashes])
+    }
+
+    /// A tool's answer as the JSON in its text block, its keys in the same order on every call (#3324): a dictionary's
+    /// own order varies, so the same page read twice gave two texts.
+    public static func content(json value: Any) throws -> [String: Any] {
+        content(String(decoding: try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys, .withoutEscapingSlashes]), as: UTF8.self))
     }
 
     public static func content(_ text: String, failed: Bool = false) -> [String: Any] {

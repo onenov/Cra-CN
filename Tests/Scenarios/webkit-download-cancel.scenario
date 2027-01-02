@@ -1,0 +1,15 @@
+# Safari's Engine handed the row's actions to Chromium, which didn't know this download.
+# Stay on localhost so WebKit owns the file. Only the first 64 KB arrive.
+# promise: #3137
+home
+budget rss=900 stalls50=20
+cra://open?url=${WEBKIT}/page.html
+expect-log loaded localhost \(HTTP 200\)
+cra://debug?cdp=Runtime.evaluate&params={"expression":"location.href='${TRICKLE}/trickle.bin'.replace('127.0.0.1','localhost')","userGesture":true}
+until-log cra://debug?downloadState=started&hosts=1 download state started: running=true progress=0\.007 .* hosts=\["localhost"\]
+cra://action/viewDownloads
+until-log cra://debug?libraryMore=running library more running: more=1 menu=.*Cancel Download
+cra://debug?download=cancel
+until-log cra://debug?downloadState=cancelled&listed=1 download state cancelled: running=false progress=none rows=\["Cancelled"\] .* finished=0 listed=0
+reject-log library more running: .*Pause Download
+reject-log download control: no download in progress

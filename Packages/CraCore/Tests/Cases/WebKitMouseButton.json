@@ -1,0 +1,6 @@
+{"format": 1, "source": "WebKitMouseButton.swift", "functions": [
+{"id": "WebKitMouseButton.isMiddle(_:)", "takes": [["buttonNumber", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"buttonNumber":2}, "out": false},
+  {"name": "edge 2", "in": {"buttonNumber":4}, "out": true}
+]}
+]}

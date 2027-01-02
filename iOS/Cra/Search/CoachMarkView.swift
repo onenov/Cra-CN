@@ -89,6 +89,10 @@ extension BrowserViewController {
     func placeCoachMark() {
         coachMark.frame = view.bounds
         var alpha: CGFloat = 0
+        if isSearching, switcher == nil, !sheet.isHidden, sheet.coachTarget != nil {
+            // The field and the chip where the sheet's new size puts them.
+            sheet.layoutIfNeeded()
+        }
         if isSearching, switcher == nil, !sheet.isHidden, let target = sheet.coachTarget {
             let field = sheet.convert(target.field, to: view)
             if MobileCoachMark.fits(fieldTop: field.minY, safeTop: view.safeAreaInsets.top) {

@@ -1,0 +1,13 @@
+{"format": 1, "source": "MCPTabSearch.swift", "functions": [
+{"id": "MCPTabSearch.matches(query:title:url:space:folder:section:spaceFilter:folderFilter:sectionFilter:)", "takes": [["query", "String"], ["title", "String"], ["url", "String"], ["space", "String?"], ["folder", "String?"], ["section", "String?"], ["spaceFilter", "String?"], ["folderFilter", "String?"], ["sectionFilter", "String?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"folder":null,"folderFilter":null,"query":"   ","section":"today","sectionFilter":null,"space":"Personal","spaceFilter":null,"title":"Example — Wikipedia","url":"https://example.org/wiki/Example"}, "out": false},
+  {"name": "from the tests 2", "in": {"folder":null,"folderFilter":null,"query":"example report","section":"today","sectionFilter":null,"space":"Personal","spaceFilter":null,"title":"Quarterly report","url":"https://example.com/quarterly"}, "out": true},
+  {"name": "from the tests 3", "in": {"folder":"Research / Reading","folderFilter":"Reading","query":"example","section":"pinned","sectionFilter":null,"space":"Personal","spaceFilter":null,"title":"Example Page","url":"https://example.com"}, "out": false},
+  {"name": "from the tests 4", "in": {"folder":"Research / Reading","folderFilter":"research / reading","query":"EXAMPLE","section":"pinned","sectionFilter":"PINNED","space":"Personal","spaceFilter":"personal","title":"Example Page","url":"https://example.com"}, "out": true},
+  {"name": "from the tests 5", "in": {"folder":null,"folderFilter":null,"query":"example missing","section":"today","sectionFilter":null,"space":"Personal","spaceFilter":null,"title":"Example — Wikipedia","url":"https://example.org/wiki/Example"}, "out": false},
+  {"name": "edge 1", "in": {"folder":" ","folderFilter":"today. ","query":"Example — Wikipedia ","section":"Example — Wikipedia ","sectionFilter":"https://example.com/quarterly","space":"#ff8800https://example.com","spaceFilter":"Personal","title":"EXAMPLE","url":"Example — wikipedia"}, "out": false},
+  {"name": "edge 2", "in": {"folder":"example report","folderFilter":null,"query":" ","section":"Personal","sectionFilter":" ","space":null,"spaceFilter":null,"title":" ","url":"sub.example.co.uk"}, "out": false},
+  {"name": "edge 3", "in": {"folder":"<b class=\"x\">&amp;</b>","folderFilter":"","query":"today","section":null,"sectionFilter":"Personal","space":"Personal","spaceFilter":" ","title":"today/","url":"toay/"}, "out": false},
+  {"name": "edge 4", "in": {"folder":null,"folderFilter":null,"query":"-1","section":"PINNEDhttps://example.com","sectionFilter":null,"space":"https://example.com","spaceFilter":" ","title":"https://example.com","url":""}, "out": false}
+]}
+]}

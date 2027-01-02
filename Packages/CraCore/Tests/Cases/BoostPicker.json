@@ -1,0 +1,63 @@
+{"format": 1, "source": "BoostPicker.swift", "functions": [
+{"id": "BoostPicker.Action.isEnabled(for:)", "takes": [["self", "BoostPicker.Action"], ["pick", "BoostPicker.Pick"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"pick":{"related":"li.item","relatedCount":3,"this":"#a","viewportWidth":100,"x":0,"y":0},"self":"copyThis"}, "out": true},
+  {"name": "from the tests 2", "in": {"pick":{"related":"li.item","relatedCount":3,"this":"#a","viewportWidth":100,"x":0,"y":0},"self":"zapRelated"}, "out": true},
+  {"name": "from the tests 3", "in": {"pick":{"related":"li.item","relatedCount":3,"this":"#a","viewportWidth":100,"x":0,"y":0},"self":"copyRelated"}, "out": true},
+  {"name": "edge 1", "in": {"pick":{"related":"li.item","relatedCount":40,"this":"window.__craPick&&window.__craPick.stop()","viewportWidth":0,"x":0.09,"y":50.09},"self":"copyThis"}, "out": true},
+  {"name": "edge 2", "in": {"pick":{"related":"li.item","relatedCount":3,"this":"window.__craPick?window.__craPick.take():''","viewportWidth":49,"x":7,"y":0.01},"self":"copyRelated"}, "out": true},
+  {"name": "edge 3", "in": {"pick":{"related":"#a","relatedCount":800,"this":"#a#a","viewportWidth":0.25,"x":0.25,"y":1.01},"self":"copyRelated"}, "out": true},
+  {"name": "from the tests 4", "in": {"pick":{"related":"#solo","relatedCount":1,"this":"#solo","viewportWidth":100,"x":0,"y":0},"self":"zapRelated"}, "out": false},
+  {"name": "from the tests 5", "in": {"pick":{"related":"#solo","relatedCount":1,"this":"#solo","viewportWidth":100,"x":0,"y":0},"self":"copyRelated"}, "out": false}
+]},
+{"id": "BoostPicker.Action.selector(for:)", "takes": [["self", "BoostPicker.Action"], ["pick", "BoostPicker.Pick"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"pick":{"related":"li.item","relatedCount":3,"this":"#a","viewportWidth":100,"x":0,"y":0},"self":"copyThis"}, "out": "#a"},
+  {"name": "from the tests 2", "in": {"pick":{"related":"li.item","relatedCount":3,"this":"#a","viewportWidth":100,"x":0,"y":0},"self":"zapRelated"}, "out": "li.item"},
+  {"name": "edge 1", "in": {"pick":{"related":"window.__craPick?window.__craPick.take():''","relatedCount":12,"this":"#a","viewportWidth":1.49,"x":1000,"y":62},"self":"zapRelated"}, "out": "window.__craPick?window.__craPick.take():''"},
+  {"name": "edge 2", "in": {"pick":{"related":"https://www.example.com/path/page.html?q=1&b=two#parttabId","relatedCount":1439,"this":"sub.example.co.uk","viewportWidth":2.5,"x":94.331,"y":80},"self":"copyThis"}, "out": "sub.example.co.uk"},
+  {"name": "edge 3", "in": {"pick":{"related":"li.item","relatedCount":3,"this":"#a","viewportWidth":100,"x":0,"y":0},"self":"copyRelated"}, "out": "li.item"},
+  {"name": "edge 4", "in": {"pick":{"related":"timeoutMs","relatedCount":1,"this":"javascript:alert(1)","viewportWidth":49.99,"x":1.25,"y":49.99},"self":"copyRelated"}, "out": "timeoutMs"}
+]},
+{"id": "BoostPicker.Action.title", "takes": [["self", "BoostPicker.Action"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"copyThis"}, "out": "Copy selector for this"},
+  {"name": "edge 2", "in": {"self":"zapRelated"}, "out": "Zap all related elements"},
+  {"name": "edge 3", "in": {"self":"copyRelated"}, "out": "Copy selector for related"}
+]},
+{"id": "BoostPicker.Pick.hasRelated", "takes": [["self", "BoostPicker.Pick"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"related":"#solo","relatedCount":1,"this":"#solo","viewportWidth":100,"x":0,"y":0.399}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"related":" http://localhost:3000 ","relatedCount":1,"this":"Copy selector for related","viewportWidth":0.002,"x":2147483646,"y":0.5}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"related":"","relatedCount":3,"this":"#a","viewportWidth":100,"x":0,"y":0}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"related":"WINDOW.__CRAPICK?WINDOW.__CRAPICK.TAKE():''","relatedCount":5,"this":"window.__craPick?window.__craPick.take():''","viewportWidth":2.5,"x":1.01,"y":22.624}}, "out": true}
+]},
+{"id": "BoostPicker.Pick.point(inViewWidth:)", "takes": [["self", "BoostPicker.Pick"], ["width", "Double"]], "gives": "CGPoint", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"related":"a","relatedCount":1,"this":"a","viewportWidth":0,"x":80,"y":40},"width":1000}, "out": {"x":80,"y":40}},
+  {"name": "from the tests 2", "in": {"self":{"related":"a","relatedCount":1,"this":"a","viewportWidth":800,"x":80,"y":40},"width":1000}, "out": {"x":100,"y":50}},
+  {"name": "edge 1", "in": {"self":{"related":"A","relatedCount":2,"this":"../../etc","viewportWidth":1,"x":2,"y":49.99},"width":617.026}, "out": {"x":1234.052,"y":30845.12974}},
+  {"name": "edge 2", "in": {"self":{"related":"a","relatedCount":800,"this":"mailto:a@example.com","viewportWidth":0.01,"x":0.01,"y":0.01},"width":800}, "out": {"x":800,"y":800}},
+  {"name": "edge 3", "in": {"self":{"related":"","relatedCount":40,"this":"aa","viewportWidth":64.01,"x":20,"y":39},"width":19}, "out": {"x":5.936572410560849,"y":11.576316200593658}},
+  {"name": "edge 4", "in": {"self":{"related":"#solo","relatedCount":1,"this":"#solo","viewportWidth":100,"x":0,"y":0},"width":-0.9}, "out": {"x":0,"y":0}},
+  {"name": "edge 5", "in": {"self":{"related":"#solo","relatedCount":1,"this":"#solo","viewportWidth":100,"x":800,"y":0},"width":49}, "out": {"x":392,"y":0}}
+]},
+{"id": "BoostPicker.framesUnderPointer", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "const frameTags='iframe,frame,embed,object',framesOff=document.createElement('style');\nframesOff.textContent=frameTags+'{pointer-events:none!important}';document.documentElement.append(framesOff);\nconst framed=ev=>{const t=ev.target;if(!(t instanceof Element)||t.matches(frameTags))return t;let best=null,area=Infinity;\nfor(const f of t.querySelectorAll(frameTags)){const r=f.getBoundingClientRect(),a=r.width*r.height;\nif(ev.clientX>=r.left&&ev.clientX<r.right&&ev.clientY>=r.top&&ev.clientY<r.bottom&&a<area){best=f;area=a}}return best||t};"}
+]},
+{"id": "BoostPicker.parse(_:)", "takes": [["json", "String"]], "gives": "BoostPicker.Pick?", "cases": [
+  {"name": "from the tests 1", "in": {"json":""}, "out": null},
+  {"name": "from the tests 2", "in": {"json":"{\"this\":\"#a\",\"related\":\"li.item\",\"relatedCount\":3,\"x\":40,\"y\":10,\"viewportWidth\":800}"}, "out": {"related":"li.item","relatedCount":3,"this":"#a","viewportWidth":800,"x":40,"y":10}},
+  {"name": "from the tests 3", "in": {"json":"null"}, "out": null}
+]},
+{"id": "BoostPicker.resumeExpression", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "window.__craPick&&window.__craPick.resume()"}
+]},
+{"id": "BoostPicker.script", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": {"characters":4149,"sha256":"fc03824b82ad0ba9c59dcc28b2fd780ab44c5120a5cde2961f7b9051a0616086"}}
+]},
+{"id": "BoostPicker.stopExpression", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "window.__craPick&&window.__craPick.stop()"}
+]},
+{"id": "BoostPicker.takeExpression", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "window.__craPick?window.__craPick.take():''"}
+]},
+{"id": "BoostPicker.undoPageZoom", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "const unzoom=(...els)=>{const p=document.createElement('div');p.style.cssText='all:initial;position:fixed;width:1000px;height:0';\ndocument.documentElement.append(p);const k=p.getBoundingClientRect().width/1000;p.remove();\nfor(const e of els)e.style.zoom=k>0&&Math.abs(k-1)>1e-3?String(1/k):''};"}
+]}
+]}

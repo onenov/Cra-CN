@@ -11,3 +11,5 @@ cra://debug?cdp=Runtime.evaluate&params={"expression":"'jumped-'+(scrollY>1000)"
 expect-log Cra cdp Runtime.evaluate .*"value":"jumped-true"
 cra://action/useSelectionForFind
 wait 1
+cra://debug?findBar=selection
+expect-log findBar selection: visible=1 .*query=.*far away words

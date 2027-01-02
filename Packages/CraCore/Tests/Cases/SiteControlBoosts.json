@@ -1,0 +1,12 @@
+{"format": 1, "source": "SiteControlBoosts.swift", "functions": [
+{"id": "SiteControlBoosts.parts(boostsOn:website:inPeek:)", "takes": [["boostsOn", "Bool"], ["website", "Bool"], ["inPeek", "Bool"]], "gives": "SiteControlBoosts.Parts", "cases": [
+  {"name": "from the tests 1", "in": {"boostsOn":true,"inPeek":true,"website":true}, "out": {"edit":false,"list":true}},
+  {"name": "from the tests 2", "in": {"boostsOn":false,"inPeek":true,"website":true}, "out": {"edit":false,"list":false}},
+  {"name": "from the tests 3", "in": {"boostsOn":true,"inPeek":false,"website":true}, "out": {"edit":true,"list":true}},
+  {"name": "from the tests 4", "in": {"boostsOn":true,"inPeek":true,"website":false}, "out": {"edit":false,"list":false}},
+  {"name": "from the tests 5", "in": {"boostsOn":false,"inPeek":false,"website":true}, "out": {"edit":false,"list":false}},
+  {"name": "from the tests 6", "in": {"boostsOn":true,"inPeek":false,"website":false}, "out": {"edit":false,"list":false}},
+  {"name": "edge 1", "in": {"boostsOn":false,"inPeek":false,"website":false}, "out": {"edit":false,"list":false}},
+  {"name": "edge 2", "in": {"boostsOn":false,"inPeek":true,"website":false}, "out": {"edit":false,"list":false}}
+]}
+]}

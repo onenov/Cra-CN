@@ -27,6 +27,33 @@ struct LinkRoutingTests {
         #expect(LinkRoute(match: style, text: text).matches(url) == matches)
     }
 
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3282"))
+    func anAddressInTheQueryIsNotTheRoutesScheme() {
+        let text = "work.example/login?next=https://shop.example/cart"
+        let shop = "https://shop.example/cart"
+        let page = "https://www.work.example/login"
+        let host = LinkRoute(match: .host, text: text)
+        #expect(host.matches("https://work.example:8443/inbox"))
+        #expect(!host.matches(shop))
+        let equal = LinkRoute(match: .equals, text: text)
+        #expect(equal.matches(page))
+        #expect(!equal.matches(shop))
+        let contains = LinkRoute(match: .contains, text: text)
+        #expect(contains.matches("https://" + text))
+        #expect(!contains.matches(shop))
+        #expect(LinkRoute(match: .contains, text: "next=https://shop.example/cart").matches("https://" + text))
+        #expect(!LinkRoute(match: .host, text: "ftp://work.example/").matches(page))
+    }
+
+    /// What matched before #3282 still does: a wildcard for the scheme, as in an extension's patterns, or none of it.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3282"), arguments: ["*://github.com/crabrowser", "http*://github.com/crabrowser", "://github.com/crabrowser"])
+    func aRouteMayNameAnyScheme(text: String) {
+        for style in [LinkMatchStyle.contains, .equals] {
+            #expect(LinkRoute(match: style, text: text).matches("https://www.github.com/crabrowser"))
+            #expect(!LinkRoute(match: style, text: text).matches("https://github.com/other"))
+        }
+    }
+
     @Test func firstMatchWinsElseTheDefault() {
         let work = UUID()
         var settings = AppSettings()
@@ -352,7 +379,8 @@ struct LinkRoutingTests {
         #expect(opens(.littleWindow(space: work), locked: [home, work]) == .littleWindow(space: work))
     }
 
-    /// The same for one that gets to the locked space's route by a redirect. A tab opened in Cra moves as before.
+    /// The same for one that gets to the locked space's route by a redirect. A tab opened in Cra asks to unlock the space first,
+    /// once, whether it is in front or behind.
     @Test(.bug("https://github.com/crabrowser/cra/issues/2850"))
     func anotherAppsRedirectStaysOutsideTheLock() {
         let home = UUID(), work = UUID()
@@ -368,6 +396,11 @@ struct LinkRoutingTests {
         #expect(!front.isTransient, "it goes once")
         #expect(decide(&behind, inFront: false) == .littleWindow(space: work, inFront: false))
         #expect(decide(&open, locked: false) == .moveTab(toSpace: work, follow: true))
-        #expect(decide(&own) == .moveTab(toSpace: work, follow: true))
+        var ownBehind = own, ownOpen = own
+        #expect(decide(&own) == .askToUnlock(space: work))
+        #expect(!own.isTransient, "it asks once")
+        #expect(decide(&own) == .none)
+        #expect(decide(&ownBehind, inFront: false) == .askToUnlock(space: work))
+        #expect(decide(&ownOpen, locked: false) == .moveTab(toSpace: work, follow: true))
     }
 }

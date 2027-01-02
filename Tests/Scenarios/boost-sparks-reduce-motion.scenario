@@ -1,0 +1,17 @@
+# With Reduce Motion on, the site controls button of a site with a Boost on is Arc's filled squircle without its
+# twinkling sparks (sidebar-site-controls-boosted has them with it off). The sparks asked macOS itself, not ReduceMotion,
+# so a scenario's own Reduce Motion never reached them, and on GitHub's Macs, where macOS has it on, they never showed.
+budget rss=600 stalls50=10
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+seed windows.json {"sidebarWidth": 240}
+seed boosts.json [{"id":"0E5B6E0A-5C3B-4F8D-9C55-4A7C5F2B9E11","host":"127.0.0.1","name":"Test Boost","enabled":true,"hue":0,"strength":0,"invert":false,"contrast":50,"brightness":50,"saturation":50,"textScale":1,"textCase":"none","zapped":[],"css":"","js":""}]
+cra://debug?reduceMotion=on
+cra://debug?windowSize=1200x760
+cra://open?url=${PAGE}?n=boosted
+expect-log GET /page.html\?n=boosted
+wait 2
+cra://debug?urlFieldHover=1
+expect-log url field: .*siteControls
+cra://debug?urlFieldEdit=sitecontrols
+expect-log url field site controls: cra\.siteControls\.boosted 18x18$
+reject-log fault:

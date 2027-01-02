@@ -1,0 +1,45 @@
+{"format": 1, "source": "LinkSplitClick.swift", "functions": [
+{"id": "LinkSplitClick.freshness", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "LinkSplitClick.middleClickAddsPane(_:enabled:panes:limit:clickAge:modifiers:)", "takes": [["url", "String"], ["enabled", "Bool"], ["panes", "Int"], ["limit", "Int"], ["clickAge", "Double"], ["modifiers", "UInt"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"clickAge":0.05,"enabled":true,"limit":4,"modifiers":0,"panes":2,"url":"mailto:me@example.com"}, "out": false},
+  {"name": "from the tests 2", "in": {"clickAge":-1,"enabled":true,"limit":4,"modifiers":0,"panes":2,"url":"https://example.com/next"}, "out": false},
+  {"name": "edge 1", "in": {"clickAge":1,"enabled":true,"limit":25,"modifiers":29,"panes":5,"url":"more panes on"}, "out": false},
+  {"name": "from the tests 3", "in": {"clickAge":0.05,"enabled":true,"limit":4,"modifiers":0,"panes":2,"url":"https://example.com/next"}, "out": true},
+  {"name": "from the tests 4", "in": {"clickAge":0.05,"enabled":true,"limit":4,"modifiers":0,"panes":1,"url":"https://example.com/next"}, "out": false},
+  {"name": "from the tests 5", "in": {"clickAge":0.05,"enabled":true,"limit":4,"modifiers":0,"panes":4,"url":"https://example.com/next"}, "out": false},
+  {"name": "from the tests 6", "in": {"clickAge":2.01,"enabled":true,"limit":4,"modifiers":0,"panes":2,"url":"https://example.com/next"}, "out": false},
+  {"name": "from the tests 7", "in": {"clickAge":0.05,"enabled":false,"limit":4,"modifiers":0,"panes":2,"url":"https://example.com/next"}, "out": false},
+  {"name": "from the tests 8", "in": {"clickAge":0.05,"enabled":true,"limit":4,"modifiers":131072,"panes":2,"url":"https://example.com/next"}, "out": false}
+]},
+{"id": "LinkSplitClick.opensSplit(_:modifiers:)", "takes": [["url", "String"], ["modifiers", "UInt"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"modifiers":11,"url":"%2F%zz"}, "out": false},
+  {"name": "from the tests 1", "in": {"modifiers":1703936,"url":"mailto:a@b.c"}, "out": false},
+  {"name": "from the tests 2", "in": {"modifiers":524288,"url":"zoommtg://zoom.us/join"}, "out": false},
+  {"name": "from the tests 3", "in": {"modifiers":1572864,"url":"http://localhost:8080/a"}, "out": true},
+  {"name": "from the tests 4", "in": {"modifiers":524288,"url":"https://example.com/page"}, "out": true},
+  {"name": "from the tests 5", "in": {"modifiers":1703936,"url":"https://example.com/page"}, "out": true}
+]},
+{"id": "LinkSplitClick.opensSplit(clickOf:clickModifiers:clickAge:)", "takes": [["url", "String"], ["clickModifiers", "UInt"], ["clickAge", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"clickAge":25,"clickModifiers":23,"url":"https://github.com/crabrowser/cra/issues/298"}, "out": false},
+  {"name": "edge 2", "in": {"clickAge":2,"clickModifiers":99,"url":"http://127.0.0.1:8080/page.html?n=ahttps://github.com/crabrowser/cra/issues/298"}, "out": false},
+  {"name": "edge 3", "in": {"clickAge":1e-06,"clickModifiers":16,"url":"blob:https://example.com/9f1c"}, "out": false},
+  {"name": "from the tests 1", "in": {"clickAge":0.3,"clickModifiers":1703936,"url":"mailto:a@b.c"}, "out": false},
+  {"name": "from the tests 2", "in": {"clickAge":-1,"clickModifiers":1703936,"url":"https://example.com/page"}, "out": false},
+  {"name": "from the tests 3", "in": {"clickAge":0.3,"clickModifiers":524288,"url":"https://example.com/page"}, "out": true},
+  {"name": "from the tests 4", "in": {"clickAge":0.3,"clickModifiers":1703936,"url":"https://example.com/page"}, "out": true},
+  {"name": "from the tests 5", "in": {"clickAge":2.01,"clickModifiers":1703936,"url":"https://example.com/page"}, "out": false}
+]},
+{"id": "LinkSplitClick.opensSplit(downloadOf:clickModifiers:clickAge:)", "takes": [["url", "String"], ["clickModifiers", "UInt"], ["clickAge", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"clickAge":12,"clickModifiers":12,"url":"https://github.com/crabrowser/cra/issues/298"}, "out": false},
+  {"name": "edge 2", "in": {"clickAge":-0.9,"clickModifiers":46,"url":"blob:https://example.com/9f1c "}, "out": false},
+  {"name": "from the tests 1", "in": {"clickAge":0.02,"clickModifiers":524288,"url":""}, "out": false},
+  {"name": "from the tests 2", "in": {"clickAge":0.02,"clickModifiers":524288,"url":"spotify:track:1"}, "out": false},
+  {"name": "from the tests 3", "in": {"clickAge":2,"clickModifiers":524288,"url":"https://example.com/page"}, "out": true},
+  {"name": "from the tests 4", "in": {"clickAge":-1,"clickModifiers":524288,"url":"https://example.com/page"}, "out": false},
+  {"name": "from the tests 5", "in": {"clickAge":0.02,"clickModifiers":524288,"url":"https://example.com/page"}, "out": true},
+  {"name": "from the tests 6", "in": {"clickAge":2.01,"clickModifiers":524288,"url":"https://example.com/page"}, "out": false},
+  {"name": "from the tests 7", "in": {"clickAge":0,"clickModifiers":524288,"url":"http://127.0.0.1:8080/page.html?n=a"}, "out": true}
+]}
+]}

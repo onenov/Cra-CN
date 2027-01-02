@@ -1,0 +1,26 @@
+# promise: #3126
+# Glass style ▸ Clear: the open favorite's glass is as round as its tile, from the moment a tab becomes a favorite and
+# after a relaunch with it open. The glass went in before the tile had a size and kept a corner of 0, so it showed
+# square behind the tile's round rim until another tab was opened (fixed in PR #3125, whose own scenario,
+# clear-glass-restored-favorites, has the favorites that aren't open).
+env CRA_TEST_REDUCE=off
+budget rss=900 stalls50=40
+budget perfcpu=0.2   # the relaunched Cra's recorder, a few seconds old: mostly its start
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"showToolbar":false,"liquidGlassSidebarControls":true,"glassStyle":"clear"}
+pace 0.5
+
+cra://open?url=${PAGE}?n=other
+expect-log n=other HTTP
+wait 1
+cra://action/favoriteTab
+cra://open?url=${PAGE}?n=open
+expect-log n=open HTTP
+wait 1
+cra://action/favoriteTab
+until-log cra://debug?favoriteLayers=added Cra favorite layers added: tile1 [0-9]+x[0-9]+ ok, tile2 [0-9]+x[0-9]+ ok$
+
+relaunch
+until-log cra://debug?selectedTab=relaunched selected tab relaunched: \S+n=open$
+cra://debug?favoriteLayers=relaunched
+expect-log Cra favorite layers relaunched: tile1 [0-9]+x[0-9]+ ok, tile2 [0-9]+x[0-9]+ ok$
+reject-log fault:

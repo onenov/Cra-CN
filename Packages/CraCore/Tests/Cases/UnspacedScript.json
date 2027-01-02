@@ -1,0 +1,21 @@
+{"format": 1, "source": "UnspacedScript.swift", "functions": [
+{"id": "UnspacedScript.holds(_:)", "takes": [["ch", "Character"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"ch":"a"}, "out": false},
+  {"name": "from the tests 2", "in": {"ch":"ま"}, "out": true}
+]},
+{"id": "UnspacedScript.words(_:)", "takes": [["text", "String"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"text":"secret"}, "out": ["secret"]},
+  {"name": "from the tests 2", "in": {"text":"work today"}, "out": ["work","today"]},
+  {"name": "edge 1", "in": {"text":"æø"}, "out": ["æø"]},
+  {"name": "edge 2", "in": {"text":"æøå É 日本語"}, "out": ["æøå","É","日本語"]},
+  {"name": "edge 3", "in": {"text":"https://example.com/"}, "out": ["https","example","com"]},
+  {"name": "edge 4", "in": {"text":"https://user:pw@example.com:8443/a%20b"}, "out": ["https","user","pw","example","com","8443","a","20b"]},
+  {"name": "edge 5", "in": {"text":"a"}, "out": ["a"]},
+  {"name": "edge 6", "in": {"text":"a/b/c.txt"}, "out": ["a","b","c","txt"]},
+  {"name": "edge 7", "in": {"text":"/https://www.example.com/path/page.html?q=1&b=two#part"}, "out": ["https","www","example","com","path","page","html","q","1","b","two","part"]},
+  {"name": "from the tests 3", "in": {"text":"固定"}, "out": ["固定"]},
+  {"name": "from the tests 4", "in": {"text":"天気 東京"}, "out": ["天気","東京"]},
+  {"name": "from the tests 5", "in": {"text":"仕事cra資料"}, "out": ["仕事","cra","資料"]},
+  {"name": "from the tests 6", "in": {"text":"🍝 recipes"}, "out": ["recipes"]}
+]}
+]}

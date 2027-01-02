@@ -1,0 +1,79 @@
+{"format": 1, "source": "NewDocumentApp.swift", "functions": [
+{"id": "AppSettings.newDocumentApp(profileID:)", "takes": [["self", "AppSettings"], ["profileID", "UUID?"]], "gives": "NewDocumentApp?", "cases": [
+  {"name": "from the tests 1", "in": {"profileID":null,"self":{}}, "out": null},
+  {"name": "from the tests 2", "in": {"profileID":null,"self":{"narrowSidebar":false,"newDocumentApps":{"Default":"confluencePage"}}}, "out": "confluencePage"},
+  {"name": "from the tests 3", "in": {"profileID":"00000001-0000-4000-8000-000000000001","self":{}}, "out": null},
+  {"name": "from the tests 4", "in": {"profileID":null,"self":{"newDocumentApps":{"Default":"googleDoc"},"newFoldersAtTop":false}}, "out": "googleDoc"},
+  {"name": "edge 1", "in": {"profileID":"00000005-0000-4000-8000-000000000005","self":{}}, "out": null},
+  {"name": "edge 2", "in": {"profileID":"00000004-0000-4000-8000-000000000004","self":{}}, "out": null},
+  {"name": "edge 3", "in": {"profileID":"00000006-0000-4000-8000-000000000006","self":{}}, "out": null},
+  {"name": "edge 4", "in": {"profileID":"00000008-0000-4000-8000-000000000008","self":{}}, "out": null}
+]},
+{"id": "AppSettings.newDocumentCommand(profileID:incognito:)", "takes": [["self", "AppSettings"], ["profileID", "UUID?"], ["incognito", "Bool"]], "gives": "NewDocumentApp?", "cases": [
+  {"name": "from the tests 1", "in": {"incognito":false,"profileID":null,"self":{}}, "out": null},
+  {"name": "from the tests 2", "in": {"incognito":false,"profileID":null,"self":{"newDocumentApps":{"Default":"googleDoc"},"newFoldersAtTop":false}}, "out": "googleDoc"},
+  {"name": "from the tests 3", "in": {"incognito":false,"profileID":"00000001-0000-4000-8000-000000000001","self":{"newDocumentApps":{"00000001-0000-4000-8000-000000000001":"notionPage"},"newFoldersAtTop":false}}, "out": "notionPage"},
+  {"name": "from the tests 4", "in": {"incognito":true,"profileID":null,"self":{}}, "out": null},
+  {"name": "edge 1", "in": {"incognito":true,"profileID":"00000002-0000-4000-8000-000000000002","self":{}}, "out": null},
+  {"name": "edge 2", "in": {"incognito":true,"profileID":"00000003-0000-4000-8000-000000000003","self":{}}, "out": null},
+  {"name": "edge 3", "in": {"incognito":true,"profileID":"00000004-0000-4000-8000-000000000004","self":{}}, "out": null},
+  {"name": "edge 4", "in": {"incognito":false,"profileID":"00000005-0000-4000-8000-000000000005","self":{}}, "out": null}
+]},
+{"id": "AppSettings.setNewDocumentApp(_:profileID:)", "takes": [["self", "AppSettings"], ["app", "NewDocumentApp?"], ["profileID", "UUID?"]], "gives": "Void", "cases": [
+  {"name": "from the tests 1", "in": {"app":"wordDoc","profileID":null,"self":{}}, "out": {"self":{"changed":{"newDocumentApps":{"Default":"wordDoc"}}}}},
+  {"name": "from the tests 2", "in": {"app":null,"profileID":null,"self":{"narrowSidebar":false,"newDocumentApps":{"Default":"wordDoc"}}}, "out": {"self":{"changed":{"newDocumentApps":{}}}}},
+  {"name": "from the tests 3", "in": {"app":"notionPage","profileID":"00000001-0000-4000-8000-000000000001","self":{}}, "out": {"self":{"changed":{"newDocumentApps":{"00000001-0000-4000-8000-000000000001":"notionPage"}}}}},
+  {"name": "edge 1", "in": {"app":null,"profileID":null,"self":{}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"app":"googleDoc","profileID":"00000004-0000-4000-8000-000000000004","self":{}}, "out": {"self":{"changed":{"newDocumentApps":{"00000004-0000-4000-8000-000000000004":"googleDoc"}}}}},
+  {"name": "edge 3", "in": {"app":"googleDoc","profileID":"00000006-0000-4000-8000-000000000006","self":{"newDocumentApps":{"New <b class=\"x\">&amp;</b>":"confluencePage","document":"wordDoc","gdoc":"googleDoc"},"newFoldersAtTop":true}}, "out": {"self":{"changed":{"newDocumentApps":{"00000006-0000-4000-8000-000000000006":"googleDoc","New <b class=\"x\">&amp;</b>":"confluencePage","document":"wordDoc","gdoc":"googleDoc"}}}}},
+  {"name": "edge 4", "in": {"app":"confluencePage","profileID":null,"self":{}}, "out": {"self":{"changed":{"newDocumentApps":{"Default":"confluencePage"}}}}},
+  {"name": "edge 5", "in": {"app":"wordDoc","profileID":null,"self":{"newDocumentApps":{" office ":"wordDoc"},"newFoldersAtTop":false}}, "out": {"self":{"changed":{"newDocumentApps":{" office ":"wordDoc","Default":"wordDoc"}}}}}
+]},
+{"id": "NewDocumentApp read and written", "takes": [["json", "NewDocumentApp"]], "gives": "NewDocumentApp", "cases": [
+  {"name": "edge 1", "in": {"json":"confluencePage"}, "out": "confluencePage"},
+  {"name": "edge 2", "in": {"json":"wordDoc"}, "out": "wordDoc"},
+  {"name": "edge 3", "in": {"json":"googleDoc"}, "out": "googleDoc"},
+  {"name": "edge 4", "in": {"json":"notionPage"}, "out": "notionPage"}
+]},
+{"id": "NewDocumentApp.commandID", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "newDocument"}
+]},
+{"id": "NewDocumentApp.commandName", "takes": [["self", "NewDocumentApp"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"confluencePage"}, "out": "New Confluence Page"},
+  {"name": "edge 2", "in": {"self":"wordDoc"}, "out": "New Word Doc"},
+  {"name": "edge 3", "in": {"self":"googleDoc"}, "out": "New Google Doc"},
+  {"name": "edge 4", "in": {"self":"notionPage"}, "out": "New Notion Page"}
+]},
+{"id": "NewDocumentApp.id", "takes": [["self", "NewDocumentApp"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"confluencePage"}, "out": "confluencePage"},
+  {"name": "edge 2", "in": {"self":"wordDoc"}, "out": "wordDoc"},
+  {"name": "edge 3", "in": {"self":"googleDoc"}, "out": "googleDoc"},
+  {"name": "edge 4", "in": {"self":"notionPage"}, "out": "notionPage"}
+]},
+{"id": "NewDocumentApp.key(profileID:)", "takes": [["profileID", "UUID?"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"profileID":null}, "out": "Default"},
+  {"name": "from the tests 2", "in": {"profileID":"00000001-0000-4000-8000-000000000001"}, "out": "00000001-0000-4000-8000-000000000001"},
+  {"name": "edge 1", "in": {"profileID":"00000008-0000-4000-8000-000000000008"}, "out": "00000008-0000-4000-8000-000000000008"},
+  {"name": "edge 2", "in": {"profileID":"00000005-0000-4000-8000-000000000005"}, "out": "00000005-0000-4000-8000-000000000005"},
+  {"name": "edge 3", "in": {"profileID":"00000004-0000-4000-8000-000000000004"}, "out": "00000004-0000-4000-8000-000000000004"},
+  {"name": "edge 4", "in": {"profileID":"00000007-0000-4000-8000-000000000007"}, "out": "00000007-0000-4000-8000-000000000007"}
+]},
+{"id": "NewDocumentApp.name", "takes": [["self", "NewDocumentApp"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"confluencePage"}, "out": "Confluence Page"},
+  {"name": "edge 2", "in": {"self":"wordDoc"}, "out": "Word Doc"},
+  {"name": "edge 3", "in": {"self":"googleDoc"}, "out": "Google Doc"},
+  {"name": "edge 4", "in": {"self":"notionPage"}, "out": "Notion Page"}
+]},
+{"id": "NewDocumentApp.triggers", "takes": [["self", "NewDocumentApp"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"self":"confluencePage"}, "out": ["document","new note","atlassian","wiki"]},
+  {"name": "edge 2", "in": {"self":"wordDoc"}, "out": ["document","new note","microsoft word","office"]},
+  {"name": "edge 3", "in": {"self":"notionPage"}, "out": ["document","new note"]},
+  {"name": "edge 4", "in": {"self":"googleDoc"}, "out": ["document","new note","google docs","gdoc"]}
+]},
+{"id": "NewDocumentApp.url", "takes": [["self", "NewDocumentApp"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"confluencePage"}, "out": "https://make.page"},
+  {"name": "edge 2", "in": {"self":"wordDoc"}, "out": "https://word.new"},
+  {"name": "edge 3", "in": {"self":"googleDoc"}, "out": "https://doc.new"},
+  {"name": "edge 4", "in": {"self":"notionPage"}, "out": "https://app.notion.com/new"}
+]}
+]}

@@ -1,0 +1,10 @@
+{"format": 1, "source": "TranslateReset.swift", "functions": [
+{"id": "TranslateReset.preferences", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["translate_site_blocklist_with_time","translate_site_blacklist","translate_allowlists","translate_whitelists","translate_blocked_languages","translate_denied_count_for_language","translate_ignored_count_for_language","translate_accepted_count"]}
+]},
+{"id": "TranslateReset.resettingPreferencesFile(_:)", "takes": [["data", "Data"]], "gives": "Data?", "cases": [
+  {"name": "from the tests 1", "in": {"data":""}, "out": null},
+  {"name": "from the tests 2", "in": {"data":"eyJwcm9maWxlIjp7Im5hbWUiOiJXb3JrIn19"}, "out": null},
+  {"name": "from the tests 3", "in": {"data":"WyJ0cmFuc2xhdGVfYWxsb3dsaXN0cyJd"}, "out": null}
+]}
+]}

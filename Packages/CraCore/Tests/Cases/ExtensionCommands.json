@@ -1,0 +1,31 @@
+{"format": 1, "source": "ExtensionCommands.swift", "functions": [
+{"id": "ExtensionCommands.bindings(prefJSON:)", "takes": [["prefJSON", "String"]], "gives": "[ExtensionCommands.Binding]", "cases": [
+  {"name": "edge 1", "in": {"prefJSON":""}, "out": []},
+  {"name": "edge 2", "in": {"prefJSON":"{\"a\":1}"}, "out": []},
+  {"name": "from the tests 1", "in": {"prefJSON":"{\"mac:Ctrl+Shift+Comma\":{\"command_name\":\"example-command\",\"extension\":\"abcdefghijklmnopabcdefghijklmnop\",\"global\":false}}"}, "out": [{"command":"example-command","extensionID":"abcdefghijklmnopabcdefghijklmnop","global":false,"key":"Comma","modifiers":{"rawValue":393216}}]},
+  {"name": "from the tests 2", "in": {"prefJSON":"{\"mac:Command+Shift+Comma\":{\"command_name\":\"example-command\",\"extension\":\"abcdefghijklmnopabcdefghijklmnop\",\"global\":false}}"}, "out": [{"command":"example-command","extensionID":"abcdefghijklmnopabcdefghijklmnop","global":false,"key":"Comma","modifiers":{"rawValue":1179648}}]},
+  {"name": "word Alt", "in": {"prefJSON":"{\"mac:Alt+Shift+Comma\":{\"command_name\":\"example-command\",\"extension\":\"abcdefghijklmnopabcdefghijklmnop\",\"global\":false}}"}, "out": [{"command":"example-command","extensionID":"abcdefghijklmnopabcdefghijklmnop","global":false,"key":"Comma","modifiers":{"rawValue":655360}}]},
+  {"name": "word MacCtrl", "in": {"prefJSON":"{\"mac:MacCtrl+Shift+Comma\":{\"command_name\":\"example-command\",\"extension\":\"abcdefghijklmnopabcdefghijklmnop\",\"global\":false}}"}, "out": [{"command":"example-command","extensionID":"abcdefghijklmnopabcdefghijklmnop","global":false,"key":"Comma","modifiers":{"rawValue":393216}}]},
+  {"name": "word 5", "in": {"prefJSON":"{\"mac:Alt+Shift+5\":{\"command_name\":\"example-command\",\"extension\":\"abcdefghijklmnopabcdefghijklmnop\",\"global\":false}}"}, "out": [{"command":"example-command","extensionID":"abcdefghijklmnopabcdefghijklmnop","global":false,"key":"5","modifiers":{"rawValue":655360}}]}
+]},
+{"id": "ExtensionCommands.extensionTakes(craMenuRanIt:craRowHidden:)", "takes": [["craMenuRanIt", "Bool"], ["craRowHidden", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"craMenuRanIt":false,"craRowHidden":false}, "out": true},
+  {"name": "edge 2", "in": {"craMenuRanIt":false,"craRowHidden":true}, "out": false},
+  {"name": "edge 3", "in": {"craMenuRanIt":true,"craRowHidden":false}, "out": false},
+  {"name": "edge 4", "in": {"craMenuRanIt":true,"craRowHidden":true}, "out": false}
+]},
+{"id": "ExtensionCommands.extensionTakesBeforePage(craRowCanRun:craRowHidden:)", "takes": [["craRowCanRun", "Bool?"], ["craRowHidden", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"craRowCanRun":null,"craRowHidden":false}, "out": true},
+  {"name": "edge 2", "in": {"craRowCanRun":false,"craRowHidden":false}, "out": true},
+  {"name": "edge 3", "in": {"craRowCanRun":null,"craRowHidden":true}, "out": true},
+  {"name": "edge 4", "in": {"craRowCanRun":false,"craRowHidden":true}, "out": false},
+  {"name": "edge 5", "in": {"craRowCanRun":true,"craRowHidden":false}, "out": false},
+  {"name": "edge 6", "in": {"craRowCanRun":true,"craRowHidden":true}, "out": false}
+]},
+{"id": "ExtensionCommands.opensPopup(_:)", "takes": [["command", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"command":"_execute_action"}, "out": true},
+  {"name": "edge 2", "in": {"command":" http://localhost:3000 "}, "out": false},
+  {"name": "word _execute_browser_action", "in": {"command":"_execute_browser_action"}, "out": true},
+  {"name": "word _execute_page_action", "in": {"command":"_execute_page_action"}, "out": true}
+]}
+]}

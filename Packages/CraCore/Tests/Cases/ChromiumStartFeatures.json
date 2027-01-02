@@ -1,0 +1,93 @@
+{"format": 1, "source": "ChromiumStartFeatures.swift", "functions": [
+{"id": "ChromiumStartFeatures.all(macOSMajor:)", "takes": [["macOSMajor", "Int"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"macOSMajor":26}, "out": ["UseSCContentSharingPicker"]},
+  {"name": "edge 2", "in": {"macOSMajor":28}, "out": ["MacOcclusionForceShutoff","UseSCContentSharingPicker"]},
+  {"name": "edge 3", "in": {"macOSMajor":0}, "out": []}
+]},
+{"id": "ChromiumStartFeatures.arguments(_:)", "takes": [["own", "[String]"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"own":[","]}, "out": [",","--disable-features=MlUrlScoring"]},
+  {"name": "edge 2", "in": {"own":["AppShimNotificationAttribution","AppShimNotificationAttribution","MacOcclusionForceShutoff"]}, "out": ["AppShimNotificationAttribution","--disable-features=MlUrlScoring","AppShimNotificationAttribution","MacOcclusionForceShutoff"]},
+  {"name": "edge 3", "in": {"own":["--disable-features=MlUrlScoring","../../etc--disable-features=MlUrlScoring"]}, "out": ["--disable-features=MlUrlScoring","--disable-features=MlUrlScoring","../../etc--disable-features=MlUrlScoring"]},
+  {"name": "edge 4", "in": {"own":[]}, "out": ["--disable-features=MlUrlScoring"]},
+  {"name": "edge 5", "in": {"own":["AppShimNotificationAttribution","----lang=da","--disable-features=MlUrlScoring"]}, "out": ["AppShimNotificationAttribution","--disable-features=MlUrlScoring","----lang=da","--disable-features=MlUrlScoring"]},
+  {"name": "edge 6", "in": {"own":["https://a.example"]}, "out": ["https://a.example","--disable-features=MlUrlScoring"]}
+]},
+{"id": "ChromiumStartFeatures.atStart(macOSMajor:)", "takes": [["macOSMajor", "Int"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"macOSMajor":15}, "out": ["UseSCContentSharingPicker","CraModernNotifications"]},
+  {"name": "edge 2", "in": {"macOSMajor":27}, "out": ["MacOcclusionForceShutoff","UseSCContentSharingPicker","CraModernNotifications"]},
+  {"name": "edge 3", "in": {"macOSMajor":14}, "out": ["CraModernNotifications"]}
+]},
+{"id": "ChromiumStartFeatures.atStart(macOSMajor:notificationCenterUsable:)", "takes": [["macOSMajor", "Int"], ["notificationCenterUsable", "Bool"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"macOSMajor":3,"notificationCenterUsable":true}, "out": ["CraModernNotifications"]},
+  {"name": "edge 2", "in": {"macOSMajor":128,"notificationCenterUsable":true}, "out": ["MacOcclusionForceShutoff","UseSCContentSharingPicker","CraModernNotifications"]},
+  {"name": "edge 3", "in": {"macOSMajor":16,"notificationCenterUsable":true}, "out": ["UseSCContentSharingPicker","CraModernNotifications"]},
+  {"name": "edge 4", "in": {"macOSMajor":14,"notificationCenterUsable":false}, "out": []},
+  {"name": "edge 5", "in": {"macOSMajor":28,"notificationCenterUsable":false}, "out": ["MacOcclusionForceShutoff","UseSCContentSharingPicker"]},
+  {"name": "edge 6", "in": {"macOSMajor":15,"notificationCenterUsable":false}, "out": ["UseSCContentSharingPicker"]}
+]},
+{"id": "ChromiumStartFeatures.backgroundWebGLMemory", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["WebGLDeleteBuffersInBackground","WebGLDiscardBackBuffer","OffscreenCanvasPropagateVisibility"]}
+]},
+{"id": "ChromiumStartFeatures.enabled(macOSMajor:)", "takes": [["macOSMajor", "Int"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"macOSMajor":28}, "out": ["MacOcclusionForceShutoff"]},
+  {"name": "edge 2", "in": {"macOSMajor":13}, "out": []}
+]},
+{"id": "ChromiumStartFeatures.extensionPriority", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["ExtensionServiceWorkerVoter","PMLoadingPageVoterV2","PMWithheldFromViewVoter"]}
+]},
+{"id": "ChromiumStartFeatures.forEngine(macOSMajor:notificationCenterUsable:)", "takes": [["macOSMajor", "Int"], ["notificationCenterUsable", "Bool"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"macOSMajor":27,"notificationCenterUsable":false}, "out": ["MacOcclusionForceShutoff","UseSCContentSharingPicker","AppShimNotificationAttribution"]},
+  {"name": "edge 2", "in": {"macOSMajor":15,"notificationCenterUsable":true}, "out": ["UseSCContentSharingPicker","CraModernNotifications","AppShimNotificationAttribution"]},
+  {"name": "edge 3", "in": {"macOSMajor":14,"notificationCenterUsable":true}, "out": ["CraModernNotifications","AppShimNotificationAttribution"]},
+  {"name": "edge 4", "in": {"macOSMajor":7,"notificationCenterUsable":false}, "out": ["AppShimNotificationAttribution"]},
+  {"name": "edge 5", "in": {"macOSMajor":28,"notificationCenterUsable":true}, "out": ["MacOcclusionForceShutoff","UseSCContentSharingPicker","CraModernNotifications","AppShimNotificationAttribution"]},
+  {"name": "edge 6", "in": {"macOSMajor":25,"notificationCenterUsable":false}, "out": ["UseSCContentSharingPicker","AppShimNotificationAttribution"]}
+]},
+{"id": "ChromiumStartFeatures.launch(macOSMajor:notificationCenterUsable:)", "takes": [["macOSMajor", "Int"], ["notificationCenterUsable", "Bool"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"macOSMajor":12,"notificationCenterUsable":true}, "out": ["CraModernNotifications","AppShimNotificationAttribution","WebGLDeleteBuffersInBackground","WebGLDiscardBackBuffer","OffscreenCanvasPropagateVisibility","ExtensionServiceWorkerVoter","PMLoadingPageVoterV2","PMWithheldFromViewVoter"]},
+  {"name": "edge 2", "in": {"macOSMajor":30,"notificationCenterUsable":true}, "out": ["MacOcclusionForceShutoff","UseSCContentSharingPicker","CraModernNotifications","AppShimNotificationAttribution","WebGLDeleteBuffersInBackground","WebGLDiscardBackBuffer","OffscreenCanvasPropagateVisibility","ExtensionServiceWorkerVoter","PMLoadingPageVoterV2","PMWithheldFromViewVoter"]},
+  {"name": "edge 3", "in": {"macOSMajor":13,"notificationCenterUsable":false}, "out": ["AppShimNotificationAttribution","WebGLDeleteBuffersInBackground","WebGLDiscardBackBuffer","OffscreenCanvasPropagateVisibility","ExtensionServiceWorkerVoter","PMLoadingPageVoterV2","PMWithheldFromViewVoter"]},
+  {"name": "edge 4", "in": {"macOSMajor":40,"notificationCenterUsable":false}, "out": ["MacOcclusionForceShutoff","UseSCContentSharingPicker","AppShimNotificationAttribution","WebGLDeleteBuffersInBackground","WebGLDiscardBackBuffer","OffscreenCanvasPropagateVisibility","ExtensionServiceWorkerVoter","PMLoadingPageVoterV2","PMWithheldFromViewVoter"]},
+  {"name": "edge 5", "in": {"macOSMajor":20,"notificationCenterUsable":true}, "out": ["UseSCContentSharingPicker","CraModernNotifications","AppShimNotificationAttribution","WebGLDeleteBuffersInBackground","WebGLDiscardBackBuffer","OffscreenCanvasPropagateVisibility","ExtensionServiceWorkerVoter","PMLoadingPageVoterV2","PMWithheldFromViewVoter"]},
+  {"name": "edge 6", "in": {"macOSMajor":26,"notificationCenterUsable":false}, "out": ["UseSCContentSharingPicker","AppShimNotificationAttribution","WebGLDeleteBuffersInBackground","WebGLDiscardBackBuffer","OffscreenCanvasPropagateVisibility","ExtensionServiceWorkerVoter","PMLoadingPageVoterV2","PMWithheldFromViewVoter"]}
+]},
+{"id": "ChromiumStartFeatures.macOSMajor(environment:actual:)", "takes": [["environment", "[String: String]"], ["actual", "Int"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"actual":25,"environment":{"MacOcclusionForceShutoff":".","crash-notifications-no-bundle-idhttps://example.com/":"  "}}, "out": 25},
+  {"name": "edge 2", "in": {"actual":0,"environment":{" UseSCContentSharingPicker ":"0MacOcclusionForceShutoff"}}, "out": 0},
+  {"name": "edge 3", "in": {"actual":26,"environment":{"007":"DK.KILDAHL.CRA","Key=value":"CRASH-NOTIFICATIONS-NO-BUNDLE-ID","UseSCContentSharingPicker":"-1"}}, "out": 26},
+  {"name": "edge 4", "in": {"actual":0,"environment":{"*.example.com":"UseSCContentSharingPicker","CRA_MACOS_MAJOR":"MACOCCLUSIONFORCESHUTOFF","https://github.com/crabrowser/cra/issues/1194":"pp"}}, "out": 0},
+  {"name": "edge 5", "in": {"actual":15,"environment":{}}, "out": 15},
+  {"name": "edge 6", "in": {"actual":-15,"environment":{"#ff8800":"https://github.com/crabrowser/cra/issues/1194","WbGLDiscardBackBuffer":"MacOcclusionForceShutoff","https://github.com/crabrowser/cra/issues/1194":"dk.kildahl.cra/UseSCContentSharingPicker"}}, "out": -15},
+  {"name": "from the tests 1", "in": {"actual":26,"environment":{"CRA_MACOS_MAJOR":"27"}}, "out": 27}
+]},
+{"id": "ChromiumStartFeatures.major(productVersion:)", "takes": [["productVersion", "String"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"productVersion":"/Applications/Cra.app.WebGLDeleteBuffersInBackground"}, "out": null},
+  {"name": "edge 2", "in": {"productVersion":"27.2.1"}, "out": 27},
+  {"name": "edge 3", "in": {"productVersion":"1"}, "out": 1},
+  {"name": "edge 4", "in": {"productVersion":"007"}, "out": 7},
+  {"name": "edge 5", "in": {"productVersion":"26.7"}, "out": 26},
+  {"name": "edge 6", "in": {"productVersion":"0"}, "out": 0},
+  {"name": "from the tests 1", "in": {"productVersion":""}, "out": null}
+]},
+{"id": "ChromiumStartFeatures.modernNotifications", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "CraModernNotifications"}
+]},
+{"id": "ChromiumStartFeatures.nativeSharePicker", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "UseSCContentSharingPicker"}
+]},
+{"id": "ChromiumStartFeatures.notificationCenterUsable(bundleIdentifier:bundlePath:)", "takes": [["bundleIdentifier", "String?"], ["bundlePath", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"bundleIdentifier":"/Applications/Cra.app","bundlePath":"WebGLDeleteBuffersInBackground."}, "out": false},
+  {"name": "edge 2", "in": {"bundleIdentifier":null,"bundlePath":"True"}, "out": false},
+  {"name": "edge 3", "in": {"bundleIdentifier":"true","bundlePath":"/Applications/Cra.app"}, "out": true},
+  {"name": "from the tests 1", "in": {"bundleIdentifier":"","bundlePath":"/Applications/Cra.app"}, "out": false}
+]},
+{"id": "ChromiumStartFeatures.occlusionShutoff", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "MacOcclusionForceShutoff"}
+]},
+{"id": "ChromiumStartFeatures.off", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["MlUrlScoring"]}
+]},
+{"id": "ChromiumStartFeatures.webAppNotifications", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "AppShimNotificationAttribution"}
+]}
+]}

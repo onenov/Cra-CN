@@ -1,0 +1,37 @@
+# promise: #3145
+# A pinned tab dragged out of Pinned moves to Today with its page still open, and so does Unpin Tab (⌘D): neither closes
+# it. Remove Pin in the tab's menu is Arc's and archives the tab (tab-menu-arc), and ⇧⌘T brings it back to Pinned.
+budget rss=700 stalls50=10
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "autoArchiveEnabled": false}
+seed sidebar.json {"version":1,"spaceOrder":["A0000000-0000-0000-0000-000000000001"],"spaces":[{"id":"A0000000-0000-0000-0000-000000000001","title":"Home","emoji":"🏠","theme":{"colors":["#8389FF","#8389FF"],"intensity":0.5,"noise":0,"appearance":"light","accent":"#8389FF","solid":true,"key":["#8389FF"]},"favoritesContainerID":"C0000000-0000-0000-0000-000000000011","pinnedContainerID":"C0000000-0000-0000-0000-000000000012","todayContainerID":"C0000000-0000-0000-0000-000000000013","createdAt":"2026-12-01T08:00:00Z"}],"items":[{"id":"C0000000-0000-0000-0000-000000000011","children":[],"isUnread":false,"createdAt":"2026-12-01T08:00:00Z","data":{"container":{"_0":{"favorites":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000012","children":["B0000000-0000-0000-0000-000000000001","B0000000-0000-0000-0000-000000000002"],"isUnread":false,"createdAt":"2026-12-01T08:00:00Z","data":{"container":{"_0":{"pinned":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"C0000000-0000-0000-0000-000000000013","children":["B0000000-0000-0000-0000-000000000003"],"isUnread":false,"createdAt":"2026-12-01T08:00:00Z","data":{"container":{"_0":{"today":{"spaceID":"A0000000-0000-0000-0000-000000000001"}}}}},{"id":"B0000000-0000-0000-0000-000000000001","parentID":"C0000000-0000-0000-0000-000000000012","children":[],"isUnread":false,"createdAt":"2026-12-01T08:00:00Z","data":{"tab":{"_0":{"url":"data:text/html,<title>read</title>n=read","savedURL":"data:text/html,<title>read</title>n=read","savedTitle":"read"}}}},{"id":"B0000000-0000-0000-0000-000000000002","parentID":"C0000000-0000-0000-0000-000000000012","children":[],"isUnread":false,"createdAt":"2026-12-01T08:00:00Z","data":{"tab":{"_0":{"url":"data:text/html,<title>kept</title>n=kept","savedURL":"data:text/html,<title>kept</title>n=kept","savedTitle":"kept"}}}},{"id":"B0000000-0000-0000-0000-000000000003","parentID":"C0000000-0000-0000-0000-000000000013","children":[],"isUnread":false,"createdAt":"2026-12-01T08:00:00Z","data":{"tab":{"_0":{"url":"data:text/html,<title>today</title>n=today","savedTitle":"today"}}}}]}
+wait 3
+cra://debug?selectTab=B0000000-0000-0000-0000-000000000001
+expect-log tab B0000000 loaded data:
+wait 1
+# The title is the live page's own: a page closed or loaded again would be back at the one in its address.
+cra://debug?pageJS=document.title='StillOpen'
+wait 0.5
+cra://debug?groupRows=before
+expect-log group rows before: StillOpen d0, kept d0, today d0$
+# Let go on the lower part of Today's row.
+cra://debug?reorder=out&drag=B0000000-0000-0000-0000-000000000001&path=B0000000-0000-0000-0000-000000000003:0.9&hold=0&apply=1
+expect-log reorder out: ticks=[0-9]+ places=insert 1$
+wait 1
+cra://debug?groupRows=dragged
+expect-log group rows dragged: kept d0, today d0, StillOpen d0$
+cra://debug?browserWindows=dragged
+expect-log Cra browser windows dragged: .* open=\S+n=read page=1
+# ⌘D pins it, and ⌘D again moves it to the top of Today.
+cra://action/pinTab
+wait 0.5
+cra://action/pinTab
+wait 0.5
+cra://debug?groupRows=toggled
+expect-log group rows toggled: kept d0, StillOpen d0, today d0$
+cra://debug?browserWindows=toggled
+expect-log Cra browser windows toggled: .* open=\S+n=read page=1
+# Remove Pin archives, and ⇧⌘T puts the tab back in Pinned.
+cra://debug?tabMenu=1&label=remove&run=Remove Pin
+expect-log tab menu remove ran Remove Pin: pinned: +today: - - open: 
+cra://action/reopenClosedTab
+until-log cra://debug?todayOrder=back&section=pinned today order back: .*n=kept$

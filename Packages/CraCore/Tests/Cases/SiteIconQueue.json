@@ -1,0 +1,41 @@
+{"format": 1, "source": "SiteIconQueue.swift", "functions": [
+{"id": "SiteIconQueue.finished(_:)", "takes": [["self", "SiteIconQueue"], ["host", "String"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"host":"about:blank","self":{"cap":1}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "SiteIconQueue.key(for:)", "takes": [["row", "SiteIconQueue.Row"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"row":{"iconKey":null,"incognito":false,"preset":false,"url":"https://www.example.com/","visible":true}}, "out": null},
+  {"name": "edge 2", "in": {"row":{"iconKey":"https","incognito":true,"preset":true,"url":"https://example.org/","visible":false}}, "out": null},
+  {"name": "edge 3", "in": {"row":{"iconKey":"/","incognito":false,"preset":true,"url":"a tab's own key falls back to the site's","visible":false}}, "out": null},
+  {"name": "edge 4", "in": {"row":{"iconKey":"gitlab.com#tab-00000000-0000-0000-0000-000000000001.https://example.org/","incognito":false,"preset":true,"url":"https://gitlab.com/projects/pr1","visible":false}}, "out": "gitlab.com"},
+  {"name": "edge 5", "in": {"row":{"iconKey":"gitlab.com https://gitlab.com/projects/pr1https://gitlab.com/projects/pr1","incognito":false,"preset":true,"url":"https://gitlab.com/projects/pr1https://gitlab.com/projects/pr1","visible":false}}, "out": null},
+  {"name": "edge 6", "in": {"row":{"iconKey":"{\"a\":1}","incognito":true,"preset":true,"url":"https://example.org/","visible":false}}, "out": null},
+  {"name": "from the tests 1", "in": {"row":{"iconKey":"a.com","incognito":false,"preset":false,"url":"ftp://a.com/","visible":true}}, "out": "a.com"},
+  {"name": "from the tests 2", "in": {"row":{"iconKey":"settings","incognito":false,"preset":false,"url":"cra://settings","visible":true}}, "out": "settings"},
+  {"name": "from the tests 3", "in": {"row":{"iconKey":"b.com","incognito":false,"preset":false,"url":"https://b.com/page","visible":true}}, "out": "b.com"},
+  {"name": "from the tests 4", "in": {"row":{"iconKey":"c.com","incognito":false,"preset":false,"url":"https://c.com/page","visible":true}}, "out": "c.com"},
+  {"name": "from the tests 5", "in": {"row":{"iconKey":"d.com","incognito":false,"preset":false,"url":"https://d.com/page","visible":true}}, "out": "d.com"},
+  {"name": "from the tests 6", "in": {"row":{"iconKey":"shown.com","incognito":false,"preset":false,"url":"https://shown.com/","visible":true}}, "out": "shown.com"},
+  {"name": "from the tests 7", "in": {"row":{"iconKey":"first.com","incognito":false,"preset":false,"url":"https://first.com/","visible":false}}, "out": "first.com"},
+  {"name": "from the tests 8", "in": {"row":{"iconKey":"secret.com","incognito":false,"preset":false,"url":"https://secret.com/","visible":true}}, "out": "secret.com"}
+]},
+{"id": "SiteIconQueue.next()", "takes": [["self", "SiteIconQueue"]], "gives": "SiteIconQueue.Fetch?", "cases": [
+  {"name": "edge 1", "in": {"self":{"cap":1}}, "out": {"result":null,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{"cap":0}}, "out": {"result":null,"self":{"changed":{}}}}
+]},
+{"id": "SiteIconQueue.want(_:)", "takes": [["self", "SiteIconQueue"], ["row", "SiteIconQueue.Row"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"row":{"iconKey":"shown.com","incognito":false,"preset":true,"url":"shown.com","visible":false},"self":{"cap":-1}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"row":{"iconKey":"https://","incognito":false,"preset":false,"url":"https://GitHub.com/agithub.com","visible":true},"self":{"cap":5}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"row":{"iconKey":"/margin.com","incognito":false,"preset":false,"url":"/github.com","visible":true},"self":{"cap":2}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"row":{"iconKey":null,"incognito":true,"preset":false,"url":"/","visible":false},"self":{"cap":200}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"row":{"iconKey":"about:blankd.com","incognito":false,"preset":false,"url":"https://second.com/","visible":false},"self":{"cap":0}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "edge 6", "in": {"row":{"iconKey":"","incognito":false,"preset":false,"url":"https://a.com/x","visible":true},"self":{"cap":0}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"row":{"iconKey":"a.com","incognito":false,"preset":false,"url":"ftp://a.com/","visible":true},"self":{"cap":3}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"row":{"iconKey":"a.com","incognito":false,"preset":false,"url":"https://a.com/","visible":true},"self":{"cap":3}}, "out": {"result":true,"self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"row":{"iconKey":"a.com","incognito":false,"preset":false,"url":"https://a.com/x","visible":false},"self":{"cap":3}}, "out": {"result":true,"self":{"changed":{}}}},
+  {"name": "from the tests 4", "in": {"row":{"iconKey":"a.com","incognito":false,"preset":false,"url":"https://a.com/page","visible":true},"self":{"cap":3}}, "out": {"result":true,"self":{"changed":{}}}},
+  {"name": "from the tests 5", "in": {"row":{"iconKey":"first.com","incognito":false,"preset":false,"url":"https://first.com/","visible":false},"self":{"cap":1}}, "out": {"result":true,"self":{"changed":{}}}},
+  {"name": "from the tests 6", "in": {"row":{"iconKey":"github.com","incognito":false,"preset":false,"url":"http://github.com/b","visible":false},"self":{"cap":3}}, "out": {"result":true,"self":{"changed":{}}}},
+  {"name": "from the tests 7", "in": {"row":{"iconKey":null,"incognito":false,"preset":false,"url":"https://gitlab.com/group/project","visible":true},"self":{"cap":3}}, "out": {"result":false,"self":{"changed":{}}}},
+  {"name": "from the tests 8", "in": {"row":{"iconKey":"example.org/_odd","incognito":false,"preset":false,"url":"https://example.org/%23odd/page","visible":true},"self":{"cap":3}}, "out": {"result":true,"self":{"changed":{}}}}
+]}
+]}

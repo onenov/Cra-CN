@@ -3,6 +3,7 @@
 # Cra let go of the request unanswered, as Chromium's pages allow, but WebKit traps when its decision handler goes
 # without an answer, and stopped Cra (0.1.70). A request Cra drops now tells WebKit no. Two ways a request goes
 # unanswered: its tab closes, or its page is unloaded, while its card is up.
+requires real-mac GitHub's virtual Mac has no camera, so WebKit never asks for one
 budget rss=900 stalls50=40
 pace 0.5
 

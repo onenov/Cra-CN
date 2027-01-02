@@ -6,7 +6,7 @@ import SwiftUI
 /// What a view answers AppKit's title bar gesture with, `_opaqueRectForWindowMoveWhenInTitlebar`: the part a double click
 /// there leaves to the view instead of zooming the window (NSControl, the toolbar's and sidebar header's buttons, #1671).
 /// nil when the view doesn't answer it.
-@MainActor private func titlebarExclusion(of view: NSView) -> NSRect? {
+@MainActor func titlebarExclusion(of view: NSView) -> NSRect? {
     let opaque = NSSelectorFromString("_opaqueRectForWindowMoveWhenInTitlebar")
     guard view.responds(to: opaque) else { return nil }
     return unsafeBitCast(view.method(for: opaque), to: (@convention(c) (AnyObject, Selector) -> NSRect).self)(view, opaque)
@@ -33,7 +33,7 @@ extension AppDelegate {
                 return true
             }
             SpaceIconImage.setPicture(data, space: id, in: store)
-            CraLog.note("space icon image: one colour=\(store.space(id)?.iconImageTinted == true)")
+            CraLog.note("space icon image: colours=\(SpaceIconImage.colors(of: data)) tinted=\(store.space(id)?.iconImageTinted == true)")
             return true
         }
         // spaceEmoji=<emoji>: the current space's icon, as Change Space Icon… ▸ Emoji sets it.
@@ -46,6 +46,12 @@ extension AppDelegate {
         // cell shows, its picture only while it's on screen.
         if let label = dict["spaceDockPictures"] {
             CraLog.note("space dock pictures \(label): \(SpaceDockView.debugPictures(ui: main.sidebarUI) ?? "none")")
+            return true
+        }
+        // spaceHeaderPicture=<label>: how the shown space's header draws its icon: "tinted" in the ink, or "own colours".
+        if let label = dict["spaceHeaderPicture"] {
+            let header = ViewSnapshot.find("SpaceHeaderView", in: main.window) as? SpaceHeaderView
+            CraLog.note("space header picture \(label): \(header?.pictureLabel ?? "none")")
             return true
         }
         // favoriteBadges=<label>: the favorite tiles wearing a Peek's favicon badge, in grid order,
@@ -184,7 +190,9 @@ extension AppDelegate {
             // Focus/type into a real URL field, or click a control, for the multi-address editing scenario (#2648).
             let focus = dict["airTrafficControlFocus"].flatMap(Int.init)
             let click = (dict["airTrafficControlClick"] ?? "").split(separator: ":").compactMap { Double($0) }
-            let editing = focus != nil || click.count == 2
+            // Scroll the list by a given number of points before clicking Add Address (#3112).
+            let scroll = dict["airTrafficControlScroll"].flatMap(Double.init)
+            let editing = focus != nil || click.count == 2 || scroll != nil
             let host = NSHostingView(rootView: AirTrafficControlView().environment(store).background(Color.settingsWindow))
             host.frame = NSRect(x: 0, y: 0, width: 508, height: 440)
             let window = NSWindow(contentRect: NSRect(x: -10_000, y: -10_000, width: 508, height: 440),
@@ -205,7 +213,7 @@ extension AppDelegate {
             if editing {
                 window.makeKeyAndOrderFront(nil)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                    if let focus {
+                    if focus != nil || scroll != nil {
                         func fields(_ view: NSView) -> [NSTextField] {
                             view.subviews.flatMap { child in
                                 if let field = child as? NSTextField, field.isEditable { return [field] }
@@ -216,7 +224,11 @@ extension AppDelegate {
                             let a = host.convert($0.bounds, from: $0), b = host.convert($1.bounds, from: $1)
                             return host.isFlipped ? a.midY < b.midY : a.midY > b.midY
                         }
-                        if sorted.indices.contains(focus) {
+                        if let scroll, scroll.isFinite, let list = sorted.first?.enclosingScrollView {
+                            list.contentView.scroll(to: NSPoint(x: 0, y: scroll))
+                            list.reflectScrolledClipView(list.contentView)
+                        }
+                        if let focus, sorted.indices.contains(focus) {
                             window.makeFirstResponder(sorted[focus])
                             if let text = dict["airTrafficControlText"], let editor = sorted[focus].currentEditor() as? NSTextView {
                                 editor.string = text
@@ -298,8 +310,33 @@ extension AppDelegate {
                 CraLog.note("air traffic control drawn to \(out)")
                 if editing {
                     CraLog.note("air traffic control addresses: \(self.store.settings.linkRoutes.map { $0.texts.joined(separator: " | ") }.joined(separator: " ; "))")
+                    if scroll != nil, let editor = window.firstResponder as? NSTextView, editor.isFieldEditor {
+                        CraLog.note("air traffic control editor visible: \(editor.visibleRect.contains(editor.bounds))")
+                    }
                 }
-                if !held { window.close() }
+                guard editing else {
+                    if !held { window.close() }
+                    return
+                }
+                // Once a scroll to it has ended: whether the last route's address is in view in the list, then the picture again.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                    func all(_ v: NSView) -> [NSTextField] { v.subviews.flatMap { ($0 as? NSTextField).map { $0.isEditable ? [$0] : [] } ?? all($0) } }
+                    let last = all(host).max { a, b in
+                        let (x, y) = (host.convert(a.bounds, from: a).midY, host.convert(b.bounds, from: b).midY)
+                        return host.isFlipped ? x < y : x > y
+                    }
+                    // By its place: visibleRect isn't cut to a SwiftUI list. The sheet's footer takes the last 90 pt.
+                    let fromTop = last.map { f in
+                        let y = host.convert(f.bounds, from: f).midY
+                        return host.isFlipped ? y : host.bounds.height - y
+                    }
+                    CraLog.note("air traffic control last address: \(fromTop.map { $0 > 84 && $0 < host.bounds.height - 90 ? "in view" : "out of view at \(Int($0))" } ?? "none")")
+                    if let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) {
+                        host.cacheDisplay(in: host.bounds, to: rep)
+                        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: out))
+                    }
+                    if !held { window.close() }
+                }
             }
             return true
         }
@@ -315,6 +352,10 @@ extension AppDelegate {
         // littleKey=<n>: the nth Little Window (oldest first) picked as Mission Control picks one (#581);
         // littleOrder=<label>: Cra's browser and Little Windows, front to back, as the window server has them.
         if let n = dict["littleKey"].flatMap(Int.init), littleWindows.indices.contains(n) { littleWindows[n].debugPick(); return true }
+        // littleBackground=<url>: open on the test display without activating Cra for the double click (#3170).
+        // linkFromAnotherApp=<address>: arrives as a link clicked in another app does; a test copy never keeps it (TestCopyLinks).
+        if let url = dict["linkFromAnotherApp"] { receivedLinks([url], trying: true); return true }
+        if let url = dict["littleBackground"] { openLittleWindow(url: url, activate: false); return true }
         // mainFrame=x,y,w,h / littleFrame=x,y,w,h: the browser window or the newest Little Window placed at that
         // frame, in points from the top left of its screen's visible area, so a scenario can keep them apart
         // (#659). littleClose=point: where the newest Little Window's close button is, in the top-left screen
@@ -356,6 +397,12 @@ extension AppDelegate {
                 return true
             }
             CraLog.note("little nav \(label): \(w.map { "\($0.debugNav) url=\($0.currentURL)" } ?? "none")")
+            return true
+        }
+        // littleZoomTargets=<label>: "little zoom targets <label>: none", or the views over the newest Little Window's controls that
+        // macOS 27 would zoom the window for on a double click (titlebarZoomTargets= for the browser window, #1671).
+        if let label = dict["littleZoomTargets"] {
+            CraLog.note("little zoom targets \(label): \(debugLittle(dict["window"])?.debugZoomTargets ?? "no little window")")
             return true
         }
         // littleEdge=point (#1698): the middle of the newest Little Window's right edge, 1 pt inside, where a press
@@ -634,6 +681,13 @@ extension AppDelegate {
             CraLog.note("titlebar drag at \(Int(at[0])),\(Int(at[1])): \(inTitlebarDragRegion(point, in: w))")
             return true
         }
+        // pageTopDrag=<label>: for every visible pane, whether a drag of its page's top moves the window (the setting
+        // "Drag the window by the top of a page", and never while a page fills the screen).
+        if let label = dict["pageTopDrag"] {
+            let cards = main.shell.paneCards.filter { $0.pageTopGrabber.superview != nil }
+            CraLog.note("page top drag \(label): \(cards.isEmpty ? "no page" : cards.map { $0.pageTopGrabber.isEnabled() ? "1" : "0" }.joined(separator: ","))")
+            return true
+        }
         // paneBarTitlebarDrag=<label> (#2711): for every visible pane's toolbar, whether it excludes itself from
         // AppKit's title-bar window-move region and whether WindowServer's drag region still covers an empty spot on it.
         if let label = dict["paneBarTitlebarDrag"] {
@@ -688,10 +742,12 @@ extension AppDelegate {
             return true
         }
         // windowDoubleClick=<label>&at=x,y (#2114): a double click at x,y of the front window (points from its top-left
-        // corner) through the app's event queue as a mouse sends it; cra.log names the view hit there and, a second
+        // corner) through the app's event queue, or the Little Window with target=little (#3170).
+        // cra.log names the view hit there and, a second
         // later, whether the window zoomed: "window double click <label>: hit=<view> zoomed=0|1 grew=0|1".
         if let label = dict["windowDoubleClick"], let g = dict["at"]?.split(separator: ",").compactMap({ Double($0) }), g.count == 2,
-           let w = main.window, let frameView = w.contentView?.superview {
+           let w = dict["target"] == "little" ? littleWindows.last(where: { !$0.isPeek })?.window : main.window,
+           let frameView = w.contentView?.superview {
             let at = NSPoint(x: g[0], y: w.frame.height - g[1])
             let hit = frameView.hitTest(frameView.convert(at, from: nil)).map { String(describing: type(of: $0)) } ?? "nil"
             let before = w.frame

@@ -1,0 +1,36 @@
+{"format": 1, "source": "TabSharing.swift", "functions": [
+{"id": "TabSharing.paneRing(panes:focused:shared:fullscreen:)", "takes": [["panes", "Int"], ["focused", "Bool"], ["shared", "Bool"], ["fullscreen", "Bool"]], "gives": "TabSharing.PaneRing", "cases": [
+  {"name": "from the tests 1", "in": {"focused":true,"fullscreen":true,"panes":1,"shared":true}, "out": "none"},
+  {"name": "from the tests 2", "in": {"focused":true,"fullscreen":false,"panes":2,"shared":false}, "out": "focus"},
+  {"name": "from the tests 3", "in": {"focused":true,"fullscreen":false,"panes":1,"shared":true}, "out": "shared"},
+  {"name": "from the tests 4", "in": {"focused":true,"fullscreen":false,"panes":1,"shared":false}, "out": "none"},
+  {"name": "from the tests 5", "in": {"focused":false,"fullscreen":false,"panes":2,"shared":false}, "out": "none"}
+]},
+{"id": "TabSharing.ringWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "TabSharing.shareInsteadHelp", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Share this tab instead"}
+]},
+{"id": "TabSharing.shareInsteadSymbol", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "rectangle.inset.filled.and.person.filled"}
+]},
+{"id": "TabSharing.showsShareInstead(hovered:editing:canShareInstead:shared:)", "takes": [["hovered", "Bool"], ["editing", "Bool"], ["canShareInstead", "Bool"], ["shared", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"canShareInstead":true,"editing":false,"hovered":true,"shared":true}, "out": false},
+  {"name": "from the tests 2", "in": {"canShareInstead":true,"editing":true,"hovered":true,"shared":false}, "out": false},
+  {"name": "from the tests 3", "in": {"canShareInstead":true,"editing":false,"hovered":true,"shared":false}, "out": true},
+  {"name": "from the tests 4", "in": {"canShareInstead":false,"editing":false,"hovered":true,"shared":false}, "out": false},
+  {"name": "from the tests 5", "in": {"canShareInstead":true,"editing":false,"hovered":false,"shared":false}, "out": false},
+  {"name": "edge 1", "in": {"canShareInstead":false,"editing":false,"hovered":false,"shared":false}, "out": false},
+  {"name": "edge 2", "in": {"canShareInstead":false,"editing":false,"hovered":false,"shared":true}, "out": false},
+  {"name": "edge 3", "in": {"canShareInstead":true,"editing":false,"hovered":false,"shared":true}, "out": false},
+  {"name": "edge 4", "in": {"canShareInstead":false,"editing":true,"hovered":false,"shared":false}, "out": false},
+  {"name": "edge 5", "in": {"canShareInstead":false,"editing":true,"hovered":false,"shared":true}, "out": false},
+  {"name": "edge 6", "in": {"canShareInstead":true,"editing":true,"hovered":false,"shared":false}, "out": false},
+  {"name": "edge 7", "in": {"canShareInstead":true,"editing":true,"hovered":false,"shared":true}, "out": false},
+  {"name": "edge 8", "in": {"canShareInstead":false,"editing":false,"hovered":true,"shared":true}, "out": false},
+  {"name": "edge 9", "in": {"canShareInstead":false,"editing":true,"hovered":true,"shared":false}, "out": false},
+  {"name": "edge 10", "in": {"canShareInstead":false,"editing":true,"hovered":true,"shared":true}, "out": false},
+  {"name": "edge 11", "in": {"canShareInstead":true,"editing":true,"hovered":true,"shared":true}, "out": false}
+]}
+]}

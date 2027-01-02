@@ -1,0 +1,11 @@
+{"format": 1, "source": "PeekPresence.swift", "functions": [
+{"id": "PeekPresence.of(peekFrom:onScreen:tabExists:)", "takes": [["source", "UUID?"], ["onScreen", "[UUID]"], ["tabExists", "Bool"]], "gives": "PeekPresence", "cases": [
+  {"name": "edge 1", "in": {"onScreen":["00000005-0000-4000-8000-000000000005","00000004-0000-4000-8000-000000000004","00000008-0000-4000-8000-000000000008"],"source":"00000004-0000-4000-8000-000000000004","tabExists":false}, "out": "dropped"},
+  {"name": "edge 2", "in": {"onScreen":["00000004-0000-4000-8000-000000000004","00000006-0000-4000-8000-000000000006"],"source":null,"tabExists":true}, "out": "shown"},
+  {"name": "edge 3", "in": {"onScreen":[],"source":"00000005-0000-4000-8000-000000000005","tabExists":false}, "out": "dropped"},
+  {"name": "edge 4", "in": {"onScreen":["00000004-0000-4000-8000-000000000004","00000005-0000-4000-8000-000000000005","00000008-0000-4000-8000-000000000008","00000003-0000-4000-8000-000000000003"],"source":"00000005-0000-4000-8000-000000000005","tabExists":true}, "out": "shown"},
+  {"name": "edge 5", "in": {"onScreen":["00000002-0000-4000-8000-000000000002"],"source":null,"tabExists":false}, "out": "shown"},
+  {"name": "edge 6", "in": {"onScreen":["00000006-0000-4000-8000-000000000006"],"source":"00000003-0000-4000-8000-000000000003","tabExists":true}, "out": "parked"},
+  {"name": "from the tests 1", "in": {"onScreen":[],"source":"00000001-0000-4000-8000-000000000001","tabExists":true}, "out": "parked"}
+]}
+]}

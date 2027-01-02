@@ -5,6 +5,7 @@
 # are covered, and their pages say so themselves over a BroadcastChannel.
 # Needs the screen: a background test copy reports every window visible, so a cover changes nothing there.
 requires screen
+requires real-mac from macOS 27 (GitHub's Macs) Cra switches Chromium's check for covered windows off (#848), so none counts as covered
 env CRA_TEST_BACKGROUND=0
 budget rss=1500 stalls50=80 perfcpu=0.2   # eight windows opened in a short run
 seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "websiteAppearance": "light"}

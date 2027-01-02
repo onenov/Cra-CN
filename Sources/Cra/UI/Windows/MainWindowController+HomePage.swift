@@ -62,7 +62,7 @@ extension MainWindowController {
             panel.allowsMultipleSelection = false
             panel.beginSheetModal(for: window) { [weak self] response in
                 guard let self, response == .OK, let url = panel.url else { return }
-                if self.selectedTab?.isEmptyTab == true {
+                if self.selectedTabWaitsForPage {
                     if self.selectedTabID == self.homeTabID { self.homeTabID = nil }
                     self.loadInSelectedTab(url.absoluteString)
                 } else {
@@ -110,7 +110,7 @@ extension MainWindowController {
         // Command Bar an empty tab stays as in Arc.
         // Not one the person named or gave an icon (HomePage.adoptsRestoredEmptyTab): an empty tab is never archived.
         if homeTabID == nil, let id = selectedTabID, let item = store.item(id),
-           HomePage.adoptsRestoredEmptyTab(opens: store.settings.newTabOpens, inSplit: inSplit, lone: panes == [id], emptyTab: item.isEmptyTab,
+           HomePage.adoptsRestoredEmptyTab(opens: store.settings.newTabOpens, inSplit: inSplit, lone: panes == [id], emptyTab: store.waitsForPage(id),
                                            named: item.title?.isEmpty == false, customIcon: item.tab?.customIconKey != nil) { homeTabID = id }
         if let id = homeTabID {
             // Moved to another window, or made a pane of a split (Add Split View): no longer this window's New Tab to close.
@@ -232,7 +232,7 @@ extension MainWindowController {
     func openWebPageTab() {
         let address = NewTabPage.address(typed: store.settings.newTabPageAddress)
         store.createTab(url: address, window: windowID)
-        CraLog.note("new tab opens web page: \(address)")
+        CraLog.note("new tab opens web page: \(CraLog.host(address))")
         refresh()
     }
 
@@ -309,7 +309,7 @@ extension MainWindowController {
         }
         // An empty split pane was asked to be filled; the home page's New Tab, or a window without a tab, follows the rules.
         if selectedTabID == nil || onEmptyHomeTab, opensHomeSiteByRule(site.url) { return }
-        if selectedTab?.isEmptyTab == true {
+        if selectedTabWaitsForPage {
             let onHomePage = onEmptyHomeTab
             if selectedTabID == homeTabID { homeTabID = nil }
             loadInSelectedTab(site.url)

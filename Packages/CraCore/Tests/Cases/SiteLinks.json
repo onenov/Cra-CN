@@ -1,0 +1,30 @@
+{"format": 1, "source": "SiteLinks.swift", "functions": [
+{"id": "HelpMenuLinks.all", "takes": [], "gives": "[HelpMenuLinks.Link]", "cases": [
+  {"name": "value", "out": [{"title":"Cra Help","url":"https://crabrowser.app/help?utm_source=cra-app&utm_campaign=help-menu"},{"title":"Release Notes","url":null},{"title":"Report an Issue…","url":"https://github.com/crabrowser/cra/issues"},{"title":"Join the Cra Discord…","url":"https://discord.gg/nQMSBTgFRy"},{"title":"Star Cra on GitHub","url":"https://crabrowser.app/go/star?utm_source=cra-app&utm_campaign=help-menu"},{"title":"Support Cra…","url":"https://crabrowser.app/support?utm_source=cra-app&utm_campaign=help-menu"}]}
+]},
+{"id": "HelpMenuLinks.discord", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "https://discord.gg/nQMSBTgFRy"}
+]},
+{"id": "SiteLinks.source", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "cra-app"}
+]},
+{"id": "SiteLinks.tagged(_:from:)", "takes": [["url", "String"], ["origin", "SiteLinks.Origin"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"origin":"share","url":"https://crabrowser.app/move-from-arc"}, "out": "https://crabrowser.app/move-from-arc?utm_source=cra-app&utm_campaign=share"},
+  {"name": "from the tests 2", "in": {"origin":"updatedCard","url":"https://crabrowser.app/go/star"}, "out": "https://crabrowser.app/go/star?utm_source=cra-app&utm_campaign=updated-card"},
+  {"name": "from the tests 3", "in": {"origin":"whatsNew","url":"https://crabrowser.app/release-notes"}, "out": "https://crabrowser.app/release-notes?utm_source=cra-app&utm_campaign=whats-new"},
+  {"name": "edge 1", "in": {"origin":"updatedCard","url":"https://www.crabrowser.app/help?utm_source=cra-app&utm_campaign=help-menu"}, "out": "https://www.crabrowser.app/help?utm_source=cra-app&utm_campaign=updated-card"},
+  {"name": "edge 2", "in": {"origin":"sharingCard","url":"https://crabrowser.app/help/protected-media?x=1&utm_source=cra-app&utm_campaign=protected-media#spotify"}, "out": "https://crabrowser.app/help/protected-media?x=1&utm_source=cra-app&utm_campaign=sharing-card#spotify"},
+  {"name": "edge 3", "in": {"origin":"whatsNew","url":"Hello World"}, "out": "Hello World"},
+  {"name": "edge 4", "in": {"origin":"helpMenu","url":"WWW.CRABROWSER.APP"}, "out": "WWW.CRABROWSER.APP"},
+  {"name": "edge 5", "in": {"origin":"commandBarNotice","url":"mailto:a@example.com"}, "out": "mailto:a@example.com"},
+  {"name": "edge 6", "in": {"origin":"onePassword","url":"https://crabrowser.app/support"}, "out": "https://crabrowser.app/support?utm_source=cra-app&utm_campaign=1password-hint"},
+  {"name": "edge 7", "in": {"origin":"privacy","url":"http://crabrowser.app/helputm_source"}, "out": "http://crabrowser.app/helputm_source"},
+  {"name": "from the tests 4", "in": {"origin":"helpMenu","url":"not a url"}, "out": "not a url"},
+  {"name": "from the tests 5", "in": {"origin":"helpMenu","url":"http://crabrowser.app/help"}, "out": "http://crabrowser.app/help"},
+  {"name": "from the tests 6", "in": {"origin":"helpMenu","url":"https://crabrowser.app/help"}, "out": "https://crabrowser.app/help?utm_source=cra-app&utm_campaign=help-menu"},
+  {"name": "from the tests 7", "in": {"origin":"helpMenu","url":"https://evilcrabrowser.app/"}, "out": "https://evilcrabrowser.app/"},
+  {"name": "from the tests 8", "in": {"origin":"helpMenu","url":"https://www.crabrowser.app/help"}, "out": "https://www.crabrowser.app/help?utm_source=cra-app&utm_campaign=help-menu"},
+  {"name": "from the tests 9", "in": {"origin":"helpMenu","url":"https://crabrowser.app/?utm_campaign=old&utm_source=x"}, "out": "https://crabrowser.app/?utm_source=cra-app&utm_campaign=help-menu"},
+  {"name": "from the tests 10", "in": {"origin":"protectedMedia","url":"https://crabrowser.app/help/protected-media?x=1#spotify"}, "out": "https://crabrowser.app/help/protected-media?x=1&utm_source=cra-app&utm_campaign=protected-media#spotify"}
+]}
+]}

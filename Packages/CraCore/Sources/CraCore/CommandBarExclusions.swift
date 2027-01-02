@@ -14,11 +14,19 @@ public struct CommandBarExclusions: Sendable {
     public static func domain(_ input: String) -> String? {
         let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !trimmed.contains(where: \.isWhitespace),
-              let url = URL(string: trimmed.contains("://") ? trimmed : "https://" + trimmed),
+              let url = URLComponents(string: trimmed.contains("://") ? trimmed : "https://" + trimmed),
               let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http",
               url.user == nil, url.password == nil,
-              let raw = url.host?.lowercased() else { return nil }
-        var host = raw
+              let raw = url.encodedHost else { return nil }
+        // Keep the brackets for the next read and match equivalent spellings of one address (#3286).
+        if raw.hasPrefix("[") {
+            var address = in6_addr()
+            guard raw.hasSuffix("]"), inet_pton(AF_INET6, String(raw.dropFirst().dropLast()), &address) == 1 else { return nil }
+            var buffer = [CChar](repeating: 0, count: Int(INET6_ADDRSTRLEN))
+            guard inet_ntop(AF_INET6, &address, &buffer, socklen_t(buffer.count)) != nil else { return nil }
+            return "[\(String(cString: buffer))]"
+        }
+        guard var host = raw.removingPercentEncoding?.lowercased() else { return nil }
         if host.hasSuffix(".") { host.removeLast() }
         if host.hasPrefix("www.") { host.removeFirst(4) }
         let labels = host.split(separator: ".", omittingEmptySubsequences: false)

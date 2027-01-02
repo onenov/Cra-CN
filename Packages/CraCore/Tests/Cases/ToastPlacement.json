@@ -1,0 +1,36 @@
+{"format": 1, "source": "ToastPlacement.swift", "functions": [
+{"id": "ToastPlacement.frame(size:page:window:)", "takes": [["size", "CGSize"], ["page", "CGRect"], ["window", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"page":{"height":35.366,"width":700,"x":34.366,"y":640},"size":{"height":360,"width":9},"window":{"height":1.5,"width":417,"x":1280,"y":1281}}, "out": {"height":360,"width":-563.634,"x":1289,"y":307.366}},
+  {"name": "edge 2", "in": {"page":{"height":10,"width":49.348,"x":634.99,"y":8},"size":{"height":942,"width":99},"window":{"height":635,"width":8,"x":3599,"y":8}}, "out": {"height":942,"width":-2932.6620000000003,"x":3608,"y":-932}},
+  {"name": "edge 3", "in": {"page":{"height":270.01,"width":270.01,"x":270.01,"y":169.892},"size":{"height":271.01,"width":270.01},"window":{"height":9,"width":399.99,"x":419,"y":269.01}}, "out": {"height":271.01,"width":103.01999999999998,"x":428,"y":-1}},
+  {"name": "edge 4", "in": {"page":{"height":1233.5,"width":8,"x":6,"y":8},"size":{"height":8,"width":399},"window":{"height":650,"width":7,"x":399,"y":390}}, "out": {"height":8,"width":-403,"x":408,"y":1024}},
+  {"name": "edge 5", "in": {"page":{"height":36.791,"width":630,"x":-0.5,"y":-0.208},"size":{"height":0,"width":799},"window":{"height":270,"width":1001,"x":613,"y":0.01}}, "out": {"height":0,"width":-1.5,"x":622,"y":28.583}},
+  {"name": "edge 6", "in": {"page":{"height":36.791,"width":630,"x":-0.5,"y":-0.208},"size":{"height":639.99,"width":98.99},"window":{"height":319.995,"width":168.52,"x":90.939,"y":699.502}}, "out": {"height":639.99,"width":98.99,"x":151.469,"y":-611.407}},
+  {"name": "from the tests 1", "in": {"page":{"height":360,"width":480,"x":0,"y":0},"size":{"height":42,"width":270},"window":{"height":360,"width":480,"x":0,"y":0}}, "out": {"height":42,"width":270,"x":201,"y":310}}
+]},
+{"id": "ToastPlacement.hanging(size:under:page:window:corner:caretHalfWidth:)", "takes": [["size", "CGSize"], ["anchor", "CGRect"], ["page", "CGRect"], ["window", "CGRect"], ["corner", "CGFloat"], ["caretHalfWidth", "CGFloat"]], "gives": "(frame: CGRect, caretX: CGFloat)", "cases": [
+  {"name": "edge 1", "in": {"anchor":{"height":601,"width":21,"x":723,"y":723},"caretHalfWidth":15,"corner":1,"page":{"height":9.99,"width":1235.5,"x":573,"y":8.99},"size":{"height":352,"width":723},"window":{"height":572,"width":8,"x":21,"y":942}}, "out": {"caretX":-26,"frame":{"height":352,"width":-10,"x":30,"y":-341.02}}},
+  {"name": "edge 2", "in": {"anchor":{"height":320.333333,"width":9.01,"x":1,"y":9.084},"caretHalfWidth":-420.01,"corner":1.99,"page":{"height":260,"width":300,"x":779,"y":420.01},"size":{"height":725,"width":779},"window":{"height":420.01,"width":1440,"x":41.99,"y":320.323333}}, "out": {"caretX":-45.485,"frame":{"height":725,"width":779,"x":50.99,"y":-723.916}}},
+  {"name": "edge 3", "in": {"anchor":{"height":9,"width":0,"x":7,"y":10},"caretHalfWidth":330,"corner":10,"page":{"height":3,"width":1280,"x":0,"y":0.25},"size":{"height":0.25,"width":42},"window":{"height":50,"width":28,"x":128,"y":0}}, "out": {"caretX":-330,"frame":{"height":0.25,"width":10,"x":137,"y":-5}}},
+  {"name": "edge 4", "in": {"anchor":{"height":8,"width":368,"x":393,"y":-380},"caretHalfWidth":800,"corner":140,"page":{"height":9999,"width":10000,"x":141,"y":482},"size":{"height":380,"width":20},"window":{"height":9,"width":25,"x":9999,"y":419.99}}, "out": {"caretX":-933,"frame":{"height":380,"width":7,"x":10008,"y":-768}}},
+  {"name": "edge 5", "in": {"anchor":{"height":9,"width":389,"x":-0.01,"y":0.042},"caretHalfWidth":29.99,"corner":9,"page":{"height":260,"width":300,"x":779,"y":420.01},"size":{"height":0,"width":0},"window":{"height":482,"width":63,"x":392,"y":12.01}}, "out": {"caretX":-38.989999999999995,"frame":{"height":0,"width":0,"x":401,"y":-7.958}}},
+  {"name": "edge 6", "in": {"anchor":{"height":1439,"width":600,"x":1280,"y":12},"caretHalfWidth":420,"corner":9.703,"page":{"height":0.25,"width":780,"x":420,"y":100.01},"size":{"height":4,"width":1e-06},"window":{"height":60,"width":328,"x":-420,"y":100.01}}, "out": {"caretX":-429.702999,"frame":{"height":4,"width":1e-06,"x":-101.000001,"y":0}}},
+  {"name": "from the tests 1", "in": {"anchor":{"height":24,"width":24,"x":120,"y":382},"caretHalfWidth":9,"corner":12,"page":{"height":368,"width":280,"x":10,"y":10},"size":{"height":42,"width":320},"window":{"height":420,"width":300,"x":0,"y":0}}, "out": {"caretX":123,"frame":{"height":42,"width":282,"x":9,"y":328}}}
+]},
+{"id": "ToastPlacement.texts(_:cut:)", "takes": [["widths", "[CGFloat]"], ["cut", "CGFloat"]], "gives": "[CGFloat]", "cases": [
+  {"name": "edge 1", "in": {"cut":59,"widths":[]}, "out": []},
+  {"name": "edge 2", "in": {"cut":61,"widths":[23,22,23.01,3.211,24,22.99]}, "out": [23,22,12.210999999999997,0,0,0]},
+  {"name": "edge 3", "in": {"cut":9,"widths":[7.99]}, "out": [0]},
+  {"name": "edge 4", "in": {"cut":611,"widths":[-247,-247]}, "out": [0,0]},
+  {"name": "edge 5", "in": {"cut":61,"widths":[23,22,23.01,266,3.211,24,22.99]}, "out": [23,22,23.01,255.201,0,0,0]},
+  {"name": "edge 6", "in": {"cut":1,"widths":[1]}, "out": [0]},
+  {"name": "edge 7", "in": {"cut":3.783,"widths":[3.783]}, "out": [0]},
+  {"name": "from the tests 1", "in": {"cut":23,"widths":[611]}, "out": [588]}
+]},
+{"id": "ToastPlacement.topInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "ToastPlacement.trailingInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 9}
+]}
+]}

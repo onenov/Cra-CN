@@ -22,7 +22,7 @@ wait 1
 expect-log back-forward menu: back, 2 rows
 cra://debug?clickAt=100,80&target=historyMenu&mods=1048576
 wait 2
-expect-log history new tab: back \S+n=one$
+expect-log history new tab: back 127\.0\.0\.1$
 cra://debug?historyMenu=opened
 expect-log history menu opened: closed$
 cra://debug?back=opened

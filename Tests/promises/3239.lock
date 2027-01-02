@@ -1,0 +1,6 @@
+#3239  Packages/CraCore/Tests/CraCoreTests/FolderIntoSpaceTests.swift::aPictureIsLeftToTheApp  13748758e3ce
+#3239  Packages/CraCore/Tests/CraCoreTests/FolderIntoSpaceTests.swift::noRowWhereThereIsNothingToTurn  4376fca7ba9e
+#3239  Packages/CraCore/Tests/CraCoreTests/FolderIntoSpaceTests.swift::theSpaceTakesTheFoldersNameAndRows  4b4dd043d3f5
+#3239  Packages/CraCore/Tests/CraCoreTests/FolderIntoSpaceTests.swift::theSpaceWearsTheIconPickedForTheFolder  9e94609ace62
+#3239  Tests/Scenarios/folder-into-space.scenario  4a62fda5dfbf
+#3239  Tests/StoreTests.swift::turnFolderIntoSpace  7f118aeefc34

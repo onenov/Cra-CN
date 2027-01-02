@@ -32,6 +32,18 @@ def function(body_lines, local=None, name="handle"):
     return lines + ["    }"]
 
 
+class LoggedAddressTests(unittest.TestCase):
+    def test_a_whole_address_in_the_log_is_found(self):
+        for line in (r'CraLog.note("reload: duplicated \(copy.tab?.url ?? "-") in front")', r'CraLog.note("history: \(page.url)")',
+                     r'CraLog.note("app link: \(url) from \(name)")', r'CraLog.note("scope \(info["scope"] as? String ?? "?")")'):
+            self.assertTrue(lint.logs_full_address(line), line)
+
+    def test_a_host_and_other_words_are_fine(self):
+        for line in (r'CraLog.note("reload: \(CraLog.host(page.url)) in front")', r'CraLog.note("page \(logSite(tab.url, of: id))")',
+                     r'CraLog.note("saved \(url.lastPathComponent)")', r'let text = "\(page.url)"', r'// CraLog.note("\(url)")'):
+            self.assertFalse(lint.logs_full_address(line), line)
+
+
 class LocalTypeTests(unittest.TestCase):
     def test_a_local_typealias_in_a_long_function_is_found(self):
         found = lint.long_functions_with_local_types(["final class A {"] + function(300, "typealias Key = B.Key") + ["}"])
@@ -185,7 +197,7 @@ class DesignRuleTests(unittest.TestCase):
         return sorted(lint.design_findings(rel, line, text))
 
     def test_raw_numbers_in_a_view_are_found(self):
-        self.assertEqual(self.rules(".animation(.easeOut(duration: 0.12), value: hot)"), ["design-raw-duration"])
+        self.assertEqual(self.rules(".motion(.easeOut(duration: 0.12), value: hot)"), ["design-raw-duration"])
         self.assertEqual(self.rules("fade.duration = 0.2"), ["design-raw-duration"])
         self.assertEqual(self.rules(".font(.system(size: 12.5, weight: .medium))"), ["design-raw-font-size"])
         self.assertEqual(self.rules("label.font = .systemFont(ofSize: 13)"), ["design-raw-font-size"])
@@ -196,7 +208,7 @@ class DesignRuleTests(unittest.TestCase):
 
     def test_tokens_zeros_and_computed_values_are_fine(self):
         self.assertEqual(self.rules("RoundedRectangle(cornerRadius: Design.Radius.control, style: .continuous)"), [])
-        self.assertEqual(self.rules(".animation(.easeOut(duration: Design.Motion.hover), value: hot)"), [])
+        self.assertEqual(self.rules(".motion(.easeOut(duration: Design.Motion.hover), value: hot)"), [])
         self.assertEqual(self.rules("fade.duration = 0"), [])
         self.assertEqual(self.rules("RoundedRectangle(cornerRadius: 0)"), [])
         self.assertEqual(self.rules(".font(.system(size: 13 * scale))"), [])
@@ -228,6 +240,13 @@ class DesignRuleTests(unittest.TestCase):
         self.assertEqual(self.rules("guard !ReduceMotion.isOn else { return }"), [])
         self.assertEqual(self.rules("static var isOn: Bool { forced ?? NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }",
                                     rel="UI/ReduceMotion.swift"), [])
+
+    def test_swiftui_animations_go_through_the_log(self):
+        for line in ("withAnimation(.default) { shown = true }", ".animation(.default, value: hovered)"):
+            self.assertEqual(self.rules(line), ["swiftui-animation-direct"])
+        for line in ("withMotion(.default) { shown = true }", ".motion(.default, value: hovered)", "TimelineView(.animation(paused: done)) {",
+                     'layer.add(Self.animation("opacity", from: a, to: b), forKey: "fade")'):
+            self.assertEqual(self.rules(line), [])
 
     def test_outside_the_ui_and_in_miniature_drawings_nothing_is_found(self):
         self.assertEqual(self.rules("RoundedRectangle(cornerRadius: 3)", rel="UI/Settings/Pictures/LinksPictures.swift"), [])

@@ -1,0 +1,26 @@
+{"format": 1, "source": "DoubleArrowGlyph.swift", "functions": [
+{"id": "DoubleArrowGlyph.backLowerArm", "takes": [], "gives": "[(x: Double, y: Double)]", "cases": [
+  {"name": "value", "out": [{"x":3,"y":5.976},{"x":-0.23,"y":2.711}]}
+]},
+{"id": "DoubleArrowGlyph.backTip", "takes": [], "gives": "(x: Double, y: Double)", "cases": [
+  {"name": "value", "out": {"x":3,"y":5.976}}
+]},
+{"id": "DoubleArrowGlyph.circleRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 6.2155000000000005}
+]},
+{"id": "DoubleArrowGlyph.frontHead", "takes": [], "gives": "[(x: Double, y: Double)]", "cases": [
+  {"name": "value", "out": [{"x":3.307,"y":9.218},{"x":6.615,"y":5.891},{"x":3.307,"y":2.564}]}
+]},
+{"id": "DoubleArrowGlyph.headGap", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 3.615}
+]},
+{"id": "DoubleArrowGlyph.lineWidth", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.523}
+]},
+{"id": "DoubleArrowGlyph.outerRadius", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 6.977}
+]},
+{"id": "DoubleArrowGlyph.tail", "takes": [], "gives": "[(x: Double, y: Double)]", "cases": [
+  {"name": "value", "out": [{"x":0,"y":6.2155000000000005},{"x":3,"y":5.976},{"x":-0.23,"y":9.241}]}
+]}
+]}

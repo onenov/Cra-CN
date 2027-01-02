@@ -1,0 +1,10 @@
+#3041  Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::aLogoCaughtOnItsWayBackStaysUnderTheFinger  096c81e29952
+#3041  Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::aPressedLogoShrinksBack  a642d2627f6a
+#3041  Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::aPulledLogoFollowsTheFinger  50b3533a7a9f
+#3041  Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::aPulledLogoSpringsBack  1fe37c000ca0
+#3041  Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::aThrownLogoGoesOnBeforeItComesBack  3d3f602cff16
+#3041  Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::aTouchHandledLateDoesNotThrowTheLogo  29f02e956570
+#3041  Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::thePullReturnsTheSameAtAnyFrameRate  6d6917d29cdc
+#3041  Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::whereTheFingerLandsDecidesBetweenPullingAndTurning  1ac4787e32b9
+#3041  iOS/CraUITests/LogoTests.swift::testPulledByItsCentreItFollowsTheFingerAndSpringsBack  f91ba737a4cc
+#3041  iOS/CraUITests/LogoTests.swift::testPulledWhileItSpinsItGoesOnTurningUntilItIsUpright  473d2cfe26c2

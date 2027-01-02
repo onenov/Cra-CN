@@ -29,13 +29,16 @@ final class PictureInPictureControlsView: NSView {
     private static let topButtonSize: CGFloat = 26
     private let closeButton = PictureInPictureButton(symbol: "xmark", pointSize: 12, diameter: topButtonSize, tip: L10n.tr("Close"))
     private let backButton = PictureInPictureButton(symbol: "pip.exit", pointSize: 13, diameter: topButtonSize, tip: L10n.tr("Back to Tab"))
+    private let optionsButton = PictureInPictureButton(symbol: "ellipsis", pointSize: 12, diameter: topButtonSize,
+                                                        tip: L10n.tr("Automatic Picture-In-Picture"))
+    private var optionsOpen = false
     // Arc's `minus` with "Minimize" (Arc 1.173 binary).
     private let minimizeButton = PictureInPictureButton(symbol: "minus", pointSize: 12, diameter: topButtonSize, tip: L10n.tr("Minimize"))
     // Sized in layout() from PictureInPictureLayout.centreControls.
     private let playButton = PictureInPictureButton(symbol: "play.fill", pointSize: 28, diameter: 52, tip: L10n.tr("Play"))
     private let skipBackButton = PictureInPictureButton(symbol: "gobackward.15", pointSize: 28, diameter: 46, tip: L10n.tr("Skip back 15 seconds"))
     private let skipAheadButton = PictureInPictureButton(symbol: "goforward.15", pointSize: 28, diameter: 46, tip: L10n.tr("Skip ahead 15 seconds"))
-    private var buttons: [PictureInPictureButton] { [backButton, minimizeButton, closeButton, playButton, skipBackButton, skipAheadButton] }
+    private var buttons: [PictureInPictureButton] { [backButton, optionsButton, minimizeButton, closeButton, playButton, skipBackButton, skipAheadButton] }
     private var centreButtons: [PictureInPictureButton] { [playButton, skipBackButton, skipAheadButton] }
     private var pinchControlsSuppressed = false
     private var pointerAtPinchEnd: NSPoint?
@@ -105,10 +108,11 @@ final class PictureInPictureControlsView: NSView {
         for b in buttons {
             addSubview(b)
             b.onPress = { [weak self] in self?.show() }
-            b.allowTip { [weak self] in self?.playbackControlsVisible == true }
+            b.allowTip { [weak self] in self?.playbackControlsVisible == true && self?.optionsOpen == false }
         }
         closeButton.onClick = { PictureInPictureChrome.shared.actions?.close() }
         backButton.onClick = { PictureInPictureChrome.shared.backToTab() }
+        optionsButton.onClick = { [weak self] in self?.showOptions() }
         minimizeButton.onClick = { PictureInPictureChrome.shared.actions?.minimize() }
         playButton.onClick = { [weak self] in
             PictureInPictureChrome.shared.actions?.togglePlayback()
@@ -161,10 +165,38 @@ final class PictureInPictureControlsView: NSView {
         hideTimer?.invalidate()
     }
 
-    /// `cra://debug?pipButton=back|minimize|close`: that button clicked.
+    private func showOptions(todayOnly: Bool? = nil) {
+        guard !optionsButton.isHidden, let disable = PictureInPictureChrome.shared.actions?.disableAutoPiP else { return }
+        let menu = NSMenu()
+        menu.addItem(.sectionHeader(title: L10n.tr("Automatic Picture-In-Picture")))
+        // Each row carries its own choice: AppKit may send the click after the menu has closed.
+        let today = menu.addItem(withTitle: L10n.tr("Off for Today"), action: #selector(chooseOption), keyEquivalent: "")
+        today.representedObject = { disable(true) }
+        let indefinitely = menu.addItem(withTitle: L10n.tr("Off Until I Turn It Back On"), action: #selector(chooseOption), keyEquivalent: "")
+        indefinitely.representedObject = { disable(false) }
+        today.target = self
+        indefinitely.target = self
+        optionsOpen = true
+        show()
+        optionsButton.withdrawTip()
+        defer {
+            optionsOpen = false
+            hide(after: 2.5)
+        }
+        if let todayOnly {
+            menu.performActionForItem(at: menu.index(of: todayOnly ? today : indefinitely))
+        } else {
+            menu.popUp(positioning: nil, at: NSPoint(x: optionsButton.frame.minX, y: optionsButton.frame.maxY + 4), in: self)
+        }
+    }
+
+    @objc private func chooseOption(_ item: NSMenuItem) { (item.representedObject as? () -> Void)?() }
+
+    /// Exercise the same menu items without making a background scenario take focus.
     func debugPress(_ name: String) {
         layoutSubtreeIfNeeded()
-        let button = ["back": backButton, "minimize": minimizeButton, "close": closeButton][name]
+        if name == "today" || name == "indefinitely" { return showOptions(todayOnly: name == "today") }
+        let button = ["options": optionsButton, "back": backButton, "minimize": minimizeButton, "close": closeButton][name]
         guard let button, !button.isHidden else { return CraLog.note("pip: no \(name) button") }
         button.onClick()
     }
@@ -184,10 +216,13 @@ final class PictureInPictureControlsView: NSView {
         // Back to Tab shows its words from 400 pt wide, as in Arc.
         backButton.label = PictureInPictureLayout.labelsBackToTab(width: bounds.width) ? L10n.tr("Back to Tab") : nil
         let bar = PictureInPictureLayout.topBar(width: bounds.width, buttonSize: Self.topButtonSize, backWidth: backButton.fittingWidth,
-                                                addressWidth: addressLabel.stringValue.isEmpty ? 0 : PictureInPictureButton.textWidth(addressLabel))
+                                                addressWidth: addressLabel.stringValue.isEmpty ? 0 : PictureInPictureButton.textWidth(addressLabel),
+                                                showsOptions: PictureInPictureChrome.shared.actions?.disableAutoPiP != nil)
         backButton.frame = bar.back
         closeButton.frame = bar.close
         minimizeButton.frame = bar.minimize
+        optionsButton.isHidden = bar.options == nil
+        if let options = bar.options { optionsButton.frame = options }
         addressLabel.isHidden = bar.address == nil
         if let a = bar.address {
             let h = ceil(addressLabel.intrinsicContentSize.height)
@@ -263,12 +298,13 @@ final class PictureInPictureControlsView: NSView {
 
     private func hide(after delay: TimeInterval) {
         hideTimer?.invalidate()
+        guard !optionsOpen else { return }
         let pointerInside = { [weak self] () -> Bool in
             guard let self, let w = self.window else { return false }
             return w.frame.contains(NSEvent.mouseLocation)
         }
         let action = { [weak self] in
-            guard let self, self.shown else { return }
+            guard let self, self.shown, !self.optionsOpen else { return }
             // Keep the controls while the pointer rests on a button.
             if self.scrubber.isDragging { self.hide(after: 2.5); return }
             if pointerInside(), self.buttons.contains(where: { $0.isHovered && !$0.isHidden }) { self.hide(after: 2.5); return }

@@ -1,0 +1,33 @@
+# promise: #3311
+# chrome://settings/fonts is one set for a profile and its containers. The text size is changed on the page while it is
+# open in Work: the profile and Shopping, both with a page open, follow at once. Then a change made in the profile
+# itself reaches both containers, and one that opens for the first time after it. Before, each kept its own.
+budget rss=1100 stalls50=20
+cra://open?url=${PAGE}?n=shop
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?rowContainer=moved&row=n=shop&move=Shopping
+until-log cra://debug?rowContainer=shop&row=n=shop row container shop: Shopping .*folder=container Shopping$
+cra://debug?webFonts=state&container=Shopping
+expect-log web fonts in Shopping: size 16$
+cra://open?url=chrome://settings/fonts
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"'page:'+location.href+':'+!!chrome.settingsPrivate"} page:chrome://settings/fonts:true
+cra://debug?rowContainer=moved&row=settings/fonts&move=Work
+until-log cra://debug?rowContainer=work&row=settings/fonts row container work: Work .*folder=container Work$
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"'armed:'+!!window.__craWebFonts"} armed:true
+cra://debug?cdp=Runtime.evaluate&params={"expression":"chrome.settingsPrivate.setPref('webkit.webprefs.default_font_size',22).then(ok=>'set22:'+ok)","awaitPromise":true}
+expect-log set22:true
+until-log cra://debug?webFonts=state web fonts in the profile: size 22$
+until-log cra://debug?webFonts=state&container=Shopping web fonts in Shopping: size 22$
+# The page in the profile itself.
+cra://open?url=chrome://settings/fonts?in=profile
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"'armed:'+location.search+':'+!!window.__craWebFonts"} armed:\?in=profile:true
+cra://debug?cdp=Runtime.evaluate&params={"expression":"chrome.settingsPrivate.setPref('webkit.webprefs.default_font_size',24).then(ok=>'set24:'+ok)","awaitPromise":true}
+expect-log set24:true
+until-log cra://debug?webFonts=state&container=Work web fonts in Work: size 24$
+until-log cra://debug?webFonts=state&container=Shopping web fonts in Shopping: size 24$
+# A container that loads later, and what its page really uses.
+cra://open?url=${PAGE}?n=bank
+wait 1
+cra://debug?rowContainer=moved&row=n=bank&move=Banking
+until-log cra://debug?rowContainer=bank&row=n=bank row container bank: Banking .*folder=container Banking$
+until-log cra://debug?webFonts=state&container=Banking web fonts in Banking: size 24$

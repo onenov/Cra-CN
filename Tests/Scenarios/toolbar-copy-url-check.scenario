@@ -1,0 +1,15 @@
+# Copy URL's own glyph in the toolbar's address confirms in place, as Arc's does (#361): the link shrinks away, a check mark
+# draws itself, holds and gives the link back. Pressed as VoiceOver presses it.
+env CRA_TEST_PASTEBOARD=cra.scenario.toolbar-copy-url-check
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": true}
+cra://debug?reduceMotion=off
+cra://debug?windowSize=1200x760
+cra://open?url=${PAGE}?n=copied
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+press Copy URL
+cra://debug?pasteboard=copied
+expect-log pasteboard copied: .*n=copied
+wait 2
+reject-log fault:

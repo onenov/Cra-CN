@@ -3,6 +3,7 @@
 # regex for the changed paths, a tab, the scenarios' names joined by commas. Add a row when a PR shows a gap: code
 # whose scenarios no PR ran, found broken after CI was green. Keep each row short: they run on every such PR.
 ^(Packages/CraCore/Sources/CraCore/PinnedTabOpening\.swift|Sources/Cra/UI/Sidebar/List/(SidebarMenus|SidebarRowViews|SpaceListView)\.swift)	pinned-in-today
+^Sources/Cra/UI/Sidebar/List/SidebarRowViews\.swift	sidebar-row-ax-press,new-tab-row-ax-click-closes,new-tab-row-held-switch-3240
 ^(Packages/CraCore/Sources/CraCore/OldTabsCard|Sources/Cra/UI/Updates/UpdateBanner)\.swift	old-tabs-card
 ^Packages/CraCore/Sources/CraCore/LittleWindowReturn\.swift	little-window-close-next,little-window-leaves-browser,little-window-close-restarted-app
 ^(Sources/Cra/Services/(BlockLists|ChromiumFilterLists)|Packages/CraCore/Sources/CraCore/(BlocklistRules|CustomBlocklists|DesktopFilterLists|DesktopNetworkRules|FilterList|FilterSnapshotPublish|Scriptlets)\.swift|resources/blocklist/chromium/filters\.js|Sources/CraEngine/CraContentBlocker|engine/chromium/cra/.*content.?block)	blocked-request-fails,blocked-frame-collapses,filter-list-network-exceptions,filter-helper-hidden,filter-list-restart-reuse,filter-list-first-load,filter-list-first-load-paused,first-page-new-profile-focus
@@ -22,7 +23,7 @@
 ^Sources/Cra/Services/WebKit/WebKitBrowser\.swift	boost-webkit-capture,webkit-drm-tabs,webkit-pip-opted-out,middle-click-link-webkit
 ^Sources/Cra/UI/SiteControlCenter\.swift	site-controls-action-hover,site-controls-footer-fill,site-controls-settings-peek,site-controls-arrow,peek-site-controls,sidebar-site-controls-boosted
 ^Sources/Cra/UI/Windows/(LittleWindowController\+Peek|PeekChrome|PeekDimPanel)\.swift	peek-origin-frame,peek-close-speed,peek-backdrop,peek-card-draws-back,peek-parked-stops-drawing,peek-per-tab,peek-window-open-keeps-opener,peek-ctrl-tab,peek-permission-card,peek-swipe-dismiss,peek-escape-closes,peek-expand-bounce,peek-reopen-from-pointer,peek-large-window-picture
-^(Sources/Cra/UI/PictureInPicture/|Packages/CraCore/Sources/CraCore/(WindowCoverage|PictureInPicture[A-Za-z]*)\.swift)	pip-press-parked-window-stays,pip-press-stage-manager,pip-press-app-fullscreen,pip-press-app-fullscreen-stay,pip-minimize,pip-press-settings-stays-behind,pip-subtitles,pip-no-fade,pip-corner-drag
+^(Sources/Cra/UI/PictureInPicture/|Packages/CraCore/Sources/CraCore/(WindowCoverage|PictureInPicture[A-Za-z]*)\.swift)	pip-press-parked-window-stays,pip-press-stage-manager,pip-press-app-fullscreen,pip-press-app-fullscreen-stay,pip-minimize,pip-site-options,pip-press-settings-stays-behind,pip-subtitles,pip-no-fade,pip-corner-drag
 ^Sources/Cra/UI/Sidebar/NowPlaying(Fill|Tray|Island|Ride)\.swift	player-card-overlay-ground,player-floating-card-ground,player-island,player-island-opens-as-arc,player-volume-drawer-rides
 ^(Sources/Cra/UI/CommandBar/CommandBarView|Packages/CraCore/Sources/CraCore/CommandBarSpaceRow)\.swift	command-bar-space-first,space-name-icons,command-bar-row-details
 ^Sources/Cra/UI/Windows/(PermissionPopover|PermissionPromptView|LittleWindowController\+Permissions)\.swift	peek-permission-not-now,peek-permission-card,permission-card,permission-accept-delay
@@ -40,6 +41,7 @@
 ^(Sources/Cra/UI/Reader/|Sources/Cra/UI/Windows/MainWindowController\+Reader|Packages/CraCore/Sources/CraCore/Reader\.swift)	reader-mode,reader-menu
 ^(Sources/Cra/UI/Sidebar/Library(View|FilterPanel)|Packages/CraCore/Sources/CraCore/LibraryFilter)\.swift	archive-filter-one-reason,library-narrow-window,library-width,download-library-kind-site
 ^Sources/Cra/UI/CommandBar/CommandBarController\.swift	command-bar-folder,command-bar-folder-delete,command-bar-delete-arrowed,command-bar-delete-archived,command-bar-notice-quick-action
+^(Sources/Cra/Services/ChromiumHistory|Packages/CraCore/Sources/CraCore/ChromiumHistorySearch)\.swift	command-bar-whole-history,command-bar-no-redirects,command-bar-late-completion,command-bar-site-search-history
 ^(Sources/Cra/UI/Settings/(AirTrafficControlView|RouteDrag|RouteHandleView)|Packages/CraCore/Sources/CraCore/LinkRouteList)\.swift	air-traffic-reorder,air-traffic-edge-scroll
 ^Sources/Cra/UI/Sidebar/Library(View|BoostRow)\.swift	library-boost-menu,library-boost-switch
 ^Sources/Cra/(UI/Sidebar/Library(View|EaselGrid)|UI/Easel/EaselBrowser|Services/EaselFolder)\.swift	library-easel-renamed,library-easel-capture-picture,easel-delete-closes
@@ -57,6 +59,7 @@
 ^Packages/CraCore/Sources/CraCore/CustomSearchEngine\.swift	custom-search-engine,site-search-path-slash
 ^(Packages/CraCore/Sources/CraCore/SiteSearch(History|Seed)?|Sources/Cra/Services/SiteSearchSeeding)\.swift	command-bar-site-search-history,site-search-removed-stays-removed,site-search-seed-waits-for-keywords
 ^Packages/CraCore/Sources/CraCore/LiveFolderModel\.swift	live-folder-closed-request-pages,live-folder-pr-card
+^Packages/CraCore/Sources/CraCore/ExtensionStartUpPages\.swift	extension-welcome-containers,extension-welcome-later-profile,tab-container-extension-click
 ^Packages/CraCore/Sources/CraCore/ContainerRest\.swift	container-extensions-rest,container-extensions-rest-first-page,container-extensions-rest-session
 ^Sources/Cra/Services/ExtensionStore\+Containers\.swift	container-extensions-rest,container-extensions-rest-first-page,container-extensions-rest-session
 ^Sources/Cra/UI/Sidebar/List/SpacePagerView\.swift	favorite-interrupted-space-swipe,interrupted-space-swipe-buttons,interrupted-space-swipe-card,new-space-swipe

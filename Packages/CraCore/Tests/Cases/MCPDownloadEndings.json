@@ -1,0 +1,9 @@
+{"format": 1, "source": "MCPDownloadEndings.swift", "functions": [
+{"id": "MCPDownloadEndings.first(in:)", "takes": [["self", "MCPDownloadEndings"], ["window", "MCPEventWait.Window"]], "gives": "MCPDownloadEndings.Ending?", "cases": [
+  {"name": "edge 1", "in": {"self":{},"window":{"since":"2026-01-15T11:59:00Z"}}, "out": null},
+  {"name": "edge 2", "in": {"self":{},"window":{"since":"2026-01-15T12:00:00.500Z"}}, "out": null}
+]},
+{"id": "MCPDownloadEndings.limit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 100}
+]}
+]}

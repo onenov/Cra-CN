@@ -1,0 +1,10 @@
+{"format": 1, "source": "StrayPagePlacement.swift", "functions": [
+{"id": "StrayPagePlacement.place(profile:)", "takes": [["profile", "String?"]], "gives": "StrayPagePlacement", "cases": [
+  {"name": "edge 1", "in": {"profile":"https://github.com/crabrowser/cra/issues/907"}, "out": {"tab":{"profile":"https://github.com/crabrowser/cra/issues/907"}}},
+  {"name": "edge 2", "in": {"profile":null}, "out": "incognitoWindow"},
+  {"name": "edge 3", "in": {"profile":"||ads.example.com^"}, "out": {"tab":{"profile":"||ads.example.com^"}}},
+  {"name": "edge 4", "in": {"profile":"Profile 3"}, "out": {"tab":{"profile":"Profile 3"}}},
+  {"name": "edge 5", "in": {"profile":""}, "out": {"tab":{"profile":""}}},
+  {"name": "edge 6", "in": {"profile":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxhttps://github.com/crabrowser/cra/issues/907"}, "out": {"tab":{"profile":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxhttps://github.com/crabrowser/cra/issues/907"}}}
+]}
+]}

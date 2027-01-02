@@ -45,6 +45,14 @@ public struct IncognitoClosedTabs: Equatable {
         return entries
     }
 
+    /// A tab that must not come back: one that only downloaded a file (DownloadTab, #3135).
+    public mutating func forget(tab: UUID) {
+        bySpace = bySpace.compactMapValues { list in
+            let left = list.filter { $0.id != tab }
+            return left.isEmpty ? nil : left
+        }
+    }
+
     /// The window showing `space` closed: what was closed in it goes too.
     public mutating func forget(_ space: UUID) { bySpace[space] = nil }
 }

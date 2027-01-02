@@ -1,0 +1,9 @@
+{"format": 1, "source": "ExtensionFiles.swift", "functions": [
+{"id": "ExtensionFiles.isFolderName(_:)", "takes": [["name", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"name":"a/b"}, "out": false},
+  {"name": "edge 2", "in": {"name":"pt-BR"}, "out": true},
+  {"name": "from the tests 1", "in": {"name":""}, "out": false},
+  {"name": "from the tests 2", "in": {"name":"."}, "out": false},
+  {"name": "from the tests 3", "in": {"name":"a\u0000b"}, "out": false}
+]}
+]}

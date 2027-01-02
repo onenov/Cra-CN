@@ -5,6 +5,7 @@
 #2181  Packages/CraCore/Tests/CraCoreTests/QuickActionsTests.swift::legacyAliasesKeepTheirStringFormatWhenSaved  f1d53cc553d4
 #2181  Packages/CraCore/Tests/CraCoreTests/QuickActionsTests.swift::separateFilesShareOneAliasNamespace  41fe31ed75f6
 #2181  Tests/CommandBarIndexTests.swift::dynamicAliasKeepsItsArgumentSeparator  cb2833951fb9
+#2181  Tests/LiveFolderPluginProcessTests.swift::slowStart  be9a0b38dcb7
 #2181  Tests/Scenarios/command-bar-dynamic-quick-actions.scenario  5c779ef5b4b6
 #2181  Tests/Scenarios/command-bar-quick-action-fallback.scenario  3c47ba9a328e
 #2181  Tests/StoreTests.swift::dynamicQuickActionsSurviveRelaunch  3c282a4112cf

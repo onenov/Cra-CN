@@ -1,0 +1,33 @@
+{"format": 1, "source": "ChromiumDialog.swift", "functions": [
+{"id": "ChromiumDialog.frame(size:over:titleBarHeight:screen:)", "takes": [["size", "CGSize"], ["window", "CGRect"], ["titleBarHeight", "Double"], ["screen", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"screen":{"height":1084,"width":1728,"x":0,"y":0},"size":{"height":196,"width":448},"titleBarHeight":32,"window":{"height":880,"width":1400,"x":164,"y":153}}, "out": {"height":196,"width":448,"x":640,"y":805}},
+  {"name": "from the tests 2", "in": {"screen":{"height":1084,"width":1728,"x":0,"y":0},"size":{"height":1300,"width":448},"titleBarHeight":32,"window":{"height":880,"width":1400,"x":164,"y":153}}, "out": {"height":1300,"width":448,"x":640,"y":-216}},
+  {"name": "from the tests 3", "in": {"screen":{"height":1084,"width":1728,"x":0,"y":0},"size":{"height":132,"width":448},"titleBarHeight":32,"window":{"height":880,"width":1400,"x":-900,"y":153}}, "out": {"height":132,"width":448,"x":0,"y":869}},
+  {"name": "edge 1", "in": {"screen":{"height":949,"width":448,"x":196.01,"y":5.306},"size":{"height":4.028,"width":2},"titleBarHeight":999,"window":{"height":640,"width":31.223,"x":-1.5,"y":600}}, "out": {"height":4.028,"width":2,"x":196.01,"y":236.972}},
+  {"name": "edge 2", "in": {"screen":{"height":880,"width":8,"x":7.99,"y":1495},"size":{"height":8,"width":8},"titleBarHeight":448,"window":{"height":1495,"width":9,"x":8,"y":8}}, "out": {"height":8,"width":8,"x":7.99,"y":1495}},
+  {"name": "edge 3", "in": {"screen":{"height":256,"width":300,"x":1,"y":256},"size":{"height":950,"width":949},"titleBarHeight":400,"window":{"height":41.123,"width":5,"x":0.25,"y":2}}, "out": {"height":950,"width":949,"x":1,"y":-438}},
+  {"name": "edge 4", "in": {"screen":{"height":1300.01,"width":153,"x":900.01,"y":1084},"size":{"height":0,"width":0},"titleBarHeight":300,"window":{"height":0.01,"width":0.01,"x":31.99,"y":440}}, "out": {"height":0,"width":0,"x":900.01,"y":1084}},
+  {"name": "edge 5", "in": {"screen":{"height":1,"width":0.5,"x":499.99,"y":-1.5},"size":{"height":10447,"width":1.5},"titleBarHeight":7140.397,"window":{"height":799.99,"width":299,"x":1.5,"y":7140.397}}, "out": {"height":10447,"width":1.5,"x":499.99,"y":-10447.5}},
+  {"name": "edge 6", "in": {"screen":{"height":1084,"width":1399.99,"x":1495.99,"y":256.01},"size":{"height":0.02,"width":0.01},"titleBarHeight":0.01,"window":{"height":2.49,"width":0.01,"x":-0.02,"y":901}}, "out": {"height":0.02,"width":0.01,"x":1495.99,"y":903.46}},
+  {"name": "edge 7", "in": {"screen":{"height":0.882,"width":804.99,"x":831.149,"y":1.333333},"size":{"height":399.99,"width":399.99},"titleBarHeight":398.99,"window":{"height":1496.01,"width":132,"x":0.99,"y":1.333333}}, "out": {"height":399.99,"width":399.99,"x":831.149,"y":-397.774667}}
+]},
+{"id": "ChromiumDialog.isParentless(className:styleMask:isSheet:hasParent:)", "takes": [["className", "String"], ["styleMask", "UInt"], ["isSheet", "Bool"], ["hasParent", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"className":"Cra.DialogPanel","hasParent":false,"isSheet":false,"styleMask":32769}, "out": false},
+  {"name": "from the tests 2", "in": {"className":"NativeWidgetMacNSWindow","hasParent":false,"isSheet":false,"styleMask":0}, "out": false},
+  {"name": "from the tests 3", "in": {"className":"NativeWidgetMacNSWindow","hasParent":false,"isSheet":true,"styleMask":32769}, "out": false},
+  {"name": "from the tests 4", "in": {"className":"NativeWidgetMacNSWindow","hasParent":true,"isSheet":false,"styleMask":32769}, "out": false},
+  {"name": "from the tests 5", "in": {"className":"NativeWidgetMacNSWindow","hasParent":false,"isSheet":false,"styleMask":32769}, "out": true}
+]},
+{"id": "ChromiumDialog.takesCloseCommand(className:styleMask:hasParent:)", "takes": [["className", "String"], ["styleMask", "UInt"], ["hasParent", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"className":"Cra.CraWindow","hasParent":false,"styleMask":15}, "out": false},
+  {"name": "from the tests 2", "in": {"className":"NativeWidgetMacNSWindow","hasParent":true,"styleMask":3}, "out": false},
+  {"name": "from the tests 3", "in": {"className":"NativeWidgetMacNSWindow","hasParent":false,"styleMask":15}, "out": true},
+  {"name": "from the tests 4", "in": {"className":"NativeWidgetMacNSWindow","hasParent":false,"styleMask":0}, "out": false}
+]},
+{"id": "ChromiumDialog.windowClass", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "NativeWidgetMacNSWindow"}
+]},
+{"id": "ChromiumDialog.windowModalStyle", "takes": [], "gives": "UInt", "cases": [
+  {"name": "value", "out": 32769}
+]}
+]}

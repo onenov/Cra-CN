@@ -1,0 +1,21 @@
+{"format": 1, "source": "NowPlayingArtworkRoute.swift", "functions": [
+{"id": "NowPlayingArtworkRoute.accepts(status:expected:received:)", "takes": [["status", "Int"], ["expected", "Int64"], ["received", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"expected":301,"received":-128,"status":128}, "out": false},
+  {"name": "edge 2", "in": {"expected":102,"received":204,"status":204}, "out": true},
+  {"name": "from the tests 1", "in": {"expected":-1,"received":0,"status":200}, "out": false},
+  {"name": "from the tests 2", "in": {"expected":4194305,"received":0,"status":200}, "out": false},
+  {"name": "from the tests 3", "in": {"expected":-1,"received":4194305,"status":200}, "out": false}
+]},
+{"id": "NowPlayingArtworkRoute.maxBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 4194304}
+]},
+{"id": "NowPlayingArtworkRoute.route(for:pageHasDevTools:)", "takes": [["url", "String"], ["pageHasDevTools", "Bool"]], "gives": "NowPlayingArtworkRoute", "cases": [
+  {"name": "edge 1", "in": {"pageHasDevTools":true,"url":"<b class=\"x\">&amp;</b>"}, "out": "none"},
+  {"name": "edge 2", "in": {"pageHasDevTools":false,"url":"data:"}, "out": "decode"},
+  {"name": "edge 3", "in": {"pageHasDevTools":true,"url":"http://localhost:8080/icon-orange.pngHTTPS://example.com/a.png"}, "out": "pageNetwork"},
+  {"name": "edge 4", "in": {"pageHasDevTools":false,"url":"https://github.com/crabrowser/cra/issues/2045/https://github.com/crabrowser/cra/issues/2045"}, "out": "direct"},
+  {"name": "from the tests 1", "in": {"pageHasDevTools":true,"url":"file:///etc/hosts"}, "out": "none"},
+  {"name": "from the tests 2", "in": {"pageHasDevTools":false,"url":"http://localhost:8080/icon-orange.png"}, "out": "direct"},
+  {"name": "from the tests 3", "in": {"pageHasDevTools":true,"url":"https://i.scdn.co/image/ab67616d00001e02"}, "out": "pageNetwork"}
+]}
+]}

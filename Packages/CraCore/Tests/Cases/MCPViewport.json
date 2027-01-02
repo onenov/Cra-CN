@@ -1,0 +1,104 @@
+{"format": 1, "source": "MCPViewport.swift", "functions": [
+{"id": "MCPViewport.colorScheme(_:current:)", "takes": [["arguments", "[String: Any]"], ["current", "MCPViewport.ColorScheme?"]], "gives": "MCPViewport.ColorScheme?", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":{"tabId":"id"},"current":null}, "out": null},
+  {"name": "from the tests 2", "in": {"arguments":{"colorScheme":42},"current":"dark"}, "out": "dark"},
+  {"name": "from the tests 3", "in": {"arguments":{"tabId":"id","width":390},"current":"dark"}, "out": "dark"},
+  {"name": "from the tests 4", "in": {"arguments":{"colorScheme":"light"},"current":null}, "out": "light"},
+  {"name": "from the tests 5", "in": {"arguments":{"colorScheme":"dark"},"current":"light"}, "out": "dark"},
+  {"name": "from the tests 6", "in": {"arguments":{"colorScheme":"invalid"},"current":"light"}, "out": "light"},
+  {"name": "from the tests 7", "in": {"arguments":{"colorScheme":"no-preference"},"current":null}, "out": null},
+  {"name": "edge 1", "in": {"arguments":{"Dark":{"colorScheme":false,"light":{"light":{"tabId":"url","tab_open":"https://a.b","url":"Dark"},"name":"colorScheme must be one of light, dark, no-preference."},"name":"a","url":"HEIGHT"},"https://user:pw@example.com:8443/a%20b":{"x":"colorScheme"},"tab_open":[{}]},"current":"light"}, "out": "light"},
+  {"name": "edge 2", "in": {"arguments":{"Dark":0,"WHAT IS THIS?":[[],"colorScheme needs windowless=true: a sidebar tab follows the browser's appearance.",["url",[],["https://a.b/https://user:pw@example.com:8443/a%20b"]]],"https://a.b":{"tab_open":"height","type":false,"url":"width, height, deviceScaleFactor and mobile need windowless=true: a sidebar tab is the size of its window.","width":"https"}},"current":null}, "out": null},
+  {"name": "from the tests 8", "in": {"arguments":{"colorScheme":"no-preference"},"current":"dark"}, "out": null}
+]},
+{"id": "MCPViewport.colorSchemes", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["light","dark","no-preference"]}
+]},
+{"id": "MCPViewport.deviceMetrics", "takes": [["self", "MCPViewport"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"self":{"deviceScaleFactor":3,"height":844,"mobile":false,"width":280}}, "out": {"deviceScaleFactor":3,"height":844,"mobile":false,"screenHeight":844,"screenWidth":280,"width":280}},
+  {"name": "edge 2", "in": {"self":{"deviceScaleFactor":0,"height":1,"mobile":true,"width":389}}, "out": {"deviceScaleFactor":0,"height":1,"mobile":true,"screenHeight":1,"screenWidth":389,"width":389}},
+  {"name": "edge 3", "in": {"self":{"deviceScaleFactor":3.01,"height":5,"mobile":false,"width":59}}, "out": {"deviceScaleFactor":3.01,"height":5,"mobile":false,"screenHeight":5,"screenWidth":59,"width":59}},
+  {"name": "edge 4", "in": {"self":{"deviceScaleFactor":844,"height":999,"mobile":false,"width":1}}, "out": {"deviceScaleFactor":844,"height":999,"mobile":false,"screenHeight":999,"screenWidth":1,"width":1}},
+  {"name": "edge 5", "in": {"self":{"deviceScaleFactor":2.625,"height":915,"mobile":false,"width":1280}}, "out": {"deviceScaleFactor":2.625,"height":915,"mobile":false,"screenHeight":915,"screenWidth":1280,"width":1280}},
+  {"name": "edge 6", "in": {"self":{"deviceScaleFactor":3,"height":99,"mobile":false,"width":280}}, "out": {"deviceScaleFactor":3,"height":99,"mobile":false,"screenHeight":99,"screenWidth":280,"width":280}}
+]},
+{"id": "MCPViewport.emulatedMedia(_:)", "takes": [["scheme", "MCPViewport.ColorScheme?"]], "gives": "[String: Any]", "cases": [
+  {"name": "from the tests 1", "in": {"scheme":null}, "out": {"features":[]}},
+  {"name": "from the tests 2", "in": {"scheme":"dark"}, "out": {"features":[{"name":"prefers-color-scheme","value":"dark"}]}},
+  {"name": "from the tests 3", "in": {"scheme":"light"}, "out": {"features":[{"name":"prefers-color-scheme","value":"light"}]}}
+]},
+{"id": "MCPViewport.keys", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["width","height","deviceScaleFactor","mobile"]}
+]},
+{"id": "MCPViewport.problem(name:arguments:)", "takes": [["name", "String"], ["arguments", "[String: Any]"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":{},"name":"tabs_list"}, "out": null},
+  {"name": "from the tests 2", "in": {"arguments":{"tabId":"id"},"name":"page_viewport"}, "out": "page_viewport needs width, height, deviceScaleFactor, mobile or colorScheme, or reset=true."},
+  {"name": "from the tests 3", "in": {"arguments":{"humanize":true,"path":[{"x":10,"y":20},{"x":30.5,"y":40},{"x":60,"y":45}],"tabId":"id"},"name":"page_drag"}, "out": null},
+  {"name": "from the tests 4", "in": {"arguments":{"dy":0,"tabId":"id"},"name":"page_scroll"}, "out": null},
+  {"name": "from the tests 5", "in": {"arguments":{"url":"https://a.b","width":390},"name":"tab_open"}, "out": "width, height, deviceScaleFactor and mobile need windowless=true: a sidebar tab is the size of its window."},
+  {"name": "from the tests 6", "in": {"arguments":{"body":false,"id":42,"tabId":"id"},"name":"page_network"}, "out": null},
+  {"name": "from the tests 7", "in": {"arguments":{"clean":true,"url":"https://a.b"},"name":"tab_open"}, "out": "clean=true needs windowless=true."},
+  {"name": "from the tests 8", "in": {"arguments":{"paths":["/tmp/a"],"tabId":"id","x":1,"y":1},"name":"page_upload"}, "out": null},
+  {"name": "from the tests 9", "in": {"arguments":{"action":"set","body":"{\"ok\":true}","headers":{"X-Mock":"1"},"method":"POST","status":201,"tabId":"id","url":"/api/items"},"name":"page_mock"}, "out": null},
+  {"name": "from the tests 10", "in": {"arguments":{"box":true,"includeInherited":true,"includeUserAgent":false,"limit":20,"offset":0,"properties":["color","--accent"],"selector":"#hero","tabId":"id"},"name":"page_styles"}, "out": null},
+  {"name": "from the tests 11", "in": {"arguments":{"args":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":"leaf"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}},"code":"1"},"name":"browser_repl"}, "out": null},
+  {"name": "from the tests 12", "in": {"arguments":{"colorScheme":"dark","url":"https://a.b"},"name":"tab_open"}, "out": "colorScheme needs windowless=true: a sidebar tab follows the browser's appearance."},
+  {"name": "from the tests 13", "in": {"arguments":{"reset":true,"tabId":"id","width":390},"name":"page_viewport"}, "out": "reset=true goes back to 1280x800 and the browser's color scheme: give it alone, without width, height, deviceScaleFactor, mobile or colorScheme."},
+  {"name": "from the tests 14", "in": {"arguments":{"clean":true,"url":"https://a.b","windowless":true},"name":"tab_open"}, "out": null},
+  {"name": "from the tests 15", "in": {"arguments":{"colorScheme":"dark","url":"https://a.b","width":390},"name":"tab_open"}, "out": "width, height, deviceScaleFactor, mobile and colorScheme need windowless=true: a sidebar tab follows its window and the browser's appearance."},
+  {"name": "from the tests 16", "in": {"arguments":{"clean":true,"space":"Work","url":"https://a.b","windowless":true},"name":"tab_open"}, "out": "clean=true opens in a fresh profile of its own, so space doesn't apply."},
+  {"name": "from the tests 17", "in": {"arguments":{"args":{"n":42,"nested":{"ok":true}},"code":"return args.n;","reset":true,"timeoutMs":1000},"name":"browser_repl"}, "out": null},
+  {"name": "edge 1", "in": {"arguments":{"null":[null,null,{"page_viewport":"*.example.com"}],"page_viewport":[[["null"]],"tab_opena\nb\tc",{"light":{"deviceScaleFactor":"tab_opena\nb\tc","id":"widthlight","page_viewport":"light","tab_open":"null"},"tabId":"null","tab_open":[],"width":true}]},"name":"tab_open"}, "out": null},
+  {"name": "from the tests 18", "in": {"arguments":{"tabId":"id"},"name":"page_read"}, "out": null},
+  {"name": "from the tests 19", "in": {"arguments":{"ownedOnly":true},"name":"tabs_list"}, "out": null},
+  {"name": "from the tests 20", "in": {"arguments":{"activate":true,"tabId":"id"},"name":"tab_show"}, "out": null},
+  {"name": "from the tests 21", "in": {"arguments":{"captureNetwork":true,"url":"https://a.b"},"name":"tab_open"}, "out": null},
+  {"name": "from the tests 22", "in": {"arguments":{"url":"https://example.com","windowless":true},"name":"tab_open"}, "out": null},
+  {"name": "from the tests 23", "in": {"arguments":{"paths":["/tmp/sample.txt"],"selector":"input","tabId":"id"},"name":"page_upload"}, "out": null},
+  {"name": "from the tests 24", "in": {"arguments":{"splitWith":"00000001-0000-4000-8000-000000000001","url":"https://example.com"},"name":"tab_open"}, "out": null},
+  {"name": "from the tests 25", "in": {"arguments":{"button":"right","clickCount":2,"modifiers":"Meta","tabId":"id","x":10.5,"y":20},"name":"page_click"}, "out": null}
+]},
+{"id": "MCPViewport.requested(_:current:)", "takes": [["arguments", "[String: Any]"], ["current", "MCPViewport?"]], "gives": "MCPViewport?", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":{"width":390},"current":null}, "out": {"deviceScaleFactor":1,"height":800,"mobile":false,"width":390}},
+  {"name": "from the tests 2", "in": {"arguments":{"width":280},"current":{"deviceScaleFactor":3,"height":844,"mobile":false,"width":390}}, "out": {"deviceScaleFactor":3,"height":844,"mobile":false,"width":280}},
+  {"name": "from the tests 3", "in": {"arguments":{"tabId":"id"},"current":null}, "out": null},
+  {"name": "from the tests 4", "in": {"arguments":{"colorScheme":"dark","tabId":"id"},"current":null}, "out": null},
+  {"name": "from the tests 5", "in": {"arguments":{"deviceScaleFactor":2.625,"height":915},"current":null}, "out": {"deviceScaleFactor":2.625,"height":915,"mobile":false,"width":1280}},
+  {"name": "from the tests 6", "in": {"arguments":{"url":"https://a.b","windowless":true},"current":null}, "out": null},
+  {"name": "from the tests 7", "in": {"arguments":{"mobile":true},"current":{"deviceScaleFactor":3,"height":844,"mobile":false,"width":390}}, "out": {"deviceScaleFactor":3,"height":844,"mobile":true,"width":390}},
+  {"name": "edge 1", "in": {"arguments":{"LAYOUTWIDTH":[[{"colorScheme":"A","height":"mobile","light":"no-preference","width":"dark darkhttps://a.b"},[],{"colorScheme":"width"}],{"colorScheme":["https://a.b"],"deviceScaleFactor":[],"mobile":8,"width":["colorScheme screenWidth","darkwidth","colorScheme"]},true],"dark darkhttps://a.b":[[null]],"darkhttps://a.b":false},"current":{"deviceScaleFactor":8,"height":32,"mobile":true,"width":915}}, "out": null},
+  {"name": "edge 2", "in": {"arguments":{" https://a.b ":[],"dark":{"id":844,"title":"file:///Users/me/a.pdf"},"m":false},"current":{"deviceScaleFactor":3,"height":844,"mobile":false,"width":280}}, "out": null},
+  {"name": "edge 3", "in": {"arguments":{"colorScheme":true,"width":["colorScheme",[915]]},"current":{"deviceScaleFactor":915,"height":844,"mobile":true,"width":390}}, "out": {"deviceScaleFactor":915,"height":844,"mobile":true,"width":390}},
+  {"name": "from the tests 8", "in": {"arguments":{"colorScheme":"dark"},"current":{"deviceScaleFactor":3,"height":844,"mobile":false,"width":390}}, "out": null}
+]},
+{"id": "MCPViewport.result(viewport:colorScheme:layout:)", "takes": [["viewport", "MCPViewport?"], ["colorScheme", "MCPViewport.ColorScheme?"], ["layout", "[String: Any]"]], "gives": "[String: Any]", "cases": [
+  {"name": "from the tests 1", "in": {"colorScheme":null,"layout":{"clientHeight":800,"clientWidth":1280},"viewport":null}, "out": {"deviceScaleFactor":1,"emulated":false,"height":800,"layoutHeight":800,"layoutWidth":1280,"mobile":false,"width":1280}},
+  {"name": "from the tests 2", "in": {"colorScheme":"light","layout":{},"viewport":{"deviceScaleFactor":3,"height":844,"mobile":true,"width":390}}, "out": {"colorScheme":"light","deviceScaleFactor":3,"emulated":true,"height":844,"mobile":true,"width":390}},
+  {"name": "from the tests 3", "in": {"colorScheme":"dark","layout":{"clientHeight":800,"clientWidth":1280},"viewport":null}, "out": {"colorScheme":"dark","deviceScaleFactor":1,"emulated":true,"height":800,"layoutHeight":800,"layoutWidth":1280,"mobile":false,"width":1280}},
+  {"name": "edge 1", "in": {"colorScheme":"dark","layout":{"width":["heightlayoutWidth","heightlayoutWidth",[1,"light",true]]},"viewport":null}, "out": {"colorScheme":"dark","deviceScaleFactor":1,"emulated":true,"height":800,"mobile":false,"width":1280}},
+  {"name": "edge 2", "in": {"colorScheme":null,"layout":{},"viewport":{"deviceScaleFactor":1,"height":800,"mobile":false,"width":1340}}, "out": {"deviceScaleFactor":1,"emulated":true,"height":800,"mobile":false,"width":1340}},
+  {"name": "edge 3", "in": {"colorScheme":"light","layout":{"clientWidthwidth":"[1,2]layoutHeight","colorScheme":[false,{}]},"viewport":{"deviceScaleFactor":801,"height":1,"mobile":true,"width":800}}, "out": {"colorScheme":"light","deviceScaleFactor":801,"emulated":true,"height":1,"mobile":true,"width":800}},
+  {"name": "edge 4", "in": {"colorScheme":"dark","layout":{" ":"Colorscheme","#ff8800":99,"HTTP://LOCALHOST:3000":{"clientHeight":15,"colorScheme":{"clientWidth":false,"emulated":{"emulated":"screenHeight","layoutWidth":"clientWidth 3.5","name":"a\nb\tc"}},"layoutHeight":"CLIENTHEIGHT","layoutWidth":false}},"viewport":{"deviceScaleFactor":3,"height":800,"mobile":false,"width":16}}, "out": {"colorScheme":"dark","deviceScaleFactor":3,"emulated":true,"height":800,"mobile":false,"width":16}},
+  {"name": "edge 5", "in": {"colorScheme":"dark","layout":{"no-preference":null},"viewport":null}, "out": {"colorScheme":"dark","deviceScaleFactor":1,"emulated":true,"height":800,"mobile":false,"width":1280}},
+  {"name": "edge 6", "in": {"colorScheme":"dark","layout":{"   ":{"emulated":[["mobile","layoutWidth","   "],"mobile",50],"name":50},"Clientwidth":"layoutWidth"},"viewport":{"deviceScaleFactor":1,"height":800,"mobile":false,"width":390}}, "out": {"colorScheme":"dark","deviceScaleFactor":1,"emulated":true,"height":800,"mobile":false,"width":390}},
+  {"name": "edge 7", "in": {"colorScheme":"dark","layout":{"VALUE":{"emulated":"%2f%zz"},"clientHeight":{"colorScheme":0,"dark":"layoutHeight","layoutWidth":[false,1001]},"layoutWidth":"https://user:pw@example.om:8443/a%20b"},"viewport":{"deviceScaleFactor":3,"height":844,"mobile":true,"width":0}}, "out": {"colorScheme":"dark","deviceScaleFactor":3,"emulated":true,"height":844,"mobile":true,"width":0}},
+  {"name": "from the tests 4", "in": {"colorScheme":null,"layout":{"clientHeight":844,"clientWidth":390},"viewport":{"deviceScaleFactor":3,"height":844,"mobile":true,"width":390}}, "out": {"deviceScaleFactor":3,"emulated":true,"height":844,"layoutHeight":844,"layoutWidth":390,"mobile":true,"width":390}}
+]},
+{"id": "MCPViewport.scaleRange", "takes": [], "gives": "ClosedRange<Double>", "cases": [
+  {"name": "value", "out": [1,4]}
+]},
+{"id": "MCPViewport.sizeRange", "takes": [], "gives": "ClosedRange<Int>", "cases": [
+  {"name": "value", "out": [100,4096]}
+]},
+{"id": "MCPViewport.standard", "takes": [], "gives": "MCPViewport", "cases": [
+  {"name": "value", "out": {"deviceScaleFactor":1,"height":800,"mobile":false,"width":1280}}
+]},
+{"id": "MCPViewport.summary", "takes": [["self", "MCPViewport"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"self":{"deviceScaleFactor":2.625,"height":915,"mobile":false,"width":1280}}, "out": {"deviceScaleFactor":2.625,"height":915,"mobile":false,"width":1280}},
+  {"name": "edge 2", "in": {"self":{"deviceScaleFactor":0,"height":0,"mobile":false,"width":7}}, "out": {"deviceScaleFactor":0,"height":0,"mobile":false,"width":7}},
+  {"name": "edge 3", "in": {"self":{"deviceScaleFactor":3.99,"height":844,"mobile":false,"width":280}}, "out": {"deviceScaleFactor":3.99,"height":844,"mobile":false,"width":280}},
+  {"name": "edge 4", "in": {"self":{"deviceScaleFactor":3,"height":844,"mobile":false,"width":280}}, "out": {"deviceScaleFactor":3,"height":844,"mobile":false,"width":280}},
+  {"name": "edge 5", "in": {"self":{"deviceScaleFactor":1,"height":800,"mobile":false,"width":390}}, "out": {"deviceScaleFactor":1,"height":800,"mobile":false,"width":390}},
+  {"name": "edge 6", "in": {"self":{"deviceScaleFactor":800,"height":844,"mobile":false,"width":280}}, "out": {"deviceScaleFactor":800,"height":844,"mobile":false,"width":280}}
+]}
+]}

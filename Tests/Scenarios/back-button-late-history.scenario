@@ -1,0 +1,20 @@
+# promise: #3109
+# A page can add history by itself. Chromium skips those pages until the first click or key on it, then Back reaches
+# them, and no load says so: Back stayed dimmed and ⌘[ did nothing until the next load.
+budget rss=900 stalls50=40
+pace 0.2
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+
+cra://open?url=${PAGE}?n=one
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"history.pushState({},'','?n=two')","userGesture":false}
+wait 1
+cra://debug?sidebarAddress=untouched
+expect-log sidebar address untouched: url=\S*n=two back=0 forward=0
+
+cra://debug?cdp=Runtime.evaluate&params={"expression":"1","userGesture":true}
+until-log cra://debug?sidebarAddress=touched sidebar address touched: url=\S*n=two back=1 forward=0
+cra://action/goBack
+until-log cra://debug?back=went back went: selected=\S+n=one back=0 today=1$
+reject-log fault:

@@ -1,0 +1,28 @@
+{"format": 1, "source": "LittleBarRows.swift", "functions": [
+{"id": "LittleBarRows.action(for:in:tabsScope:editingAddress:)", "takes": [["row", "LittleBarRows.Row"], ["window", "CommandBarOpening.Window"], ["tabsScope", "Bool"], ["editingAddress", "Bool"]], "gives": "LittleBarRows.Action", "cases": [
+  {"name": "from the tests 1", "in": {"editingAddress":false,"row":"openTab","tabsScope":true,"window":"peek"}, "out": "browserWindow"},
+  {"name": "from the tests 2", "in": {"editingAddress":true,"row":"openTab","tabsScope":true,"window":"browser"}, "out": "browserWindow"},
+  {"name": "from the tests 3", "in": {"editingAddress":false,"row":"openTab","tabsScope":true,"window":"littleWindow"}, "out": "browserWindow"},
+  {"name": "from the tests 4", "in": {"editingAddress":true,"row":"archivedPage","tabsScope":false,"window":"browser"}, "out": "loadInWindow"},
+  {"name": "from the tests 5", "in": {"editingAddress":false,"row":"openTab","tabsScope":false,"window":"peek"}, "out": "browserWindow"},
+  {"name": "from the tests 6", "in": {"editingAddress":false,"row":"openTab","tabsScope":true,"window":"browser"}, "out": "browserWindow"},
+  {"name": "from the tests 7", "in": {"editingAddress":true,"row":"openTab","tabsScope":false,"window":"browser"}, "out": "browserWindow"},
+  {"name": "from the tests 8", "in": {"editingAddress":false,"row":"openTab","tabsScope":false,"window":"browser"}, "out": "browserWindow"},
+  {"name": "from the tests 9", "in": {"editingAddress":false,"row":"archivedPage","tabsScope":true,"window":"peek"}, "out": "browserWindow"},
+  {"name": "from the tests 10", "in": {"editingAddress":false,"row":"archivedPage","tabsScope":false,"window":"peek"}, "out": "browserWindow"},
+  {"name": "from the tests 11", "in": {"editingAddress":false,"row":"archivedPage","tabsScope":true,"window":"browser"}, "out": "browserWindow"},
+  {"name": "from the tests 12", "in": {"editingAddress":false,"row":"archivedPage","tabsScope":false,"window":"browser"}, "out": "browserWindow"},
+  {"name": "from the tests 13", "in": {"editingAddress":false,"row":"openTab","tabsScope":false,"window":"littleWindow"}, "out": "loadInWindow"},
+  {"name": "from the tests 14", "in": {"editingAddress":false,"row":"archivedPage","tabsScope":false,"window":"littleWindow"}, "out": "loadInWindow"},
+  {"name": "edge 1", "in": {"editingAddress":true,"row":"openTab","tabsScope":false,"window":"littleWindow"}, "out": "loadInWindow"},
+  {"name": "edge 2", "in": {"editingAddress":true,"row":"openTab","tabsScope":true,"window":"littleWindow"}, "out": "browserWindow"},
+  {"name": "edge 3", "in": {"editingAddress":true,"row":"openTab","tabsScope":false,"window":"peek"}, "out": "browserWindow"},
+  {"name": "edge 4", "in": {"editingAddress":true,"row":"openTab","tabsScope":true,"window":"peek"}, "out": "browserWindow"},
+  {"name": "edge 5", "in": {"editingAddress":true,"row":"archivedPage","tabsScope":true,"window":"browser"}, "out": "loadInWindow"},
+  {"name": "edge 6", "in": {"editingAddress":true,"row":"archivedPage","tabsScope":false,"window":"littleWindow"}, "out": "loadInWindow"},
+  {"name": "edge 7", "in": {"editingAddress":false,"row":"archivedPage","tabsScope":true,"window":"littleWindow"}, "out": "browserWindow"},
+  {"name": "edge 8", "in": {"editingAddress":true,"row":"archivedPage","tabsScope":true,"window":"littleWindow"}, "out": "browserWindow"},
+  {"name": "edge 9", "in": {"editingAddress":true,"row":"archivedPage","tabsScope":false,"window":"peek"}, "out": "browserWindow"},
+  {"name": "edge 10", "in": {"editingAddress":true,"row":"archivedPage","tabsScope":true,"window":"peek"}, "out": "browserWindow"}
+]}
+]}

@@ -91,6 +91,12 @@ final class MCPCDP {
     /// A timed-out or cancelled print can still create a Chromium stream later.
     /// Release that orphan even though no caller remains to consume the response.
     private func discardResource(_ method: String, result: [String: Any]) {
+        if method == MCPPage.addStartScript, let identifier = result["identifier"] as? String,
+           let data = try? JSONSerialization.data(withJSONObject: ["identifier": identifier]) {
+            // Its answer came after the call was given up: nobody else knows this script's identifier.
+            browser.sendDevToolsMethod("Page.removeScriptToEvaluateOnNewDocument", params: String(decoding: data, as: UTF8.self)) { _, _ in }
+            return
+        }
         guard method == "Page.printToPDF", let stream = result["stream"] as? String else { return }
         discardStream(stream)
     }
@@ -172,7 +178,7 @@ final class MCPCDP {
         }
     }
     static func content(_ value: Any) throws -> [String: Any] {
-        MCPProtocol.content(String(decoding: try JSONSerialization.data(withJSONObject: value, options: [.withoutEscapingSlashes]), as: UTF8.self))
+        try MCPProtocol.content(json: value)
     }
     @MainActor
     private final class Reply {
@@ -210,6 +216,10 @@ final class MCPPage {
     private var networkLog = MCPNetworkLog()
     private var networkRequestURLs = MCPRequestURLMap()
     private var mockLifecycle = MCPMockLifecycle()
+    private var initScripts = MCPInitScriptStore()
+    private lazy var recording = MCPPageRecording(self)
+    /// A replay answers this page's requests: page_recording's stop ends it, and the toast says so.
+    var isReplaying: Bool { recording.isReplaying }
     var allowsScriptsProvider: () -> Bool = { false }
     var headerOwnersProvider: () -> Set<UUID> = { [] }
     /// Image pixels per CSS pixel of the last inline viewport page_screenshot; x/y arguments use the same pixels.
@@ -221,7 +231,7 @@ final class MCPPage {
     /// Soft-protection signal for reclamation: active mocks/Fetch interception, network capture, or console capture.
     var isObserving: Bool {
         !mockLifecycle.store.rules.isEmpty || mockLifecycle.fetchEnabled || mockLifecycle.fetchMayBeEnabled
-            || networkLog.isCapturing || capturingConsole
+            || networkLog.isCapturing || capturingConsole || !initScripts.scripts.isEmpty || recording.isActive
     }
 
     init(_ browser: CraBrowser, tabID: UUID? = nil) {
@@ -368,7 +378,7 @@ final class MCPPage {
         Self.dialogs.removeValue(forKey: ObjectIdentifier(browser))
         Self.dialogWaiters.removeValue(forKey: ObjectIdentifier(browser))
         Self.fileChoosers.removeValue(forKey: ObjectIdentifier(browser))
-        clearMocks()
+        clearOverrides()
         networkRequestURLs.removeAll()
         guard !browser.isClosed else { return }
         if !browser.isAgent { browser.sendDevToolsMethod("Emulation.setFocusEmulationEnabled", params: #"{"enabled":false}"#) { _, _ in } }
@@ -440,7 +450,12 @@ final class MCPPage {
         case "Network.requestWillBeSent", "Network.requestWillBeSentExtraInfo",
              "Network.responseReceived", "Network.responseReceivedExtraInfo",
              "Network.loadingFinished", "Network.loadingFailed":
-            if (networkLog.isCapturing || !networkUsers.isEmpty), let object = Self.json(params) { networkEvent(method, object) }
+            guard networkLog.isCapturing || !networkUsers.isEmpty || recording.isActive, let object = Self.json(params) else { return }
+            networkEvent(method, object)
+            recording.networkEvent(method, object)
+        case "Network.webSocketCreated", "Network.webSocketHandshakeResponseReceived", "Network.webSocketFrameSent",
+             "Network.webSocketFrameReceived", "Network.webSocketFrameError", "Network.webSocketClosed", "Network.eventSourceMessageReceived":
+            if recording.isActive, let object = Self.json(params) { recording.networkEvent(method, object) }
         case "Runtime.consoleAPICalled" where capturingConsole:
             guard let object = Self.json(params) else { return }
             releaseObjects(console.recordConsoleAPI(object))
@@ -478,6 +493,10 @@ final class MCPPage {
                 let url = frame["url"] as? String ?? ""
                 if mockLifecycle.store.shouldClearOnNavigation(to: url) { clearMocks() }
             }
+            if initScripts.leaves(for: frame["url"] as? String ?? "", unreachableURL: frame["unreachableUrl"] as? String) {
+                unregister(initScripts.clearAll())
+            }
+            recording.navigated(to: frame["url"] as? String ?? "", unreachableURL: frame["unreachableUrl"] as? String)
         case "Page.navigatedWithinDocument":
             guard let object = Self.json(params) else { return }
             pendingNavigation.didNavigateWithinDocument(
@@ -850,6 +869,13 @@ final class MCPPage {
             ))
         case "page_styles":
             return try await styles(arguments, cdp: cdp)
+        case "page_init_script":
+            return try await initScript(arguments, cdp: cdp, allowsScripts: allowsScripts, owner: owner)
+        case "page_recording":
+            guard allowsScripts else {
+                throw MCPCDP.Failure(message: MCPRecording.disabledReason, code: .toolDisabled, setting: "allowsScripts")
+            }
+            return try await recording.run(arguments, cdp: cdp, owner: owner, mocked: !mockLifecycle.store.rules.isEmpty)
         case "page_mock":
             return try await mock(arguments, cdp: cdp, allowsScripts: allowsScripts, owner: owner)
         case "page_console":
@@ -1000,14 +1026,27 @@ final class MCPPage {
         }
     }
 
-    func clearMocks() {
+    private func clearMocks() {
         applyMockEffect(mockLifecycle.clearAll(browserClosed: browser.isClosed))
     }
 
-    /// The sessions with a mock on this page.
-    var mockOwners: Set<UUID> { Set(mockLifecycle.store.rules.compactMap(\.ownerID)) }
+    /// The sessions with a mock, a start script or a recording on this page.
+    var overrideOwners: Set<UUID> { Set(mockLifecycle.store.rules.compactMap(\.ownerID)).union(initScripts.owners).union(recording.owners) }
 
-    func clearMocks(for owner: UUID) {
+    /// Mocks, start scripts, a recording or its replay: what an agent changed about how the page loads.
+    func clearOverrides() {
+        clearMocks()
+        unregister(initScripts.clearAll())
+        recording.clear()
+    }
+
+    func clearOverrides(for owner: UUID) {
+        clearMocks(for: owner)
+        unregister(initScripts.clear(ownerID: owner))
+        recording.clear(for: owner)
+    }
+
+    private func clearMocks(for owner: UUID) {
         applyMockEffect(mockLifecycle.clearOwner(
             owner,
             attached: attached,
@@ -1020,7 +1059,7 @@ final class MCPPage {
     /// any pending navigation before user handoff.
     func clearAndPauseObservation() {
         pendingNavigation.clear()
-        clearMocks()
+        clearOverrides()
         eventWindows.removeAll()
         downloadEndings = MCPDownloadEndings()
         if networkLog.isCapturing || !networkUsers.isEmpty {
@@ -1097,6 +1136,9 @@ final class MCPPage {
             }
         case "set":
             let frame = try await cdp.frame()
+            guard !recording.isReplaying else {
+                throw MCPCDP.Failure(message: "This tab is replaying a recording, which answers every request. Stop it first (page_recording stop).", code: .invalidArgument)
+            }
             guard attached, allowsScriptsProvider() else {
                 let scriptsOn = allowsScriptsProvider()
                 throw MCPCDP.Failure(message: scriptsOn ? "Mock setup interrupted." : MCPMock.disabledReason,
@@ -1128,6 +1170,7 @@ final class MCPPage {
     private func handleRequestPaused(_ params: String) {
         guard let object = Self.json(params),
               let requestId = object["requestId"] as? String else { return }
+        if recording.requestPaused(object) { return }
         let request = object["request"] as? [String: Any]
         let url = request?["url"] as? String
         let method = request?["method"] as? String ?? "GET"
@@ -1141,6 +1184,11 @@ final class MCPPage {
             failParams["requestId"] = requestId
             sendFetchResolution("Fetch.failRequest", params: failParams, requestId: requestId)
         }
+    }
+
+    /// A paused request's answer from a replay.
+    func resolveRequest(_ method: String, _ params: [String: Any]) {
+        sendFetchResolution(method, params: params, requestId: params["requestId"] as? String ?? "")
     }
 
     private func sendFetchResolution(_ method: String, params: [String: Any], requestId: String) {
@@ -1162,6 +1210,80 @@ final class MCPPage {
         guard !browser.isClosed,
               let data = try? JSONSerialization.data(withJSONObject: ["requestId": requestId]) else { return }
         browser.sendDevToolsMethod("Fetch.continueRequest", params: String(decoding: data, as: UTF8.self)) { _, _ in }
+    }
+
+    // MARK: Start scripts
+
+    /// Only for an agent that asks, on a local page whose Page domain its session already has on (attach).
+    static let addStartScript = "Page.addScriptToEvaluateOnNewDocument"
+
+    /// page_init_script: JavaScript that runs on a local page before the page's own (#3221).
+    private func initScript(_ arguments: [String: Any], cdp: MCPCDP, allowsScripts: Bool, owner: UUID?) async throws -> [String: Any] {
+        guard !(browser is WebKitBrowser) else {
+            throw MCPCDP.Failure(message: "Start scripts are only available in Cra's Chromium engine.", code: .pageUnavailable)
+        }
+        guard allowsScripts else {
+            throw MCPCDP.Failure(message: MCPInitScript.disabledReason, code: .toolDisabled, setting: "allowsScripts")
+        }
+        switch arguments["action"] as? String ?? "" {
+        case "list":
+            return try MCPCDP.content(initScripts.listPayload(for: owner))
+        case "remove":
+            switch initScripts.remove(id: arguments["id"] as? String, ownerID: owner) {
+            case .failure(let failure): throw MCPCDP.Failure(message: failure.message, code: .invalidArgument)
+            case .success(let gone):
+                for script in gone {
+                    guard let identifier = script.identifier else { continue }
+                    _ = try await cdp.call("Page.removeScriptToEvaluateOnNewDocument", ["identifier": identifier], timeout: 5, cleanup: true)
+                }
+                return try MCPCDP.content(["status": "removed", "removed": gone.map(\.id)])
+            }
+        case "add":
+            let script = arguments["script"] as? String ?? ""
+            let frame = try await cdp.frame()
+            let url = frame["url"] as? String ?? ""
+            guard LoopbackOrigin(urlString: url) != nil else { throw MCPCDP.Failure(message: MCPInitScript.notLocal, code: .invalidArgument) }
+            // By itself first: a script that doesn't compile would do nothing, load after load, without a word.
+            // As a function's body, which is how it runs, so text that would close the function around it is refused too.
+            let literal = String(decoding: try JSONSerialization.data(withJSONObject: [script]), as: UTF8.self)
+            _ = try await cdp.call("Runtime.evaluate", ["expression": "void new Function(\(literal)[0])", "contextId": try await cdp.context(for: frame)], timeout: 5)
+            if initScripts.leaves(for: url, unreachableURL: nil) { unregister(initScripts.clearAll()) }
+            guard attached, allowsScriptsProvider() else {
+                throw MCPCDP.Failure(message: attached ? MCPInitScript.disabledReason : MCPInitScript.interrupted, code: attached ? .toolDisabled : .failed,
+                                     setting: attached ? "allowsScripts" : nil)
+            }
+            let id: String, source: String
+            switch initScripts.add(script: script, tabURL: url, ownerID: owner) {
+            case .failure(let failure): throw MCPCDP.Failure(message: failure.message, code: .invalidArgument)
+            case .success(let added): (id, source) = added
+            }
+            do {
+                // cleanup: an answer that comes after a Take Over still gives the identifier that takes the script out again.
+                let answer = try await cdp.call(Self.addStartScript, ["source": source], timeout: 5, cleanup: true)
+                guard let identifier = answer["identifier"] as? String else { throw MCPCDP.Failure(message: "Chromium didn't take the script.") }
+                guard initScripts.registered(id, as: identifier) else {
+                    removeStartScript(identifier)
+                    throw MCPCDP.Failure(message: MCPInitScript.interrupted)
+                }
+            } catch {
+                _ = initScripts.remove(id: id, ownerID: owner)
+                throw error
+            }
+            try cdp.check()
+            return try MCPCDP.content(["status": "added", "id": id, "origin": initScripts.origin?.originString ?? "",
+                                       "next": "It runs from the next load on. Reload with page_history to run it now."])
+        default:
+            throw MCPCDP.Failure(message: MCPInitScript.problem(arguments: arguments) ?? "Invalid arguments.", code: .invalidArgument)
+        }
+    }
+
+    private func unregister(_ gone: [MCPInitScriptStore.Script]) {
+        for identifier in gone.compactMap(\.identifier) { removeStartScript(identifier) }
+    }
+
+    func removeStartScript(_ identifier: String) {
+        guard !browser.isClosed, let data = try? JSONSerialization.data(withJSONObject: ["identifier": identifier]) else { return }
+        browser.sendDevToolsMethod("Page.removeScriptToEvaluateOnNewDocument", params: String(decoding: data, as: UTF8.self)) { _, _ in }
     }
 
     // MARK: Styles
@@ -1352,7 +1474,7 @@ final class MCPPage {
     /// so `page_click`, `page_hover` and `page_scroll` x/y coordinates stay mapped to the viewport.
     /// Writes an exported artifact (PDF or `saveToFile=true` screenshot) to a new `0600` file
     /// inside this profile's private `mcp-exports` folder without following symlinks or overwriting.
-    private static func writePrivateExport(_ data: Data, filename: String, label: String = "screenshot") throws -> URL {
+    static func writePrivateExport(_ data: Data, filename: String, label: String = "screenshot") throws -> URL {
         let folder = AppPaths.file("mcp-exports")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         let directoryFD = open(folder.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
@@ -1956,6 +2078,7 @@ final class MCPPage {
         }
         var elements: [[String: Any]] = []
         var budget = MCPSnapshotBudget(offset: offset, maxElements: maxElements)
+        var unreferenced = 0
         func emit(_ index: Int, depth: Int, allowedNodeIDs: Set<String>? = nil) throws {
             let nodes = trees[index]
             let suppressed = suppressedByTree[index]
@@ -1991,14 +2114,20 @@ final class MCPPage {
                                 row[key] = normalized
                             }
                         }
-                        if !Self.nonRefRoles.contains(role), let backend, let ref = references.reference(node: backend, document: document) {
-                            row["ref"] = ref
-                            refInfo.record(ref, role: role, name: label)
+                        var lostRef = false
+                        if !Self.nonRefRoles.contains(role), let backend {
+                            if let ref = references.reference(node: backend, document: document) {
+                                row["ref"] = ref
+                                refInfo.record(ref, role: role, name: label)
+                            } else {
+                                lostRef = true
+                            }
                         }
                         if let backend, crossSite.contains(backend) { row["crossSite"] = "Content of another site: use page_screenshot and x/y." }
                         let rowBytes = MCPSnapshotBudget.estimatedJSONBytes(of: row)
                         if budget.accept(rowBytes: rowBytes, role: role) {
                             elements.append(row)
+                            if lostRef { unreferenced += 1 }
                         }
                     }
                 }
@@ -2020,6 +2149,7 @@ final class MCPPage {
         var result: [String: Any] = ["url": frame["url"] ?? "", "elements": elements, "truncated": budget.cutoff != nil,
                                      "frames": frameCount, "contentTrust": "untrusted", "document": document]
         if let rootRef { result["rootRef"] = rootRef }
+        if let notice = MCPReferences.limitNotice(unreferenced: unreferenced) { result["refLimit"] = notice }
         if let reason = budget.cutoff { result["truncatedBy"] = reason.rawValue }
         if let nextOffset = budget.nextOffset { result["nextOffset"] = nextOffset }
         if let hint = budget.hint { result["hint"] = hint }
@@ -2038,6 +2168,28 @@ final class MCPPage {
               let rows = snapshot["elements"] as? [[String: Any]] else { return nil }
         let same = rows.filter { $0["role"] as? String == info.role && $0["name"] as? String == info.name && $0["ref"] as? String != ref }
         return same.count == 1 ? same[0]["ref"] as? String : nil
+    }
+
+    // MARK: Locators
+
+    /// The ref of the one element `locator` names, looked up until `deadline` (#3223). The element may still be disabled
+    /// or covered: MCPInput refuses it before any input, and the server looks again.
+    func locate(_ locator: MCPLocator, timeoutMs: Int, until deadline: ContinuousClock.Instant,
+                cdp: MCPCDP) async throws -> (ref: String, reference: (node: Int, document: String)) {
+        while true {
+            var found = MCPLocator.Found.none
+            do {
+                found = locator.find(in: try await collect(cdp, query: locator.name)["elements"] as? [[String: Any]] ?? [])
+                if case .one(let ref) = found { return (ref, try await resolve(ref, cdp: cdp)) }
+            } catch let failure as MCPCDP.Failure where failure.dialog == nil {
+                // The page moved to another document while it was read.
+                try cdp.check()
+            }
+            guard ContinuousClock.now < deadline else {
+                throw MCPCDP.Failure(message: locator.message(found, timeoutMs: timeoutMs), code: .referenceUnavailable)
+            }
+            try await Task.sleep(for: .milliseconds(MCPLocator.pauseMs))
+        }
     }
 
     // MARK: Changes after an action
@@ -2128,6 +2280,7 @@ final class MCPPage {
         }
         let writes = networkLog.writes(after: before.network)
         if !writes.isEmpty { out["network"] = writes }
+        if let refLimit = rows["refLimit"] { out["refLimit"] = refLimit }
         if unsettled { out["unsettled"] = "The page was still busy 1.5 s after the action; read it again to be sure." }
         if let site = MCPSiteNotes.site(url), url != before.url, MCPSiteNotes.site(before.url) != site,
            let notes = cdp.notesPlace(site).flatMap({ MCPPage.notes(for: site, at: $0) }), !notes.isEmpty { out["notes"] = String(notes.prefix(1000)) }

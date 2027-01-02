@@ -1,0 +1,12 @@
+{"format": 1, "source": "StandardNetworkRules.swift", "functions": [
+{"id": "StandardNetworkRules.lines", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["||evolutionadv.it/evo-vignetta$script,third-party"]}
+]},
+{"id": "StandardNetworkRules.lines(builtInSources:)", "takes": [["builtInSources", "[String]"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"builtInSources":["\n","ad","||evolutionadv.it/evo-vignetta"]}, "out": ["||evolutionadv.it/evo-vignetta$script,third-party"]},
+  {"name": "edge 2", "in": {"builtInSources":["script","\n"]}, "out": ["||evolutionadv.it/evo-vignetta$script,third-party"]},
+  {"name": "edge 3", "in": {"builtInSources":["www.adnkronos.com"]}, "out": ["||evolutionadv.it/evo-vignetta$script,third-party"]},
+  {"name": "edge 4", "in": {"builtInSources":[]}, "out": []},
+  {"name": "word ||evolutionadv.it/evo-vignetta$script,third-party", "in": {"builtInSources":["||evolutionadv.it/evo-vignetta$script,third-party","\n"]}, "out": ["||evolutionadv.it/evo-vignetta$script,third-party"]}
+]}
+]}

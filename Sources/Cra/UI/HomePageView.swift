@@ -167,6 +167,7 @@ final class HomePageView: NSView, HomeDesignHost {
     var debugScope: String { (view as? RiseHomeView)?.debugScope ?? "none" }
     func debugRemove(_ text: String) -> NSView? { (view as? RiseHomeView)?.debugRemove(text) }
     func debugScroll(_ points: Int32) -> String { (view as? RiseHomeView)?.debugScroll(points) ?? "none" }
+    func debugMic(hovered: Bool) -> String { (view as? RiseHomeView)?.debugMic(hovered: hovered) ?? "none" }
     func debugPressSiteMenu(host: String, item: String) -> String {
         (view as? RiseHomeView)?.debugPressSiteMenu(host: host, item: item) ?? "no cards"
     }

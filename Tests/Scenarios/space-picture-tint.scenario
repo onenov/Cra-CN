@@ -1,12 +1,16 @@
-# A space's own picture (Change Space Icon… ▸ Image) of one colour takes the theme's ink, open or closed, as a symbol does.
+# promise: #3100
+# A space's own picture (Change Space Icon… ▸ Image) in black, white or grey takes the theme's ink, open or closed, as a
+# symbol does. One of a real colour has it while its space is open and takes the ink while it's closed (#3100).
 # One of several colours has them while its space is open and is in two shades of the ink while it's closed (#2014).
 # Choosing an emoji after a picture leaves only the emoji in the dock.
 pace 0.5
 cra://debug?windowSize=1280x800
 cra://debug?spaceIconImage=${FIXTURES}/../../brand/cra-segments-mono.svg
-expect-log space icon image: one colour=true$
+expect-log space icon image: colours=neutral tinted=true$
 cra://debug?spaceDockPictures=one
 expect-log space dock pictures one: image picture tinted$
+cra://debug?spaceHeaderPicture=one
+expect-log space header picture one: tinted$
 cra://action/newSpace
 wait 1
 cra://debug?spaceCreation=type:Other
@@ -16,8 +20,20 @@ cra://debug?spaceDockPictures=one-closed
 expect-log space dock pictures one-closed: image picture tinted, 
 cra://action/space1
 wait 1
+cra://debug?spaceIconImage=${FIXTURES}/SpaceIcons/one-colour-teal.svg
+expect-log space icon image: colours=one tinted=false$
+cra://debug?spaceDockPictures=teal
+expect-log space dock pictures teal: image picture, 
+cra://debug?spaceHeaderPicture=teal
+expect-log space header picture teal: own colours$
+cra://action/space2
+wait 1
+cra://debug?spaceDockPictures=teal-closed
+expect-log space dock pictures teal-closed: image picture tinted, 
+cra://action/space1
+wait 1
 cra://debug?spaceIconImage=${FIXTURES}/../../brand/cra-segments.svg
-expect-log space icon image: one colour=false$
+expect-log space icon image: colours=several tinted=false$
 cra://debug?spaceDockPictures=two
 expect-log space dock pictures two: image picture, 
 cra://action/space2

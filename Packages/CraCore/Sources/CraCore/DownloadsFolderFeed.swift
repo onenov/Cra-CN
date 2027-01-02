@@ -38,10 +38,13 @@ public enum DownloadsFolderFeed {
     public struct Newest: Sendable {
         public private(set) var files: [File] = []
         let hidden: Set<String>
+        let clearedAt: Date?
         let limit: Int
 
-        public init(hidden: Set<String> = [], limit: Int = DownloadsFolderFeed.readLimit) {
+        /// `clearedAt`: when Clear Downloads last emptied the list (#652): only what arrived or changed since is kept.
+        public init(hidden: Set<String> = [], clearedAt: Date? = nil, limit: Int = DownloadsFolderFeed.readLimit) {
             self.hidden = hidden
+            self.clearedAt = clearedAt
             self.limit = limit
         }
 
@@ -51,7 +54,7 @@ public enum DownloadsFolderFeed {
         }
 
         public mutating func add(_ file: File) {
-            guard wants(file.path) else { return }
+            guard wants(file.path), clearedAt.map({ file.date > $0 }) ?? true else { return }
             if files.count == limit, let last = files.last, !Self.newer(file, than: last) { return }
             let at = files.firstIndex { Self.newer(file, than: $0) } ?? files.count
             files.insert(file, at: at)

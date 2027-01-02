@@ -1,0 +1,36 @@
+# promise: #3109
+# The tab's history menu right after a relaunch, as an update does it (#3109): Back's right-click and the held swipe list the
+# pages from before it, and the ones opened since.
+budget rss=900 stalls50=60
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+cra://open?url=${PAGE}?n=one
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"location.href='${PAGE}?n=two'","userGesture":true}
+wait 1.5
+cra://debug?cdp=Runtime.evaluate&params={"expression":"location.href='${PAGE}?n=three'","userGesture":true}
+wait 1.5
+relaunch
+cra://debug?clickAt=238,23&button=right
+wait 1
+expect-log back-forward menu: back, 2 rows
+cra://debug?historyMenu=restored
+expect-log history menu restored: rows=2
+cra://debug?clickAt=238,23&button=right
+wait 0.5
+
+cra://debug?cdp=Runtime.evaluate&params={"expression":"location.href='${PAGE}?n=four'","userGesture":true}
+wait 1.5
+cra://debug?holdSwipe=back
+wait 1
+cra://debug?historyMenu=held
+expect-log history menu held: rows=3
+cra://debug?holdSwipe=lift
+wait 1
+cra://debug?back=lifted
+expect-log back lifted: selected=\S+n=three back=1
+cra://debug?clickAt=238,23&button=right
+wait 1
+cra://debug?historyMenu=after
+expect-log history menu after: rows=2

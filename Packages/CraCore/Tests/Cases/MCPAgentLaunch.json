@@ -1,0 +1,187 @@
+{"format": 1, "source": "MCPAgentLaunch.swift", "functions": [
+{"id": "MCPAgentLaunch.activatesAtLaunch(environment:measured:autoUpdate:headless:)", "takes": [["environment", "[String: String]"], ["measured", "Bool"], ["autoUpdate", "Bool"], ["headless", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"autoUpdate":false,"environment":{},"headless":true,"measured":false}, "out": false},
+  {"name": "from the tests 2", "in": {"autoUpdate":false,"environment":{},"headless":false,"measured":false}, "out": true},
+  {"name": "edge 1", "in": {"autoUpdate":true,"environment":{"--env":"--env"},"headless":false,"measured":true}, "out": false},
+  {"name": "edge 2", "in": {"autoUpdate":false,"environment":{"1":"/usr/bin","what is this?":"file:///Users/"},"headless":false,"measured":true}, "out": false},
+  {"name": "edge 3", "in": {"autoUpdate":false,"environment":{"--env":"CRA_DATA_DIRthe rest kept, the data folder too","FILE":"/usr/bin","file:///Users/me/a.pdf":"--args"},"headless":false,"measured":true}, "out": false},
+  {"name": "from the tests 3", "in": {"autoUpdate":false,"environment":{},"headless":false,"measured":true}, "out": false},
+  {"name": "from the tests 4", "in": {"autoUpdate":true,"environment":{},"headless":false,"measured":false}, "out": false},
+  {"name": "from the tests 5", "in": {"autoUpdate":false,"environment":{"CRA_LAUNCHED_BY_AGENT":"0"},"headless":false,"measured":false}, "out": true},
+  {"name": "from the tests 6", "in": {"autoUpdate":false,"environment":{"CRA_LAUNCHED_BY_AGENT":"1"},"headless":false,"measured":false}, "out": false}
+]},
+{"id": "MCPAgentLaunch.afterConnectFailed(code:agentsOn:copies:environment:closedAgo:)", "takes": [["code", "Int32"], ["agentsOn", "Bool"], ["copies", "MCPAgentLaunch.Copies"], ["environment", "[String: String]"], ["closedAgo", "Double?"]], "gives": "MCPAgentLaunch.NoSocket", "cases": [
+  {"name": "edge 1", "in": {"agentsOn":false,"closedAgo":300,"code":300,"copies":"otherFoldersOnly","environment":{"1":" 1 ","Cra MCP is unavailable. Check Cra ▸ Settings ▸ AI ▸ Agents ▸ Allow local agents to control Cra in the running browser. ":"1","true":"Cra MCP is unavailable. Check Cra ▸ Settings ▸ AI ▸ Agents ▸ Allow local agents to control Cra in the running browser. "}}, "out": "fail"},
+  {"name": "edge 2", "in": {"agentsOn":true,"closedAgo":1,"code":2,"copies":"none","environment":{}}, "out": {"waitForReturn":[19]}},
+  {"name": "edge 3", "in": {"agentsOn":false,"closedAgo":null,"code":0,"copies":"none","environment":{"--ENV":"--ENV","||ads.example.com^":" 1 "}}, "out": "fail"},
+  {"name": "edge 4", "in": {"agentsOn":true,"closedAgo":null,"code":2,"copies":"none","environment":{}}, "out": {"openCra":{"newCopy":false}}},
+  {"name": "edge 5", "in": {"agentsOn":false,"closedAgo":4,"code":300,"copies":"otherFoldersOnly","environment":{"-n":"-n"}}, "out": "fail"},
+  {"name": "edge 6", "in": {"agentsOn":false,"closedAgo":5.01,"code":2,"copies":"thisFolder","environment":{}}, "out": "agentsOff"},
+  {"name": "edge 7", "in": {"agentsOn":true,"closedAgo":300,"code":2,"copies":"thisFolder","environment":{"":"Hello World"}}, "out": "waitForCra"},
+  {"name": "edge 8", "in": {"agentsOn":true,"closedAgo":null,"code":2,"copies":"otherFoldersOnly","environment":{}}, "out": {"openCra":{"newCopy":true}}},
+  {"name": "from the tests 1", "in": {"agentsOn":false,"closedAgo":5,"code":2,"copies":"none","environment":{}}, "out": "agentsOff"},
+  {"name": "from the tests 2", "in": {"agentsOn":true,"closedAgo":20,"code":2,"copies":"none","environment":{}}, "out": {"openCra":{"newCopy":false}}},
+  {"name": "from the tests 3", "in": {"agentsOn":true,"closedAgo":5,"code":61,"copies":"none","environment":{}}, "out": {"waitForReturn":[15]}},
+  {"name": "from the tests 4", "in": {"agentsOn":false,"closedAgo":5,"code":61,"copies":"none","environment":{}}, "out": "agentsOff"},
+  {"name": "from the tests 5", "in": {"agentsOn":true,"closedAgo":20,"code":61,"copies":"none","environment":{}}, "out": {"openCra":{"newCopy":false}}},
+  {"name": "from the tests 6", "in": {"agentsOn":false,"closedAgo":null,"code":2,"copies":"none","environment":{}}, "out": "agentsOff"},
+  {"name": "from the tests 7", "in": {"agentsOn":true,"closedAgo":null,"code":13,"copies":"none","environment":{}}, "out": "fail"},
+  {"name": "from the tests 8", "in": {"agentsOn":true,"closedAgo":null,"code":61,"copies":"none","environment":{}}, "out": {"openCra":{"newCopy":false}}}
+]},
+{"id": "MCPAgentLaunch.agentsOffMessage", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Agents are turned off in Cra ▸ Settings ▸ AI ▸ Agents: turn on Allow local agents to control Cra."}
+]},
+{"id": "MCPAgentLaunch.closeCheck", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "MCPAgentLaunch.closedOnPurpose(sameSocket:running:)", "takes": [["sameSocket", "Bool"], ["running", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"running":false,"sameSocket":false}, "out": false},
+  {"name": "edge 2", "in": {"running":false,"sameSocket":true}, "out": false},
+  {"name": "edge 3", "in": {"running":true,"sameSocket":false}, "out": false},
+  {"name": "edge 4", "in": {"running":true,"sameSocket":true}, "out": true}
+]},
+{"id": "MCPAgentLaunch.connectWait", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 45}
+]},
+{"id": "MCPAgentLaunch.copies(running:wanted:defaultFolder:)", "takes": [["running", "[String?]"], ["wanted", "String?"], ["defaultFolder", "String"]], "gives": "MCPAgentLaunch.Copies", "cases": [
+  {"name": "edge 1", "in": {"defaultFolder":"Cra MCP is unavailable. Check Cra ▸ Settings ▸ AI ▸ Agents ▸ Allow local agents to control Cra in the running browser. ","running":["3.5","Agents are turned off in Cra ▸ Settings ▸ AI ▸ Agents: turn on Allow local agents to control Cra.",null],"wanted":"CRA_DAT"}, "out": "otherFoldersOnly"},
+  {"name": "edge 2", "in": {"defaultFolder":"not_running","running":[null],"wanted":null}, "out": "thisFolder"},
+  {"name": "edge 3", "in": {"defaultFolder":"cmd+shift+t","running":[],"wanted":"not_running"}, "out": "none"},
+  {"name": "edge 4", "in": {"defaultFolder":"Mcp socket permissions are too broad.","running":["https://example.com/a?b=1","1result"],"wanted":"OK"}, "out": "otherFoldersOnly"},
+  {"name": "edge 5", "in": {"defaultFolder":"cra-boost:eJx","running":["code-a","#FFF","permission_denied","not_runningpermission_denied","HTTPS://EXAMPLE.COM/A?B=1","-a"],"wanted":"cmd+shift+t"}, "out": "otherFoldersOnly"},
+  {"name": "edge 6", "in": {"defaultFolder":"Not_running","running":["code-a","#FFF","permission_denied","not_runningpermission_denied",null,"HTTPS://EXAMPLE.COM/A?B=1","-a"],"wanted":"chrome://settings"}, "out": "otherFoldersOnly"},
+  {"name": "edge 7", "in": {"defaultFolder":"Not_running","running":["github.com/a/b","code-a","#FFF","permission_denied","not_runningpermission_denied",null,"HTTPS://EXAMPLE.COM/A?B=1","-a"],"wanted":"chrome://settings"}, "out": "otherFoldersOnly"},
+  {"name": "edge 8", "in": {"defaultFolder":"cra","running":["--args",null,null],"wanted":null}, "out": "thisFolder"},
+  {"name": "edge 9", "in": {"defaultFolder":"CRA_LAUNCHED_BY_AGENT","running":["github.com/a/b","code-a","#FFF","permission_denied","not_runningpermission_denied",null,"HTTPS://EXAMPLE.COM/A?B=1","-a","103"],"wanted":"%2F%zz"}, "out": "otherFoldersOnly"},
+  {"name": "from the tests 1", "in": {"defaultFolder":"/tmp/Cra","running":["/tmp/own"],"wanted":null}, "out": "otherFoldersOnly"},
+  {"name": "from the tests 2", "in": {"defaultFolder":"/tmp/Cra","running":[null],"wanted":"/tmp/own"}, "out": "otherFoldersOnly"},
+  {"name": "from the tests 3", "in": {"defaultFolder":"/tmp/Cra","running":["/tmp/own/"],"wanted":"/tmp/own"}, "out": "thisFolder"},
+  {"name": "from the tests 4", "in": {"defaultFolder":"/tmp/cra-copies-00000001-0000-4000-8000-000000000001/Cra","running":[],"wanted":null}, "out": "none"}
+]},
+{"id": "MCPAgentLaunch.dataFolder(socketPath:defaultFolder:environment:)", "takes": [["socketPath", "String"], ["defaultFolder", "String"], ["environment", "[String: String]"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"defaultFolder":"mailto:a@example.com","environment":{"ma":".cra"},"socketPath":"mailto:a@example.com"}, "out": ""},
+  {"name": "edge 2", "in": {"defaultFolder":"sub.example.co.uk--user-data-dir=/tmp/headed-profile","environment":{},"socketPath":"javascript:alert(1)"}, "out": ""},
+  {"name": "edge 3", "in": {"defaultFolder":"CRA_LAUNCHED_BY_AGENT","environment":{"--user-data-dir=/tmp/ignored":"-a","CRA_DATA_DIR":"a download is in progress"},"socketPath":"-a"}, "out": "a download is in progress"},
+  {"name": "edge 4", "in": {"defaultFolder":"","environment":{"-n":"file","Agents are turned off in Cra ▸ Settings ▸ AI ▸ Agents: turn on Allow local agents to control Cra.":"HTTPS"},"socketPath":"1"}, "out": null},
+  {"name": "edge 5", "in": {"defaultFolder":"JAVASCRIPT:ALERT(1)","environment":{"--user-data-dir=/tmp/copy/Chromium":"CRA_DATA_DIR","--user-data-dir=/tmp/pw-profile":"file","mcp.sock/A":"Cra.file"},"socketPath":"A"}, "out": ""},
+  {"name": "edge 6", "in": {"defaultFolder":"--user-data-dir=/tmp/headed-profile","environment":{"3.5":"what is this?","Moved/Cra http://localhost:3000":"Cra"},"socketPath":"<B CLASS=\"X\">&AMP;</B>"}, "out": "<B CLASS=\"X\">&AMP;<"},
+  {"name": "from the tests 1", "in": {"defaultFolder":"/tmp/cra-launch-00000001-0000-4000-8000-000000000001/Cra","environment":{},"socketPath":"/tmp/cra-launch-00000001-0000-4000-8000-000000000001/Cra/mcp.sock"}, "out": null},
+  {"name": "from the tests 2", "in": {"defaultFolder":"/tmp/cra-launch-00000001-0000-4000-8000-000000000001/Cra","environment":{},"socketPath":"/tmp/cra-launch-00000001-0000-4000-8000-000000000001/copy/mcp.sock"}, "out": "/tmp/cra-launch-00000001-0000-4000-8000-000000000001/copy"},
+  {"name": "from the tests 3", "in": {"defaultFolder":"/tmp/cra-launch-00000001-0000-4000-8000-000000000001/Cra","environment":{"CRA_DATA_DIR":""},"socketPath":"/tmp/cra-launch-00000001-0000-4000-8000-000000000001/copy/mcp.sock"}, "out": "/tmp/cra-launch-00000001-0000-4000-8000-000000000001/copy"},
+  {"name": "word cra", "in": {"defaultFolder":"/tmp/cra-launch-00000001-0000-4000-8000-000000000001/Cra","environment":{},"socketPath":"/tmp/cra-launch-00000001-0000-4000-8000-000000000001/Cra/mcp.sock"}, "out": null}
+]},
+{"id": "MCPAgentLaunch.environment(procargs:)", "takes": [["bytes", "[UInt8]"]], "gives": "[String: String]", "cases": [
+  {"name": "edge 1", "in": {"bytes":[0]}, "out": {}},
+  {"name": "edge 2", "in": {"bytes":[0,232]}, "out": {}},
+  {"name": "edge 3", "in": {"bytes":[5,0,0]}, "out": {}},
+  {"name": "edge 4", "in": {"bytes":[1,102,2,2,4,3,5,25]}, "out": {}},
+  {"name": "edge 5", "in": {"bytes":[2,65,2,0,0,2]}, "out": {}},
+  {"name": "edge 6", "in": {"bytes":[1,2,2,4,5]}, "out": {}},
+  {"name": "edge 7", "in": {"bytes":[1,2,2,4,5,25]}, "out": {}},
+  {"name": "edge 8", "in": {"bytes":[2,65,2,0,0,2,2]}, "out": {}},
+  {"name": "edge 9", "in": {"bytes":[91,2,65,2,0,0,2]}, "out": {}},
+  {"name": "from the tests 1", "in": {"bytes":[]}, "out": {}},
+  {"name": "from the tests 2", "in": {"bytes":[3,0,0,0,47,65,112,112,108,105,99,97,116,105,111,110,115,47,67,114,97,46,97,112,112,47,67,111,110,116,101,110,116,115,47,77,97,99,79,83,47,67,114,97,0,0,0,0,47,65,112,112,108,105,99,97,116,105,111,110,115,47,67,114,97,46,97,112,112,47,67,111,110,116,101,110,116,115,47,77,97,99,79,83,47,67,114,97,0,0,45,78,83,68,111,99,117,109,101,110,116,82,101,118,105,115,105,111,110,115,68,101,98,117,103,77,111,100,101,0,72,79,77,69,61,47,85,115,101,114,115,47,109,101,0,67,82,65,95,68,65,84,65,95,68,73,82,61,47,116,109,112,47,97,61,98,0,78,79,69,81,85,65,76,83,0,0,65,70,84,69,82,61,105,103,110,111,114,101,100,0]}, "out": {"CRA_DATA_DIR":"/tmp/a=b","HOME":"/Users/me"}}
+]},
+{"id": "MCPAgentLaunch.environmentKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "CRA_LAUNCHED_BY_AGENT"}
+]},
+{"id": "MCPAgentLaunch.noOpenKey", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "CRA_MCP_NO_OPEN"}
+]},
+{"id": "MCPAgentLaunch.openArguments(bundle:dataFolder:copies:othersRun:urls:)", "takes": [["bundle", "String"], ["dataFolder", "String?"], ["copies", "MCPAgentLaunch.Copies"], ["othersRun", "Bool"], ["urls", "[URL]"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"bundle":"--env","copies":"otherFoldersOnly","dataFolder":null,"othersRun":false,"urls":["192.18.0.1","file/Applications/Cra.app","/Applications/Cra.app","HTTPS://EXAMPLE.COM/A?B=1","cra-boost:eJx","ABOUT:BLANK"]}, "out": ["-n","-a","--env","192.18.0.1","file/Applications/Cra.app","/Applications/Cra.app","HTTPS://EXAMPLE.COM/A?B=1","cra-boost:eJx","ABOUT:BLANK"]},
+  {"name": "edge 2", "in": {"bundle":"","copies":"thisFolder","dataFolder":"--env","othersRun":false,"urls":["/Applications/Cra.app"]}, "out": ["--env","CRA_DATA_DIR=--env","-a","","/Applications/Cra.app"]},
+  {"name": "edge 3", "in": {"bundle":"cr","copies":"thisFolder","dataFolder":"-n CRA_DATA_DIR","othersRun":false,"urls":["/Applications/Cra.app","chrome://settings","Mailto:a@example.com","sub.example.co.uk","a/b/c.txt","https://example.com/a?b=1"]}, "out": ["--env","CRA_DATA_DIR=-n CRA_DATA_DIR","-a","cr","/Applications/Cra.app","chrome://settings","Mailto:a@example.com","sub.example.co.uk","a/b/c.txt","https://example.com/a?b=1"]},
+  {"name": "edge 4", "in": {"bundle":"https","copies":"none","dataFolder":null,"othersRun":false,"urls":[]}, "out": ["-a","https"]},
+  {"name": "edge 5", "in": {"bundle":"cra/Applications/Cra.app","copies":"none","dataFolder":"https","othersRun":false,"urls":["cra-boost:eJx","https://user:pw@example.com:8443/a%20b"]}, "out": ["--env","CRA_DATA_DIR=https","-a","cra/Applications/Cra.app","cra-boost:eJx","https://user:pw@example.com:8443/a%20b"]},
+  {"name": "edge 6", "in": {"bundle":"https","copies":"thisFolder","dataFolder":"sub.example.co.uk","othersRun":true,"urls":["--env.cra","/Applications/Cra.app","sub.example.co.uk","/Applications/Cra.app"]}, "out": ["--env","CRA_DATA_DIR=sub.example.co.uk","-a","https","--env.cra","/Applications/Cra.app","sub.example.co.uk","/Applications/Cra.app"]},
+  {"name": "edge 7", "in": {"bundle":"-n","copies":"otherFoldersOnly","dataFolder":null,"othersRun":true,"urls":["cra-boost:Jx"]}, "out": ["-n","-a","-n","cra-boost:Jx"]},
+  {"name": "edge 8", "in": {"bundle":"CRA_DATA_DIR=/tmp/own/file","copies":"thisFolder","dataFolder":"http ","othersRun":true,"urls":[]}, "out": ["-n","--env","CRA_DATA_DIR=http ","-a","CRA_DATA_DIR=/tmp/own/file","--args"]},
+  {"name": "edge 9", "in": {"bundle":"Cra_data_dir=","copies":"thisFolder","dataFolder":"cra","othersRun":true,"urls":["http://localhost:3000","https://example.com/a?b=1","mailto:a@example.comhttps"]}, "out": ["--env","CRA_DATA_DIR=cra","-a","Cra_data_dir=","http://localhost:3000","https://example.com/a?b=1","mailto:a@example.comhttps"]},
+  {"name": "edge 10", "in": {"bundle":"Cra_data_dir=","copies":"thisFolder","dataFolder":"cra","othersRun":true,"urls":["http://localhost:3000","mailto:a@example.comhttps","https://example.com/a?b=1"]}, "out": ["--env","CRA_DATA_DIR=cra","-a","Cra_data_dir=","http://localhost:3000","mailto:a@example.comhttps","https://example.com/a?b=1"]},
+  {"name": "from the tests 1", "in": {"bundle":"/Applications/Cra.app","copies":"none","dataFolder":null,"othersRun":false,"urls":["https://example.com/a?b=1","cra-boost:eJx"]}, "out": ["-a","/Applications/Cra.app","https://example.com/a?b=1","cra-boost:eJx"]},
+  {"name": "from the tests 2", "in": {"bundle":"/Applications/Cra.app","copies":"thisFolder","dataFolder":null,"othersRun":true,"urls":["https://example.com/a?b=1","cra-boost:eJx"]}, "out": ["-a","/Applications/Cra.app","https://example.com/a?b=1","cra-boost:eJx"]},
+  {"name": "from the tests 3", "in": {"bundle":"/Applications/Cra.app","copies":"thisFolder","dataFolder":null,"othersRun":false,"urls":["https://example.com/a?b=1","cra-boost:eJx"]}, "out": ["-a","/Applications/Cra.app","https://example.com/a?b=1","cra-boost:eJx"]},
+  {"name": "from the tests 4", "in": {"bundle":"/Applications/Cra.app","copies":"thisFolder","dataFolder":null,"othersRun":true,"urls":["https://example.com/a?b=1","file:///tmp/a%20b.html"]}, "out": ["-n","-a","/Applications/Cra.app","--args","https://example.com/a?b=1","file:///tmp/a%20b.html"]},
+  {"name": "from the tests 5", "in": {"bundle":"/Applications/Cra.app","copies":"otherFoldersOnly","dataFolder":"/tmp/own","othersRun":true,"urls":["https://example.com/a?b=1","cra-boost:eJx"]}, "out": ["-n","--env","CRA_DATA_DIR=/tmp/own","-a","/Applications/Cra.app","https://example.com/a?b=1","cra-boost:eJx"]},
+  {"name": "from the tests 6", "in": {"bundle":"/Applications/Cra.app","copies":"thisFolder","dataFolder":"/tmp/own","othersRun":true,"urls":["https://example.com/a?b=1","file:///tmp/a%20b.html"]}, "out": ["-n","--env","CRA_DATA_DIR=/tmp/own","-a","/Applications/Cra.app","--args","https://example.com/a?b=1","file:///tmp/a%20b.html"]},
+  {"name": "word -a", "in": {"bundle":"-a","copies":"none","dataFolder":null,"othersRun":false,"urls":[]}, "out": ["-a","-a"]},
+  {"name": "word --args", "in": {"bundle":"--args=/tmp/own/file","copies":"thisFolder","dataFolder":"http ","othersRun":true,"urls":[]}, "out": ["-n","--env","CRA_DATA_DIR=http ","-a","--args=/tmp/own/file","--args"]}
+]},
+{"id": "MCPAgentLaunch.opensCra(afterConnectError:)", "takes": [["code", "Int32"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"code":23}, "out": false},
+  {"name": "edge 2", "in": {"code":2}, "out": true},
+  {"name": "from the tests 1", "in": {"code":61}, "out": true}
+]},
+{"id": "MCPAgentLaunch.othersRun(running:wanted:defaultFolder:)", "takes": [["running", "[String?]"], ["wanted", "String?"], ["defaultFolder", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"defaultFolder":" CRA_DATA_DIR=/TMP/OWN ","running":["CRA_DATA_DIR=/TMP/OWN",null],"wanted":null}, "out": true},
+  {"name": "edge 2", "in": {"defaultFolder":"CRAMCP_NO_OPEN","running":[null],"wanted":"CRAMCP_NO_OPEN"}, "out": false},
+  {"name": "edge 3", "in": {"defaultFolder":"HTTPS://EXAMPLE.COM/A?B=1","running":[null,"%2F%zz"],"wanted":null}, "out": true},
+  {"name": "edge 4", "in": {"defaultFolder":"/tmp/own/tmp/Cra","running":[null,null,"/Applications/Cra.app/tmp/own"],"wanted":null}, "out": true},
+  {"name": "edge 5", "in": {"defaultFolder":"CRA_LAUNCHED_BY_AGENT","running":[],"wanted":null}, "out": false},
+  {"name": "edge 6", "in": {"defaultFolder":"about:blank/tmp/Cra","running":[null,null,"https://www.example.com/path/page.html?q=1&b=two#part"],"wanted":"Https://www.example.com/path/page.html?q=1&b=two#part"}, "out": true},
+  {"name": "edge 7", "in": {"defaultFolder":"-a","running":["https","/tmp/own",null,null],"wanted":null}, "out": true},
+  {"name": "edge 8", "in": {"defaultFolder":"1","running":["/tmp/own","tmp/own","/tmp/own","   ","CRA_DATA_DIR=/tmp/own","../../ETC"],"wanted":"/tmp/own"}, "out": true},
+  {"name": "from the tests 1", "in": {"defaultFolder":"/tmp/Cra","running":[null],"wanted":null}, "out": false},
+  {"name": "from the tests 2", "in": {"defaultFolder":"/tmp/Cra","running":["/tmp/Cra"],"wanted":null}, "out": false},
+  {"name": "from the tests 3", "in": {"defaultFolder":"/tmp/Cra","running":["/tmp/own/"],"wanted":"/tmp/own"}, "out": false}
+]},
+{"id": "MCPAgentLaunch.relaunchEnvironment(_:)", "takes": [["environment", "[String: String]"]], "gives": "[String: String]", "cases": [
+  {"name": "edge 1", "in": {"environment":{}}, "out": {}},
+  {"name": "edge 2", "in": {"environment":{"/tmp/agent-cra":"--env","null":"/tmp/agent-cra"}}, "out": {"/tmp/agent-cra":"--env","null":"/tmp/agent-cra"}},
+  {"name": "edge 3", "in": {"environment":{"/tmp/agent-cra":"THE REST KEPT, THE DATA FOLDER TOO"}}, "out": {"/tmp/agent-cra":"THE REST KEPT, THE DATA FOLDER TOO"}},
+  {"name": "edge 4", "in": {"environment":{"1CRA_DATA_DIR":"a dialog is open","CRA_DATA_DIR":"a dialog is open/tmp/agent-cra","Hello WorldCRA_DATA_DIR":"-1"}}, "out": {"1CRA_DATA_DIR":"a dialog is open","CRA_DATA_DIR":"a dialog is open/tmp/agent-cra","Hello WorldCRA_DATA_DIR":"-1"}},
+  {"name": "edge 5", "in": {"environment":{"CRA_DATA_DIR":"CRA_DATA_DIR=/usr/bin"}}, "out": {"CRA_DATA_DIR":"CRA_DATA_DIR=/usr/bin"}},
+  {"name": "edge 6", "in": {"environment":{"github.com/a/b":"/usr/bin","the rest kept, the data folder too.CRA_DATA_DIR=":"%2F%zz"}}, "out": {"github.com/a/b":"/usr/bin","the rest kept, the data folder too.CRA_DATA_DIR=":"%2F%zz"}},
+  {"name": "word cra", "in": {"environment":{"/tmp/agent-cra":"--env","null":"/tmp/agent-cra"}}, "out": {"/tmp/agent-cra":"--env","null":"/tmp/agent-cra"}}
+]},
+{"id": "MCPAgentLaunch.retryInterval", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]},
+{"id": "MCPAgentLaunch.returnWait", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 20}
+]},
+{"id": "MCPAgentLaunch.runningDataFolder(environment:)", "takes": [["environment", "[String: String]"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"environment":{"/Applications/Cra.app/Contents/MacOS/Cra":"through a link","CRA_DATA_DIR":"CRA_DATA_DIR","CRA_DATA_DIR.https://example.com/":"CRA_DATA_DIR"}}, "out": "CRA_DATA_DIR"},
+  {"name": "edge 2", "in": {"environment":{"CRA_DATA_DIR":"https://www.example.com/path/page.html?q=1&b=two#partCRA_DATA_DIR"}}, "out": "https://www.example.com/path/page.html?q=1&b=two#partCRA_DATA_DIR"},
+  {"name": "edge 3", "in": {"environment":{"CRA_DATA_DIR":"through a link","through a link/Applications/Cra.app/Contents/MacOS/Cra":"/CRA_MCP_NO_OPEN"}}, "out": "through a link"},
+  {"name": "edge 4", "in": {"environment":{"CRA_DATA_DIR.-a":"CRA_DATA_DIR file","Cra_data_dir":".Cra_data_dir"}}, "out": null},
+  {"name": "edge 5", "in": {"environment":{"":"","CRA_DATA_DIR":"/Applications/Cra.app/Contents/MacOS/Crathrough a link"}}, "out": "/Applications/Cra.app/Contents/MacOS/Crathrough a link"},
+  {"name": "edge 6", "in": {"environment":{"/Applications/Cra.app/Contents/MacOS/Cra":"--env","CRA_DATA_DIR":"what is this?"}}, "out": "what is this?"},
+  {"name": "from the tests 1", "in": {"environment":{}}, "out": null}
+]},
+{"id": "MCPAgentLaunch.unavailableMessage(_:)", "takes": [["error", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"error":"CRA MCP IS UNAVAILABLE. CHECK CRA ▸ SETTINGS ▸ AI ▸ AGENTS ▸ ALLOW LOCAL AGENTS TO CONTROL CRA IN THE RUNNING BROWSER. "}, "out": "Cra MCP is unavailable. Check Cra ▸ Settings ▸ AI ▸ Agents ▸ Allow local agents to control Cra in the running browser. CRA MCP IS UNAVAILABLE. CHECK CRA ▸ SETTINGS ▸ AI ▸ AGENTS ▸ ALLOW LOCAL AGENTS TO CONTROL CRA IN THE RUNNING BROWSER. "},
+  {"name": "edge 2", "in": {"error":"  spaced  out "}, "out": "Cra MCP is unavailable. Check Cra ▸ Settings ▸ AI ▸ Agents ▸ Allow local agents to control Cra in the running browser.   spaced  out "},
+  {"name": "edge 3", "in": {"error":"Settings has no Advanced pane since 0.1.71"}, "out": "Cra MCP is unavailable. Check Cra ▸ Settings ▸ AI ▸ Agents ▸ Allow local agents to control Cra in the running browser. Settings has no Advanced pane since 0.1.71"},
+  {"name": "edge 4", "in": {"error":"mailto:a@example.com"}, "out": "Cra MCP is unavailable. Check Cra ▸ Settings ▸ AI ▸ Agents ▸ Allow local agents to control Cra in the running browser. mailto:a@example.com"},
+  {"name": "edge 5", "in": {"error":"Settings ▸ AI ▸ Agents ▸ Allow local agents to control Cra"}, "out": "Cra MCP is unavailable. Check Cra ▸ Settings ▸ AI ▸ Agents ▸ Allow local agents to control Cra in the running browser. Settings ▸ AI ▸ Agents ▸ Allow local agents to control Cra"},
+  {"name": "edge 6", "in": {"error":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "out": "Cra MCP is unavailable. Check Cra ▸ Settings ▸ AI ▸ Agents ▸ Allow local agents to control Cra in the running browser. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+]},
+{"id": "MCPAutoQuit.blockedRetry", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "MCPAutoQuit.blocker(downloadsRunning:dialogOpen:)", "takes": [["downloadsRunning", "Bool"], ["dialogOpen", "Bool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"dialogOpen":false,"downloadsRunning":false}, "out": null},
+  {"name": "edge 2", "in": {"dialogOpen":true,"downloadsRunning":false}, "out": "a dialog is open"},
+  {"name": "edge 3", "in": {"dialogOpen":false,"downloadsRunning":true}, "out": "a download is in progress"},
+  {"name": "edge 4", "in": {"dialogOpen":true,"downloadsRunning":true}, "out": "a download is in progress"}
+]},
+{"id": "MCPAutoQuit.connected()", "takes": [["self", "MCPAutoQuit"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"launchedByAgent":false}}, "out": {"self":{"changed":{"everConnected":true}}}}
+]},
+{"id": "MCPAutoQuit.firstConnectionGrace", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 90}
+]},
+{"id": "MCPAutoQuit.idleGrace", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 15}
+]},
+{"id": "MCPAutoQuit.plan(clients:)", "takes": [["self", "MCPAutoQuit"], ["clients", "Int"]], "gives": "MCPAutoQuit.Plan", "cases": [
+  {"name": "edge 1", "in": {"clients":50,"self":{"launchedByAgent":true}}, "out": "stay"},
+  {"name": "edge 2", "in": {"clients":0,"self":{"launchedByAgent":true}}, "out": {"quit":{"after":90}}}
+]},
+{"id": "MCPAutoQuit.userActed()", "takes": [["self", "MCPAutoQuit"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"launchedByAgent":false}}, "out": {"self":{"changed":{"userTookOver":true}}}}
+]}
+]}

@@ -1,0 +1,59 @@
+{"format": 1, "source": "CommandBarExclusions.swift", "functions": [
+{"id": "CommandBarExclusions.adding(_:to:)", "takes": [["url", "String?"], ["sites", "[String]"]], "gives": "[String]?", "cases": [
+  {"name": "from the tests 1", "in": {"sites":[],"url":""}, "out": null},
+  {"name": "from the tests 2", "in": {"sites":["example.com"],"url":"https://example.com/"}, "out": null},
+  {"name": "from the tests 3", "in": {"sites":["example.com"],"url":"https://news.example.com/"}, "out": null},
+  {"name": "from the tests 4", "in": {"sites":["news.example.com"],"url":"https://example.com/"}, "out": ["news.example.com","example.com"]},
+  {"name": "from the tests 5", "in": {"sites":[],"url":"chrome://settings/"}, "out": null},
+  {"name": "from the tests 6", "in": {"sites":[],"url":null}, "out": null},
+  {"name": "from the tests 7", "in": {"sites":["other.net"],"url":"https://www.example.com/a?b=c"}, "out": ["other.net","example.com"]},
+  {"name": "edge 1", "in": {"sites":[" - "],"url":"www."}, "out": [" - ","www"]},
+  {"name": "edge 2", "in": {"sites":["other.net","news.","https://www.example.com/a?b=c"],"url":"a"}, "out": ["other.net","news.","https://www.example.com/a?b=c","a"]},
+  {"name": "from the tests 8", "in": {"sites":[],"url":"about:blank"}, "out": null}
+]},
+{"id": "CommandBarExclusions.domain(_:)", "takes": [["input", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"input":"127.0.0.1"}, "out": "127.0.0.1"},
+  {"name": "from the tests 2", "in": {"input":""}, "out": null},
+  {"name": "from the tests 3", "in": {"input":"localhost"}, "out": "localhost"},
+  {"name": "from the tests 4", "in": {"input":"other.net"}, "out": "other.net"},
+  {"name": "from the tests 5", "in": {"input":"chrome://settings/"}, "out": null},
+  {"name": "from the tests 6", "in": {"input":"https://-example.com/"}, "out": null},
+  {"name": "from the tests 7", "in": {"input":"https://example.com./"}, "out": "example.com"},
+  {"name": "from the tests 8", "in": {"input":"https://caffè.example/"}, "out": "xn--caff-8oa.example"},
+  {"name": "from the tests 9", "in": {"input":"HTTPS://WWW.Example.com/blog"}, "out": "example.com"},
+  {"name": "edge 1", "in": {"input":"07"}, "out": "07"},
+  {"name": "edge 2", "in": {"input":"a//c.txt"}, "out": "a"},
+  {"name": "edge 3", "in": {"input":" cmd+shift+t "}, "out": null},
+  {"name": "edge 4", "in": {"input":"."}, "out": null},
+  {"name": "from the tests 10", "in": {"input":"about:blank"}, "out": null},
+  {"name": "from the tests 11", "in": {"input":"example.com"}, "out": "example.com"},
+  {"name": "from the tests 12", "in": {"input":"example.org"}, "out": "example.org"},
+  {"name": "from the tests 13", "in": {"input":"news.example.com"}, "out": "news.example.com"},
+  {"name": "from the tests 14", "in": {"input":"https://example.com/"}, "out": "example.com"},
+  {"name": "from the tests 15", "in": {"input":"https://.example.com/"}, "out": null},
+  {"name": "from the tests 16", "in": {"input":"http://127.0.0.1:8080/"}, "out": "127.0.0.1"},
+  {"name": "from the tests 17", "in": {"input":"https://foo.localhost/"}, "out": "foo.localhost"}
+]},
+{"id": "CommandBarExclusions.excludesSite(_:)", "takes": [["self", "CommandBarExclusions"], ["url", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"sites":["example.com","https://other.net/?q=example.com","-","https://news.example.com/a","","example.com"]},"url":null}, "out": false},
+  {"name": "edge 2", "in": {"self":{"sites":["file:///Users/me/a.pdf","-"]},"url":"example.com:443/a"}, "out": false},
+  {"name": "edge 3", "in": {"self":{"sites":["https://example.com/","https://example.com/","HTTPS://EXAMPLE.COM/","007"]},"url":"https://example.com.other.net/"}, "out": false},
+  {"name": "edge 4", "in": {"self":{"sites":["-","https://example.com/","."]},"url":null}, "out": false},
+  {"name": "edge 5", "in": {"self":{"sites":["a,b;c"]},"url":"."}, "out": false},
+  {"name": "edge 6", "in": {"self":{"sites":["https://www.news.example.com/a"]},"url":null}, "out": false},
+  {"name": "edge 7", "in": {"self":{"sites":[".","https://other.net/?q=example.com"]},"url":null}, "out": false},
+  {"name": "edge 8", "in": {"self":{"sites":[" https://WWW.Example.com/path ","{\"A\":1}"," https://WWW.Example.com/path ","0","https://mail.example.com/a","https://example.com.other.net/#ff8800"]},"url":"https://www.news.example.com/aHTTPS://WWW.Example.com/blog"}, "out": true},
+  {"name": "edge 9", "in": {"self":{"sites":["https://example.com./","https://mail.example.com/a","www."]},"url":"http"}, "out": false},
+  {"name": "edge 10", "in": {"self":{"sites":["http://127.0.0.1:8080/","http://127.0.0.1:8080/"]},"url":"https://example.127.0.0.1/"}, "out": false}
+]},
+{"id": "CommandBarExclusions.isEmpty", "takes": [["self", "CommandBarExclusions"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"sites":["http","http",":9}",":9}example.com"]}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"sites":["{\"a","{\"a","https://","h",".","https://"]}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"sites":["https://example.com","chrome://settings","https://example.com"]}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"sites":["://"]}}, "out": true},
+  {"name": "edge 5", "in": {"self":{"sites":["chrome://settings","{"," 192.168.0.1 "," 192.168.0.1 "]}}, "out": false},
+  {"name": "edge 6", "in": {"self":{"sites":["a list that can't be read costs no other setting0","commandBarExcludedSites"]}}, "out": false},
+  {"name": "edge 7", "in": {"self":{"sites":[","]}}, "out": true},
+  {"name": "edge 8", "in": {"self":{"sites":["example"]}}, "out": false}
+]}
+]}

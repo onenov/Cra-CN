@@ -1,0 +1,12 @@
+{"format": 1, "source": "SettingsTabBarLook.swift", "functions": [
+{"id": "SettingsTabBarLook.forMacOS(major:)", "takes": [["major", "Int"]], "gives": "SettingsTabBarLook", "cases": [
+  {"name": "from the tests 1", "in": {"major":14}, "out": {"barLiftDark":0,"barShadeLight":0,"glassPill":false,"pillFillDark":0,"pillRimDark":0}},
+  {"name": "from the tests 2", "in": {"major":27}, "out": {"barLiftDark":0.036,"barShadeLight":0,"glassPill":true,"pillFillDark":0.126,"pillRimDark":0.075}}
+]},
+{"id": "SettingsTabBarLook.outlined", "takes": [], "gives": "SettingsTabBarLook", "cases": [
+  {"name": "value", "out": {"barLiftDark":0,"barShadeLight":0,"glassPill":false,"pillFillDark":0,"pillRimDark":0}}
+]},
+{"id": "SettingsTabBarLook.toolbar27", "takes": [], "gives": "SettingsTabBarLook", "cases": [
+  {"name": "value", "out": {"barLiftDark":0.036,"barShadeLight":0,"glassPill":true,"pillFillDark":0.126,"pillRimDark":0.075}}
+]}
+]}

@@ -1,8 +1,10 @@
 import AppKit
 import CraEngine
+import Security
 
 /// Cra.app replaced while this Cra starts (AppReplacedAtLaunch, crash-app-replaced-at-launch): run just before Chrome
-/// starts. Returns when the engine is whole; otherwise waits for the copy that replaces this one, opens it and quits.
+/// starts, and before anything needs Cra's Keychain key. Returns when the engine is whole and the app on disk is this
+/// build; otherwise waits for the copy that replaces this one, opens it and quits.
 @MainActor
 enum ReplacedAtLaunch {
     static func check() {
@@ -11,9 +13,10 @@ enum ReplacedAtLaunch {
                                                  version: CraEngineRuntime.chromiumVersion())
         let environment = ProcessInfo.processInfo.environment
         let reopened = environment[AppReplacedAtLaunch.reopenedKey] == "1"
-        var step = AppReplacedAtLaunch.atLaunch(engineWhole: FileManager.default.fileExists(atPath: own), reopened: reopened)
+        let engineWhole = FileManager.default.fileExists(atPath: own)
+        var step = AppReplacedAtLaunch.atLaunch(engineWhole: engineWhole, codeChanged: codeChanged, reopened: reopened)
         guard step != .start else { return }
-        CraLog.note("the engine's files are gone (\(own)): Cra.app is being replaced, \(reopened ? "quits" : "waits for the new copy")")
+        CraLog.note("\(engineWhole ? "the app on disk is another build now" : "the engine's files are gone (\(own))"): Cra.app is being replaced, \(reopened ? "quits" : "waits for the new copy")")
         let installed = AppReplacedAtLaunch.engineData(frameworks: frameworks, framework: EngineFramework.name, version: nil)
         let began = Date()
         while step == .wait {
@@ -38,6 +41,14 @@ enum ReplacedAtLaunch {
             _ = AppDialog(title: L10n.tr("Cra was replaced while it opened"), message: L10n.tr("Open Cra again.")).runModal()
             exit(0)
         }
+    }
+
+    /// Whether macOS finds another build at this process's place on disk. Nothing else it can say about the code counts.
+    /// Takes a few milliseconds.
+    private static var codeChanged: Bool {
+        var code: SecCode?
+        guard SecCodeCopySelf([], &code) == errSecSuccess, let code else { return false }
+        return SecCodeCheckValidity(code, [], nil) == errSecCSStaticCodeChanged
     }
 
     /// The copy now at Cra's place, once this one has gone: by its binary for a Cra on a data folder of its own

@@ -1,8 +1,13 @@
 import CoreGraphics
 import Foundation
 
-/// Dragging a route in the Air Traffic Control sheet: the first match wins, so the order is part of what a route does.
+/// Layout and ordering in Air Traffic Control. The first matching route wins.
 public enum LinkRouteList {
+    /// Keep + at the top as the first address scrolls away, then let it leave with the last address (#3112).
+    public static func addAddressOffset(scrolled: CGFloat, step: CGFloat, additional: Int) -> CGFloat {
+        max(0, min(scrolled, step * CGFloat(additional)))
+    }
+
     /// The list with the route at `index`, counted in the list as it is afterwards and clamped to it. An unknown id
     /// leaves the list alone.
     public static func moved(_ routes: [LinkRoute], id: UUID, to index: Int) -> [LinkRoute] {

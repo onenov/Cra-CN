@@ -1,0 +1,11 @@
+# promise: crash-writing-tools-no-view
+# Writing Tools picked in a page's right-click menu, with the text it was opened for gone by then: macOS raises
+# NSInvalidArgumentException ("nil view provided") out of the menu's action, and Cra quit. The hook raises the same from
+# the same action. Cra says so in the log and goes on.
+budget rss=700 stalls50=10
+cra://open?url=${PAGE}?n=writing
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?writingToolsThrows=menu
+expect-log Cra Writing Tools didn't open: NSInvalidArgumentException: .*nil view provided
+expect-log writing tools menu: still running$
+reject-log fault:

@@ -1,0 +1,15 @@
+{"format": 1, "source": "TypedAddress.swift", "functions": [
+{"id": "TypedAddress.begins(_:)", "takes": [["self", "TypedAddress"], ["url", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"typed":"/"},"url":" "}, "out": false},
+  {"name": "edge 2", "in": {"self":{"typed":"https://bücher.example/a"},"url":" 1 "}, "out": false},
+  {"name": "edge 3", "in": {"self":{"typed":"Github.com/a/b"},"url":"https://bücher.example/a"}, "out": false},
+  {"name": "edge 4", "in": {"self":{"typed":"cra:/"},"url":"/"}, "out": false},
+  {"name": "edge 5", "in": {"self":{"typed":"https://bücher.example/a"},"url":"https://duckd"}, "out": false},
+  {"name": "edge 6", "in": {"self":{"typed":"https://bücher.example/a"},"url":"chrome://settings"}, "out": false},
+  {"name": "edge 7", "in": {"self":{"typed":"/"},"url":"a/b/c.txt"}, "out": false},
+  {"name": "edge 8", "in": {"self":{"typed":"https://bücher.example/a"},"url":"a\nb\tchttps://bücher.example/a"}, "out": false},
+  {"name": "edge 9", "in": {"self":{"typed":"https://bücher.example/a"},"url":"www."}, "out": false},
+  {"name": "edge 10", "in": {"self":{"typed":"https://bücher.example/a"},"url":"https"}, "out": false},
+  {"name": "edge 11", "in": {"self":{"typed":"https://bücher.example/a"},"url":"key=value"}, "out": false}
+]}
+]}

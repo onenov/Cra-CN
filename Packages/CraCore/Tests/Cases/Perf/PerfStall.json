@@ -1,0 +1,111 @@
+{"format": 1, "source": "Perf/PerfStall.swift", "functions": [
+{"id": "PerfMark read and written", "takes": [["json", "PerfMark"]], "gives": "PerfMark", "cases": [
+  {"name": "edge 1", "in": {"json":{"at":12,"label":"kCFRunLoopDefaultMode"}}, "out": {"at":12,"label":"kCFRunLoopDefaultMode"}},
+  {"name": "edge 2", "in": {"json":{"at":2,"label":"\n"}}, "out": {"at":2,"label":"\n"}},
+  {"name": "edge 3", "in": {"json":{"at":100.5,"label":"page-shown"}}, "out": {"at":100.5,"label":"page-shown"}},
+  {"name": "edge 4", "in": {"json":{"at":10,"label":""}}, "out": {"at":10,"label":""}},
+  {"name": "edge 5", "in": {"json":{"at":100,"label":"A\nB\tC"}}, "out": {"at":100,"label":"A\nB\tC"}},
+  {"name": "edge 6", "in": {"json":{"at":-1.01,"label":"<b class=\"x\">&amp;</b>chrome://settings"}}, "out": {"at":-1.01,"label":"<b class=\"x\">&amp;</b>chrome://settings"}},
+  {"name": "edge 7", "in": {"json":{"at":100,"label":"swipe-begin"}}, "out": {"at":100,"label":"swipe-begin"}},
+  {"name": "edge 8", "in": {"json":{"at":100.5,"label":"modal"}}, "out": {"at":100.5,"label":"modal"}},
+  {"name": "edge 9", "in": {"json":{"at":1231.691,"label":"COMMON"}}, "out": {"at":1231.691,"label":"COMMON"}},
+  {"name": "edge 10", "in": {"json":{"at":0,"label":"swipe-begin"}}, "out": {"at":0,"label":"swipe-begin"}}
+]},
+{"id": "PerfMark.clean(_:)", "takes": [["label", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"label":"page-shown"}, "out": "page-shown"},
+  {"name": "edge 1", "in": {"label":"?"}, "out": ""},
+  {"name": "edge 2", "in": {"label":"MODAL"}, "out": "MODAL"},
+  {"name": "edge 3", "in": {"label":"\n"}, "out": ""},
+  {"name": "edge 4", "in": {"label":" ? "}, "out": " "},
+  {"name": "edge 5", "in": {"label":" \n "}, "out": " "},
+  {"name": "from the tests 2", "in": {"label":"m0"}, "out": "m0"},
+  {"name": "from the tests 3", "in": {"label":"m1"}, "out": "m1"},
+  {"name": "from the tests 4", "in": {"label":"m2"}, "out": "m2"},
+  {"name": "from the tests 5", "in": {"label":"m3"}, "out": "m3"},
+  {"name": "from the tests 6", "in": {"label":"m4"}, "out": "m4"},
+  {"name": "from the tests 7", "in": {"label":"old"}, "out": "old"},
+  {"name": "from the tests 8", "in": {"label":"after"}, "out": "after"},
+  {"name": "from the tests 9", "in": {"label":"mark 0"}, "out": "mark 0"}
+]},
+{"id": "PerfStall read and written", "takes": [["json", "PerfStall"]], "gives": "PerfStall", "cases": [
+  {"name": "edge 1", "in": {"json":{"active":true,"at":200,"freeze":false,"kind":"hang","marks":[],"mode":"tracking","ms":4000,"onScreen":true,"site":"video.example.com"}}, "out": {"active":true,"at":200,"freeze":false,"kind":"hang","marks":[],"mode":"tracking","ms":4000,"onScreen":true,"site":"video.example.com"}},
+  {"name": "edge 2", "in": {"json":{"active":true,"at":101.7,"freeze":true,"kind":"long","marks":["swipe-begin","page-shown"],"mode":"default","ms":1200,"onScreen":true,"site":"video.example.com"}}, "out": {"active":true,"at":101.7,"freeze":true,"kind":"long","marks":["swipe-begin","page-shown"],"mode":"default","ms":1200,"onScreen":true,"site":"video.example.com"}},
+  {"name": "edge 3", "in": {"json":{"at":50,"freeze":false,"kind":"stall","marks":[],"mode":"default","ms":300,"site":"video.example.com"}}, "out": {"at":50,"freeze":false,"kind":"stall","marks":[],"mode":"default","ms":300,"site":"video.example.com"}},
+  {"name": "edge 4", "in": {"json":{"at":0.11,"freeze":false,"kind":"stall","marks":["cmd+shift+t*.example.com","kCFRunLoopCommonMode","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxmodal","\n"],"mode":"?key=value","ms":5,"onScreen":false,"site":"kCFRunLoopCommonModes"}}, "out": {"at":0.11,"freeze":false,"kind":"stall","marks":["cmd+shift+t*.example.com","kCFRunLoopCommonMode","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxmodal","\n"],"mode":"?key=value","ms":5,"onScreen":false,"site":"kCFRunLoopCommonModes"}},
+  {"name": "edge 5", "in": {"json":{"active":false,"at":-0.01,"freeze":true,"kind":"long","marks":["#FFF"],"mode":"Nsmodalpanelrunloopmode","ms":7.88,"onScreen":false}}, "out": {"active":false,"at":-0.01,"freeze":true,"kind":"long","marks":["#FFF"],"mode":"Nsmodalpanelrunloopmode","ms":7.88,"onScreen":false}},
+  {"name": "edge 6", "in": {"json":{"active":true,"at":5.01,"freeze":false,"kind":"long","marks":["NSModalPanelRunLoopMode","common","3.5"],"mode":"file:///Users/me/a.pdf.{\"a\":1}","ms":250}}, "out": {"active":true,"at":5.01,"freeze":false,"kind":"long","marks":["NSModalPanelRunLoopMode","common","3.5"],"mode":"file:///Users/me/a.pdf.{\"a\":1}","ms":250}},
+  {"name": "edge 7", "in": {"json":{"at":3601,"freeze":true,"kind":"long","marks":["  spaced  out ","a\nb\tc","?"],"mode":"a\nb\tc","ms":23.344,"onScreen":false,"site":"Kcfrunloopdefaultmode"}}, "out": {"at":3601,"freeze":true,"kind":"long","marks":["  spaced  out ","a\nb\tc","?"],"mode":"a\nb\tc","ms":23.344,"onScreen":false,"site":"Kcfrunloopdefaultmode"}},
+  {"name": "edge 8", "in": {"json":{"active":false,"at":8,"freeze":false,"kind":"long","marks":["NSModalPanelRunLoopMod","true","modal","NSModalPanelRunLoopModewhat is this?","Modal","modal"],"mode":"true","ms":4,"onScreen":false,"site":"tracking"}}, "out": {"active":false,"at":8,"freeze":false,"kind":"long","marks":["NSModalPanelRunLoopMod","true","modal","NSModalPanelRunLoopModewhat is this?","Modal","modal"],"mode":"true","ms":4,"onScreen":false,"site":"tracking"}},
+  {"name": "edge 9", "in": {"json":{"active":null,"at":50,"freeze":true,"kind":"stall","marks":[],"mode":"default","ms":300,"site":"video.example.com"}}, "out": {"at":50,"freeze":true,"kind":"stall","marks":[],"mode":"default","ms":300,"site":"video.example.com"}},
+  {"name": "edge 10", "in": {"json":{"active":false,"at":7,"freeze":false,"kind":"hang","marks":["kCFRunLoopCommonModes","\n","\n","\n","modal","kCFRunLoopDefaultMode"],"mode":"NSEventTrackingRunLoopMode","ms":7}}, "out": {"active":false,"at":7,"freeze":false,"kind":"hang","marks":["kCFRunLoopCommonModes","\n","\n","\n","modal","kCFRunLoopDefaultMode"],"mode":"NSEventTrackingRunLoopMode","ms":7}}
+]},
+{"id": "PerfStall.Kind read and written", "takes": [["json", "PerfStall.Kind"]], "gives": "PerfStall.Kind", "cases": [
+  {"name": "edge 1", "in": {"json":"stall"}, "out": "stall"},
+  {"name": "edge 2", "in": {"json":"long"}, "out": "long"},
+  {"name": "edge 3", "in": {"json":"hang"}, "out": "hang"}
+]},
+{"id": "PerfStallPolicy.breadcrumbs(at:ms:marks:)", "takes": [["self", "PerfStallPolicy"], ["at", "Double"], ["ms", "Double"], ["marks", "[PerfMark]"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"at":50,"marks":[{"at":100,"label":"swipe-begin"},{"at":100.5,"label":"page-shown"}],"ms":300,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": []},
+  {"name": "from the tests 2", "in": {"at":101.7,"marks":[{"at":100,"label":"swipe-begin"},{"at":100.5,"label":"page-shown"}],"ms":1200,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": ["swipe-begin","page-shown"]},
+  {"name": "edge 1", "in": {"at":257,"marks":[{"at":100.5,"label":"default"},{"at":100,"label":"swipe-begin"},{"at":257,"label":"page-shown"},{"at":100,"label":"NSEventTrackingRunLoopMode"},{"at":100,"label":"kCFRunLoopDefaultMode"},{"at":100.5,"label":"tracking"}],"ms":257,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": ["page-shown"]},
+  {"name": "edge 2", "in": {"at":64,"marks":[{"at":100,"label":"default"},{"at":0.9,"label":"\n"},{"at":100.5,"label":"page-shown"}],"ms":64,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": []},
+  {"name": "edge 3", "in": {"at":-2000,"marks":[{"at":100.5,"label":"page-shown"},{"at":100.5,"label":"page-shown"},{"at":1000,"label":"page-shown"},{"at":100.5,"label":"page-shown"},{"at":100,"label":"swipe-begin"},{"at":500,"label":"swipe-begin"}],"ms":1001,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": []},
+  {"name": "edge 4", "in": {"at":6,"marks":[{"at":100,"label":"swipe-begin"},{"at":100.5,"label":"page-shown"},{"at":100,"label":"tracking"},{"at":100,"label":"swipe-begin"},{"at":100.5,"label":"NSEventTrackingRunLoopMode"},{"at":100,"label":"swipe-begin"}],"ms":1256.01,"self":{"breadcrumbLimit":0,"longMs":255.01,"slowStackMs":801,"stallMs":256.01}}, "out": []},
+  {"name": "edge 5", "in": {"at":799,"marks":[{"at":0.1,"label":"common"}],"ms":1001,"self":{"breadcrumbLimit":0,"breadcrumbWindow":1.254,"hangMs":1,"slowStackMs":0.254,"stallMs":0.265}}, "out": []},
+  {"name": "edge 6", "in": {"at":0.1,"marks":[{"at":0.01,"label":"swipe-begin"},{"at":100,"label":"kCFRunLoop"},{"at":100,"label":"swipe-begin"}],"ms":-1000,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":0,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": ["swipe-begin"]},
+  {"name": "edge 7", "in": {"at":-1000,"marks":[{"at":100,"label":"swipe-begin"},{"at":100.5,"label":"page-shown"},{"at":0,"label":"swipe-begin"},{"at":100,"label":"<B CLASS=\"X\">&AMP;</B>"}],"ms":0,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": []},
+  {"name": "from the tests 3", "in": {"at":10,"marks":[],"ms":600,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": []},
+  {"name": "from the tests 4", "in": {"at":0,"marks":[{"at":0,"label":"mark 0"}],"ms":300,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": ["mark 0"]},
+  {"name": "from the tests 5", "in": {"at":400,"marks":[{"at":100,"label":"swipe-begin"},{"at":100.5,"label":"page-shown"}],"ms":260,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": []}
+]},
+{"id": "PerfStallPolicy.isFreeze(mode:)", "takes": [["mode", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"mode":"default"}, "out": true},
+  {"name": "from the tests 2", "in": {"mode":"tracking"}, "out": false},
+  {"name": "word launch", "in": {"mode":"launch"}, "out": false},
+  {"name": "word modal", "in": {"mode":"modal"}, "out": false}
+]},
+{"id": "PerfStallPolicy.kind(ms:)", "takes": [["self", "PerfStallPolicy"], ["ms", "Double"]], "gives": "PerfStall.Kind?", "cases": [
+  {"name": "from the tests 1", "in": {"ms":300,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": "stall"},
+  {"name": "from the tests 2", "in": {"ms":1200,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": "long"},
+  {"name": "from the tests 3", "in": {"ms":4000,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": "hang"},
+  {"name": "edge 1", "in": {"ms":11,"self":{"breadcrumbWindow":9,"longMs":0.99,"stallMs":249}}, "out": "long"},
+  {"name": "edge 2", "in": {"ms":4.99,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": null},
+  {"name": "edge 3", "in": {"ms":250.01,"self":{"breadcrumbLimit":-1}}, "out": "stall"},
+  {"name": "edge 4", "in": {"ms":9.99,"self":{"breadcrumbLimit":999,"longMs":399.99}}, "out": null},
+  {"name": "edge 5", "in": {"ms":2000,"self":{"hangMs":4.99,"longMs":3600,"slowStackMs":300.01}}, "out": "hang"},
+  {"name": "edge 6", "in": {"ms":32.01,"self":{"breadcrumbLimit":-1,"longMs":-2,"slowStackMs":-2.01}}, "out": "long"},
+  {"name": "from the tests 4", "in": {"ms":100,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250}}, "out": null}
+]},
+{"id": "PerfStallPolicy.shortMode(_:)", "takes": [["name", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"name":"kCFRunLoopDefaultMode"}, "out": "default"},
+  {"name": "from the tests 2", "in": {"name":"NSEventTrackingRunLoopMode"}, "out": "tracking"},
+  {"name": "edge 1", "in": {"name":"KCFRUNLOOPCOMMONMODES"}, "out": "KCFRUNLOOPCOMMONMODES"},
+  {"name": "edge 2", "in": {"name":"kCFRunLoopCommonModes"}, "out": "common"},
+  {"name": "edge 3", "in": {"name":"NSModalPanelRunLoopMode"}, "out": "modal"},
+  {"name": "edge 4", "in": {"name":"Common"}, "out": "Common"},
+  {"name": "from the tests 3", "in": {"name":"x"}, "out": "x"},
+  {"name": "from the tests 4", "in": {"name":"launch"}, "out": "launch"},
+  {"name": "from the tests 5", "in": {"name":"CEFCustomMode"}, "out": "CEFCustomMode"}
+]},
+{"id": "PerfStallPolicy.stall(at:ms:mode:marks:site:active:onScreen:)", "takes": [["self", "PerfStallPolicy"], ["at", "Double"], ["ms", "Double"], ["mode", "String"], ["marks", "[PerfMark]"], ["site", "String?"], ["active", "Bool?"], ["onScreen", "Bool?"]], "gives": "PerfStall?", "cases": [
+  {"name": "from the tests 1", "in": {"active":null,"at":50,"marks":[{"at":100,"label":"swipe-begin"},{"at":100.5,"label":"page-shown"}],"mode":"kCFRunLoopDefaultMode","ms":300,"onScreen":null,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250},"site":"video.example.com"}, "out": {"at":50,"freeze":true,"kind":"stall","marks":[],"mode":"default","ms":300,"site":"video.example.com"}},
+  {"name": "from the tests 2", "in": {"active":true,"at":101.7,"marks":[{"at":100,"label":"swipe-begin"},{"at":100.5,"label":"page-shown"}],"mode":"kCFRunLoopDefaultMode","ms":1200,"onScreen":true,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250},"site":"video.example.com"}, "out": {"active":true,"at":101.7,"freeze":true,"kind":"long","marks":["swipe-begin","page-shown"],"mode":"default","ms":1200,"onScreen":true,"site":"video.example.com"}},
+  {"name": "from the tests 3", "in": {"active":true,"at":200,"marks":[{"at":100,"label":"swipe-begin"},{"at":100.5,"label":"page-shown"}],"mode":"NSEventTrackingRunLoopMode","ms":4000,"onScreen":true,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250},"site":"video.example.com"}, "out": {"active":true,"at":200,"freeze":false,"kind":"hang","marks":[],"mode":"tracking","ms":4000,"onScreen":true,"site":"video.example.com"}},
+  {"name": "edge 1", "in": {"active":true,"at":776.484,"marks":[{"at":100.5,"label":"a/b/c.txt"},{"at":101,"label":"mod"},{"at":-0.75,"label":"modal"},{"at":100,"label":"swipe-begin"},{"at":100,"label":"swipe-begin"},{"at":-0.009999,"label":"?"}],"mode":"b","ms":1,"onScreen":null,"self":{"hangMs":1,"slowStackMs":1},"site":"kCFRunLoopCommonM"}, "out": {"active":true,"at":776.484,"freeze":true,"kind":"hang","marks":[],"mode":"b","ms":1,"site":"kCFRunLoopCommonM"}},
+  {"name": "edge 2", "in": {"active":false,"at":0.106,"marks":[],"mode":"kCFRunLoopCommonModes","ms":600,"onScreen":true,"self":{"breadcrumbLimit":300,"breadcrumbWindow":250.01,"longMs":120,"stallMs":2},"site":"NSMODALPA"}, "out": {"active":false,"at":0.106,"freeze":true,"kind":"long","marks":[],"mode":"common","ms":600,"onScreen":true,"site":"NSMODALPA"}},
+  {"name": "edge 3", "in": {"active":false,"at":100,"marks":[{"at":100.5,"label":"swipe-begin"},{"at":300,"label":"swipe-begin"},{"at":100,"label":"launch"},{"at":100.5,"label":"page-shown"}],"mode":"#FFF","ms":100,"onScreen":true,"self":{"breadcrumbLimit":8,"breadcrumbWindow":300,"hangMs":2000,"longMs":1000,"slowStackMs":6,"stallMs":250},"site":null}, "out": null},
+  {"name": "edge 4", "in": {"active":true,"at":3.5,"marks":[{"at":100.5,"label":"page-shown"}],"mode":"kCFRunLoopCommonModesm4","ms":6,"onScreen":false,"self":{"breadcrumbLimit":1235,"breadcrumbWindow":5,"longMs":-249,"slowStackMs":2001,"stallMs":1235.5},"site":"kCFRunLoopDefaultMode"}, "out": {"active":true,"at":3.5,"freeze":true,"kind":"long","marks":[],"mode":"kCFRunLoopCommonModesm4","ms":6,"onScreen":false,"site":"kCFRunLoopDefaultMode"}},
+  {"name": "edge 5", "in": {"active":null,"at":2000,"marks":[{"at":8.01,"label":"swipe-begin"},{"at":249,"label":"æøå É 日本"},{"at":-1,"label":"m4-null"},{"at":299,"label":"\n"},{"at":100,"label":"swipe-begin"},{"at":100,"label":"swipe-begin"}],"mode":"æøå É 日本","ms":2,"onScreen":null,"self":{"breadcrumbLimit":8,"hangMs":5,"longMs":1440,"stallMs":1439},"site":"  spaced  out "}, "out": null},
+  {"name": "edge 6", "in": {"active":true,"at":5,"marks":[{"at":7.5,"label":"swipe-begin"},{"at":500,"label":"modalold"},{"at":245.398,"label":"swipe-begin"},{"at":100.5,"label":"page-shown"}],"mode":"file:///Users/me/a.pdf","ms":11,"onScreen":true,"self":{"breadcrumbLimit":4,"breadcrumbWindow":261.789,"hangMs":450,"longMs":-0.01,"slowStackMs":-0.25,"stallMs":599},"site":"kCFRunLoopDefaultMode"}, "out": {"active":true,"at":5,"freeze":true,"kind":"long","marks":[],"mode":"file:///Users/me/a.pdf","ms":11,"onScreen":true,"site":"kCFRunLoopDefaultMode"}},
+  {"name": "edge 7", "in": {"active":null,"at":-1,"marks":[{"at":100.5,"label":"page-shown"},{"at":100,"label":"chrome://settings"},{"at":-0.5,"label":"page-shown"}],"mode":"NSEventTrackingRunLoopMode","ms":300,"onScreen":null,"self":{"breadcrumbWindow":-100,"hangMs":0.045,"slowStackMs":-100,"stallMs":4},"site":null}, "out": {"at":-1,"freeze":false,"kind":"hang","marks":[],"mode":"tracking","ms":300}},
+  {"name": "from the tests 4", "in": {"active":null,"at":10,"marks":[],"mode":"launch","ms":600,"onScreen":null,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250},"site":null}, "out": {"at":10,"freeze":false,"kind":"stall","marks":[],"mode":"launch","ms":600}},
+  {"name": "from the tests 5", "in": {"active":null,"at":1,"marks":[],"mode":"kCFRunLoopDefaultMode","ms":100,"onScreen":null,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250},"site":null}, "out": null},
+  {"name": "from the tests 6", "in": {"active":null,"at":10,"marks":[],"mode":"kCFRunLoopCommonModes","ms":600,"onScreen":null,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250},"site":null}, "out": {"at":10,"freeze":true,"kind":"stall","marks":[],"mode":"common","ms":600}},
+  {"name": "from the tests 7", "in": {"active":null,"at":10,"marks":[],"mode":"kCFRunLoopDefaultMode","ms":600,"onScreen":null,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250},"site":null}, "out": {"at":10,"freeze":true,"kind":"stall","marks":[],"mode":"default","ms":600}},
+  {"name": "from the tests 8", "in": {"active":null,"at":3,"marks":[],"mode":"kCFRunLoopDefaultMode","ms":2500,"onScreen":null,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250},"site":null}, "out": {"at":3,"freeze":true,"kind":"hang","marks":[],"mode":"default","ms":2500}},
+  {"name": "from the tests 9", "in": {"active":null,"at":10,"marks":[],"mode":"NSModalPanelRunLoopMode","ms":600,"onScreen":null,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250},"site":null}, "out": {"at":10,"freeze":false,"kind":"stall","marks":[],"mode":"modal","ms":600}},
+  {"name": "from the tests 10", "in": {"active":null,"at":10,"marks":[],"mode":"NSEventTrackingRunLoopMode","ms":600,"onScreen":null,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250},"site":null}, "out": {"at":10,"freeze":false,"kind":"stall","marks":[],"mode":"tracking","ms":600}},
+  {"name": "from the tests 11", "in": {"active":null,"at":0,"marks":[{"at":0,"label":"mark 0"}],"mode":"kCFRunLoopDefaultMode","ms":300,"onScreen":null,"self":{"breadcrumbLimit":8,"breadcrumbWindow":5,"hangMs":2000,"longMs":1000,"slowStackMs":1000,"stallMs":250},"site":null}, "out": {"at":0,"freeze":true,"kind":"stall","marks":["mark 0"],"mode":"default","ms":300}},
+  {"name": "word tracking", "in": {"active":false,"at":0.106,"marks":[],"mode":"tracking","ms":600,"onScreen":true,"self":{"breadcrumbLimit":300,"breadcrumbWindow":250.01,"longMs":120,"stallMs":2},"site":"NSMODALPA"}, "out": {"active":false,"at":0.106,"freeze":false,"kind":"long","marks":[],"mode":"tracking","ms":600,"onScreen":true,"site":"NSMODALPA"}}
+]}
+]}

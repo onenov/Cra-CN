@@ -56,6 +56,49 @@ enum LayerCorners {
         CATransaction.commit()
     }
 
+    /// The layer's border is drawn at the layer's one radius, the least of its corners; a rounder corner's mask cuts it
+    /// away there, out to where that corner's curve meets the edges. In each such corner a border of its own, rounded only
+    /// there and with the same curve, shows only over that stretch, so the line runs on round it. Its colour and width are
+    /// the layer's. `arcs` are the borders made here last time; nil `radii` (one radius for all) takes them away.
+    static func traceBorder(_ layer: CALayer, radii: WindowCorners?, flipped: Bool, arcs: inout [CALayer]) {
+        let width = layer.borderWidth, least = layer.cornerRadius
+        let rounder: [(CACornerMask, CGFloat)] = radii.map { r in
+            [(flipped ? .layerMinXMinYCorner : .layerMinXMaxYCorner, r.topLeft),
+             (flipped ? .layerMaxXMinYCorner : .layerMaxXMaxYCorner, r.topRight),
+             (flipped ? .layerMinXMaxYCorner : .layerMinXMinYCorner, r.bottomLeft),
+             (flipped ? .layerMaxXMaxYCorner : .layerMaxXMinYCorner, r.bottomRight)]
+                .map { ($0.0, CGFloat($0.1)) }.filter { $0.1 > least }
+        } ?? []
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        while arcs.count > (width > 0 ? rounder.count : 0) { arcs.removeLast().removeFromSuperlayer() }
+        if width > 0 {
+            for (i, (corner, radius)) in rounder.enumerated() {
+                if i == arcs.count {
+                    let arc = CALayer()
+                    arc.zPosition = 10_000
+                    arc.mask = CALayer()
+                    arc.mask?.backgroundColor = NSColor.black.cgColor
+                    arcs.append(arc)
+                }
+                let arc = arcs[i]
+                if arc.superlayer !== layer { layer.addSublayer(arc) }
+                arc.frame = layer.bounds
+                arc.cornerCurve = layer.cornerCurve
+                arc.maskedCorners = corner
+                arc.cornerRadius = radius
+                arc.borderWidth = width
+                arc.borderColor = layer.borderColor
+                // A continuous corner's curve meets the edges about 1.53 radii from the corner.
+                let b = layer.bounds, side = min(radius * 1.53 + 1, b.width / 2, b.height / 2)
+                let maxX = corner.contains(.layerMaxXMinYCorner) || corner.contains(.layerMaxXMaxYCorner)
+                let maxY = corner.contains(.layerMinXMaxYCorner) || corner.contains(.layerMaxXMaxYCorner)
+                arc.mask?.frame = CGRect(x: maxX ? b.width - side : 0, y: maxY ? b.height - side : 0, width: side, height: side)
+            }
+        }
+        CATransaction.commit()
+    }
+
     /// A rounded rect with each corner its own radius (circular arcs, for a shadow and its cut-out), corners as seen on
     /// screen; `flipped` when y grows down.
     static func path(_ r: CGRect, radii: WindowCorners, flipped: Bool) -> CGPath {

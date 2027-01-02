@@ -1,0 +1,71 @@
+{"format": 1, "source": "CloseSuccessor.swift", "functions": [
+{"id": "CloseSuccessor.Direction read and written", "takes": [["json", "CloseSuccessor.Direction"]], "gives": "CloseSuccessor.Direction", "cases": [
+  {"name": "edge 1", "in": {"json":"above"}, "out": "above"},
+  {"name": "edge 2", "in": {"json":"below"}, "out": "below"}
+]},
+{"id": "CloseSuccessor.afterDeselectedFavorite(closing:isSplit:shownBefore:counts:)", "takes": [["closing", "String"], ["isSplit", "Bool"], ["shownBefore", "[String]"], ["counts", "(String) -> Bool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"closing":"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","counts":{"else":false,"table":[]},"isSplit":false,"shownBefore":["F3"]}, "out": null},
+  {"name": "edge 2", "in": {"closing":"https://www.example.com/path/page.html?q=1&b=two#part","counts":{"else":false,"table":[[["javascript:alert(1)"],false],[["F1F3"],false]]},"isSplit":true,"shownBefore":["F1F3","javascript:alert(1)","*.EXAMPLE.COM"]}, "out": null},
+  {"name": "edge 3", "in": {"closing":"F3","counts":{"else":false,"table":[[["F3F3"],true],[["sub.example.co.uk"],true],[["a\nb\tc"],true],[["NOT BACK TO F3, CLOSED WITH ⌘W A MOMENT AGO"],false],[["chrome://settings"],false],[["A"],false]]},"isSplit":false,"shownBefore":["chrome://settings","F3","F3","a\nb\tc","sub.example.co.uk","A"]}, "out": "a\nb\tc"},
+  {"name": "edge 4", "in": {"closing":"https://example.com/","counts":{"else":false,"table":[[["https://example.com/"],true],[["a"],false],[["2"],true]]},"isSplit":false,"shownBefore":["F3"]}, "out": null},
+  {"name": "edge 5", "in": {"closing":"F1","counts":{"else":false,"table":[[["F1"],true]]},"isSplit":true,"shownBefore":["F"]}, "out": null},
+  {"name": "edge 6", "in": {"closing":"F3","counts":{"else":false,"table":[[["{\"a\":1}"],false]]},"isSplit":true,"shownBefore":["{\"a\":1}","https://github.com/crabrowser/cra/issues/870","file:///Users/me/a.pdf","0F3","true"," file:///Users/me/a.pdf "]}, "out": null},
+  {"name": "edge 7", "in": {"closing":"T","counts":{"else":false,"table":[[["T"],true]]},"isSplit":true,"shownBefore":["F3"]}, "out": null},
+  {"name": "edge 8", "in": {"closing":"æøå É 日本語D","counts":{"else":false,"table":[[["æøå É 日本語D"],false]]},"isSplit":false,"shownBefore":["null","Null"]}, "out": null},
+  {"name": "edge 9", "in": {"closing":"{\"a\":1}","counts":{"else":false,"table":[]},"isSplit":false,"shownBefore":["{\"A\":1}","{\"A\":1}","||ads.example.com^","true"]}, "out": null}
+]},
+{"id": "CloseSuccessor.afterPinned(closing:isSplit:shownBefore:counts:)", "takes": [["closing", "String"], ["isSplit", "Bool"], ["shownBefore", "[String]"], ["counts", "(String) -> Bool"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"closing":"a/b/c.txt","counts":{"else":false,"table":[[["3.5"],true]]},"isSplit":true,"shownBefore":["1"]}, "out": null},
+  {"name": "edge 2", "in": {"closing":"2","counts":{"else":true,"table":[[["D"],true],[["a\nb\tc"],false],[["2"],false]]},"isSplit":false,"shownBefore":["a\nb\tc","2",""]}, "out": ""},
+  {"name": "edge 3", "in": {"closing":"github.com/a/b","counts":{"else":false,"table":[[[""],true],[["key=value"],true],[["P2"],false],[["sub.example.co.uk"],false]]},"isSplit":false,"shownBefore":["sub.example.co.uk","sub.example.co.uk","X","Agithub.com/a/b"]}, "out": null},
+  {"name": "edge 4", "in": {"closing":" a ","counts":{"else":true,"table":[[["æøå É 日本語"],false],[["javascript:alert(1)"],false]]},"isSplit":false,"shownBefore":["NULL","A NULL","3.5","A NULL","æøå É 日本語"," a "]}, "out": "NULL"},
+  {"name": "edge 5", "in": {"closing":"null","counts":{"else":false,"table":[]},"isSplit":false,"shownBefore":["true","BA","T. ","B a\nb\tc","Hello World","1","github.com/a/b","[1,2]"]}, "out": null},
+  {"name": "edge 6", "in": {"closing":"B","counts":{"else":false,"table":[]},"isSplit":false,"shownBefore":["<b class=\"x\">&amp;</b>"]}, "out": null},
+  {"name": "edge 7", "in": {"closing":"DD","counts":{"else":true,"table":[[["DD"],true]]},"isSplit":true,"shownBefore":["DD"]}, "out": null},
+  {"name": "edge 8", "in": {"closing":"key=value","counts":{"else":false,"table":[[["B"],false]]},"isSplit":true,"shownBefore":["about:blankPS","B","B2"]}, "out": null}
+]},
+{"id": "CloseSuccessor.counts(hasPage:closedWithCmdW:)", "takes": [["hasPage", "Bool"], ["closedWithCmdW", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"closedWithCmdW":false,"hasPage":false}, "out": false},
+  {"name": "edge 2", "in": {"closedWithCmdW":false,"hasPage":true}, "out": true},
+  {"name": "edge 3", "in": {"closedWithCmdW":true,"hasPage":false}, "out": false},
+  {"name": "edge 4", "in": {"closedWithCmdW":true,"hasPage":true}, "out": false}
+]},
+{"id": "CloseSuccessor.inSidebarOrder(closing:list:prefer:)", "takes": [["closing", "String"], ["list", "[String]"], ["prefer", "CloseSuccessor.Direction"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"closing":"<b class=\"x\">amp;</b>","list":["[1,2]",":true}","[1,2]"],"prefer":"below"}, "out": null},
+  {"name": "edge 2", "in": {"closing":"C","list":["0"],"prefer":"below"}, "out": null},
+  {"name": "edge 3", "in": {"closing":"Https://user:pw@example.com:8443/a%20b","list":["https://example.com/B","Https://user:pw@example.com:8443/a%20b","A"],"prefer":"below"}, "out": "A"},
+  {"name": "edge 4", "in": {"closing":" 007 ","list":[],"prefer":"below"}, "out": null},
+  {"name": "edge 5", "in": {"closing":"B","list":["B","B/a,b;c"],"prefer":"below"}, "out": "B/a,b;c"},
+  {"name": "edge 6", "in": {"closing":"a/b/c.xt","list":["a/b/c.xtD","","a/b/c.xt","007"],"prefer":"above"}, "out": ""}
+]},
+{"id": "CloseSuccessor.next(closing:opened:openedFrom:shownBefore:counts:list:)", "takes": [["closing", "String"], ["opened", "[String]"], ["openedFrom", "String?"], ["shownBefore", "[String]"], ["counts", "(String) -> Bool"], ["list", "[String]"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"closing":"about:blank","counts":{"else":false,"table":[[["A"],false],[["about:blank"],false]]},"list":["D","0"],"opened":["P2"],"openedFrom":null,"shownBefore":["about:blank","P2","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]}, "out": null},
+  {"name": "edge 2", "in": {"closing":"Https://www.example.com/path/page.html?q=1&b=two#part","counts":{"else":true,"table":[]},"list":[],"opened":["👩‍👩‍👧🇩🇰"],"openedFrom":null,"shownBefore":["||ads.example.com^"]}, "out": "||ads.example.com^"},
+  {"name": "edge 3", "in": {"closing":"A","counts":{"else":true,"table":[]},"list":["P2","C","👩‍👩‍👧🇩🇰"],"opened":[],"openedFrom":null,"shownBefore":["true","A"]}, "out": "true"},
+  {"name": "edge 4", "in": {"closing":"||ads.example.com^","counts":{"else":true,"table":[[["file:///Users/me/a.pdf"],false],[["æøå É 日本語"],false],[["about:blank"],true],[["||ads.example.com^"],true]]},"list":["0","C","*.example.com"],"opened":[],"openedFrom":null,"shownBefore":[" javascript:alert(1) ","æøå É 日本語","#ff8800"]}, "out": " javascript:alert(1) "},
+  {"name": "edge 5", "in": {"closing":"D <b class=\"x\">&amp;</b>","counts":{"else":false,"table":[]},"list":["https://github.com/crabrowser/cra/issues/105","P2"],"opened":["http://localhost:3000","github.com/a/b","trueS","%2F%zz"],"openedFrom":null,"shownBefore":["B","B"]}, "out": null},
+  {"name": "edge 6", "in": {"closing":"what is this?P2","counts":{"else":true,"table":[]},"list":["C","S"],"opened":[" cmd+shift+t ","a,b;c","C","https://example.com/https://github.com/crabrowser/cra/issues/105","A","P2"],"openedFrom":"D","shownBefore":["a,b;c","a,b;c","{\"a\":1}","C"]}, "out": "C"},
+  {"name": "edge 7", "in": {"closing":" D","counts":{"else":false,"table":[[["P2https://github.com/crabrowser/cra/issues/105"],true],[["👩‍👩‍👧🇩🇰"],true],[["007"],false],[["P2"],true],[["a"],false]]},"list":["Https://github.com/crabrowser/cra/issues/105"],"opened":["👩‍👩‍👧🇩🇰","A"],"openedFrom":"a","shownBefore":["https://github.com/crabrowser/cra/issues/105","https://github.com/crabrowser/cra/issues/105B","P2","007","A\nB\tC","a"]}, "out": "P2"},
+  {"name": "edge 8", "in": {"closing":"C.null","counts":{"else":false,"table":[]},"list":["#FFF","A. "],"opened":[" ","0","A"],"openedFrom":"-1","shownBefore":["B","A. ","D"]}, "out": null},
+  {"name": "edge 9", "in": {"closing":"CA","counts":{"else":false,"table":[[[" C "],false],[["{\"a\":1}"],false],[["C"],false]]},"list":["https://example.com/"," ","CA","S","about:blank","{\"a\":1}"],"opened":["{\"a\":1}","C","C"],"openedFrom":null,"shownBefore":[" C "]}, "out": " "},
+  {"name": "edge 10", "in": {"closing":"P2 C","counts":{"else":false,"table":[[["C"],true],[[" what is this? "],false],[["A"],false],[["P2 C"],false],[["about:blank"],false],[["a"],true],[["👩‍👩‍👧🇩🇰"],false]]},"list":["||ads.example.com^","👩‍👩‍👧🇩🇰https://github.com/crabrowser/cra/issues/105"],"opened":[" what is this? ","C"],"openedFrom":"about:blank","shownBefore":["A","a"]}, "out": "a"}
+]},
+{"id": "CloseSuccessor.pinnedClose(isFavorite:fromItsMenu:audible:awayFromPinnedPage:)", "takes": [["isFavorite", "Bool"], ["fromItsMenu", "Bool"], ["audible", "Bool"], ["awayFromPinnedPage", "Bool"]], "gives": "CloseSuccessor.PinnedClose", "cases": [
+  {"name": "edge 1", "in": {"audible":false,"awayFromPinnedPage":false,"fromItsMenu":false,"isFavorite":false}, "out": "unloadToPinnedPage"},
+  {"name": "edge 2", "in": {"audible":false,"awayFromPinnedPage":true,"fromItsMenu":false,"isFavorite":true}, "out": "deselectGoingHome"},
+  {"name": "edge 3", "in": {"audible":false,"awayFromPinnedPage":false,"fromItsMenu":false,"isFavorite":true}, "out": "deselectKeepingPage"},
+  {"name": "edge 4", "in": {"audible":false,"awayFromPinnedPage":true,"fromItsMenu":false,"isFavorite":false}, "out": "unloadToPinnedPage"},
+  {"name": "edge 5", "in": {"audible":true,"awayFromPinnedPage":false,"fromItsMenu":false,"isFavorite":false}, "out": "unloadToPinnedPage"},
+  {"name": "edge 6", "in": {"audible":true,"awayFromPinnedPage":true,"fromItsMenu":false,"isFavorite":false}, "out": "unloadToPinnedPage"},
+  {"name": "edge 7", "in": {"audible":false,"awayFromPinnedPage":false,"fromItsMenu":true,"isFavorite":false}, "out": "unloadToPinnedPage"},
+  {"name": "edge 8", "in": {"audible":false,"awayFromPinnedPage":true,"fromItsMenu":true,"isFavorite":false}, "out": "unloadToPinnedPage"},
+  {"name": "edge 9", "in": {"audible":true,"awayFromPinnedPage":false,"fromItsMenu":true,"isFavorite":false}, "out": "unloadToPinnedPage"},
+  {"name": "edge 10", "in": {"audible":true,"awayFromPinnedPage":true,"fromItsMenu":true,"isFavorite":false}, "out": "unloadToPinnedPage"},
+  {"name": "edge 11", "in": {"audible":true,"awayFromPinnedPage":false,"fromItsMenu":false,"isFavorite":true}, "out": "unloadToPinnedPage"},
+  {"name": "edge 12", "in": {"audible":true,"awayFromPinnedPage":true,"fromItsMenu":false,"isFavorite":true}, "out": "unloadToPinnedPage"},
+  {"name": "edge 13", "in": {"audible":false,"awayFromPinnedPage":false,"fromItsMenu":true,"isFavorite":true}, "out": "unloadToPinnedPage"},
+  {"name": "edge 14", "in": {"audible":false,"awayFromPinnedPage":true,"fromItsMenu":true,"isFavorite":true}, "out": "unloadToPinnedPage"},
+  {"name": "edge 15", "in": {"audible":true,"awayFromPinnedPage":false,"fromItsMenu":true,"isFavorite":true}, "out": "unloadToPinnedPage"},
+  {"name": "edge 16", "in": {"audible":true,"awayFromPinnedPage":true,"fromItsMenu":true,"isFavorite":true}, "out": "unloadToPinnedPage"}
+]}
+]}

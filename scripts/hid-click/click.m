@@ -29,6 +29,22 @@ static NSString* OwnerAt(CGPoint p, pid_t* pid) {
   return @"nothing";
 }
 
+// An app's invisible overlay over the whole screen or a part of it (a dictation app's, a screen recorder's), above every
+// window: most let the mouse through, and one that doesn't takes the click. Said beside it, so a click with no answer has a reason.
+static NSString* OverlayAt(CGPoint p) {
+  NSArray* list = CFBridgingRelease(CGWindowListCopyWindowInfo(kCGWindowListOptionOnScreenOnly | kCGWindowListExcludeDesktopElements,
+                                                               kCGNullWindowID));
+  for (NSDictionary* w in list) {
+    if ([w[(id)kCGWindowLayer] intValue] < 1000 || [w[(id)kCGWindowAlpha] doubleValue] <= 0) continue;
+    NSRunningApplication* app = [NSRunningApplication runningApplicationWithProcessIdentifier:[w[(id)kCGWindowOwnerPID] intValue]];
+    CGRect r;
+    if (!app.bundleIdentifier || [app.bundleIdentifier hasPrefix:@"com.apple."] ||
+        !CGRectMakeWithDictionaryRepresentation((CFDictionaryRef)w[(id)kCGWindowBounds], &r) || !CGRectContainsPoint(r, p)) continue;
+    return [NSString stringWithFormat:@" (under an overlay of %@)", w[(id)kCGWindowOwnerName] ?: @"?"];
+  }
+  return @"";
+}
+
 int main(int argc, const char* argv[]) {
   @autoreleasepool {
     if (argc < 4) { fprintf(stderr, "usage: click <pid> <x> <y> [clicks]\n"); return 2; }
@@ -84,7 +100,7 @@ int main(int argc, const char* argv[]) {
       }
     }
     CFRelease(src);
-    printf("%s %.0f %.0f%s\n", clicks == 0 ? "moved" : "clicked", p.x, p.y, clicks == 2 ? " twice" : "");
+    printf("%s %.0f %.0f%s%s\n", clicks == 0 ? "moved" : "clicked", p.x, p.y, clicks == 2 ? " twice" : "", OverlayAt(p).UTF8String);
     return 0;
   }
 }

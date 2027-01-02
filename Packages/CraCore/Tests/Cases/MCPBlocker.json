@@ -1,0 +1,36 @@
+{"format": 1, "source": "MCPBlocker.swift", "functions": [
+{"id": "MCPBlocker.dictionary", "takes": [["self", "MCPBlocker"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"self":{"detail":null,"id":"00000001-0000-4000-8000-000000000001","kind":"externalApp","origin":":","scheme":"window_management","state":"ignored"}}, "out": {"kind":"external_app","origin":":","state":"ignored"}},
+  {"name": "edge 2", "in": {"self":{"detail":null,"id":"00000004-0000-4000-8000-000000000004","kind":"bubble","origin":"https://github.com/crabrowser/cra/issues/1659","scheme":"statehttps://github.com/crabrowser/cra/issues/1659","state":"blocked"}}, "out": {"kind":"bubble","origin":"https://github.com/crabrowser/cra/issues/1659","scheme":"statehttps:","state":"blocked"}},
+  {"name": "edge 3", "in": {"self":{"detail":"local_apps","id":"00000001-0000-4000-8000-000000000001","kind":"permission","origin":null,"scheme":null,"state":"denied"}}, "out": {"detail":"local_apps","kind":"permission","state":"denied"}},
+  {"name": "edge 4", "in": {"self":{"detail":null,"id":"00000007-0000-4000-8000-000000000007","kind":"externalApp","origin":"browser_permission","scheme":"state https://github.com/crabrowser/cra/issues/1659","state":"cancelled"}}, "out": {"kind":"external_app","origin":"browser_permission","state":"cancelled"}},
+  {"name": "edge 5", "in": {"self":{"detail":null,"id":"00000004-0000-4000-8000-000000000004","kind":"permission","origin":null,"scheme":"cmd+shift+t","state":"blocked"}}, "out": {"kind":"permission","state":"blocked"}},
+  {"name": "edge 6", "in": {"self":{"detail":null,"id":"00000001-0000-4000-8000-000000000001","kind":"permission","origin":null,"scheme":null,"state":"denied"}}, "out": {"kind":"permission","state":"denied"}},
+  {"name": "edge 7", "in": {"self":{"detail":"Mailto:","id":"00000003-0000-4000-8000-000000000003","kind":"bubble","origin":"local_network","scheme":null,"state":"waiting"}}, "out": {"detail":"Mailto:","kind":"bubble","origin":"local_network","state":"waiting"}},
+  {"name": "edge 8", "in": {"self":{"detail":null,"id":"00000007-0000-4000-8000-000000000007","kind":"bubble","origin":"scheme","scheme":"external_appmailto:","state":"ignored"}}, "out": {"kind":"bubble","origin":"scheme","state":"ignored"}}
+]},
+{"id": "MCPBlocker.permissionDetail(kinds:)", "takes": [["kinds", "UInt"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"kinds":50}, "out": "microphone,clipboard,browser_permission"},
+  {"name": "edge 2", "in": {"kinds":1}, "out": "camera"},
+  {"name": "edge 3", "in": {"kinds":255}, "out": "camera,microphone,location,notifications,clipboard,window_management,local_network,browser_permission"},
+  {"name": "edge 4", "in": {"kinds":999}, "out": "camera,microphone,location,clipboard,window_management,local_network,local_apps,storage_access"},
+  {"name": "edge 5", "in": {"kinds":16}, "out": "browser_permission"},
+  {"name": "edge 6", "in": {"kinds":8}, "out": "notifications"},
+  {"name": "from the tests 1", "in": {"kinds":3}, "out": "camera,microphone"},
+  {"name": "from the tests 2", "in": {"kinds":16384}, "out": "multiple_downloads"},
+  {"name": "from the tests 3", "in": {"kinds":65536}, "out": "pointer_lock"}
+]},
+{"id": "MCPBlocker.permissionNames", "takes": [], "gives": "[(kind: UInt, name: String)]", "cases": [
+  {"name": "value", "out": [{"kind":1,"name":"camera"},{"kind":2,"name":"microphone"},{"kind":4,"name":"location"},{"kind":8,"name":"notifications"},{"kind":32,"name":"clipboard"},{"kind":64,"name":"window_management"},{"kind":128,"name":"local_network"},{"kind":256,"name":"local_apps"},{"kind":512,"name":"storage_access"},{"kind":1024,"name":"top_level_storage_access"},{"kind":2048,"name":"local_fonts"},{"kind":4096,"name":"idle_detection"},{"kind":8192,"name":"midi"},{"kind":16384,"name":"multiple_downloads"},{"kind":32768,"name":"keyboard_lock"},{"kind":65536,"name":"pointer_lock"},{"kind":131072,"name":"protected_media"},{"kind":262144,"name":"protocol_handler"},{"kind":524288,"name":"ar"},{"kind":1048576,"name":"vr"},{"kind":2097152,"name":"hand_tracking"},{"kind":4194304,"name":"motion_sensors"},{"kind":8388608,"name":"persistent_storage"},{"kind":16777216,"name":"identity_provider"},{"kind":33554432,"name":"captured_surface_control"},{"kind":67108864,"name":"web_app_installation"},{"kind":134217728,"name":"file_system"},{"kind":268435456,"name":"auto_sign_in"}]}
+]},
+{"id": "MCPBlocker.sanitizeScheme(_:)", "takes": [["raw", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"raw":"afp://server/share"}, "out": "afp:"},
+  {"name": "from the tests 2", "in": {"raw":"macappstore://apps.apple.com/app/id1?token=xyz"}, "out": "macappstore:"},
+  {"name": "edge 1", "in": {"raw":"tab1-file:///Users/me/a.pdf"}, "out": "tab1-file:"},
+  {"name": "edge 2", "in": {"raw":"not a scheme"}, "out": null},
+  {"name": "edge 3", "in": {"raw":"external_appmailto:"}, "out": null},
+  {"name": "from the tests 3", "in": {"raw":"cra://action/closeTab"}, "out": "cra:"},
+  {"name": "from the tests 4", "in": {"raw":"mailto:"}, "out": "mailto:"},
+  {"name": "from the tests 5", "in": {"raw":"SPOTIFY:track:1?token=abc"}, "out": "spotify:"}
+]}
+]}

@@ -1,0 +1,31 @@
+{"format": 1, "source": "RenamedTabTitle.swift", "functions": [
+{"id": "RenamedTabTitle.showsPage(enabled:renamed:pinned:navigatedAway:)", "takes": [["enabled", "Bool"], ["renamed", "Bool"], ["pinned", "Bool"], ["navigatedAway", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"enabled":false,"navigatedAway":false,"pinned":false,"renamed":false}, "out": false},
+  {"name": "edge 2", "in": {"enabled":true,"navigatedAway":false,"pinned":true,"renamed":true}, "out": false},
+  {"name": "edge 3", "in": {"enabled":false,"navigatedAway":true,"pinned":false,"renamed":false}, "out": false},
+  {"name": "edge 4", "in": {"enabled":false,"navigatedAway":false,"pinned":true,"renamed":false}, "out": false},
+  {"name": "edge 5", "in": {"enabled":false,"navigatedAway":true,"pinned":true,"renamed":false}, "out": false},
+  {"name": "edge 6", "in": {"enabled":false,"navigatedAway":false,"pinned":false,"renamed":true}, "out": false},
+  {"name": "edge 7", "in": {"enabled":false,"navigatedAway":true,"pinned":false,"renamed":true}, "out": false},
+  {"name": "edge 8", "in": {"enabled":false,"navigatedAway":false,"pinned":true,"renamed":true}, "out": false},
+  {"name": "edge 9", "in": {"enabled":false,"navigatedAway":true,"pinned":true,"renamed":true}, "out": false},
+  {"name": "edge 10", "in": {"enabled":true,"navigatedAway":false,"pinned":false,"renamed":false}, "out": false},
+  {"name": "edge 11", "in": {"enabled":true,"navigatedAway":true,"pinned":false,"renamed":false}, "out": false},
+  {"name": "edge 12", "in": {"enabled":true,"navigatedAway":false,"pinned":true,"renamed":false}, "out": false},
+  {"name": "edge 13", "in": {"enabled":true,"navigatedAway":true,"pinned":true,"renamed":false}, "out": false},
+  {"name": "edge 14", "in": {"enabled":true,"navigatedAway":false,"pinned":false,"renamed":true}, "out": false},
+  {"name": "edge 15", "in": {"enabled":true,"navigatedAway":true,"pinned":false,"renamed":true}, "out": false},
+  {"name": "edge 16", "in": {"enabled":true,"navigatedAway":true,"pinned":true,"renamed":true}, "out": true}
+]},
+{"id": "SidebarItem.pageTitle", "takes": [["self", "SidebarItem"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"children":[],"createdAt":"2026-01-13T12:00:00Z","data":{"folder":{}},"id":"00000002-0000-4000-8000-000000000002","isUnread":false,"parentID":"00000001-0000-4000-8000-000000000001","title":"Work folder"}}, "out": "Untitled"},
+  {"name": "edge 2", "in": {"self":{"children":[],"createdAt":"2026-01-15T12:00:00Z","data":{"folder":{}},"id":"00000006-0000-4000-8000-000000000006","isUnread":false}}, "out": "Untitled"},
+  {"name": "edge 3", "in": {"self":{"children":[],"createdAt":"2026-12-29T21:23:14.985Z","data":{"tab":{"_0":{"faviconKey":"secret.example","muted":false,"savedTitle":"Secret inside","savedURL":"https://secret.example/inside","url":"https://secret.example/inside"}}},"id":"0000000F-0000-4000-8000-00000000000F","isUnread":false,"linkGroup":true,"parentID":"00000004-0000-4000-8000-000000000004"}}, "out": "Secret inside"},
+  {"name": "edge 4", "in": {"self":{"children":[],"createdAt":"2026-12-29T21:23:15.368Z","data":{"split":{"_0":{"orientation":"horizontal","widthFactors":[]}}},"id":"00000002-0000-4000-8000-000000000002","isUnread":false,"parentID":"00000001-0000-4000-8000-000000000001"}}, "out": "Split View"},
+  {"name": "edge 5", "in": {"self":{"children":["00000004-0000-4000-8000-000000000004"],"createdAt":"2026-01-15T12:00:00Z","data":{"folder":{}},"errorPageTitle":"{\"a\":1}","folderIcon":"white","folderIconReplaces":true,"groupIconKey":"about:b","groupMaker":"what is this?","groupShowsFolder":false,"id":"00000005-0000-4000-8000-000000000005","isUnread":true,"linkGroup":false,"liveFolder":{"lastError":"notSignedIn","plugin":{"filters":[],"id":"1 minute","sessionOrigins":[],"settings":{},"signIn":{"title":"Sign In to acme with SSO…","url":"https://github.com/orgs/acme/sso"},"signInWarning":"key","state":{}},"source":"github"},"parentID":"00000006-0000-4000-8000-000000000006"}}, "out": "Untitled"},
+  {"name": "edge 6", "in": {"self":{"children":["00000007-0000-4000-8000-000000000007"],"createdAt":"2026-01-15T12:00:59Z","data":{"folder":{}},"errorPageTitle":"%2F%z","groupShowsFolder":false,"id":"00000002-0000-4000-8000-000000000002","isUnread":true,"linkGroupSource":"00000007-0000-4000-8000-000000000007"}}, "out": "Untitled"},
+  {"name": "edge 7", "in": {"self":{"children":["00000004-0000-4000-8000-000000000004","00000004-0000-4000-8000-000000000004"],"createdAt":"2026-01-15T11:58:59Z","data":{"folder":{}},"errorPageTitle":"192.168","folderIcon":"black","groupColor":"amber","groupIconKey":"192.168.0.1","groupShowsFolder":false,"id":"00000007-0000-4000-8000-000000000007","isUnread":true,"linkGroupSource":"00000004-0000-4000-8000-000000000004","liveFolder":{"filter":{"attributes":7,"hiddenRepositories":[]},"hiddenItems":[],"lastFetch":null,"source":"github","ssoOrganizations":[]},"parentID":"00000007-0000-4000-8000-000000000007","tabColor":"blue"}}, "out": "Untitled"},
+  {"name": "edge 8", "in": {"self":{"children":[],"createdAt":"2026-01-15T11:00:00Z","data":{"folder":{}},"errorPageTitle":"%2F%zz","id":"00000006-0000-4000-8000-000000000006","isUnread":true}}, "out": "Untitled"},
+  {"name": "edge 9", "in": {"self":{"children":[],"createdAt":"2026-12-29T21:23:18.647Z","data":{"container":{"_0":{"today":{"spaceID":"00000007-0000-4000-8000-000000000007"}}}},"id":"00000006-0000-4000-8000-000000000006","isUnread":false}}, "out": "Untitled"}
+]}
+]}

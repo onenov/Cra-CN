@@ -1,0 +1,46 @@
+{"format": 1, "source": "WebFonts.swift", "functions": [
+{"id": "WebFonts.Changes.isEmpty", "takes": [["self", "WebFonts.Changes"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"containerResets":["*.example.com","webkit.webprefs.fonts.fixed.Zyyy"],"profile":{"WEBKIT.WEBPREFS.MINIMUM_FONT_SIZE":"webkit.webprefs.fonts.fixed.Zyyy"}}}, "out": false},
+  {"name": "edge 2", "in": {"self":{}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"container":{" webkit.webprefs.minimum_font_size ":"A\nb\tc","192.168.0.1":"truekey=value","key=value":"Key=value"},"containerResets":["Webkit.webprefs.fonts.standard.zyyy","mailto:aexample.com"],"profile":{}}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"container":{},"containerResets":["../../etc","a\nb\tc"]}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"containerResets":["webkit.webprefs.fonts.serif.Zyyy"],"profile":{}}}, "out": false},
+  {"name": "edge 6", "in": {"self":{"container":{"webkit.webprefs.minimum_font_size":"webkit.webprefs.fonts.serif.Zyyy"},"containerResets":[" https://example.com/ ","webk","a\nb\tc"],"profile":{"webkit.webprefs.default_fixed_font_size0":"||ads.example.com^","webkit.webprefs.fonts.math.Zyyy":"chrome://settings"}}}, "out": false},
+  {"name": "edge 7", "in": {"self":{"container":{"-1":"  spaced  out  WEBKIT.WEBPREFS.FONTS.FIXED.ZYYY","webkit.webprefs.default_fixed_font_size":"WEBKIT.WEBPREFS.FONTS.SERIF.ZYYY","webkit.webprefs.fonts.standard.Zyyy":"WEBKIT.WEBPREFS.FONTS.FIXED.ZYYY"},"containerResets":["chrome://settings .","webkit.webprefs.fonts.sansserif.Zyyy","Webkit.webprefs.fonts.sansserif.zyyy","-1webkit.webprefs.fonts.serif.Zyyy"],"profile":{"webkit.webprefs.fonts.serif.Zyyy  spaced  out ":"007"}}}, "out": false},
+  {"name": "edge 8", "in": {"self":{"container":{".":"webkit.webprefs.default_font_size","webkit.webprefs.default_fixed_font_size":"0"}}}, "out": false}
+]},
+{"id": "WebFonts.changes(profile:container:last:)", "takes": [["profile", "[String: String]"], ["container", "[String: String]"], ["last", "WebFonts.Seen?"]], "gives": "WebFonts.Changes", "cases": [
+  {"name": "edge 1", "in": {"container":{" https://github.com/crabrowser/cra/issues/3311 ":"0","20":"16webkit.webprefs.default_font_size","a":"webkit.webprefs.fonts.sansserif.Zyyy"},"last":null,"profile":{" webkit.webprefs.fonts.standard.Zyyy ":"https://github.com/","16":"HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/3311"}}, "out": {"container":{},"containerResets":[],"profile":{}}},
+  {"name": "edge 2", "in": {"container":{"webkit.webprefs.default_font_size":"16","ÆØÅ É 日本語":"20"},"last":{"container":{"Hello world":"16"},"profile":{".":"\"Georgia\"",".20":"16"}},"profile":{}}, "out": {"container":{},"containerResets":[],"profile":{"webkit.webprefs.default_font_size":"16"}}},
+  {"name": "edge 3", "in": {"container":{"webkit.webprefs.default_fixed_font_size":"20","webkit.webprefs.fonts.serif.Zyyy":"16https://github.com/crabrowser/cra/issues/3311"},"last":{"container":{},"profile":{}},"profile":{"webkit.webprefs.fonts.sansserif.Zyyy":"webkit.webprefs.fonts.serif.Zyyy"}}, "out": {"container":{"webkit.webprefs.fonts.sansserif.Zyyy":"webkit.webprefs.fonts.serif.Zyyy"},"containerResets":[],"profile":{"webkit.webprefs.default_fixed_font_size":"20","webkit.webprefs.fonts.serif.Zyyy":"16https://github.com/crabrowser/cra/issues/3311"}}},
+  {"name": "edge 4", "in": {"container":{":20,-github.com/a/b":"webkit.webprefs.fonts.serif.Zyyy","webkit.webprefs.default_font_size":":{","what is this?":"16"},"last":{"container":{"https://github.com/crabrowser/cra/issues/3311":"1616","webkit.webprefs.fonts.sansserif.Zyyy":"Https://github.com/crabrowser/cra/issues/3311","webkit.webprefs.minimum_font_size":"webkit.webprefs.fonts.fixed.Zyyy"},"profile":{}},"profile":{"webkit.webprefs.fonts.sansserif.Zyyy":"webkit.webprefs.fonts.sansserif.Zyyy"}}, "out": {"container":{"webkit.webprefs.fonts.sansserif.Zyyy":"webkit.webprefs.fonts.sansserif.Zyyy"},"containerResets":[],"profile":{"webkit.webprefs.default_font_size":":{"}}},
+  {"name": "edge 5", "in": {"container":{},"last":{"container":{},"profile":{}},"profile":{}}, "out": {"container":{},"containerResets":[],"profile":{}}},
+  {"name": "edge 6", "in": {"container":{"16":"webkit.webprefs.default_font_size"},"last":null,"profile":{}}, "out": {"container":{},"containerResets":[],"profile":{}}},
+  {"name": "edge 7", "in": {"container":{"WEBKIT.WEBPREFS.DEFAULT_FIXED_FONT_SIZE":"16"},"last":null,"profile":{"16":"javascript:alert(1)"}}, "out": {"container":{},"containerResets":[],"profile":{}}},
+  {"name": "edge 8", "in": {"container":{},"last":{"container":{"%2F%zz":":{","20":"https://github.com/crabrowser/cra/issues/3311",":{":"https://github.com/crabrowser/cra/issues/3311"},"profile":{"webkit.webprefs.fonts.serif.Zyyy":"webkit.webprefs.fonts.standard.Zyyy","webkit.webprefs.minimum_font_size":"https://github.com/crabrowser/cra/issues/3311"}},"profile":{"16":"16","webkit.webprefs.fonts.fixed.Zyyy":"javascript:alert(1)","webkit.webprefs.minimum_font_size":"22"}}, "out": {"container":{"webkit.webprefs.fonts.fixed.Zyyy":"javascript:alert(1)","webkit.webprefs.minimum_font_size":"22"},"containerResets":[],"profile":{}}},
+  {"name": "edge 9", "in": {"container":{"16":"mailto:a@example.com","webkit.webprefs.fonts.math.Zyyy":"webkit.webprefs.default_font_s"},"last":null,"profile":{"webkit.webprefs.minimum_font_size":"WEBKIT.WEBPREFS.DEFAULT_FONT_SIZE"}}, "out": {"container":{"webkit.webprefs.minimum_font_size":"WEBKIT.WEBPREFS.DEFAULT_FONT_SIZE"},"containerResets":["webkit.webprefs.fonts.math.Zyyy"],"profile":{}}},
+  {"name": "edge 10", "in": {"container":{"webkit.webprefs.default_fixed_font_size":"20","webkit.webprefs.fonts.serif.Zyyy":"16https://github.com/crabrowser/cra/issues/3311"},"last":null,"profile":{"https://github.com/crabrowser/cra/issues/3311 20":"16","webkit.webprefs.fonts.sansserif.Zyyy":"webkit.webprefs.fonts.serif.Zyyy","webkit.webprefs.fonts.standard.Zyyy16":"-1"}}, "out": {"container":{"webkit.webprefs.fonts.sansserif.Zyyy":"webkit.webprefs.fonts.serif.Zyyy"},"containerResets":["webkit.webprefs.fonts.serif.Zyyy","webkit.webprefs.default_fixed_font_size"],"profile":{}}}
+]},
+{"id": "WebFonts.normalized(json:)", "takes": [["json", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"json":"ÆØÅ É 日本語"}, "out": null},
+  {"name": "edge 2", "in": {"json":"\"A/B Ünï\""}, "out": "\"A/B Ünï\""},
+  {"name": "edge 3", "in": {"json":"[1]"}, "out": null},
+  {"name": "edge 4", "in": {"json":"20"}, "out": "20"},
+  {"name": "edge 5", "in": {"json":"2"}, "out": "2"},
+  {"name": "edge 6", "in": {"json":"0"}, "out": "0"}
+]},
+{"id": "WebFonts.prefs", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["webkit.webprefs.default_font_size","webkit.webprefs.minimum_font_size","webkit.webprefs.fonts.standard.Zyyy","webkit.webprefs.fonts.serif.Zyyy","webkit.webprefs.fonts.sansserif.Zyyy","webkit.webprefs.fonts.fixed.Zyyy","webkit.webprefs.default_fixed_font_size","webkit.webprefs.fonts.math.Zyyy"]}
+]},
+{"id": "WebFonts.values(preferencesFile:)", "takes": [["data", "Data"]], "gives": "[String: String]", "cases": [
+  {"name": "edge 1", "in": {"data":"IMOmw7jDpSDDiSDml6XmnKzoqp4g"}, "out": {}},
+  {"name": "edge 2", "in": {"data":"eyJhIjoxfQ=="}, "out": {}}
+]},
+{"id": "WebFonts.writing(_:toPreferencesFile:)", "takes": [["values", "[String: String]"], ["data", "Data"]], "gives": "Data?", "cases": [
+  {"name": "edge 1", "in": {"data":"Zm9udHMuLg==","values":{"20":"webkit.webprefs.fonts.sansserif.Zyyy{","we":"webkit.webprefs.fonts.serif.Zyyy","webkit.webprefs.minimum_font_size":"."}}, "out": null},
+  {"name": "edge 2", "in": {"data":"IHt9IA==","values":{"webkit":" ","webkit.webprefs.default_fixed_font_size":"a,b;c"}}, "out": "e30="},
+  {"name": "edge 3", "in": {"data":"d2Via2l0LndlYnByZWZzLmZvbnRzLnNhbnNzZXJpZi5aeXl5","values":{"":"Hello World"}}, "out": null},
+  {"name": "edge 4", "in": {"data":"L/CfkanigI3wn5Gp4oCN8J+Rp/Cfh6nwn4ew","values":{}}, "out": null},
+  {"name": "edge 5", "in": {"data":"eyJhIjoxfQ==","values":{}}, "out": "eyJhIjoxfQ=="}
+]}
+]}

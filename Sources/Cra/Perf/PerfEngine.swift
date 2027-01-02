@@ -35,7 +35,7 @@ enum PerfEngine {
             let idle = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: anyInput) >= 60
             if samples % 12 == 1, NSApp.isActive, !idle { readProcessSites(app, recorder) }
             recorder.tabs(tabCounts(app))
-            recorder.userIdle(idle)
+            recorder.userIdle(idle, soundPlaying: idle && livePages(app).contains { $0.browser.isAudible })
             if NSApp.isActive, !idle, app.main?.browsers.windowCovered != true,
                let browser = app.main?.currentBrowser, browser.isCreated, !browser.isClosed, !browser.isLoading {
                 readPage(browser, recorder)

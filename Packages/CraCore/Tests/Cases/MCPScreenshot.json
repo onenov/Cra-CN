@@ -1,0 +1,300 @@
+{"format": 1, "source": "MCPScreenshot.swift", "functions": [
+{"id": "MCPScreenshot.Format.mimeType", "takes": [["self", "MCPScreenshot.Format"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"jpeg"}, "out": "image/jpeg"},
+  {"name": "edge 2", "in": {"self":"png"}, "out": "image/png"}
+]},
+{"id": "MCPScreenshot.Options.isExtended", "takes": [["self", "MCPScreenshot.Options"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"format":"jpeg","nativeResolution":true,"saveToFile":false,"target":{"selector":["a\nb\tc"]}}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"fullPage"}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"format":"png","nativeResolution":true,"saveToFile":false,"target":{"ref":["jpeg"]}}}, "out": true}
+]},
+{"id": "MCPScreenshot.Options.isInlineViewport", "takes": [["self", "MCPScreenshot.Options"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"fullPage"}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"format":"png","nativeResolution":true,"saveToFile":true,"target":{"ref":["[1,2]"]}}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"format":"jpeg","nativeResolution":true,"saveToFile":true,"target":"viewport"}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"format":"jpeg","nativeResolution":true,"saveToFile":true,"target":{"selector":["Capturebeyondviewport"]}}}, "out": false}
+]},
+{"id": "MCPScreenshot.Options.needsDevicePixelRatio", "takes": [["self", "MCPScreenshot.Options"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"format":"jpeg","nativeResolution":true,"saveToFile":true,"target":{"selector":["github.com"]}}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"format":"jpeg","nativeResolution":false,"saveToFile":true,"target":"viewport"}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"format":"jpeg","nativeResolution":true,"saveToFile":false,"target":"fullPage"}}, "out": true},
+  {"name": "edge 4", "in": {"self":{"format":"jpeg","nativeResolution":true,"saveToFile":false,"target":{"ref":["../../etc/quality"]}}}, "out": true},
+  {"name": "edge 5", "in": {"self":{"format":"png","nativeResolution":false,"saveToFile":true,"target":{"selector":["Give one target: ref or selector.sub.example.co.uk"]}}}, "out": true}
+]},
+{"id": "MCPScreenshot.ViewportState.matches(_:tolerance:)", "takes": [["self", "MCPScreenshot.ViewportState"], ["other", "MCPScreenshot.ViewportState"], ["tolerance", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"other":{"clientHeight":10001,"clientWidth":-0.704,"pageX":-0.9,"pageY":0.5},"self":{"clientHeight":0,"clientWidth":1.641,"pageX":-0.9,"pageY":1.641},"tolerance":-1.704}, "out": false},
+  {"name": "edge 2", "in": {"other":{"clientHeight":256,"clientWidth":1280,"pageX":1,"pageY":399},"self":{"clientHeight":0.5,"clientWidth":1280,"pageX":-7,"pageY":1280},"tolerance":256}, "out": false},
+  {"name": "edge 3", "in": {"other":{"clientHeight":-1,"clientWidth":152.664,"pageX":19,"pageY":255},"self":{"clientHeight":401,"clientWidth":-0.5,"pageX":3,"pageY":14},"tolerance":19}, "out": false},
+  {"name": "edge 4", "in": {"other":{"clientHeight":-2,"clientWidth":0.864,"pageX":1023,"pageY":800},"self":{"clientHeight":0.49,"clientWidth":68,"pageX":800,"pageY":1025},"tolerance":1023.01}, "out": true},
+  {"name": "edge 5", "in": {"other":{"clientHeight":10001,"clientWidth":-0.704,"pageX":-0.5,"pageY":0.5},"self":{"clientHeight":-0.49,"clientWidth":1.641,"pageX":-0.9,"pageY":1.641},"tolerance":-1.704}, "out": false}
+]},
+{"id": "MCPScreenshot.canPassThroughEncodedImage(hasCrop:actualSize:targetSize:format:base64ByteCount:)", "takes": [["hasCrop", "Bool"], ["actualSize", "MCPScreenshot.ImageSize"], ["targetSize", "MCPScreenshot.ImageSize"], ["format", "MCPScreenshot.Format"], ["base64ByteCount", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"actualSize":{"height":64,"width":120000},"base64ByteCount":24,"format":"jpeg","hasCrop":false,"targetSize":{"height":64,"width":24}}, "out": false},
+  {"name": "edge 2", "in": {"actualSize":{"height":1,"width":720},"base64ByteCount":100000,"format":"jpeg","hasCrop":false,"targetSize":{"height":1,"width":720}}, "out": true},
+  {"name": "edge 3", "in": {"actualSize":{"height":1440,"width":1439},"base64ByteCount":721,"format":"png","hasCrop":false,"targetSize":{"height":1440,"width":121280}}, "out": false},
+  {"name": "from the tests 1", "in": {"actualSize":{"height":720,"width":1280},"base64ByteCount":750000,"format":"png","hasCrop":false,"targetSize":{"height":720,"width":1280}}, "out": true},
+  {"name": "from the tests 2", "in": {"actualSize":{"height":720,"width":1280},"base64ByteCount":750000,"format":"jpeg","hasCrop":false,"targetSize":{"height":720,"width":1280}}, "out": false}
+]},
+{"id": "MCPScreenshot.cdpParams(plan:format:)", "takes": [["plan", "MCPScreenshot.Plan"], ["format", "MCPScreenshot.Format"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"format":"jpeg","plan":{"captureBeyondViewport":false,"cdpScale":1000,"clipHeight":0.407,"clipWidth":215.99,"clipX":500,"clipY":10,"expectedHeight":64,"expectedWidth":2,"imageScale":82,"updatesScreenshotScale":false}}, "out": {"captureBeyondViewport":false,"clip":{"height":0.407,"scale":1000,"width":215.99,"x":500,"y":10},"format":"jpeg","quality":75}},
+  {"name": "edge 2", "in": {"format":"png","plan":{"captureBeyondViewport":false,"cdpScale":0,"clipHeight":1000,"clipWidth":199,"clipX":76,"clipY":73,"expectedHeight":21,"expectedWidth":74,"imageScale":30,"updatesScreenshotScale":true}}, "out": {"captureBeyondViewport":false,"clip":{"height":1000,"scale":0,"width":199,"x":76,"y":73},"format":"png"}},
+  {"name": "edge 3", "in": {"format":"png","plan":{"captureBeyondViewport":false,"cdpScale":400.01,"clipHeight":50.792,"clipWidth":0,"clipX":0,"clipY":218,"expectedHeight":10,"expectedWidth":19,"imageScale":20,"updatesScreenshotScale":true}}, "out": {"captureBeyondViewport":false,"clip":{"height":50.792,"scale":400.01,"width":0,"x":0,"y":218},"format":"png"}},
+  {"name": "edge 4", "in": {"format":"png","plan":{"captureBeyondViewport":false,"cdpScale":577.573,"clipHeight":20,"clipWidth":76,"clipX":82,"clipY":77.99,"expectedHeight":0,"expectedWidth":0,"imageScale":0.495,"updatesScreenshotScale":true}}, "out": {"captureBeyondViewport":false,"clip":{"height":20,"scale":577.573,"width":76,"x":82,"y":77.99},"format":"png"}},
+  {"name": "edge 5", "in": {"format":"png","plan":{"captureBeyondViewport":true,"cdpScale":0.91,"clipHeight":257,"clipWidth":1.99,"clipX":0.446,"clipY":7.986,"expectedHeight":999,"expectedWidth":1,"imageScale":10,"updatesScreenshotScale":true}}, "out": {"captureBeyondViewport":true,"clip":{"height":257,"scale":0.91,"width":1.99,"x":0.446,"y":7.986},"format":"png"}},
+  {"name": "edge 6", "in": {"format":"jpeg","plan":{"captureBeyondViewport":false,"cdpScale":8,"clipHeight":499.99,"clipWidth":500,"clipX":1000,"clipY":1440,"expectedHeight":250,"expectedWidth":0,"imageScale":255,"updatesScreenshotScale":false}}, "out": {"captureBeyondViewport":false,"clip":{"height":499.99,"scale":8,"width":500,"x":1000,"y":1440},"format":"jpeg","quality":75}},
+  {"name": "edge 7", "in": {"format":"jpeg","plan":{"captureBeyondViewport":false,"cdpScale":19.99,"clipHeight":20,"clipWidth":1000.01,"clipX":542.357,"clipY":543.357,"expectedHeight":256,"expectedWidth":21,"imageScale":544.357,"updatesScreenshotScale":false}}, "out": {"captureBeyondViewport":false,"clip":{"height":20,"scale":19.99,"width":1000.01,"x":542.357,"y":543.357},"format":"jpeg","quality":75}}
+]},
+{"id": "MCPScreenshot.clipRect(quad:offsetX:offsetY:)", "takes": [["quad", "[Double]"], ["offsetX", "Double"], ["offsetY", "Double"]], "gives": "CGRect?", "cases": [
+  {"name": "edge 1", "in": {"offsetX":15,"offsetY":6,"quad":[51]}, "out": null},
+  {"name": "edge 2", "in": {"offsetX":0.495,"offsetY":60,"quad":[128]}, "out": null},
+  {"name": "edge 3", "in": {"offsetX":3,"offsetY":0.25,"quad":[85.927]}, "out": null},
+  {"name": "edge 4", "in": {"offsetX":80,"offsetY":50,"quad":[]}, "out": null},
+  {"name": "edge 5", "in": {"offsetX":16,"offsetY":521,"quad":[49,49]}, "out": null},
+  {"name": "edge 6", "in": {"offsetX":7,"offsetY":500,"quad":[-0.5,0.333333,40]}, "out": null},
+  {"name": "edge 7", "in": {"offsetX":520,"offsetY":0.594,"quad":[2.716,4,1.99]}, "out": null},
+  {"name": "edge 8", "in": {"offsetX":50,"offsetY":50,"quad":[20,15,16,15,15,17]}, "out": null},
+  {"name": "from the tests 1", "in": {"offsetX":0,"offsetY":0,"quad":[0,0,"NaN",0,10,10,0,10]}, "out": null},
+  {"name": "from the tests 2", "in": {"offsetX":0,"offsetY":0,"quad":[10,10,10,10,10,50,10,50]}, "out": null},
+  {"name": "from the tests 3", "in": {"offsetX":0,"offsetY":10,"quad":[50,0,100,50,50,100,0,50]}, "out": {"height":100,"width":100,"x":0,"y":10}},
+  {"name": "from the tests 4", "in": {"offsetX":5,"offsetY":500,"quad":[10,20,110,20,110,70,10,70]}, "out": {"height":50,"width":100,"x":15,"y":520}},
+  {"name": "from the tests 5", "in": {"offsetX":"Infinity","offsetY":0,"quad":[0,0,10,0,10,10,0,10]}, "out": null}
+]},
+{"id": "MCPScreenshot.documentChangedMessage", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Document changed during screenshot. Take a new screenshot."}
+]},
+{"id": "MCPScreenshot.exportFilename(format:id:)", "takes": [["format", "MCPScreenshot.Format"], ["id", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"format":"png","id":"-1"}, "out": "-1.png"},
+  {"name": "edge 2", "in": {"format":"jpeg","id":"abc.png"}, "out": "abc.png.jpg"},
+  {"name": "edge 3", "in": {"format":"jpeg","id":"-1"}, "out": "-1.jpg"},
+  {"name": "edge 4", "in": {"format":"png","id":"/tmp/mcp-exports/abc.png"}, "out": "/tmp/mcp-exports/abc.png.png"},
+  {"name": "edge 5", "in": {"format":"jpeg","id":"*.example.com"}, "out": "*.example.com.jpg"},
+  {"name": "edge 6", "in": {"format":"png","id":"format"}, "out": "format.png"},
+  {"name": "from the tests 1", "in": {"format":"png","id":"abc"}, "out": "abc.png"},
+  {"name": "from the tests 2", "in": {"format":"jpeg","id":"abc"}, "out": "abc.jpg"},
+  {"name": "word x", "in": {"format":"png","id":"/tmp/mcp-exports/abc.x"}, "out": "/tmp/mcp-exports/abc.x.png"}
+]},
+{"id": "MCPScreenshot.exportMaxBytes", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 33554432}
+]},
+{"id": "MCPScreenshot.exportMaxEdge", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 16384}
+]},
+{"id": "MCPScreenshot.exportMaxPixels", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 16777216}
+]},
+{"id": "MCPScreenshot.fileExportInfo(plan:options:actualSize:path:bytes:)", "takes": [["plan", "MCPScreenshot.Plan"], ["options", "MCPScreenshot.Options"], ["actualSize", "MCPScreenshot.ImageSize?"], ["path", "String"], ["bytes", "Int"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"actualSize":null,"bytes":1281,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"},"path":"abc.jpg","plan":{"captureBeyondViewport":false,"cdpScale":0.25,"clipHeight":1279,"clipWidth":1279,"clipX":1280,"clipY":1279,"expectedHeight":1234567,"expectedWidth":1234566,"imageScale":2559,"updatesScreenshotScale":true}}, "out": {"bytes":1281,"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels; Cra scales them by 0.00039077764751856197 to CSS pixels.","format":"jpeg","height":1234567,"path":"abc.jpg","width":1234566}},
+  {"name": "edge 2", "in": {"actualSize":{"height":8,"width":1280},"bytes":4,"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":{"ref":["PNG"]}},"path":"PNG","plan":{"captureBeyondViewport":false,"cdpScale":32,"clipHeight":1600,"clipWidth":10,"clipX":3,"clipY":4,"expectedHeight":200,"expectedWidth":1601,"imageScale":9.341,"updatesScreenshotScale":false}}, "out": {"bytes":4,"coordinates":"Not for x/y input: this is an element screenshot. Take a viewport page_screenshot for page_click, page_hover, page_scroll, page_upload or page_drag x/y.","format":"png","height":8,"path":"PNG","width":1280}},
+  {"name": "edge 3", "in": {"actualSize":{"height":1234566,"width":-1},"bytes":617283,"options":{"format":"png","nativeResolution":false,"saveToFile":false,"target":"fullPage"},"path":"btes","plan":{"captureBeyondViewport":true,"cdpScale":1234566,"clipHeight":799,"clipWidth":1234566,"clipX":1,"clipY":2560,"expectedHeight":1234565,"expectedWidth":2561,"imageScale":799,"updatesScreenshotScale":true}}, "out": {"bytes":617283,"coordinates":"Not for x/y input: this is a full-page screenshot. Take a viewport page_screenshot for page_click, page_hover, page_scroll, page_upload or page_drag x/y.","format":"png","height":1234566,"path":"btes","width":-1}},
+  {"name": "edge 4", "in": {"actualSize":null,"bytes":29,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"},"path":"png","plan":{"captureBeyondViewport":false,"cdpScale":2469134,"clipHeight":-0.217,"clipWidth":49,"clipX":-0.5,"clipY":-0.5,"expectedHeight":400,"expectedWidth":32,"imageScale":100,"updatesScreenshotScale":false}}, "out": {"bytes":29,"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels; Cra scales them by 0.01 to CSS pixels.","format":"jpeg","height":400,"path":"png","width":32}},
+  {"name": "edge 5", "in": {"actualSize":{"height":3,"width":41},"bytes":2,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"},"path":"A","plan":{"captureBeyondViewport":false,"cdpScale":3600,"clipHeight":2080,"clipWidth":1600,"clipX":1280,"clipY":1.5,"expectedHeight":1,"expectedWidth":1279,"imageScale":1234566.99,"updatesScreenshotScale":true}}, "out": {"bytes":2,"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels; Cra scales them by 8.100005978614413e-07 to CSS pixels.","format":"jpeg","height":3,"path":"A","width":41}},
+  {"name": "edge 6", "in": {"actualSize":{"height":1600,"width":0},"bytes":0,"options":{"format":"jpeg","nativeResolution":true,"saveToFile":false,"target":"viewport"},"path":"width.png","plan":{"captureBeyondViewport":false,"cdpScale":1234567,"clipHeight":9,"clipWidth":2560,"clipX":1601,"clipY":1600.99,"expectedHeight":20,"expectedWidth":2560,"imageScale":1,"updatesScreenshotScale":true}}, "out": {"bytes":0,"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels (CSS pixels).","format":"jpeg","height":1600,"path":"width.png","width":0}},
+  {"name": "edge 7", "in": {"actualSize":{"height":2,"width":3},"bytes":1,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":true,"target":"fullPage"},"path":"format","plan":{"captureBeyondViewport":false,"cdpScale":617283.5,"clipHeight":2560.01,"clipWidth":1600.01,"clipX":2560,"clipY":2,"expectedHeight":2080,"expectedWidth":1600,"imageScale":617283.49,"updatesScreenshotScale":true}}, "out": {"bytes":1,"coordinates":"Not for x/y input: this is a full-page screenshot. Take a viewport page_screenshot for page_click, page_hover, page_scroll, page_upload or page_drag x/y.","format":"jpeg","height":2,"path":"format","width":3}},
+  {"name": "from the tests 1", "in": {"actualSize":{"height":1600,"width":2560},"bytes":1234567,"options":{"format":"png","nativeResolution":true,"saveToFile":true,"target":"viewport"},"path":"/tmp/mcp-exports/abc.png","plan":{"captureBeyondViewport":false,"cdpScale":1,"clipHeight":800,"clipWidth":1280,"clipX":0,"clipY":0,"expectedHeight":1600,"expectedWidth":2560,"imageScale":2,"updatesScreenshotScale":true}}, "out": {"bytes":1234567,"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels; Cra scales them by 0.5 to CSS pixels.","format":"png","height":1600,"path":"/tmp/mcp-exports/abc.png","width":2560}},
+  {"name": "word coordinates", "in": {"actualSize":null,"bytes":29,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"},"path":"coordinates","plan":{"captureBeyondViewport":false,"cdpScale":2469134,"clipHeight":-0.217,"clipWidth":49,"clipX":-0.5,"clipY":-0.5,"expectedHeight":400,"expectedWidth":32,"imageScale":100,"updatesScreenshotScale":false}}, "out": {"bytes":29,"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels; Cra scales them by 0.01 to CSS pixels.","format":"jpeg","height":400,"path":"coordinates","width":32}},
+  {"name": "word scale", "in": {"actualSize":null,"bytes":29,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"},"path":"scale","plan":{"captureBeyondViewport":false,"cdpScale":2469134,"clipHeight":-0.217,"clipWidth":49,"clipX":-0.5,"clipY":-0.5,"expectedHeight":400,"expectedWidth":32,"imageScale":100,"updatesScreenshotScale":false}}, "out": {"bytes":29,"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels; Cra scales them by 0.01 to CSS pixels.","format":"jpeg","height":400,"path":"scale","width":32}}
+]},
+{"id": "MCPScreenshot.imageSize(of:format:)", "takes": [["data", "Data"], ["format", "MCPScreenshot.Format"]], "gives": "MCPScreenshot.ImageSize?", "cases": [
+  {"name": "edge 1", "in": {"data":"8J+RqeKAjfCfkanigI3wn5Gn","format":"jpeg"}, "out": null},
+  {"name": "edge 2", "in": {"data":"I0ZGRmxvYWRlci0x","format":"png"}, "out": null},
+  {"name": "edge 3", "in": {"data":"YmFzZTY0IGh0dHBzOi8vdXNlcjpwd0BleGFtcGxlLmNvbTo4NDQzL2ElMjBi","format":"png"}, "out": null},
+  {"name": "from the tests 1", "in": {"data":"/9j/wAAQCA==","format":"jpeg"}, "out": null},
+  {"name": "from the tests 2", "in": {"data":"/9j/2gAIAAAAAAAA","format":"jpeg"}, "out": null},
+  {"name": "from the tests 3", "in": {"data":"/9j/wAALCAHgAoABAREA/9k=","format":"jpeg"}, "out": {"height":480,"width":640}},
+  {"name": "from the tests 4", "in": {"data":"/9j/4AAGSkZJRv//wAALCAHgAAABAREA/9k=","format":"jpeg"}, "out": null},
+  {"name": "from the tests 5", "in": {"data":"/9j/4AAGSkZJRv//wAALCALQBQABAREA/9k=","format":"jpeg"}, "out": {"height":720,"width":1280}},
+  {"name": "from the tests 6", "in": {"data":"iVBORw0KGgoAAAAMSUhEUgAAAGQAAABkCAYAAAA=","format":"png"}, "out": null},
+  {"name": "from the tests 7", "in": {"data":"iVBORw0KGgoAAAANSUhEUgAAAAAAAABkCAYAAAA=","format":"png"}, "out": null},
+  {"name": "from the tests 8", "in": {"data":"iVBORw0KGgoAAAANSUhEUgAAB4AAAAQ4CAYAAAA=","format":"png"}, "out": {"height":1080,"width":1920}}
+]},
+{"id": "MCPScreenshot.inlineBase64Limit", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 750000}
+]},
+{"id": "MCPScreenshot.inlineInfo(plan:options:actualSize:)", "takes": [["plan", "MCPScreenshot.Plan"], ["options", "MCPScreenshot.Options"], ["actualSize", "MCPScreenshot.ImageSize?"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"actualSize":{"height":1279,"width":2},"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"fullPage"},"plan":{"captureBeyondViewport":true,"cdpScale":0.25,"clipHeight":0.25,"clipWidth":0.125,"clipX":0.25,"clipY":500,"expectedHeight":1,"expectedWidth":13,"imageScale":1.5,"updatesScreenshotScale":false}}, "out": {"coordinates":"Not for x/y input: this is a full-page screenshot. Take a viewport page_screenshot for page_click, page_hover, page_scroll, page_upload or page_drag x/y.","height":1279,"width":2}},
+  {"name": "edge 2", "in": {"actualSize":{"height":2532,"width":60},"options":{"format":"png","nativeResolution":false,"saveToFile":false,"target":{"selector":["pngx/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels (CSS pixels)."]}},"plan":{"captureBeyondViewport":false,"cdpScale":1279,"clipHeight":1278,"clipWidth":0.25,"clipX":1279,"clipY":0.25,"expectedHeight":1000,"expectedWidth":16,"imageScale":1278,"updatesScreenshotScale":true}}, "out": {"coordinates":"Not for x/y input: this is an element screenshot. Take a viewport page_screenshot for page_click, page_hover, page_scroll, page_upload or page_drag x/y.","height":2532,"width":60}},
+  {"name": "edge 3", "in": {"actualSize":null,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"fullPage"},"plan":{"captureBeyondViewport":true,"cdpScale":1.01,"clipHeight":0,"clipWidth":2562,"clipX":82,"clipY":1970,"expectedHeight":640,"expectedWidth":800,"imageScale":0.005,"updatesScreenshotScale":false}}, "out": {"coordinates":"Not for x/y input: this is a full-page screenshot. Take a viewport page_screenshot for page_click, page_hover, page_scroll, page_upload or page_drag x/y.","height":640,"width":800}},
+  {"name": "edge 4", "in": {"actualSize":{"height":11,"width":2},"options":{"format":"png","nativeResolution":false,"saveToFile":true,"target":"viewport"},"plan":{"captureBeyondViewport":false,"cdpScale":1399.99,"clipHeight":71,"clipWidth":2,"clipX":0,"clipY":0,"expectedHeight":127,"expectedWidth":79,"imageScale":0,"updatesScreenshotScale":false}}, "out": {"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels; Cra scales them by inf to CSS pixels.","height":11,"width":2}},
+  {"name": "edge 5", "in": {"actualSize":null,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":true,"cdpScale":2560,"clipHeight":0,"clipWidth":1,"clipX":500,"clipY":1169,"expectedHeight":32,"expectedWidth":4,"imageScale":1,"updatesScreenshotScale":true}}, "out": {"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels (CSS pixels).","height":32,"width":4}},
+  {"name": "edge 6", "in": {"actualSize":{"height":12,"width":3599},"options":{"format":"jpeg","nativeResolution":true,"saveToFile":true,"target":"fullPage"},"plan":{"captureBeyondViewport":true,"cdpScale":5.824,"clipHeight":12,"clipWidth":3,"clipX":0.1,"clipY":1.1,"expectedHeight":16,"expectedWidth":1279,"imageScale":2559.99,"updatesScreenshotScale":false}}, "out": {"coordinates":"Not for x/y input: this is a full-page screenshot. Take a viewport page_screenshot for page_click, page_hover, page_scroll, page_upload or page_drag x/y.","height":12,"width":3599}},
+  {"name": "edge 7", "in": {"actualSize":{"height":2561,"width":1},"options":{"format":"jpeg","nativeResolution":true,"saveToFile":false,"target":{"ref":["coordinates"]}},"plan":{"captureBeyondViewport":false,"cdpScale":50,"clipHeight":2,"clipWidth":1440,"clipX":1.99,"clipY":73,"expectedHeight":1800,"expectedWidth":1170,"imageScale":1059.584,"updatesScreenshotScale":false}}, "out": {"coordinates":"Not for x/y input: this is an element screenshot. Take a viewport page_screenshot for page_click, page_hover, page_scroll, page_upload or page_drag x/y.","height":2561,"width":1}},
+  {"name": "from the tests 1", "in": {"actualSize":null,"options":{"format":"png","nativeResolution":false,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":false,"cdpScale":0.5,"clipHeight":500,"clipWidth":1000,"clipX":10,"clipY":20,"expectedHeight":500,"expectedWidth":1000,"imageScale":1,"updatesScreenshotScale":true}}, "out": {"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels (CSS pixels).","height":500,"width":1000}},
+  {"name": "from the tests 2", "in": {"actualSize":null,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":{"ref":["e-1"]}},"plan":{"captureBeyondViewport":false,"cdpScale":0.5,"clipHeight":500,"clipWidth":1000,"clipX":10,"clipY":20,"expectedHeight":500,"expectedWidth":1000,"imageScale":1,"updatesScreenshotScale":true}}, "out": {"coordinates":"Not for x/y input: this is an element screenshot. Take a viewport page_screenshot for page_click, page_hover, page_scroll, page_upload or page_drag x/y.","height":500,"width":1000}},
+  {"name": "from the tests 3", "in": {"actualSize":null,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":{"selector":["#card"]}},"plan":{"captureBeyondViewport":false,"cdpScale":0.5,"clipHeight":500,"clipWidth":1000,"clipX":10,"clipY":20,"expectedHeight":500,"expectedWidth":1000,"imageScale":1,"updatesScreenshotScale":true}}, "out": {"coordinates":"Not for x/y input: this is an element screenshot. Take a viewport page_screenshot for page_click, page_hover, page_scroll, page_upload or page_drag x/y.","height":500,"width":1000}},
+  {"name": "from the tests 4", "in": {"actualSize":{"height":800,"width":1400},"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":false,"cdpScale":1,"clipHeight":400,"clipWidth":700,"clipX":0,"clipY":0,"expectedHeight":800,"expectedWidth":1400,"imageScale":2,"updatesScreenshotScale":true}}, "out": {"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels; Cra scales them by 0.5 to CSS pixels.","height":800,"width":1400}},
+  {"name": "from the tests 5", "in": {"actualSize":{"height":800,"width":1280},"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":false,"cdpScale":1,"clipHeight":800,"clipWidth":1280,"clipX":0,"clipY":0,"expectedHeight":800,"expectedWidth":1280,"imageScale":1,"updatesScreenshotScale":true}}, "out": {"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels (CSS pixels).","height":800,"width":1280}},
+  {"name": "from the tests 6", "in": {"actualSize":{"height":640,"width":1279},"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":false,"cdpScale":0.25,"clipHeight":1280,"clipWidth":2560,"clipX":0,"clipY":0,"expectedHeight":640,"expectedWidth":1280,"imageScale":0.5,"updatesScreenshotScale":true}}, "out": {"coordinates":"x/y for page_click, page_hover, page_scroll, page_upload and page_drag are these image pixels; Cra scales them by 2.0 to CSS pixels.","height":640,"width":1279}}
+]},
+{"id": "MCPScreenshot.inlineMaxEdge", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1280}
+]},
+{"id": "MCPScreenshot.jpegQuality", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 75}
+]},
+{"id": "MCPScreenshot.longestSide", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1280}
+]},
+{"id": "MCPScreenshot.nativeMaxEdge", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 16384}
+]},
+{"id": "MCPScreenshot.nativeMaxPixels", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 16777216}
+]},
+{"id": "MCPScreenshot.parse(_:)", "takes": [["arguments", "[String: Any]"]], "gives": "MCPScreenshot.Options?", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":{}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"}},
+  {"name": "from the tests 2", "in": {"arguments":{"fullPage":true,"tabId":"t"}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"fullPage"}},
+  {"name": "from the tests 3", "in": {"arguments":{"tabId":"t"}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"}},
+  {"name": "edge 1", "in": {"arguments":{"[1,2]#a":{},"a\nb\t":"SCREENSHOT AREA IS EMPTY OR INVALID.","ref is not one page_snapshot returned.format":{"fullPage":"192.168.0.1","id":114,"selector":"#a","t1":20}}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"}},
+  {"name": "edge 2", "in": {"arguments":{"image/png":[{"t1":{"t1":"selector"},"tabId":null},false,false],"selector":" image/png ","tabId":true}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":{"selector":[" image/png "]}}},
+  {"name": "edge 3", "in": {"arguments":{"Give one target: ref or selector.":"tabId","nativeResolution":" a ","t1":502}}, "out": null},
+  {"name": "edge 4", "in": {"arguments":{"format":"JAVASCRIPT:ALERT(1)","formattabId":"Screenshot data unavailable.","tabId":-400}}, "out": null},
+  {"name": "edge 5", "in": {"arguments":{"ref":100,"t1 png":"widt","width":[]}}, "out": null},
+  {"name": "edge 6", "in": {"arguments":{"re":260,"ref":"pathformat","tabId":""}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":{"ref":["pathformat"]}}},
+  {"name": "edge 7", "in": {"arguments":{" {\"a\":1} ":"coordina","t1.png":null,"ta":{"t1":"tabIdnativeResolution","tabId":101}}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"}},
+  {"name": "edge 8", "in": {"arguments":{" #a ":1," #a #hero":{"e-42":{"a":true,"e-42":{},"tabId":"t1"},"t1":"t1","tabId":{"t1":1439,"tabId":" e-1 ","url":"width"}},"192.168.0.1":[{"fullPage":null,"tabId":[]},"saveToFile must be true or false."]}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"}},
+  {"name": "edge 9", "in": {"arguments":{"Screenshot area exceeds Cra's ":"tabId","format":{"png":"tabId","t1":{"name":"FORMAT","png":"NATIVE SCREENSHOT EXCEEDS THE INLINE RESPONSE LIMIT. USE SAVETOFILE=TRUE, FORMAT=\"JPEG\", CAPTURE A SMALLER ELEMENT WITH REF OR SELECTOR, OR OMIT NATIVERESOLUTION.","tabId":["formatpng"]},"tabId":"Screenshot exceeds the response limit. Capture a smaller element with ref or selector."},"tabId":67}}, "out": null},
+  {"name": "edge 10", "in": {"arguments":{"ref":6,"saveToFile":[[{"format":"x","ref":"Tabid"},"reftabId"],["nativeResolutionformat"],6],"tabIdt1":6.01}}, "out": null},
+  {"name": "from the tests 4", "in": {"arguments":{"ref":"e1"}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":{"ref":["e1"]}}},
+  {"name": "from the tests 5", "in": {"arguments":{"format":"png"}}, "out": {"format":"png","nativeResolution":false,"saveToFile":false,"target":"viewport"}},
+  {"name": "from the tests 6", "in": {"arguments":{"format":"jpeg"}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"}},
+  {"name": "from the tests 7", "in": {"arguments":{"fullPage":true}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"fullPage"}},
+  {"name": "from the tests 8", "in": {"arguments":{"saveToFile":true}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":true,"target":"viewport"}},
+  {"name": "from the tests 9", "in": {"arguments":{"selector":"#main"}}, "out": {"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":{"selector":["#main"]}}},
+  {"name": "from the tests 10", "in": {"arguments":{"nativeResolution":true}}, "out": {"format":"png","nativeResolution":true,"saveToFile":false,"target":"viewport"}},
+  {"name": "from the tests 11", "in": {"arguments":{"fullPage":1,"tabId":"id"}}, "out": null}
+]},
+{"id": "MCPScreenshot.problem(arguments:)", "takes": [["arguments", "[String: Any]"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"arguments":{"ref":"","tabId":"id"}}, "out": "ref is not one page_snapshot returned."},
+  {"name": "from the tests 2", "in": {"arguments":{}}, "out": null},
+  {"name": "from the tests 3", "in": {"arguments":{"format":"png","ref":"e-1","tabId":"id"}}, "out": null},
+  {"name": "from the tests 4", "in": {"arguments":{"fullPage":true,"tabId":"t"}}, "out": null},
+  {"name": "from the tests 5", "in": {"arguments":{"tabId":"t"}}, "out": null},
+  {"name": "from the tests 6", "in": {"arguments":{"fullPage":false,"selector":"#hero","tabId":"id"}}, "out": null},
+  {"name": "from the tests 7", "in": {"arguments":{"fullPage":true,"nativeResolution":false,"tabId":"id"}}, "out": null},
+  {"name": "from the tests 8", "in": {"arguments":{"fullPage":true,"ref":"e-1","tabId":"id"}}, "out": "fullPage cannot be combined with ref or selector."},
+  {"name": "from the tests 9", "in": {"arguments":{"ref":"e-1","selector":"#hero","tabId":"id"}}, "out": "Give one target: ref or selector."},
+  {"name": "edge 1", "in": {"arguments":{"formatselector must be a string.":{"name":"ref is not one page_snapshot returned.t1","ref":"{\"a\":1}","t1":100},"fullPage cannot be combined with ref or selector.":{},"saveToFile":100}}, "out": "saveToFile must be true or false."},
+  {"name": "edge 2", "in": {"arguments":{"tabId optimizeForSpeed":{"png":{"t1":-14,"tabId":{"name":"ref","t1":"saveToFile"}},"ref":{"ref":{"ref":"E-1","t1":"REF MUST BE A STRING."},"t1":"re","tabId":{"type":"T1","url":"heightnativeResolution"},"url":9}},"x":2048}}, "out": null},
+  {"name": "edge 3", "in": {"arguments":{"":{},"ff8800":["Fullpage cannot be combined with ref or selector.",63,["nativeResolution must be true or false.",3.5]],"scale":{"e-1":{"t1":"saveToFile-path","tabId":false,"url":false},"fullPage":true,"selector":{"e-1":["0","selector-chrome://settings"],"fullPage":["selectorformat","png"," scale "],"t1":"0"},"tabId":"saveToFile"}}}, "out": null},
+  {"name": "edge 4", "in": {"arguments":{"fullPage":-2.5,"t1":"tabId"}}, "out": "fullPage must be true or false."},
+  {"name": "edge 5", "in": {"arguments":{"ref is not one pag":[true,"ref is not one pag",false]}}, "out": null},
+  {"name": "edge 6", "in": {"arguments":{"github.com/a/b":" ","ref is not one page_snapshot returned.":" t1 ","t1":{"tabId":" PX)"}}}, "out": null},
+  {"name": "edge 7", "in": {"arguments":{" × ":"ref is not one page_snapshot returned.","selector must be a string.ref":[[true]],"👩‍👩‍👧🇩🇰":100}}, "out": null},
+  {"name": "edge 8", "in": {"arguments":{"format":"Format"}}, "out": "format must be one of jpeg, png."},
+  {"name": "edge 9", "in": {"arguments":{"jpg":["yes"],"ref":false,"t1":true}}, "out": "ref must be a string."},
+  {"name": "edge 10", "in": {"arguments":{"x#a":{"selector":[["x"," to CSS pixels."," x#a "]],"tabId":"x"}}}, "out": null},
+  {"name": "from the tests 10", "in": {"arguments":{"ref":"e1"}}, "out": null},
+  {"name": "from the tests 11", "in": {"arguments":{"format":"png"}}, "out": null},
+  {"name": "from the tests 12", "in": {"arguments":{"saveToFile":1}}, "out": "saveToFile must be true or false."},
+  {"name": "from the tests 13", "in": {"arguments":{"fullPage":true}}, "out": null},
+  {"name": "from the tests 14", "in": {"arguments":{"saveToFile":true}}, "out": null},
+  {"name": "from the tests 15", "in": {"arguments":{"selector":"#main"}}, "out": null},
+  {"name": "from the tests 16", "in": {"arguments":{"saveToFile":"true"}}, "out": "saveToFile must be true or false."},
+  {"name": "from the tests 17", "in": {"arguments":{"nativeResolution":true}}, "out": null}
+]},
+{"id": "MCPScreenshot.quality", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.75}
+]},
+{"id": "MCPScreenshot.request", "takes": [], "gives": "[String: Any]", "cases": [
+  {"name": "value", "out": {"captureBeyondViewport":false,"format":"jpeg","optimizeForSpeed":true,"quality":92}}
+]},
+{"id": "MCPScreenshot.resolvedPlan(_:actualSize:options:)", "takes": [["plan", "MCPScreenshot.Plan"], ["actualSize", "MCPScreenshot.ImageSize"], ["options", "MCPScreenshot.Options"]], "gives": "MCPScreenshot.Plan", "cases": [
+  {"name": "edge 1", "in": {"actualSize":{"height":2532,"width":49},"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"fullPage"},"plan":{"captureBeyondViewport":false,"cdpScale":14,"clipHeight":100,"clipWidth":1399,"clipX":50,"clipY":20,"expectedHeight":50,"expectedWidth":800,"imageScale":400,"updatesScreenshotScale":false}}, "out": {"captureBeyondViewport":false,"cdpScale":14,"clipHeight":100,"clipWidth":1399,"clipX":50,"clipY":20,"expectedHeight":50,"expectedWidth":800,"imageScale":400,"updatesScreenshotScale":false}},
+  {"name": "edge 2", "in": {"actualSize":{"height":63,"width":1000},"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":{"ref":["Width"]}},"plan":{"captureBeyondViewport":true,"cdpScale":2048,"clipHeight":64,"clipWidth":64,"clipX":640,"clipY":640,"expectedHeight":639,"expectedWidth":30,"imageScale":3601,"updatesScreenshotScale":false}}, "out": {"captureBeyondViewport":true,"cdpScale":2048,"clipHeight":64,"clipWidth":64,"clipX":640,"clipY":640,"expectedHeight":639,"expectedWidth":30,"imageScale":3601,"updatesScreenshotScale":false}},
+  {"name": "edge 3", "in": {"actualSize":{"height":63,"width":-1},"options":{"format":"jpeg","nativeResolution":true,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":true,"cdpScale":799,"clipHeight":102.5,"clipWidth":504,"clipX":0,"clipY":0,"expectedHeight":399,"expectedWidth":100,"imageScale":30,"updatesScreenshotScale":true}}, "out": {"captureBeyondViewport":true,"cdpScale":799,"clipHeight":102.5,"clipWidth":504,"clipX":0,"clipY":0,"expectedHeight":399,"expectedWidth":100,"imageScale":30,"updatesScreenshotScale":true}},
+  {"name": "edge 4", "in": {"actualSize":{"height":16,"width":7},"options":{"format":"png","nativeResolution":true,"saveToFile":true,"target":"viewport"},"plan":{"captureBeyondViewport":true,"cdpScale":99,"clipHeight":5,"clipWidth":14,"clipX":0.9,"clipY":99,"expectedHeight":32,"expectedWidth":99,"imageScale":24,"updatesScreenshotScale":false}}, "out": {"captureBeyondViewport":true,"cdpScale":99,"clipHeight":5,"clipWidth":14,"clipX":0.9,"clipY":99,"expectedHeight":16,"expectedWidth":7,"imageScale":0.5,"updatesScreenshotScale":false}},
+  {"name": "edge 5", "in": {"actualSize":{"height":99,"width":699},"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"fullPage"},"plan":{"captureBeyondViewport":false,"cdpScale":0.01,"clipHeight":0,"clipWidth":0,"clipX":1,"clipY":1099,"expectedHeight":1,"expectedWidth":201,"imageScale":0,"updatesScreenshotScale":true}}, "out": {"captureBeyondViewport":false,"cdpScale":0.01,"clipHeight":0,"clipWidth":0,"clipX":1,"clipY":1099,"expectedHeight":1,"expectedWidth":201,"imageScale":0,"updatesScreenshotScale":true}},
+  {"name": "edge 6", "in": {"actualSize":{"height":1,"width":800},"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":true,"cdpScale":0,"clipHeight":100.5,"clipWidth":1278,"clipX":1279,"clipY":50,"expectedHeight":2,"expectedWidth":1024,"imageScale":1,"updatesScreenshotScale":true}}, "out": {"captureBeyondViewport":true,"cdpScale":0,"clipHeight":100.5,"clipWidth":1278,"clipX":1279,"clipY":50,"expectedHeight":2,"expectedWidth":1024,"imageScale":1,"updatesScreenshotScale":true}},
+  {"name": "edge 7", "in": {"actualSize":{"height":201,"width":-422},"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"fullPage"},"plan":{"captureBeyondViewport":false,"cdpScale":390,"clipHeight":100.5,"clipWidth":-800,"clipX":4,"clipY":60,"expectedHeight":60,"expectedWidth":422,"imageScale":0.333333,"updatesScreenshotScale":false}}, "out": {"captureBeyondViewport":false,"cdpScale":390,"clipHeight":100.5,"clipWidth":-800,"clipX":4,"clipY":60,"expectedHeight":60,"expectedWidth":422,"imageScale":0.333333,"updatesScreenshotScale":false}},
+  {"name": "edge 8", "in": {"actualSize":{"height":1440,"width":843},"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":false,"cdpScale":700.02,"clipHeight":101,"clipWidth":700.01,"clipX":500,"clipY":101,"expectedHeight":4,"expectedWidth":0,"imageScale":27.363,"updatesScreenshotScale":false}}, "out": {"captureBeyondViewport":false,"cdpScale":700.02,"clipHeight":101,"clipWidth":700.01,"clipX":500,"clipY":101,"expectedHeight":4,"expectedWidth":0,"imageScale":27.363,"updatesScreenshotScale":false}},
+  {"name": "edge 9", "in": {"actualSize":{"height":4,"width":633},"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":true,"cdpScale":246.706,"clipHeight":9999,"clipWidth":247.706,"clipX":99.99,"clipY":102,"expectedHeight":-8,"expectedWidth":1266,"imageScale":67.591,"updatesScreenshotScale":false}}, "out": {"captureBeyondViewport":true,"cdpScale":246.706,"clipHeight":9999,"clipWidth":247.706,"clipX":99.99,"clipY":102,"expectedHeight":-8,"expectedWidth":1266,"imageScale":67.591,"updatesScreenshotScale":false}},
+  {"name": "edge 10", "in": {"actualSize":{"height":15,"width":2532},"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":true,"cdpScale":5.933,"clipHeight":40.423,"clipWidth":40.423,"clipX":114.156,"clipY":-114.156,"expectedHeight":-1,"expectedWidth":-4,"imageScale":0,"updatesScreenshotScale":false}}, "out": {"captureBeyondViewport":true,"cdpScale":5.933,"clipHeight":40.423,"clipWidth":40.423,"clipX":114.156,"clipY":-114.156,"expectedHeight":-1,"expectedWidth":-4,"imageScale":0,"updatesScreenshotScale":false}},
+  {"name": "edge 11", "in": {"actualSize":{"height":1800,"width":64},"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":{"selector":["width"]}},"plan":{"captureBeyondViewport":true,"cdpScale":99,"clipHeight":0.99,"clipWidth":3046.916,"clipX":100,"clipY":-1.5,"expectedHeight":131,"expectedWidth":1523,"imageScale":844,"updatesScreenshotScale":false}}, "out": {"captureBeyondViewport":true,"cdpScale":99,"clipHeight":0.99,"clipWidth":3046.916,"clipX":100,"clipY":-1.5,"expectedHeight":131,"expectedWidth":1523,"imageScale":844,"updatesScreenshotScale":false}},
+  {"name": "from the tests 1", "in": {"actualSize":{"height":50,"width":100},"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":false,"cdpScale":1,"clipHeight":50,"clipWidth":100.5,"clipX":0,"clipY":0,"expectedHeight":50,"expectedWidth":101,"imageScale":1,"updatesScreenshotScale":true}}, "out": {"captureBeyondViewport":false,"cdpScale":1,"clipHeight":50,"clipWidth":100.5,"clipX":0,"clipY":0,"expectedHeight":50,"expectedWidth":100,"imageScale":0.9950248756218906,"updatesScreenshotScale":true}},
+  {"name": "from the tests 2", "in": {"actualSize":{"height":50,"width":101},"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":false,"cdpScale":1,"clipHeight":50,"clipWidth":100.5,"clipX":0,"clipY":0,"expectedHeight":50,"expectedWidth":101,"imageScale":1,"updatesScreenshotScale":true}}, "out": {"captureBeyondViewport":false,"cdpScale":1,"clipHeight":50,"clipWidth":100.5,"clipX":0,"clipY":0,"expectedHeight":50,"expectedWidth":101,"imageScale":1,"updatesScreenshotScale":true}},
+  {"name": "from the tests 3", "in": {"actualSize":{"height":800,"width":0},"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":false,"cdpScale":1,"clipHeight":800,"clipWidth":1280,"clipX":0,"clipY":0,"expectedHeight":800,"expectedWidth":1280,"imageScale":1,"updatesScreenshotScale":true}}, "out": {"captureBeyondViewport":false,"cdpScale":1,"clipHeight":800,"clipWidth":1280,"clipX":0,"clipY":0,"expectedHeight":800,"expectedWidth":1280,"imageScale":1,"updatesScreenshotScale":true}},
+  {"name": "from the tests 4", "in": {"actualSize":{"height":800,"width":1400},"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":false,"cdpScale":1,"clipHeight":400,"clipWidth":700,"clipX":0,"clipY":0,"expectedHeight":400,"expectedWidth":700,"imageScale":1,"updatesScreenshotScale":true}}, "out": {"captureBeyondViewport":false,"cdpScale":1,"clipHeight":400,"clipWidth":700,"clipX":0,"clipY":0,"expectedHeight":800,"expectedWidth":1400,"imageScale":2,"updatesScreenshotScale":true}},
+  {"name": "from the tests 5", "in": {"actualSize":{"height":999,"width":999},"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":"fullPage"},"plan":{"captureBeyondViewport":true,"cdpScale":1,"clipHeight":500,"clipWidth":500,"clipX":0,"clipY":0,"expectedHeight":1000,"expectedWidth":1000,"imageScale":2,"updatesScreenshotScale":false}}, "out": {"captureBeyondViewport":true,"cdpScale":1,"clipHeight":500,"clipWidth":500,"clipX":0,"clipY":0,"expectedHeight":1000,"expectedWidth":1000,"imageScale":2,"updatesScreenshotScale":false}},
+  {"name": "from the tests 6", "in": {"actualSize":{"height":800,"width":1280},"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":"viewport"},"plan":{"captureBeyondViewport":false,"cdpScale":1,"clipHeight":800,"clipWidth":1280,"clipX":0,"clipY":0,"expectedHeight":800,"expectedWidth":1280,"imageScale":1,"updatesScreenshotScale":true}}, "out": {"captureBeyondViewport":false,"cdpScale":1,"clipHeight":800,"clipWidth":1280,"clipX":0,"clipY":0,"expectedHeight":800,"expectedWidth":1280,"imageScale":1,"updatesScreenshotScale":true}}
+]},
+{"id": "MCPScreenshot.scale(width:height:)", "takes": [["width", "Double"], ["height", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"height":0.49,"width":0.5}, "out": 1},
+  {"name": "edge 2", "in": {"height":-0.5,"width":219}, "out": 1},
+  {"name": "edge 3", "in": {"height":275,"width":900}, "out": 1},
+  {"name": "edge 4", "in": {"height":2400,"width":2.5}, "out": 0.5333333333333333},
+  {"name": "edge 5", "in": {"height":11,"width":9999.99}, "out": 0.128000128000128},
+  {"name": "edge 6", "in": {"height":2401,"width":15}, "out": 0.5331112036651395}
+]},
+{"id": "MCPScreenshot.size(width:height:)", "takes": [["width", "Double"], ["height", "Double"]], "gives": "CGSize", "cases": [
+  {"name": "edge 1", "in": {"height":100.01,"width":799}, "out": {"height":100,"width":799}},
+  {"name": "edge 2", "in": {"height":772,"width":772}, "out": {"height":772,"width":772}},
+  {"name": "edge 3", "in": {"height":0,"width":1e-06}, "out": {"height":0,"width":0}},
+  {"name": "edge 4", "in": {"height":1e-06,"width":11}, "out": {"height":0,"width":11}},
+  {"name": "edge 5", "in": {"height":-0.999999,"width":1e-06}, "out": {"height":-1,"width":0}},
+  {"name": "edge 6", "in": {"height":1280,"width":1131.99}, "out": {"height":1280,"width":1132}}
+]},
+{"id": "MCPScreenshot.validateExportBytes(_:)", "takes": [["byteCount", "Int"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"byteCount":801}, "out": null},
+  {"name": "edge 2", "in": {"byteCount":-100}, "out": "Screenshot data unavailable."},
+  {"name": "from the tests 1", "in": {"byteCount":33554433}, "out": "Screenshot file exceeds the 32 MiB export limit."}
+]},
+{"id": "MCPScreenshot.validateNativeSize(_:)", "takes": [["size", "MCPScreenshot.ImageSize"]], "gives": "MCPScreenshot.PlanError?", "cases": [
+  {"name": "edge 1", "in": {"size":{"height":101,"width":16384}}, "out": null},
+  {"name": "edge 2", "in": {"size":{"height":16384,"width":4098}}, "out": {"message":"Screenshot resolution (4098×16384 px) exceeds Cra's 16384 px edge or 16 MP limit. Capture a smaller element with ref or selector, or omit nativeResolution."}},
+  {"name": "edge 3", "in": {"size":{"height":-400,"width":5}}, "out": {"message":"Screenshot area is empty or invalid."}},
+  {"name": "edge 4", "in": {"size":{"height":16399,"width":2}}, "out": {"message":"Screenshot resolution (2×16399 px) exceeds Cra's 16384 px edge or 16 MP limit. Capture a smaller element with ref or selector, or omit nativeResolution."}},
+  {"name": "edge 5", "in": {"size":{"height":8193,"width":16386}}, "out": {"message":"Screenshot resolution (16386×8193 px) exceeds Cra's 16384 px edge or 16 MP limit. Capture a smaller element with ref or selector, or omit nativeResolution."}},
+  {"name": "edge 6", "in": {"size":{"height":17409,"width":17184}}, "out": {"message":"Screenshot resolution (17184×17409 px) exceeds Cra's 16384 px edge or 16 MP limit. Capture a smaller element with ref or selector, or omit nativeResolution."}}
+]},
+{"id": "MCPScreenshot.validatePayload(base64ByteCount:options:)", "takes": [["base64ByteCount", "Int"], ["options", "MCPScreenshot.Options"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"base64ByteCount":719,"options":{"format":"png","nativeResolution":false,"saveToFile":true,"target":{"ref":[""]}}}, "out": null},
+  {"name": "edge 2", "in": {"base64ByteCount":1200001,"options":{"format":"png","nativeResolution":false,"saveToFile":false,"target":"fullPage"}}, "out": "Screenshot exceeds the inline response limit. Use format=\"jpeg\" or a smaller element."},
+  {"name": "edge 3", "in": {"base64ByteCount":721,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"fullPage"}}, "out": null},
+  {"name": "edge 4", "in": {"base64ByteCount":800,"options":{"format":"png","nativeResolution":false,"saveToFile":true,"target":"viewport"}}, "out": null},
+  {"name": "edge 5", "in": {"base64ByteCount":1200001,"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":"fullPage"}}, "out": "Native screenshot exceeds the inline response limit. Use saveToFile=true, format=\"jpeg\", capture a smaller element with ref or selector, or omit nativeResolution."},
+  {"name": "edge 6", "in": {"base64ByteCount":4000001,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":{"selector":["×"]}}}, "out": "Screenshot exceeds the response limit. Capture a smaller element with ref or selector."},
+  {"name": "from the tests 1", "in": {"base64ByteCount":749999,"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":"viewport"}}, "out": null},
+  {"name": "from the tests 2", "in": {"base64ByteCount":750000,"options":{"format":"png","nativeResolution":true,"saveToFile":false,"target":"viewport"}}, "out": "Native screenshot exceeds the inline response limit. Use saveToFile=true, format=\"jpeg\", capture a smaller element with ref or selector, or omit nativeResolution."},
+  {"name": "from the tests 3", "in": {"base64ByteCount":749999,"options":{"format":"jpeg","nativeResolution":true,"saveToFile":false,"target":"viewport"}}, "out": null},
+  {"name": "from the tests 4", "in": {"base64ByteCount":750000,"options":{"format":"png","nativeResolution":false,"saveToFile":false,"target":"viewport"}}, "out": "Screenshot exceeds the inline response limit. Use format=\"jpeg\" or a smaller element."},
+  {"name": "from the tests 5", "in": {"base64ByteCount":750100,"options":{"format":"jpeg","nativeResolution":true,"saveToFile":false,"target":"viewport"}}, "out": "Native screenshot exceeds the inline response limit. Use saveToFile=true, capture a smaller element with ref or selector, or omit nativeResolution."},
+  {"name": "from the tests 6", "in": {"base64ByteCount":750000,"options":{"format":"jpeg","nativeResolution":false,"saveToFile":false,"target":"viewport"}}, "out": "Screenshot exceeds the response limit. Capture a smaller element with ref or selector."}
+]},
+{"id": "MCPScreenshot.viewportChangedMessage", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Page scrolled or resized during screenshot. Take a new screenshot."}
+]},
+{"id": "MCPScreenshot.viewportCrop(quad:viewportSize:)", "takes": [["quad", "[Double]"], ["viewportSize", "CGSize"]], "gives": "CGRect?", "cases": [
+  {"name": "edge 1", "in": {"quad":[6,9,301,5],"viewportSize":{"height":0.5,"width":10000}}, "out": null},
+  {"name": "edge 2", "in": {"quad":[99.99],"viewportSize":{"height":256,"width":223.502}}, "out": null},
+  {"name": "edge 3", "in": {"quad":[8],"viewportSize":{"height":0.5,"width":79}}, "out": null},
+  {"name": "edge 4", "in": {"quad":[],"viewportSize":{"height":994.229,"width":400}}, "out": null},
+  {"name": "edge 5", "in": {"quad":[-8,-8],"viewportSize":{"height":1,"width":6.688}}, "out": null},
+  {"name": "edge 6", "in": {"quad":[100,100.01,6],"viewportSize":{"height":0.99,"width":100.01}}, "out": null},
+  {"name": "edge 7", "in": {"quad":[299.99,1200,1,1.01,299.98,99],"viewportSize":{"height":799,"width":2.99}}, "out": null},
+  {"name": "from the tests 1", "in": {"quad":[10,10,10,10,10,10,10,10],"viewportSize":{"height":800,"width":1200}}, "out": null},
+  {"name": "from the tests 2", "in": {"quad":[-10,0,100,0,100,100,-10,100],"viewportSize":{"height":800,"width":1200}}, "out": null},
+  {"name": "from the tests 3", "in": {"quad":[100,200,300,200,300,320,100,320],"viewportSize":{"height":800,"width":1200}}, "out": {"height":120,"width":200,"x":100,"y":200}},
+  {"name": "from the tests 4", "in": {"quad":[-0.25,0,1200.25,0,1200.25,800.25,-0.25,800.25],"viewportSize":{"height":800,"width":1200}}, "out": {"height":800,"width":1200,"x":0,"y":0}}
+]},
+{"id": "MCPScreenshot.viewportRequest(format:rescaling:)", "takes": [["format", "MCPScreenshot.Format"], ["rescaling", "Bool"]], "gives": "[String: Any]", "cases": [
+  {"name": "edge 1", "in": {"format":"jpeg","rescaling":false}, "out": {"captureBeyondViewport":false,"format":"jpeg","quality":75}},
+  {"name": "edge 2", "in": {"format":"png","rescaling":false}, "out": {"captureBeyondViewport":false,"format":"png"}},
+  {"name": "edge 3", "in": {"format":"jpeg","rescaling":true}, "out": {"captureBeyondViewport":false,"format":"jpeg","optimizeForSpeed":true,"quality":92}},
+  {"name": "edge 4", "in": {"format":"png","rescaling":true}, "out": {"captureBeyondViewport":false,"format":"png"}}
+]},
+{"id": "MCPScreenshot.viewportScale(configured:windowBacking:screenBacking:)", "takes": [["configured", "Double?"], ["windowBacking", "Double?"], ["screenBacking", "Double?"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"configured":null,"screenBacking":null,"windowBacking":1440}, "out": 1440},
+  {"name": "edge 2", "in": {"configured":0.793,"screenBacking":0.793,"windowBacking":5}, "out": 0.793},
+  {"name": "edge 3", "in": {"configured":2,"screenBacking":null,"windowBacking":4095}, "out": 2},
+  {"name": "edge 4", "in": {"configured":50,"screenBacking":4,"windowBacking":1}, "out": 50},
+  {"name": "edge 5", "in": {"configured":null,"screenBacking":2,"windowBacking":null}, "out": 2},
+  {"name": "edge 6", "in": {"configured":null,"screenBacking":3,"windowBacking":799.99}, "out": 799.99},
+  {"name": "edge 7", "in": {"configured":null,"screenBacking":null,"windowBacking":null}, "out": 1},
+  {"name": "edge 8", "in": {"configured":-0.5,"screenBacking":-0.5,"windowBacking":4.01}, "out": 4.01},
+  {"name": "from the tests 1", "in": {"configured":4,"screenBacking":2,"windowBacking":null}, "out": 4},
+  {"name": "from the tests 2", "in": {"configured":null,"screenBacking":1,"windowBacking":2}, "out": 2},
+  {"name": "from the tests 3", "in": {"configured":"NaN","screenBacking":0,"windowBacking":"Infinity"}, "out": 1},
+  {"name": "from the tests 4", "in": {"configured":"-Infinity","screenBacking":-1,"windowBacking":null}, "out": 1}
+]}
+]}

@@ -3,7 +3,8 @@
 # the bar closes. It stayed open over the page and wouldn't close. Twice: the New Tab's own search still open when the
 # setting changes, and gone first as Settings takes the keys.
 budget rss=700 stalls50=10
-seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "searchSuggestions": false, "newTabOpens": "homePage", "chatGPTInCommandBar": true}
+# The bar that asks to make Cra the default browser would take the tip's place on a Mac where it isn't, so it is put away.
+seed settings.json {"homePage": {"defaultBrowserSnoozedUntil": "2099-01-01T00:00:00Z"}, "hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false, "searchSuggestions": false, "newTabOpens": "homePage", "chatGPTInCommandBar": true}
 cra://debug?windowSize=1280x800
 wait 2
 cra://open?url=${PAGE}?n=one

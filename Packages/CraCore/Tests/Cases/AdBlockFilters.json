@@ -1,0 +1,45 @@
+{"format": 1, "source": "AdBlockFilters.swift", "functions": [
+{"id": "AdBlockFilters.destination(for:copies:)", "takes": [["choice", "AdBlocker"], ["copies", "UBlockOrigin.Copies"]], "gives": "AdBlockFilters.Destination", "cases": [
+  {"name": "edge 1", "in": {"choice":"cra","copies":"none"}, "out": "myFilters"},
+  {"name": "edge 2", "in": {"choice":"uBlockOrigin","copies":"none"}, "out": "adBlockerSetting"},
+  {"name": "edge 3", "in": {"choice":"uBlockOrigin","copies":"current"}, "out": {"page":["chrome-extension://fkgkibajhfbepljeaefdnfnegdcjomkh/dashboard.html#1p-filters.html"]}},
+  {"name": "edge 4", "in": {"choice":"cra","copies":"old"}, "out": "myFilters"},
+  {"name": "edge 5", "in": {"choice":"cra","copies":"both"}, "out": "myFilters"},
+  {"name": "edge 6", "in": {"choice":"uBlockOrigin","copies":"old"}, "out": {"page":["chrome-extension://cjpalhdlnbpafiamejdnhcphjbkeiagm/dashboard.html#1p-filters.html"]}},
+  {"name": "edge 7", "in": {"choice":"cra","copies":"current"}, "out": "myFilters"},
+  {"name": "edge 8", "in": {"choice":"uBlockOrigin","copies":"both"}, "out": {"page":["chrome-extension://fkgkibajhfbepljeaefdnfnegdcjomkh/dashboard.html#1p-filters.html"]}}
+]},
+{"id": "AdBlockFilters.draft(of:)", "takes": [["saved", "String?"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"saved":null}, "out": ""},
+  {"name": "edge 2", "in": {"saved":"  "}, "out": "  \n"},
+  {"name": "edge 3", "in": {"saved":"\n"}, "out": "\n"},
+  {"name": "edge 4", "in": {"saved":"{\"a\":1}"}, "out": "{\"a\":1}\n"},
+  {"name": "edge 5", "in": {"saved":"/dashboard.html#1p-filters.html"}, "out": "/dashboard.html#1p-filters.html\n"},
+  {"name": "edge 6", "in": {"saved":"#ff8800||ads.example^\n"}, "out": "#ff8800||ads.example^\n"},
+  {"name": "from the tests 1", "in": {"saved":""}, "out": ""},
+  {"name": "from the tests 2", "in": {"saved":"||ads.example^"}, "out": "||ads.example^\n"},
+  {"name": "from the tests 3", "in": {"saved":"||ads.example^\n"}, "out": "||ads.example^\n"},
+  {"name": "from the tests 4", "in": {"saved":"a.example\nb.example"}, "out": "a.example\nb.example\n"}
+]},
+{"id": "AdBlockFilters.isChanged(_:from:)", "takes": [["draft", "String"], ["saved", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"draft":"","saved":"\n||ads.example^"}, "out": true},
+  {"name": "edge 2", "in": {"draft":"chrome-extension://","saved":null}, "out": true},
+  {"name": "edge 3", "in": {"draft":"","saved":""}, "out": false},
+  {"name": "edge 4", "in": {"draft":"\n","saved":"  "}, "out": false},
+  {"name": "edge 5", "in": {"draft":"key=value","saved":"\n"}, "out": true},
+  {"name": "edge 6", "in": {"draft":"||ads.example^-\n","saved":"||ads.example^-\n"}, "out": false},
+  {"name": "from the tests 1", "in": {"draft":"","saved":null}, "out": false},
+  {"name": "from the tests 2", "in": {"draft":"||ads.example^\nb.example","saved":"||ads.example^"}, "out": true}
+]},
+{"id": "AdBlockFilters.saved(from:)", "takes": [["draft", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"draft":"||ads.example^"}, "out": "||ads.example^"},
+  {"name": "edge 2", "in": {"draft":""}, "out": null},
+  {"name": "edge 3", "in": {"draft":" \n\n "}, "out": null},
+  {"name": "edge 4", "in": {"draft":"-a.example\nb.example\n"}, "out": "-a.example\nb.example"},
+  {"name": "edge 5", "in": {"draft":"! mine\n\n||ads.example^\n\n"}, "out": "! mine\n\n||ads.example^"},
+  {"name": "edge 6", "in": {"draft":"chrome-extension://"}, "out": "chrome-extension://"},
+  {"name": "from the tests 1", "in": {"draft":"b.example"}, "out": "b.example"},
+  {"name": "from the tests 2", "in": {"draft":"||ads.example^\n"}, "out": "||ads.example^"},
+  {"name": "from the tests 3", "in": {"draft":"||ads.example^\nb.example"}, "out": "||ads.example^\nb.example"}
+]}
+]}

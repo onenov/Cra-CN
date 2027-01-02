@@ -1,0 +1,85 @@
+{"format": 1, "source": "MemberCardTilt.swift", "functions": [
+{"id": "MemberCardTilt.drawn(reduceMotion:)", "takes": [["self", "MemberCardTilt"], ["reduceMotion", "Bool"]], "gives": "MemberCardTilt", "cases": [
+  {"name": "from the tests 1", "in": {"reduceMotion":true,"self":{"light":{"x":1,"y":0},"lightStrength":0,"pitch":0,"scale":1,"yaw":0}}, "out": {"light":{"x":0.5,"y":0.5},"lightStrength":0,"pitch":0,"scale":1,"yaw":0}},
+  {"name": "from the tests 2", "in": {"reduceMotion":false,"self":{"light":{"x":1,"y":0},"lightStrength":1,"pitch":2,"scale":1.05,"yaw":2}}, "out": {"light":{"x":1,"y":0},"lightStrength":1,"pitch":2,"scale":1.05,"yaw":2}},
+  {"name": "from the tests 3", "in": {"reduceMotion":true,"self":{"light":{"x":1,"y":0},"lightStrength":1,"pitch":2,"scale":1.05,"yaw":2}}, "out": {"light":{"x":0.5,"y":0.5},"lightStrength":1,"pitch":0,"scale":1,"yaw":0}},
+  {"name": "edge 1", "in": {"reduceMotion":false,"self":{"light":{"x":0.5,"y":0.5},"lightStrength":-256,"pitch":0,"scale":1,"yaw":0}}, "out": {"light":{"x":0.5,"y":0.5},"lightStrength":-256,"pitch":0,"scale":1,"yaw":0}},
+  {"name": "edge 2", "in": {"reduceMotion":true,"self":{"light":{"x":0.5,"y":0},"lightStrength":1,"pitch":0.05,"scale":1.05,"yaw":0}}, "out": {"light":{"x":0.5,"y":0.5},"lightStrength":1,"pitch":0,"scale":1,"yaw":0}},
+  {"name": "edge 3", "in": {"reduceMotion":false,"self":{"light":{"x":0.75,"y":0.25},"lightStrength":1,"pitch":17.99,"scale":1.05,"yaw":1}}, "out": {"light":{"x":0.75,"y":0.25},"lightStrength":1,"pitch":17.99,"scale":1.05,"yaw":1}},
+  {"name": "edge 4", "in": {"reduceMotion":true,"self":{"light":{"x":240.01,"y":800.25},"lightStrength":-0.01,"pitch":-0.2,"scale":1440,"yaw":240.01}}, "out": {"light":{"x":0.5,"y":0.5},"lightStrength":-0.01,"pitch":0,"scale":1,"yaw":0}}
+]},
+{"id": "MemberCardTilt.edgeTurn", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "MemberCardTilt.flat", "takes": [], "gives": "MemberCardTilt", "cases": [
+  {"name": "value", "out": {"light":{"x":0.5,"y":0.5},"lightStrength":0,"pitch":0,"scale":1,"yaw":0}}
+]},
+{"id": "MemberCardTilt.follow", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.1}
+]},
+{"id": "MemberCardTilt.frame(in:)", "takes": [["self", "MemberCardTilt"], ["size", "CGSize"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"light":{"x":0.5,"y":0.5},"lightStrength":1,"pitch":0,"scale":1,"yaw":0},"size":{"height":0,"width":0}}, "out": {"height":0,"width":0,"x":0,"y":0}},
+  {"name": "from the tests 2", "in": {"self":{"light":{"x":1,"y":0},"lightStrength":1,"pitch":2,"scale":1.05,"yaw":2},"size":{"height":360,"width":240}}, "out": {"height":382.57281162785705,"width":256.5867287064332,"x":-6.697035187712345,"y":-14.834540278081278}},
+  {"name": "from the tests 3", "in": {"self":{"light":{"x":0.5,"y":0.5},"lightStrength":0,"pitch":0,"scale":1,"yaw":0},"size":{"height":360,"width":240}}, "out": {"height":360,"width":240,"x":0,"y":0}},
+  {"name": "from the tests 4", "in": {"self":{"light":{"x":0.5,"y":0.5},"lightStrength":1,"pitch":0,"scale":1.05,"yaw":0},"size":{"height":360,"width":240}}, "out": {"height":378,"width":252,"x":-6,"y":-9}},
+  {"name": "edge 1", "in": {"self":{"light":{"x":1,"y":1},"lightStrength":1,"pitch":-2,"scale":200,"yaw":2},"size":{"height":368,"width":7}}, "out": {"height":7103.247196366484,"width":562.3175517085936,"x":-270.1627606239506,"y":-14990.994731306948}},
+  {"name": "edge 2", "in": {"self":{"light":{"x":1,"y":0},"lightStrength":1,"pitch":90,"scale":1.05,"yaw":2},"size":{"height":12,"width":249.89}}, "out": {"height":0,"width":269.1016850667589,"x":-7.0768106149974415,"y":6}},
+  {"name": "edge 3", "in": {"self":{"light":{"x":156.34,"y":156.33},"lightStrength":1,"pitch":0.01,"scale":156.34,"yaw":15.83},"size":{"height":0.35,"width":53.422}}, "out": {"height":2.6923967654102725,"width":17.712358734644965,"x":-170.97328346266198,"y":-1.1712043034365172}},
+  {"name": "edge 4", "in": {"self":{"light":{"x":240.99,"y":0.75},"lightStrength":239.99,"pitch":184.5,"scale":241,"yaw":369},"size":{"height":239.98,"width":239.99}}, "out": {"height":4489.240328341614,"width":2427.0798396017813,"x":-3281.780567415473,"y":-3313.4288019123}},
+  {"name": "edge 5", "in": {"self":{"light":{"x":119.99,"y":0.01},"lightStrength":285.632,"pitch":284.632,"scale":-0.5,"yaw":1.01},"size":{"height":0.01,"width":5.99}}, "out": {"height":0.0012686397063815637,"width":2.995802662740532,"x":1.5037021792326595,"y":0.004365937435762917}}
+]},
+{"id": "MemberCardTilt.hoverScale", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.05}
+]},
+{"id": "MemberCardTilt.hovered(at:in:reduceMotion:)", "takes": [["point", "CGPoint"], ["size", "CGSize"], ["reduceMotion", "Bool"]], "gives": "MemberCardTilt", "cases": [
+  {"name": "from the tests 1", "in": {"point":{"x":5,"y":5},"reduceMotion":false,"size":{"height":0,"width":0}}, "out": {"light":{"x":0.5,"y":0.5},"lightStrength":1,"pitch":0,"scale":1,"yaw":0}},
+  {"name": "from the tests 2", "in": {"point":{"x":0,"y":360},"reduceMotion":false,"size":{"height":360,"width":240}}, "out": {"light":{"x":0,"y":1},"lightStrength":1,"pitch":-2,"scale":1.05,"yaw":-2}},
+  {"name": "edge 1", "in": {"point":{"x":2,"y":-0.9},"reduceMotion":false,"size":{"height":0.8,"width":411}}, "out": {"light":{"x":0.004866180048661801,"y":0},"lightStrength":1,"pitch":2,"scale":1.05,"yaw":-1.9805352798053528}},
+  {"name": "edge 2", "in": {"point":{"x":1.05,"y":3600},"reduceMotion":true,"size":{"height":0.26,"width":0.5}}, "out": {"light":{"x":0.5,"y":0.5},"lightStrength":1,"pitch":0,"scale":1,"yaw":0}},
+  {"name": "edge 3", "in": {"point":{"x":247,"y":0},"reduceMotion":true,"size":{"height":501,"width":4.08}}, "out": {"light":{"x":0.5,"y":0.5},"lightStrength":1,"pitch":0,"scale":1,"yaw":0}},
+  {"name": "from the tests 3", "in": {"point":{"x":0,"y":0},"reduceMotion":false,"size":{"height":360,"width":240}}, "out": {"light":{"x":0,"y":0},"lightStrength":1,"pitch":2,"scale":1.05,"yaw":-2}},
+  {"name": "from the tests 4", "in": {"point":{"x":180,"y":90},"reduceMotion":false,"size":{"height":360,"width":240}}, "out": {"light":{"x":0.75,"y":0.25},"lightStrength":1,"pitch":1,"scale":1.05,"yaw":1}}
+]},
+{"id": "MemberCardTilt.isOnCard(_:in:hovered:reduceMotion:)", "takes": [["point", "CGPoint"], ["size", "CGSize"], ["hovered", "Bool"], ["reduceMotion", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"hovered":true,"point":{"x":5,"y":5},"reduceMotion":false,"size":{"height":0,"width":0}}, "out": false},
+  {"name": "from the tests 2", "in": {"hovered":false,"point":{"x":240,"y":0},"reduceMotion":false,"size":{"height":360,"width":240}}, "out": true},
+  {"name": "from the tests 3", "in": {"hovered":true,"point":{"x":-4,"y":180},"reduceMotion":false,"size":{"height":360,"width":240}}, "out": true},
+  {"name": "from the tests 4", "in": {"hovered":true,"point":{"x":120,"y":-8},"reduceMotion":false,"size":{"height":360,"width":240}}, "out": true},
+  {"name": "edge 1", "in": {"hovered":true,"point":{"x":4,"y":5},"reduceMotion":true,"size":{"height":0.941,"width":5.01}}, "out": false},
+  {"name": "edge 2", "in": {"hovered":false,"point":{"x":5.01,"y":179},"reduceMotion":false,"size":{"height":0.1,"width":5.01}}, "out": false},
+  {"name": "edge 3", "in": {"hovered":true,"point":{"x":-5,"y":4},"reduceMotion":false,"size":{"height":1.05,"width":3}}, "out": false},
+  {"name": "from the tests 5", "in": {"hovered":true,"point":{"x":244,"y":180},"reduceMotion":true,"size":{"height":360,"width":240}}, "out": false},
+  {"name": "from the tests 6", "in": {"hovered":false,"point":{"x":120,"y":-8},"reduceMotion":false,"size":{"height":360,"width":240}}, "out": false},
+  {"name": "from the tests 7", "in": {"hovered":true,"point":{"x":-10,"y":180},"reduceMotion":false,"size":{"height":360,"width":240}}, "out": false},
+  {"name": "from the tests 8", "in": {"hovered":true,"point":{"x":120,"y":-16},"reduceMotion":false,"size":{"height":360,"width":240}}, "out": false},
+  {"name": "from the tests 9", "in": {"hovered":false,"point":{"x":244,"y":180},"reduceMotion":false,"size":{"height":360,"width":240}}, "out": false}
+]},
+{"id": "MemberCardTilt.left", "takes": [["self", "MemberCardTilt"]], "gives": "MemberCardTilt", "cases": [
+  {"name": "edge 1", "in": {"self":{"light":{"x":100,"y":359.99},"lightStrength":21,"pitch":14.83,"scale":0.333333,"yaw":244}}, "out": {"light":{"x":100,"y":359.99},"lightStrength":0,"pitch":0,"scale":1,"yaw":0}},
+  {"name": "edge 2", "in": {"self":{"light":{"x":0.5,"y":0.5},"lightStrength":0,"pitch":0,"scale":1,"yaw":0}}, "out": {"light":{"x":0.5,"y":0.5},"lightStrength":0,"pitch":0,"scale":1,"yaw":0}},
+  {"name": "edge 3", "in": {"self":{"light":{"x":364,"y":364},"lightStrength":1,"pitch":2,"scale":1.05,"yaw":-2}}, "out": {"light":{"x":364,"y":364},"lightStrength":0,"pitch":0,"scale":1,"yaw":0}},
+  {"name": "edge 4", "in": {"self":{"light":{"x":0.75,"y":0.25},"lightStrength":1,"pitch":1,"scale":1.05,"yaw":98.99}}, "out": {"light":{"x":0.75,"y":0.25},"lightStrength":0,"pitch":0,"scale":1,"yaw":0}},
+  {"name": "edge 5", "in": {"self":{"light":{"x":2.05,"y":-0.25},"lightStrength":1,"pitch":-0.49,"scale":24.01,"yaw":1.953}}, "out": {"light":{"x":2.05,"y":-0.25},"lightStrength":0,"pitch":0,"scale":1,"yaw":0}},
+  {"name": "edge 6", "in": {"self":{"light":{"x":12,"y":261.89},"lightStrength":241,"pitch":359,"scale":73.812,"yaw":360}}, "out": {"light":{"x":12,"y":261.89},"lightStrength":0,"pitch":0,"scale":1,"yaw":0}}
+]},
+{"id": "MemberCardTilt.lightFade", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.8}
+]},
+{"id": "MemberCardTilt.lightOpacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.35}
+]},
+{"id": "MemberCardTilt.lightReach", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.2}
+]},
+{"id": "MemberCardTilt.reach(in:)", "takes": [["size", "CGSize"]], "gives": "CGFloat", "cases": [
+  {"name": "from the tests 1", "in": {"size":{"height":360,"width":240}}, "out": 14.834540278081278},
+  {"name": "edge 1", "in": {"size":{"height":240,"width":0}}, "out": 0},
+  {"name": "edge 2", "in": {"size":{"height":10000,"width":814.83}}, "out": 352.8699584184824},
+  {"name": "edge 3", "in": {"size":{"height":193.83,"width":194.83}}, "out": 8.686495502030553},
+  {"name": "edge 4", "in": {"size":{"height":1,"width":119}}, "out": 4.112254925614252},
+  {"name": "edge 5", "in": {"size":{"height":202.041,"width":202.041}}, "out": 9.018738848949056}
+]},
+{"id": "MemberCardTilt.settle", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.3}
+]}
+]}

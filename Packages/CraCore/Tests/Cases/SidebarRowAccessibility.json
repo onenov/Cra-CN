@@ -1,0 +1,18 @@
+{"format": 1, "source": "SidebarRowAccessibility.swift", "functions": [
+{"id": "SidebarRowAccessibility.FolderAction.opens", "takes": [["self", "SidebarRowAccessibility.FolderAction"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":"expand"}, "out": true},
+  {"name": "edge 2", "in": {"self":"collapse"}, "out": false}
+]},
+{"id": "SidebarRowAccessibility.FolderAction.title", "takes": [["self", "SidebarRowAccessibility.FolderAction"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"expand"}, "out": "Expand"},
+  {"name": "edge 2", "in": {"self":"collapse"}, "out": "Collapse"}
+]},
+{"id": "SidebarRowAccessibility.folderAction(expanded:)", "takes": [["expanded", "Bool"]], "gives": "SidebarRowAccessibility.FolderAction", "cases": [
+  {"name": "edge 1", "in": {"expanded":false}, "out": "expand"},
+  {"name": "edge 2", "in": {"expanded":true}, "out": "collapse"}
+]},
+{"id": "SidebarRowAccessibility.selected(openInWindow:)", "takes": [["openInWindow", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"openInWindow":false}, "out": false},
+  {"name": "edge 2", "in": {"openInWindow":true}, "out": true}
+]}
+]}

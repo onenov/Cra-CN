@@ -1,0 +1,18 @@
+{"format": 1, "source": "ChildWindowRaise.swift", "functions": [
+{"id": "ChildWindowRaise.raisesNow(windowVisible:onActiveSpace:)", "takes": [["windowVisible", "Bool"], ["onActiveSpace", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"onActiveSpace":true,"windowVisible":true}, "out": true},
+  {"name": "from the tests 2", "in": {"onActiveSpace":false,"windowVisible":true}, "out": false},
+  {"name": "from the tests 3", "in": {"onActiveSpace":false,"windowVisible":false}, "out": true},
+  {"name": "edge 1", "in": {"onActiveSpace":true,"windowVisible":false}, "out": true}
+]},
+{"id": "ChildWindowRaise.raisesNow(windowVisible:onActiveSpace:heldBack:)", "takes": [["windowVisible", "Bool"], ["onActiveSpace", "Bool"], ["heldBack", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"heldBack":false,"onActiveSpace":false,"windowVisible":false}, "out": true},
+  {"name": "edge 2", "in": {"heldBack":false,"onActiveSpace":false,"windowVisible":true}, "out": false},
+  {"name": "edge 3", "in": {"heldBack":true,"onActiveSpace":false,"windowVisible":false}, "out": false},
+  {"name": "edge 4", "in": {"heldBack":false,"onActiveSpace":true,"windowVisible":false}, "out": true},
+  {"name": "edge 5", "in": {"heldBack":true,"onActiveSpace":true,"windowVisible":false}, "out": false},
+  {"name": "edge 6", "in": {"heldBack":true,"onActiveSpace":false,"windowVisible":true}, "out": false},
+  {"name": "edge 7", "in": {"heldBack":false,"onActiveSpace":true,"windowVisible":true}, "out": true},
+  {"name": "edge 8", "in": {"heldBack":true,"onActiveSpace":true,"windowVisible":true}, "out": true}
+]}
+]}

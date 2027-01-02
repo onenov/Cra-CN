@@ -48,8 +48,8 @@ enum PageCommands {
                 let value = result.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] }
                 let text = (value?["result"] as? [String: Any])?["value"] as? String ?? ""
                 guard let quote = CleanURL.quote(text, url: url) else { host?.showCommandToast(L10n.tr("Select Text to Copy as a Quote"), action: nil); return }
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(quote, forType: .string)
+                AppDelegate.pasteboard.clearContents()
+                AppDelegate.pasteboard.setString(quote, forType: .string)
                 host?.showCommandToast(L10n.tr("Copied URL as Quote"), action: nil)
             }
         }
@@ -203,13 +203,13 @@ enum PageCommands {
         if let tiff = NSImage(data: png)?.tiffRepresentation { pasteboard.setData(tiff, forType: .tiff) }
     }
 
-    /// The toast's Save: Arc's "Save Capture Image" panel, in Downloads.
+    /// The toast's Save and the capture menu's Save…: Arc's "Save Capture Image" panel. Arc gives it no folder (1.178.2), so
+    /// macOS opens it in the one used last (#3259).
     static func saveCapture(_ png: Data, over window: NSWindow, host: PageCommandHost, done: @escaping () -> Void = {}) {
         let panel = NSSavePanel()
         panel.title = L10n.tr("Save Capture Image")
         panel.nameFieldStringValue = captureFileName()
         panel.allowedContentTypes = [.png]
-        panel.directoryURL = DownloadsFolder.current
         panel.beginSheetModal(for: window) { [weak host] response in
             defer { done() }
             guard response == .OK, let url = panel.url else { return }

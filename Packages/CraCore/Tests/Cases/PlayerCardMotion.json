@@ -1,0 +1,43 @@
+{"format": 1, "source": "PlayerCardMotion.swift", "functions": [
+{"id": "PlayerCardMotion.curve", "takes": [], "gives": "(x1: Double, y1: Double, x2: Double, y2: Double)", "cases": [
+  {"name": "value", "out": {"x1":0.15,"x2":0.4,"y1":0.45,"y2":1}}
+]},
+{"id": "PlayerCardMotion.duration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "PlayerCardMotion.progress(at:)", "takes": [["t", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"t":-0.01}, "out": 0},
+  {"name": "edge 2", "in": {"t":0.04}, "out": 0.4725904761741895},
+  {"name": "edge 3", "in": {"t":0}, "out": 0},
+  {"name": "edge 4", "in": {"t":66.06}, "out": 1},
+  {"name": "edge 5", "in": {"t":0.144}, "out": 0.9544271700458382},
+  {"name": "edge 6", "in": {"t":0.067}, "out": 0.6733758856406328}
+]},
+{"id": "PlayerCardMotion.titleDrop(openHeight:restingHeight:progress:)", "takes": [["openHeight", "Double"], ["restingHeight", "Double"], ["progress", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"openHeight":-1,"progress":0.1,"restingHeight":-0.96}, "out": 0},
+  {"name": "edge 2", "in": {"openHeight":3,"progress":1.000001,"restingHeight":29}, "out": 0},
+  {"name": "edge 3", "in": {"openHeight":9,"progress":33,"restingHeight":1}, "out": 0},
+  {"name": "edge 4", "in": {"openHeight":-0.17,"progress":10000.01,"restingHeight":0.17}, "out": 0},
+  {"name": "edge 5", "in": {"openHeight":99.99,"progress":-0.01,"restingHeight":-0.666667}, "out": 100.656667},
+  {"name": "edge 6", "in": {"openHeight":10000.01,"progress":-256,"restingHeight":1e-06}, "out": 10000.009999},
+  {"name": "from the tests 1", "in": {"openHeight":66,"progress":0,"restingHeight":33}, "out": 33}
+]},
+{"id": "PlayerCardMotion.titleFadeIn", "takes": [], "gives": "(duration: Double, curve: (x1: Double, y1: Double, x2: Double, y2: Double))", "cases": [
+  {"name": "value", "out": {"curve":{"x1":0.4,"x2":0.35,"y1":0.3,"y2":0.9},"duration":0.2}}
+]},
+{"id": "PlayerCardMotion.titleFadeOut", "takes": [], "gives": "(duration: Double, curve: (x1: Double, y1: Double, x2: Double, y2: Double))", "cases": [
+  {"name": "value", "out": {"curve":{"x1":0.3,"x2":0.75,"y1":0.75,"y2":0.8},"duration":0.07}}
+]},
+{"id": "PlayerCardMotion.titleOpacity(at:opening:)", "takes": [["t", "Double"], ["opening", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"opening":true,"t":0.04}, "out": 0.21665148244239485},
+  {"name": "edge 2", "in": {"opening":false,"t":1.01}, "out": 0},
+  {"name": "edge 3", "in": {"opening":false,"t":60}, "out": 0},
+  {"name": "edge 4", "in": {"opening":true,"t":-0.01}, "out": 0},
+  {"name": "edge 5", "in": {"opening":true,"t":10001}, "out": 1},
+  {"name": "edge 6", "in": {"opening":true,"t":0.12}, "out": 0.8219067089078552},
+  {"name": "from the tests 1", "in": {"opening":true,"t":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"opening":false,"t":0}, "out": 1},
+  {"name": "from the tests 3", "in": {"opening":true,"t":0.2}, "out": 1},
+  {"name": "from the tests 4", "in": {"opening":false,"t":0.01}, "out": 0.7086859440682142}
+]}
+]}

@@ -23,6 +23,11 @@ public struct SyncState: Codable, Equatable {
     /// settings.json that syncs. Saved only while on; missing (off) in a sync.json from an older Cra, and an older Cra
     /// reading this file ignores it.
     public var cloudKit: Bool?
+    /// Present while this Mac keeps its app preferences local. The exact settings.json bytes of the last
+    /// verified shared bundle are kept here, never in the sync folder, including fields this Cra does not know.
+    public var pausedPreferences: Data?
+
+    public var automaticallySyncsPreferences: Bool { pausedPreferences == nil }
 
     public init(location: SyncLocation? = nil, lastApplied: SyncManifest? = nil, lastWritten: SyncManifest? = nil,
                 devices: [String] = [], phonePins: [String: Date]? = nil, cloudKit: Bool? = nil) {

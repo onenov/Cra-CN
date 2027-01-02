@@ -1,0 +1,54 @@
+{"format": 1, "source": "CommandBarTones.swift", "functions": [
+{"id": "CommandBarTones.cursor(dark:glass:)", "takes": [["dark", "Bool"], ["glass", "Bool"]], "gives": "RGB?", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true,"glass":true}, "out": {"b":1,"g":1,"r":1}},
+  {"name": "from the tests 2", "in": {"dark":false,"glass":true}, "out": {"b":0,"g":0,"r":0}},
+  {"name": "from the tests 3", "in": {"dark":true,"glass":false}, "out": null},
+  {"name": "from the tests 4", "in": {"dark":false,"glass":false}, "out": null}
+]},
+{"id": "CommandBarTones.glass", "takes": [], "gives": "CommandBarTones.Glass", "cases": [
+  {"name": "value", "out": "regular"}
+]},
+{"id": "CommandBarTones.glassPanel(dark:)", "takes": [["dark", "Bool"]], "gives": "ArcThemeData.Color", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true}, "out": {"alpha":0.45,"rgb":{"b":0.10196078431372549,"g":0.10196078431372549,"r":0.10196078431372549}}},
+  {"name": "from the tests 2", "in": {"dark":false}, "out": {"alpha":0.5,"rgb":{"b":1,"g":1,"r":1}}}
+]},
+{"id": "CommandBarTones.glassTint(dark:macOS:)", "takes": [["dark", "Bool"], ["macOS", "Int"]], "gives": "ArcThemeData.Color?", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true,"macOS":26}, "out": {"alpha":0.75,"rgb":{"b":0.10196078431372549,"g":0.10196078431372549,"r":0.10196078431372549}}},
+  {"name": "from the tests 2", "in": {"dark":true,"macOS":27}, "out": null},
+  {"name": "from the tests 3", "in": {"dark":false,"macOS":26}, "out": {"alpha":0.7,"rgb":{"b":1,"g":1,"r":1}}}
+]},
+{"id": "CommandBarTones.panel(dark:)", "takes": [["dark", "Bool"]], "gives": "ArcThemeData.Color", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true}, "out": {"alpha":0.85,"rgb":{"b":0.10196078431372549,"g":0.10196078431372549,"r":0.10196078431372549}}},
+  {"name": "from the tests 2", "in": {"dark":false}, "out": {"alpha":0.94,"rgb":{"b":1,"g":1,"r":1}}}
+]},
+{"id": "CommandBarTones.rim(dark:centred:glass:)", "takes": [["dark", "Bool"], ["centred", "Bool"], ["glass", "Bool"]], "gives": "CommandBarTones.Rim?", "cases": [
+  {"name": "edge 1", "in": {"centred":false,"dark":false,"glass":false}, "out": null},
+  {"name": "edge 2", "in": {"centred":true,"dark":true,"glass":false}, "out": {"inner":{"alpha":0.2,"rgb":{"b":1,"g":1,"r":1}},"innerBulge":0.2,"innerOverlap":0.1,"innerWidth":1,"outer":{"alpha":0.98,"rgb":{"b":0,"g":0,"r":0}},"outerWidth":0.5}},
+  {"name": "edge 3", "in": {"centred":false,"dark":false,"glass":true}, "out": null},
+  {"name": "edge 4", "in": {"centred":true,"dark":false,"glass":false}, "out": {"inner":null,"innerBulge":0,"innerOverlap":0,"innerWidth":0,"outer":{"alpha":0.42,"rgb":{"b":0,"g":0,"r":0}},"outerWidth":0.5}},
+  {"name": "edge 5", "in": {"centred":true,"dark":false,"glass":true}, "out": null},
+  {"name": "edge 6", "in": {"centred":false,"dark":true,"glass":false}, "out": null},
+  {"name": "edge 7", "in": {"centred":false,"dark":true,"glass":true}, "out": null},
+  {"name": "edge 8", "in": {"centred":true,"dark":true,"glass":true}, "out": null}
+]},
+{"id": "CommandBarTones.secondaryText(dark:glass:)", "takes": [["dark", "Bool"], ["glass", "Bool"]], "gives": "ArcThemeData.Color", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true,"glass":true}, "out": {"alpha":1,"rgb":{"b":0.62,"g":0.62,"r":0.62}}},
+  {"name": "from the tests 2", "in": {"dark":false,"glass":true}, "out": {"alpha":0.5,"rgb":{"b":0,"g":0,"r":0}}},
+  {"name": "from the tests 3", "in": {"dark":true,"glass":false}, "out": {"alpha":1,"rgb":{"b":0.46,"g":0.46,"r":0.46}}},
+  {"name": "from the tests 4", "in": {"dark":false,"glass":false}, "out": {"alpha":0.4,"rgb":{"b":0,"g":0,"r":0}}}
+]},
+{"id": "CommandBarTones.selection(dark:glass:)", "takes": [["self", "CommandBarTones"], ["dark", "Bool"], ["glass", "Bool"]], "gives": "ArcThemeData.Color", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true,"glass":true,"self":{"badge":{"b":0,"g":0,"r":0},"fieldSelection":{"b":0.4669091463311147,"g":0.466909228732646,"r":0.4669091257307289},"selection":{"alpha":0.86,"rgb":{"b":0.1950464396284829,"g":0.1950464396284829,"r":0.1950464396284829}}}}, "out": {"alpha":0.86,"rgb":{"b":0.43000000000000005,"g":0.43000000000000005,"r":0.43000000000000005}}},
+  {"name": "from the tests 2", "in": {"dark":true,"glass":false,"self":{"badge":{"b":0,"g":0,"r":0},"fieldSelection":{"b":0.4669091463311147,"g":0.466909228732646,"r":0.4669091257307289},"selection":{"alpha":0.86,"rgb":{"b":0.1950464396284829,"g":0.1950464396284829,"r":0.1950464396284829}}}}, "out": {"alpha":0.86,"rgb":{"b":0.1950464396284829,"g":0.1950464396284829,"r":0.1950464396284829}}},
+  {"name": "edge 1", "in": {"dark":false,"glass":true,"self":{"badge":{"b":5,"g":5,"r":4},"fieldSelection":{"b":2.613,"g":0.05,"r":5},"selection":{"alpha":0.5,"rgb":{"b":1,"g":1,"r":1}}}}, "out": {"alpha":0.5,"rgb":{"b":1,"g":1,"r":1}}},
+  {"name": "edge 2", "in": {"dark":true,"glass":true,"self":{"badge":{"b":287.558,"g":5,"r":5},"fieldSelection":null,"selection":{"alpha":0.86,"rgb":{"b":0.2929035592323864,"g":0.2929034986416744,"r":0.580161493177757}}}}, "out": {"alpha":0.86,"rgb":{"b":0.2929035592323864,"g":0.2929034986416744,"r":0.580161493177757}}},
+  {"name": "edge 3", "in": {"dark":true,"glass":false,"self":{"badge":{"b":28,"g":5870661.433,"r":-255},"fieldSelection":{"b":255.01,"g":0.5,"r":60},"selection":{"alpha":0.4,"rgb":{"b":0,"g":0,"r":0}}}}, "out": {"alpha":0.4,"rgb":{"b":0,"g":0,"r":0}}},
+  {"name": "edge 4", "in": {"dark":true,"glass":true,"self":{"badge":{"b":0.44899976474400466,"g":0.4489998113781284,"r":0.75},"fieldSelection":{"b":0.7378,"g":0.9306,"r":0.989},"selection":{"alpha":0,"rgb":{"b":0.46,"g":0.46,"r":0.46}}}}, "out": {"alpha":0,"rgb":{"b":0.46,"g":0.46,"r":0.46}}},
+  {"name": "edge 5", "in": {"dark":true,"glass":false,"self":{"badge":{"b":0.04294116977972451,"g":0.057058827405558954,"r":0.019999977763698745},"fieldSelection":{"b":3226107,"g":0.7058823529411765,"r":0.24313725490196078},"selection":{"alpha":0.5,"rgb":{"b":4,"g":0,"r":0}}}}, "out": {"alpha":0.5,"rgb":{"b":4,"g":0,"r":0}}},
+  {"name": "from the tests 3", "in": {"dark":true,"glass":true,"self":{"badge":{"b":0.01823529786465048,"g":0.01823528657380435,"r":0.07176470901716278},"fieldSelection":{"b":0.4588388387488337,"g":0.4595596683032094,"r":0.4931017365730928},"selection":{"alpha":0.86,"rgb":{"b":0.2929035592323864,"g":0.2929034986416744,"r":0.580161493177757}}}}, "out": {"alpha":0.86,"rgb":{"b":0.2929035592323864,"g":0.2929034986416744,"r":0.580161493177757}}},
+  {"name": "from the tests 4", "in": {"dark":true,"glass":true,"self":{"badge":{"b":0.03411764352818602,"g":0.03411765058946053,"r":0.034117641762867135},"fieldSelection":{"b":0.4669091463314108,"g":0.46690922873294205,"r":0.466909125731025},"selection":{"alpha":0.86,"rgb":{"b":0.3781338971584801,"g":0.3781339350518005,"r":0.37813388768514866}}}}, "out": {"alpha":0.86,"rgb":{"b":0.4299999652671309,"g":0.43,"r":0.42999995658391243}}}
+]},
+{"id": "CommandBarTones.selectionAlpha", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.86}
+]}
+]}

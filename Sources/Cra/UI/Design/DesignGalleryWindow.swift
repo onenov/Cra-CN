@@ -403,8 +403,8 @@ private struct HoverTile: View {
                 .strokeBorder(Design.Ink.separator(light: ground.isLight).color))
             .frame(width: 96, height: 60)
             .scaleEffect(pressed ? SidebarButtonPress.fillScale : 1)
-            .animation(.easeOut(duration: duration), value: hot)
-            .animation(.easeOut(duration: Design.Motion.moving(Design.Motion.press, reduceMotion: ReduceMotion.isOn)), value: pressed)
+            .motion(.easeOut(duration: duration), value: hot)
+            .motion(.easeOut(duration: Design.Motion.moving(Design.Motion.press, reduceMotion: ReduceMotion.isOn)), value: pressed)
             .onHover { hot = $0 }
             .onLongPressGesture(minimumDuration: .infinity, pressing: { pressed = $0 }, perform: {})
     }

@@ -1,0 +1,28 @@
+{"format": 1, "source": "WebHost.swift", "functions": [
+{"id": "WebHost.shown(for:)", "takes": [["url", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"url":"https://www.xn--90afbaegsvtbbvj3lm.xn--p1ai/"}, "out": "мысдобройодежды.рф"},
+  {"name": "edge 2", "in": {"url":"https://www.xn--90a"}, "out": "б"},
+  {"name": "edge 3", "in": {"url":"https://paypal.www.com/"}, "out": "paypal.www.com"},
+  {"name": "edge 4", "in": {"url":"awww.pple.com"}, "out": null},
+  {"name": "edge 5", "in": {"url":"https://www.awww.pple.com/"}, "out": "awww.pple.com"},
+  {"name": "edge 6", "in": {"url":"https://paypal.cwww.om/"}, "out": "paypal.cwww.om"},
+  {"name": "from the tests 1", "in": {"url":"https://www.example.com/a"}, "out": "example.com"},
+  {"name": "from the tests 2", "in": {"url":"https://awww.pple.com/login"}, "out": "awww.pple.com"}
+]},
+{"id": "WebHost.withoutWWW(_:)", "takes": [["host", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"host":"www."}, "out": ""},
+  {"name": "edge 2", "in": {"host":"Æøå é 日本語"}, "out": "Æøå é 日本語"},
+  {"name": "edge 3", "in": {"host":"javascript:alert(1)"}, "out": "javascript:alert(1)"},
+  {"name": "edge 4", "in": {"host":"www.www."}, "out": "www."},
+  {"name": "edge 5", "in": {"host":"Www."}, "out": "Www."},
+  {"name": "edge 6", "in": {"host":"WWW."}, "out": "WWW."},
+  {"name": "from the tests 1", "in": {"host":"::1"}, "out": "::1"},
+  {"name": "from the tests 2", "in": {"host":"history"}, "out": "history"},
+  {"name": "from the tests 3", "in": {"host":"127.0.0.1"}, "out": "127.0.0.1"},
+  {"name": "from the tests 4", "in": {"host":"localhost"}, "out": "localhost"},
+  {"name": "from the tests 5", "in": {"host":"nas.local"}, "out": "nas.local"},
+  {"name": "from the tests 6", "in": {"host":"other.org"}, "out": "other.org"},
+  {"name": "from the tests 7", "in": {"host":"github.com"}, "out": "github.com"},
+  {"name": "from the tests 8", "in": {"host":"media.home"}, "out": "media.home"}
+]}
+]}

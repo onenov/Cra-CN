@@ -1,0 +1,12 @@
+{"format": 1, "source": "HandoffPage.swift", "functions": [
+{"id": "HandoffPage.url(for:offTheRecord:)", "takes": [["address", "String"], ["offTheRecord", "Bool"]], "gives": "URL?", "cases": [
+  {"name": "from the tests 1", "in": {"address":"","offTheRecord":false}, "out": null},
+  {"name": "from the tests 2", "in": {"address":"https://","offTheRecord":false}, "out": null},
+  {"name": "from the tests 3", "in": {"address":"HTTPS://Example.com/","offTheRecord":false}, "out": "HTTPS://Example.com/"},
+  {"name": "from the tests 4", "in": {"address":"not a url","offTheRecord":false}, "out": null},
+  {"name": "from the tests 5", "in": {"address":"http://127.0.0.1:8080/page.html?n=1","offTheRecord":false}, "out": "http://127.0.0.1:8080/page.html?n=1"},
+  {"name": "from the tests 6", "in": {"address":"https://github.com/VictorKildahl/cra/issues/745","offTheRecord":false}, "out": "https://github.com/VictorKildahl/cra/issues/745"},
+  {"name": "from the tests 7", "in": {"address":"https://example.com/","offTheRecord":true}, "out": null},
+  {"name": "from the tests 8", "in": {"address":"https://example.org/items?filter[]=red%20blue&sku=A%26B#tab|one%2Ftwo","offTheRecord":false}, "out": "https://example.org/items?filter%5B%5D=red%20blue&sku=A%26B#tab%7Cone%2Ftwo"}
+]}
+]}

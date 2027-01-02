@@ -51,7 +51,15 @@ enum PointerHover {
     private(set) static var scenarioPointer = false
     static func useRealPointer() { pointer = realPointer; scenarioPointer = false }
     static let realPointer: (NSWindow) -> NSPoint = { w in
-        ignoresPointer || testBackground && !NSApp.isActive ? NSPoint(x: -100_000, y: -100_000) : w.mouseLocationOutsideOfEventStream
+        takesReal ? w.mouseLocationOutsideOfEventStream : NSPoint(x: -100_000, y: -100_000)
+    }
+    private static var takesReal: Bool { !(ignoresPointer || testBackground && !NSApp.isActive) }
+
+    /// Where a download is thrown from, on screen: the pointer. In a test copy that doesn't take it, a place of the window's
+    /// own, as high over the Library button in any window: how long the flight takes goes by the height (Tests/Motions).
+    static func throwing(in w: NSWindow) -> NSPoint {
+        if scenarioPointer { return w.convertPoint(toScreen: pointer(w)) }
+        return takesReal ? NSEvent.mouseLocation : NSPoint(x: w.frame.midX, y: w.frame.minY + 300)
     }
     private static let testBackground = ProcessInfo.processInfo.environment["CRA_TEST_BACKGROUND"] == "1"
     static let ignoresPointer = ProcessInfo.processInfo.environment["CRA_TEST_IGNORE_POINTER"] == "1"

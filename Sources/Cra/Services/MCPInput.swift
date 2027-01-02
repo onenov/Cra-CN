@@ -35,6 +35,16 @@ final class MCPInput {
     private var preparedInspection: [String: Any]?
     private var expired = false
     private var dispatched = false
+    /// More than pointer moves went in: a press, a key, a focus. Such an attempt is never repeated.
+    private var acted = false
+    private var targetGone = false
+    /// Nothing but pointer moves went in, and what was wrong with the target may pass (MCPLocator.looksAgain).
+    var looksAgain: Bool {
+        guard !expired else { return false }
+        var reason: TargetFailure.Reason?
+        if case .inspection(let found, _) = targetFailure { reason = found }
+        return MCPLocator.looksAgain(acted: acted, reason: reason, gone: targetGone)
+    }
     private var observed: MCPInputOutcome?
     private typealias TargetFailure = MCPInputOutcome.TargetFailure
     private var targetFailure: TargetFailure?
@@ -75,8 +85,17 @@ final class MCPInput {
         self.canContinue = canContinue
     }
 
-    /// A ref outside the main document (a same-site iframe): it is acted on by its box.
+    /// A ref outside the main document (a same-site iframe): it is prepared in its own frame.
     private struct OutsideDocument: Error {}
+    /// The target left the page, or has no box yet: a locator looks for it again.
+    private struct Gone: LocalizedError {
+        let message: String
+        var errorDescription: String? { message }
+    }
+    /// The child frame holding the target: the points its inspection returns are in that frame's viewport.
+    private var childFrame: String?
+    /// The parent of each child frame of the page, so a frame's ancestors up to the main one can be walked.
+    private var frameParents: [String: String] = [:]
 
     func run(name: String, arguments: [String: Any]) async -> [String: Any] {
         let deadline = Task { @MainActor in
@@ -106,15 +125,11 @@ final class MCPInput {
                     result = try await onTarget(name, arguments: arguments)
                 } catch is OutsideDocument {
                     await cleanup()
-                    if name == "page_upload" {
-                        // A file input has no point to click: find the ref's same-site frame instead.
-                        try await prepareInChildFrame()
-                        result = try await upload(arguments["paths"] as! [String], inFrame: true)
-                    } else if name == "page_drag" {
-                        throw Failure(message: "page_drag needs a ref or selector of the main document.")
-                    } else {
-                        result = try await atPoint(name, try await referencePoint(), arguments: arguments)
-                    }
+                    if name == "page_drag" { throw Failure(message: "page_drag needs a ref or selector of the main document.") }
+                    // The ref's same-site frame: its own document checks the target, as the main one does.
+                    let editing = name == "page_fill" || name == "page_type"
+                    try await prepareInChildFrame(scroll: name != "page_upload", editing: editing)
+                    result = name == "page_upload" ? try await upload(arguments["paths"] as! [String], inFrame: true) : try await onTarget(name, arguments: arguments)
                 }
             }
         } catch {
@@ -124,6 +139,7 @@ final class MCPInput {
                                   "next": "The page opened a JavaScript dialog and waits for it. Answer it with page_dialog."])
             } else {
                 targetFailure = error as? TargetFailure
+                targetGone = error is Gone
                 errorCode = (error as? MCPCDP.Failure)?.code
                 let suffix = dispatched ? " Input may be partial; inspect the page before retrying." : " No input was sent."
                 result = MCPProtocol.content(error.localizedDescription + suffix, failed: true)
@@ -282,7 +298,7 @@ final class MCPInput {
             throw Failure(message: "A \(type) input takes \(formats[type] ?? "its own format"), not \"\(text.prefix(60))\". Nothing was changed.")
         }
         let nodeID = try await ensureNode()
-        dispatched = true
+        dispatched = true; acted = true
         _ = try await call("DOM.focus", ["objectId": nodeID])
         let response = try await function("""
         function(value) {
@@ -338,7 +354,7 @@ final class MCPInput {
         }
         for step in path(to: point) {
             try await self.step(step)
-            dispatched = true
+            dispatched = true; acted = true
             _ = try await call("Input.dispatchMouseEvent", ["type": "mouseMoved", "x": step.point.x, "y": step.point.y, "buttons": 0])
             position = step.point
         }
@@ -366,17 +382,6 @@ final class MCPInput {
             result["note"] = "The point is inside a frame, whose events Cra doesn't count. Check the result with page_screenshot or page_snapshot."
         }
         return content(result)
-    }
-
-    /// The middle of a ref's box (a node in a same-site iframe), scrolled into view first.
-    private func referencePoint() async throws -> CGPoint {
-        guard let reference else { throw Failure(message: "Target is unavailable.") }
-        _ = try? await call("DOM.scrollIntoViewIfNeeded", ["backendNodeId": reference.node])
-        let quads = try await call("DOM.getContentQuads", ["backendNodeId": reference.node])
-        guard let quad = (quads["quads"] as? [[Double]])?.first, quad.count == 8 else {
-            throw Failure(message: "Stale ref or the element has no box. Take a new snapshot.")
-        }
-        return CGPoint(x: (quad[0] + quad[2] + quad[4] + quad[6]) / 4, y: (quad[1] + quad[3] + quad[5] + quad[7]) / 4)
     }
 
     /// What is at a point, for the result: a short description, never a field's value.
@@ -440,7 +445,7 @@ final class MCPInput {
             if index > 0 { try await press("Enter") }
             guard !line.isEmpty else { continue }
             try await inspectFocusStays()
-            dispatched = true
+            dispatched = true; acted = true
             _ = try await call("Input.insertText", ["text": line])
         }
         return false
@@ -480,7 +485,7 @@ final class MCPInput {
         let (steps, gap) = MCPAgentPresence.wheel(dx: dx, dy: dy, watched: watching)
         if watching { pointer?.scrolls(at: position, toward: CGVector(dx: dx, dy: dy)) }
         for _ in 0..<steps {
-            dispatched = true
+            dispatched = true; acted = true
             _ = try await call("Input.dispatchMouseEvent", ["type": "mouseWheel", "x": position.x, "y": position.y,
                                                            "deltaX": Double(dx) / Double(steps), "deltaY": Double(dy) / Double(steps)])
             if watching { try await pause(gap) } else { try await pace(0.012 + Double.random(in: 0...0.012)) }
@@ -544,12 +549,13 @@ final class MCPInput {
             throw Failure(message: "The main document is unavailable.")
         }
         loader = loaderID
-        if let reference, reference.document != loaderID { throw Failure(message: "Stale ref: document changed. Take a new snapshot.") }
+        if let reference, reference.document != loaderID { throw Gone(message: "Stale ref: document changed. Take a new snapshot.") }
         // A child frame gets a world of its own name: the main frame's attempt already wrapped the
         // node in "cra-mcp-input", and that wrapper (another realm's) fails every instanceof there.
         let world = try await call("Page.createIsolatedWorld", ["frameId": child ?? frameID, "worldName": child.map { "cra-mcp-input-" + $0 } ?? "cra-mcp-input"])
         guard let context = world["executionContextId"] as? Int else { throw Failure(message: "No isolated inspection world.") }
         isolatedContext = context
+        childFrame = child
         let literal = String(decoding: try JSONSerialization.data(withJSONObject: [selector ?? ""]), as: UTF8.self)
         var retained: String?
         if let reference, selector != "html" {
@@ -559,9 +565,9 @@ final class MCPInput {
             } catch let failure as MCPCDP.Failure where failure.dialog == nil {
                 // Nodes of another frame can't be resolved in the main document's world.
                 if (try? await call("DOM.describeNode", ["backendNodeId": reference.node])) != nil { throw OutsideDocument() }
-                throw Failure(message: "Stale ref: node unavailable. Take a new snapshot.")
+                throw Gone(message: "Stale ref: node unavailable. Take a new snapshot.")
             }
-            guard retained != nil else { throw Failure(message: "Stale ref: node unavailable. Take a new snapshot.") }
+            guard retained != nil else { throw Gone(message: "Stale ref: node unavailable. Take a new snapshot.") }
         }
         let script = """
         (function(target) {
@@ -651,6 +657,9 @@ final class MCPInput {
             }
         } catch let failure as MCPCDP.Failure where failure.message.contains("OUTSIDE_DOCUMENT") {
             throw OutsideDocument()
+        } catch let failure as MCPCDP.Failure where failure.message.contains("Stale or unsupported target") {
+            // The page took the node out after it was found (#3223).
+            throw Gone(message: "Stale or unsupported target; take a new snapshot.")
         }
         let result = made["result"] as? [String: Any]
         if let text = result?["value"] as? String,
@@ -674,7 +683,9 @@ final class MCPInput {
                 if watching { try? await reveal() }  // best effort: scrollIntoViewIfNeeded follows
                 do { _ = try await call("DOM.scrollIntoViewIfNeeded", ["objectId": nodeID]) }
                 catch let failure as MCPCDP.Failure where failure.message.contains("layout object") {
-                    throw Failure(message: "That element isn't shown on the page (it has no box): something may reveal it, like a menu or a search icon. Take a screenshot or snapshot.")
+                    throw Gone(message: "That element isn't shown on the page (it has no box): something may reveal it, like a menu or a search icon. Take a screenshot or snapshot.")
+                } catch let failure as MCPCDP.Failure where failure.message.contains("detached from document") {
+                    throw Gone(message: "Stale or unsupported target; take a new snapshot.")
                 }
                 // The compositor applies a scroll a frame later; input sent sooner hits what was there.
                 _ = try? await call("Runtime.evaluate", ["expression": "new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(1))))",
@@ -735,22 +746,23 @@ final class MCPInput {
 
     /// For a ref in a same-site iframe (page_snapshot lists their elements): the child frame
     /// whose isolated world resolves the node to an element of its own document.
-    private func prepareInChildFrame() async throws {
+    private func prepareInChildFrame(scroll: Bool, editing: Bool) async throws {
         let tree = try await call("Page.getFrameTree")
         var frames: [String] = []
-        var pending = [tree["frameTree"] as? [String: Any] ?? [:]]
-        while let next = pending.popLast(), frames.count < 20 {
+        var pending = [(tree["frameTree"] as? [String: Any] ?? [:], "")]
+        while let (next, parent) = pending.popLast(), frames.count < 20 {
+            let own = (next["frame"] as? [String: Any])?["id"] as? String ?? ""
             for child in next["childFrames"] as? [[String: Any]] ?? [] {
-                if let id = (child["frame"] as? [String: Any])?["id"] as? String { frames.append(id) }
-                pending.append(child)
+                if let id = (child["frame"] as? [String: Any])?["id"] as? String { frames.append(id); frameParents[id] = own }
+                pending.append((child, own))
             }
         }
         for frame in frames {
-            do { try await prepare(selector: nil, scroll: false, frame: frame); return }
+            do { try await prepare(selector: nil, scroll: scroll, frame: frame, editing: editing); return }
             catch is OutsideDocument { continue }
             catch let failure as MCPCDP.Failure where failure.dialog == nil { continue }  // another site's frame
         }
-        throw Failure(message: "That ref is in another site's frame, which page_upload can't reach.")
+        throw Gone(message: "Stale or unreachable ref: no same-site frame holds it (another site's frame, too many frames, or it went away). Take a new snapshot.")
     }
 
     private func function(_ declaration: String, arguments: [Any] = [], value: Bool = true) async throws -> [String: Any] {
@@ -842,6 +854,61 @@ final class MCPInput {
            let message = value["message"] as? String {
             throw TargetFailure.inspection(reason, message)
         }
+        guard let childFrame, value["hasHitPoint"] as? Bool == true else { return value }
+        return try await inMainViewport(value, of: childFrame, hit: hit)
+    }
+
+    /// The frame's owner element (in its parent's document) and where the frame's content starts in the main
+    /// viewport's CSS pixels (what Input.dispatchMouseEvent takes). Read each time: the page may scroll or move
+    /// the frame, and the box accounts for nesting.
+    // shortcut: transformed iframes are offset by their untransformed content box, upgrade when an agent hits one
+    private func frameOwner(_ frame: String) async throws -> (node: Int, origin: CGPoint) {
+        do {
+            let owner = try await call("DOM.getFrameOwner", ["frameId": frame])
+            let node = owner["backendNodeId"] as? Int ?? 0
+            let box = try await call("DOM.getBoxModel", ["backendNodeId": node])
+            guard let quad = (box["model"] as? [String: Any])?["content"] as? [Double], quad.count == 8 else { throw Failure(message: "No frame box.") }
+            return (node, CGPoint(x: quad[0], y: quad[1]))
+        } catch let failure as MCPCDP.Failure where failure.dialog == nil {
+            throw Gone(message: "Stale ref: the frame is gone or has no box. Take a new snapshot.")
+        }
+    }
+
+    /// A frame's inspection with its point in the main viewport, checked against what the ancestor documents
+    /// draw over the frame, which the frame's own hit test can't see: at the point, each must hit the frame's
+    /// owner element (through open shadow roots). A point outside the main viewport hits nothing; the target
+    /// then needs scrolling, as one inside the frame does.
+    private func inMainViewport(_ inspection: [String: Any], of frame: String, hit: Bool) async throws -> [String: Any] {
+        var value = inspection
+        let own = try await frameOwner(frame)
+        let x = (value["x"] as? Double ?? 0) + own.origin.x, y = (value["y"] as? Double ?? 0) + own.origin.y
+        value["x"] = x
+        value["y"] = y
+        var inner = frame, owner = own.node, hits = 1
+        while hits == 1, let parent = frameParents[inner] {
+            // The owner sits in `parent`, whose own content starts at its owner's box (the main frame's at 0, 0).
+            let isMain = frameParents[parent] == nil
+            let outer = isMain ? (node: 0, origin: CGPoint.zero) : try await frameOwner(parent)
+            let world = try await call("Page.createIsolatedWorld", ["frameId": parent, "worldName": isMain ? "cra-mcp-input" : "cra-mcp-input-" + parent])
+            guard let context = world["executionContextId"] as? Int else { throw Failure(message: "No isolated inspection world.") }
+            let resolved = try await call("DOM.resolveNode", ["backendNodeId": owner, "executionContextId": context, "objectGroup": group])
+            guard let element = (resolved["object"] as? [String: Any])?["objectId"] as? String else { throw Gone(message: "Stale ref: the frame is gone. Take a new snapshot.") }
+            let response = try await call("Runtime.callFunctionOn", ["objectId": element, "returnByValue": true, "objectGroup": group, "arguments": [["value": x - outer.origin.x], ["value": y - outer.origin.y]], "functionDeclaration": """
+            function(x, y) {
+              let el = document.elementFromPoint(x, y);
+              while (el && el.shadowRoot) { const inner = el.shadowRoot.elementFromPoint(x, y); if (!inner || inner === el) break; el = inner; }
+              return el === this ? 1 : el ? 2 : 0;
+            }
+            """])
+            hits = (response["result"] as? [String: Any])?["value"] as? Int ?? 2
+            inner = parent
+            owner = outer.node
+        }
+        if hits != 1 {
+            if hit { throw TargetFailure.inspection(.covered, "Error: Target is covered by another element.") }
+            value["covered"] = true
+            if hits == 0 { value["inViewport"] = false }
+        }
         return value
     }
 
@@ -929,7 +996,7 @@ final class MCPInput {
         }
         for count in 1...clickCount {
             mouseDownButton = button
-            dispatched = true
+            dispatched = true; acted = true
             _ = try await call("Input.dispatchMouseEvent", ["type": "mousePressed", "x": point.x, "y": point.y, "modifiers": mouseModifiers,
                                                            "button": button, "buttons": buttons, "clickCount": count])
             try await pace(count < clickCount ? 0.03 : MCPInputPlan.clickHold(Double.random(in: 0...1)))
@@ -979,7 +1046,7 @@ final class MCPInput {
         let nodeID = try await ensureNode()
         // macOS' native popup consumes arrow keys differently. Native focus plus the select's
         // built-in type-ahead avoids the popup and still emits trusted input/change events.
-        dispatched = true
+        dispatched = true; acted = true
         _ = try await call("DOM.focus", ["objectId": nodeID])
         _ = try await inspect(focused: true)
         try await press("Escape")
@@ -1047,6 +1114,9 @@ final class MCPInput {
           const w = norm(wanted);
           let hits = options.filter(o => label(o).some(t => norm(t) === w));
           if (!hits.length) hits = options.filter(o => norm(o.innerText).includes(w));
+          const enabled = hits.filter(o => !o.matches(':disabled') && !o.closest('[inert],[disabled],[aria-disabled="true"]'));
+          if (hits.length && !enabled.length) return {found: 0, disabled: (hits[0].innerText || '').trim() || wanted};
+          hits = enabled;
           const showing = options.slice(0, 20).map(o => (o.innerText || o.getAttribute('aria-label') || '').trim().slice(0, 60));
           if (hits.length !== 1) return {found: hits.length, showing};
           hits[0].scrollIntoView({block: 'nearest'});
@@ -1061,13 +1131,18 @@ final class MCPInput {
             state = (response["result"] as? [String: Any])?["value"] as? [String: Any] ?? [:]
             if state["found"] as? Int == 1 { break }
         }
+        if let option = state["disabled"] as? String {
+            throw Failure(message: "Option \"\(option)\" is disabled.")
+        }
         guard state["found"] as? Int == 1, let x = state["x"] as? Double, let y = state["y"] as? Double else {
             let showing = (state["showing"] as? [String] ?? []).joined(separator: " | ")
             throw Failure(message: (state["found"] as? Int ?? 0) > 1
                 ? "Several options match \"\(wanted)\": \(showing). Use a fuller label, or page_click the option."
                 : showing.isEmpty ? "No options appeared for this control. Open it with page_click and click the option." : "No option matches \"\(wanted)\". Showing: \(showing).")
         }
-        let point = CGPoint(x: x, y: y)
+        var origin = CGPoint.zero
+        if let childFrame { origin = try await frameOwner(childFrame).origin }
+        let point = CGPoint(x: x + origin.x, y: y + origin.y)
         for step in path(to: point) {
             try await self.step(step)
             _ = try await call("Input.dispatchMouseEvent", ["type": "mouseMoved", "x": step.point.x, "y": step.point.y, "buttons": 0])
@@ -1106,7 +1181,7 @@ final class MCPInput {
         up.removeValue(forKey: "text"); up.removeValue(forKey: "unmodifiedText"); up.removeValue(forKey: "commands")
         try check()
         heldKey = up
-        dispatched = true
+        dispatched = true; acted = true
         _ = try await call("Input.dispatchKeyEvent", down)
         try await pace(MCPInputPlan.keyHold(Double.random(in: 0...1)))
         _ = try await call("Input.dispatchKeyEvent", up)
@@ -1274,7 +1349,7 @@ final class MCPInput {
             _ = try await function("function(){if(!this.node.isConnected || this.node.ownerDocument!==document || this.node.disabled || this.node.type!=='file')throw Error('Upload target changed while staging');return true}")
             try check()
         } catch { discardUploads?(files); throw error }
-        dispatched = true
+        dispatched = true; acted = true
         // From this point a timeout/cancellation can hide a successful selection. Preserve
         // its files conservatively; deleting them could break a File already held by the page.
         _ = try await rawCall("DOM.setFileInputFiles", ["objectId": nodeID, "files": files])
@@ -1374,7 +1449,7 @@ final class MCPInput {
             } catch is OutsideDocument {
                 throw Failure(message: "page_drag needs targetRef or targetSelector of the main document.")
             }
-            guard target.loader == loader else { throw Failure(message: "Stale ref: document changed. Take a new snapshot.") }
+            guard target.loader == loader else { throw Gone(message: "Stale ref: document changed. Take a new snapshot.") }
             // Validate both source and drop target before moving the pointer so invalid or occluded targets send zero pointer events.
             let initialSource = try await inspect(editing: false, hit: true)
             if initialSource["kind"] as? String == "frame", let src = initialSource["src"] as? String, !src.isEmpty, !Self.isWeb(src) { throw Self.notWeb }
@@ -1392,7 +1467,7 @@ final class MCPInput {
             _ = try await call("Input.setInterceptDrags", ["enabled": true])
             if watching { try await pause(MCPAgentPresence.dwell) }
             pointer?.pressed()
-            mouseDownButton = "left"; dispatched = true
+            mouseDownButton = "left"; dispatched = true; acted = true
             _ = try await call("Input.dispatchMouseEvent", ["type": "mousePressed", "x": position.x, "y": position.y, "button": "left", "buttons": 1, "clickCount": 1])
             try await pace(MCPInputPlan.clickHold(Double.random(in: 0...1)))
             var dragData: [String: Any]?
@@ -1457,7 +1532,7 @@ final class MCPInput {
         if let frame = hit["frame"] as? String, !Self.isWeb(frame) { throw Self.notWeb }
         for step in path(to: points[0]) {
             try await self.step(step)
-            dispatched = true
+            dispatched = true; acted = true
             _ = try await call("Input.dispatchMouseEvent", ["type": "mouseMoved", "x": step.point.x, "y": step.point.y, "buttons": 0])
             position = step.point
         }
@@ -1466,7 +1541,7 @@ final class MCPInput {
         _ = try await call("Input.setInterceptDrags", ["enabled": true])
         if watching { try await pause(MCPAgentPresence.dwell) }
         pointer?.pressed()
-        mouseDownButton = "left"; dispatched = true
+        mouseDownButton = "left"; dispatched = true; acted = true
         _ = try await call("Input.dispatchMouseEvent", ["type": "mousePressed", "x": position.x, "y": position.y, "button": "left", "buttons": 1, "clickCount": 1])
         func refuseHTMLDrag() async throws {
             guard let text = browser.interceptedDragData else { return }
@@ -1565,7 +1640,6 @@ final class MCPInput {
 
     private func content(_ value: [String: Any]) -> [String: Any] {
         observed = (value["status"] as? String).flatMap(MCPInputOutcome.init(rawValue:))
-        let data = try! JSONSerialization.data(withJSONObject: value, options: [.withoutEscapingSlashes])
-        return MCPProtocol.content(String(decoding: data, as: UTF8.self))
+        return try! MCPProtocol.content(json: value)
     }
 }

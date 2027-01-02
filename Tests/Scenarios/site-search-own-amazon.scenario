@@ -1,0 +1,58 @@
+# promise: #3216
+# amazon.in as an engine of its own next to the built-in Amazon (nikhilpanju): "amazon", Tab, the words searched amazon.com
+# whichever way it was added, and both are called Amazon. The one added is searched now, from Settings ▸ Profiles' field and
+# from chrome://settings/searchEngines, also while the field completes to amazon.com; amazon.com typed out is still amazon.com,
+# and with the added one removed Amazon is amazon.com again. The rule is CraCore's SiteSearch.match (SiteSearchTests).
+budget rss=650 stalls50=12 perfcpu=0.2
+seed settings.json {"hasSeenImportPrompt":true,"toolbarDefaultMigrated":true,"showToolbar":false,"searchSuggestions":false}
+
+pace 0.5
+cra://open?url=chrome%3A%2F%2Fsettings%2FsearchEngines
+expect-log loaded settings \(HTTP 200\)
+wait 2
+
+# Settings ▸ Profiles' field.
+cra://debug?customSearchEngine=add&address=https%3A%2F%2Fwww.amazon.in%2Fs%3Fk%3D%25s
+expect-log search engines: added Amazon as amazon\.in
+cra://commandbar?query=amazon
+wait 1
+cra://debug?commandBarScope=enter
+expect-log command bar scope enter: Amazon
+cra://commandbar?query=lamp
+until-log cra://debug?commandBarRows=settings Cra command bar rows settings: open=1 .*other:https://www\.amazon\.in/s\?k=lamp
+cra://debug?commandBarScope=leave
+cra://dismiss
+cra://commandbar?query=amazon.com
+wait 1
+cra://debug?commandBarScope=enter
+expect-log command bar scope enter: Amazon
+cra://commandbar?query=lamp
+until-log cra://debug?commandBarRows=typed-out Cra command bar rows typed-out: open=1 .*other:https://www\.amazon\.com/s\?k=lamp
+cra://debug?commandBarScope=leave
+cra://dismiss
+
+# Removed, the built-in one is back.
+cra://debug?customSearchEngine=remove&keyword=amazon.in
+expect-log search engines: removed Amazon \(amazon\.in\)
+cra://commandbar?query=amazon
+wait 1
+cra://debug?commandBarScope=enter
+expect-log command bar scope enter: Amazon
+cra://commandbar?query=lamp
+until-log cra://debug?commandBarRows=removed Cra command bar rows removed: open=1 .*other:https://www\.amazon\.com/s\?k=lamp
+cra://debug?commandBarScope=leave
+cra://dismiss
+
+# Chromium's page, whose keyword writes wait five seconds.
+cra://debug?cdp=Runtime.evaluate&params=%7B%22expression%22%3A%22chrome.send%28%27searchEngineEditStarted%27%2C%5Bnull%5D%29%3Bchrome.send%28%27searchEngineEditCompleted%27%2C%5B%27Amazon%20India%27%2C%27amazon.in%27%2C%27https%3A%2F%2Fwww.amazon.in%2Fs%3Fk%3D%25s%27%5D%29%3B%20%27saved-3216%27%22%2C%22returnByValue%22%3Atrue%7D
+expect-log Cra cdp Runtime.evaluate.*saved-3216
+wait 6
+cra://commandbar?query=amazon
+wait 1
+cra://debug?commandBarScope=enter
+expect-log command bar scope enter: Amazon
+cra://commandbar?query=lamp
+until-log cra://debug?commandBarRows=chromium Cra command bar rows chromium: open=1 .*other:https://www\.amazon\.in/s\?k=lamp
+cra://debug?commandBarScope=leave
+cra://dismiss
+reject-log fault:

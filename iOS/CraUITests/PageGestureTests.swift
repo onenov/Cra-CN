@@ -268,6 +268,37 @@ final class PageGestureTests: BrowserTestCase {
         }
     }
 
+    // promise: #3225
+    /// An image slider that moves its pictures itself (`touch-action: pan-y pinch-zoom`, as Embla's) keeps swipes both ways,
+    /// from the middle and from 20 pt off the side. Before, they went Back or Forward. From the very edge it still goes Back.
+    func testAnImageSliderKeepsItsSwipes() {
+        let slider = Self.page("Slides") + "<div id=slider role=img aria-label=Slider style=height:260px;background:teal></div>"
+            + "<p id=log style=font-size:18px>untouched</p><script>let from=0,by=0;slider.style.touchAction=`pan-y pinch-zoom`;"
+            + "slider.addEventListener(`pointerdown`,e=>{from=e.clientX;by=0;log.textContent=`down`});"
+            + "slider.addEventListener(`pointermove`,e=>{by=e.clientX-from});"
+            + "slider.addEventListener(`pointerup`,()=>{log.textContent=by>60?`slid right`:by<-60?`slid left`:`barely moved`});"
+            + "slider.addEventListener(`pointercancel`,()=>{log.textContent=`taken away`})</script>"
+        launch(["-CraOpenURL", slider, "-CraSearch", "NO"])
+        waitForPage("Slides")
+        openTab(Self.page("Second"), title: "Second")
+        swipeAlongTheBarToTheOlderTab()
+        waitForPage("Slides")
+        sleep(1)
+        let y = app.webViews.images["Slider"].frame.midY / app.frame.height
+        let side = 20 / app.frame.width
+        for (from, to, slid) in [(0.5, 0.9, "slid right"), (0.5, 0.1, "slid left"), (side, 0.6, "slid right")] {
+            for settle in [false, true] {
+                drag(fromX: from, toX: to, y: y, settle: settle)
+                XCTAssertTrue(app.webViews.staticTexts["Slides"].exists, "from \(from) to \(to) it stayed on the page")
+                XCTAssertTrue(said(slid).waitForExistence(timeout: 3), "from \(from) to \(to) the slider got the swipe, not: \(everythingSaid)")
+            }
+        }
+        keep("swiped a slider")
+        drag(fromX: 0.01, toX: 0.8, y: y)
+        waitForPage("Second")
+        XCTAssertEqual(rowTitles(), ["Second"], "from the screen's edge it went Back")
+    }
+
     // promise: #3013
     /// A game busy drawing says late that a touch is its own, once Cra's swipe or pinch has begun: it falls back.
     func testAGameThatAnswersLateStillKeepsItsTouches() {

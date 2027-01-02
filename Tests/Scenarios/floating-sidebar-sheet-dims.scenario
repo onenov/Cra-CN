@@ -12,7 +12,12 @@ expect-log loaded 127\.0\.0\.1
 wait 1
 cra://action/toggleSidebar
 wait 1
-cra://debug?floatingSidebar=1
+# The pointer rests on it from here on, wherever the Mac's own mouse goes: a hand on that sent the sidebar away (31 Dec 2026).
+cra://debug?floatingSidebar=hold
+wait 1
+cra://debug?floatingSidebar=restPointerSidebar
+expect-log floating sidebar rest pointer: over the sidebar
+cra://debug?floatingSidebar=release
 wait 1
 cra://debug?floatingSidebar=state:before
 expect-log floating sidebar before: out$

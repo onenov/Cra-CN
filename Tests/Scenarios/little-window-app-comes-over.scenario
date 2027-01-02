@@ -1,0 +1,17 @@
+# promise: #500
+# The window of the app a link came from comes in front of the Little Window while that opens (a click in it). The
+# browser window went back just behind the other app's window, which was now in front of the Little Window: it came out
+# over the Little Window, and stayed there (#500; seen in the nightly of 30 Dec 2026). It stays behind both.
+budget rss=700 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "defaultLinkDestination": {"littleWindow": {}}}
+pace 0.5
+
+cra://open?url=${PAGE}?n=main
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cover
+cover over
+cra://debug?externalURL=${PAGE}?n=little
+wait 2
+cra://debug?littleShown=over
+# under=<n>: the other app's window is over the Little Window (other copies' windows can be too).
+expect-log little shown over: windows=1 .* behind=0 over=[1-9][0-9]* under=[1-9]

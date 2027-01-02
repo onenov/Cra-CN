@@ -51,6 +51,25 @@ struct MobilePageTouchTests {
         #expect(!MobilePagePinch.starts(zoom: 1, minimumZoom: 1, claim: [.drag, .pinch]))
     }
 
+    /// Embla's image slider (samborek, #3225): `pan-y pinch-zoom` keeps swipes both ways up to the strip along each side, on
+    /// a folded and an unfolded Duo too, and a pinch on it is still Cra's.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3225"))
+    func anImageSliderKeepsItsSwipesUpToTheSides() {
+        let slider = claim(["pan-y pinch-zoom"])
+        #expect(slider == .drag)
+        for width in [393, 440, 750] as [CGFloat] {
+            func swipes(at x: CGFloat, right: Bool) -> Bool {
+                MobileSwipe.pageSwipeStarts(at: x, width: width, mode: .fromAnywhere, touches: 1, velocity: CGPoint(x: right ? 600 : -600, y: 10),
+                                            scrollers: [], claim: slider)
+            }
+            for x in [24, 40, width / 2, width - 40, width - 24] {
+                #expect(!swipes(at: x, right: true) && !swipes(at: x, right: false), "\(x) of \(width)")
+            }
+            #expect(swipes(at: 4, right: true) && swipes(at: width - 4, right: false), "the edges are the way out")
+        }
+        #expect(MobilePagePinch.starts(zoom: 1, minimumZoom: 1, claim: slider))
+    }
+
     /// The script on a made-up page: what it sends for a touch on `path`, innermost first.
     private func said(path: String, cancels: Bool = false) throws -> [MobilePageTouch.Claim] {
         let context = try #require(JSContext())

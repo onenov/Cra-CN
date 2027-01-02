@@ -46,6 +46,17 @@ struct SiteSearchTests {
     /// Added on the settings page.
     static let wiki = ChromiumSearchEngine(id: 30, name: "Wikipedia DA", keyword: "wda", url: "https://da.wikipedia.org/w/index.php?search={searchTerms}")
 
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3265"))
+    func searchKeepsValuesEndingInAnEqualsSign() {
+        let template = "https://docs.test/find?scope=bWFwcw==&q={searchTerms}&page={startPage?}&key=x=y=&view=list#results"
+        #expect(ChromiumSearchEngine.expand(template, query: "tram plan")
+            == "https://docs.test/find?scope=bWFwcw==&q=tram%20plan&key=x=y=&view=list#results")
+        let nested = "https://docs.test/find?target=https://docs.test/go?q={searchTerms}&page={startPage?}&lang=de"
+        #expect(ChromiumSearchEngine.expand(nested, query: "") == "https://docs.test/find?target=https://docs.test/go?q=&lang=de")
+        #expect(ChromiumSearchEngine.expand("https://docs.test/#/find?q={searchTerms}&draft=", query: "tram")
+            == "https://docs.test/#/find?q=tram&draft=")
+    }
+
     @Test func googleExpandsWithoutTheOmniboxState() {
         #expect(Self.google.searchURL("hello world") == "https://www.google.com/search?q=hello%20world&ie=UTF-8")
         // The plain endpoint, not the XSSI-guarded omnibox one.
@@ -235,6 +246,54 @@ struct SiteSearchTests {
         settings.setSiteSearchAddress("https://www.amazon.com/s?k=%s", forHost: "amazon.com")
         #expect(settings == AppSettings())
         #expect(SiteSearch.match("amazon", completion: nil, sites: SiteSearch.sites(addresses: settings.siteSearchAddresses))?.homeURL == "https://amazon.com/")
+    }
+
+    /// amazon.in as an engine of its own, added in Settings ▸ Profiles or on Chromium's page, next to the built-in Amazon
+    /// (nikhilpanju, #3216): the start of both searched amazon.com, also with amazon.in completed in the field.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3216"))
+    func anAddedEngineForABuiltInSitesOtherAddressWins() throws {
+        let added = try CustomSearchEngine.parse("https://www.amazon.in/s?k=%s", existing: []).get().chromium
+        let onChromiumsPage = ChromiumSearchEngine(id: 50, name: "Amazon India", keyword: "amazon.in", url: "https://www.amazon.in/s?k={searchTerms}")
+        let seeded = SiteSearch.all.map(SiteSearchSeed.row(for:))
+        for own in [added, onChromiumsPage] {
+            for (rows, sites) in [([own], SiteSearch.all), (seeded + [own], SiteSearchSeed.sites(seeded: true, keywords: seeded + [own]))] {
+                func search(_ typed: String, _ completion: String? = nil) -> String? {
+                    SiteSearch.match(typed, completion: completion, keywords: rows, sites: sites)?.searchURL("lamp")
+                }
+                for typed in ["a", "am", "amazon", "amazon.", "amazon.in", "www.amazon"] {
+                    #expect(search(typed) == "https://www.amazon.in/s?k=lamp", "\(own.name): \(typed)")
+                }
+                #expect(search("amaz", "amazon.in/gp/cart") == "https://www.amazon.in/s?k=lamp")
+                // The bar completes amazon.com for everyone, from its list of well-known sites.
+                #expect(search("amazon", "amazon.com") == "https://www.amazon.in/s?k=lamp")
+                // Typed further than both start, it is still amazon.com.
+                for typed in ["amazon.c", "amazon.com"] {
+                    #expect(search(typed, "amazon.com") == "https://www.amazon.com/s?k=lamp")
+                }
+            }
+        }
+    }
+
+    /// What stays the built-in site's (#3216): one with its address changed under Site shortcuts, an engine on the site
+    /// itself, one that isn't active, and another site that only starts alike. A completed host with an engine is the engine's.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3216"))
+    func aBuiltInSiteStaysNextToOtherEngines() {
+        func engine(_ name: String, _ keyword: String, _ url: String, isActive: Int = 1) -> ChromiumSearchEngine {
+            ChromiumSearchEngine(name: name, keyword: keyword, url: url, isActive: isActive)
+        }
+        let india = engine("Amazon", "amazon.in", "https://www.amazon.in/s?k={searchTerms}")
+        let german = SiteSearch.sites(addresses: ["amazon.com": "https://www.amazon.de/s?k=%s"])
+        #expect(SiteSearch.match("amazon", completion: nil, keywords: [india], sites: german)?.searchURL("x") == "https://www.amazon.de/s?k=x")
+
+        let off = engine("Amazon", "amazon.in", india.url, isActive: 2)
+        #expect(SiteSearch.match("amazon", completion: "amazon.in", keywords: [off])?.host == "amazon.com")
+        let issues = engine("GitHub issues", "github-issues", "https://github.com/issues?q={searchTerms}")
+        #expect(SiteSearch.match("git", completion: nil, keywords: [issues])?.host == "github.com")
+        let twitch = engine("Twitch", "twitch.tv", "https://www.twitch.tv/search?term={searchTerms}")
+        #expect(SiteSearch.match("twit", completion: nil, keywords: [twitch])?.host == "twitter.com")
+        #expect(SiteSearch.match("twit", completion: "twitch.tv", keywords: [twitch])?.name == "Twitch")
+        // One letter is Arc's sites' own.
+        #expect(SiteSearch.match("d", completion: "duckduckgo.com", keywords: [Self.duck])?.host == "drive.google.com")
     }
 
     /// The pref Chromium keeps the default in, read and written in its own keys.

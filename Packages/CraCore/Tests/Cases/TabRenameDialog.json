@@ -1,0 +1,12 @@
+{"format": 1, "source": "TabRenameDialog.swift", "functions": [
+{"id": "TabRenameDialog.actions", "takes": [], "gives": "[DialogAction]", "cases": [
+  {"name": "value", "out": [{"role":"primary","title":"Rename"},{"role":"cancel","title":"Cancel"}]}
+]},
+{"id": "TabRenameDialog.asks(isFavorite:)", "takes": [["isFavorite", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"isFavorite":true}, "out": true},
+  {"name": "from the tests 2", "in": {"isFavorite":false}, "out": false}
+]},
+{"id": "TabRenameDialog.title", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Rename Tab…"}
+]}
+]}

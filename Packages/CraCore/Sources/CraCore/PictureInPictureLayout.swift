@@ -31,7 +31,7 @@ public enum PictureInPictureLayout {
     /// (10 from 400 pt) around a 12 pt glyph: a button's centre is 26, 30 or 32 pt from the
     /// edges. The reporter measured 26 on a tiny window (#246).
     public static func buttonCentreInset(width: CGFloat) -> CGFloat {
-        width < 280 ? 12 + 8 + 6 : width < 400 ? 16 + 8 + 6 : 16 + 10 + 6
+        width < 280 ? 26 : width < 400 ? 30 : 32
     }
 
     /// Play/pause in the middle with the ±15 s skips on either side, sized by Arc's size classes
@@ -77,22 +77,24 @@ public enum PictureInPictureLayout {
     /// between them (truncated in the middle when it doesn't fit; nil when there's no room at all).
     public struct TopBar: Equatable, Sendable {
         public var back: CGRect
+        public var options: CGRect?
         public var minimize: CGRect
         public var close: CGRect
         public var address: CGRect?
     }
 
-    public static func topBar(width: CGFloat, buttonSize b: CGFloat, backWidth: CGFloat? = nil, addressWidth: CGFloat) -> TopBar {
+    public static func topBar(width: CGFloat, buttonSize b: CGFloat, backWidth: CGFloat? = nil, addressWidth: CGFloat, showsOptions: Bool = false) -> TopBar {
         let c = buttonCentreInset(width: width)
         let y = c - b / 2
         let back = CGRect(x: c - b / 2, y: y, width: backWidth ?? b, height: b)
         let close = CGRect(x: width - c - b / 2, y: y, width: b, height: b)
         let minimize = CGRect(x: close.minX - minimizeGap - b, y: y, width: b, height: b)
-        let room = 2 * (min(width / 2 - back.maxX, minimize.minX - width / 2) - addressGap)
+        let options = showsOptions ? minimize.offsetBy(dx: -minimizeGap - b, dy: 0) : nil
+        let room = 2 * (min(width / 2 - back.maxX, (options ?? minimize).minX - width / 2) - addressGap)
         let w = min(addressWidth, room)
         let address = addressWidth > 0 && w >= addressMinWidth
             ? CGRect(x: width / 2 - w / 2, y: c - addressFontSize, width: w, height: 2 * addressFontSize) : nil
-        return TopBar(back: back, minimize: minimize, close: close, address: address)
+        return TopBar(back: back, options: options, minimize: minimize, close: close, address: address)
     }
 
     /// The limits on the window's size: at least 224 × 126 pt for the video's shape, as in Arc

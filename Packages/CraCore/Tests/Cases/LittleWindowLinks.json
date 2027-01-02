@@ -1,0 +1,10 @@
+{"format": 1, "source": "LittleWindowLinks.swift", "functions": [
+{"id": "LittleWindowLinks.loadsInWindow(_:shiftClick:newTab:keepsOpener:)", "takes": [["url", "String"], ["shiftClick", "Bool"], ["newTab", "Bool"], ["keepsOpener", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"keepsOpener":false,"newTab":true,"shiftClick":false,"url":"about:blank"}, "out": false},
+  {"name": "edge 1", "in": {"keepsOpener":false,"newTab":false,"shiftClick":false,"url":"[1,2]about:blank"}, "out": false},
+  {"name": "edge 2", "in": {"keepsOpener":true,"newTab":true,"shiftClick":true,"url":"HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/1335"}, "out": true},
+  {"name": "from the tests 2", "in": {"keepsOpener":false,"newTab":true,"shiftClick":false,"url":"file:///tmp/a.html"}, "out": true},
+  {"name": "word http", "in": {"keepsOpener":false,"newTab":true,"shiftClick":false,"url":"http:///tmp/a.html"}, "out": true},
+  {"name": "word https", "in": {"keepsOpener":false,"newTab":true,"shiftClick":false,"url":"https:///tmp/a.html"}, "out": true}
+]}
+]}

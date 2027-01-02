@@ -1,0 +1,42 @@
+{"format": 1, "source": "MCPReplProcess.swift", "functions": [
+{"id": "MCPReplLogEntry.toDictionary()", "takes": [["self", "MCPReplLogEntry"]], "gives": "[String: Any]", "cases": [
+  {"name": "from the tests 1", "in": {"self":{"level":"log","text":"line-0"}}, "out": {"level":"log","text":"line-0"}},
+  {"name": "edge 1", "in": {"self":{"level":"log","text":"id{"}}, "out": {"level":"log","text":"id{"}},
+  {"name": "edge 2", "in": {"self":{"level":"log","text":"id"}}, "out": {"level":"log","text":"id"}},
+  {"name": "edge 3", "in": {"self":{"level":"cra.sleep(ms) must be between 0 and ","text":"line-0"}}, "out": {"level":"cra.sleep(ms) must be between 0 and ","text":"line-0"}},
+  {"name": "edge 4", "in": {"self":{"level":"log","text":"--mcp-repl"}}, "out": {"level":"log","text":"--mcp-repl"}},
+  {"name": "edge 5", "in": {"self":{"level":"failed","text":"https://user:pw@example.com:8443/a%20b"}}, "out": {"level":"failed","text":"https://user:pw@example.com:8443/a%20b"}},
+  {"name": "word ms", "in": {"self":{"level":"cra.ms(ms) must be between 0 and ","text":"line-0"}}, "out": {"level":"cra.ms(ms) must be between 0 and ","text":"line-0"}}
+]},
+{"id": "MCPReplProcessError.errorDescription", "takes": [["self", "MCPReplProcessError"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"self":"invalidStartPayload"}, "out": "Failed to serialize browser_repl start payload."},
+  {"name": "edge 2", "in": {"self":{"pipeCreationFailed":[99]}}, "out": "Failed to create REPL pipes (errno 99)."},
+  {"name": "edge 3", "in": {"self":{"spawnFailed":[200001]}}, "out": "Failed to spawn CraPluginHost REPL helper (errno 200001)."},
+  {"name": "edge 4", "in": {"self":{"pipeConfigFailed":[3]}}, "out": "Failed to configure REPL pipes (errno 3)."},
+  {"name": "edge 5", "in": {"self":{"pipeCreationFailed":[25]}}, "out": "Failed to create REPL pipes (errno 25)."},
+  {"name": "edge 6", "in": {"self":{"pipeCreationFailed":[6]}}, "out": "Failed to create REPL pipes (errno 6)."}
+]},
+{"id": "MCPReplSubcallResponse.failure(code:message:setting:result:)", "takes": [["code", "String"], ["message", "String"], ["setting", "String?"], ["result", "(Any)?"]], "gives": "MCPReplSubcallResponse", "cases": [
+  {"name": "from the tests 1", "in": {"code":"tool_disabled","message":"scripts off","result":null,"setting":"allowsScripts"}, "out": {"errorCode":"tool_disabled","errorMessage":"scripts off","errorSetting":"allowsScripts","ok":false,"result":null}},
+  {"name": "from the tests 2", "in": {"code":"failed","message":"browser_repl exceeded the limit of 2 calls per run.","result":null,"setting":null}, "out": {"errorCode":"failed","errorMessage":"browser_repl exceeded the limit of 2 calls per run.","errorSetting":null,"ok":false,"result":null}},
+  {"name": "edge 1", "in": {"code":"Helper IPC line exceeded ","message":"Helper IPC line exceeded ","result":[{"title":[]},{},[false," message ",10]],"setting":"maxLogBy"}, "out": {"errorCode":"Helper IPC line exceeded ","errorMessage":"Helper IPC line exceeded ","errorSetting":"maxLogBy","ok":false,"result":[{"title":[]},{},[false," message ",10]]}},
+  {"name": "edge 2", "in": {"code":"args","message":"type../../etc","result":[20,[[null,"æøå É 日本語"],"Helper emitted an invalid or overly nested IPC frame.",false],true],"setting":"id"}, "out": {"errorCode":"args","errorMessage":"type../../etc","errorSetting":"id","ok":false,"result":[20,[[null,"æøå É 日本語"],"Helper emitted an invalid or overly nested IPC frame.",false],true]}},
+  {"name": "edge 3", "in": {"code":"Failed to serialize browser_repl start payload.","message":"state","result":"in","setting":"i"}, "out": {"errorCode":"Failed to serialize browser_repl start payload.","errorMessage":"state","errorSetting":"i","ok":false,"result":"in"}},
+  {"name": "edge 4", "in": {"code":"-byte cumulative IPC limit.","message":"failed","result":{"id":{"id":{},"name":10,"url":false,"x":"Tool result exceeded REPL IPC nesting depth."},"type":{"id":[14," bytes."],"url":"Failed to encode REPL state.","x":"type"},"url":"https://example.com/"},"setting":null}, "out": {"errorCode":"-byte cumulative IPC limit.","errorMessage":"failed","errorSetting":null,"ok":false,"result":{"id":{"id":{},"name":10,"url":false,"x":"Tool result exceeded REPL IPC nesting depth."},"type":{"id":[14," bytes."],"url":"Failed to encode REPL state.","x":"type"},"url":"https://example.com/"}}},
+  {"name": "edge 5", "in": {"code":"Type","message":" ). ","result":{"id":false,"url":"failed"},"setting":"id"}, "out": {"errorCode":"Type","errorMessage":" ). ","errorSetting":"id","ok":false,"result":{"id":false,"url":"failed"}}},
+  {"name": "edge 6", "in": {"code":"arguments","message":"maxCalls","result":12.439,"setting":null}, "out": {"errorCode":"arguments","errorMessage":"maxCalls","errorSetting":null,"ok":false,"result":12.439}},
+  {"name": "word error", "in": {"code":"error","message":"maxCalls","result":12.439,"setting":null}, "out": {"errorCode":"error","errorMessage":"maxCalls","errorSetting":null,"ok":false,"result":12.439}},
+  {"name": "word ok", "in": {"code":"ok","message":"maxCalls","result":12.439,"setting":null}, "out": {"errorCode":"ok","errorMessage":"maxCalls","errorSetting":null,"ok":false,"result":12.439}}
+]},
+{"id": "MCPReplSubcallResponse.success(_:)", "takes": [["result", "(Any)?"]], "gives": "MCPReplSubcallResponse", "cases": [
+  {"name": "from the tests 1", "in": {"result":{"blob":"b"}}, "out": {"errorCode":null,"errorMessage":null,"errorSetting":null,"ok":true,"result":{"blob":"b"}}},
+  {"name": "from the tests 2", "in": {"result":[{"id":"tab-1"}]}, "out": {"errorCode":null,"errorMessage":null,"errorSetting":null,"ok":true,"result":[{"id":"tab-1"}]}},
+  {"name": "from the tests 3", "in": {"result":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":"leaf"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}, "out": {"errorCode":null,"errorMessage":null,"errorSetting":null,"ok":true,"result":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":{"k":"leaf"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}},
+  {"name": "edge 1", "in": {"result":{"id":1,"title":true,"type":[0.5,{"name":11}],"x":24}}, "out": {"errorCode":null,"errorMessage":null,"errorSetting":null,"ok":true,"result":{"id":1,"title":true,"type":[0.5,{"name":11}],"x":24}}},
+  {"name": "edge 2", "in": {"result":["type",null,"example.com-1"]}, "out": {"errorCode":null,"errorMessage":null,"errorSetting":null,"ok":true,"result":["type",null,"example.com-1"]}},
+  {"name": "edge 3", "in": {"result":true}, "out": {"errorCode":null,"errorMessage":null,"errorSetting":null,"ok":true,"result":true}},
+  {"name": "edge 4", "in": {"result":{"name":5,"type":[-10],"url":[[{"type":"Helper emitted an invalid or overly nested IPC frame.key=value"},false,{"url":"error"}],5,"ty"]}}, "out": {"errorCode":null,"errorMessage":null,"errorSetting":null,"ok":true,"result":{"name":5,"type":[-10],"url":[[{"type":"Helper emitted an invalid or overly nested IPC frame.key=value"},false,{"url":"error"}],5,"ty"]}}},
+  {"name": "edge 5", "in": {"result":[{"name":"github.com/a/b-maxConcurrentSleeps","title":true},1,{"title":" bytes.","x":"MESSAGE"}]}, "out": {"errorCode":null,"errorMessage":null,"errorSetting":null,"ok":true,"result":[{"name":"github.com/a/b-maxConcurrentSleeps","title":true},1,{"title":" bytes.","x":"MESSAGE"}]}},
+  {"name": "word ok", "in": {"result":{"blob":"ok"}}, "out": {"errorCode":null,"errorMessage":null,"errorSetting":null,"ok":true,"result":{"blob":"ok"}}}
+]}
+]}

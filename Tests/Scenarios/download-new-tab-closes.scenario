@@ -1,0 +1,73 @@
+# promise: #3135
+# A link with target="_blank" that only downloads a file opened a new tab, and the tab stayed behind, blank, with the
+# file's address. It closes once the file has its place, as in Chrome (download_ui_controller.cc: IsInitialNavigation),
+# the tab it came from is shown again, and the download carries on there (${TRICKLE} sends 64 KB of 10 MB and holds the
+# rest). ⇧⌘T doesn't bring the tab back to download again. The only tab, and a tab with a page, stay.
+budget rss=900 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+
+# The only tab stays, as in Chrome.
+cra://open?url=${TRICKLE}/only.bin
+until-log cra://debug?downloadState=only download state only: running=true progress=0.007
+cra://debug?back=only
+expect-log back only: selected=.*only\.bin .*today=1
+cra://debug?download=cancel
+expect-log download control: cancel
+
+# A link's new tab goes, and its page is shown again.
+cra://open?url=${PAGE}?n=opener
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"String(!!window.open('${TRICKLE}/linked.bin'))","userGesture":true}
+expect-log Download [0-9]+: its new tab never showed a page and closes
+wait 1
+cra://debug?back=linked
+expect-log back linked: selected=.*page\.html\?n=opener .*today=2
+cra://debug?downloadState=linked
+expect-log download state linked: running=true progress=0.007
+cra://action/reopenClosedTab
+wait 1.5
+cra://debug?back=reopen
+expect-log back reopen: selected=.*page\.html\?n=opener .*today=2
+# Its reports now go to the tab used last. One still loading its first page has shown none either, and stays.
+cra://open?url=${STALL}/slow.html
+until-log cra://debug?back=slow back slow: selected=.*slow\.html .*today=3
+wait 1
+cra://debug?download=pause
+until-log cra://debug?downloadState=paused download state paused: running=true .*Paused
+cra://debug?download=resume
+until-log cra://debug?downloadState=resumed download state resumed: running=true progress=0.007 rows=\[.*"0\.1/10
+wait 1
+cra://debug?back=slow-stays
+expect-log back slow-stays: selected=.*slow\.html .*today=3
+cra://action/closeTab
+until-log cra://debug?back=slow-closed back slow-closed: selected=.*page\.html\?n=opener .*today=2
+# The download's own reports still arrive with its tab gone.
+cra://debug?download=cancel
+expect-log download control: cancel
+until-log cra://debug?downloadState=cancelled download state cancelled: running=false
+
+# An address opened in a new tab goes the same way.
+cra://open?url=${TRICKLE}/typed.bin
+expect-log Download [0-9]+: its new tab never showed a page and closes
+wait 1
+cra://debug?back=typed
+expect-log back typed: selected=.*page\.html\?n=opener .*today=2
+cra://debug?download=cancel
+expect-log download control: cancel
+until-log cra://debug?downloadState=typed download state typed: running=false
+
+# So does a link sent on to the file by a redirect, whose small file is done at once.
+cra://debug?cdp=Runtime.evaluate&params={"expression":"String(!!window.open('${ORIGIN}/redirect?to=/pack.zip'))","userGesture":true}
+expect-log Download finished from a http: address
+until-log cra://debug?back=redirected back redirected: selected=.*page\.html\?n=opener .*today=2
+
+# A page whose own link downloads stays.
+cra://debug?pageJS=location.href='${TRICKLE}/own.bin'
+until-log cra://debug?downloadState=own download state own: running=true progress=0.007
+wait 1
+cra://debug?back=own
+expect-log back own: selected=.*page\.html\?n=opener .*today=2
+cra://debug?download=cancel
+expect-log download control: cancel

@@ -70,6 +70,8 @@ enum Palette {
     static let chipBorder = dynamic(light: UIColor(white: 0, alpha: 0.05), dark: UIColor(white: 1, alpha: 0.08))
     /// The pill and the round buttons of the bottom bar, over the bar's blur.
     static let barControlFill = dynamic(light: UIColor(white: 0, alpha: 0.10), dark: UIColor(white: 1, alpha: 0.14))
+    /// A suggestion under the finger: Arc Search's lightens the dark sheet by 8% (#3147). Its light one isn't measured.
+    static let pressedRowFill = dynamic(light: UIColor(white: 0, alpha: 0.06), dark: UIColor(white: 1, alpha: 0.08))
     /// The bar's controls over a light page: dark grey ink and rim on a darker glass. The ink and
     /// glass from jefvel's screenshots (30 Nov 2026).
     static let lightBarGlyph = rgb(0x333333)

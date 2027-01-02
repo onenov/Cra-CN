@@ -1,0 +1,36 @@
+# A force click on a link of a page on Safari's engine opens the Peek its Shift-click opens, as on Chromium
+# (peek-force-click), and the tab stays at its page: the page gets one click, with Shift. WebKit takes a posted click only
+# in the key window (peek-shift-click-frame-webkit), so Cra comes to the front.
+requires screen
+# Cra has to come to the front to have a key window; a WebKit page only takes a click in one.
+env CRA_TEST_BACKGROUND=0
+budget rss=1200 stalls50=40
+pace 0.5
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+# macOS's own force click setting on, whatever this Mac's is.
+arg -com.apple.trackpad.forceClick
+arg YES
+
+cra://debug?windowSize=1200x800
+cra://open?url=${WEBKIT}/page.html?n=top
+expect-log GET /page\.html\?n=top
+wait 3
+cra://debug?cdp=Runtime.evaluate&params={"expression":"'engine '.concat('userAgentData' in navigator ? 'chromium' : 'webkit')"}
+expect-log Cra cdp Runtime.evaluate .*"value":"engine webkit"
+cra://debug?activate=1
+wait 1
+cra://debug?cdp=Runtime.evaluate&params={"expression":"(a=>(a.href='${WEBKIT}/page.html?n=linked',a.textContent='link',a.style.cssText='position:fixed;inset:0;z-index:9;background:pink',document.body.append(a),window.k=[],addEventListener('click',e=>k.push((e.isTrusted?'trusted':'script')+(e.shiftKey?'-shift':'')),true),'placed link'))(document.createElement('a'))"}
+expect-log Cra cdp Runtime.evaluate .*"value":"placed link"
+cra://debug?pagePointer=on&x=400&y=300
+expect-log page pointer on: moved to 400,300 key=1
+until-log cra://debug?linkPreview=over Cra link preview over: shown=yes text=\S+n=linked
+
+cra://debug?forceClickAt=760,400
+expect-log force click on a link: ends as a Shift-click
+expect-log peek: from
+expect-log GET /page\.html\?n=linked
+wait 1.5
+until-log cra://debug?peeks=deep Cra peeks deep: shown \S+n=linked$
+cra://debug?cdp=Runtime.evaluate&params={"expression":"'deep '+window.k.join()+' at '+location.search"}
+expect-log Cra cdp Runtime.evaluate .*"value":"deep trusted-shift at \?n=top"
+reject-log fault:

@@ -1,0 +1,8 @@
+{"format": 1, "source": "ArcMenuTones.swift", "functions": [
+{"id": "ArcMenuTones.disabledInk", "takes": [], "gives": "RGB", "cases": [
+  {"name": "value", "out": {"b":0.5058823529411764,"g":0.47058823529411764,"r":0.4745098039215686}}
+]},
+{"id": "ArcMenuTones.disabledInkLight", "takes": [], "gives": "RGB", "cases": [
+  {"name": "value", "out": {"b":0.6705882352941176,"g":0.6705882352941176,"r":0.6705882352941176}}
+]}
+]}

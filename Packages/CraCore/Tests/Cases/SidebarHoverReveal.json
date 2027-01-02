@@ -1,0 +1,23 @@
+{"format": 1, "source": "SidebarHoverReveal.swift", "functions": [
+{"id": "SidebarHoverReveal.buttonsOpaque", "takes": [["self", "SidebarHoverReveal"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"shown":true}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"shown":false}}, "out": false}
+]},
+{"id": "SidebarHoverReveal.covered", "takes": [["self", "SidebarHoverReveal"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"shown":false}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"shown":true}}, "out": true}
+]},
+{"id": "SidebarHoverReveal.fade", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "SidebarHoverReveal.fadedOut()", "takes": [["self", "SidebarHoverReveal"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"shown":false}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"self":{"shown":true}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "SidebarHoverReveal.show(_:)", "takes": [["self", "SidebarHoverReveal"], ["on", "Bool"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"on":false,"self":{"shown":true}}, "out": {"self":{"changed":{"phase":"leaving"}}}},
+  {"name": "edge 2", "in": {"on":true,"self":{"shown":false}}, "out": {"self":{"changed":{"phase":"shown"}}}},
+  {"name": "edge 3", "in": {"on":true,"self":{"shown":true}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"on":false,"self":{"shown":false}}, "out": {"self":{"changed":{}}}}
+]}
+]}

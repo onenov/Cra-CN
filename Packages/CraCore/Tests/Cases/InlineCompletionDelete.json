@@ -1,0 +1,9 @@
+{"format": 1, "source": "InlineCompletionDelete.swift", "functions": [
+{"id": "InlineCompletionDelete.removesOnlyTheSuggestion(selectionStart:selectionLength:typedLength:fieldLength:)", "takes": [["selectionStart", "Int"], ["selectionLength", "Int"], ["typedLength", "Int"], ["fieldLength", "Int"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"fieldLength":1,"selectionLength":1,"selectionStart":5000,"typedLength":1}, "out": false},
+  {"name": "edge 2", "in": {"fieldLength":1440,"selectionLength":6,"selectionStart":2,"typedLength":0}, "out": false},
+  {"name": "edge 3", "in": {"fieldLength":20,"selectionLength":50,"selectionStart":10,"typedLength":10}, "out": false},
+  {"name": "edge 4", "in": {"fieldLength":7,"selectionLength":4,"selectionStart":3,"typedLength":3}, "out": true},
+  {"name": "from the tests 1", "in": {"fieldLength":9,"selectionLength":0,"selectionStart":9,"typedLength":6}, "out": false}
+]}
+]}

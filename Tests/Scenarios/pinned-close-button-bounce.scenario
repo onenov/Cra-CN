@@ -1,0 +1,19 @@
+# The minus on a pinned tab's row keeps the tab: the page unloads, the row stays and bounces, as Arc's
+# (SidebarClose, SidebarRowView.bounce). The tab opened before it comes forward.
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+cra://open?url=${PAGE}?n=kept
+expect-log n=kept HTTP
+cra://action/pinTab
+wait 1
+cra://open?url=${PAGE}?n=other
+expect-log n=other HTTP
+cra://action/pinTab
+wait 1
+cra://debug?rowCloses=resting
+expect-log row closes resting: \S+n=kept xmark "Archive this tab" \| \S+n=other minus "Close and Keep Pinned[^|]*"$
+cra://debug?rowCloses=pressed&press=n=other
+wait 1.5
+cra://debug?rowCloses=after
+expect-log row closes after: \S+n=kept minus "Close and Keep Pinned[^|]*" \| \S+n=other xmark "Archive this tab"$
+reject-log fault:

@@ -1,0 +1,62 @@
+{"format": 1, "source": "CommandBarShortcut.swift", "functions": [
+{"id": "CommandBarShortcut.closesBar(openBefore:openAfter:tabBefore:tabAfter:)", "takes": [["openBefore", "Bool"], ["openAfter", "Bool"], ["tabBefore", "UUID?"], ["tabAfter", "UUID?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"openAfter":false,"openBefore":false,"tabAfter":"00000005-0000-4000-8000-000000000005","tabBefore":"00000002-0000-4000-8000-000000000002"}, "out": false},
+  {"name": "edge 2", "in": {"openAfter":false,"openBefore":true,"tabAfter":"00000002-0000-4000-8000-000000000002","tabBefore":null}, "out": false},
+  {"name": "edge 3", "in": {"openAfter":true,"openBefore":true,"tabAfter":"00000002-0000-4000-8000-000000000002","tabBefore":"00000003-0000-4000-8000-000000000003"}, "out": true},
+  {"name": "edge 4", "in": {"openAfter":true,"openBefore":false,"tabAfter":null,"tabBefore":null}, "out": false},
+  {"name": "from the tests 1", "in": {"openAfter":true,"openBefore":true,"tabAfter":null,"tabBefore":null}, "out": false},
+  {"name": "from the tests 2", "in": {"openAfter":true,"openBefore":true,"tabAfter":"00000001-0000-4000-8000-000000000001","tabBefore":null}, "out": true},
+  {"name": "from the tests 3", "in": {"openAfter":true,"openBefore":true,"tabAfter":null,"tabBefore":"00000001-0000-4000-8000-000000000001"}, "out": true},
+  {"name": "from the tests 4", "in": {"openAfter":true,"openBefore":true,"tabAfter":"00000001-0000-4000-8000-000000000001","tabBefore":"00000001-0000-4000-8000-000000000001"}, "out": false},
+  {"name": "from the tests 5", "in": {"openAfter":false,"openBefore":true,"tabAfter":"00000001-0000-4000-8000-000000000001","tabBefore":"00000002-0000-4000-8000-000000000002"}, "out": false}
+]},
+{"id": "CommandBarShortcut.closesBar(openBefore:openAfter:tabBefore:tabAfter:spaceChanged:)", "takes": [["openBefore", "Bool"], ["openAfter", "Bool"], ["tabBefore", "UUID?"], ["tabAfter", "UUID?"], ["spaceChanged", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"openAfter":true,"openBefore":false,"spaceChanged":false,"tabAfter":"00000002-0000-4000-8000-000000000002","tabBefore":"00000006-0000-4000-8000-000000000006"}, "out": false},
+  {"name": "edge 2", "in": {"openAfter":false,"openBefore":false,"spaceChanged":false,"tabAfter":null,"tabBefore":"00000001-0000-4000-8000-000000000001"}, "out": false},
+  {"name": "edge 3", "in": {"openAfter":false,"openBefore":false,"spaceChanged":true,"tabAfter":null,"tabBefore":null}, "out": false},
+  {"name": "edge 4", "in": {"openAfter":true,"openBefore":true,"spaceChanged":false,"tabAfter":"00000002-0000-4000-8000-000000000002","tabBefore":"00000002-0000-4000-8000-000000000002"}, "out": false},
+  {"name": "edge 5", "in": {"openAfter":true,"openBefore":true,"spaceChanged":false,"tabAfter":"00000005-0000-4000-8000-000000000005","tabBefore":null}, "out": true},
+  {"name": "from the tests 1", "in": {"openAfter":true,"openBefore":true,"spaceChanged":true,"tabAfter":null,"tabBefore":"00000001-0000-4000-8000-000000000001"}, "out": false},
+  {"name": "from the tests 2", "in": {"openAfter":true,"openBefore":true,"spaceChanged":true,"tabAfter":"00000001-0000-4000-8000-000000000001","tabBefore":"00000002-0000-4000-8000-000000000002"}, "out": false},
+  {"name": "from the tests 3", "in": {"openAfter":true,"openBefore":true,"spaceChanged":false,"tabAfter":"00000001-0000-4000-8000-000000000001","tabBefore":"00000002-0000-4000-8000-000000000002"}, "out": true}
+]},
+{"id": "CommandBarShortcut.closesBar(openBefore:openAfter:tabBefore:tabAfter:spaceChanged:openedBar:)", "takes": [["openBefore", "Bool"], ["openAfter", "Bool"], ["tabBefore", "UUID?"], ["tabAfter", "UUID?"], ["spaceChanged", "Bool"], ["openedBar", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"openAfter":false,"openBefore":false,"openedBar":false,"spaceChanged":false,"tabAfter":"00000006-0000-4000-8000-000000000006","tabBefore":"00000006-0000-4000-8000-000000000006"}, "out": false},
+  {"name": "edge 2", "in": {"openAfter":false,"openBefore":false,"openedBar":true,"spaceChanged":false,"tabAfter":null,"tabBefore":"00000007-0000-4000-8000-000000000007"}, "out": false},
+  {"name": "edge 3", "in": {"openAfter":true,"openBefore":true,"openedBar":false,"spaceChanged":false,"tabAfter":null,"tabBefore":null}, "out": false},
+  {"name": "edge 4", "in": {"openAfter":true,"openBefore":true,"openedBar":false,"spaceChanged":false,"tabAfter":null,"tabBefore":"00000003-0000-4000-8000-000000000003"}, "out": true},
+  {"name": "from the tests 1", "in": {"openAfter":true,"openBefore":true,"openedBar":false,"spaceChanged":true,"tabAfter":"00000001-0000-4000-8000-000000000001","tabBefore":"00000002-0000-4000-8000-000000000002"}, "out": false},
+  {"name": "from the tests 2", "in": {"openAfter":true,"openBefore":true,"openedBar":true,"spaceChanged":false,"tabAfter":"00000001-0000-4000-8000-000000000001","tabBefore":"00000002-0000-4000-8000-000000000002"}, "out": false},
+  {"name": "from the tests 3", "in": {"openAfter":true,"openBefore":true,"openedBar":false,"spaceChanged":false,"tabAfter":"00000001-0000-4000-8000-000000000001","tabBefore":"00000002-0000-4000-8000-000000000002"}, "out": true}
+]},
+{"id": "CommandBarShortcut.closesBarAtOnce(action:openBefore:)", "takes": [["action", "String"], ["openBefore", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"action":"Recenttabbackward","openBefore":true}, "out": false},
+  {"name": "edge 2", "in": {"action":"recentTabBackward","openBefore":true}, "out": true},
+  {"name": "from the tests 1", "in": {"action":"recentTab","openBefore":false}, "out": false}
+]},
+{"id": "CommandBarShortcut.editURLClosesBar(openMode:opens:overPage:)", "takes": [["openMode", "CommandBarMode?"], ["opens", "CommandBarMode"], ["overPage", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"openMode":null,"opens":"newTab","overPage":false}, "out": false},
+  {"name": "edge 2", "in": {"openMode":"newTab","opens":"newTab","overPage":false}, "out": false},
+  {"name": "edge 3", "in": {"openMode":null,"opens":"editURL","overPage":false}, "out": false},
+  {"name": "edge 4", "in": {"openMode":"editURL","opens":"editURL","overPage":false}, "out": false},
+  {"name": "edge 5", "in": {"openMode":null,"opens":"newTab","overPage":true}, "out": false},
+  {"name": "edge 6", "in": {"openMode":null,"opens":"editURL","overPage":true}, "out": false},
+  {"name": "edge 7", "in": {"openMode":"newTab","opens":"newTab","overPage":true}, "out": true},
+  {"name": "edge 8", "in": {"openMode":"newTab","opens":"editURL","overPage":false}, "out": false},
+  {"name": "edge 9", "in": {"openMode":"newTab","opens":"editURL","overPage":true}, "out": false},
+  {"name": "edge 10", "in": {"openMode":"editURL","opens":"newTab","overPage":false}, "out": false},
+  {"name": "edge 11", "in": {"openMode":"editURL","opens":"newTab","overPage":true}, "out": false},
+  {"name": "edge 12", "in": {"openMode":"editURL","opens":"editURL","overPage":true}, "out": true}
+]},
+{"id": "CommandBarShortcut.newTabClosesBar(openMode:overPage:)", "takes": [["openMode", "CommandBarMode?"], ["overPage", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"openMode":null,"overPage":false}, "out": false},
+  {"name": "edge 2", "in": {"openMode":"newTab","overPage":false}, "out": false},
+  {"name": "edge 3", "in": {"openMode":"editURL","overPage":false}, "out": false},
+  {"name": "edge 4", "in": {"openMode":null,"overPage":true}, "out": false},
+  {"name": "edge 5", "in": {"openMode":"newTab","overPage":true}, "out": true},
+  {"name": "edge 6", "in": {"openMode":"editURL","overPage":true}, "out": false}
+]},
+{"id": "CommandBarShortcut.switcherActions", "takes": [], "gives": "Set<String>", "cases": [
+  {"name": "value", "out": ["recentTab","recentTabAllSpaces","recentTabAllSpacesBackward","recentTabBackward"]}
+]}
+]}

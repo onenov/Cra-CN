@@ -1,0 +1,659 @@
+# Written by scripts/core-cases.py: the public functions and values of CraCore outside Mobile/ that have no cases, and why.
+# Every other one is in the case file named after its source file. `scripts/core-cases.py coverage` counts them.
+# file	function	why not
+ActionSearchScope.swift	ActionSearchScope.rank(_:typed:)	a generic type
+AddressWord.swift	AddressWord.moved(from:to:selecting:)	NSRange has no written form here
+AddressWord.swift	AddressWord.range(in:word:at:)	NSRange has no written form here
+AddressWord.swift	AddressWord.stop(in:before:after:selecting:)	NSRange has no written form here
+AnswerOnce.swift	AnswerOnce.callAsFunction(_:)	part of a generic type
+AnswerOnce.swift	AnswerOnce.isAnswered	a generic type
+AppIconComposition.swift	AppIconComposition.Part.name	AppIconComposition.Part has no public initializer
+AppLinks.swift	AppLinks.RedirectGuard.mayAsk(userGesture:)	AppLinks.RedirectGuard shows none of what it holds
+AppLinks.swift	AppLinks.RedirectGuard.pageLoaded()	AppLinks.RedirectGuard shows none of what it holds
+AppLinks.swift	AppLinks.webKitMayAsk(linkClick:userInitiated:mainFrame:redirects:)	AppLinks.RedirectGuard shows none of what it holds
+AppearanceGlyphMotion.swift	AppearanceGlyphMotion.scale(_:at:)	AppearanceGlyphMotion.Star has no public initializer
+ArcHabitsImport.swift	ArcHabitsImport.all	WritableKeyPath has no written form here
+ArcHabitsImport.swift	ArcHabitsImport.value(_:in:)	ArcHabitsImport.Habit has no public initializer
+AskOnPage.swift	AskOnPage.Answer.emphasisRange	NSRange has no written form here
+AskOnPage.swift	AskOnPage.Answer.hasVerifiedQuote	AskOnPage.Answer has no public initializer
+AskOnPage.swift	AskOnPage.Answer.historyText	AskOnPage.Answer has no public initializer
+AskOnPage.swift	AskOnPage.disabledNotification	Notification.Name has no written form here
+AskOnPage.swift	AskOnPage.profileChangedNotification	Notification.Name has no written form here
+AskOnPage.swift	AskOnPage.unavailableNotification	Notification.Name has no written form here
+AskOnPage.swift	AskOnPageStreamPacing.shown(at:)	AskOnPageStreamPacing shows none of what it holds
+AskOnPageContent.swift	AskOnPageQuoteDOM.effect(_:url:lease:match:)	answers differently each time (the time, chance or a set's order)
+AskOnPageContent.swift	AskOnPageQuoteDOM.lookup(_:url:lease:)	answers differently each time (the time, chance or a set's order)
+AskOnPagePrompt.swift	AskOnPagePrompt.fit(page:question:history:language:currentDate:inputLimit:countTokens:estimatedTokenCount:form:)	waits for something (async)
+AutoArchiveTimes.swift	AutoArchiveChoice.encode(to:)	Encoder has no written form here
+AutoArchiveTimes.swift	AutoArchiveThreshold.encode(to:)	Encoder has no written form here
+AutoPictureInPictureMoment.swift	MCPPageFocus.emulated	MCPPageFocus is a class
+BlankWindow.swift	BlankWindow.space(window:at:id:profileID:)	answers differently each time (the time, chance or a set's order)
+BlockedPopups.swift	BlockedPopups.open(_:)	reads or writes files
+Boost.swift	Boost.Colorize.apply(_:_:_:)	Boost.Colorize has no public initializer
+Boost.swift	Boost.Colorize.engineString	Boost.Colorize has no public initializer
+Boost.swift	Boost.editorFontIndices	a type this script can't read ([ Array < String > . Index ])
+Boost.swift	Boost.shuffleAppearance()	answers differently each time (the time, chance or a set's order)
+BoostCode.swift	BoostCode.spans(_:)	NSRange has no written form here
+BoostHistory.swift	BoostHistory.editing(_:current:)	BoostHistory shows none of what it holds
+BoostHistory.swift	BoostHistory.popLast()	BoostHistory shows none of what it holds
+BoostHistory.swift	BoostHistory.record(_:)	BoostHistory shows none of what it holds
+BoostSparks.swift	BoostSparks.star(radius:)	CGPath has no written form here
+BoostZap.swift	BoostZap.hint(zapped:hovered:)	reads or writes files
+BrowserHeaders.swift	BrowserHeaders.ConflictWatch.resumed(_:)	BrowserHeaders.ConflictWatch shows none of what it holds
+BrowserHeaders.swift	BrowserHeaders.ConflictWatch.rulesAreBack(after:)	BrowserHeaders.ConflictWatch shows none of what it holds
+BrowserHeaders.swift	BrowserHeaders.Store.clear(arguments:ownerID:)	Result has no written form here
+BrowserHeaders.swift	BrowserHeaders.Store.set(arguments:ownerID:agentName:sessionName:)	Result has no written form here
+BrowserHeaders.swift	BrowserHeaders.normalizeDomains(_:)	Result has no written form here
+BrowserHeadersDNR.swift	BrowserHeaders.DNRModifyHeadersRule.HeaderOp.encode(to:)	Encoder has no written form here
+BrowsingDataClear.swift	BrowsingDataClear.keptArchive(_:clearing:on:spaceProfile:)	an optional of an optional
+CalendarPreview.swift	CalendarPreview.initialScroll(now:calendar:hourHeight:)	Calendar has no written form here
+CalendarPreview.swift	CalendarPreview.layout(_:day:calendar:hourHeight:minHeight:)	Calendar has no written form here
+CalendarPreview.swift	CalendarPreview.nextCall(in:now:calendar:)	Calendar has no written form here
+CalendarPreview.swift	CalendarPreview.rows(to:day:calendar:)	Calendar has no written form here
+CalendarPreview.swift	CalendarPreview.timeRange(_:locale:)	Locale has no written form here
+CardShadow.swift	CardShadow.mask(card:cornerRadius:)	CGPath has no written form here
+ChromeCommandPages.swift	ChromeCommandPages.order(front:sameWindow:elsewhere:)	its call doesn't compile: static method 'order(front:sameWindow:elsewhere:)' requires that 'String' be a class type
+ChromiumLocale.swift	ChromiumLocale.pick(available:preferredLanguages:)	reads the app's bundle
+ClearGlass.swift	SelectedTabLook.reach	SelectedTabLook has no public initializer
+CloseSuccessor.swift	ShownTabs.left(_:)	part of a generic type
+CloseSuccessor.swift	ShownTabs.replace(_:with:)	part of a generic type
+CloudSync.swift	CloudSyncAvailability.choose(cloudKit:account:hasDriveIdentity:zone:)	CloudSyncZone has no public initializer
+CloudSync.swift	CloudSyncZone.Setting.blocks(cloudKit:)	CloudSyncZone has no public initializer
+CloudSync.swift	CloudSyncZone.Setting.readout	CloudSyncZone has no public initializer
+CloudSync.swift	CloudSyncZone.Setting.zone	CloudSyncZone has no public initializer
+CloudSync.swift	CloudSyncZone.isTest	CloudSyncZone has no public initializer
+CloudSync.swift	CloudSyncZone.subscriptionID	CloudSyncZone has no public initializer
+CommandBarProfileScope.swift	CommandBarProfileScope.suggests(_:spaceProfile:on:)	an optional of an optional
+CommandBarProfileScope.swift	CommandBarProfileScope.suggests(archivedFrom:on:)	an optional of an optional
+CommandBarRanking.swift	CommandBarRanking.TopScored.consider(key:score:item:)	part of a generic type
+CommandBarRanking.swift	CommandBarRanking.TopScored.consider(score:key:item:)	part of a generic type
+CommandBarRanking.swift	CommandBarRanking.TopScored.items	Item has no written form here
+CommandBarRanking.swift	CommandBarRanking.TopScored.minScore	a generic type
+CommandBarRanking.swift	CommandBarRanking.leadingSpace(_:endsInSpace:in:spaceTitle:)	generic (some)
+CommandBarRanking.swift	CommandBarRanking.mostRecent(_:count:date:)	generic (some)
+CommandBarRowWindow.swift	CommandBarRowWindow.noRecentRowsTitle	new: not looked at yet
+CommandBarTones.swift	CommandBarTones.Rim.innerInset	CommandBarTones.Rim has no public initializer
+CommandBarType.swift	CommandBarType.Arrow.path(centre:)	CGPath has no written form here
+ContainerRest.swift	ContainerRest.due(loaded:now:)	ContainerRest shows none of what it holds
+ContinuousRim.swift	ContinuousRim.band(along:inset:width:bulge:)	CGPath has no written form here
+ContinuousRim.swift	ContinuousRim.measured(_:in:from:towards:)	CGPath has no written form here
+CrashMemory.swift	CrashMemory.Session.read(_:)	CrashMemory.Session shows none of what it holds
+CrashMemory.swift	CrashMemory.of(crashBody:last:thisLaunch:)	CrashMemory.Session has no public initializer
+CustomSearchEngine.swift	AppSettings.addSearchEngine(_:others:)	Result has no written form here
+CustomSearchEngine.swift	CustomSearchEngine.editing(_:id:name:keyword:others:)	Result has no written form here
+CustomSearchEngine.swift	CustomSearchEngine.parse(_:existing:others:)	Result has no written form here
+DataFolderPath.swift	DataFolderPath.resolvedWhereItExists(_:)	reads or writes files
+DateComparison.swift	Date.isAtOrAfter(_:)	adds to a type of Foundation's
+DateComparison.swift	Date.isAtOrBefore(_:)	adds to a type of Foundation's
+Design/DesignGallery.swift	DesignGallery.cornersToday	a generic type
+Design/DesignGallery.swift	DesignGallery.durations	a generic type
+Design/DesignGallery.swift	DesignGallery.hoverFadesToday	a generic type
+Design/DesignGallery.swift	DesignGallery.radii	a generic type
+Design/DesignGallery.swift	DesignGallery.shadows	a generic type
+Design/DesignGallery.swift	DesignGallery.typeSizes	a generic type
+DesktopFilterLists.swift	DesktopFilterList.Group.id	DesktopFilterList.Group has no public initializer
+DesktopFilterLists.swift	DesktopFilterList.id	DesktopFilterList has no public initializer
+DesktopFilterLists.swift	DesktopFilterList.regional	DesktopFilterList has no public initializer
+DesktopPageRules.swift	DesktopPageRules read and written	no input it takes was found
+DesktopPageRules.swift	DesktopPageRules.builtInHiding	no input it takes was found
+DesktopPageRules.swift	DesktopPageRules.compile()	PopupFilters shows none of what it holds
+DevToolsHandle.swift	DevToolsHandle.Split.room	DevToolsHandle.Split has no public initializer
+DevToolsHandle.swift	DevToolsHandle.devToolsSize(_:frontend:)	DevToolsHandle.Split has no public initializer
+DevToolsPipeDescriptors.swift	DevToolsPipeDescriptors.handOver(_:engineTakesHolds:)	reads or writes files
+DevToolsPipeDescriptors.swift	DevToolsPipeDescriptors.logLine(found:freed:fds:)	reads or writes files
+DevToolsPipeDescriptors.swift	DevToolsPipeDescriptors.release(_:)	reads or writes files
+DevToolsPipeDescriptors.swift	DevToolsPipeDescriptors.reserve(_:)	reads or writes files
+DirectoryEntry.swift	DirectoryEntry.name(_:)	dirent has no written form here
+DismissingClick.swift	DismissingClick.isClosingClick(lastMouseDown:onNewTab:inDoubleClick:)	DismissingClick shows none of what it holds
+DismissingClick.swift	DismissingClick.panelClosed(byMouseDownAt:newTabBar:)	DismissingClick shows none of what it holds
+DownloadList.swift	DownloadList.library(entries:live:query:incognito:fileExists:)	reads or writes files
+DownloadList.swift	DownloadList.tray(entries:live:screenshots:folder:limit:incognito:fileExists:)	reads or writes files
+DownloadLocation.swift	DownloadNamesGiven.give(_:)	DownloadNamesGiven shows none of what it holds
+DownloadLocation.swift	DownloadNamesGiven.release(_:)	DownloadNamesGiven shows none of what it holds
+DownloadLocation.swift	DownloadsFolder.current	reads or writes files
+DownloadMenu.swift	DownloadMenu.sections(for:fileExists:)	reads or writes files
+DownloadMenu.swift	QuitRequests.answered(quit:)	QuitRequests shows none of what it holds
+DownloadMenu.swift	QuitRequests.begin()	QuitRequests shows none of what it holds
+DownloadMenu.swift	QuitRequests.cancelled()	QuitRequests shows none of what it holds
+Easel.swift	Easel.encode(to:)	Encoder has no written form here
+EaselCaptureText.swift	Easel.CaptureText.band(_:)	CGPath has no written form here
+EasyListCookieSupplement.swift	EasyListCookieSupplement.inserting(_:)	no input it takes was found
+EmojiCatalog.swift	EmojiCatalog.Entry.==(_:_:)	an operator, covered by what compares with it
+EmojiCatalog.swift	EmojiCatalog.Entry.hash(into:)	Hasher has no written form here
+EmojiCatalog.swift	EmojiCatalog.Entry.isShown(by:)	EmojiCatalog.Entry has no public initializer
+EmojiCatalog.swift	EmojiCatalog.Entry.tones	EmojiCatalog.Entry has no public initializer
+EmojiCatalog.swift	EmojiCatalog.all	no input it takes was found
+EmojiCatalog.swift	EmojiCatalog.categories	no input it takes was found
+ExclusiveAccessNotice.swift	KeyboardLockEscape.press(at:offerTime:)	KeyboardLockEscape shows none of what it holds
+ExclusiveAccessNotice.swift	KeyboardLockEscape.reset()	KeyboardLockEscape shows none of what it holds
+ExtensionActionState.swift	ExtensionActionStates.apply(_:tab:)	ExtensionActionStates shows none of what it holds
+ExtensionActionState.swift	ExtensionActionStates.removeTab(_:)	ExtensionActionStates shows none of what it holds
+ExtensionCommands.swift	ExtensionCommands.binding(in:characters:keyCode:modifiers:)	ExtensionCommands.Binding has no public initializer
+ExtensionCommands.swift	ExtensionCommands.binding(in:characters:keyCode:modifiers:typable:)	ExtensionCommands.Binding has no public initializer
+ExtensionCopyRemovals.swift	ExtensionCopyRemovals.wasRemoved(folder:copyPath:extensionID:profile:settings:)	ExtensionCopyRemovals shows none of what it holds
+ExtensionFiles.swift	ExtensionFiles.file(_:in:)	reads or writes files
+ExtensionHotReload.swift	HotReloadSyncLimits.copyFiltered(from:to:maxFiles:maxTotalBytes:fileManager:)	FileManager has no written form here
+ExtensionHotReload.swift	HotReloadSyncLimits.isUpToDate(copy:with:fileManager:)	FileManager has no written form here
+ExtensionHotReload.swift	HotReloadSyncLimits.recoverStagingIfNeeded(extensionsDir:stagingDir:fileManager:)	FileManager has no written form here
+ExtensionHotReload.swift	HotReloadSyncLimits.snapshot(of:fileManager:)	FileManager has no written form here
+ExtensionHotReload.swift	ManifestSanityCheck.validate(data:)	reads or writes files
+ExtensionHotReload.swift	ManifestSanityCheck.validate(folder:fileManager:)	FileManager has no written form here
+ExtensionPageTargets.swift	ExtensionPageTargets.resolve(liveTabs:targetID:)	waits for something (async)
+ExtensionPageTargets.swift	ExtensionPageTargets.tab(forQueuedTarget:)	ExtensionPageTargets has no public initializer
+ExtensionPopover.swift	ExtensionPopover.outline(size:arrowX:)	CGPath has no written form here
+ExtensionPopupFocus.swift	ExtensionPopupFocus.sheetChain(from:sheetParent:limit:)	its call doesn't compile: static method 'sheetChain(from:sheetParent:limit:)' requires that 'String' be a class type
+ExtensionPopupFrame.swift	ExtensionPopupFrame.pageOutline(_:radius:bottomAtMinY:)	CGPath has no written form here
+ExtensionProfiles.swift	ExtensionProfiles.encode(to:)	Encoder has no written form here
+ExtensionPulse.swift	ExtensionPulse.Restarts.pick(first:second:holders:context:profile:at:)	ExtensionPulse.Restarts shows none of what it holds
+ExtensionPulse.swift	ExtensionPulse.Turns.begin(at:)	ExtensionPulse.Turns shows none of what it holds
+ExtensionPulse.swift	ExtensionPulse.Turns.end(foundOne:at:)	ExtensionPulse.Turns shows none of what it holds
+ExtensionSidePanel.swift	ExtensionSidePanels.subscript(_:)	a subscript of a class
+ExtensionSiteAccess.swift	ExtensionSiteAccess.Row.isSeparator	ExtensionSiteAccess.Row has no public initializer
+ExtensionTabOrder.swift	ExtensionTabOrder.look(_:selected:)	ExtensionTabOrder shows none of what it holds
+ExtensionTabOrder.swift	ExtensionTabOrder.openedInBackground(_:)	ExtensionTabOrder shows none of what it holds
+FaviconStoreCheck.swift	FaviconStoreCheck.forget(_:)	FaviconStoreCheck shows none of what it holds
+FaviconStoreCheck.swift	FaviconStoreCheck.forgetAll()	FaviconStoreCheck shows none of what it holds
+FaviconStoreCheck.swift	FaviconStoreCheck.report(_:forKey:persist:)	FaviconStoreCheck shows none of what it holds
+FavoriteOutlineColors.swift	FavoriteTileShadow.area(tile:corner:reach:)	CGPath has no written form here
+FavoriteOutlineColors.swift	FavoriteTileShadow.area(tile:outline:reach:)	CGPath has no written form here
+FilterList.swift	FilterList.==(_:_:)	an operator, covered by what compares with it
+FilterList.swift	FilterList.contentRulesJSON()	answers differently each time (the time, chance or a set's order)
+FilterList.swift	FilterList.json(_:)	generic over Sequence
+FilterSnapshotPublish.swift	FilterSnapshotPublish.hasAppliedRules(in:)	reads or writes files
+FilterSnapshotPublish.swift	FilterSnapshotPublish.waitingForPauses(in:attempt:)	reads or writes files
+FilterSnapshotPublish.swift	FilterSnapshotPublish.writeIfNeeded(rules:siteExceptions:in:sha256:retryToken:)	reads or writes files
+FindParking.swift	FindParking.accept(_:quote:identifier:count:activeMatch:finalUpdate:)	ObjectIdentifier has no written form here
+FindParking.swift	FindParking.clear()	ObjectIdentifier has no written form here
+FindParking.swift	FindParking.park(_:on:)	ObjectIdentifier has no written form here
+FindParking.swift	FindParking.resumed(on:query:)	ObjectIdentifier has no written form here
+FirstLaunchIntro.swift	FirstLaunchIntro.MarkArc.middle	FirstLaunchIntro.MarkArc has no public initializer
+FirstLaunchIntro.swift	FirstLaunchIntro.MarkArc.sweep	FirstLaunchIntro.MarkArc has no public initializer
+FirstLaunchIntro.swift	FirstLaunchIntro.stroke(_:colour:morph:from:center:scale:turn:samples:)	FirstLaunchIntro.MarkArc has no public initializer
+FloatingSidebarClick.swift	FloatingSidebarClick.browserInUse(keyWindowRoot:browser:)	AnyObject has no written form here
+FloatingSidebarCover.swift	FloatingSidebarEdgeNote.sample(inStrip:block:)	FloatingSidebarEdgeNote shows none of what it holds
+FloatingSidebarGeometry.swift	FloatingSidebarOffEdge.reset()	FloatingSidebarOffEdge shows none of what it holds
+FloatingSidebarGeometry.swift	FloatingSidebarOffEdge.sample(_:in:sidebarWidth:side:at:)	FloatingSidebarOffEdge shows none of what it holds
+FloatingSidebarUnderSheet.swift	SheetBeginning.current	SidebarAskedSheet is a protocol
+FloatingSidebarUnderSheet.swift	SheetBeginning.hanging(_:_:)	SidebarAskedSheet is a protocol
+FloatingSidebarUnderSheet.swift	SidebarAskedSheet.askedFromSidebar	asked for by a protocol
+FolderIconSuggestion.swift	FolderIconSuggestion.candidates(keywords:catalog:)	OperatingSystemVersion has no written form here
+FolderIntoSpace.swift	FolderIntoSpace.menuTitle(_:)	FolderIntoSpace.Plan has no public initializer
+FolderPreviewEntry.swift	FolderPreviewEntry.isSplit	FolderPreviewEntry has no public initializer
+FolderPreviewEntry.swift	FolderPreviewEntry.lastVisit	FolderPreviewEntry has no public initializer
+FolderPreviewEntry.swift	FolderPreviewEntry.matches(_:)	FolderPreviewEntry has no public initializer
+FolderPreviewEntry.swift	FolderPreviewEntry.tip	FolderPreviewEntry has no public initializer
+FolderPreviewEntry.swift	FolderPreviewEntry.titles	FolderPreviewEntry has no public initializer
+FolderPreviewEntry.swift	FolderPreviewEntry.unread	FolderPreviewEntry has no public initializer
+ForceClickPeek.swift	ForceClickPeek.answer(_:)	ForceClickPeek shows none of what it holds
+GroupAutoColor.swift	GroupAutoColor.Watch.groupsToLook(_:item:cards:enabled:available:)	GroupAutoColor.Watch shows none of what it holds
+GroupEmoji.swift	GroupEmoji.Watch.groupsToAsk(_:item:cards:enabled:available:makerIcon:)	GroupEmoji.Watch shows none of what it holds
+HeadlessLaunch.swift	HeadlessLaunch.isEverydayProfile(chromiumFolder:defaultFolder:)	reads or writes files
+HeadlessLaunch.swift	HeadlessLaunch.refusal(headless:dataFolder:chromiumFolder:defaultFolder:keychainMarker:)	reads or writes files
+HeldHistorySwipe.swift	HeldHistorySwipe.Hold.update(at:position:ready:)	HeldHistorySwipe.Hold shows none of what it holds
+HeldHistorySwipe.swift	HeldHistorySwipe.Rest.listClosed()	HeldHistorySwipe.Rest shows none of what it holds
+HeldHistorySwipe.swift	HeldHistorySwipe.Rest.takes(began:moves:)	HeldHistorySwipe.Rest shows none of what it holds
+HomeBackground.swift	HomeBackground.Look.==(_:_:)	an operator, covered by what compares with it
+HomeExtras.swift	HomeTips.tip(_:catalog:keys:)	Bundle has no written form here
+HoverGate.swift	HoverGate.isHover(pointerAt:)	HoverGate shows none of what it holds
+HoverGate.swift	HoverGate.listChanged(pointerAt:)	HoverGate shows none of what it holds
+ImportPreviewRows.swift	ImportPreviewRow.depth	a generic type
+ImportPreviewRows.swift	ImportPreviewRows.rows(_:list:open:children:)	a generic type
+ImportReport.swift	ImportReports.subscript(_:)	a subscript of a class
+IncognitoClosedTabs.swift	IncognitoClosedTabs.closed(_:)	IncognitoClosedTabs shows none of what it holds
+IncognitoClosedTabs.swift	IncognitoClosedTabs.forget(_:)	IncognitoClosedTabs shows none of what it holds
+IncognitoClosedTabs.swift	IncognitoClosedTabs.forget(tab:)	IncognitoClosedTabs shows none of what it holds
+IncognitoClosedTabs.swift	IncognitoClosedTabs.remainingClearBatch(_:in:)	IncognitoClosedTabs shows none of what it holds
+IncognitoClosedTabs.swift	IncognitoClosedTabs.reopen(in:)	IncognitoClosedTabs shows none of what it holds
+ItemTable.swift	ItemSignal.version	ItemSignal is a class
+ItemTable.swift	ItemTable.all	ItemTable is a class
+ItemTable.swift	ItemTable.notify(_:)	ItemTable is a class
+ItemTable.swift	ItemTable.observe(_:)	ItemTable is a class
+ItemTable.swift	ItemTable.signalCount	ItemTable is a class
+ItemTable.swift	ItemTable.subscript(_:)	a subscript of a class
+ItemTable.swift	ItemTable.tabCount	ItemTable is a class
+ItemTable.swift	ItemTable.values	ItemTable is a class
+KeyForLink.swift	KeyForLink.cameForward(putBehind:)	KeyForLink shows none of what it holds
+KeyForLink.swift	KeyForLink.comingForward(activationFlags:)	KeyForLink shows none of what it holds
+KeyForLink.swift	KeyForLink.ended()	KeyForLink shows none of what it holds
+KnownNativeHosts.swift	KnownNativeHosts.Host.fileName	KnownNativeHosts.Host has no public initializer
+KnownNativeHosts.swift	KnownNativeHosts.Host.manifest(path:)	KnownNativeHosts.Host has no public initializer
+KnownNativeHosts.swift	KnownNativeHosts.helpersToEnd(children:linked:localAgents:home:realPath:hosts:)	KnownNativeHosts.Host has no public initializer
+KnownNativeHosts.swift	KnownNativeHosts.leftOut(localAgents:hosts:)	KnownNativeHosts.Host has no public initializer
+KnownNativeHosts.swift	KnownNativeHosts.manifests(linked:exists:localAgents:home:hosts:)	KnownNativeHosts.Host has no public initializer
+L10n.swift	L10n.ago(named:)	RelativeDateTimeFormatter has no written form here
+L10n.swift	L10n.dateLocale(mac:)	Locale has no written form here
+L10n.swift	L10n.install(_:)	Bundle has no written form here
+L10n.swift	L10n.locale	Locale has no written form here
+L10n.swift	L10n.plural(_:one:_:otherwise:)	new: not looked at yet
+L10n.swift	L10n.using(_:_:)	a closure that throws or waits
+L10nCatalog.swift	L10nCatalog.coverage(of:)	Bundle has no written form here
+L10nCatalog.swift	L10nCatalog.isPseudo	Bundle has no written form here
+L10nCatalog.swift	L10nCatalog.lookup(_:)	Bundle has no written form here
+L10nCatalog.swift	L10nCatalog.lookup(_:english:)	Bundle has no written form here
+L10nCatalog.swift	L10nCatalog.plural(_:one:_:)	Bundle has no written form here
+L10nCatalog.swift	L10nCatalog.searchWords(_:)	Bundle has no written form here
+L10nCatalog.swift	L10nCatalog.text(_:)	Bundle has no written form here
+L10nLaunch.swift	L10nLaunch.available(in:)	reads or writes files
+L10nLaunch.swift	L10nLaunch.catalog(folder:platform:preferred:environment:previewDefault:chosen:)	reads or writes files
+L10nLaunch.swift	L10nLaunch.language(folder:platform:preferred:environment:previewDefault:chosen:)	reads or writes files
+L10nPlurals.swift	L10nPlurals.safeKeys(in:)	Bundle has no written form here
+L10nString.swift	L10nString.StringInterpolation.appendInterpolation(_:)	L10nString.StringInterpolation shows none of what it holds
+L10nString.swift	L10nString.StringInterpolation.appendInterpolation(_:) () -> Void	generic over CustomStringConvertible
+L10nString.swift	L10nString.StringInterpolation.appendInterpolation(_:) (Substring) -> Void	L10nString.StringInterpolation shows none of what it holds
+L10nString.swift	L10nString.StringInterpolation.appendLiteral(_:)	L10nString.StringInterpolation shows none of what it holds
+LibraryClickBeside.swift	LibraryClickBeside.Kept.keepsFollowUp(release:)	LibraryClickBeside.Kept shows none of what it holds
+LibraryClickBeside.swift	LibraryClickBeside.Kept.keepsPress(leaves:repeatsClick:)	LibraryClickBeside.Kept shows none of what it holds
+LibraryDayGroups.swift	LibraryDayGroups.group(_:date:calendar:label:)	KeyPath has no written form here
+LibraryGlyphMotion.swift	LibraryGlyph.boxPath()	CGPath has no written form here
+LibraryGlyphMotion.swift	LibraryGlyph.starPath(center:angle:)	CGPath has no written form here
+LibraryGlyphMotion.swift	LibraryGlyph.trianglePath(center:angle:scale:)	CGPath has no written form here
+LibraryRailIcons.swift	LibraryRailIcons.Part.lines(at:)	CGPath has no written form here
+LibraryRailIcons.swift	LibraryRailIcons.Part.transform(at:)	CGAffineTransform has no written form here
+LibraryRailIcons.swift	LibraryRailIcons.draw(_:frame:in:primary:secondary:)	CGContext has no written form here
+LibraryRailIcons.swift	LibraryRailIcons.parts(_:)	CGPath has no written form here
+LibraryRailIcons.swift	LibraryRailIcons.transform(of:in:at:)	CGAffineTransform has no written form here
+LinkRouting.swift	LinkRoute.encode(to:)	Encoder has no written form here
+LinkSummary.swift	LinkSummaryPolicy.rest	Duration has no written form here
+LinkSummary.swift	LinkSummaryPrompt.Input.prompt	LinkSummaryPrompt.Input has no public initializer
+LittleFixedTones.swift	LittleFixedTones.tinted(by:)	LittleFixedTones has no public initializer
+LittleWindowGrowth.swift	LittleWindowGrowth.transform(frame:screenHeight:anchor:scale:)	CGAffineTransform has no written form here
+LittleWindowReturn.swift	FrontmostApps.app(_:)	part of a generic type
+LittleWindowReturn.swift	FrontmostApps.id(of:processID:isGone:)	part of a generic type
+LiveFolderPlugin.swift	LiveFolderPluginManifest.validate()	answers nothing
+LiveFolderPluginInstallPlan.swift	LiveFolderPluginInstallPlan.compareVersions(_:_:)	ComparisonResult has no written form here
+LiveFolderPluginInstaller.swift	LiveFolderPluginInstaller.beginReplacing(installed:with:move:)	a closure that throws or waits
+LiveFolderPluginInstaller.swift	LiveFolderPluginInstaller.recover(in:)	answers nothing
+LiveFolderPluginInstaller.swift	LiveFolderPluginInstaller.rollbackPending(installed:)	answers nothing
+LiveFolderPluginInstaller.swift	LiveFolderPluginReplacement.commit()	LiveFolderPluginReplacement is a class
+LiveFolderPluginInstaller.swift	LiveFolderPluginReplacement.rollback()	LiveFolderPluginReplacement is a class
+LiveFolderPluginInstaller.swift	LiveFolderPluginReplacementError.backup	Error has no written form here
+LiveFolderPluginInstaller.swift	LiveFolderPluginReplacementError.errorDescription	Error has no written form here
+LiveFolderPluginOutput.swift	LiveFolderPluginItem.validate()	answers nothing
+LiveFolderPluginOutput.swift	LiveFolderPluginPresentation.validate()	answers nothing
+LiveFolderPluginOutput.swift	LiveFolderPluginSnapshot.validate()	answers nothing
+LiveFolderPluginPackage.swift	LiveFolderPluginPackage.isInside(_:)	no input it takes was found
+LiveFolderPluginPackage.swift	LiveFolderPluginPackage.resource(_:)	reads or writes files
+LiveFolderPluginProcess.swift	LiveFolderPluginProcess.invoke(executable:script:method:input:origins:posts:timeout:fetch:)	a closure that throws or waits
+LiveFolderPluginProcess.swift	LiveFolderPluginProcess.shutdownWorkers()	answers nothing
+LoadingIndicator.swift	LoadingIndicator.Clock.update(isLoading:now:)	LoadingIndicator.Clock shows none of what it holds
+LogRotation.swift	LogRotation.rotate(_:into:now:)	answers nothing
+MCPAgentAids.swift	MCPDownloadObservation.record(id:state:firstReport:)	MCPDownloadObservation shows none of what it holds
+MCPAgentPresence.swift	MCPAgentPresence.PillTabs.clear(session:)	part of a generic type
+MCPAgentPresence.swift	MCPAgentPresence.PillTabs.follow(shown:before:watched:at:linger:)	part of a generic type
+MCPAgentPresence.swift	MCPAgentPresence.PillTabs.removeTabs(_:)	part of a generic type
+MCPAgentPresence.swift	MCPAgentPresence.PillTabs.step(_:watched:linger:)	part of a generic type
+MCPAgentSetup.swift	MCPAgentSetup.targets(for:folderExists:)	MCPAgentApp has no public initializer
+MCPAgentSetup.swift	MCPConfigFile.hash(into:)	Hasher has no written form here
+MCPAgentTabReclaim.swift	MCPAgentTabReclaim.EvictedTabRegistry.record(_:scope:reason:)	MCPAgentTabReclaim.EvictedTabRegistry shows none of what it holds
+MCPAgentTabReclaim.swift	MCPAgentTabReclaim.EvictedTabRegistry.remove(_:)	MCPAgentTabReclaim.EvictedTabRegistry shows none of what it holds
+MCPAgentTabReclaim.swift	MCPAgentTabReclaim.EvictedTabRegistry.removeAll()	MCPAgentTabReclaim.EvictedTabRegistry shows none of what it holds
+MCPAgentTabReclaim.swift	MCPAgentTabReclaim.EvictedTabRegistry.removeScope(_:)	MCPAgentTabReclaim.EvictedTabRegistry shows none of what it holds
+MCPAgents.swift	MCPSettings.encode(to:)	Encoder has no written form here
+MCPAgents.swift	MCPSettingsWriter.enqueue(_:)	MCPSettingsWriter is a class
+MCPAgents.swift	MCPSettingsWriter.flush()	MCPSettingsWriter is a class
+MCPBatch.swift	MCPBatch.run(_:on:compact:disabledTools:canContinue:perform:)	waits for something (async)
+MCPBlocker.swift	MCPBlocker.resolveUniqueHostOwner(hostID:candidates:)	ObjectIdentifier has no written form here
+MCPBlocker.swift	MCPBlockerStore.clear(for:token:)	part of a generic type
+MCPBlocker.swift	MCPBlockerStore.current(for:)	part of a generic type
+MCPBlocker.swift	MCPBlockerStore.didNavigate(for:isMainFrame:)	part of a generic type
+MCPBlocker.swift	MCPBlockerStore.finish(for:token:state:)	part of a generic type
+MCPBlocker.swift	MCPBlockerStore.remove(for:)	part of a generic type
+MCPBlocker.swift	MCPBlockerStore.removeAll()	part of a generic type
+MCPBlocker.swift	MCPBlockerStore.set(_:for:)	part of a generic type
+MCPBlocker.swift	MCPBubbleBlockerTracker.activeCount	a generic type
+MCPBlocker.swift	MCPBubbleBlockerTracker.attachObservers(windowID:closeNotificationName:closeObject:register:)	part of a generic type
+MCPBlocker.swift	MCPBubbleBlockerTracker.hasObservers(windowID:)	part of a generic type
+MCPBlocker.swift	MCPBubbleBlockerTracker.isTracking(windowID:)	part of a generic type
+MCPBlocker.swift	MCPBubbleBlockerTracker.release(windowID:)	part of a generic type
+MCPBlocker.swift	MCPBubbleBlockerTracker.track(windowID:owner:token:closeNotificationName:closeObject:)	part of a generic type
+MCPCommandLine.swift	MCPCommandLine.Doctor.Report.errorMessage()	MCPCommandLine.Doctor.Report has no public initializer
+MCPCommandLine.swift	MCPCommandLine.Doctor.Report.json()	MCPCommandLine.Doctor.Report has no public initializer
+MCPCommandLine.swift	MCPCommandLine.Doctor.Report.text()	MCPCommandLine.Doctor.Report has no public initializer
+MCPCommandLine.swift	MCPCommandLine.bridgeLaunch(arguments:)	a type this script can't read
+MCPCommandLine.swift	MCPCommandLine.doctorOutput(for:json:)	MCPCommandLine.Doctor.Report has no public initializer
+MCPCommandLine.swift	MCPCommandLine.invocation(_:environment:stdin:currentDirectory:homeDirectory:fileExists:)	Result has no written form here
+MCPCommandLine.swift	MCPCommandLine.invocation(_:environment:stdinInput:currentDirectory:homeDirectory:fileExists:)	Result has no written form here
+MCPCommandLine.swift	MCPCommandLine.json(printed:exit:structuredContent:command:)	a type this script can't read
+MCPCommandLine.swift	MCPCommandLine.output(for:command:json:compact:)	a type this script can't read
+MCPCommandLine.swift	MCPCommandLine.parse(_:stdin:currentDirectory:homeDirectory:fileExists:)	Result has no written form here
+MCPCommandLine.swift	MCPCommandLine.parse(_:stdinInput:currentDirectory:homeDirectory:fileExists:)	Result has no written form here
+MCPCommandLine.swift	MCPCommandLine.requests(for:session:keep:)	a type this script can't read
+MCPConsole.swift	MCPConsoleLog.DetailPlan.buildPayload(expanded:liveFailed:)	MCPConsoleLog.DetailPlan has no public initializer
+MCPConsole.swift	MCPConsoleLog.DetailPlan.makeExpander()	MCPConsoleLog.DetailPlan has no public initializer
+MCPConsole.swift	MCPConsoleLog.ObjectExpander.buildPayload(liveFailed:)	MCPConsoleLog.ObjectExpander has no public initializer
+MCPConsole.swift	MCPConsoleLog.ObjectExpander.intermediateObjectIDs	MCPConsoleLog.ObjectExpander has no public initializer
+MCPConsole.swift	MCPConsoleLog.ObjectExpander.nextObjectID()	MCPConsoleLog.ObjectExpander has no public initializer
+MCPConsole.swift	MCPConsoleLog.ObjectExpander.recordFailure(for:)	MCPConsoleLog.ObjectExpander has no public initializer
+MCPConsole.swift	MCPConsoleLog.ObjectExpander.recordResponse(for:response:)	MCPConsoleLog.ObjectExpander has no public initializer
+MCPConsole.swift	MCPConsoleLog.clearAll()	MCPConsoleLog shows none of what it holds
+MCPConsole.swift	MCPConsoleLog.didNavigate()	MCPConsoleLog shows none of what it holds
+MCPConsole.swift	MCPConsoleLog.executionContextDestroyed(_:)	MCPConsoleLog shows none of what it holds
+MCPConsole.swift	MCPConsoleLog.list(level:clear:sinceId:note:)	MCPConsoleLog shows none of what it holds
+MCPConsole.swift	MCPConsoleLog.recordConsoleAPI(_:now:)	MCPConsoleLog shows none of what it holds
+MCPConsole.swift	MCPConsoleLog.recordException(_:now:)	MCPConsoleLog shows none of what it holds
+MCPConsole.swift	MCPConsoleLog.recordLogEntry(_:now:)	MCPConsoleLog shows none of what it holds
+MCPConsole.swift	MCPConsoleLog.releaseAllLiveObjects()	MCPConsoleLog shows none of what it holds
+MCPDownloadEndings.swift	MCPDownloadEndings.record(id:state:at:)	MCPDownloadEndings shows none of what it holds
+MCPFieldReadback.swift	MCPFieldReadback.touch(node:document:value:)	MCPFieldReadback shows none of what it holds
+MCPHandoff.swift	MCPHandoffBanner.Presentation.fullText	MCPHandoffBanner.Presentation has no public initializer
+MCPHandoff.swift	MCPHandoffStore.Entry.statusName	MCPHandoffStore.Entry has no public initializer
+MCPHandoff.swift	MCPHandoffStore.agentCancel(tabID:owner:)	MCPHandoffStore shows none of what it holds
+MCPHandoff.swift	MCPHandoffStore.register(tabID:owner:handoffCapable:clean:keptSession:)	MCPHandoffStore shows none of what it holds
+MCPHandoff.swift	MCPHandoffStore.remove(tabID:)	MCPHandoffStore shows none of what it holds
+MCPHandoff.swift	MCPHandoffStore.removeSession(owner:)	MCPHandoffStore shows none of what it holds
+MCPHandoff.swift	MCPHandoffStore.resume(tabID:owner:handoffID:)	MCPHandoffStore shows none of what it holds
+MCPHandoff.swift	MCPHandoffStore.revoke(tabID:)	MCPHandoffStore shows none of what it holds
+MCPHandoff.swift	MCPHandoffStore.revokeSession(owner:)	MCPHandoffStore shows none of what it holds
+MCPHandoff.swift	MCPHandoffStore.start(tabID:owner:handoffID:reason:keptSession:)	MCPHandoffStore shows none of what it holds
+MCPHandoff.swift	MCPHandoffStore.userCancel(tabID:)	MCPHandoffStore shows none of what it holds
+MCPHandoff.swift	MCPHandoffStore.userPromote(tabID:)	MCPHandoffStore shows none of what it holds
+MCPHandoff.swift	MCPHandoffStore.userReturn(tabID:)	MCPHandoffStore shows none of what it holds
+MCPHandoff.swift	MCPHandoffWaiterRegistry.register(waiterID:tabID:owner:handoffID:clientID:)	MCPHandoffWaiterRegistry shows none of what it holds
+MCPHandoff.swift	MCPHandoffWaiterRegistry.remove(waiterID:)	MCPHandoffWaiterRegistry shows none of what it holds
+MCPHandoff.swift	MCPHandoffWaiterRegistry.takeAll()	MCPHandoffWaiterRegistry shows none of what it holds
+MCPHandoff.swift	MCPHandoffWaiterRegistry.takeForClient(_:)	MCPHandoffWaiterRegistry shows none of what it holds
+MCPHandoff.swift	MCPHandoffWaiterRegistry.takeForOwner(_:)	MCPHandoffWaiterRegistry shows none of what it holds
+MCPHandoff.swift	MCPHandoffWaiterRegistry.takeForTab(_:)	MCPHandoffWaiterRegistry shows none of what it holds
+MCPInitScript.swift	MCPInitScriptStore.add(script:tabURL:ownerID:)	Result has no written form here
+MCPInitScript.swift	MCPInitScriptStore.remove(id:ownerID:)	Result has no written form here
+MCPInputPlan.swift	MCPInputPlan.ContextMenuSuppressionTracker.activeCount	a generic type
+MCPInputPlan.swift	MCPInputPlan.ContextMenuSuppressionTracker.arm(for:)	part of a generic type
+MCPInputPlan.swift	MCPInputPlan.ContextMenuSuppressionTracker.shouldClear(token:for:)	part of a generic type
+MCPLocator.swift	MCPLocator.find(in:)	no input it takes was found
+MCPLocator.swift	MCPLocator.matches(role:name:)	no input it takes was found
+MCPLocator.swift	MCPLocator.message(_:timeoutMs:)	no input it takes was found
+MCPMock.swift	MCPMockStore.clear(arguments:tabURL:)	Result has no written form here
+MCPMock.swift	MCPMockStore.set(arguments:tabURL:ownerID:)	Result has no written form here
+MCPNetwork.swift	MCPNetworkLog.DetailPlan.buildPayload(allowsScripts:includeBody:fetchedRequestPostData:requestBodyFetchFailed:fetchedResponseBody:responseBodyFetchFailed:)	MCPNetworkLog.DetailPlan has no public initializer
+MCPNetwork.swift	MCPNetworkLog.DetailPlan.requestBodyPlan(allowsScripts:)	MCPNetworkLog.DetailPlan has no public initializer
+MCPNetwork.swift	MCPNetworkLog.DetailPlan.requestID	MCPNetworkLog.DetailPlan has no public initializer
+MCPNetwork.swift	MCPNetworkLog.DetailPlan.responseBodyPlan()	MCPNetworkLog.DetailPlan has no public initializer
+MCPNetwork.swift	MCPNetworkLog.Entry.hasMore	MCPNetworkLog.Entry has no public initializer
+MCPNetwork.swift	MCPNetworkLog.Entry.hasRequestBody	MCPNetworkLog.Entry has no public initializer
+MCPNetwork.swift	MCPNetworkLog.Entry.hasResponseBody	MCPNetworkLog.Entry has no public initializer
+MCPNetwork.swift	MCPNetworkLog.Entry.isFailed	MCPNetworkLog.Entry has no public initializer
+MCPNetwork.swift	MCPNetworkLog.Entry.isNoBodyResponse	MCPNetworkLog.Entry has no public initializer
+MCPNetwork.swift	MCPNetworkLog.Entry.isWrite	MCPNetworkLog.Entry has no public initializer
+MCPNetwork.swift	MCPNetworkLog.detailPlan(id:)	MCPNetworkLog.DetailPlan shows none of what it holds
+MCPOnDemand.swift	MCPOnDemand.craAnswered(initialize:)	MCPOnDemand is a class
+MCPOnDemand.swift	MCPOnDemand.passed(_:)	MCPOnDemand is a class
+MCPOnDemand.swift	MCPOnDemand.receive(_:)	MCPOnDemand is a class
+MCPOnDemand.swift	MCPUnanswered.answered(_:)	MCPUnanswered shows none of what it holds
+MCPOnDemand.swift	MCPUnanswered.sent(_:)	MCPUnanswered shows none of what it holds
+MCPOnDemand.swift	MCPUnanswered.takeAll()	MCPUnanswered shows none of what it holds
+MCPOnDemand.swift	MCPUnanswered.takeBack(_:)	MCPUnanswered shows none of what it holds
+MCPOpenInView.swift	MCPOpenInView.open(windowless:select:clean:activate:showsWork:behind:)	reads or writes files
+MCPPeerIdentity.swift	MCPPeerIdentity.deletedBridge(selfIdentity:kernel:signature:codeDirectoryHash:certificateTeam:)	no input it takes was found
+MCPProtocol.swift	MCPProtocol.windowlessRefusal(owner:owners:)	generic (some)
+MCPRecording.swift	MCPRecorder.event(_:_:)	uses the network
+MCPReferences.swift	MCPReferenceLabels.record(_:role:name:)	MCPReferenceLabels shows none of what it holds
+MCPReferences.swift	MCPReferenceLabels.refresh(document:references:)	MCPReferenceLabels shows none of what it holds
+MCPReferences.swift	MCPReferenceLabels.subscript(_:)	a subscript of a class
+MCPReferences.swift	MCPReferences.reference(node:document:)	MCPReferences shows none of what it holds
+MCPReferences.swift	MCPReferences.retain(nodes:document:)	MCPReferences shows none of what it holds
+MCPRepl.swift	MCPReplImageStore.store(mimeType:data:)	Result has no written form here
+MCPRepl.swift	MCPReplImageStore.storeAll(_:)	Result has no written form here
+MCPReplProcess.swift	MCPReplProcess.cancel(message:)	MCPReplProcess is a class
+MCPReplProcess.swift	MCPReplProcess.cancel(reason:)	MCPReplProcess is a class
+MCPReplProcess.swift	MCPReplProcess.finishCommit()	MCPReplProcess is a class
+MCPReplProcess.swift	MCPReplProcess.isFinished	MCPReplProcess is a class
+MCPReplProcess.swift	MCPReplProcess.isReaped	MCPReplProcess is a class
+MCPReplProcess.swift	MCPReplProcess.isRunning	MCPReplProcess is a class
+MCPReplProcess.swift	MCPReplProcess.processIdentifier	pid_t has no written form here
+MCPReplProcess.swift	MCPReplProcess.sampleFootprintBytes()	MCPReplProcess is a class
+MCPReplProcess.swift	MCPReplProcess.sendKill()	MCPReplProcess is a class
+MCPReplProcess.swift	MCPReplProcess.start()	MCPReplProcess is a class
+MCPReplProcess.swift	MCPReplProcess.tryBeginCommit()	MCPReplProcess is a class
+MCPReplay.swift	MCPReplay.payload(status:)	no input it takes was found
+MCPReplay.swift	MCPReplay.socketScript()	no input it takes was found
+MCPRequestURLMap.swift	MCPRequestURLMap.subscript(_:)	a subscript of a class
+MCPScreenshot.swift	MCPScreenshot.captureGuarded(expectedDocument:currentDocument:expectedViewport:currentViewport:capture:onCaptureFailure:finish:)	waits for something (async)
+MCPScreenshot.swift	MCPScreenshot.plan(rect:dpr:options:)	Result has no written form here
+MCPSession.swift	MCPSession.instructions(allowsRepl:replOnly:)	waits or works in the background
+MCPSession.swift	MCPSession.receive(_:parsedObject:perform:completion:)	MCPSession is a class
+MCPSessionKeeper.swift	MCPSessionKeeper.close(_:stopped:now:grace:)	MCPSessionKeeper shows none of what it holds
+MCPSessionKeeper.swift	MCPSessionKeeper.closeOwned(_:now:)	MCPSessionKeeper shows none of what it holds
+MCPSessionKeeper.swift	MCPSessionKeeper.closeSession(_:stopped:now:grace:canEvict:)	MCPSessionKeeper shows none of what it holds
+MCPSessionKeeper.swift	MCPSessionKeeper.end(_:)	MCPSessionKeeper shows none of what it holds
+MCPSessionKeeper.swift	MCPSessionKeeper.endAll(matching:)	MCPSessionKeeper shows none of what it holds
+MCPSessionKeeper.swift	MCPSessionKeeper.evictIdleKept(olderThan:now:limit:canEvict:)	MCPSessionKeeper shows none of what it holds
+MCPSessionKeeper.swift	MCPSessionKeeper.expire(_:leaseID:now:)	MCPSessionKeeper shows none of what it holds
+MCPSessionKeeper.swift	MCPSessionKeeper.expireDue(now:)	MCPSessionKeeper shows none of what it holds
+MCPSessionKeeper.swift	MCPSessionKeeper.join(_:key:now:)	MCPSessionKeeper shows none of what it holds
+MCPSessionKeeper.swift	MCPSessionKeeper.keepalive(_:now:grace:)	MCPSessionKeeper shows none of what it holds
+MCPSessionKeeper.swift	MCPSessionKeeper.open()	MCPSessionKeeper shows none of what it holds
+MCPSessionKeeper.swift	MCPSessionKeeper.removeAll()	MCPSessionKeeper shows none of what it holds
+MCPSnapshot.swift	MCPSnapshotViewport.contains(backendNodeID:frameID:)	no input it takes was found
+MCPSnapshot.swift	MCPSnapshotViewport.frameHasVisibleArea(frameID:)	no input it takes was found
+MCPStreamReader.swift	MCPStreamReader.readAll(maxBytes:maxConsecutiveEmptyChunks:readChunk:close:)	waits for something (async)
+MCPTabQueue.swift	MCPTabQueue.add(_:to:)	MCPTabQueue shows none of what it holds
+MCPTabQueue.swift	MCPTabQueue.next(on:)	MCPTabQueue shows none of what it holds
+MCPTabQueue.swift	MCPTabQueue.remove(_:from:)	MCPTabQueue shows none of what it holds
+MCPTransferSweep.swift	MCPTransferSweep.isStale(tabInStore:transferBrowser:runtimeBrowser:)	AnyObject has no written form here
+MCPUploadCopy.swift	MCPUploadCopy.make(from:size:to:clones:isCancelled:)	reads or writes files
+MCPUploadCopy.swift	MCPUploadPlaces.allows(opened:home:dataFolders:exports:)	new: not looked at yet
+MediaLibrary.swift	MediaLibrary.Scans.ask(_:for:)	part of a generic type
+MediaLibrary.swift	MediaLibrary.Scans.files(for:)	part of a generic type
+MediaLibrary.swift	MediaLibrary.Scans.finished(_:)	part of a generic type
+MediaLibrary.swift	MediaLibrary.Scans.foldersChanged()	part of a generic type
+MediaLibrary.swift	MediaLibrary.Scans.forget(_:)	part of a generic type
+MediaLibrary.swift	MediaLibrary.Scans.requests	Request has no written form here
+MediaLibrary.swift	MediaLibrary.Scans.rest(_:)	part of a generic type
+MediaPause.swift	MediaPause.Report.add(_:_:)	part of a generic type
+MediaPause.swift	MediaPause.Report.toast	a generic type
+MediaPause.swift	MediaPause.Scope.everything	an optional of an optional
+MediaPause.swift	MediaPause.Scope.includes(_:)	an optional of an optional
+MediaPause.swift	MediaPause.isTarget(_:in:)	an optional of an optional
+MediaPause.swift	MediaPause.targets(_:in:)	an optional of an optional
+MediaPreview.swift	MediaPreview.age(_:now:locale:)	Locale has no written form here
+MediaPreview.swift	MediaPreview.thumbnailTransform(from:to:around:)	CGAffineTransform has no written form here
+MemberCard.swift	MemberCard.stamps(since:now:calendar:)	Calendar has no written form here
+NowPlayingIsland.swift	NowPlayingIsland.callCentres(_:)	NowPlayingIsland.OpenLayout has no public initializer
+NowPlayingIsland.swift	NowPlayingIsland.change(from:to:)	generic over NowPlayingIslandModel
+NowPlayingIsland.swift	NowPlayingIslandModel.clock	asked for by a protocol
+NowPlayingIsland.swift	NowPlayingIslandModel.media	asked for by a protocol
+ObserveChanges.swift	ObservationGate.schedule(_:)	a type this script can't read
+ObserveChanges.swift	ObservationGate.track(_:rearm:onChange:)	a type this script can't read
+ObserveChanges.swift	observeChanges(for:of:apply:)	a type this script can't read
+ObserveChanges.swift	observeChanges(of:apply:)	a type this script can't read
+OnDeviceTranslation.swift	OnDeviceTranslation.FirstRun.cancel()	part of a generic type
+OnDeviceTranslation.swift	OnDeviceTranslation.FirstRun.run(_:)	part of a generic type
+OnDeviceTranslation.swift	OnDeviceTranslation.collect(_:now:progress:answers:)	generic over AsyncSequence
+OnDeviceTranslation.swift	OnDeviceTranslation.report(done:failed:_:)	waits for something (async)
+OnDeviceTranslation.swift	OnDeviceTranslation.translate(with:ready:pause:missing:installed:download:hosted:)	waits for something (async)
+OneAtATime.swift	OneAtATime.run(_:)	waits for something (async)
+OtherBrowserData.swift	ImportedBrowsers.encode(to:)	Encoder has no written form here
+PageCaptureQueue.swift	PageCaptureQueue.isRunning(_:)	part of a generic type
+PageCaptureQueue.swift	PageCaptureQueue.run(_:_:)	part of a generic type
+PageCaptureQueue.swift	PageCaptureQueue.waitingCount(_:)	part of a generic type
+PageEngineOverrides.swift	PageEngineOverrides.choose(_:tab:url:)	PageEngineOverrides shows none of what it holds
+PageEngineOverrides.swift	PageEngineOverrides.clear(tab:)	PageEngineOverrides shows none of what it holds
+PageEngineOverrides.swift	PageEngineOverrides.forgetMissingTabs(exists:)	PageEngineOverrides shows none of what it holds
+PageEngineOverrides.swift	PageEngineOverrides.navigated(tab:to:)	PageEngineOverrides shows none of what it holds
+PageWatchCondition.swift	PageWatchCondition.encode(to:)	Encoder has no written form here
+PageWatchJudging.swift	PageWatchJudging.condition(for:calls:)	waits for something (async)
+PageWatchJudging.swift	PageWatchJudging.judge(_:diff:language:calls:)	waits for something (async)
+PageWatchJudging.swift	PageWatchJudging.judgeBaseline(_:lines:calls:)	waits for something (async)
+PageWatchJudging.swift	PageWatchModelCalls.fixture	a closure that throws or waits
+PageWatchJudging.swift	PageWatchModelRequest.stage	PageWatchPrompt.Fitted has no public initializer
+PageWatchPrompt.swift	PageWatchPrompt.fit(_:sentence:inputLimit:countTokens:estimatedTokenCount:)	waits for something (async)
+PageWatchPrompt.swift	PageWatchPrompt.fitAmounts(quantity:reduction:diff:inputLimit:countTokens:estimatedTokenCount:)	waits for something (async)
+PageWatchPrompt.swift	PageWatchPrompt.fitAnyChange(title:url:diff:language:inputLimit:countTokens:estimatedTokenCount:)	waits for something (async)
+PageWatchPrompt.swift	PageWatchPrompt.fitEvidence(question:diff:inputLimit:countTokens:estimatedTokenCount:)	waits for something (async)
+PageWatchPrompt.swift	PageWatchPrompt.fitLine(question:line:appeared:inputLimit:countTokens:estimatedTokenCount:)	waits for something (async)
+PageWatchPrompt.swift	PageWatchPrompt.fitLines(question:diff:inputLimit:countTokens:estimatedTokenCount:)	waits for something (async)
+PageWatchPrompt.swift	PageWatchPrompt.numbered(_:_:)	PageWatchPrompt.Fitted has no public initializer
+PageWatches.swift	PageWatches.adding(_:incognito:)	Result has no written form here
+PaneBar.swift	PaneBar.SplitButtonClick.keepsPress(clickCount:)	PaneBar.SplitButtonClick shows none of what it holds
+PaneBar.swift	PaneBar.SplitButtonClick.performed()	PaneBar.SplitButtonClick shows none of what it holds
+PeekCloseConfirm.swift	PeekEscapePresses.beforePage(at:holding:isRepeat:)	PeekEscapePresses shows none of what it holds
+PeekCloseConfirm.swift	PeekEscapePresses.pageKept(pressedAt:holding:)	PeekEscapePresses shows none of what it holds
+PeekCloseConfirm.swift	PeekEscapePresses.pageLeft()	PeekEscapePresses shows none of what it holds
+PeekLayout.swift	PeekLayout.backdropTransform(scale:around:anchor:)	CGAffineTransform has no written form here
+PeekLayout.swift	PeekLayout.backdropTransform(scale:around:anchor:) (CGFloat, CGPoint, CGPoint) -> Void	CGAffineTransform has no written form here
+Perf/LogHistogram.swift	PerfRing.==(_:_:)	part of a generic type
+Perf/LogHistogram.swift	PerfRing.append(_:)	part of a generic type
+Perf/LogHistogram.swift	PerfRing.count	a generic type
+Perf/LogHistogram.swift	PerfRing.elements	Element has no written form here
+Perf/LogHistogram.swift	PerfRing.encode(to:)	part of a generic type
+Perf/LogHistogram.swift	PerfRing.isEmpty	a generic type
+Perf/LogHistogram.swift	PerfRing.last	Element has no written form here
+Perf/LogHistogram.swift	PerfRing.removeAll()	part of a generic type
+Perf/LogHistogram.swift	PerfRing.updateLast(_:)	part of a generic type
+Perf/PerfReport.swift	PerfReport.Idle.quietCpuPct	new: not looked at yet
+Perf/PerfReport.swift	PerfReport.decoder	JSONDecoder has no written form here
+Perf/PerfReport.swift	PerfReport.encoder(pretty:)	JSONEncoder has no written form here
+Perf/PerfReport.swift	PerfReport.sites	waits or works in the background
+Perf/PerfRunaway.swift	PerfRunawayWatch.update(_:)	PerfRunawayWatch shows none of what it holds
+Perf/PerfState.swift	PerfState.addPasses(_:)	a generic type
+Perf/PerfState.swift	PerfState.count(_:key:at:site:)	a generic type
+Perf/PerfState.swift	PerfState.historySample()	a generic type
+Perf/PerfState.swift	PerfState.idleSample(cpuPct:)	a generic type
+Perf/PerfState.swift	PerfState.mark(_:at:)	a generic type
+Perf/PerfState.swift	PerfState.pageFrames(_:)	a generic type
+Perf/PerfState.swift	PerfState.pageLongTasks(count:totalMs:durations:)	a generic type
+Perf/PerfState.swift	PerfState.pass(ms:endedAt:mode:)	a generic type
+Perf/PerfState.swift	PerfState.phase(_:ms:)	a generic type
+Perf/PerfState.swift	PerfState.time(_:ms:)	a generic type
+Perf/ProcessArguments.swift	ProcessArguments.value(_:in:)	UnsafeRawBufferPointer has no written form here
+Perf/SiteNames.swift	SiteNames.alias(_:)	SiteNames has no public initializer
+Perf/SiteNames.swift	SiteNames.apply(_:)	SiteNames has no public initializer
+PhonePins.swift	PhonePins.Request.rename(id:tabID:title:at:)	reads or writes files
+PhonePins.swift	PhonePins.Request.renameFolder(id:folderID:title:at:)	reads or writes files
+PhonePins.swift	PhonePins.applied(to:handled:now:)	reads or writes files
+PhonePins.swift	PhonePins.apply(_:to:)	reads or writes files
+PhonePins.swift	PhonePins.plan(_:in:handled:now:)	reads or writes files
+PhonePins.swift	PhonePins.remove(tabID:in:now:)	reads or writes files
+PhonePins.swift	PhonePins.rename(tabID:to:shown:in:now:)	reads or writes files
+PhonePins.swift	PhonePins.renameFolder(_:to:shown:in:now:)	reads or writes files
+PhonePins.swift	PhonePins.toggle(url:title:spaceID:folderID:existing:now:in:handled:)	reads or writes files
+PictureInPictureLayout.swift	PictureInPictureLayout.CentreControls.clusterWidth	PictureInPictureLayout.CentreControls has no public initializer
+PinnedExtensions.swift	PinnedExtensions.encode(to:)	Encoder has no written form here
+PinnedTabShortcut.swift	PinnedTabShortcut.matches(_:)	PinnedTabShortcut has no public initializer
+ProcessExit.swift	ProcessExit.wait()	ProcessExit is a class
+PromptAcceptDelay.swift	PromptAcceptDelay.pressBegan(at:)	PromptAcceptDelay shows none of what it holds
+PromptAcceptDelay.swift	PromptAcceptDelay.pressEnded()	PromptAcceptDelay shows none of what it holds
+PromptAcceptDelay.swift	PromptAcceptDelay.shown(at:)	PromptAcceptDelay shows none of what it holds
+ProtectedMedia.swift	ProtectedMediaChoices.encode(to:)	Encoder has no written form here
+ProtectedVideos.swift	ProtectedVideoHandoff.cookies(fromProtocolAnswer:for:now:)	HTTPCookie has no written form here
+ProtectedVideos.swift	ProtectedVideoHandoff.cookies(fromProtocolAnswer:forPageAt:now:)	HTTPCookie has no written form here
+PullRequestPreview.swift	PullRequestChecksCache.begin(_:)	PullRequestChecksCache shows none of what it holds
+PullRequestPreview.swift	PullRequestChecksCache.finish(_:checks:)	PullRequestChecksCache shows none of what it holds
+PullRequestPreview.swift	PullRequestPreview.Card.showsStatusRow(reservingChecks:)	PullRequestPreview.Card has no public initializer
+PullRequestPreview.swift	PullRequestPreview.Label.textColor	PullRequestPreview.Label has no public initializer
+QuickActionScript.swift	QuickActionInvocation.resolve(executable:timeout:starting:)	QuickActionInvocation has no public initializer
+RecentPagesPreview.swift	RecentPagesPreview.pages(for:history:rules:limit:)	TidyTitleRules.Site has no public initializer
+RefreshButton.swift	RefreshButton.Tracker.update(key:isLoading:ignoresCache:developerMode:now:)	RefreshButton.Tracker shows none of what it holds
+ResponsiveTitle.swift	ResponsiveTitleBoard.answered(_:with:)	part of a generic type
+ResponsiveTitle.swift	ResponsiveTitleBoard.fontChanged(measure:)	part of a generic type
+ResponsiveTitle.swift	ResponsiveTitleBoard.forget(_:)	part of a generic type
+ResponsiveTitle.swift	ResponsiveTitleBoard.resizeBegan(_:)	part of a generic type
+ResponsiveTitle.swift	ResponsiveTitleBoard.resizeEnded(now:)	part of a generic type
+ResponsiveTitle.swift	ResponsiveTitleBoard.show(_:title:page:width:now:)	part of a generic type
+ResponsiveTitle.swift	ResponsiveTitleBoard.step(now:)	part of a generic type
+ResponsiveTitle.swift	ResponsiveTitleBoard.waiting	a generic type
+SFSymbolCatalog.swift	SFSymbolCatalog.openingScope(current:suggestions:)	OperatingSystemVersion has no written form here
+SFSymbolCatalog.swift	SFSymbolCatalog.pickerResults(query:scope:suggestions:)	OperatingSystemVersion has no written form here
+SFSymbolCatalog.swift	SFSymbolCatalog.returnPick(query:scope:suggestions:)	OperatingSystemVersion has no written form here
+SFSymbolCatalog.swift	SFSymbolCatalog.search(_:in:)	SFSymbolCatalog.Category.ID has no written form here
+ScrollGestureAxis.swift	ScrollGestureAxis.route(phase:momentum:dx:dy:)	ScrollGestureAxis shows none of what it holds
+SecureDNS.swift	SecureDNSProvider.id	SecureDNSProvider has no public initializer
+SelectionTranslation.swift	SelectionTranslation.Answer.note(locale:)	Locale has no written form here
+SelectionTranslation.swift	SelectionTranslation.route(detected:target:)	waits or works in the background
+SettingsTabBarLook.swift	SettingsTabBarLook.readout	SettingsTabBarLook has no public initializer
+SharedExtensions.swift	SharedExtensions.Share.encode(to:)	Encoder has no written form here
+SharedExtensions.swift	SharedExtensions.encode(to:)	Encoder has no written form here
+Sharing.swift	CrashReports.reduce(ips:id:home:last:thisLaunch:)	CrashMemory.Session has no public initializer
+ShortcutPriority.swift	KeyBindingOverrides.encode(to:)	Encoder has no written form here
+ShortcutPriority.swift	UseBothPresses.beforePage(_:at:isRepeat:)	UseBothPresses shows none of what it holds
+ShortcutPriority.swift	UseBothPresses.pageKept(_:pressedAt:now:offerTime:)	UseBothPresses shows none of what it holds
+ShortcutPriority.swift	UseBothPresses.pageLeft(_:)	UseBothPresses shows none of what it holds
+ShortcutsSmiley.swift	ShortcutsSmiley.Visits.plays(reduceMotion:)	ShortcutsSmiley.Visits shows none of what it holds
+ShortcutsSmiley.swift	ShortcutsSmiley.lines(_:center:)	CGPath has no written form here
+SidebarAddressField.swift	SidebarAddressField.slide(from:to:reduceMotion:)	SidebarAddressField has no public initializer
+SidebarAddressField.swift	SidebarAddressField.textIsMedium	SidebarAddressField has no public initializer
+SidebarEdgeDrag.swift	SidebarEdgeDrag.update(_:at:)	SidebarEdgeDrag shows none of what it holds
+SidebarModel.swift	AppSettings.pauseAutoPictureInPictureToday(url:now:calendar:)	Calendar has no written form here
+SidebarModel.swift	ContainerKind.encode(to:)	Encoder has no written form here
+SidebarModel.swift	SidebarDocument.fresh()	answers differently each time (the time, chance or a set's order)
+SidebarModel.swift	SidebarItem.container(_:id:)	answers differently each time (the time, chance or a set's order)
+SidebarModel.swift	SidebarItem.encode(to:)	Encoder has no written form here
+SidebarModel.swift	SidebarItem.folder(_:parent:)	answers differently each time (the time, chance or a set's order)
+SidebarModel.swift	SidebarItem.split(parent:)	answers differently each time (the time, chance or a set's order)
+SidebarModel.swift	SidebarItem.splitPane(copying:parent:previous:containers:)	answers differently each time (the time, chance or a set's order)
+SidebarModel.swift	SidebarItem.tab(_:title:parent:)	answers differently each time (the time, chance or a set's order)
+SidebarModel.swift	SidebarItem.tabGroup(_:parent:)	answers differently each time (the time, chance or a set's order)
+SidebarModel.swift	Space.rename(to:)	reads or writes files
+SidebarPlayerCards.swift	CompactPlayerArtwork.beginRead(_:)	CompactPlayerArtwork is a class
+SidebarPlayerCards.swift	CompactPlayerArtwork.receive(_:for:request:)	CompactPlayerArtwork is a class
+SidebarPlayerCards.swift	CompactPlayerArtwork.show(_:)	CompactPlayerArtwork is a class
+SidebarReorderHaptics.swift	SidebarReorderHaptics.offer(_:)	part of a generic type
+SiteControlCenterMotion.swift	BoostSparks.circle(_:at:spread:flipped:)	CGPath has no written form here
+SiteControlsGlyph.swift	SiteControlsGlyph.filledOutline(side:)	CGPath has no written form here
+SiteControlsGlyph.swift	SiteControlsGlyph.outline(side:)	CGPath has no written form here
+SiteProfiles.swift	SiteProfiles.encode(to:)	Encoder has no written form here
+SiteRowTitle.swift	SiteRowTitle.Cut.shown	SiteRowTitle.Cut has no public initializer
+SpaceColorPresets.swift	SpaceColorPresets.Page.name(_:)	SpaceColorPresets.Page has no public initializer
+SpaceColorPresets.swift	SpaceColorPresets.Page.swatches	SpaceColorPresets.Page has no public initializer
+SpaceColorPresets.swift	SpaceColorPresets.Page.wheel	SpaceColorPresets.Page has no public initializer
+SpaceHeaderLook.swift	SpaceHeaderLook.click(clickCount:onName:firstClickToggled:)	reads or writes files
+SpaceThemeVariants.swift	SpaceThemeVariants.applyEditorPreview(_:previousAppearance:appearance:preview:applyAppearance:)	answers nothing
+SplitPaneSwap.swift	SplitSnapTick.offer(snapped:)	SplitSnapTick shows none of what it holds
+SyncState.swift	SyncState.automaticallySyncsPreferences	new: not looked at yet
+TabCustomIcon.swift	TabCustomIcon.followsTheme(key:isOneColor:)	new: not looked at yet
+TabRenameDialog.swift	TabRenameDialog.folderOutcome(_:shown:fallback:)	reads or writes files
+TabRenameDialog.swift	TabRenameDialog.outcome(_:shown:hasOwnName:)	reads or writes files
+TabSearchScope.swift	TabSearchScope.rank(_:typed:)	a generic type
+TabSleepPolicy.swift	TabSleepPolicy.PassLog.==(_:_:)	an operator, covered by what compares with it
+TabSleepPolicy.swift	TabSleepPolicy.refusal(freezingReasons:) ([String]) -> String	new: not looked at yet
+TabSleepPolicy.swift	TabSleepPolicy.unloadOthers	new: not looked at yet
+TabSleepPolicy.swift	TabSleepPolicy.unloadOthersBatch	new: not looked at yet
+TabSleepPolicy.swift	TabSleepPolicy.unloadOthersInterval	new: not looked at yet
+TabSwitcherKeys.swift	SwitcherEscapeWatch.cancels(escDown:)	SwitcherEscapeWatch shows none of what it holds
+TestHooks.swift	TestHooks.areAllowed(dataFolder:chromiumFolder:everydayFolder:)	reads or writes files
+TestHooks.swift	TestHooks.areAsked(commandFile:scriptingURLs:arguments:)	generic (some)
+TestHooks.swift	TestHooks.variablesLeftOut(_:folderIsOwn:)	generic (some)
+TidyDownloads.swift	TidyDownloads.answer(_:ask:)	waits for something (async)
+TidyTabs.swift	TidyTabs.Request.estimatedTokens	TidyTabs.Request has no public initializer
+TidyTabs.swift	TidyTabs.Request.fittingEstimatedContext(_:)	TidyTabs.Request has no public initializer
+TidyTabs.swift	TidyTabs.Request.modelInstructions	TidyTabs.Request has no public initializer
+TidyTabs.swift	TidyTabs.Request.plan(_:)	TidyTabs.Request has no public initializer
+TidyTabs.swift	TidyTabs.Request.prompt	TidyTabs.Request has no public initializer
+TidyTabs.swift	TidyTabs.Request.promptBytes	TidyTabs.Request has no public initializer
+TidyTabs.swift	TidyTabs.Request.reduced()	TidyTabs.Request has no public initializer
+TidyTabs.swift	TidyTabs.Request.responseTokens	TidyTabs.Request has no public initializer
+TidyTabs.swift	TidyTabs.Request.tabIDs	TidyTabs.Request has no public initializer
+TidyTabs.swift	TidyTabs.offers(todayTabs:looseTabs:tidied:) () -> Void	generic over Sequence
+TidyTitleRules.swift	TidyTitleRules.shown(_:)	TidyTitleRules.Site has no public initializer
+TidyTitleRules.swift	TidyTitleRules.site(forHost:)	TidyTitleRules.Site has no public initializer
+TidyTitleRules.swift	TidyTitleRules.tidy(_:url:)	TidyTitleRules.Site has no public initializer
+ToastDismissal.swift	ToastSwipe.begin()	ToastSwipe shows none of what it holds
+ToastDismissal.swift	ToastSwipe.end()	ToastSwipe shows none of what it holds
+ToastDismissal.swift	ToastSwipe.move(dx:dy:inverted:)	ToastSwipe shows none of what it holds
+ToastDismissal.swift	ToastSwipe.move(right:up:)	ToastSwipe shows none of what it holds
+TodayClear.swift	TodayClear.archivesAny(_:selected:playing:)	generic over Sequence
+TodayClear.swift	TodayClear.remainingSelected(_:active:otherSelections:playing:)	generic over Sequence
+ToggleRowClick.swift	ToggleRowClick.action(clickCount:onName:firstClickToggled:sincePreviousClick:renameWindow:)	reads or writes files
+TooltipKeys.swift	TooltipVisit.mayShow(_:)	ObjectIdentifier has no written form here
+TooltipKeys.swift	TooltipVisit.pointer(on:)	ObjectIdentifier has no written form here
+TooltipKeys.swift	TooltipVisit.pointerLeft(_:)	ObjectIdentifier has no written form here
+TooltipKeys.swift	TooltipVisit.shortcutTyped(over:)	ObjectIdentifier has no written form here
+TranslationFlush.swift	TranslationFlush.add(_:_:now:)	TranslationFlush shows none of what it holds
+TranslationFlush.swift	TranslationFlush.add(_:_:now:) ([Int], String, Double) -> [Int: String]?	TranslationFlush shows none of what it holds
+TranslationFlush.swift	TranslationFlush.finish()	TranslationFlush shows none of what it holds
+TypedURL.swift	TypedURL.typedHosts(in:on:)	generic (some)
+TypingUndoSteps.swift	TypingUndoSteps.close()	TypingUndoSteps shows none of what it holds
+TypingUndoSteps.swift	TypingUndoSteps.startsStep(from:to:)	TypingUndoSteps shows none of what it holds
+UnspacedScript.swift	UnspacedScript.count(in:)	generic (some)
+UnspacedScript.swift	UnspacedScript.finds(_:in:)	generic (some)
+UpdateNotice.swift	UpdateNotice.current(ready:found:dismissed:)	reads or writes files
+UpdateNotice.swift	UpdateNotice.subtitle	reads or writes files
+UpdateNotice.swift	UpdateNotice.version	reads or writes files
+WebStoreInstalls.swift	WebStoreRefusals.encode(to:)	Encoder has no written form here
+WindowFolders.swift	WindowPrefs.changeFolders(in:_:)	a function given to it changes what it's given
+WindowFolders.swift	WindowPrefs.changeFoldersEverywhere(_:)	a function given to it changes what it's given
+WindowFullscreenEscape.swift	WindowFullscreenEscape.press(at:offerTime:isRepeat:origin:window:)	WindowFullscreenEscape shows none of what it holds
+WindowFullscreenEscape.swift	WindowFullscreenEscape.reset()	WindowFullscreenEscape shows none of what it holds
+WindowShadow.swift	WindowDockTrip.didDeminimize(at:)	WindowDockTrip shows none of what it holds
+WindowShadow.swift	WindowDockTrip.willMinimize()	WindowDockTrip shows none of what it holds
+WindowShadow.swift	WindowStageTrip.look(listedInStrip:active:at:)	WindowStageTrip shows none of what it holds

@@ -10,3 +10,13 @@ public enum TabGroupCards {
         tabGroup && !cards ? depth : depth + 1
     }
 }
+
+extension AppSettings {
+    /// Whether folders and groups sit on cards: in Today with "Open folders on cards" on, and above the line, in Pinned or
+    /// Favorites, unless "Cards in Today only" is on too (discussion #2536). Every rule that takes `cards` for one folder or group
+    /// gets this answer for the section it is in, or lands in. What the whole app offers while there are cards at all,
+    /// such as Close Group and its key, reads `folderCards`: Today has cards whenever it is on.
+    public func cards(inToday: @autoclosure () -> Bool) -> Bool {
+        folderCards && (!folderCardsTodayOnly || inToday())
+    }
+}

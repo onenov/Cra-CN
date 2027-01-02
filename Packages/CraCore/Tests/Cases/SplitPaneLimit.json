@@ -1,0 +1,24 @@
+{"format": 1, "source": "SplitPaneLimit.swift", "functions": [
+{"id": "SplitPaneLimit.arc", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "SplitPaneLimit.canAdd(to:morePanes:)", "takes": [["panes", "Int"], ["morePanes", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"morePanes":true,"panes":4}, "out": true},
+  {"name": "from the tests 2", "in": {"morePanes":true,"panes":8}, "out": false},
+  {"name": "from the tests 3", "in": {"morePanes":false,"panes":1}, "out": true},
+  {"name": "from the tests 4", "in": {"morePanes":false,"panes":4}, "out": false}
+]},
+{"id": "SplitPaneLimit.link(into:morePanes:)", "takes": [["panes", "Int"], ["morePanes", "Bool"]], "gives": "SplitPaneLimit.LinkPlace", "cases": [
+  {"name": "from the tests 1", "in": {"morePanes":true,"panes":4}, "out": "pane"},
+  {"name": "from the tests 2", "in": {"morePanes":true,"panes":8}, "out": "tabBehind"},
+  {"name": "from the tests 3", "in": {"morePanes":false,"panes":1}, "out": "pane"},
+  {"name": "from the tests 4", "in": {"morePanes":false,"panes":4}, "out": "tabBehind"}
+]},
+{"id": "SplitPaneLimit.maximum(morePanes:)", "takes": [["morePanes", "Bool"]], "gives": "Int", "cases": [
+  {"name": "from the tests 1", "in": {"morePanes":true}, "out": 8},
+  {"name": "from the tests 2", "in": {"morePanes":false}, "out": 4}
+]},
+{"id": "SplitPaneLimit.more", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 8}
+]}
+]}

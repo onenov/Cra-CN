@@ -1,0 +1,31 @@
+{"format": 1, "source": "SidebarButtonPress.swift", "functions": [
+{"id": "SidebarButtonPress.duration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "SidebarButtonPress.fillScale", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.93}
+]},
+{"id": "SidebarButtonPress.glyphOpacity(resting:pressed:)", "takes": [["resting", "Double"], ["pressed", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"pressed":false,"resting":0.92}, "out": 0.92},
+  {"name": "edge 2", "in": {"pressed":false,"resting":0}, "out": 0},
+  {"name": "edge 3", "in": {"pressed":true,"resting":1.26}, "out": 1.26},
+  {"name": "edge 4", "in": {"pressed":false,"resting":0.15}, "out": 0.15},
+  {"name": "edge 5", "in": {"pressed":false,"resting":0.3}, "out": 0.3},
+  {"name": "edge 6", "in": {"pressed":false,"resting":0.457}, "out": 0.457},
+  {"name": "from the tests 1", "in": {"pressed":true,"resting":1}, "out": 1}
+]},
+{"id": "SidebarButtonPress.heldGlyphOpacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.92}
+]},
+{"id": "SidebarButtonPress.nudge(_:)", "takes": [["kind", "SidebarButtonPress.Kind"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"kind":"back"}, "out": -2.8},
+  {"name": "edge 2", "in": {"kind":"other"}, "out": 0},
+  {"name": "edge 3", "in": {"kind":"forward"}, "out": 2.8}
+]},
+{"id": "SidebarButtonPress.scale(pressed:inside:)", "takes": [["pressed", "Bool"], ["inside", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"inside":false,"pressed":false}, "out": 1},
+  {"name": "edge 2", "in": {"inside":true,"pressed":true}, "out": 0.93},
+  {"name": "edge 3", "in": {"inside":true,"pressed":false}, "out": 1},
+  {"name": "edge 4", "in": {"inside":false,"pressed":true}, "out": 1}
+]}
+]}

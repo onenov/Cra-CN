@@ -1,0 +1,52 @@
+{"format": 1, "source": "AutoArchiveTimes.swift", "functions": [
+{"id": "AutoArchive.due(_:selected:choice:now:)", "takes": [["tabs", "[AutoArchive.Tab]"], ["selected", "Set<UUID>"], ["choice", "AutoArchiveChoice"], ["now", "Date"]], "gives": "[UUID]", "cases": [
+  {"name": "from the tests 1", "in": {"choice":"thirtyDays","now":"2027-01-15T08:00:00Z","selected":["00000001-0000-4000-8000-000000000001"],"tabs":[{"id":"00000002-0000-4000-8000-000000000002","lastActive":"2027-01-15T06:00:00Z"},{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2027-01-11T14:00:00Z"}]}, "out": []},
+  {"name": "from the tests 2", "in": {"choice":"never","now":"2027-01-15T08:00:00Z","selected":["00000001-0000-4000-8000-000000000001"],"tabs":[{"id":"00000002-0000-4000-8000-000000000002","lastActive":"2025-12-11T08:00:00Z"},{"id":"00000003-0000-4000-8000-000000000003","lastActive":"2025-12-11T08:00:00Z"},{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2027-01-15T08:00:00Z"}]}, "out": []},
+  {"name": "from the tests 3", "in": {"choice":"twentyFourHours","now":"2001-01-12T13:46:40Z","selected":[],"tabs":[{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2001-01-10T13:46:40Z"},{"id":"00000002-0000-4000-8000-000000000002","lastActive":"2001-01-10T13:46:40Z"},{"id":"00000003-0000-4000-8000-000000000003","lastActive":"2001-01-10T13:46:40Z"},{"id":"00000004-0000-4000-8000-000000000004","lastActive":"2001-01-10T13:46:40Z"},{"id":"00000005-0000-4000-8000-000000000005","lastActive":"2001-01-10T13:46:40Z"},{"id":"00000006-0000-4000-8000-000000000006","lastActive":"2001-01-10T13:46:40Z"},{"id":"00000007-0000-4000-8000-000000000007","lastActive":"2001-01-10T13:46:40Z"},{"id":"00000008-0000-4000-8000-000000000008","lastActive":"2001-01-10T13:46:40Z"},{"id":"00000009-0000-4000-8000-000000000009","lastActive":"2001-01-10T13:46:40Z"}]}, "out": ["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003","00000004-0000-4000-8000-000000000004","00000005-0000-4000-8000-000000000005","00000006-0000-4000-8000-000000000006","00000007-0000-4000-8000-000000000007","00000008-0000-4000-8000-000000000008","00000009-0000-4000-8000-000000000009"]},
+  {"name": "from the tests 4", "in": {"choice":"oneHundredEightyDays","now":"2027-01-15T08:00:00Z","selected":["00000001-0000-4000-8000-000000000001"],"tabs":[{"id":"00000002-0000-4000-8000-000000000002","lastActive":"2025-12-11T08:00:00Z"},{"id":"00000003-0000-4000-8000-000000000003","lastActive":"2025-12-11T08:00:00Z"},{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2027-01-15T08:00:00Z"}]}, "out": ["00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003"]},
+  {"name": "from the tests 5", "in": {"choice":"twentyFourHours","now":"2027-01-15T08:00:00Z","selected":["00000001-0000-4000-8000-000000000001"],"tabs":[{"id":"00000002-0000-4000-8000-000000000002","lastActive":"2027-01-14T02:00:00Z"},{"id":"00000003-0000-4000-8000-000000000003","lastActive":"2027-01-12T00:00:00Z"},{"id":"00000004-0000-4000-8000-000000000004","lastActive":"2027-01-12T15:00:00Z"},{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2027-01-15T07:00:00Z"}]}, "out": ["00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003","00000004-0000-4000-8000-000000000004"]},
+  {"name": "from the tests 6", "in": {"choice":"twelveHours","now":"2027-01-15T08:00:00Z","selected":["00000001-0000-4000-8000-000000000001"],"tabs":[{"id":"00000002-0000-4000-8000-000000000002","lastActive":"2027-01-13T06:00:00Z"},{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2027-01-15T08:00:00Z"}]}, "out": ["00000002-0000-4000-8000-000000000002"]},
+  {"name": "edge 1", "in": {"choice":"never","now":"2026-01-16T12:00:00Z","selected":["00000003-0000-4000-8000-000000000003"],"tabs":[]}, "out": []},
+  {"name": "edge 2", "in": {"choice":"never","now":"2026-01-15T12:00:00Z","selected":["00000004-0000-4000-8000-000000000004"],"tabs":[{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2027-01-13T06:00:00Z"}]}, "out": []},
+  {"name": "edge 3", "in": {"choice":"never","now":"2026-01-15T12:00:00Z","selected":[],"tabs":[]}, "out": []},
+  {"name": "from the tests 7", "in": {"choice":"never","now":"2001-01-12T13:46:40Z","selected":[],"tabs":[{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2001-01-10T13:46:40Z"},{"id":"00000002-0000-4000-8000-000000000002","lastActive":"2001-01-02T13:46:40Z"},{"id":"00000003-0000-4000-8000-000000000003","lastActive":"2001-01-02T13:46:40Z"}]}, "out": []},
+  {"name": "from the tests 8", "in": {"choice":"twelveHours","now":"2001-01-12T13:46:40Z","selected":[],"tabs":[{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2001-01-10T13:46:40Z"},{"id":"00000002-0000-4000-8000-000000000002","lastActive":"2001-01-02T13:46:40Z"},{"id":"00000003-0000-4000-8000-000000000003","lastActive":"2001-01-02T13:46:40Z"}]}, "out": ["00000001-0000-4000-8000-000000000001","00000002-0000-4000-8000-000000000002","00000003-0000-4000-8000-000000000003"]},
+  {"name": "from the tests 9", "in": {"choice":"sevenDays","now":"2001-01-12T13:46:40Z","selected":["00000001-0000-4000-8000-000000000001"],"tabs":[{"id":"00000002-0000-4000-8000-000000000002","lastActive":"2001-01-10T13:46:40Z"},{"id":"00000003-0000-4000-8000-000000000003","lastActive":"2001-01-02T13:46:40Z"},{"id":"00000001-0000-4000-8000-000000000001","lastActive":"2001-01-02T13:46:40Z"}]}, "out": ["00000003-0000-4000-8000-000000000003"]}
+]},
+{"id": "AutoArchiveChoice read and written", "takes": [["json", "AutoArchiveChoice"]], "gives": "AutoArchiveChoice", "cases": [
+  {"name": "edge 1", "in": {"json":"never"}, "out": "never"},
+  {"name": "edge 2", "in": {"json":"thirtyDays"}, "out": "thirtyDays"},
+  {"name": "edge 3", "in": {"json":"ninetyDays"}, "out": "ninetyDays"},
+  {"name": "edge 4", "in": {"json":"twentyFourHours"}, "out": "twentyFourHours"},
+  {"name": "edge 5", "in": {"json":"oneHundredEightyDays"}, "out": "oneHundredEightyDays"},
+  {"name": "edge 6", "in": {"json":"sevenDays"}, "out": "sevenDays"},
+  {"name": "edge 7", "in": {"json":"twelveHours"}, "out": "twelveHours"}
+]},
+{"id": "AutoArchiveChoice.all", "takes": [], "gives": "[AutoArchiveChoice]", "cases": [
+  {"name": "value", "out": ["twelveHours","twentyFourHours","sevenDays","thirtyDays","ninetyDays","oneHundredEightyDays","never"]}
+]},
+{"id": "AutoArchiveThreshold read and written", "takes": [["json", "AutoArchiveThreshold"]], "gives": "AutoArchiveThreshold", "cases": [
+  {"name": "edge 1", "in": {"json":"twelveHours"}, "out": "twelveHours"},
+  {"name": "edge 2", "in": {"json":"sevenDays"}, "out": "sevenDays"},
+  {"name": "edge 3", "in": {"json":"thirtyDays"}, "out": "thirtyDays"},
+  {"name": "edge 4", "in": {"json":"twentyFourHours"}, "out": "twentyFourHours"}
+]},
+{"id": "AutoArchiveThreshold.id", "takes": [["self", "AutoArchiveThreshold"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"twelveHours"}, "out": "twelveHours"},
+  {"name": "edge 2", "in": {"self":"twentyFourHours"}, "out": "twentyFourHours"},
+  {"name": "edge 3", "in": {"self":"sevenDays"}, "out": "sevenDays"},
+  {"name": "edge 4", "in": {"self":"thirtyDays"}, "out": "thirtyDays"}
+]},
+{"id": "AutoArchiveThreshold.label", "takes": [["self", "AutoArchiveThreshold"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"twelveHours"}, "out": "12 hours"},
+  {"name": "edge 2", "in": {"self":"sevenDays"}, "out": "7 days"},
+  {"name": "edge 3", "in": {"self":"thirtyDays"}, "out": "30 days"},
+  {"name": "edge 4", "in": {"self":"twentyFourHours"}, "out": "24 hours"}
+]},
+{"id": "AutoArchiveThreshold.seconds", "takes": [["self", "AutoArchiveThreshold"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":"twelveHours"}, "out": 43200},
+  {"name": "edge 2", "in": {"self":"sevenDays"}, "out": 604800},
+  {"name": "edge 3", "in": {"self":"thirtyDays"}, "out": 2592000},
+  {"name": "edge 4", "in": {"self":"twentyFourHours"}, "out": 86400}
+]}
+]}

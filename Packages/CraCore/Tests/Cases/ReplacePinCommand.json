@@ -1,0 +1,22 @@
+{"format": 1, "source": "ReplacePinCommand.swift", "functions": [
+{"id": "ReplacePinCommand.id", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "replacePinWithCurrent"}
+]},
+{"id": "ReplacePinCommand.offered(pinned:liveItem:url:savedURL:)", "takes": [["pinned", "Bool"], ["liveItem", "Bool"], ["url", "String"], ["savedURL", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"liveItem":true,"pinned":true,"savedURL":"1","url":"null"}, "out": false},
+  {"name": "edge 2", "in": {"liveItem":false,"pinned":true,"savedURL":"https://lexware.de/rechnungen-https://github.com/crabrowser/cra/issues/1537","url":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": true},
+  {"name": "from the tests 1", "in": {"liveItem":false,"pinned":true,"savedURL":"https://lexware.de","url":""}, "out": false},
+  {"name": "from the tests 2", "in": {"liveItem":false,"pinned":true,"savedURL":"","url":"https://lexware.de/rechnungen"}, "out": false},
+  {"name": "from the tests 3", "in": {"liveItem":false,"pinned":true,"savedURL":"https://lexware.de","url":"https://lexware.de"}, "out": false},
+  {"name": "from the tests 4", "in": {"liveItem":false,"pinned":false,"savedURL":"https://lexware.de","url":"https://lexware.de/rechnungen"}, "out": false}
+]},
+{"id": "ReplacePinCommand.symbol", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "square.on.square"}
+]},
+{"id": "ReplacePinCommand.title", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Replace Pin with Current Page"}
+]},
+{"id": "ReplacePinCommand.triggers", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["replace","pin","pinned","url","current","page","home"]}
+]}
+]}

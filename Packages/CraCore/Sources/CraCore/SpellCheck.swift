@@ -17,4 +17,11 @@ public enum SpellCheck {
     }
 
     public static func json(on: Bool) -> String { on ? "true" : "false" }
+
+    /// What a loaded tab container's folder needs written so it follows the profile it belongs to (GitHub #3253): the
+    /// profile's choice, or nil when the folder (`containerJSON`, its pref now) already has it. Chromium's own switch is
+    /// hidden in favour of Cra's (#1768), so a container has no choice of its own to keep.
+    public static func containerChange(containerJSON: String?, profileIsOn: Bool) -> String? {
+        isOn(prefJSON: containerJSON) == profileIsOn ? nil : json(on: profileIsOn)
+    }
 }

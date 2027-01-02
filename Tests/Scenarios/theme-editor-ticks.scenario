@@ -1,5 +1,5 @@
 # Arc's theme editor ticks (a generic haptic) as the intensity slider crosses each tenth and as the
-# grain dial crosses each fifth (Arc 1.173.1's SpaceStyleEditor). Cra's played none.
+# grain dial reaches each of its 20 steps (Arc's SpaceStyleEditor; the dial: Arc 1.178.2, #2206). Cra's played none.
 budget rss=700 stalls50=10
 cra://debug?windowSize=1280x900
 wait 1
@@ -16,11 +16,13 @@ cra://debug?themeEditor=intensity:0.58
 expect-log theme editor intensity 0\.58: ticks \+0
 cra://debug?themeEditor=intensity:0.92
 expect-log theme editor intensity 0\.92: ticks \+1
-# The dial's steps are twice as far apart.
+# The dial's steps are half as far apart: inside one nothing, onto the next one tick, and one for a long turn over several.
 cra://debug?themeEditor=noise:0.25
 wait 0.5
-cra://debug?themeEditor=noise:0.35
-expect-log theme editor noise 0\.35: ticks \+0
+cra://debug?themeEditor=noise:0.27
+expect-log theme editor noise 0\.27: ticks \+0
+cra://debug?themeEditor=noise:0.32
+expect-log theme editor noise 0\.32: ticks \+1
 cra://debug?themeEditor=noise:0.45
 expect-log theme editor noise 0\.45: ticks \+1
 cra://dismiss

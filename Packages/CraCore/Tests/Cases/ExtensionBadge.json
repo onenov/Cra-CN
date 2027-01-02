@@ -1,0 +1,11 @@
+{"format": 1, "source": "ExtensionBadge.swift", "functions": [
+{"id": "ExtensionBadge.fontSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4.5}
+]},
+{"id": "ExtensionBadge.measuringFontSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 9}
+]},
+{"id": "ExtensionBadge.scale", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]}
+]}

@@ -1,0 +1,32 @@
+{"format": 1, "source": "SidebarTones.swift", "functions": [
+{"id": "SidebarTones.address(dark:)", "takes": [["dark", "Bool"]], "gives": "SidebarTones.Tone?", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true}, "out": {"alpha":0.65,"white":true}},
+  {"name": "from the tests 2", "in": {"dark":false}, "out": null}
+]},
+{"id": "SidebarTones.addressPlaceholder(dark:)", "takes": [["dark", "Bool"]], "gives": "SidebarTones.Tone", "cases": [
+  {"name": "from the tests 1", "in": {"dark":true}, "out": {"alpha":0.3,"white":true}},
+  {"name": "from the tests 2", "in": {"dark":false}, "out": {"alpha":0.38,"white":false}}
+]},
+{"id": "SidebarTones.pill(dark:)", "takes": [["dark", "Bool"]], "gives": "SidebarTones.Tone", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": {"alpha":0.045,"white":false}},
+  {"name": "edge 2", "in": {"dark":true}, "out": {"alpha":0.095,"white":true}}
+]},
+{"id": "SidebarTones.pillHover(dark:)", "takes": [["dark", "Bool"]], "gives": "SidebarTones.Tone", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": {"alpha":0.09,"white":false}},
+  {"name": "edge 2", "in": {"dark":true}, "out": {"alpha":0.145,"white":true}}
+]},
+{"id": "SidebarTones.rowGlyph(dark:close:)", "takes": [["dark", "Bool"], ["close", "Bool"]], "gives": "SidebarTones.Tone", "cases": [
+  {"name": "edge 1", "in": {"close":false,"dark":false}, "out": {"alpha":0.59,"white":false}},
+  {"name": "edge 2", "in": {"close":true,"dark":true}, "out": {"alpha":0.6,"white":true}},
+  {"name": "edge 3", "in": {"close":true,"dark":false}, "out": {"alpha":0.59,"white":false}},
+  {"name": "edge 4", "in": {"close":false,"dark":true}, "out": {"alpha":0.55,"white":true}}
+]},
+{"id": "SidebarTones.sectionTitle(dark:)", "takes": [["dark", "Bool"]], "gives": "SidebarTones.Tone", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": {"alpha":0.46,"white":false}},
+  {"name": "edge 2", "in": {"dark":true}, "out": {"alpha":0.45,"white":true}}
+]},
+{"id": "SidebarTones.todayClear(dark:)", "takes": [["dark", "Bool"]], "gives": "SidebarTones.Tone", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": {"alpha":0.38,"white":false}},
+  {"name": "edge 2", "in": {"dark":true}, "out": {"alpha":0.3,"white":true}}
+]}
+]}

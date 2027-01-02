@@ -25,11 +25,13 @@ public enum SidebarClose {
 
     /// A tab's row. A Today tab archives. A pinned tab keeps its place while it is the open tab,
     /// while it is away from its pinned page, or while it shows under a closed folder; otherwise
-    /// (in the background on its own page, loaded or not) it archives.
-    public static func tab(pinned: Bool, current: Bool, navigatedAway: Bool, peeked: Bool) -> Button {
-        let keep = pinned && (current || navigatedAway || peeked)
-        return Button(action: keep ? .keep : .archive,
-                      help: (keep ? L10n.tr("Close and Keep Pinned") : L10n.tr("Archive this tab")) + (current ? " (⌘W)" : ""))
+    /// (in the background on its own page, loaded or not) it archives. Cra's own, not in Arc: with ⌘ held (`command`)
+    /// it archives there too, so an ✕ takes the minus's place. ⌘W still keeps that tab, so the ✕ doesn't name it.
+    public static func tab(pinned: Bool, current: Bool, navigatedAway: Bool, peeked: Bool, command: Bool = false) -> Button {
+        let keeps = pinned && (current || navigatedAway || peeked)
+        if keeps && command { return Button(action: .archive, help: L10n.tr("Archive this tab")) }
+        return Button(action: keeps ? .keep : .archive,
+                      help: (keeps ? L10n.tr("Close and Keep Pinned") : L10n.tr("Archive this tab")) + (current ? " (⌘W)" : ""))
     }
 
     /// Where a split row's buttons go: a pinned split, or a Today split in the background, has

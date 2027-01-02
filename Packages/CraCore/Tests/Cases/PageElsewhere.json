@@ -1,0 +1,25 @@
+{"format": 1, "source": "PageElsewhere.swift", "functions": [
+{"id": "PageElsewhere.blurs(in:windows:activeWindow:)", "takes": [["window", "UUID"], ["windows", "[PageElsewhere.Window]"], ["activeWindow", "UUID?"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"activeWindow":null,"window":"00000001-0000-4000-8000-000000000001","windows":[{"holdsPage":false,"id":"00000001-0000-4000-8000-000000000001","shows":true},{"holdsPage":false,"id":"00000002-0000-4000-8000-000000000002","shows":true}]}, "out": false},
+  {"name": "from the tests 2", "in": {"activeWindow":"00000001-0000-4000-8000-000000000001","window":"00000001-0000-4000-8000-000000000001","windows":[{"holdsPage":true,"id":"00000002-0000-4000-8000-000000000002","shows":true},{"holdsPage":false,"id":"00000001-0000-4000-8000-000000000001","shows":true}]}, "out": false},
+  {"name": "from the tests 3", "in": {"activeWindow":"00000001-0000-4000-8000-000000000001","window":"00000002-0000-4000-8000-000000000002","windows":[{"holdsPage":false,"id":"00000002-0000-4000-8000-000000000002","shows":true},{"holdsPage":true,"id":"00000001-0000-4000-8000-000000000001","shows":true}]}, "out": true},
+  {"name": "from the tests 4", "in": {"activeWindow":"00000001-0000-4000-8000-000000000001","window":"00000002-0000-4000-8000-000000000002","windows":[{"holdsPage":true,"id":"00000002-0000-4000-8000-000000000002","shows":true},{"holdsPage":false,"id":"00000001-0000-4000-8000-000000000001","shows":true}]}, "out": false},
+  {"name": "from the tests 5", "in": {"activeWindow":"00000001-0000-4000-8000-000000000001","window":"00000002-0000-4000-8000-000000000002","windows":[{"holdsPage":false,"id":"00000002-0000-4000-8000-000000000002","shows":true},{"holdsPage":false,"id":"00000001-0000-4000-8000-000000000001","shows":true}]}, "out": true},
+  {"name": "from the tests 6", "in": {"activeWindow":"00000001-0000-4000-8000-000000000001","window":"00000002-0000-4000-8000-000000000002","windows":[{"holdsPage":false,"id":"00000002-0000-4000-8000-000000000002","shows":true},{"holdsPage":true,"id":"00000001-0000-4000-8000-000000000001","shows":false}]}, "out": false},
+  {"name": "edge 1", "in": {"activeWindow":null,"window":"00000004-0000-4000-8000-000000000004","windows":[{"holdsPage":false,"id":"00000001-0000-4000-8000-000000000001","shows":false}]}, "out": false},
+  {"name": "edge 2", "in": {"activeWindow":"00000003-0000-4000-8000-000000000003","window":"00000003-0000-4000-8000-000000000003","windows":[{"holdsPage":true,"id":"00000001-0000-4000-8000-000000000001","shows":true},{"holdsPage":false,"id":"00000001-0000-4000-8000-000000000001","shows":true},{"holdsPage":true,"id":"00000002-0000-4000-8000-000000000002","shows":true},{"holdsPage":true,"id":"00000001-0000-4000-8000-000000000001","shows":false},{"holdsPage":false,"id":"00000002-0000-4000-8000-000000000002","shows":true},{"holdsPage":false,"id":"00000007-0000-4000-8000-000000000007","shows":true}]}, "out": false},
+  {"name": "edge 3", "in": {"activeWindow":null,"window":"00000007-0000-4000-8000-000000000007","windows":[]}, "out": false},
+  {"name": "edge 4", "in": {"activeWindow":"00000002-0000-4000-8000-000000000002","window":"00000006-0000-4000-8000-000000000006","windows":[{"holdsPage":true,"id":"00000002-0000-4000-8000-000000000002","shows":false},{"holdsPage":true,"id":"00000001-0000-4000-8000-000000000001","shows":false},{"holdsPage":true,"id":"00000001-0000-4000-8000-000000000001","shows":false}]}, "out": false},
+  {"name": "from the tests 7", "in": {"activeWindow":null,"window":"00000001-0000-4000-8000-000000000001","windows":[{"holdsPage":false,"id":"00000002-0000-4000-8000-000000000002","shows":true},{"holdsPage":false,"id":"00000001-0000-4000-8000-000000000001","shows":true}]}, "out": true}
+]},
+{"id": "PageElsewhere.focusesPage(requested:windowInUse:)", "takes": [["requested", "Bool"], ["windowInUse", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"requested":true,"windowInUse":true}, "out": true},
+  {"name": "from the tests 2", "in": {"requested":false,"windowInUse":true}, "out": false},
+  {"name": "from the tests 3", "in": {"requested":true,"windowInUse":false}, "out": false},
+  {"name": "edge 1", "in": {"requested":false,"windowInUse":false}, "out": false}
+]},
+{"id": "PageElsewhere.look(videoAway:)", "takes": [["videoAway", "Bool"]], "gives": "PageElsewhere.Look", "cases": [
+  {"name": "edge 1", "in": {"videoAway":false}, "out": {"backdropShows":true,"blurs":false,"snapshotOpacity":0.6}},
+  {"name": "edge 2", "in": {"videoAway":true}, "out": {"backdropShows":false,"blurs":true,"snapshotOpacity":1}}
+]}
+]}

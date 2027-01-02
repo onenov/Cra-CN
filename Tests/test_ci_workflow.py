@@ -4,6 +4,9 @@ from pathlib import Path
 import os
 import re
 import subprocess
+import tarfile
+import tempfile
+import textwrap
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +74,44 @@ def needs(*paths, arch_code=""):
     return {k: out[k] == "true" for k in ("app", "ios", "arch")}
 
 
+def release_commands():
+    """Every `gh release create` in scripts/ and the workflows, as (file, the whole command on one line)."""
+    found = []
+    for path in sorted([*ROOT.glob("scripts/**/*"), *ROOT.glob(".github/**/*")]):
+        if not path.is_file() or path.suffix not in (".sh", ".yml", ".yaml", ".py", ""):
+            continue
+        text = path.read_text(errors="replace").replace("\\\n", " ")
+        found += [(str(path.relative_to(ROOT)), line.strip()) for line in text.splitlines()
+                  if re.search(r"gh release create|[\"']release[\"'],\s*[\"']create[\"']", line)
+                  and not line.lstrip().startswith("#")]
+    return found
+
+
+class LatestReleaseTests(unittest.TestCase):
+    """Every installed Cra reads its update feed from releases/latest/download/appcast.xml, and the website and README
+    download from there. A release that isn't the Mac app must never become the latest one, or updates and downloads
+    stop for everyone."""
+
+    def test_only_the_mac_release_can_be_the_latest_one(self):
+        commands = release_commands()
+        self.assertIn(".github/workflows/release.yml", [f for f, _ in commands], "the Mac release is no longer found")
+        for file, command in commands:
+            if file == ".github/workflows/release.yml":
+                continue
+            with self.subTest(file=file):
+                self.assertIn("--prerelease", command)
+                self.assertIn("--latest=false", command)
+
+    def test_nothing_else_makes_a_release_the_latest(self):
+        for path in [*ROOT.glob("scripts/**/*.sh"), *ROOT.glob("scripts/**/*.py"), *ROOT.glob(".github/**/*.yml")]:
+            with self.subTest(file=str(path.relative_to(ROOT))):
+                self.assertNotRegex(path.read_text(errors="replace"), r"--latest(?!=false)\b|make_latest|action-gh-release")
+
+    def test_the_mac_release_workflow_starts_on_v_tags_alone(self):
+        release = (ROOT / ".github/workflows/release.yml").read_text()
+        self.assertRegex(release, r'tags: \["v\*"\]')
+
+
 class CIChangesTests(unittest.TestCase):
     """Which macOS jobs a push or pull request takes (18 Dec 2026: jobs ran 5-14 min but waited 10-50 for a runner,
     and every run took four). A job left out must be one that can't fail on the change."""
@@ -84,6 +125,10 @@ class CIChangesTests(unittest.TestCase):
 
     def test_the_iphone_app_alone_skips_the_mac_builds(self):
         self.assertEqual(needs("iOS/Cra/App.swift"), {"app": False, "ios": True, "arch": False})
+
+    def test_the_app_for_other_systems_builds_neither_the_mac_app_nor_the_iphone(self):
+        self.assertEqual(needs("desktop/src/main.rs"), {"app": False, "ios": False, "arch": False})
+        self.assertTrue(needs("desktop/src/main.rs", "Sources/Cra/App/main.swift")["app"], "a Mac change beside it still builds")
 
     def test_tests_and_text_build_nothing_but_still_run_tests(self):
         # The Tests job has no condition: it always runs.
@@ -102,6 +147,7 @@ class CIChangesTests(unittest.TestCase):
     def test_the_workflow_itself_runs_everything(self):
         self.assertEqual(needs(".github/workflows/ci.yml"), {"app": True, "ios": True, "arch": True})
         self.assertEqual(needs("scripts/ci-changes.sh"), {"app": True, "ios": True, "arch": True})
+        self.assertEqual(needs("scripts/ci-base.sh"), {"app": True, "ios": True, "arch": True})
 
     def test_ci_yml_gates_the_jobs_on_it_and_never_the_tests(self):
         ci = (ROOT / ".github/workflows/ci.yml").read_text()
@@ -254,6 +300,84 @@ class PullRequestBaseTests(unittest.TestCase):
                 self.assertEqual(changed, ["Tests/Scenarios/space-creation.scenario"], expression)
 
 
+class MainBaseTests(unittest.TestCase):
+    """A push to main compared itself with the push before it, so when that one's run was cancelled or got no runner, no
+    run ever made up its builds: on 30 Dec 2026 none built the iPhone app with the CraCore code of c28e05820..6eba9c4d5.
+    It compares with the last commit whose run passed. These run ci.yml's own step, with a stand-in for `gh`."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.repo = Path(folder.name) / "repo"
+        self.repo.mkdir()
+        self.git("init", "-q", "-b", "main")
+        self.passed = self.commit("README", "a run that passed")
+        self.cancelled = self.commit("iOS/Cra/App.swift", "its run was cancelled")
+        self.head = self.commit("Sources/Cra/UI/PaneToolbarView.swift", "the newest push")
+
+    def git(self, *args):
+        return subprocess.run(["git", "-C", str(self.repo), "-c", "user.name=t", "-c", "user.email=t@example.com", *args],
+                              capture_output=True, text=True, check=True).stdout.strip()
+
+    def commit(self, path, message):
+        (self.repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.repo / path).write_text(message)
+        self.git("add", path)
+        self.git("commit", "-q", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def builds(self, event, runs):
+        """The builds the "Files changed" step asks for at HEAD. `runs` is what GitHub lists as passed, newest first, as
+        "<event> <commit>"; None when the list can't be read."""
+        ci = (ROOT / ".github/workflows/ci.yml").read_text()
+        script = textwrap.dedent(step(ci, "Files changed").split("        run: |\n", 1)[1].split("\n\n  test:")[0])
+        self.assertNotIn("${{", script)
+        tools = self.repo.parent / "bin"
+        tools.mkdir(exist_ok=True)
+        (tools / "runs").write_text("".join(run + "\n" for run in runs or []))
+        (tools / "gh").write_text("#!/bin/bash\n" + ("exit 1\n" if runs is None else f'cat "{tools}/runs"\n'))
+        (tools / "gh").chmod(0o755)
+        if not (self.repo / "scripts").exists():
+            (self.repo / "scripts").symlink_to(ROOT / "scripts")
+        output = self.repo.parent / "output"
+        output.write_text("")
+        env = {**os.environ, "PATH": f"{tools}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(output), "EVENT": event,
+               "BASE": "HEAD^1" if event == "pull_request" else "", "GH_REPO": "o/r", "GH_TOKEN": "none"}
+        subprocess.run(["bash", "-e", "-c", script], cwd=self.repo, env=env, check=True, capture_output=True)
+        out = dict(line.split("=", 1) for line in output.read_text().splitlines())
+        return {name for name in ("app", "ios", "arch") if out[name] == "true"}
+
+    def test_a_push_builds_what_a_cancelled_run_left_out(self):
+        self.assertEqual(self.builds("push", [f"push {self.passed}"]), {"app", "ios"})
+
+    def test_a_push_after_a_run_that_passed_builds_only_its_own_change(self):
+        self.assertEqual(self.builds("push", [f"push {self.cancelled}", f"push {self.passed}"]), {"app"})
+
+    def test_only_mains_own_earlier_runs_count(self):
+        # A fork's pull request from its branch "main" is in GitHub's list for main (notm1ke, 29 Dec 2026); a run of this
+        # same commit covers nothing before it; a commit that isn't in main's history can't be a base.
+        self.git("checkout", "-q", "-b", "elsewhere", self.passed)
+        elsewhere = self.commit("docs/x.md", "not on main")
+        self.git("checkout", "-q", "main")
+        runs = [f"push {self.head}", f"pull_request {self.cancelled}", f"push {elsewhere}", f"schedule {self.passed}"]
+        self.assertEqual(self.builds("push", runs), {"app", "ios"})
+
+    def test_everything_builds_when_it_cannot_tell(self):
+        for runs in (None, [], ["push " + "1" * 40]):
+            with self.subTest(runs=runs):
+                self.assertEqual(self.builds("push", runs), {"app", "ios", "arch"})
+
+    def test_the_daily_run_builds_everything_and_a_pull_request_its_own_change(self):
+        self.assertEqual(self.builds("schedule", [f"push {self.cancelled}"]), {"app", "ios", "arch"})
+        self.assertEqual(self.builds("pull_request", [f"push {self.passed}"]), {"app"})
+
+    def test_the_job_may_read_the_runs(self):
+        ci = (ROOT / ".github/workflows/ci.yml").read_text()
+        job = ci[ci.index("\n  changes:\n"):ci.index("\n  test:\n")]
+        self.assertRegex(job, r"permissions:\n      contents: read\n      actions: read\n")
+        self.assertIn("runs?branch=main&status=success", job)
+
+
 class ReleaseDSYMTests(unittest.TestCase):
     """Release builds extract and verify dSYMs before stripping, and release packaging + CI preserve them."""
 
@@ -289,6 +413,26 @@ class ReleaseDSYMTests(unittest.TestCase):
 
 
 class NightlyShardTests(unittest.TestCase):
+    def test_the_nightlys_macs_are_in_dark_mode_before_the_scenarios_run(self):
+        # On GitHub's Macs, in light mode, eleven scenarios with dark mode's colours never passed (31 Dec 2026).
+        nightly = (ROOT / ".github/workflows/nightly.yml").read_text()
+        dark = nightly.find("run: scripts/ci-dark-mode.sh")
+        self.assertGreater(dark, 0, "nothing puts the nightly's Macs in dark mode")
+        self.assertLess(dark, nightly.index("scripts/scenario.sh solid-spaces"))
+
+    def test_only_githubs_macs_are_put_in_dark_mode(self):
+        env = {**os.environ, "GITHUB_ACTIONS": ""}
+        run = subprocess.run([ROOT / "scripts/ci-dark-mode.sh"], env=env, capture_output=True, text=True)
+        self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+
+    def test_scenarios_on_githubs_macs_take_reduce_motion_as_off(self):
+        """GitHub's virtual Macs have Reduce motion and Reduce transparency on. Without this a scenario that knows its
+        animations (Tests/Motions) fails there on every pull request, whatever the change (#3319, 2 Jan 2027)."""
+        for name, file in (("Scenario", "ci.yml"), ("Changed scenarios", "ci.yml"), ("Scenarios", "nightly.yml")):
+            text = (ROOT / ".github/workflows" / file).read_text()
+            step = text.split(f"- name: {name}\n", 1)[1].split("- name: ", 1)[0]
+            self.assertIn('CRA_TEST_REDUCE: "off"', step, f"{file}: {name}")
+
     def test_every_scenario_is_in_one_of_the_nightlys_jobs(self):
         # The job list and the n of k/n are written apart: a list of 4 with k/6 would leave a third of them out, unseen.
         nightly = (ROOT / ".github/workflows/nightly.yml").read_text()
@@ -300,6 +444,40 @@ class NightlyShardTests(unittest.TestCase):
         self.assertEqual(set(re.findall(r"matrix\.shard \}\}/(\d+)", nightly)), {str(len(jobs))}, "a job's name or summary says another count")
         # At night they may all run at once: both backdrops' jobs.
         self.assertEqual(max(int(n) for n in re.findall(r'echo "scenarios=(\d+)"', nightly)), 2 * len(jobs))
+
+
+class ScenarioLogsTests(unittest.TestCase):
+    def test_logs_with_a_question_mark_in_a_name_are_kept(self):
+        # GitHub refuses a folder with such a name in it, and the logs of the job that failed were lost.
+        with tempfile.TemporaryDirectory() as folder:
+            posts = Path(folder) / "build/scenarios/passkey/posts"
+            posts.mkdir(parents=True)
+            (posts / "passkey?got=from-extension").write_text("kept")
+            subprocess.run([ROOT / "scripts/pack-scenario-logs.sh", folder], check=True, capture_output=True)
+            with tarfile.open(Path(folder) / "build/scenario-logs.tar.gz") as packed:
+                kept = packed.extractfile("scenarios/passkey/posts/passkey?got=from-extension")
+                self.assertEqual(kept.read(), b"kept")
+
+    def test_a_scenarios_own_copy_of_cra_is_left_out(self):
+        # Two scenarios run a copy of the app in their folder: a job's logs were 500 MB with it, 2 MB without (31 Dec 2026).
+        with tempfile.TemporaryDirectory() as folder:
+            scenario = Path(folder) / "build/scenarios/app-replaced"
+            (scenario / "app/Cra.app/Contents").mkdir(parents=True)
+            (scenario / "app/Cra.app/Contents/Info.plist").write_text("the app")
+            (scenario / "cra.log").write_text("kept")
+            subprocess.run([ROOT / "scripts/pack-scenario-logs.sh", folder], check=True, capture_output=True)
+            with tarfile.open(Path(folder) / "build/scenario-logs.tar.gz") as packed:
+                self.assertIn("scenarios/app-replaced/cra.log", packed.getnames())
+                self.assertEqual([n for n in packed.getnames() if "Cra.app" in n], [])
+
+    def test_a_job_that_ran_no_scenario_has_nothing_to_pack(self):
+        with tempfile.TemporaryDirectory() as folder:
+            subprocess.run([ROOT / "scripts/pack-scenario-logs.sh", folder], check=True, capture_output=True)
+            self.assertFalse((Path(folder) / "build").exists())
+
+    def test_no_workflow_uploads_the_logs_as_a_folder(self):
+        for workflow in (ROOT / ".github/workflows").glob("*.yml"):
+            self.assertNotRegex(workflow.read_text(), r"path: build/scenarios\s", workflow.name)
 
 
 if __name__ == "__main__":

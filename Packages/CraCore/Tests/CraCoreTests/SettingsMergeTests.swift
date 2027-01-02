@@ -44,6 +44,32 @@ struct SettingsMergeTests {
         #expect(result.memberName == nil)
     }
 
+    @Test func anExplicitCopyTakesDefaultsButNotSettingsAnOlderMacNeverWrote() throws {
+        var local = AppSettings()
+        local.sidebarSide = .right
+        local.liquidGlassSidebarControls = true
+        local.memberName = "Sam"
+        let remote = AppSettings()
+        let full = try JSONEncoder().encode(remote)
+        #expect(SettingsMerge.copySnapshot(local: local, remote: remote, remoteData: full) == remote)
+        let data = Data(#"{"sidebarSide":"left","warnBeforeQuitting":false,"warnBeforeQuittingDefaultMigrated":true}"#.utf8)
+        let older = try JSONDecoder().decode(AppSettings.self, from: data)
+        let result = SettingsMerge.copySnapshot(local: local, remote: older, remoteData: data)
+        #expect(result.sidebarSide == .left)
+        #expect(result.liquidGlassSidebarControls)
+        #expect(result.memberName == "Sam")
+        #expect(!result.warnBeforeQuitting)
+    }
+
+    @Test func preferencesModeIsLocalAndOlderSyncStateDefaultsToAutomatic() throws {
+        var state = try JSONDecoder().decode(SyncState.self, from: Data(#"{"devices":[]}"#.utf8))
+        #expect(state.automaticallySyncsPreferences)
+        state.pausedPreferences = Data(#"{"sidebarSide":"left","futureField":42}"#.utf8)
+        let restored = try JSONDecoder().decode(SyncState.self, from: JSONEncoder().encode(state))
+        #expect(!restored.automaticallySyncsPreferences)
+        #expect(restored.pausedPreferences == state.pausedPreferences)
+    }
+
     @Test func eachMacKeepsWhatItChanged() {
         var base = AppSettings()
         base.autoArchiveEnabled = true

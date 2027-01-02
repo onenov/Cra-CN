@@ -14,6 +14,8 @@ struct AirTrafficControlView: View {
     @State private var drag = RouteDrag(gap: Metrics.gap, rowHeight: Metrics.rowHeight, scrollEdge: Metrics.scrollEdge)
 
     private enum Metrics {
+        static let width: CGFloat = 508
+        static let sideInset: CGFloat = 24
         static let gap: CGFloat = 24
         static let rowHeight: CGFloat = 52
         static let leading: CGFloat = 31
@@ -56,8 +58,8 @@ struct AirTrafficControlView: View {
             .padding(.leading, 36)
             .frame(height: 90)
         }
-        .padding(.horizontal, 24)
-        .frame(width: 508, height: 440)
+        .padding(.horizontal, Metrics.sideInset)
+        .frame(width: Metrics.width, height: 440)
         // Arc opens the sheet with nothing focused; AppKit would select the first route's text.
         .onAppear { DispatchQueue.main.async { NSApp.keyWindow?.makeFirstResponder(nil) } }
     }
@@ -68,8 +70,8 @@ struct AirTrafficControlView: View {
             ScrollView(.vertical) {
                 VStack(spacing: Metrics.gap) {
                     ForEach(list) { route in
-                        RouteFields(route: route, spaces: spaces, focus: $focusedRoute, change: { change(route.id, $0) },
-                                    remove: { removeRoute(route.id) })
+                        RouteFields(route: route, spaces: spaces, focus: $focusedRoute, scroll: proxy,
+                                    change: { change(route.id, $0) }, remove: { removeRoute(route.id) })
                             .equatable()
                             .padding(.leading, Metrics.leading)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -81,10 +83,14 @@ struct AirTrafficControlView: View {
                             .id(route.id)
                     }
                 }
+                .frame(width: Metrics.width - 2 * Metrics.sideInset)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, Metrics.gap)
                 .padding(.bottom, 16)
                 .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Metrics.space)).minY } action: { drag.scrolled(contentTop: $0) }
             }
+            // Let the scroll bar use the sheet's margin instead of covering Add Address (#3112).
+            .padding(.trailing, -Metrics.sideInset)
             .coordinateSpace(.named(Metrics.space))
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { drag.measured(listHeight: $0) }
             .background { EdgeScroll(drag: drag, scroll: { await scrollWhileHeld(proxy, $0) }) }
@@ -97,9 +103,10 @@ struct AirTrafficControlView: View {
                 }
             }
             .onChange(of: list.map(\.id)) { _, ids in drag.listChanged(ids) }
-            .onChange(of: list.last?.id) { _, id in
-                guard let id, focusedRoute == id else { return }
-                withAnimation { proxy.scrollTo(id, anchor: .bottom) }
+            // A new route takes the focus a moment after it is in the list, so the scroll waits for that.
+            .onChange(of: focusedRoute) { _, id in
+                guard let id, id == list.last?.id else { return }
+                withMotion { proxy.scrollTo(id, anchor: .bottom) }
             }
         }
         .frame(maxHeight: .infinity)
@@ -161,7 +168,7 @@ private struct PlacedRoute: ViewModifier {
         content
             .background {
                 ZStack { if place.isHeld { HeldFill().transition(.opacity) } }
-                    .animation(.easeOut(duration: Design.Motion.fade), value: place.isHeld)
+                    .motion(.easeOut(duration: Design.Motion.fade), value: place.isHeld)
             }
             .offset(y: place.offset)
             .zIndex(place.isRaised ? 1 : 0)
@@ -207,13 +214,21 @@ struct RouteFields: View, Equatable {
     let route: LinkRoute
     let spaces: [Space]
     let focus: FocusState<UUID?>.Binding
+    let scroll: ScrollViewProxy
     let change: ((inout LinkRoute) -> Void) -> Void
     let remove: () -> Void
 
     @State private var addressRevision = 0
     @FocusState private var focusedAddress: Int?
 
+    private struct Address: Hashable {
+        let route: UUID
+        let index: Int
+    }
+
     private enum Metrics {
+        static let firstRow = "firstRouteAddress"
+        static let lineGap: CGFloat = 4
         static let labelWidth: CGFloat = 49
         static let matchWidth: CGFloat = 110
         static let addressWidth: CGFloat = 210
@@ -225,7 +240,7 @@ struct RouteFields: View, Equatable {
 
     var body: some View {
         Self.debugBuilt += 1
-        return VStack(alignment: .leading, spacing: 4) {
+        return VStack(alignment: .leading, spacing: Metrics.lineGap) {
             HStack(spacing: Metrics.gap) {
                 Label(L10n.tr("URL"), systemImage: "link")
                     .labelStyle(RouteLabelStyle())
@@ -246,13 +261,29 @@ struct RouteFields: View, Equatable {
                 .buttonStyle(.plain)
                 .help(L10n.tr("Add Address"))
                 .accessibilityLabel(L10n.tr("Add Address"))
+                // Move the button without rebuilding the route's fields and menus on each scroll.
+                .visualEffect { [count = route.additionalTexts.count] effect, geometry in
+                    guard count > 0, let row = geometry.bounds(of: .named(Metrics.firstRow)),
+                          let list = geometry.bounds(of: .scrollView) else { return effect.offset(y: 0) }
+                    let offset = LinkRouteList.addAddressOffset(scrolled: list.minY - row.minY,
+                                                               step: row.height + Metrics.lineGap, additional: count)
+                    return effect.offset(y: offset)
+                }
             }
+            .coordinateSpace(.named(Metrics.firstRow))
             ForEach(route.additionalTexts.indices, id: \.self) { index in
                 HStack(spacing: Metrics.gap) {
                     addressField(index + 1)
                     removeAddressButton(index + 1)
                 }
                 .padding(.leading, Metrics.addressLeading)
+                .id(Address(route: route.id, index: index + 1))
+            }
+            .onChange(of: focusedAddress) { _, index in
+                // The new field can have the insertion point while still below the list.
+                if let index, index == route.additionalTexts.count {
+                    scroll.scrollTo(Address(route: route.id, index: index))
+                }
             }
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Label(L10n.tr("Open in"), systemImage: "arrow.turn.down.right")

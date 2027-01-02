@@ -17,7 +17,7 @@ final class MCPTransfers {
     private weak var lastDownload: Download?
     /// The download page_download started last, for page_wait event=download.
     var latest: (result: [String: Any], running: Bool)? { lastDownload.map { (result(for: $0), $0.state == "in_progress") } }
-    private weak var browser: CraBrowser?
+    private(set) weak var browser: CraBrowser?
     private var ownedDownloadBrowser: CraBrowser?
     private var downloadBrowser: CraBrowser? { ownedDownloadBrowser ?? browser }
     /// Schedules the 60-second download timeout and returns a cancel handle; tests substitute a manual queue.
@@ -107,18 +107,22 @@ final class MCPTransfers {
 
     private struct Staged: Sendable { let directory: URL; let paths: [String]; let bytes: Int64 }
     nonisolated private static func copyFiles(_ paths: [String], held: Int64, clones: Bool) throws -> Staged {
+        let folders = ownFolders
+        let exports = ["mcp-exports", "mcp-transfers"].map { AppPaths.file($0).path }
         let directory = try Self.directory(kind: "upload")
         do {
             var staged: [String] = [], bytes: Int64 = 0
             for (index, path) in paths.enumerated() {
                 guard path.hasPrefix("/"), !path.contains("\0") else { throw failure("Upload paths must be absolute local file paths.", code: .invalidArgument) }
-                guard MCPUploadPlaces.allows(path, home: NSHomeDirectory(), dataFolders: ownFolders,
-                                               exports: ["mcp-exports", "mcp-transfers"].map { AppPaths.file($0).path }) else {
+                guard MCPUploadPlaces.allows(path, home: NSHomeDirectory(), dataFolders: folders, exports: exports) else {
                     throw failure("Cra doesn't upload keys, sign-ins or its own data.", code: .invalidArgument)
                 }
                 let fd = open(path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)
                 guard fd >= 0 else { throw failure("Cannot open upload file (symlinks are refused).", code: .failed) }
                 defer { Darwin.close(fd) }
+                guard MCPUploadPlaces.allows(opened: fd, home: NSHomeDirectory(), dataFolders: folders, exports: exports) else {
+                    throw failure("Cannot verify the upload location.", code: .invalidArgument)
+                }
                 var stat = stat()
                 guard fstat(fd, &stat) == 0, stat.st_mode & S_IFMT == S_IFREG,
                       MCPUploadLimits.allows(bytes: Int64(stat.st_size), staged: held + bytes) else {

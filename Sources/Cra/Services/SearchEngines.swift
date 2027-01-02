@@ -392,7 +392,7 @@ final class SearchEngines {
     func addCustom(_ text: String, profileID: UUID?, store: SidebarStore) -> Result<CustomSearchEngine, CustomSearchEngine.Problem> {
         let added = store.settings.addSearchEngine(text, others: keywords(profilePath: store.profilePath(profile: profileID)))
         switch added {
-        case .success(let engine): CraLog.note("search engines: added \(engine.name) as \(engine.keyword), \(engine.chromium.url)")
+        case .success(let engine): CraLog.note("search engines: added \(engine.name) as \(engine.keyword)")
         case .failure(let problem): CraLog.note("search engines: not added, \(problem)")
         }
         return added

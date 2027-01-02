@@ -1,0 +1,15 @@
+# Recent Tab backwards (⌃⇧⇥) by its command: with no keys held it goes straight to the
+# tab used longest ago, the all-spaces one too.
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "showToolbar": false}
+cra://open?url=${PAGE}?n=1
+wait 1
+cra://open?url=${PAGE}?n=2
+wait 1
+cra://open?url=${PAGE}?n=3
+wait 2
+cra://action/recentTabBackward
+until-log cra://debug?selectedTab=back selected tab back: \S+n=1$
+cra://action/recentTabAllSpacesBackward
+until-log cra://debug?selectedTab=all-spaces selected tab all-spaces: \S+n=2$
+reject-log fault:

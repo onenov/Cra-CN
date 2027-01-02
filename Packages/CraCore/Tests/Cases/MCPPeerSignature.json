@@ -1,0 +1,13 @@
+{"format": 1, "source": "MCPPeerSignature.swift", "functions": [
+{"id": "MCPPeerSignature.length(ofHeader:)", "takes": [["header", "[UInt8]"]], "gives": "Int?", "cases": [
+  {"name": "edge 1", "in": {"header":[5]}, "out": null},
+  {"name": "edge 2", "in": {"header":[4,0]}, "out": null},
+  {"name": "edge 3", "in": {"header":[0,32,63]}, "out": null},
+  {"name": "from the tests 1", "in": {"header":[]}, "out": null},
+  {"name": "from the tests 2", "in": {"header":[250,222,12,192,0,0,1,2]}, "out": 258},
+  {"name": "from the tests 3", "in": {"header":[250,222,12,192,255,255,255,255]}, "out": null}
+]},
+{"id": "MCPPeerSignature.maxLength", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 16777216}
+]}
+]}

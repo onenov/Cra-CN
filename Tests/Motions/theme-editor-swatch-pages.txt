@@ -1,0 +1,21 @@
+CAGradientLayer colors 130 ms curve 0.42,0.00,0.58,1.00
+CAGradientLayer locations 130 ms curve 0.42,0.00,0.58,1.00
+FavoritesDropStrip strokeColor 250 ms curve 0.25,0.10,0.25,1.00
+NSView position.y 400 ms keyframes 25 linear
+NSViewBackingLayer transition fade 250 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument backgroundColor 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument bounds 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument cornerRadius 200 ms curve 0.25,0.10,0.25,1.00
+SpaceListDocument position 200 ms curve 0.25,0.10,0.25,1.00
+SpacePagerView locations 130 ms curve 0.42,0.00,0.58,1.00
+SpaceStyleEditor.body SwiftUI 100 ms curve 0.00,0.00,0.58,1.00
+SpaceStyleEditor.body SwiftUI 120 ms curve 0.00,0.00,0.58,1.00
+SpaceStyleEditor.body SwiftUI 120 ms curve 0.00,0.00,0.58,1.00 (place 2)
+SpaceStyleEditor.body SwiftUI 250 ms spring damping=0.90
+SpaceStyleEditor.makeBody SwiftUI 100 ms curve 0.00,0.00,0.58,1.00
+SpaceStyleEditor.makeBody SwiftUI 120 ms curve 0.00,0.00,0.58,1.00
+SpaceStyleEditor.makeBody SwiftUI 120 ms curve 0.00,0.00,0.58,1.00 (place 2)
+SpaceStyleEditor.toggle SwiftUI 120 ms curve 0.00,0.00,0.58,1.00
+SpaceStyleEditor.turn SwiftUI 200 ms spring damping=1.00
+StyleEditorRevealView opacity 0.00→1.00 540 ms spring mass=1.00 stiffness=342 damping=28.8
+StyleEditorRevealView sublayerTransform 540 ms spring mass=1.00 stiffness=342 damping=28.8

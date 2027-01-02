@@ -1,0 +1,32 @@
+# The Spaces menu's three dialogs, each by its command (also in the ⌘T bar): Rename Space asks with the space's name
+# selected and gives it the typed one, Edit Theme… opens the theme editor on the space, and Change Profile opens its
+# card and changes nothing when it is closed.
+budget rss=700 stalls50=15
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+until-log cra://debug?currentSpace=start current space start: \S.* profile=Default$
+cra://action/renameSpace
+wait 1
+cra://debug?dialogField=rename
+expect-log dialog field rename: .* input=\S.* selected=all$
+cra://debug?dialogMark=Garden
+cra://debug?dialogMark=commit&text=Garden
+wait 0.5
+cra://debug?dialogField=typed
+expect-log dialog field typed: .* input=Garden selected=none$
+cra://debug?answerDialog=Rename
+wait 1
+cra://debug?spaceList=renamed
+expect-log space list renamed: Garden$
+cra://action/editTheme
+wait 1.5
+cra://debug?themeEditorShown=opened
+expect-log theme editor shown opened: yes Garden$
+cra://debug?key=%1B,53,0
+wait 1
+cra://debug?themeEditorShown=closed
+expect-log theme editor shown closed: no
+cra://action/changeProfile
+until-log cra://debug?windowState=profile window state profile: main0 .* sheet=1
+cra://debug?currentSpace=after
+expect-log current space after: Garden profile=Default$
+reject-log fault:

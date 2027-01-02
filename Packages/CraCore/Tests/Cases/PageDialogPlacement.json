@@ -1,0 +1,21 @@
+{"format": 1, "source": "PageDialogPlacement.swift", "functions": [
+{"id": "PageDialogPlacement.of(_:page:window:)", "takes": [["dialog", "CGRect"], ["page", "CGRect?"], ["window", "CGRect"]], "gives": "PageDialogPlacement", "cases": [
+  {"name": "edge 1", "in": {"dialog":{"height":299,"width":30,"x":600,"y":8.242},"page":null,"window":{"height":52.575,"width":1233.5,"x":241,"y":1440}}, "out": "sliver"},
+  {"name": "edge 2", "in": {"dialog":{"height":3.5,"width":501,"x":39,"y":1234.5},"page":{"height":30.88,"width":205.419,"x":700,"y":30.88},"window":{"height":4.5,"width":101,"x":39,"y":2.281}}, "out": "sliver"},
+  {"name": "edge 3", "in": {"dialog":{"height":2100,"width":560,"x":2,"y":128},"page":{"height":100,"width":0,"x":9.866,"y":1},"window":{"height":1.01,"width":40,"x":3,"y":10}}, "out": "off"},
+  {"name": "edge 4", "in": {"dialog":{"height":600,"width":240,"x":6,"y":-6},"page":null,"window":{"height":559,"width":255,"x":41,"y":3}}, "out": "window"},
+  {"name": "edge 5", "in": {"dialog":{"height":447.721,"width":200,"x":110,"y":50},"page":{"height":200,"width":559.99,"x":111,"y":111},"window":{"height":2,"width":0.333333,"x":299,"y":500}}, "out": "page"},
+  {"name": "edge 6", "in": {"dialog":{"height":701.01,"width":300,"x":701,"y":701},"page":null,"window":{"height":701,"width":30,"x":702,"y":600}}, "out": "off"},
+  {"name": "edge 7", "in": {"dialog":{"height":3.625,"width":3.708,"x":131.99,"y":131.99},"page":null,"window":{"height":38.174,"width":0.1,"x":740,"y":815}}, "out": "sliver"},
+  {"name": "edge 8", "in": {"dialog":{"height":259.99,"width":259.99,"x":259.99,"y":259.98},"page":null,"window":{"height":1499.99,"width":259.99,"x":520,"y":259.99}}, "out": "off"},
+  {"name": "edge 9", "in": {"dialog":{"height":240,"width":800,"x":0.5,"y":0.5},"page":{"height":0.5,"width":700.01,"x":239,"y":239.99},"window":{"height":29.99,"width":0.53,"x":256.01,"y":240}}, "out": "off"},
+  {"name": "from the tests 1", "in": {"dialog":{"height":3,"width":260,"x":520,"y":815},"page":{"height":784,"width":924,"x":368,"y":108},"window":{"height":800,"width":1200,"x":100,"y":100}}, "out": "sliver"},
+  {"name": "from the tests 2", "in": {"dialog":{"height":200,"width":30,"x":600,"y":500},"page":{"height":784,"width":924,"x":368,"y":108},"window":{"height":800,"width":1200,"x":100,"y":100}}, "out": "sliver"},
+  {"name": "from the tests 3", "in": {"dialog":{"height":132,"width":260,"x":700,"y":760},"page":{"height":784,"width":924,"x":368,"y":108},"window":{"height":800,"width":1200,"x":100,"y":100}}, "out": "page"},
+  {"name": "from the tests 4", "in": {"dialog":{"height":300,"width":240,"x":110,"y":560},"page":{"height":784,"width":924,"x":368,"y":108},"window":{"height":800,"width":1200,"x":100,"y":100}}, "out": "window"},
+  {"name": "from the tests 5", "in": {"dialog":{"height":200,"width":300,"x":1500,"y":100},"page":{"height":784,"width":924,"x":368,"y":108},"window":{"height":800,"width":1200,"x":100,"y":100}}, "out": "off"}
+]},
+{"id": "PageDialogPlacement.smallest", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 40}
+]}
+]}

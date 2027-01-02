@@ -91,10 +91,21 @@ public struct PerfReport: Codable, Equatable, Sendable {
         /// 5-second samples taken while idle, and Cra's average CPU over them (percent of a core).
         public var samples: Int
         public var cpuPct: Double
+        /// Those of the samples with a page playing sound, and the average over them: a playing video isn't an idle Cra
+        /// (#3157). nil, and not in the file, while nothing has played.
+        public var soundSamples: Int?
+        public var soundCpuPct: Double?
 
         public init(samples: Int = 0, cpuPct: Double = 0) {
             self.samples = samples
             self.cpuPct = cpuPct
+        }
+
+        /// The average over the samples without sound, nil when there are none.
+        public var quietCpuPct: Double? {
+            let sound = soundSamples ?? 0
+            guard samples > sound else { return nil }
+            return max(0, (cpuPct * Double(samples) - (soundCpuPct ?? 0) * Double(sound)) / Double(samples - sound))
         }
     }
 

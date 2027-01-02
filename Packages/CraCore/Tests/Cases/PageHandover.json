@@ -1,0 +1,23 @@
+{"format": 1, "source": "PageHandover.swift", "functions": [
+{"id": "PageHandover.capturesNow(painted:waited:)", "takes": [["painted", "Bool?"], ["waited", "Double"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"painted":null,"waited":0}, "out": true},
+  {"name": "from the tests 2", "in": {"painted":true,"waited":0}, "out": true},
+  {"name": "from the tests 3", "in": {"painted":false,"waited":0}, "out": false},
+  {"name": "from the tests 4", "in": {"painted":false,"waited":3.75}, "out": false},
+  {"name": "from the tests 5", "in": {"painted":false,"waited":4}, "out": true}
+]},
+{"id": "PageHandover.colour(after:leaving:)", "takes": [["report", "String"], ["current", "String?"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"current":null,"report":""}, "out": null},
+  {"name": "from the tests 2", "in": {"current":"#F2F2F2","report":""}, "out": "#F2F2F2"},
+  {"name": "from the tests 3", "in": {"current":null,"report":"#f2f2f2"}, "out": "#F2F2F2"},
+  {"name": "from the tests 4", "in": {"current":"#FFFFFF","report":"#GG0000"}, "out": null},
+  {"name": "from the tests 5", "in": {"current":"#FFFFFF","report":"clear"}, "out": null},
+  {"name": "from the tests 6", "in": {"current":"#F2F2F2","report":"#0D1117"}, "out": "#0D1117"}
+]},
+{"id": "PageHandover.holdLimit", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "PageHandover.paintCheckInterval", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.25}
+]}
+]}

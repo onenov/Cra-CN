@@ -1,0 +1,15 @@
+# A site that looks for ad blockers puts in an element with ad class names and `adsbox`, and shows "Ad blocker detected" when
+# it gets hidden (quenqgta.com). With several lists on, one list's narrowed rule still hid it; a real ad stays hidden.
+# promise: #3115
+budget rss=800 stalls50=30
+port 48735
+pace 0.5
+
+cra://open?url=${PAGE}?n=bait
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?personalFilters=%23%23.ad-unit%0A%23%40%23.ad-unit%0A%23%23.ad-unit%3Anot(.textads)
+expect-log block lists: .*rules in use from
+cra://open?url=${PAGE}?n=bait-check
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+# The ad is hidden first, so the rule is known to be on the page when the bait is read.
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"[['ad-unit'],['adsbox','ad-banner','ad-unit','adsbygoogle']].map(c=>{const/**/e=document.createElement('div');e.classList.add(...c);e.textContent='ad';document.body.append(e);const/**/d=getComputedStyle(e).display;e.remove();return/**/d}).join('/')"} "value":"none/block"

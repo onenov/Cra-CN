@@ -1,0 +1,60 @@
+{"format": 1, "source": "MCPPendingNavigation.swift", "functions": [
+{"id": "MCPPendingNavigation.begin(frameID:loaderID:url:)", "takes": [["self", "MCPPendingNavigation"], ["frameID", "String?"], ["loaderID", "String?"], ["url", "String?"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"frameID":null,"loaderID":"https://a.test/#same","self":{"current":{"document":"AF1","frameID":"A","url":""}},"url":"F1"}, "out": {"self":{"changed":{"current":{"document":"https://a.test/#same","frameID":"","url":"F1"}}}}},
+  {"name": "edge 2", "in": {"frameID":"F1","loaderID":null,"self":{"current":null},"url":null}, "out": {"self":{"changed":{"current":{"document":"","frameID":"F1","url":""}}}}},
+  {"name": "edge 3", "in": {"frameID":"  ","loaderID":null,"self":{"current":null},"url":"L1"}, "out": {"self":{"changed":{"current":{"document":"","frameID":"  ","url":"L1"}}}}},
+  {"name": "edge 4", "in": {"frameID":"","loaderID":"sub.example.co.uk","self":{"current":{"document":"HTTPS://A.TEST/#SAME","frameID":"https://a.test/#same","url":"https://a.test/#same-beforeunload"}},"url":""}, "out": {"self":{"changed":{"current":{"document":"sub.example.co.uk","frameID":"","url":""}}}}},
+  {"name": "edge 5", "in": {"frameID":"L1","loaderID":null,"self":{"current":{"document":"","frameID":"L1","url":" L1 "}},"url":"a\nb\tc"}, "out": {"self":{"changed":{"current":{"document":"","frameID":"L1","url":"a\nb\tc"}}}}},
+  {"name": "edge 6", "in": {"frameID":"","loaderID":"../../etc","self":{"current":{"document":"F1","frameID":"https://a.test/#same","url":"null"}},"url":"/../../etc"}, "out": {"self":{"changed":{"current":{"document":"../../etc","frameID":"","url":"/../../etc"}}}}},
+  {"name": "from the tests 1", "in": {"frameID":null,"loaderID":null,"self":{"current":null},"url":null}, "out": {"self":{"changed":{"current":{"document":"","frameID":"","url":""}}}}}
+]},
+{"id": "MCPPendingNavigation.clear()", "takes": [["self", "MCPPendingNavigation"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"self":{"current":{"document":"https://a.test/#samehttps://a.test/#same","frameID":"https://a.test/#same","url":"L1"}}}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "edge 2", "in": {"self":{"current":null}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPPendingNavigation.didHandleDialog(accept:type:)", "takes": [["self", "MCPPendingNavigation"], ["accept", "Bool?"], ["type", "String?"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"accept":true,"self":{"current":{"document":"file:///Users/me/a.pdfbeforeunload","frameID":"file:///Users/me/a.pdfbeforeunload","url":"file:///Users/me/a.pdfbeforeunload"}},"type":"beforeunload"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"accept":false,"self":{"current":{"document":"","frameID":"","url":"*.example.combeforeunload"}},"type":"beforeunload"}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "edge 3", "in": {"accept":null,"self":{"current":null},"type":null}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"accept":false,"self":{"current":null},"type":"beforeunload"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"accept":false,"self":{"current":null},"type":null}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"accept":true,"self":{"current":{"document":"L1","frameID":"","url":"https://a.test/"}},"type":null}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"accept":null,"self":{"current":{"document":"L1","frameID":"","url":"https://a.test/"}},"type":"alert"}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPPendingNavigation.didNavigateFrame(isMainFrame:loaderID:url:urlFragment:)", "takes": [["self", "MCPPendingNavigation"], ["isMainFrame", "Bool"], ["loaderID", "String?"], ["url", "String?"], ["urlFragment", "String?"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"isMainFrame":false,"loaderID":"http://localhost:3000","self":{"current":{"document":"http://localhost:3000","frameID":"","url":"https://b.test/"}},"url":"","urlFragment":""}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"isMainFrame":true,"loaderID":null,"self":{"current":{"document":"","frameID":"","url":""}},"url":"beforeunload","urlFragment":""}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "edge 3", "in": {"isMainFrame":true,"loaderID":"","self":{"current":null},"url":" a/b/c.txt","urlFragment":null}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"isMainFrame":false,"loaderID":null,"self":{"current":null},"url":" ","urlFragment":null}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"isMainFrame":true,"loaderID":"","self":{"current":{"document":"","frameID":"","url":""}},"url":"  ","urlFragment":""}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "edge 6", "in": {"isMainFrame":true,"loaderID":null,"self":{"current":{"document":"cmd+shift+t","frameID":"github.com/a/b","url":"https://example.com/"}},"url":" 192.168.0.1 ","urlFragment":null}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "from the tests 1", "in": {"isMainFrame":true,"loaderID":"","self":{"current":{"document":"","frameID":"","url":""}},"url":"","urlFragment":""}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"isMainFrame":true,"loaderID":"","self":{"current":{"document":"","frameID":"","url":""}},"url":null,"urlFragment":null}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "from the tests 3", "in": {"isMainFrame":true,"loaderID":"L1","self":{"current":{"document":"L1","frameID":"","url":"https://a.test/#same"}},"url":null,"urlFragment":"#same"}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "from the tests 4", "in": {"isMainFrame":true,"loaderID":"L1","self":{"current":{"document":"L1","frameID":"","url":"https://a.test/#same"}},"url":"https://a.test/","urlFragment":null}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "from the tests 5", "in": {"isMainFrame":false,"loaderID":"L2","self":{"current":{"document":"L1","frameID":"","url":"https://a.test/#same"}},"url":"https://other.test/","urlFragment":null}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 6", "in": {"isMainFrame":true,"loaderID":"L1","self":{"current":{"document":"L1","frameID":"","url":"https://a.test/#same"}},"url":"https://a.test/#same","urlFragment":null}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 7", "in": {"isMainFrame":true,"loaderID":"L2","self":{"current":{"document":"L1","frameID":"","url":"https://a.test/#same"}},"url":"https://a.test/#same","urlFragment":null}, "out": {"self":{"changed":{"current":null}}}}
+]},
+{"id": "MCPPendingNavigation.didNavigateWithinDocument(frameID:url:)", "takes": [["self", "MCPPendingNavigation"], ["frameID", "String?"], ["url", "String?"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"frameID":"https://a.test/#same","self":{"current":{"document":"","frameID":"","url":""}},"url":"beforeunload"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"frameID":"L1","self":{"current":{"document":"L1","frameID":"L1","url":"L1"}},"url":"  "}, "out": {"self":{"changed":{"current":null}}}},
+  {"name": "edge 3", "in": {"frameID":"","self":{"current":null},"url":"https://a.test/#other"}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"frameID":"HTTPS://A.TEST/#OTHER","self":{"current":null},"url":null}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"frameID":null,"self":{"current":null},"url":null}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"frameID":"F1","self":{"current":{"document":"L1","frameID":"F1","url":"https://a.test/#same"}},"url":null}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"frameID":"F1","self":{"current":{"document":"L1","frameID":"F1","url":"https://a.test/#same"}},"url":"https://a.test/#same"}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"frameID":null,"self":{"current":{"document":"L1","frameID":"F1","url":"https://a.test/#same"}},"url":"https://a.test/#other"}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPPendingNavigation.isReady(loaderID:url:)", "takes": [["self", "MCPPendingNavigation"], ["loaderID", "String?"], ["url", "String?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"loaderID":"L1","self":{"current":{"document":"L1","frameID":"https://a.test/#same","url":" L1"}},"url":null}, "out": true},
+  {"name": "edge 2", "in": {"loaderID":null,"self":{"current":null},"url":"L1"}, "out": true},
+  {"name": "edge 3", "in": {"loaderID":"http://localhost:3000","self":{"current":null},"url":"HTTP://LOCALHOST:3000"}, "out": true},
+  {"name": "edge 4", "in": {"loaderID":null,"self":{"current":null},"url":null}, "out": true},
+  {"name": "edge 5", "in": {"loaderID":"","self":{"current":{"document":"","frameID":"","url":""}},"url":""}, "out": false},
+  {"name": "from the tests 1", "in": {"loaderID":null,"self":{"current":{"document":"","frameID":"","url":""}},"url":null}, "out": true},
+  {"name": "from the tests 2", "in": {"loaderID":null,"self":{"current":{"document":"","frameID":"","url":"https://a.test/"}},"url":"https://a.test/"}, "out": true},
+  {"name": "from the tests 3", "in": {"loaderID":"L2","self":{"current":{"document":"L1","frameID":"","url":"https://a.test/"}},"url":"https://a.test/"}, "out": true},
+  {"name": "from the tests 4", "in": {"loaderID":"L1","self":{"current":{"document":"L1","frameID":"","url":"https://a.test/#same"}},"url":"https://a.test/#other"}, "out": true}
+]}
+]}

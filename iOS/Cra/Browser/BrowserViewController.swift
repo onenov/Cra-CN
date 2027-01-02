@@ -540,6 +540,7 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
         center.addObserver(self, selector: #selector(appDidEnterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
         center.addObserver(self, selector: #selector(leaveForBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
         Self.saveFakeShareForTest()
+        center.addObserver(self, selector: #selector(memoryRanLow), name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
         center.addObserver(self, selector: #selector(performLaunchAction), name: LaunchAction.notification, object: nil)
         center.addObserver(self, selector: #selector(faviconsChanged), name: FaviconStore.didChange, object: nil)
         center.addObserver(self, selector: #selector(syncedSidebarChanged), name: SyncedSidebar.changed, object: nil)
@@ -1040,7 +1041,6 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
         // from the pill on the way up.
         let pulled = pull.map { MobileSwipe.searchPullProgress(dragUp: $0) }
         bar.controlsVisibility = isSearching ? 0 : 1 - (pulled ?? 0)
-        placeCoachMark()
 
         sheet.rowsInView = MobileSearchSheet.rowsInView(screenHeight: bounds.height, keyboardHeight: keyboard, safeTop: safeTop)
         let top = isSearching ? currentTop : barEdgeY - max(0, pull ?? 0)
@@ -1057,6 +1057,8 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
         let fieldOpenness = drawer.fieldOpenness(isSearching: isSearching, pulled: pulled)
         sheet.fieldOpenness = fieldOpenness
         sheet.listOpenness = drawer.listOpenness(fieldOpenness: fieldOpenness, drawerProgress: drawerProgress)
+        // After the sheet has its new place: before it, turning the phone left the mark where the upright sheet had been.
+        placeCoachMark()
         traceNewTabDrawer()
         dismissArea.frame = CGRect(x: 0, y: 0, width: bounds.width, height: max(0, top))
         placeLoadingLine()
@@ -1820,6 +1822,12 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
         refreshTabStack()
     }
 
+    /// Opens a link another app sent, in an ordinary tab: the last search may have been a private one.
+    func openFromOutside(_ address: String) {
+        incognitoSearch = false
+        open(address)
+    }
+
     /// The tab's page, following the app's site settings.
     func page(for tab: MobileTab) -> WebPage {
         let page = store.page(for: tab)
@@ -1839,6 +1847,13 @@ final class BrowserViewController: UIViewController, SearchSheetDelegate, WebPag
     /// the tab was (#656), or its address.
     func startContent(of page: WebPage, for tab: MobileTab) {
         guard page.webView.url == nil, !page.isBrowsing, !page.webKitOwnsInitialNavigation, !page.isLocked else { return }
+        // A page let go when memory was low: its sites' session first, so they find it as they load (`MobilePageMemory`).
+        if #available(iOS 26, *), let session = store.takeSession(of: tab.id) {
+            let wait = MobileAnswerInTime<Void>(within: MobilePageMemory.answersWithin) { [weak self, weak page] _ in
+                if let self, let page { self.startContent(of: page, for: tab) }
+            }
+            return page.webView.restoreData(session) { _ in wait.answer(()) }
+        }
         page.restoresAtTop = false
         if let request = MobileBrowseForMe.request(fromTabAddress: tab.url) {
             browse(for: request, in: page)

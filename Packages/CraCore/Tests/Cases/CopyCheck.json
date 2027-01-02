@@ -1,0 +1,65 @@
+{"format": 1, "source": "CopyCheck.swift", "functions": [
+{"id": "CopyCheck.checkDrawDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "CopyCheck.checkFadeInDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.21}
+]},
+{"id": "CopyCheck.checkInStart", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.17}
+]},
+{"id": "CopyCheck.checkOutEnd", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.3}
+]},
+{"id": "CopyCheck.checkUndrawDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.16}
+]},
+{"id": "CopyCheck.holdUntil", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.1}
+]},
+{"id": "CopyCheck.lineWidth(glyphSize:)", "takes": [["glyphSize", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"glyphSize":2}, "out": 0.24899999999999997},
+  {"name": "edge 2", "in": {"glyphSize":0}, "out": 0},
+  {"name": "edge 3", "in": {"glyphSize":13.99}, "out": 1.7417549999999997},
+  {"name": "edge 4", "in": {"glyphSize":13}, "out": 1.6184999999999998},
+  {"name": "edge 5", "in": {"glyphSize":7}, "out": 0.8714999999999999},
+  {"name": "edge 6", "in": {"glyphSize":1.982}, "out": 0.24675899999999998}
+]},
+{"id": "CopyCheck.linkInFadeDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.06}
+]},
+{"id": "CopyCheck.linkInScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "CopyCheck.linkInStart", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.25}
+]},
+{"id": "CopyCheck.linkOutDuration", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.11}
+]},
+{"id": "CopyCheck.linkOutScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.3}
+]},
+{"id": "CopyCheck.points(glyphSize:)", "takes": [["glyphSize", "CGFloat"]], "gives": "[CGPoint]", "cases": [
+  {"name": "edge 1", "in": {"glyphSize":-0.83}, "out": [{"x":0.2927825,"y":-0.0516675},{"x":0.117113,"y":-0.2927825},{"x":-0.2927825,"y":0.2927825}]},
+  {"name": "edge 2", "in": {"glyphSize":0}, "out": [{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0}]},
+  {"name": "edge 3", "in": {"glyphSize":1000}, "out": [{"x":-352.75,"y":62.25},{"x":-141.10000000000002,"y":352.75},{"x":352.75,"y":-352.75}]},
+  {"name": "edge 4", "in": {"glyphSize":12}, "out": [{"x":-4.233,"y":0.7469999999999999},{"x":-1.6932,"y":4.233},{"x":4.233,"y":-4.233}]},
+  {"name": "edge 5", "in": {"glyphSize":5}, "out": [{"x":-1.7637499999999997,"y":0.31124999999999997},{"x":-0.7054999999999999,"y":1.7637499999999997},{"x":1.7637499999999997,"y":-1.7637499999999997}]},
+  {"name": "edge 6", "in": {"glyphSize":1}, "out": [{"x":-0.35274999999999995,"y":0.06224999999999999},{"x":-0.1411,"y":0.35274999999999995},{"x":0.35274999999999995,"y":-0.35274999999999995}]}
+]},
+{"id": "CopyCheck.side(glyphSize:)", "takes": [["glyphSize", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"glyphSize":0.06}, "out": 0.0498},
+  {"name": "edge 2", "in": {"glyphSize":2}, "out": 1.66},
+  {"name": "edge 3", "in": {"glyphSize":0}, "out": 0},
+  {"name": "edge 4", "in": {"glyphSize":0.84}, "out": 0.6971999999999999},
+  {"name": "edge 5", "in": {"glyphSize":0.01}, "out": 0.0083},
+  {"name": "edge 6", "in": {"glyphSize":-0.89}, "out": -0.7387}
+]},
+{"id": "CopyCheck.springDamping", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 19.4}
+]},
+{"id": "CopyCheck.springStiffness", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 724}
+]}
+]}

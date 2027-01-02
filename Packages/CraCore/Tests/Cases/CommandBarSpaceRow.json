@@ -1,0 +1,49 @@
+{"format": 1, "source": "CommandBarSpaceRow.swift", "functions": [
+{"id": "CommandBarSpaceRow.frames(titleEnd:iconSize:nameSize:height:maxX:leads:tailWidth:)", "takes": [["titleEnd", "CGFloat"], ["iconSize", "CGSize"], ["nameSize", "CGSize"], ["height", "CGFloat"], ["maxX", "CGFloat"], ["leads", "Bool"], ["tailWidth", "CGFloat"]], "gives": "CommandBarSpaceRow.Frames?", "cases": [
+  {"name": "edge 1", "in": {"height":4.01,"iconSize":{"height":10000,"width":10000.01},"leads":true,"maxX":6.815,"nameSize":{"height":8572.939,"width":8572.939},"tailWidth":10,"titleEnd":10000}, "out": null},
+  {"name": "edge 2", "in": {"height":19,"iconSize":{"height":2,"width":2},"leads":false,"maxX":255,"nameSize":{"height":66.247,"width":2},"tailWidth":67.247,"titleEnd":24.01}, "out": {"icon":{"height":2,"width":2,"x":30.51,"y":8.5},"name":{"height":66.247,"width":2,"x":42.510000000000005,"y":-23.6235},"pill":{"height":24,"width":29.500000000000004,"x":24.01,"y":-2.5},"tailX":63.510000000000005}},
+  {"name": "edge 3", "in": {"height":50,"iconSize":{"height":50,"width":0},"leads":true,"maxX":134,"nameSize":{"height":2,"width":16},"tailWidth":-143,"titleEnd":16}, "out": {"icon":{"height":50,"width":0,"x":32.5,"y":0},"name":{"height":2,"width":16,"x":42.5,"y":24},"pill":{"height":24,"width":41.5,"x":26,"y":13},"tailX":77.5}},
+  {"name": "edge 4", "in": {"height":101,"iconSize":{"height":143,"width":143},"leads":true,"maxX":21,"nameSize":{"height":5,"width":143},"tailWidth":100,"titleEnd":0.13}, "out": null},
+  {"name": "edge 5", "in": {"height":1113,"iconSize":{"height":12,"width":4},"leads":true,"maxX":11,"nameSize":{"height":0.25,"width":0.25},"tailWidth":1440,"titleEnd":-1}, "out": null},
+  {"name": "edge 6", "in": {"height":291,"iconSize":{"height":0,"width":144},"leads":false,"maxX":401,"nameSize":{"height":23.99,"width":23.99},"tailWidth":25,"titleEnd":24}, "out": {"icon":{"height":0,"width":144,"x":30.5,"y":145.5},"name":{"height":23.99,"width":23.99,"x":184.5,"y":133.505},"pill":{"height":24,"width":193.49,"x":24,"y":133.5},"tailX":227.49}},
+  {"name": "edge 7", "in": {"height":8.867,"iconSize":{"height":1.5,"width":0.5},"leads":false,"maxX":2.5,"nameSize":{"height":1.49,"width":43},"tailWidth":1.5,"titleEnd":3.01}, "out": null},
+  {"name": "edge 8", "in": {"height":112.99,"iconSize":{"height":499.99,"width":0.14},"leads":true,"maxX":219.49,"nameSize":{"height":255,"width":4.08},"tailWidth":10,"titleEnd":91.891}, "out": {"icon":{"height":499.99,"width":0.14,"x":108.391,"y":-193.5},"name":{"height":255,"width":4.08,"x":118.531,"y":-71.005},"pill":{"height":24,"width":29.719999999999985,"x":101.891,"y":44.495},"tailX":141.611}},
+  {"name": "edge 9", "in": {"height":8.867,"iconSize":{"height":1.5,"width":0.5},"leads":false,"maxX":0.487,"nameSize":{"height":255.99,"width":255.99},"tailWidth":1.5,"titleEnd":1e-06}, "out": null},
+  {"name": "from the tests 1", "in": {"height":46,"iconSize":{"height":10,"width":11},"leads":true,"maxX":140,"nameSize":{"height":17,"width":50},"tailWidth":0,"titleEnd":96.5}, "out": null},
+  {"name": "from the tests 2", "in": {"height":46,"iconSize":{"height":10,"width":11},"leads":true,"maxX":300,"nameSize":{"height":17,"width":900},"tailWidth":0,"titleEnd":96.5}, "out": {"icon":{"height":10,"width":11,"x":113,"y":18},"name":{"height":17,"width":157,"x":134,"y":14.5},"pill":{"height":24,"width":193.5,"x":106.5,"y":11},"tailX":310}},
+  {"name": "from the tests 3", "in": {"height":46,"iconSize":{"height":10,"width":11},"leads":false,"maxX":300,"nameSize":{"height":17,"width":900},"tailWidth":100,"titleEnd":42}, "out": {"icon":{"height":10,"width":11,"x":48.5,"y":18},"name":{"height":17,"width":111.5,"x":69.5,"y":14.5},"pill":{"height":24,"width":148,"x":42,"y":11},"tailX":200}}
+]},
+{"id": "CommandBarSpaceRow.iconInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6.5}
+]},
+{"id": "CommandBarSpaceRow.iconToName", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "CommandBarSpaceRow.nameInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 9}
+]},
+{"id": "CommandBarSpaceRow.pillCorner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "CommandBarSpaceRow.pillGap", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "CommandBarSpaceRow.pillHeight", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "CommandBarSpaceRow.selectedPillWhite", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.13}
+]},
+{"id": "CommandBarSpaceRow.title(space:)", "takes": [["space", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"space":"Focus on Finance"}, "out": "Focus on Focus on Finance"},
+  {"name": "edge 2", "in": {"space":"Focus on "}, "out": "Focus on Focus on "},
+  {"name": "edge 3", "in": {"space":"CMD+SHIFT+T"}, "out": "Focus on CMD+SHIFT+T"},
+  {"name": "edge 4", "in": {"space":"Focus on %@ Alanına Odaklan"}, "out": "Focus on Focus on %@ Alanına Odaklan"},
+  {"name": "edge 5", "in": {"space":"Focus on %@ example.com"}, "out": "Focus on Focus on %@ example.com"},
+  {"name": "edge 6", "in": {"space":"Focus"}, "out": "Focus on Focus"},
+  {"name": "from the tests 1", "in": {"space":"Finance"}, "out": "Focus on Finance"}
+]},
+{"id": "CommandBarSpaceRow.words", "takes": [], "gives": "(lead: String, tail: String)", "cases": [
+  {"name": "value", "out": {"lead":"Focus on","tail":""}}
+]}
+]}

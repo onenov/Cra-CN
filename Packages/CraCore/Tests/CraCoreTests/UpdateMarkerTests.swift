@@ -20,4 +20,15 @@ struct UpdateMarkerTests {
         #expect(!UpdateMarker.isFirstLaunch(noted: nil, running: nil))
         #expect(!UpdateMarker.isFirstLaunch(noted: "", running: ""))
     }
+
+    /// Cra opened again while the update that waited for its quit installs: it reads its Keychain key before it is replaced.
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3313"))
+    func anUpdateIsStillComingUntilItsBuildRuns() {
+        #expect(UpdateMarker.isStillComing(noted: "202612282025", running: "202612262240"))
+        #expect(!UpdateMarker.isStillComing(noted: "202612282025", running: "202612282025"))
+        #expect(!UpdateMarker.isStillComing(noted: "202612282025", running: "202612292250"), "a newer one was installed by hand")
+        #expect(!UpdateMarker.isStillComing(noted: nil, running: "202612262240"))
+        #expect(!UpdateMarker.isStillComing(noted: "", running: "202612262240"))
+        #expect(!UpdateMarker.isStillComing(noted: "202612282025", running: nil))
+    }
 }

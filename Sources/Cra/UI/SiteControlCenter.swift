@@ -1685,7 +1685,7 @@ final class SiteControlCenterPopover: NSObject, NSPopoverDelegate {
         guard let root = popover?.contentViewController?.view else { return CraLog.note("site controls press: closed") }
         func find(_ v: NSView, _ name: String? = nil) -> NSView? {
             // An extension's tile by its name too (#531).
-            if (v is SiteActionButton || v is SiteSettingRow || v is SiteExtensionTile), v.accessibilityLabel() == (name ?? label) { return v }
+            if (v is SiteActionButton || v is SiteSettingRow || v is SiteExtensionTile || v is SiteLinkLabel), v.accessibilityLabel() == (name ?? label) { return v }
             for s in v.subviews { if let f = find(s, name) { return f } }
             return nil
         }

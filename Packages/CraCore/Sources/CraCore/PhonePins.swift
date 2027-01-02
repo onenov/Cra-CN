@@ -30,7 +30,10 @@ public struct PhonePins: Codable, Equatable {
         /// Space's Today on the Mac, then follows the page the phone left it on. A Cra before them skips both.
         /// `archive` and `rename` (#2866): Remove on a Today tab in the phone's Spaces, and a tab's name given there. A
         /// Cra before them skips both too.
-        public enum Action: String, Codable { case pin, unpin, today, update, archive, rename }
+        /// `renameFolder`, `moveFolder` and `deleteFolder` (X, @jst_tan 30 Dec 2026): a folder's long press in the phone's
+        /// Spaces. Actions of their own, as a Mac on 1.0.8 or older would count a `rename` of a folder as handled and do
+        /// nothing; these it skips, and they wait for a newer Mac.
+        public enum Action: String, Codable { case pin, unpin, today, update, archive, rename, renameFolder, moveFolder, deleteFolder }
 
         /// A pin's id is the id of the tab it makes.
         public var id: UUID
@@ -40,6 +43,7 @@ public struct PhonePins: Codable, Equatable {
         public var url: String?
         public var title: String?
         public var spaceID: UUID?
+        /// Or the folder to rename (`title`), move (to the pinned tabs of `spaceID`) or delete.
         public var folderID: UUID?
         /// An unpin: the pinned tab. A Today tab and its updates: the tab, which takes the phone tab's id. An archive
         /// or a rename: the tab, whose name (nil: the page's own title) is `title`.
@@ -76,6 +80,20 @@ public struct PhonePins: Codable, Equatable {
         /// The tab `tabID` named `title`; nil gives it the page's own title back.
         public static func rename(id: UUID = UUID(), tabID: UUID, title: String?, at: Date) -> Request {
             Request(id: id, action: .rename, createdAt: at, url: nil, title: title, spaceID: nil, folderID: nil, tabID: tabID)
+        }
+
+        public static func renameFolder(id: UUID = UUID(), folderID: UUID, title: String, at: Date) -> Request {
+            Request(id: id, action: .renameFolder, createdAt: at, url: nil, title: title, spaceID: nil, folderID: folderID, tabID: nil)
+        }
+
+        /// The folder `folderID`, with all in it, to the end of the Space's pinned tabs.
+        public static func moveFolder(id: UUID = UUID(), folderID: UUID, spaceID: UUID, at: Date) -> Request {
+            Request(id: id, action: .moveFolder, createdAt: at, url: nil, title: nil, spaceID: spaceID, folderID: folderID, tabID: nil)
+        }
+
+        /// The folder `folderID` deleted, its tabs to the Mac's Archive.
+        public static func deleteFolder(id: UUID = UUID(), folderID: UUID, at: Date) -> Request {
+            Request(id: id, action: .deleteFolder, createdAt: at, url: nil, title: nil, spaceID: nil, folderID: folderID, tabID: nil)
         }
     }
 
@@ -130,8 +148,12 @@ public struct PhonePins: Codable, Equatable {
         case update(UUID, url: String, title: String)
         /// A Today tab to archive, as closing it there would.
         case archive(UUID)
-        /// A tab's name; nil for the page's own title.
+        /// A tab's name; nil for the page's own title. Or a folder's.
         case rename(UUID, String?)
+        /// A pinned folder to the end of a Space's pinned tabs, as Move to ▸ there puts it.
+        case moveFolder(UUID, space: UUID)
+        /// A pinned folder to delete, as Delete Folder there does: its tabs are archived.
+        case deleteFolder(UUID)
     }
 
     public struct Plan: Equatable {
@@ -164,6 +186,9 @@ public struct PhonePins: Codable, Equatable {
             case .update: step = updateStep(request, in: doc)
             case .archive: step = archiveStep(request, in: doc)
             case .rename: step = renameStep(request, in: doc)
+            case .renameFolder: step = renameFolderStep(request, in: doc)
+            case .moveFolder: step = moveFolderStep(request, in: doc)
+            case .deleteFolder: step = request.folderID.flatMap { folderPlace(of: $0, in: doc) != nil ? .deleteFolder($0) : nil }
             }
             if let step {
                 plan.steps.append(step)
@@ -243,6 +268,20 @@ public struct PhonePins: Codable, Equatable {
         return doc.items.first { $0.id == tabID }?.title == title ? nil : .rename(tabID, title)
     }
 
+    private static func renameFolderStep(_ request: Request, in doc: SidebarDocument) -> Step? {
+        guard let folder = request.folderID, folderPlace(of: folder, in: doc) != nil, let title = name(request.title),
+              doc.items.first(where: { $0.id == folder })?.title != title else { return nil }
+        return .rename(folder, title)
+    }
+
+    /// A move: to another Space that is still there. One in the Space already stays where it is, as on the Mac.
+    private static func moveFolderStep(_ request: Request, in doc: SidebarDocument) -> Step? {
+        guard let folder = request.folderID, let own = folderPlace(of: folder, in: doc), let spaceID = request.spaceID, own != spaceID,
+              let space = doc.spaces.first(where: { $0.id == spaceID && $0.standaloneWindowID == nil }),
+              doc.items.contains(where: { $0.id == space.pinnedContainerID }) else { return nil }
+        return .moveFolder(folder, space: spaceID)
+    }
+
     /// A name as typed, without the space around it; nil when there is nothing left.
     private static func name(_ typed: String?) -> String? {
         let trimmed = (typed ?? "").trimmingCharacters(in: .whitespacesAndNewlines).prefix(maximumTitleLength)
@@ -263,6 +302,21 @@ public struct PhonePins: Codable, Equatable {
     /// The Space a tab is pinned in, nil when it isn't a pinned tab of a Space the phone sees.
     public static func pinnedPlace(of tabID: UUID, in doc: SidebarDocument) -> UUID? {
         guard case .pinned(let spaceID)? = place(of: tabID, in: doc) else { return nil }
+        return spaceID
+    }
+
+    /// The Space a folder is pinned in, nil when the phone has no menu for it: a folder of Today (a tab group), a live
+    /// folder, which fills itself, and one inside a live folder.
+    public static func folderPlace(of folderID: UUID, in doc: SidebarDocument) -> UUID? {
+        let items = Dictionary(doc.items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        guard items[folderID]?.isFolder == true, let box = container(above: folderID, items: items),
+              case .pinned(let spaceID)? = items[box]?.container,
+              doc.spaces.contains(where: { $0.id == spaceID && $0.standaloneWindowID == nil }) else { return nil }
+        var current: UUID? = folderID
+        while let id = current, id != box, let item = items[id] {
+            if item.isLiveFolder { return nil }
+            current = item.parentID
+        }
         return spaceID
     }
 
@@ -308,14 +362,40 @@ public struct PhonePins: Codable, Equatable {
         case .rename(let id, let title):
             guard let index = doc.items.firstIndex(where: { $0.id == id }) else { return }
             doc.items[index].title = title
+        case .moveFolder(let id, let spaceID):
+            guard let index = doc.items.firstIndex(where: { $0.id == id }), let space = doc.spaces.first(where: { $0.id == spaceID }),
+                  let box = doc.items.firstIndex(where: { $0.id == space.pinnedContainerID }) else { return }
+            if let parent = doc.items[index].parentID, let from = doc.items.firstIndex(where: { $0.id == parent }) {
+                doc.items[from].children.removeAll { $0 == id }
+            }
+            doc.items[box].children.append(id)
+            doc.items[index].parentID = space.pinnedContainerID
+        case .deleteFolder(let id):
+            guard let folder = doc.items.first(where: { $0.id == id }) else { return }
+            if let parent = folder.parentID, let from = doc.items.firstIndex(where: { $0.id == parent }) {
+                doc.items[from].children.removeAll { $0 == id }
+            }
+            let gone = subtree(of: id, in: doc)
+            doc.items.removeAll { gone.contains($0.id) }
         }
+    }
+
+    /// An item and all in it, each once: the file comes from another device, and may hold a loop.
+    static func subtree(of id: UUID, in doc: SidebarDocument) -> Set<UUID> {
+        let items = Dictionary(doc.items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        var found: Set<UUID> = [], next = [id]
+        while let id = next.popLast() {
+            if found.insert(id).inserted { next += items[id]?.children ?? [] }
+        }
+        return found
     }
 
     // MARK: On the phone
 
     /// The requests still waiting: not listed as handled by a Mac, not `lifetime` old, and for a pin, its tab not in
     /// the sidebar the phone read. An unpin or an archive waits for a Mac to list it even when the tab looks gone: the
-    /// phone's copy of the sidebar can be older than a Mac's pin of that tab. A rename waits until the tab has the name.
+    /// phone's copy of the sidebar can be older than a Mac's pin of that tab. So do a folder's: moved there and back, it is
+    /// where it was in an old copy. A rename waits until the tab has the name.
     public func pending(document: SidebarDocument?, handled: Set<UUID>, now: Date) -> [Request] {
         let ids = document.map { Set($0.items.map(\.id)) }
         return requests.filter { request in
@@ -325,7 +405,7 @@ public struct PhonePins: Codable, Equatable {
             case .pin: return !ids!.contains(request.id)
             case .today: return request.tabID.map { !ids!.contains($0) } ?? false
             case .update: return document.items.first { $0.id == request.tabID }?.tab?.url != request.url
-            case .unpin, .archive: return true
+            case .unpin, .archive, .renameFolder, .moveFolder, .deleteFolder: return true
             case .rename: return document.items.first { $0.id == request.tabID }.map { $0.title != Self.name(request.title) } ?? true
             }
         }
@@ -376,11 +456,39 @@ public struct PhonePins: Codable, Equatable {
     }
 
     /// A tab's name given on the phone (#2866): the last one typed is the one a Mac gets, and an empty one gives the tab
-    /// the page's own title back.
-    public mutating func rename(tabID: UUID, to typed: String, in document: SidebarDocument, now: Date) {
+    /// the page's own title back. `shown` is the name the box opened on: saved as it was, it asks for nothing, so the page's
+    /// title isn't made the tab's own and goes on following the page (TabRenameDialog, #3127).
+    public mutating func rename(tabID: UUID, to typed: String, shown: String? = nil, in document: SidebarDocument, now: Date) {
+        if let shown, TabRenameDialog.outcome(typed, shown: shown, hasOwnName: true) == .keep { return }
         guard Self.pinnedPlace(of: tabID, in: document) != nil || Self.todayPlace(of: tabID, in: document) != nil else { return }
         requests.removeAll { $0.action == .rename && $0.tabID == tabID }
         requests.append(.rename(tabID: tabID, title: Self.name(typed), at: now))
+    }
+
+    // MARK: A folder's long press on the phone
+
+    /// A folder's name given on the phone: the last one typed is the one a Mac gets. Saved as it was it asks for nothing,
+    /// and emptied it is Folder again, as in the Mac's row (`TabRenameDialog.folderOutcome`).
+    public mutating func renameFolder(_ folderID: UUID, to typed: String, shown: String, in document: SidebarDocument, now: Date) {
+        guard Self.folderPlace(of: folderID, in: document) != nil,
+              case .rename(let title?) = TabRenameDialog.folderOutcome(typed, shown: shown, fallback: L10n.tr("Folder")) else { return }
+        requests.removeAll { $0.action == .renameFolder && $0.folderID == folderID }
+        requests.append(.renameFolder(folderID: folderID, title: title, at: now))
+    }
+
+    /// Move to ▸ on the phone. Every move is kept, not only the last: a page pinned to the folder between two of them
+    /// still finds it in the Space it was in then.
+    public mutating func moveFolder(_ folderID: UUID, to spaceID: UUID, in document: SidebarDocument, now: Date) {
+        let move = Request.moveFolder(folderID: folderID, spaceID: spaceID, at: now)
+        guard Self.moveFolderStep(move, in: document) != nil else { return }
+        requests.append(move)
+    }
+
+    /// Delete Folder on the phone. A name still waiting goes with it.
+    public mutating func deleteFolder(_ folderID: UUID, in document: SidebarDocument, now: Date) {
+        guard Self.folderPlace(of: folderID, in: document) != nil else { return }
+        requests.removeAll { $0.action == .renameFolder && $0.folderID == folderID }
+        requests.append(.deleteFolder(folderID: folderID, at: now))
     }
 }
 

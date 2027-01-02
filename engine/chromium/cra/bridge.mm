@@ -292,6 +292,7 @@ extern "C" int CraEngineMain(int argc, const char** argv);
 - (void)endHandover;
 - (void)pageFinishedNavigation:(content::NavigationHandle*)handle;
 - (void)pageLoadingChanged;
+- (void)pageUserActivated;
 - (void)pageProgress:(double)progress;
 - (void)pageFinishedLoad;
 - (void)pageTitleChanged;
@@ -445,6 +446,8 @@ constexpr int kMenuCaptureImage = cra::kCraMenuFirst + 3;
 constexpr int kMenuTranslateSelection = cra::kCraMenuFirst + 4;
 // The app's answer where a download goes; `save_as` when the page's menu asked a place for it (#2321).
 void (^g_download_destination_handler)(NSString* _Nullable, NSString*, BOOL save_as, void (^)(NSString* _Nullable)) = nil;
+// The app, for a download no page is left to report (ReportDownload).
+void (^g_pageless_download_handler)(CraDownloadInfo*, BOOL incognito) = nil;
 // Chrome windows an extension opened as popups (windows.create type popup), which stay Chrome's.
 NSHashTable<NSWindow*>* g_extension_windows = nil;
 // Set while the bridge makes one of its own hidden Browsers.
@@ -881,6 +884,15 @@ class PageObserver : public content::WebContentsObserver,
   void DidStartLoading() override { [owner_ pageLoadingChanged]; }
   void DidFirstVisuallyNonEmptyPaint() override { [owner_ pageFirstPaint]; }
   void DidStopLoading() override { [owner_ pageLoadingChanged]; }
+  // The first click or key on a page makes the history it added by itself reachable, with no load to say so
+  // (NavigationControllerImpl::NotifyUserActivation; Chrome's own window hears it from the controller, crbug 1477784).
+  // Chromium tells observers first and clears those entries after, so look once it is done (#3109).
+  void FrameReceivedUserActivation(content::RenderFrameHost* frame) override {
+    CraBrowser* __weak owner = owner_;
+    base::SingleThreadTaskRunner::GetCurrentDefault()->PostTask(FROM_HERE, base::BindOnce(^{
+      [owner pageUserActivated];
+    }));
+  }
   void LoadProgressChanged(double progress) override { [owner_ pageProgress:progress]; }
   void DidFinishLoad(content::RenderFrameHost* frame, const GURL& url) override {
     if (frame->IsInPrimaryMainFrame()) {
@@ -2000,6 +2012,12 @@ std::map<content::BrowserContext*, CraBrowser* __weak>& LastPages() {
   return *pages;
 }
 
+// A Web Store install's own CRX download (DownloadPage below).
+bool IsStoreInstall(download::DownloadItem* item) {
+  return item->GetDownloadSource() == download::DownloadSource::EXTENSION_INSTALLER ||
+         extensions::WebstoreInstaller::GetAssociatedApproval(*item);
+}
+
 // The page a download belongs to: the one that started it, else the profile's last page. None for a Web Store
 // install's own CRX download, which is Chrome's (WebstoreInstaller sets its path, #203) and which Chrome's
 // downloads never show: an imported extension's install, or the store page's Add to Chrome. Its source says so
@@ -2007,8 +2025,7 @@ std::map<content::BrowserContext*, CraBrowser* __weak>& LastPages() {
 // approval alone let the first report through, and a failed install (an extension the store no longer has)
 // stayed in Cra's downloads as a file named <id>_<number>.crx at every launch.
 CraBrowser* DownloadPage(download::DownloadItem* item) {
-  if (item->GetDownloadSource() == download::DownloadSource::EXTENSION_INSTALLER ||
-      extensions::WebstoreInstaller::GetAssociatedApproval(*item)) {
+  if (IsStoreInstall(item)) {
     return nil;
   }
   if (CraBrowser* page = BrowserFor(content::DownloadItemUtils::GetWebContents(item))) {
@@ -2021,7 +2038,13 @@ CraBrowser* DownloadPage(download::DownloadItem* item) {
 // A download's progress, for the page that started it, and its leaving Chrome's list (`removed`, GitHub #1382).
 void ReportDownload(download::DownloadItem* item, bool removed) {
   CraBrowser* browser = DownloadPage(item);
-  if (!browser) {
+  // A closed page can outlive its close for a while, held by whoever still uses it: it tells the app nothing any more.
+  if (browser && !browser.isAgent && (browser.isClosed || !browser.delegate)) {
+    browser = nil;
+  }
+  // The page that started it and the one used last are both gone (a link's own tab closes as its download begins, and
+  // the page beside it was closed since): the app still hears of it, or its row would stand still, running for good.
+  if (!browser && (!g_pageless_download_handler || IsStoreInstall(item))) {
     return;
   }
   if (browser.isAgent) {
@@ -2058,6 +2081,11 @@ void ReportDownload(download::DownloadItem* item, bool removed) {
   }
   if (removed) {
     info.state = CraDownloadStateRemoved;
+  }
+  if (!browser) {
+    content::BrowserContext* context = content::DownloadItemUtils::GetBrowserContext(item);
+    g_pageless_download_handler(info, context && context->IsOffTheRecord());
+    return;
   }
   [browser.delegate browser:browser didUpdateDownload:info];
 }
@@ -2480,6 +2508,14 @@ bool PageMenuCommand(content::WebContents* contents, const content::ContextMenuP
       }
       g_view_source_handler(page, NS(command == IDC_VIEW_SOURCE ? params.page_url.spec() : params.frame_url.spec()));
       return true;
+    // Chrome copies the link; the app shows its own toast for it (#3156).
+    case IDC_CONTENT_CONTEXT_COPYLINKLOCATION:
+    case IDC_CONTENT_CONTEXT_COPYLINKTOTEXT:
+      if ([delegate respondsToSelector:@selector(browserCopiedLink:)]) {
+        [delegate browserCopiedLink:page];
+      }
+      [page makeChromeActiveTab];
+      return false;
     // Inspect: Cra's DevTools, docked in the card, on that element.
     case IDC_CONTENT_CONTEXT_INSPECTELEMENT:
       [page showDevToolsInspectingPoint:NSMakePoint(params.x, params.y)];
@@ -4227,6 +4263,16 @@ static BOOL UninstallExtensionIn(content::BrowserContext* context, NSString* ext
   _canGoBack = history.CanGoBack();
   _canGoForward = history.CanGoForward();
   [_delegate browser:self didChangeLoading:_isLoading canGoBack:_canGoBack canGoForward:_canGoForward];
+}
+
+- (void)pageUserActivated {
+  if (!_contents || _contents->IsBeingDestroyed()) {
+    return;
+  }
+  content::NavigationController& history = _contents->GetController();
+  if (history.CanGoBack() != _canGoBack || history.CanGoForward() != _canGoForward) {
+    [self pageLoadingChanged];
+  }
 }
 
 - (void)pageProgress:(double)progress {
@@ -6223,7 +6269,9 @@ class HeldTaskRunner : public base::TaskRunner {
   args.push_back("--disable-blink-features=AutomationControlled");
   std::string disabled =
       // Like Arc, copy images without showing Chrome's confirmation toast (#2058).
-      "ImageCopiedToast,"
+      "ImageCopiedToast,VideoFrameCopiedToast,"
+      // Cra has one toast design: it says "Copied Link" itself (browserCopiedLink:, #3156).
+      "LinkCopiedToast,LinkToHighlightCopiedToast,"
       "WebUIOmniboxPopup,WebUIOmniboxAimPopup,AutofillAiWalletPrivatePasses,"
       "ScalableFrameEviction,OptimizationHints,PreloadingHeuristicsMLModel,HistoryEmbeddings,Glic,LensOverlay,"
       // Cra does not upload UMA, segmentation, or HangWatcher crash dumps; leaves RendererHangWatcher on.
@@ -6637,6 +6685,9 @@ class HeldTaskRunner : public base::TaskRunner {
 + (void)setSaveAsDownloadDestinationHandler:(void (^)(NSString* _Nullable, NSString*, BOOL,
                                                       void (^)(NSString* _Nullable)))handler {
   g_download_destination_handler = [handler copy];
+}
++ (void)setPagelessDownloadHandler:(void (^)(CraDownloadInfo*, BOOL))handler {
+  g_pageless_download_handler = [handler copy];
 }
 + (BOOL)controlDownload:(uint32_t)identifier action:(CraDownloadControl)action {
   cra::DownloadControl control = action == CraDownloadControlPause     ? cra::DownloadControl::kPause

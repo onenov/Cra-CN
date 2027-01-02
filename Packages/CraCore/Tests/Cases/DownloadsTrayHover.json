@@ -1,0 +1,107 @@
+{"format": 1, "source": "DownloadsTrayHover.swift", "functions": [
+{"id": "DownloadsTrayHover.area(list:buttonTop:open:)", "takes": [["list", "CGRect"], ["buttonTop", "CGFloat"], ["open", "Bool"]], "gives": "CGRect", "cases": [
+  {"name": "from the tests 1", "in": {"buttonTop":600,"list":{"height":136,"width":300,"x":0,"y":500},"open":true}, "out": {"height":136,"width":300,"x":0,"y":500}},
+  {"name": "edge 1", "in": {"buttonTop":0.99,"list":{"height":2,"width":0.01,"x":1520,"y":5.01},"open":true}, "out": {"height":2,"width":0.01,"x":1520,"y":5.01}},
+  {"name": "edge 2", "in": {"buttonTop":25,"list":{"height":0,"width":0,"x":5,"y":0},"open":false}, "out": {"height":0,"width":0,"x":5,"y":0}},
+  {"name": "edge 3", "in": {"buttonTop":1441,"list":{"height":10,"width":3.99,"x":4,"y":0},"open":true}, "out": {"height":1441,"width":3.99,"x":4,"y":0}},
+  {"name": "edge 4", "in": {"buttonTop":1440,"list":{"height":1.084,"width":0,"x":520,"y":0},"open":true}, "out": {"height":1440,"width":0,"x":520,"y":0}},
+  {"name": "edge 5", "in": {"buttonTop":0.085,"list":{"height":257,"width":1,"x":256,"y":0.1},"open":false}, "out": {"height":257,"width":1,"x":256,"y":0.1}},
+  {"name": "edge 6", "in": {"buttonTop":-1.991,"list":{"height":40.01,"width":40,"x":1.991,"y":0.343333},"open":true}, "out": {"height":40.01,"width":40,"x":1.991,"y":0.343333}},
+  {"name": "from the tests 2", "in": {"buttonTop":756,"list":{"height":136,"width":300,"x":0,"y":500},"open":true}, "out": {"height":256,"width":300,"x":0,"y":500}}
+]},
+{"id": "DownloadsTrayHover.holds(_:list:buttonTop:open:)", "takes": [["point", "CGPoint"], ["list", "CGRect"], ["buttonTop", "CGFloat"], ["open", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"buttonTop":756,"list":{"height":136,"width":300,"x":0,"y":500},"open":true,"point":{"x":-1,"y":700}}, "out": false},
+  {"name": "from the tests 2", "in": {"buttonTop":756,"list":{"height":136,"width":300,"x":0,"y":500},"open":true,"point":{"x":40,"y":499}}, "out": false},
+  {"name": "from the tests 3", "in": {"buttonTop":756,"list":{"height":136,"width":300,"x":0,"y":500},"open":true,"point":{"x":40,"y":636}}, "out": true},
+  {"name": "from the tests 4", "in": {"buttonTop":756,"list":{"height":136,"width":300,"x":0,"y":500},"open":false,"point":{"x":40,"y":520}}, "out": true},
+  {"name": "edge 1", "in": {"buttonTop":25,"list":{"height":259,"width":0.544,"x":1440,"y":324},"open":true,"point":{"x":260,"y":498}}, "out": false},
+  {"name": "edge 2", "in": {"buttonTop":300.01,"list":{"height":0.6,"width":300,"x":0.99,"y":300},"open":true,"point":{"x":0.99,"y":-0.99}}, "out": false},
+  {"name": "edge 3", "in": {"buttonTop":1440,"list":{"height":1,"width":256,"x":1.000001,"y":600},"open":false,"point":{"x":700,"y":1.000001}}, "out": false},
+  {"name": "edge 4", "in": {"buttonTop":1.25,"list":{"height":520.01,"width":0.45,"x":37.222,"y":37.222},"open":true,"point":{"x":-0.307,"y":199}}, "out": false},
+  {"name": "from the tests 5", "in": {"buttonTop":756,"list":{"height":136,"width":300,"x":0,"y":500},"open":true,"point":{"x":40,"y":756}}, "out": false},
+  {"name": "from the tests 6", "in": {"buttonTop":756,"list":{"height":136,"width":300,"x":0,"y":500},"open":false,"point":{"x":40,"y":700}}, "out": false},
+  {"name": "from the tests 7", "in": {"buttonTop":756,"list":{"height":136,"width":300,"x":0,"y":500},"open":true,"point":{"x":300,"y":700}}, "out": false}
+]},
+{"id": "DownloadsTrayPlacement.gapAboveDock", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "DownloadsTrayPlacement.listBottom(dockTop:playerHeight:bannerHeight:)", "takes": [["dockTop", "Double"], ["playerHeight", "Double"], ["bannerHeight", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"bannerHeight":0.01,"dockTop":400,"playerHeight":400}, "out": 392},
+  {"name": "edge 2", "in": {"bannerHeight":2.01,"dockTop":24.754,"playerHeight":644}, "out": 16.754},
+  {"name": "edge 3", "in": {"bannerHeight":32,"dockTop":4,"playerHeight":-1}, "out": -4},
+  {"name": "edge 4", "in": {"bannerHeight":7,"dockTop":8,"playerHeight":-600}, "out": 0},
+  {"name": "edge 5", "in": {"bannerHeight":1.000001,"dockTop":49.99,"playerHeight":50.99}, "out": 41.99},
+  {"name": "edge 6", "in": {"bannerHeight":45,"dockTop":11,"playerHeight":45}, "out": 3}
+]},
+{"id": "DownloadsTrayPlacement.rows", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "DownloadsTrayPlacement.showsBelowList(listOpen:)", "takes": [["listOpen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"listOpen":false}, "out": true},
+  {"name": "edge 2", "in": {"listOpen":true}, "out": false}
+]},
+{"id": "DownloadsTrayRow.cancelBox", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "DownloadsTrayRow.cancelCorner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "DownloadsTrayRow.cancelGlyph", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "DownloadsTrayRow.cancelInset", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5}
+]},
+{"id": "DownloadsTrayRow.corner", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 10}
+]},
+{"id": "DownloadsTrayRow.fill(open:hovered:pressed:canOpen:)", "takes": [["open", "Bool"], ["hovered", "Bool"], ["pressed", "Bool"], ["canOpen", "Bool"]], "gives": "DownloadsTrayRow.Fill", "cases": [
+  {"name": "edge 1", "in": {"canOpen":false,"hovered":false,"open":false,"pressed":false}, "out": "none"},
+  {"name": "edge 2", "in": {"canOpen":true,"hovered":false,"open":true,"pressed":true}, "out": "pressed"},
+  {"name": "edge 3", "in": {"canOpen":false,"hovered":false,"open":true,"pressed":true}, "out": "hover"},
+  {"name": "edge 4", "in": {"canOpen":true,"hovered":false,"open":false,"pressed":false}, "out": "none"},
+  {"name": "edge 5", "in": {"canOpen":false,"hovered":false,"open":false,"pressed":true}, "out": "none"},
+  {"name": "edge 6", "in": {"canOpen":true,"hovered":false,"open":false,"pressed":true}, "out": "none"},
+  {"name": "edge 7", "in": {"canOpen":false,"hovered":true,"open":false,"pressed":false}, "out": "none"},
+  {"name": "edge 8", "in": {"canOpen":true,"hovered":true,"open":false,"pressed":false}, "out": "none"},
+  {"name": "edge 9", "in": {"canOpen":false,"hovered":true,"open":false,"pressed":true}, "out": "none"},
+  {"name": "edge 10", "in": {"canOpen":true,"hovered":true,"open":false,"pressed":true}, "out": "none"},
+  {"name": "edge 11", "in": {"canOpen":false,"hovered":false,"open":true,"pressed":false}, "out": "none"},
+  {"name": "edge 12", "in": {"canOpen":true,"hovered":false,"open":true,"pressed":false}, "out": "none"},
+  {"name": "edge 13", "in": {"canOpen":false,"hovered":true,"open":true,"pressed":false}, "out": "hover"},
+  {"name": "edge 14", "in": {"canOpen":true,"hovered":true,"open":true,"pressed":false}, "out": "hover"},
+  {"name": "edge 15", "in": {"canOpen":false,"hovered":true,"open":true,"pressed":true}, "out": "hover"},
+  {"name": "edge 16", "in": {"canOpen":true,"hovered":true,"open":true,"pressed":true}, "out": "pressed"}
+]},
+{"id": "DownloadsTrayRow.height(thumbnail:)", "takes": [["thumbnail", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"thumbnail":6}, "out": 14},
+  {"name": "edge 2", "in": {"thumbnail":499.99}, "out": 507.99},
+  {"name": "edge 3", "in": {"thumbnail":3.01}, "out": 11.01},
+  {"name": "edge 4", "in": {"thumbnail":700}, "out": 708},
+  {"name": "edge 5", "in": {"thumbnail":799}, "out": 807},
+  {"name": "edge 6", "in": {"thumbnail":4}, "out": 12}
+]},
+{"id": "DownloadsTrayRow.pad", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "DownloadsTrayRow.picture(finished:running:held:)", "takes": [["finished", "Bool"], ["running", "Bool"], ["held", "Bool"]], "gives": "DownloadsTrayRow.Picture", "cases": [
+  {"name": "from the tests 1", "in": {"finished":false,"held":true,"running":false}, "out": "typeIcon"},
+  {"name": "edge 1", "in": {"finished":false,"held":false,"running":true}, "out": "badge"},
+  {"name": "edge 2", "in": {"finished":true,"held":false,"running":false}, "out": "file"},
+  {"name": "edge 3", "in": {"finished":false,"held":false,"running":false}, "out": "none"},
+  {"name": "edge 4", "in": {"finished":false,"held":true,"running":true}, "out": "badge"},
+  {"name": "edge 5", "in": {"finished":true,"held":true,"running":false}, "out": "file"},
+  {"name": "edge 6", "in": {"finished":true,"held":false,"running":true}, "out": "file"},
+  {"name": "edge 7", "in": {"finished":true,"held":true,"running":true}, "out": "file"}
+]},
+{"id": "DownloadsTrayRow.showsCancel(running:)", "takes": [["running", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"running":false}, "out": false},
+  {"name": "edge 2", "in": {"running":true}, "out": true}
+]},
+{"id": "NowPlayingHover.opens(overCards:cards:downloadsListOpen:)", "takes": [["overCards", "Bool"], ["cards", "Int"], ["downloadsListOpen", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"cards":1,"downloadsListOpen":true,"overCards":true}, "out": false},
+  {"name": "from the tests 2", "in": {"cards":1,"downloadsListOpen":false,"overCards":true}, "out": true},
+  {"name": "from the tests 3", "in": {"cards":0,"downloadsListOpen":false,"overCards":true}, "out": false},
+  {"name": "from the tests 4", "in": {"cards":2,"downloadsListOpen":false,"overCards":false}, "out": false}
+]}
+]}

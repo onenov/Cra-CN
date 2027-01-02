@@ -1,0 +1,38 @@
+{"format": 1, "source": "SplitPaneLook.swift", "functions": [
+{"id": "SplitPaneLook.darkGlow", "takes": [], "gives": "SplitPaneLook.Glow", "cases": [
+  {"name": "value", "out": {"alpha":0.46,"sigma":6.5,"white":1}}
+]},
+{"id": "SplitPaneLook.glow(panes:focused:fullscreen:darkSpace:)", "takes": [["panes", "Int"], ["focused", "Bool"], ["fullscreen", "Bool"], ["darkSpace", "Bool"]], "gives": "SplitPaneLook.Glow?", "cases": [
+  {"name": "edge 1", "in": {"darkSpace":true,"focused":false,"fullscreen":true,"panes":0}, "out": null},
+  {"name": "edge 2", "in": {"darkSpace":true,"focused":true,"fullscreen":false,"panes":10}, "out": {"alpha":0.46,"sigma":6.5,"white":1}},
+  {"name": "from the tests 1", "in": {"darkSpace":true,"focused":true,"fullscreen":true,"panes":3}, "out": null},
+  {"name": "from the tests 2", "in": {"darkSpace":true,"focused":true,"fullscreen":false,"panes":2}, "out": {"alpha":0.46,"sigma":6.5,"white":1}},
+  {"name": "from the tests 3", "in": {"darkSpace":false,"focused":true,"fullscreen":false,"panes":2}, "out": null},
+  {"name": "from the tests 4", "in": {"darkSpace":true,"focused":false,"fullscreen":false,"panes":2}, "out": null}
+]},
+{"id": "SplitPaneLook.glowSpaceIsDark(shown:)", "takes": [["shown", "SpaceTheme"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"shown":{"accent":"#000000","appearance":"light","colors":["#675555","#FF7676"],"intensity":24.56,"noise":0,"solid":false,"vibrant":true}}, "out": false},
+  {"name": "edge 2", "in": {"shown":{"appearance":"javascript:alert(1)","dark":{"accent":"#34E895","colors":["#34E895","#34E895"],"intensity":0.8,"noise":0,"solid":true,"vibrant":false},"extendedColors":[[],[0.16,20.01],[],[],[0.16],[]],"intensity":13,"noise":9.99,"solid":true,"vibrant":false}}, "out": true},
+  {"name": "edge 3", "in": {"shown":{"accent":"#F5A3C7","appearance":"light","colors":["#E7C3D8","#CFC0D2","#A5E695"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}}, "out": false},
+  {"name": "edge 4", "in": {"shown":{"accent":"#C5C6E5","appearance":"light","colors":["#C5C6E5","#C5C6E5"],"intensity":0.8,"key":["#C5C6E5"],"noise":0,"solid":true,"vibrant":false}}, "out": false},
+  {"name": "edge 5", "in": {"shown":{"appearance":"dark","colors":["#E0E0E0"],"intensity":1,"noise":0,"solid":false,"vibrant":false}}, "out": true},
+  {"name": "edge 6", "in": {"shown":{"accent":"#005400","appearance":"light","colors":["#4D864D","#336A33"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}}, "out": false},
+  {"name": "edge 7", "in": {"shown":{"accent":"1","appearance":"#3a3660","dark":{"accent":"#F8D558","colors":["#F8D558","#F8D558"],"intensity":0.8,"noise":-60,"solid":true,"vibrant":false},"extendedColors":[[0,1.5],[7],[-59,0.8],[60],[3.558,-0.01],[0.19]],"intensity":0.19,"lightTranslucency":true,"noise":-0.81,"overlay":"denim","solid":true,"vibrant":false,"wheel":"analogous"}}, "out": true},
+  {"name": "edge 8", "in": {"shown":{"accent":"#0000FF","appearance":"light","colors":["#4D67ED","#33FF76"],"intensity":0.8,"noise":0,"solid":false,"vibrant":true}}, "out": false},
+  {"name": "from the tests 1", "in": {"shown":{"appearance":"dark","colors":["#1B1E3A","#1B1E3A"],"intensity":0.8,"noise":0,"solid":true,"vibrant":false}}, "out": true},
+  {"name": "from the tests 2", "in": {"shown":{"appearance":"dark","colors":["#1C242B","#3A3660"],"intensity":0.6,"noise":0,"solid":false,"vibrant":false}}, "out": true},
+  {"name": "from the tests 3", "in": {"shown":{"appearance":"light","colors":["#F4F1EA","#E6DCC8"],"intensity":0.6,"noise":0.15,"solid":false,"vibrant":false}}, "out": false}
+]},
+{"id": "SplitPaneLook.pillLength", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 24}
+]},
+{"id": "SplitPaneLook.pillThickness", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "SplitPaneLook.pillWhite(darkSpace:hovered:)", "takes": [["darkSpace", "Bool"], ["hovered", "Bool"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"darkSpace":false,"hovered":false}, "out": 0.18},
+  {"name": "edge 2", "in": {"darkSpace":true,"hovered":true}, "out": 0.53},
+  {"name": "edge 3", "in": {"darkSpace":false,"hovered":true}, "out": 0.4},
+  {"name": "edge 4", "in": {"darkSpace":true,"hovered":false}, "out": 0.22}
+]}
+]}

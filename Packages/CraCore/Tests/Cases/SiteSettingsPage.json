@@ -1,0 +1,17 @@
+{"format": 1, "source": "SiteSettingsPage.swift", "functions": [
+{"id": "SiteSettingsPage.opensInPeek", "takes": [], "gives": "Bool", "cases": [
+  {"name": "value", "out": true}
+]},
+{"id": "SiteSettingsPage.opensInPeek(fromPeek:)", "takes": [["fromPeek", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"fromPeek":false}, "out": true},
+  {"name": "edge 2", "in": {"fromPeek":true}, "out": false}
+]},
+{"id": "SiteSettingsPage.url(for:)", "takes": [["pageURL", "String"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"pageURL":"a"}, "out": null},
+  {"name": "edge 2", "in": {"pageURL":"https://github.com/crabrowser/cra/issues/1815"}, "out": "chrome://settings/content/siteDetails?site=https%3A%2F%2Fgithub%2Ecom"},
+  {"name": "edge 3", "in": {"pageURL":"chrome://settings/content/siteDetails?site=http%3A%2F%2F127%2E0%2E0%2E1"}, "out": "chrome://settings/content/siteDetails?site=chrome%3A%2F%2Fsettings"},
+  {"name": "edge 4", "in": {"pageURL":"HTTPS://GITHUB.COM/CRABROWSER/CRA/ISSUES/1815"}, "out": "chrome://settings/content/siteDetails?site=HTTPS%3A%2F%2FGITHUB%2ECOM"},
+  {"name": "edge 5", "in": {"pageURL":"http://127.0.0.1:8080/page.html"}, "out": "chrome://settings/content/siteDetails?site=http%3A%2F%2F127%2E0%2E0%2E1"},
+  {"name": "edge 6", "in": {"pageURL":"Https://github.com/crabrowser/cra/issues/1815"}, "out": "chrome://settings/content/siteDetails?site=Https%3A%2F%2Fgithub%2Ecom"}
+]}
+]}

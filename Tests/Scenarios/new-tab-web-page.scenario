@@ -13,7 +13,7 @@ cra://debug?newTabOpens=webPage
 expect-log new tab opens: webPage$
 # ⌘T: the extension's new tab page, in a tab of its own, with no bar over it.
 cra://action/newTab
-expect-log new tab opens web page: chrome://newtab/$
+expect-log new tab opens web page: newtab$
 wait 3
 cra://debug?selectedTab=extension
 # The tab keeps chrome://newtab/ as its address, as Chrome does for an overriding extension; the pixel below is its page.
@@ -25,7 +25,7 @@ expect-log Cra page pixel extension: (29|3[0-3])/(4[0-4])/(6[6-9]|70)$
 # An address typed in Settings: ⌘T loads that page.
 cra://debug?newTabOpens=webPage&address=${PAGE}?n=mine
 cra://action/newTab
-expect-log new tab opens web page: http://127\.0\.0\.1:[0-9]+/page\.html\?n=mine$
+expect-log new tab opens web page: 127\.0\.0\.1$
 expect-log GET /page\.html\?n=mine
 wait 2
 cra://debug?selectedTab=mine

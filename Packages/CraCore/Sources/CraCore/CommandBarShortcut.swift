@@ -39,6 +39,15 @@ public enum CommandBarShortcut {
         openMode == .newTab && overPage
     }
 
+    /// Whether ⌘L closes the open bar instead of opening it: a second ⌘L closes ⌘L's bar, as Arc's does (#3242, from a
+    /// reporter with Arc beside Cra). Cra opened it again. `opens` is the mode of the bar ⌘L would open here: the open
+    /// tab's address, or a new tab's bar with no page to edit. A bar in the other mode is another one, and ⌘L opens its
+    /// own over it. `overPage` as for ⌘T: not the home page's search, the panel at the sidebar's address, or the bar that
+    /// is all an empty Little Window has.
+    public static func editURLClosesBar(openMode: CommandBarMode?, opens: CommandBarMode, overPage: Bool) -> Bool {
+        openMode == opens && overPage
+    }
+
     /// The tab switcher's shortcuts: ⌃Tab, ⌃⇧Tab and their every-space forms.
     public static let switcherActions: Set<String> = ["recentTab", "recentTabBackward", "recentTabAllSpaces",
                                                       "recentTabAllSpacesBackward"]

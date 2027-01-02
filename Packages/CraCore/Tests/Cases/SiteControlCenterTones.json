@@ -1,0 +1,27 @@
+{"format": 1, "source": "SiteControlCenterTones.swift", "functions": [
+{"id": "SiteControlCenterTones.darkFooterHoverWhite", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.08}
+]},
+{"id": "SiteControlCenterTones.darkFooterWhite", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.04}
+]},
+{"id": "SiteControlCenterTones.darkOffWhite", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.28}
+]},
+{"id": "SiteControlCenterTones.darkSubtitleWhite", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.47}
+]},
+{"id": "SiteControlCenterTones.lightAccent(themeColor:)", "takes": [["themeColor", "String?"]], "gives": "RGB?", "cases": [
+  {"name": "from the tests 1", "in": {"themeColor":"#C8CAFF"}, "out": {"b":1.023921568627451,"g":0.22470588235294117,"r":0.1843137254901961}},
+  {"name": "from the tests 2", "in": {"themeColor":"#E63333"}, "out": {"b":0.20000007772738637,"g":0.1999998668638308,"r":0.9019608248572318}},
+  {"name": "edge 1", "in": {"themeColor":"C8CAFF"}, "out": {"b":0.9985948613266372,"g":0.7080716440290697,"r":0.6970495374481867}},
+  {"name": "edge 2", "in": {"themeColor":" http://localhost:3000 "}, "out": {"b":0.4999999537499967,"g":0.5000000462499966,"r":0.4999999306249933}},
+  {"name": "edge 3", "in": {"themeColor":null}, "out": null}
+]},
+{"id": "SiteControlCenterTones.lightOffOpacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.3}
+]},
+{"id": "SiteControlCenterTones.lightOutlineOpacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.31}
+]}
+]}

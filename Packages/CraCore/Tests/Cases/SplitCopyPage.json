@@ -1,0 +1,9 @@
+{"format": 1, "source": "SplitCopyPage.swift", "functions": [
+{"id": "SplitCopyPage.decide(copyHasPage:pinnedPage:)", "takes": [["copyHasPage", "Bool"], ["pinnedPage", "(live: Bool, pictureInPicture: Bool)?"]], "gives": "SplitCopyPage", "cases": [
+  {"name": "edge 1", "in": {"copyHasPage":false,"pinnedPage":{"live":false,"pictureInPicture":false}}, "out": "sleep"},
+  {"name": "edge 2", "in": {"copyHasPage":false,"pinnedPage":null}, "out": "sleep"},
+  {"name": "edge 3", "in": {"copyHasPage":false,"pinnedPage":{"live":true,"pictureInPicture":false}}, "out": "handOver"},
+  {"name": "edge 4", "in": {"copyHasPage":false,"pinnedPage":{"live":false,"pictureInPicture":true}}, "out": "stay"},
+  {"name": "from the tests 1", "in": {"copyHasPage":true,"pinnedPage":{"live":true,"pictureInPicture":false}}, "out": "sleep"}
+]}
+]}

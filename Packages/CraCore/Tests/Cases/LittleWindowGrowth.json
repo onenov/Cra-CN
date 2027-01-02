@@ -1,0 +1,31 @@
+{"format": 1, "source": "LittleWindowGrowth.swift", "functions": [
+{"id": "LittleWindowGrowth.anchor(pointer:in:)", "takes": [["pointer", "CGPoint"], ["frame", "CGRect"]], "gives": "CGPoint", "cases": [
+  {"name": "edge 1", "in": {"frame":{"height":21.123,"width":0.9,"x":101,"y":10},"pointer":{"x":-0.9,"y":1}}, "out": {"x":101,"y":10}},
+  {"name": "edge 2", "in": {"frame":{"height":500,"width":200,"x":-0.9,"y":0},"pointer":{"x":0,"y":0}}, "out": {"x":0,"y":0}},
+  {"name": "edge 3", "in": {"frame":{"height":0.5,"width":45.5,"x":9,"y":45.5},"pointer":{"x":9,"y":4.5}}, "out": {"x":9,"y":45.5}},
+  {"name": "edge 4", "in": {"frame":{"height":399,"width":0.98,"x":383,"y":0},"pointer":{"x":382,"y":-0.5}}, "out": {"x":383,"y":0}},
+  {"name": "edge 5", "in": {"frame":{"height":0.99,"width":0.01,"x":3600.01,"y":3600.01},"pointer":{"x":1420,"y":1420.01}}, "out": {"x":3600.01,"y":3600.01}},
+  {"name": "edge 6", "in": {"frame":{"height":54.377,"width":599,"x":601,"y":-0.9905},"pointer":{"x":2400,"y":4.99}}, "out": {"x":1200,"y":4.99}},
+  {"name": "from the tests 1", "in": {"frame":{"height":840,"width":1400,"x":20,"y":60},"pointer":{"x":700,"y":400}}, "out": {"x":700,"y":400}}
+]},
+{"id": "LittleWindowGrowth.firstFrame", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.0095}
+]},
+{"id": "LittleWindowGrowth.firstScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.2284339079379043}
+]},
+{"id": "LittleWindowGrowth.omega", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 45.5}
+]},
+{"id": "LittleWindowGrowth.scale(at:)", "takes": [["t", "Double"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"t":64}, "out": 1},
+  {"name": "edge 2", "in": {"t":-1}, "out": 0.17},
+  {"name": "edge 3", "in": {"t":49.99}, "out": 1},
+  {"name": "edge 4", "in": {"t":0.1}, "out": 0.9513221730057827},
+  {"name": "edge 5", "in": {"t":0.042}, "out": 0.6425761381684534},
+  {"name": "edge 6", "in": {"t":0.02}, "out": 0.3618783476394769}
+]},
+{"id": "LittleWindowGrowth.startScale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.17}
+]}
+]}

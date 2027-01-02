@@ -1,0 +1,148 @@
+{"format": 1, "source": "Reader.swift", "functions": [
+{"id": "ReaderArticle.articleScore", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 600}
+]},
+{"id": "ReaderArticle.jsonScript", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": {"characters":3439,"sha256":"914125a6c2fc16969d9b82eacc01b54393a455dd710838bc090423d8b1745e55"}}
+]},
+{"id": "ReaderArticle.offersReader(score:)", "takes": [["score", "Double?"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"score":17}, "out": false},
+  {"name": "edge 2", "in": {"score":null}, "out": false},
+  {"name": "edge 3", "in": {"score":0.5}, "out": false},
+  {"name": "edge 4", "in": {"score":999}, "out": true},
+  {"name": "from the tests 1", "in": {"score":"NaN"}, "out": false}
+]},
+{"id": "ReaderArticle.page(settings:top:)", "takes": [["self", "ReaderArticle"], ["settings", "ReaderSettings"], ["top", "Int"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"byline":"file:///Users/me/a.pdf","html":"<b class=\"x\">&amp;</b>","site":"Ada","text":"<b class=\"x\">&amp;</b>","title":""},"settings":{"font":"sans","size":12.953,"theme":"dark","width":"medium"},"top":699}, "out": {"characters":2337,"sha256":"e37028d3d3090c040d3853d0a3b22484586f1eef6d7d1b5b47ce98db16401121"}},
+  {"name": "edge 2", "in": {"self":{"byline":"https://github.com/crabrowser/cra/issues/1202>","html":"Keepers","site":"#d6c5a3","text":"default-src 'none'; img-src https: http: data:; style-src 'unsafe-inline'","title":">"},"settings":{"font":"serif","size":600,"theme":"automatic","width":"wide"},"top":499}, "out": {"characters":2519,"sha256":"165ce650ffe066784e33654aff1c483b032c40b9154ff908c0c2788da5124e5a"}},
+  {"name": "edge 3", "in": {"self":{"byline":"byline","html":"{\"a\":1}","site":"ui-serif, \"New York\", Georgia, serif","text":"https://github.com/crabrowser/cra/issues/1202","title":"Fish & <chips>"},"settings":{"font":"serif","size":35,"theme":"sepia","width":"wide"},"top":35}, "out": {"characters":2366,"sha256":"e52d9d472180bf5dd7f071da0f3c3c1cf018c398f4416a22a2b4ac2414ddabd6"}},
+  {"name": "edge 4", "in": {"self":{"byline":"","html":"<","site":"; --code: ","text":"READER-SETTINGS","title":">"},"settings":{"font":"sans","size":14.01,"theme":"light","width":"medium"},"top":120}, "out": {"characters":2301,"sha256":"2734622cac47b8121a97375b86e5df3fbd134a5cae2a68f9e0b67e4def4daabe"}},
+  {"name": "edge 5", "in": {"self":{"byline":"<h1 class=\"title\">Fish &amp; &lt;chips&gt;</h1>","html":"bylne","site":"about:blank","text":"html","title":"byline"},"settings":{"font":"sans","size":500,"theme":"automatic","width":"narrow"},"top":-1}, "out": {"characters":2564,"sha256":"48255c5dcec59ed6f452567820434faea2940f56f87484fac186003fc90f35fa"}},
+  {"name": "edge 6", "in": {"self":{"byline":"<p>Keepers</p> <p>Keepers</p>","html":"rgba(0,0,0,0.05)","site":"https://github.com/crabrowser/cra/issues/1202","text":"script-src","title":"#d6c5a3"},"settings":{"font":"sans","size":-3600,"theme":"sepia","width":"narrow"},"top":-3600}, "out": {"characters":2418,"sha256":"e524de637b511f82beb2736473999885888843bac42d968f85ecd8594f01b5ce"}},
+  {"name": "edge 7", "in": {"self":{"byline":"script-src","html":" Sepia ","site":"Sub.example.co.uk","text":"#8c7a62","title":"<style id=\"reader-settings\"><p class=\"meta\">Ada · gazette.example</p>"},"settings":{"font":"sans","size":-840,"theme":"automatic","width":"narrow"},"top":1}, "out": {"characters":2672,"sha256":"187b12075ea544e0e425ab4167ab84cc38beab220de3fbc42a75fe80e20e54c8"}},
+  {"name": "edge 8", "in": {"self":{"byline":"<p>Keepers</p>","html":"true<p>Keepers</p>","site":"&","text":"sit","title":"; --link: <style id=\"reader-settings\">"},"settings":{"font":"serif","size":6,"theme":"automatic","width":"narrow"},"top":0}, "out": {"characters":2583,"sha256":"2e5d498efaa4c2095dc62efd74b247e396c638d2790ecc62a5e65b29c512bfab"}},
+  {"name": "edge 9", "in": {"self":{"byline":"true","html":"#48484c","site":"<style id=\"reader-settings\">","text":"","title":"Keepers"},"settings":{"font":"serif","size":599,"theme":"automatic","width":"narrow"},"top":-2}, "out": {"characters":2506,"sha256":"b0a1a3913e7f9b4abddc393cad76906e235c66e078efba166a5e050dabe1ef5c"}},
+  {"name": "edge 10", "in": {"self":{"byline":" · ","html":"","site":"T","text":"T","title":" · "},"settings":{"font":"serif","size":23,"theme":"light","width":"wide"},"top":1}, "out": {"characters":2275,"sha256":"d920c37dd6ccdb23b5efafba95122dd2efb8a330b1081ff0cbe7a4772a8724e3"}},
+  {"name": "from the tests 1", "in": {"self":{"byline":"","html":"<p>x</p>","site":"","text":"x","title":"T"},"settings":{"font":"serif","size":19,"theme":"automatic","width":"medium"},"top":28}, "out": {"characters":2434,"sha256":"33541a10ba8f54ed7d24df06f834d150ec64ef8664202edf92476b8adace061b"}},
+  {"name": "from the tests 2", "in": {"self":{"byline":"Ada","html":"<p>Keepers</p>","site":"gazette.example","text":"Keepers","title":"Fish & <chips>"},"settings":{"font":"serif","size":19,"theme":"automatic","width":"medium"},"top":28}, "out": {"characters":2527,"sha256":"8758590fc5b29daba293598be70959cf726bb7206eac530f22e84d36c74558b4"}},
+  {"name": "from the tests 3", "in": {"self":{"byline":"","html":"<p>https://gazette.example/lighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouselighthouse</p><table><tr><td>Measurement1</td><td>Measurement2</td><td>Measurement3</td><td>Measurement4</td><td>Measurement5</td><td>Measurement6</td><td>Measurement7</td><td>Measurement8</td><td>Measurement9</td><td>Measurement10</td><td>Measurement11</td><td>Measurement12</td></tr></table>","site":"","text":"Keepers","title":"Lighthouses"},"settings":{"font":"serif","size":19,"theme":"automatic","width":"narrow"},"top":28}, "out": {"characters":3156,"sha256":"da2b6c46dcafd355fe3a90e7844248db0da46d533b64d2113300e8d2b2c3becd"}}
+]},
+{"id": "ReaderArticle.probeScript", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "(() => {\n  const textLen = p => (p.checkVisibility && !p.checkVisibility({ visibilityProperty: true })) ? 0 : (p.querySelector('script, style, noscript') ? p.innerText.length : (p.textContent || '').trim().length);\n  const paragraphs = el => [...el.querySelectorAll('p')].reduce((n, p) => n + Math.min(textLen(p), 600), 0);\n  let best = null, bestScore = 0;\n  if (document.getElementsByTagName('p').length) {\n    for (const el of document.querySelectorAll('article, main, [role=main], [itemprop=articleBody], .post-content, .article-body, .entry-content, #content')) {\n      const score = paragraphs(el);\n      if (score > bestScore) { best = el; bestScore = score; }\n    }\n    if (!best || bestScore < 400) {\n      for (const el of document.querySelectorAll('div, section')) {\n        const own = [...el.children].filter(c => c.tagName === 'P').reduce((n, p) => n + textLen(p), 0);\n        if (own > bestScore) { best = el; bestScore = own; }\n      }\n    }\n  }\n  return bestScore;\n})()"}
+]},
+{"id": "ReaderArticle.restyleScript(_:)", "takes": [["settings", "ReaderSettings"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"settings":{"font":"sans","size":1,"theme":"sepia","width":"narrow"}}, "out": "(() => {\n  const style = document.getElementById('reader-settings');\n  if (!style) return false;\n  // Anchor a character near the first visible line, even inside a long paragraph.\n  const range = scrollY > 0 ? document.caretRangeFromPoint(innerWidth / 2, 32) : null;\n  const top = range?.getBoundingClientRect().top;\n  style.textContent = [\":root { --font: -apple-system, system-ui, \\\"Helvetica Neue\\\", sans-serif; --size: 14px; --width: 560px; --ground: #f5ecd9; --ink: #433422; --dim: #8c7a62; --link: #9a5410; --rule: #d6c5a3; --quote: #6b5a44; --code: rgba(90,60,20,0.08); --cell: #d6c5a3; color-scheme: light; }\"][0];\n  if (range) scrollBy(0, range.getBoundingClientRect().top - top);\n  return true;\n})()"},
+  {"name": "edge 2", "in": {"settings":{"font":"serif","size":1,"theme":"automatic","width":"medium"}}, "out": "(() => {\n  const style = document.getElementById('reader-settings');\n  if (!style) return false;\n  // Anchor a character near the first visible line, even inside a long paragraph.\n  const range = scrollY > 0 ? document.caretRangeFromPoint(innerWidth / 2, 32) : null;\n  const top = range?.getBoundingClientRect().top;\n  style.textContent = [\":root { --font: ui-serif, \\\"New York\\\", Georgia, serif; --size: 14px; --width: 680px; --ground: #fbfaf8; --ink: #1c1c1e; --dim: #8a8a8e; --link: #3f6df5; --rule: #c9c6cf; --quote: #55545a; --code: rgba(0,0,0,0.05); --cell: #d0d0d4; }\\n@media (prefers-color-scheme: dark) { :root { --ground: #1c1c1e; --ink: #ececee; --dim: #98989e; --link: #7f9dff; --rule: #48484c; --quote: #b0b0b6; --code: rgba(255,255,255,0.08); --cell: #48484c; } }\"][0];\n  if (range) scrollBy(0, range.getBoundingClientRect().top - top);\n  return true;\n})()"},
+  {"name": "edge 3", "in": {"settings":{"font":"serif","size":932.91,"theme":"dark","width":"narrow"}}, "out": "(() => {\n  const style = document.getElementById('reader-settings');\n  if (!style) return false;\n  // Anchor a character near the first visible line, even inside a long paragraph.\n  const range = scrollY > 0 ? document.caretRangeFromPoint(innerWidth / 2, 32) : null;\n  const top = range?.getBoundingClientRect().top;\n  style.textContent = [\":root { --font: ui-serif, \\\"New York\\\", Georgia, serif; --size: 32px; --width: 560px; --ground: #1c1c1e; --ink: #ececee; --dim: #98989e; --link: #7f9dff; --rule: #48484c; --quote: #b0b0b6; --code: rgba(255,255,255,0.08); --cell: #48484c; color-scheme: dark; }\"][0];\n  if (range) scrollBy(0, range.getBoundingClientRect().top - top);\n  return true;\n})()"},
+  {"name": "edge 4", "in": {"settings":{"font":"serif","size":26,"theme":"light","width":"medium"}}, "out": "(() => {\n  const style = document.getElementById('reader-settings');\n  if (!style) return false;\n  // Anchor a character near the first visible line, even inside a long paragraph.\n  const range = scrollY > 0 ? document.caretRangeFromPoint(innerWidth / 2, 32) : null;\n  const top = range?.getBoundingClientRect().top;\n  style.textContent = [\":root { --font: ui-serif, \\\"New York\\\", Georgia, serif; --size: 26px; --width: 680px; --ground: #fbfaf8; --ink: #1c1c1e; --dim: #8a8a8e; --link: #3f6df5; --rule: #c9c6cf; --quote: #55545a; --code: rgba(0,0,0,0.05); --cell: #d0d0d4; color-scheme: light; }\"][0];\n  if (range) scrollBy(0, range.getBoundingClientRect().top - top);\n  return true;\n})()"},
+  {"name": "edge 5", "in": {"settings":{"font":"serif","size":257,"theme":"automatic","width":"wide"}}, "out": "(() => {\n  const style = document.getElementById('reader-settings');\n  if (!style) return false;\n  // Anchor a character near the first visible line, even inside a long paragraph.\n  const range = scrollY > 0 ? document.caretRangeFromPoint(innerWidth / 2, 32) : null;\n  const top = range?.getBoundingClientRect().top;\n  style.textContent = [\":root { --font: ui-serif, \\\"New York\\\", Georgia, serif; --size: 32px; --width: 840px; --ground: #fbfaf8; --ink: #1c1c1e; --dim: #8a8a8e; --link: #3f6df5; --rule: #c9c6cf; --quote: #55545a; --code: rgba(0,0,0,0.05); --cell: #d0d0d4; }\\n@media (prefers-color-scheme: dark) { :root { --ground: #1c1c1e; --ink: #ececee; --dim: #98989e; --link: #7f9dff; --rule: #48484c; --quote: #b0b0b6; --code: rgba(255,255,255,0.08); --cell: #48484c; } }\"][0];\n  if (range) scrollBy(0, range.getBoundingClientRect().top - top);\n  return true;\n})()"},
+  {"name": "edge 6", "in": {"settings":{"font":"sans","size":49,"theme":"dark","width":"medium"}}, "out": "(() => {\n  const style = document.getElementById('reader-settings');\n  if (!style) return false;\n  // Anchor a character near the first visible line, even inside a long paragraph.\n  const range = scrollY > 0 ? document.caretRangeFromPoint(innerWidth / 2, 32) : null;\n  const top = range?.getBoundingClientRect().top;\n  style.textContent = [\":root { --font: -apple-system, system-ui, \\\"Helvetica Neue\\\", sans-serif; --size: 32px; --width: 680px; --ground: #1c1c1e; --ink: #ececee; --dim: #98989e; --link: #7f9dff; --rule: #48484c; --quote: #b0b0b6; --code: rgba(255,255,255,0.08); --cell: #48484c; color-scheme: dark; }\"][0];\n  if (range) scrollBy(0, range.getBoundingClientRect().top - top);\n  return true;\n})()"},
+  {"name": "from the tests 1", "in": {"settings":{"font":"serif","size":19,"theme":"sepia","width":"medium"}}, "out": "(() => {\n  const style = document.getElementById('reader-settings');\n  if (!style) return false;\n  // Anchor a character near the first visible line, even inside a long paragraph.\n  const range = scrollY > 0 ? document.caretRangeFromPoint(innerWidth / 2, 32) : null;\n  const top = range?.getBoundingClientRect().top;\n  style.textContent = [\":root { --font: ui-serif, \\\"New York\\\", Georgia, serif; --size: 19px; --width: 680px; --ground: #f5ecd9; --ink: #433422; --dim: #8c7a62; --link: #9a5410; --rule: #d6c5a3; --quote: #6b5a44; --code: rgba(90,60,20,0.08); --cell: #d6c5a3; color-scheme: light; }\"][0];\n  if (range) scrollBy(0, range.getBoundingClientRect().top - top);\n  return true;\n})()"},
+  {"name": "from the tests 2", "in": {"settings":{"font":"serif","size":26,"theme":"automatic","width":"narrow"}}, "out": "(() => {\n  const style = document.getElementById('reader-settings');\n  if (!style) return false;\n  // Anchor a character near the first visible line, even inside a long paragraph.\n  const range = scrollY > 0 ? document.caretRangeFromPoint(innerWidth / 2, 32) : null;\n  const top = range?.getBoundingClientRect().top;\n  style.textContent = [\":root { --font: ui-serif, \\\"New York\\\", Georgia, serif; --size: 26px; --width: 560px; --ground: #fbfaf8; --ink: #1c1c1e; --dim: #8a8a8e; --link: #3f6df5; --rule: #c9c6cf; --quote: #55545a; --code: rgba(0,0,0,0.05); --cell: #d0d0d4; }\\n@media (prefers-color-scheme: dark) { :root { --ground: #1c1c1e; --ink: #ececee; --dim: #98989e; --link: #7f9dff; --rule: #48484c; --quote: #b0b0b6; --code: rgba(255,255,255,0.08); --cell: #48484c; } }\"][0];\n  if (range) scrollBy(0, range.getBoundingClientRect().top - top);\n  return true;\n})()"}
+]},
+{"id": "ReaderArticle.script", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": {"characters":3423,"sha256":"40fea92d9ac7fd50dba1c978bc123ae400cc599a6ee116fe73bcfffd95a45cdb"}}
+]},
+{"id": "ReaderArticle.settingsStyleID", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "reader-settings"}
+]},
+{"id": "ReaderSettings.Font read and written", "takes": [["json", "ReaderSettings.Font"]], "gives": "ReaderSettings.Font", "cases": [
+  {"name": "edge 1", "in": {"json":"serif"}, "out": "serif"},
+  {"name": "edge 2", "in": {"json":"sans"}, "out": "sans"}
+]},
+{"id": "ReaderSettings.Font.title", "takes": [["self", "ReaderSettings.Font"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"serif"}, "out": "Serif"},
+  {"name": "edge 2", "in": {"self":"sans"}, "out": "Sans Serif"}
+]},
+{"id": "ReaderSettings.Theme read and written", "takes": [["json", "ReaderSettings.Theme"]], "gives": "ReaderSettings.Theme", "cases": [
+  {"name": "edge 1", "in": {"json":"automatic"}, "out": "automatic"},
+  {"name": "edge 2", "in": {"json":"light"}, "out": "light"},
+  {"name": "edge 3", "in": {"json":"sepia"}, "out": "sepia"},
+  {"name": "edge 4", "in": {"json":"dark"}, "out": "dark"}
+]},
+{"id": "ReaderSettings.Theme.title", "takes": [["self", "ReaderSettings.Theme"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"automatic"}, "out": "Automatic"},
+  {"name": "edge 2", "in": {"self":"light"}, "out": "Light"},
+  {"name": "edge 3", "in": {"self":"dark"}, "out": "Dark"},
+  {"name": "edge 4", "in": {"self":"sepia"}, "out": "Sepia"}
+]},
+{"id": "ReaderSettings.Width read and written", "takes": [["json", "ReaderSettings.Width"]], "gives": "ReaderSettings.Width", "cases": [
+  {"name": "edge 1", "in": {"json":"narrow"}, "out": "narrow"},
+  {"name": "edge 2", "in": {"json":"medium"}, "out": "medium"},
+  {"name": "edge 3", "in": {"json":"wide"}, "out": "wide"}
+]},
+{"id": "ReaderSettings.Width.points", "takes": [["self", "ReaderSettings.Width"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":"narrow"}, "out": 560},
+  {"name": "edge 2", "in": {"self":"wide"}, "out": 840},
+  {"name": "edge 3", "in": {"self":"medium"}, "out": 680}
+]},
+{"id": "ReaderSettings.Width.title", "takes": [["self", "ReaderSettings.Width"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":"narrow"}, "out": "Narrow"},
+  {"name": "edge 2", "in": {"self":"wide"}, "out": "Wide"},
+  {"name": "edge 3", "in": {"self":"medium"}, "out": "Medium"}
+]},
+{"id": "ReaderSettings.canGrow", "takes": [["self", "ReaderSettings"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"font":"sans","size":1,"theme":"dark","width":"medium"}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"font":"sans","size":200.01,"theme":"sepia","width":"narrow"}}, "out": false}
+]},
+{"id": "ReaderSettings.canShrink", "takes": [["self", "ReaderSettings"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"font":"serif","size":499.99,"theme":"light","width":"medium"}}, "out": true},
+  {"name": "edge 2", "in": {"self":{"font":"sans","size":24,"theme":"sepia","width":"narrow"}}, "out": true},
+  {"name": "edge 3", "in": {"self":{"font":"serif","size":4,"theme":"sepia","width":"wide"}}, "out": false}
+]},
+{"id": "ReaderSettings.colors(dark:)", "takes": [["self", "ReaderSettings"], ["dark", "Bool"]], "gives": "ReaderSettings.Colors", "cases": [
+  {"name": "edge 1", "in": {"dark":true,"self":{"font":"sans","size":0,"theme":"automatic","width":"wide"}}, "out": {"cell":"#48484c","code":"rgba(255,255,255,0.08)","dim":"#98989e","ground":"#1c1c1e","ink":"#ececee","link":"#7f9dff","quote":"#b0b0b6","rule":"#48484c"}},
+  {"name": "edge 2", "in": {"dark":true,"self":{"font":"sans","size":0,"theme":"sepia","width":"narrow"}}, "out": {"cell":"#d6c5a3","code":"rgba(90,60,20,0.08)","dim":"#8c7a62","ground":"#f5ecd9","ink":"#433422","link":"#9a5410","quote":"#6b5a44","rule":"#d6c5a3"}},
+  {"name": "edge 3", "in": {"dark":true,"self":{"font":"serif","size":0,"theme":"light","width":"narrow"}}, "out": {"cell":"#d0d0d4","code":"rgba(0,0,0,0.05)","dim":"#8a8a8e","ground":"#fbfaf8","ink":"#1c1c1e","link":"#3f6df5","quote":"#55545a","rule":"#c9c6cf"}},
+  {"name": "edge 4", "in": {"dark":true,"self":{"font":"serif","size":0.046,"theme":"dark","width":"wide"}}, "out": {"cell":"#48484c","code":"rgba(255,255,255,0.08)","dim":"#98989e","ground":"#1c1c1e","ink":"#ececee","link":"#7f9dff","quote":"#b0b0b6","rule":"#48484c"}},
+  {"name": "from the tests 1", "in": {"dark":false,"self":{"font":"serif","size":19,"theme":"dark","width":"medium"}}, "out": {"cell":"#48484c","code":"rgba(255,255,255,0.08)","dim":"#98989e","ground":"#1c1c1e","ink":"#ececee","link":"#7f9dff","quote":"#b0b0b6","rule":"#48484c"}},
+  {"name": "from the tests 2", "in": {"dark":false,"self":{"font":"serif","size":19,"theme":"automatic","width":"medium"}}, "out": {"cell":"#d0d0d4","code":"rgba(0,0,0,0.05)","dim":"#8a8a8e","ground":"#fbfaf8","ink":"#1c1c1e","link":"#3f6df5","quote":"#55545a","rule":"#c9c6cf"}}
+]},
+{"id": "ReaderSettings.css", "takes": [["self", "ReaderSettings"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"font":"serif","size":21,"theme":"sepia","width":"narrow"}}, "out": ":root { --font: ui-serif, \"New York\", Georgia, serif; --size: 21px; --width: 560px; --ground: #f5ecd9; --ink: #433422; --dim: #8c7a62; --link: #9a5410; --rule: #d6c5a3; --quote: #6b5a44; --code: rgba(90,60,20,0.08); --cell: #d6c5a3; color-scheme: light; }"},
+  {"name": "edge 2", "in": {"self":{"font":"serif","size":17.01,"theme":"automatic","width":"narrow"}}, "out": ":root { --font: ui-serif, \"New York\", Georgia, serif; --size: 17px; --width: 560px; --ground: #fbfaf8; --ink: #1c1c1e; --dim: #8a8a8e; --link: #3f6df5; --rule: #c9c6cf; --quote: #55545a; --code: rgba(0,0,0,0.05); --cell: #d0d0d4; }\n@media (prefers-color-scheme: dark) { :root { --ground: #1c1c1e; --ink: #ececee; --dim: #98989e; --link: #7f9dff; --rule: #48484c; --quote: #b0b0b6; --code: rgba(255,255,255,0.08); --cell: #48484c; } }"},
+  {"name": "edge 3", "in": {"self":{"font":"sans","size":-3600,"theme":"dark","width":"medium"}}, "out": ":root { --font: -apple-system, system-ui, \"Helvetica Neue\", sans-serif; --size: 14px; --width: 680px; --ground: #1c1c1e; --ink: #ececee; --dim: #98989e; --link: #7f9dff; --rule: #48484c; --quote: #b0b0b6; --code: rgba(255,255,255,0.08); --cell: #48484c; color-scheme: dark; }"},
+  {"name": "edge 4", "in": {"self":{"font":"serif","size":17,"theme":"automatic","width":"wide"}}, "out": ":root { --font: ui-serif, \"New York\", Georgia, serif; --size: 17px; --width: 840px; --ground: #fbfaf8; --ink: #1c1c1e; --dim: #8a8a8e; --link: #3f6df5; --rule: #c9c6cf; --quote: #55545a; --code: rgba(0,0,0,0.05); --cell: #d0d0d4; }\n@media (prefers-color-scheme: dark) { :root { --ground: #1c1c1e; --ink: #ececee; --dim: #98989e; --link: #7f9dff; --rule: #48484c; --quote: #b0b0b6; --code: rgba(255,255,255,0.08); --cell: #48484c; } }"},
+  {"name": "edge 5", "in": {"self":{"font":"sans","size":679.99,"theme":"light","width":"narrow"}}, "out": ":root { --font: -apple-system, system-ui, \"Helvetica Neue\", sans-serif; --size: 32px; --width: 560px; --ground: #fbfaf8; --ink: #1c1c1e; --dim: #8a8a8e; --link: #3f6df5; --rule: #c9c6cf; --quote: #55545a; --code: rgba(0,0,0,0.05); --cell: #d0d0d4; color-scheme: light; }"},
+  {"name": "edge 6", "in": {"self":{"font":"sans","size":20,"theme":"sepia","width":"narrow"}}, "out": ":root { --font: -apple-system, system-ui, \"Helvetica Neue\", sans-serif; --size: 19px; --width: 560px; --ground: #f5ecd9; --ink: #433422; --dim: #8c7a62; --link: #9a5410; --rule: #d6c5a3; --quote: #6b5a44; --code: rgba(90,60,20,0.08); --cell: #d6c5a3; color-scheme: light; }"}
+]},
+{"id": "ReaderSettings.darkColors", "takes": [], "gives": "ReaderSettings.Colors", "cases": [
+  {"name": "value", "out": {"cell":"#48484c","code":"rgba(255,255,255,0.08)","dim":"#98989e","ground":"#1c1c1e","ink":"#ececee","link":"#7f9dff","quote":"#b0b0b6","rule":"#48484c"}}
+]},
+{"id": "ReaderSettings.defaultSize", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 19}
+]},
+{"id": "ReaderSettings.larger()", "takes": [["self", "ReaderSettings"]], "gives": "ReaderSettings", "cases": [
+  {"name": "edge 1", "in": {"self":{"font":"sans","size":19.2,"theme":"sepia","width":"wide"}}, "out": {"font":"sans","size":21,"theme":"sepia","width":"wide"}},
+  {"name": "edge 2", "in": {"self":{"font":"serif","size":701,"theme":"light","width":"medium"}}, "out": {"font":"serif","size":32,"theme":"light","width":"medium"}},
+  {"name": "edge 3", "in": {"self":{"font":"sans","size":-1,"theme":"automatic","width":"medium"}}, "out": {"font":"sans","size":15,"theme":"automatic","width":"medium"}},
+  {"name": "edge 4", "in": {"self":{"font":"serif","size":0,"theme":"sepia","width":"narrow"}}, "out": {"font":"serif","size":15,"theme":"sepia","width":"narrow"}},
+  {"name": "edge 5", "in": {"self":{"font":"sans","size":500,"theme":"automatic","width":"narrow"}}, "out": {"font":"sans","size":32,"theme":"automatic","width":"narrow"}},
+  {"name": "edge 6", "in": {"self":{"font":"serif","size":200,"theme":"sepia","width":"narrow"}}, "out": {"font":"serif","size":32,"theme":"sepia","width":"narrow"}}
+]},
+{"id": "ReaderSettings.lightColors", "takes": [], "gives": "ReaderSettings.Colors", "cases": [
+  {"name": "value", "out": {"cell":"#d0d0d4","code":"rgba(0,0,0,0.05)","dim":"#8a8a8e","ground":"#fbfaf8","ink":"#1c1c1e","link":"#3f6df5","quote":"#55545a","rule":"#c9c6cf"}}
+]},
+{"id": "ReaderSettings.sepiaColors", "takes": [], "gives": "ReaderSettings.Colors", "cases": [
+  {"name": "value", "out": {"cell":"#d6c5a3","code":"rgba(90,60,20,0.08)","dim":"#8c7a62","ground":"#f5ecd9","ink":"#433422","link":"#9a5410","quote":"#6b5a44","rule":"#d6c5a3"}}
+]},
+{"id": "ReaderSettings.shownSize", "takes": [["self", "ReaderSettings"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"self":{"font":"serif","size":29.99,"theme":"dark","width":"medium"}}, "out": 29},
+  {"name": "edge 2", "in": {"self":{"font":"sans","size":21,"theme":"light","width":"medium"}}, "out": 21},
+  {"name": "edge 3", "in": {"self":{"font":"serif","size":0.5,"theme":"sepia","width":"wide"}}, "out": 14},
+  {"name": "edge 4", "in": {"self":{"font":"sans","size":680,"theme":"automatic","width":"medium"}}, "out": 32},
+  {"name": "edge 5", "in": {"self":{"font":"serif","size":19,"theme":"automatic","width":"medium"}}, "out": 19},
+  {"name": "edge 6", "in": {"self":{"font":"serif","size":16,"theme":"automatic","width":"wide"}}, "out": 15}
+]},
+{"id": "ReaderSettings.sizes", "takes": [], "gives": "[Double]", "cases": [
+  {"name": "value", "out": [14,15,17,19,21,23,26,29,32]}
+]},
+{"id": "ReaderSettings.smaller()", "takes": [["self", "ReaderSettings"]], "gives": "ReaderSettings", "cases": [
+  {"name": "edge 1", "in": {"self":{"font":"sans","size":0.333333,"theme":"light","width":"narrow"}}, "out": {"font":"sans","size":14,"theme":"light","width":"narrow"}},
+  {"name": "edge 2", "in": {"self":{"font":"serif","size":32,"theme":"sepia","width":"wide"}}, "out": {"font":"serif","size":29,"theme":"sepia","width":"wide"}},
+  {"name": "edge 3", "in": {"self":{"font":"serif","size":18.333,"theme":"dark","width":"medium"}}, "out": {"font":"serif","size":17,"theme":"dark","width":"medium"}},
+  {"name": "edge 4", "in": {"self":{"font":"sans","size":4,"theme":"automatic","width":"medium"}}, "out": {"font":"sans","size":14,"theme":"automatic","width":"medium"}},
+  {"name": "edge 5", "in": {"self":{"font":"sans","size":10.5,"theme":"dark","width":"medium"}}, "out": {"font":"sans","size":14,"theme":"dark","width":"medium"}},
+  {"name": "edge 6", "in": {"self":{"font":"serif","size":4,"theme":"automatic","width":"wide"}}, "out": {"font":"serif","size":14,"theme":"automatic","width":"wide"}}
+]}
+]}

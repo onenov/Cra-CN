@@ -1,0 +1,5 @@
+{"format": 1, "source": "MacUsageDescriptions.swift", "functions": [
+{"id": "MacUsageDescriptions.required", "takes": [], "gives": "[String: String]", "cases": [
+  {"name": "value", "out": {"NSAudioCaptureUsageDescription":"the sound of a screen or window a page shares (#2586)","NSBluetoothAlwaysUsageDescription":"a page's Web Bluetooth, and passkeys on a phone nearby","NSCameraUsageDescription":"a page's camera","NSLocalNetworkUsageDescription":"a page's WebRTC, and sites on this network","NSLocationUsageDescription":"a page's navigator.geolocation","NSMicrophoneUsageDescription":"a page's microphone"}}
+]}
+]}

@@ -1,0 +1,17 @@
+# The home page's dictation button takes its fill in 0.05 s under the pointer and gives it back in 0.2 s (Tests/Motions).
+env CRA_TEST_REDUCE=off
+budget rss=700 stalls50=10
+# The bar that asks to make Cra the default browser would take the tip's place on a Mac where it isn't, so it is put away.
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "homePage": {"defaultBrowserSnoozedUntil": "2099-01-01T00:00:00Z"}}
+cra://debug?windowSize=1280x800
+wait 1
+cra://debug?newTabOpens=homePage
+cra://action/newTab
+wait 2
+cra://debug?homePageMic=1
+expect-log home page mic 1: hovered$
+wait 0.4
+cra://debug?homePageMic=0
+expect-log home page mic 0: left$
+wait 0.4
+reject-log fault:

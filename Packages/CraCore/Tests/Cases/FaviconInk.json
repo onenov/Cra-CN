@@ -1,0 +1,9 @@
+{"format": 1, "source": "FaviconInk.swift", "functions": [
+{"id": "FaviconInk.isLightMark", "takes": [["self", "FaviconInk"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"chroma":-0.6,"coverage":0.5,"darkShare":2.75,"lightShare":-66,"luminance":139}}, "out": false},
+  {"name": "edge 2", "in": {"self":{"chroma":0.9,"coverage":7,"darkShare":235,"lightShare":0.734,"luminance":-1}}, "out": false},
+  {"name": "edge 3", "in": {"self":{"chroma":255,"coverage":297.789,"darkShare":1,"lightShare":39,"luminance":204}}, "out": false},
+  {"name": "edge 4", "in": {"self":{"chroma":0.788,"coverage":0.99,"darkShare":217.079,"lightShare":66.01,"luminance":201}}, "out": false},
+  {"name": "edge 5", "in": {"self":{"chroma":-0.6,"coverage":0.5,"darkShare":0.015,"lightShare":-66,"luminance":139}}, "out": true}
+]}
+]}

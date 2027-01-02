@@ -1,0 +1,60 @@
+{"format": 1, "source": "PictureInPictureCaptions.swift", "functions": [
+{"id": "PictureInPictureCaptions.bottom(in:controlsShown:)", "takes": [["size", "CGSize"], ["controlsShown", "Bool"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"controlsShown":true,"size":{"height":0.9,"width":0.9}}, "out": 17},
+  {"name": "edge 2", "in": {"controlsShown":false,"size":{"height":50,"width":0.958}}, "out": 6},
+  {"name": "edge 3", "in": {"controlsShown":false,"size":{"height":6,"width":6}}, "out": 6},
+  {"name": "edge 4", "in": {"controlsShown":false,"size":{"height":1400.01,"width":19}}, "out": 70},
+  {"name": "edge 5", "in": {"controlsShown":true,"size":{"height":11,"width":1290.757}}, "out": 21},
+  {"name": "edge 6", "in": {"controlsShown":false,"size":{"height":3600,"width":3600}}, "out": 180},
+  {"name": "from the tests 1", "in": {"controlsShown":true,"size":{"height":270,"width":480}}, "out": 21},
+  {"name": "from the tests 2", "in": {"controlsShown":true,"size":{"height":150,"width":266.6666666666667}}, "out": 17}
+]},
+{"id": "PictureInPictureCaptions.boxAlpha", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.6}
+]},
+{"id": "PictureInPictureCaptions.boxRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "PictureInPictureCaptions.fontSize(width:)", "takes": [["width", "CGFloat"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"width":60}, "out": 11},
+  {"name": "edge 2", "in": {"width":49.99}, "out": 11},
+  {"name": "edge 3", "in": {"width":480}, "out": 20},
+  {"name": "edge 4", "in": {"width":500}, "out": 21},
+  {"name": "edge 5", "in": {"width":1999.99}, "out": 32},
+  {"name": "edge 6", "in": {"width":400}, "out": 17}
+]},
+{"id": "PictureInPictureCaptions.line(from:)", "takes": [["said", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"said":"\n"}, "out": ""},
+  {"name": "from the tests 1", "in": {"said":"[\"\",\"\"]"}, "out": ""},
+  {"name": "from the tests 2", "in": {"said":"[\"Hello\",\"\"]"}, "out": "Hello"},
+  {"name": "from the tests 3", "in": {"said":"[\"\",\"Third\"]"}, "out": "Third"},
+  {"name": "from the tests 4", "in": {"said":"[\"Inside\",\"\"]"}, "out": "Inside"},
+  {"name": "from the tests 5", "in": {"said":"[\"Next line\",\"\"]"}, "out": "Next line"},
+  {"name": "from the tests 6", "in": {"said":"[\"From the frame\",\"\"]"}, "out": "From the frame"},
+  {"name": "from the tests 7", "in": {"said":"[\"\",\"First\\nSecond\"]"}, "out": "First\nSecond"},
+  {"name": "from the tests 8", "in": {"said":"[\" \\n \",\"From the player\"]"}, "out": "From the player"}
+]},
+{"id": "PictureInPictureCaptions.maxLength", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 400}
+]},
+{"id": "PictureInPictureCaptions.maxLines", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 4}
+]},
+{"id": "PictureInPictureCaptions.text(_:)", "takes": [["raw", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"raw":"\n]"}, "out": "]"},
+  {"name": "edge 2", "in": {"raw":"   "}, "out": ""},
+  {"name": "edge 3", "in": {"raw":"3\n4\n5\n6"}, "out": "3\n4\n5\n6"},
+  {"name": "edge 4", "in": {"raw":" \n From the track"}, "out": "From the track"},
+  {"name": "edge 5", "in": {"raw":"1\n2\n3\n4\n5\n61\n2\n3\n4\n5\n6"}, "out": "3\n4\n5\n6"},
+  {"name": "edge 6", "in": {"raw":"1"}, "out": "1"},
+  {"name": "edge 7", "in": {"raw":"  "}, "out": ""},
+  {"name": "from the tests 1", "in": {"raw":""}, "out": ""},
+  {"name": "from the tests 2", "in": {"raw":"Hello"}, "out": "Hello"},
+  {"name": "from the tests 3", "in": {"raw":"Third"}, "out": "Third"},
+  {"name": "from the tests 4", "in": {"raw":"Inside"}, "out": "Inside"},
+  {"name": "from the tests 5", "in": {"raw":"Next line"}, "out": "Next line"},
+  {"name": "from the tests 6", "in": {"raw":"First\nSecond"}, "out": "First\nSecond"},
+  {"name": "from the tests 7", "in": {"raw":"From the frame"}, "out": "From the frame"},
+  {"name": "from the tests 8", "in": {"raw":"From the player"}, "out": "From the player"}
+]}
+]}

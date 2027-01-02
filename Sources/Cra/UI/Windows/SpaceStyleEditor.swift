@@ -50,7 +50,7 @@ struct SpaceStyleEditor: View {
     /// Arc's card follows its appearance, which the sun and moon set: here the pad's Light or Dark (#455).
     private var lightCard: Bool { SpaceTheme.isLight(pad.appearance, systemDark: SystemAppearance.shared.isDark) }
     @State private var swatchPage: Int
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ReducedMotion private var reduceMotion
 
     var body: some View {
         VStack(spacing: 0) {
@@ -208,7 +208,7 @@ struct SpaceStyleEditor: View {
     /// What a paging arrow does: Arc slides the row there, a critically damped spring of about 0.2 s (#2206).
     private func turn(to page: Int) {
         guard SpaceColorPresets.pages.indices.contains(page) else { return }
-        withAnimation(reduceMotion ? nil : .spring(response: SpaceColorPresets.pageSlideResponse, dampingFraction: 1)) { swatchPage = page }
+        withMotion(reduceMotion ? nil : .spring(response: SpaceColorPresets.pageSlideResponse, dampingFraction: 1)) { swatchPage = page }
         UserDefaults.standard.set(page, forKey: Self.pageKey)
     }
 
@@ -230,14 +230,14 @@ private struct PageArrow: View {
     let label: String
     let action: () -> Void
     @State private var isHovered = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ReducedMotion private var reduceMotion
 
     var body: some View {
         let hot = enabled && isHovered
         Image(systemName: symbol).font(.system(size: 15, weight: .medium)).frame(width: 36, height: 30)
             .contentShape(Rectangle())
             .foregroundStyle(ink.opacity(enabled ? (hot ? 0.85 : 0.55) : 0.2))
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: hot)
+            .motion(reduceMotion ? nil : .easeOut(duration: 0.12), value: hot)
             .onHover { isHovered = $0 }
             .onTapGesture { if enabled { action() } }
             .editorPointer(enabled ? .link : nil)
@@ -320,7 +320,7 @@ private struct ColorPad: View {
     @State private var draggingKnob: Int?
     /// The press began on a knob and the pointer hasn't moved off it yet: the colours stay (#1330).
     @State private var pressedOnKnob = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ReducedMotion private var reduceMotion
 
     var body: some View {
         GeometryReader { geo in
@@ -352,8 +352,8 @@ private struct ColorPad: View {
                         .frame(width: main ? 44 : 27, height: main ? 44 : 27)
                         // Arc's PadWheel knobs: the pointer on any one grows them all, a held one shrinks (#1220).
                         .scaleEffect(SpaceStyleControls.knobScale(i, hovered: hoveredKnob, dragging: draggingKnob))
-                        .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: hoveredKnob != nil)
-                        .animation(reduceMotion ? nil : .easeOut(duration: 0.10), value: draggingKnob == i)
+                        .motion(reduceMotion ? nil : .easeOut(duration: 0.12), value: hoveredKnob != nil)
+                        .motion(reduceMotion ? nil : .easeOut(duration: 0.10), value: draggingKnob == i)
                         .onHover { inside in
                             if inside { hoveredKnob = i } else if hoveredKnob == i { hoveredKnob = nil }
                         }
@@ -469,7 +469,7 @@ private struct ColorPad: View {
 /// The chosen glyph moves on its own as Arc's does (AppearanceGlyph).
 private struct AppearanceToggles: View {
     @Environment(\.editorInk) private var ink
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ReducedMotion private var reduceMotion
     @Binding var appearance: String
     @State private var hovered: String?
 
@@ -516,7 +516,7 @@ private struct AppearanceToggles: View {
         .onHover { inside in
             if inside { hovered = value } else if hovered == value { hovered = nil }
         }
-        .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: hot)
+        .motion(reduceMotion ? nil : .easeOut(duration: 0.12), value: hot)
     }
 }
 
@@ -629,7 +629,7 @@ private struct WaveSlider: View {
                 }
                 if enabled {
                     Capsule().fill(.white).frame(width: thumb.width, height: thumb.height).position(x: x, y: h / 2)
-                        .animation(.spring(response: SpaceStyleControls.heldSpring.response, dampingFraction: SpaceStyleControls.heldSpring.damping),
+                        .motion(.spring(response: SpaceStyleControls.heldSpring.response, dampingFraction: SpaceStyleControls.heldSpring.damping),
                                    value: hovered || dragging)
                 }
             }
@@ -793,13 +793,13 @@ struct ColorPillButtonStyle: ButtonStyle {
     static let hovered: CGFloat = 1.08
     static let pressed: CGFloat = 0.92
     @State private var isHovered = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ReducedMotion private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .scaleEffect(configuration.isPressed ? Self.pressed : isHovered ? Self.hovered : 1)
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: isHovered)
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.10), value: configuration.isPressed)
+            .motion(reduceMotion ? nil : .easeOut(duration: 0.12), value: isHovered)
+            .motion(reduceMotion ? nil : .easeOut(duration: 0.10), value: configuration.isPressed)
             .onHover { isHovered = $0 }
     }
 }
@@ -841,7 +841,7 @@ struct SpaceStyleButtonStyle: ButtonStyle {
     var opacity: Double
     var enabled = true
     @State private var isHovered = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ReducedMotion private var reduceMotion
 
     @Environment(\.editorInk) private var ink
 
@@ -849,7 +849,7 @@ struct SpaceStyleButtonStyle: ButtonStyle {
         let hot = enabled && isHovered
         return configuration.label
             .foregroundStyle(ink.opacity(hot ? min(1, opacity + 0.3) : opacity))
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: hot)
+            .motion(reduceMotion ? nil : .easeOut(duration: 0.12), value: hot)
             .onHover { isHovered = $0 }
     }
 }

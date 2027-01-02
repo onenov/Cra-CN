@@ -1,0 +1,16 @@
+{"format": 1, "source": "IncognitoPages.swift", "functions": [
+{"id": "IncognitoPages.allows(_:)", "takes": [["url", "String"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"url":""}, "out": true},
+  {"name": "from the tests 2", "in": {"url":"about:blank"}, "out": true},
+  {"name": "from the tests 3", "in": {"url":"chrome://apps"}, "out": false},
+  {"name": "from the tests 4", "in": {"url":"about:settings"}, "out": false},
+  {"name": "from the tests 5", "in": {"url":"view-source:chrome://settings"}, "out": false},
+  {"name": "edge 1", "in": {"url":"view-source:view-source:"}, "out": true},
+  {"name": "from the tests 6", "in": {"url":"chrome://flags"}, "out": true},
+  {"name": "word chrome-signin", "in": {"url":"chrome://chrome-signin"}, "out": false},
+  {"name": "word extensions", "in": {"url":"chrome://extensions"}, "out": false},
+  {"name": "word help", "in": {"url":"chrome://help"}, "out": false},
+  {"name": "word history", "in": {"url":"chrome://history"}, "out": false},
+  {"name": "word password-manager", "in": {"url":"chrome://password-manager"}, "out": false}
+]}
+]}

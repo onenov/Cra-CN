@@ -1,0 +1,16 @@
+# A selection over Chromium's limit: Chromium pages keep what they had, WebKit pages get all of it, and their scriptlets
+# are kept in a file of their own (Blocklists/webkit-page-scriptlets.json), so a relaunch has them for the first load.
+port 47201
+pace 0.5
+budget rss=1000 stalls50=40
+
+cra://debug?blockLists=http://127.0.0.1:47201/rules?of=blocklist-page-rules-webkit-kept.txt%26more=30001
+expect-log filter page scripts: scriptlets
+expect-file Blocklists/webkit-page-scriptlets.json localhost
+cra://open?url=http://localhost:47201/video-player.html?n=webkit
+expect-log opens a page for localhost
+expect-log loaded localhost \(HTTP 200\)
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"'first:'+inlineAds+','+parsedAds+','+fetchedAds"} Cra cdp Runtime.evaluate .*"value":"first:0,0,0"
+relaunch
+until-log cra://debug?cdp=Runtime.evaluate&params={"expression":"'kept:'+inlineAds+','+parsedAds+','+fetchedAds"} Cra cdp Runtime.evaluate .*"value":"kept:0,0,0"
+reject-log fault:

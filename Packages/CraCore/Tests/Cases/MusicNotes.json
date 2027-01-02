@@ -1,0 +1,92 @@
+{"format": 1, "source": "MusicNotes.swift", "functions": [
+{"id": "MusicNotes.alphaRange", "takes": [], "gives": "Float", "cases": [
+  {"name": "value", "out": 0.15}
+]},
+{"id": "MusicNotes.alphaSpeed", "takes": [], "gives": "Float", "cases": [
+  {"name": "value", "out": -0.5}
+]},
+{"id": "MusicNotes.birthRate(_:)", "takes": [["shape", "MusicNotes.Shape"]], "gives": "Float", "cases": [
+  {"name": "edge 1", "in": {"shape":"single"}, "out": 1.4},
+  {"name": "edge 2", "in": {"shape":"beamed"}, "out": 1}
+]},
+{"id": "MusicNotes.emissionLongitude", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.5707963267948966}
+]},
+{"id": "MusicNotes.emissionRange", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1.0471975511965976}
+]},
+{"id": "MusicNotes.emitterRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 6}
+]},
+{"id": "MusicNotes.field(over:)", "takes": [["cell", "CGRect"]], "gives": "CGRect", "cases": [
+  {"name": "edge 1", "in": {"cell":{"height":111,"width":106,"x":6.821,"y":89}}, "out": {"height":171,"width":166,"x":-23.179000000000002,"y":51}},
+  {"name": "edge 2", "in": {"cell":{"height":32.01,"width":141,"x":3.5,"y":30}}, "out": {"height":92.00999999999999,"width":201,"x":-26.5,"y":-8}},
+  {"name": "edge 3", "in": {"cell":{"height":1,"width":0.99,"x":-0.25,"y":-0.25}}, "out": {"height":61,"width":60.99,"x":-30.25,"y":-38.25}},
+  {"name": "edge 4", "in": {"cell":{"height":8,"width":17.01,"x":30,"y":0.51}}, "out": {"height":68,"width":77.01,"x":0,"y":-37.489999999999995}},
+  {"name": "edge 5", "in": {"cell":{"height":107,"width":0,"x":0.8,"y":50}}, "out": {"height":167,"width":60,"x":-29.2,"y":12}},
+  {"name": "edge 6", "in": {"cell":{"height":1441,"width":1440,"x":1439,"y":1439}}, "out": {"height":1501,"width":1500,"x":1409,"y":1401}}
+]},
+{"id": "MusicNotes.ink(dark:)", "takes": [["dark", "Bool"]], "gives": "(white: CGFloat, alpha: CGFloat)", "cases": [
+  {"name": "edge 1", "in": {"dark":false}, "out": {"alpha":0.3,"white":0}},
+  {"name": "edge 2", "in": {"dark":true}, "out": {"alpha":0.8,"white":1}}
+]},
+{"id": "MusicNotes.isMusicSite(_:)", "takes": [["url", "String"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"url":"A"}, "out": false},
+  {"name": "edge 2", "in": {"url":"https://listen.tidal.com/"}, "out": true},
+  {"name": "edge 3", "in": {"url":"https://www.nts.live/radio"}, "out": true},
+  {"name": "edge 4", "in": {"url":"https://artist.bandcamp.com/album/x.æøå É 日本語"}, "out": true},
+  {"name": "edge 5", "in": {"url":"https://MUSIC.YouTube.com/"}, "out": true},
+  {"name": "from the tests 1", "in": {"url":"cra://settings"}, "out": false},
+  {"name": "word music.apple.com", "in": {"url":"https://listen.music.apple.com/"}, "out": true},
+  {"name": "word music.youtube.com", "in": {"url":"https://listen.music.youtube.com/"}, "out": true},
+  {"name": "word pandora.com", "in": {"url":"https://listen.pandora.com/"}, "out": true},
+  {"name": "word soundcloud.com", "in": {"url":"https://listen.soundcloud.com/"}, "out": true},
+  {"name": "word spotify.com", "in": {"url":"https://listen.spotify.com/"}, "out": true}
+]},
+{"id": "MusicNotes.lifetime", "takes": [], "gives": "Float", "cases": [
+  {"name": "value", "out": 2}
+]},
+{"id": "MusicNotes.lift", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "MusicNotes.overhang", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 8}
+]},
+{"id": "MusicNotes.plays(url:soundPlaying:)", "takes": [["url", "String"], ["soundPlaying", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"soundPlaying":false,"url":"paused, even during the speaker's audible hold https://www.youtube.com/watch?v=abc"}, "out": false},
+  {"name": "edge 2", "in": {"soundPlaying":true,"url":"paused, even during the speaker's audible hold"}, "out": false},
+  {"name": "edge 3", "in": {"soundPlaying":true,"url":"https://open.spotify.com/"}, "out": true},
+  {"name": "edge 4", "in": {"soundPlaying":true,"url":"https://www.youtube.com/watch?v=abc"}, "out": false},
+  {"name": "word bandcamp.com", "in": {"soundPlaying":true,"url":"https://open.bandcamp.com/"}, "out": true},
+  {"name": "word music.apple.com", "in": {"soundPlaying":true,"url":"https://open.music.apple.com/"}, "out": true},
+  {"name": "word music.youtube.com", "in": {"soundPlaying":true,"url":"https://open.music.youtube.com/"}, "out": true},
+  {"name": "word nts.live", "in": {"soundPlaying":true,"url":"https://open.nts.live/"}, "out": true},
+  {"name": "word pandora.com", "in": {"soundPlaying":true,"url":"https://open.pandora.com/"}, "out": true},
+  {"name": "word soundcloud.com", "in": {"soundPlaying":true,"url":"https://open.soundcloud.com/"}, "out": true},
+  {"name": "word tidal.com", "in": {"soundPlaying":true,"url":"https://open.tidal.com/"}, "out": true}
+]},
+{"id": "MusicNotes.reach", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 30}
+]},
+{"id": "MusicNotes.scale", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0}
+]},
+{"id": "MusicNotes.scaleRange", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.2}
+]},
+{"id": "MusicNotes.scaleSpeed", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "MusicNotes.sites", "takes": [], "gives": "[String]", "cases": [
+  {"name": "value", "out": ["bandcamp.com","music.apple.com","music.youtube.com","nts.live","pandora.com","soundcloud.com","spotify.com","tidal.com"]}
+]},
+{"id": "MusicNotes.spritePixels", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 12}
+]},
+{"id": "MusicNotes.velocity", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 20}
+]},
+{"id": "MusicNotes.velocityRange", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5}
+]}
+]}

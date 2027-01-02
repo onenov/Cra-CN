@@ -1,0 +1,13 @@
+{"format": 1, "source": "LinkMenu.swift", "functions": [
+{"id": "LinkMenu.item(switchesToTab:newTabTitle:)", "takes": [["switchesToTab", "Bool"], ["newTabTitle", "String"]], "gives": "LinkMenu.Item", "cases": [
+  {"name": "edge 1", "in": {"newTabTitle":"Open Link in New Tab","switchesToTab":false}, "out": {"opensInBackground":true,"title":"Open Link in New Tab"}},
+  {"name": "edge 2", "in": {"newTabTitle":"https://github.com/crabrowser/cra/issues/276/https://github.com/crabrowser/cra/issues/276","switchesToTab":false}, "out": {"opensInBackground":true,"title":"https://github.com/crabrowser/cra/issues/276/https://github.com/crabrowser/cra/issues/276"}},
+  {"name": "edge 3", "in": {"newTabTitle":"#FFFОткрыть ссылку в новой вкладке","switchesToTab":true}, "out": {"opensInBackground":false,"title":"#FFFОткрыть ссылку в новой вкладке"}},
+  {"name": "edge 4", "in": {"newTabTitle":"https://github.com/crabrowser/cra/issues/276Открыть ссылку в новой вкладке","switchesToTab":true}, "out": {"opensInBackground":false,"title":"https://github.com/crabrowser/cra/issues/276Открыть ссылку в новой вкладке"}},
+  {"name": "edge 5", "in": {"newTabTitle":"GITHUB.COM/A/B","switchesToTab":true}, "out": {"opensInBackground":false,"title":"GITHUB.COM/A/B"}},
+  {"name": "edge 6", "in": {"newTabTitle":" Open Link in New Tab ","switchesToTab":true}, "out": {"opensInBackground":false,"title":" Open Link in New Tab "}}
+]},
+{"id": "LinkMenu.newTabTitle", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "Open Link in New Tab"}
+]}
+]}

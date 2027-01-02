@@ -1,0 +1,12 @@
+{"format": 1, "source": "PaneBar.swift", "functions": [
+{"id": "PaneBar.developerHeight", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 40}
+]},
+{"id": "PaneBar.excludesTitlebarWindowDrag(inSplit:)", "takes": [["inSplit", "Bool"]], "gives": "Bool", "cases": [
+  {"name": "from the tests 1", "in": {"inSplit":true}, "out": true},
+  {"name": "from the tests 2", "in": {"inSplit":false}, "out": false}
+]},
+{"id": "PaneBar.height", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 32}
+]}
+]}

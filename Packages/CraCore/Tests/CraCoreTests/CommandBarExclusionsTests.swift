@@ -3,6 +3,21 @@ import Foundation
 import Testing
 
 struct CommandBarExclusionsTests {
+    @Test(.bug("https://github.com/crabrowser/cra/issues/3286"))
+    func neverSuggestUsesTheWholeIPv6Host() throws {
+        let page = "https://[2001:0DB8:0:0:0:0:0:1]:8443/notes"
+        let sites = try #require(CommandBarExclusions.adding(page, to: []))
+        #expect(sites == ["[2001:db8::1]"])
+        let rules = CommandBarExclusions(sites: sites)
+        #expect(rules.excludesSite("http://[2001:db8::1]/other"))
+        #expect(!rules.excludesSite("http://[2001:db8::11]/other"))
+        #expect(CommandBarExclusions.adding(page, to: sites) == nil)
+        #expect(CommandBarExclusions.domain("[::1]:8080") == "[::1]")
+        #expect(CommandBarExclusions.domain("http://[1::2::3]/") == nil)
+        #expect(CommandBarExclusions.domain("http://[invalid]/") == nil)
+        #expect(CommandBarExclusions.domain("http://user@[::1]/") == nil)
+    }
+
     @Test func matchesHostAndSubdomainsNotLookalikes() {
         let rules = CommandBarExclusions(sites: ["HTTPS://WWW.Example.com/blog"])
         #expect(rules.excludesSite("https://example.com/"))

@@ -1,0 +1,23 @@
+{"format": 1, "source": "WindowFullscreenLayout.swift", "functions": [
+{"id": "WindowFullscreenLayout.laysOutAtOnce(_:)", "takes": [["event", "WindowFullscreenLayout.Event"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"event":"willEnter"}, "out": false},
+  {"name": "edge 2", "in": {"event":"didExit"}, "out": false},
+  {"name": "edge 3", "in": {"event":"didEnter"}, "out": false},
+  {"name": "edge 4", "in": {"event":"willExit"}, "out": true},
+  {"name": "edge 5", "in": {"event":"becameKey"}, "out": false},
+  {"name": "edge 6", "in": {"event":"didFailToExit"}, "out": false},
+  {"name": "edge 7", "in": {"event":"didFailToEnter"}, "out": false}
+]},
+{"id": "WindowFullscreenLayout.window(_:styleMaskFullscreen:)", "takes": [["self", "WindowFullscreenLayout"], ["event", "WindowFullscreenLayout.Event"], ["styleMaskFullscreen", "Bool"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"event":"becameKey","self":{},"styleMaskFullscreen":true}, "out": {"self":{"changed":{"fullscreen":true}}}},
+  {"name": "edge 2", "in": {"event":"willExit","self":{},"styleMaskFullscreen":false}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"event":"willEnter","self":{},"styleMaskFullscreen":false}, "out": {"self":{"changed":{"fullscreen":true}}}},
+  {"name": "edge 4", "in": {"event":"didExit","self":{},"styleMaskFullscreen":true}, "out": {"self":{"changed":{"fullscreen":true}}}},
+  {"name": "edge 5", "in": {"event":"didEnter","self":{},"styleMaskFullscreen":true}, "out": {"self":{"changed":{"fullscreen":true}}}},
+  {"name": "edge 6", "in": {"event":"didFailToExit","self":{},"styleMaskFullscreen":true}, "out": {"self":{"changed":{"fullscreen":true}}}},
+  {"name": "edge 7", "in": {"event":"didFailToEnter","self":{},"styleMaskFullscreen":false}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"event":"didExit","self":{"fullscreen":true},"styleMaskFullscreen":false}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 2", "in": {"event":"becameKey","self":{"fullscreen":true},"styleMaskFullscreen":false}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 3", "in": {"event":"didFailToExit","self":{"fullscreen":false},"styleMaskFullscreen":false}, "out": {"self":{"changed":{}}}}
+]}
+]}

@@ -1,4 +1,5 @@
 import CraCore
+import Foundation
 import Testing
 
 /// Which `cra://` links may start the microphone (`MobileLaunchLink`).
@@ -17,5 +18,16 @@ struct MobileLaunchLinkTests {
     func crasOwnAppAndWidgetMayStartIt() {
         #expect(MobileLaunchLink.mayStartMicrophone(sourceApplication: "dk.kildahl.cra"))
         #expect(MobileLaunchLink.mayStartMicrophone(sourceApplication: "dk.kildahl.cra.CraWidgets"))
+    }
+
+    /// A scheme reads the same in any case, and Cra's own never opens a page: `CRA://x` made a blank tab titled "x".
+    @Test(arguments: ["cra://x", "CRA://hunt", "Cra://spaces", "cra:search"])
+    func crasOwnLinkIsNoPage(link: String) throws {
+        #expect(MobileLaunchLink.isCraLink(try #require(URL(string: link))))
+    }
+
+    @Test(arguments: ["https://example.com/", "http://cra/", "https://example.com/?u=cra://x", "crab://x"])
+    func anyOtherLinkIs(link: String) throws {
+        #expect(!MobileLaunchLink.isCraLink(try #require(URL(string: link))))
     }
 }

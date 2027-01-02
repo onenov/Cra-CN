@@ -1,0 +1,50 @@
+{"format": 1, "source": "MCPPeerCache.swift", "functions": [
+{"id": "MCPPeerCache.agentName(shellChain:cached:)", "takes": [["shellChain", "[MCPCommandLine.Process]"], ["cached", "MCPPeerCache.LauncherEntry"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"cached":{"ancestorAgent":"-1","signer":"æøå É 日本語","signingID":"/bin/zsh","via":"-C"},"shellChain":[{"arguments":["EXAMPLE.COM"],"path":"mailto:a@example.com"},{"arguments":["{\"a\":1}","true"],"path":"1.0"},{"arguments":["SUB.EXAMPLE.CO.UK"],"path":"-c1.0"},{"arguments":["-1"],"path":"a,b;c"}]}, "out": "-1"},
+  {"name": "edge 2", "in": {"cached":{"ancestorAgent":"#FFF","signer":"Claude Code.[1,2]","signingID":null,"via":"/bin/zsh"},"shellChain":[{"arguments":["cra tabs_list"],"path":"-C"}]}, "out": "#FFF"},
+  {"name": "edge 3", "in": {"cached":{"ancestorAgent":null,"signer":"http://localhost:3000","signingID":null,"via":"/bin/zsh/bin/zsh"},"shellChain":[{"arguments":["1.0","/bin/zsh"],"path":"A"},{"arguments":["cra tabs_list/Codex","1.0"],"path":"1.0"}]}, "out": "Codex"},
+  {"name": "edge 4", "in": {"cached":{"ancestorAgent":null,"signer":"CODEX","signingID":"-c/-c","via":"A"},"shellChain":[]}, "out": null},
+  {"name": "edge 5", "in": {"cached":{"signer":"-c","via":"codex-c"},"shellChain":[{"arguments":["codex"],"path":"CLAUDE CODE"}]}, "out": "Codex"},
+  {"name": "edge 6", "in": {"cached":{"ancestorAgent":null,"signer":"Claude Code","signingID":null,"via":"Claude Code"},"shellChain":[]}, "out": null},
+  {"name": "edge 7", "in": {"cached":{"ancestorAgent":"%2F%zz/bin/zsh","signer":"192.168.0.1","signingID":null,"via":"cra tabs_list"},"shellChain":[{"arguments":["Claude code"],"path":"-1"},{"arguments":["/bin/zsh"],"path":" example.com "},{"arguments":[],"path":"-c"}]}, "out": "%2F%zz/bin/zsh"},
+  {"name": "edge 8", "in": {"cached":{"ancestorAgent":null,"signer":"1.0","signingID":"/bin/zsh","via":"Claude Code./bin/zsh /bin/zsh"},"shellChain":[{"arguments":["[1,2"],"path":"codex"},{"arguments":["Claude Code","-1"],"path":"/bin/zsh /bin/zsh"}]}, "out": "Codex"},
+  {"name": "from the tests 1", "in": {"cached":{"ancestorAgent":"Claude Code","signer":"team:ABCD123456","signingID":"com.example.agent","via":"Terminal"},"shellChain":[{"arguments":["codex","-c","cra tabs_list"],"path":"/bin/zsh"}]}, "out": "Codex"},
+  {"name": "from the tests 2", "in": {"cached":{"ancestorAgent":"Claude Code","signer":"team:ABCD123456","signingID":"com.example.agent","via":"Terminal"},"shellChain":[{"arguments":["/bin/zsh","-c","cra tabs_list"],"path":"/bin/zsh"}]}, "out": "Claude Code"}
+]},
+{"id": "MCPPeerCache.appName(for:)", "takes": [["self", "MCPPeerCache"], ["key", "MCPPeerCache.AppNameKey"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"key":{"bundlePath":"GITHUB.COM/A/B","infoPlist":{"device":0,"inode":1800,"mtimeNsec":10,"mtimeSec":8,"size":16}},"self":{"maxAppNames":50,"maxBridges":1,"maxLaunchers":8}}, "out": null},
+  {"name": "edge 2", "in": {"key":{"bundlePath":"/Applications/A.app//Applications/A.app","infoPlist":null},"self":{"maxAppNames":4,"maxBridges":5,"maxLaunchers":10}}, "out": null}
+]},
+{"id": "MCPPeerCache.appNameCount", "takes": [["self", "MCPPeerCache"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{"maxAppNames":64,"maxBridges":1,"maxLaunchers":1000}}, "out": 0}
+]},
+{"id": "MCPPeerCache.bridgeCount", "takes": [["self", "MCPPeerCache"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{"maxAppNames":63,"maxBridges":1,"maxLaunchers":64}}, "out": 0}
+]},
+{"id": "MCPPeerCache.bridgeVerdict(for:)", "takes": [["self", "MCPPeerCache"], ["key", "MCPPeerCache.BridgeKey"]], "gives": "MCPPeerCache.BridgeEntry?", "cases": [
+  {"name": "edge 1", "in": {"key":{"cdhash":"/tmp/a","file":{"device":32,"inode":63,"mtimeNsec":0,"mtimeSec":1,"size":2},"path":" /tmp/b "},"self":{"maxAppNames":1,"maxBridges":30,"maxLaunchers":1}}, "out": null}
+]},
+{"id": "MCPPeerCache.launcher(for:)", "takes": [["self", "MCPPeerCache"], ["key", "MCPPeerCache.LauncherKey"]], "gives": "MCPPeerCache.LauncherEntry?", "cases": [
+  {"name": "edge 1", "in": {"key":{"file":{"device":256,"inode":512,"mtimeNsec":512,"mtimeSec":513,"size":128},"path":"1765000000.500/bin/zsh","pid":512,"startTime":"exmple.com"},"self":{"maxAppNames":512,"maxBridges":513,"maxLaunchers":511}}, "out": null}
+]},
+{"id": "MCPPeerCache.launcherCount", "takes": [["self", "MCPPeerCache"]], "gives": "Int", "cases": [
+  {"name": "edge 1", "in": {"self":{"maxAppNames":10001,"maxBridges":2,"maxLaunchers":16}}, "out": 0}
+]},
+{"id": "MCPPeerCache.store(_:for:)", "takes": [["self", "MCPPeerCache"], ["entry", "MCPPeerCache.LauncherEntry"], ["key", "MCPPeerCache.LauncherKey"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"entry":{"ancestorAgent":"../../etc","signer":"/APPLICATIONS/A.APP","signingID":"/APPLICATIONS/A.APP","via":"#FFF"},"key":{"file":{"device":12,"inode":0,"mtimeNsec":64,"mtimeSec":500,"size":256},"path":" ","pid":99,"startTime":"  spaced  out "},"self":{"maxAppNames":2,"maxBridges":1000,"maxLaunchers":1}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"entry":{"ancestorAgent":null,"signer":"cmd+shift+t/usr/local/bin/agent","signingID":"a","via":"1765000000.500-cmd+shift+t/usr/local/bin/agent"},"key":{"file":{"device":3,"inode":0,"mtimeNsec":100,"mtimeSec":2,"size":1440},"path":"1765000000.500 #FFF","pid":3,"startTime":"http://localhost:3000"},"self":{"maxAppNames":10,"maxBridges":99,"maxLaunchers":100}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"entry":{"ancestorAgent":null,"signer":"0","signingID":null,"via":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},"key":{"file":{"device":400,"inode":100,"mtimeNsec":2,"mtimeSec":0,"size":400},"path":"true/usr/local/bin/agent","pid":50,"startTime":"1765000000.500 /Applications/C.app"},"self":{"maxAppNames":256,"maxBridges":514,"maxLaunchers":101}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPPeerCache.storeAppName(_:for:)", "takes": [["self", "MCPPeerCache"], ["name", "String"], ["key", "MCPPeerCache.AppNameKey"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"key":{"bundlePath":"a\nb\tc","infoPlist":{"device":0,"inode":1,"mtimeNsec":1800,"mtimeSec":0,"size":0}},"name":"mailto:a@example.com","self":{"maxAppNames":0,"maxBridges":0,"maxLaunchers":0}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"key":{"bundlePath":"AA","infoPlist":null},"name":"AA","self":{"maxAppNames":2,"maxBridges":64,"maxLaunchers":1}}, "out": {"self":{"changed":{}}}}
+]},
+{"id": "MCPPeerCache.storeBridgeVerdict(_:for:)", "takes": [["self", "MCPPeerCache"], ["entry", "MCPPeerCache.BridgeEntry"], ["key", "MCPPeerCache.BridgeKey"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"entry":{"classification":"unverifiedOwnBridge","identity":{"cdhash":"/tmp/b","executableFile":{"device":12,"inode":3,"mtimeNsec":8,"mtimeSec":11,"size":0},"executablePath":"/Applications/Cra.app/Contents/MacOS/Cra","hardened":false,"signingID":null,"teamID":null}},"key":{"cdhash":"/tmp/a/Applications/Cra.app/Contents/MacOS/Cra","file":{"device":250,"inode":0,"mtimeNsec":6,"mtimeSec":1,"size":0},"path":"||ads.example.com^"},"self":{"maxAppNames":1,"maxBridges":1,"maxLaunchers":12}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 2", "in": {"entry":{"classification":"externalPeer","identity":{"cdhash":" ","executableFile":null,"executablePath":"/tmp/b /tmp/a","hardened":true,"signingID":null,"teamID":null}},"key":{"cdhash":"/TMP/A","file":{"device":102,"inode":51,"mtimeNsec":127,"mtimeSec":51,"size":2},"path":" "},"self":{"maxAppNames":101,"maxBridges":1,"maxLaunchers":101}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 3", "in": {"entry":{"classification":"unverifiedOwnBridge","identity":{"cdhash":"{\"a\":1}","executableFile":{"device":720,"inode":100,"mtimeNsec":100,"mtimeSec":32,"size":1},"executablePath":null,"hardened":false,"signingID":"/tmp/a","teamID":" /tmp/a "}},"key":{"cdhash":"æø É 日本語","file":{"device":101,"inode":24,"mtimeNsec":10,"mtimeSec":6,"size":1},"path":"👩‍👩‍👧🇩🇰"},"self":{"maxAppNames":100,"maxBridges":101,"maxLaunchers":720}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 4", "in": {"entry":{"classification":"externalPeer","identity":{"cdhash":null,"executableFile":{"device":2,"inode":12,"mtimeNsec":10,"mtimeSec":0,"size":1439},"executablePath":null,"hardened":true,"signingID":null,"teamID":null}},"key":{"cdhash":"{\"a\":1}","file":{"device":0,"inode":66,"mtimeNsec":1,"mtimeSec":11,"size":1438},"path":"../../etc"},"self":{"maxAppNames":0,"maxBridges":2,"maxLaunchers":2}}, "out": {"self":{"changed":{}}}},
+  {"name": "edge 5", "in": {"entry":{"classification":"ownBridge","identity":{"cdhash":null,"executableFile":{"device":3,"inode":0,"mtimeNsec":-2,"mtimeSec":4,"size":1440},"executablePath":"a","hardened":true,"signingID":"192.168.0.1","teamID":"/tmp/Cra"}},"key":{"cdhash":"HTTPS://USER:PW@EXAMPLE.COM:8443/A%20B","file":{"device":1,"inode":0,"mtimeNsec":0,"mtimeSec":-99,"size":2},"path":"  spaced  out "},"self":{"maxAppNames":2,"maxBridges":0,"maxLaunchers":5}}, "out": {"self":{"changed":{}}}},
+  {"name": "from the tests 1", "in": {"entry":{"classification":"ownBridge","identity":{"cdhash":"0123456789abcdef0123456789abcdef01234567","executableFile":null,"executablePath":null,"hardened":true,"signingID":"app.cra.browser","teamID":"CRATEAM123"}},"key":{"cdhash":"0123456789abcdef0123456789abcdef01234567","file":{"device":16777234,"inode":42001,"mtimeNsec":123456789,"mtimeSec":1765000000,"size":8192},"path":"/tmp/a"},"self":{"maxAppNames":64,"maxBridges":2,"maxLaunchers":64}}, "out": {"self":{"changed":{}}}}
+]}
+]}

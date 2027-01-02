@@ -1,0 +1,14 @@
+{"format": 1, "source": "ChromeSyncPromos.swift", "functions": [
+{"id": "ChromeSyncPromos.historyPageCountJSON(current:)", "takes": [["current", "String?"]], "gives": "String?", "cases": [
+  {"name": "edge 1", "in": {"current":"3.5"}, "out": "5"},
+  {"name": "edge 2", "in": {"current":"5"}, "out": null},
+  {"name": "edge 3", "in": {"current":null}, "out": "5"},
+  {"name": "from the tests 1", "in": {"current":"0"}, "out": "5"}
+]},
+{"id": "ChromeSyncPromos.historyPageShownCountPref", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "signin.HistoryPageHistorySyncPromoShownCount"}
+]},
+{"id": "ChromeSyncPromos.historyPageShownThreshold", "takes": [], "gives": "Int", "cases": [
+  {"name": "value", "out": 5}
+]}
+]}

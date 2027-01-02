@@ -1,0 +1,10 @@
+{"format": 1, "source": "ToggleRowClick.swift", "functions": [
+{"id": "ToggleRowClick.renameWindow(system:)", "takes": [["system", "Double"]], "gives": "Double", "cases": [
+  {"name": "from the tests 1", "in": {"system":0.5}, "out": 0.25},
+  {"name": "edge 1", "in": {"system":0}, "out": 0},
+  {"name": "from the tests 2", "in": {"system":0.15}, "out": 0.15},
+  {"name": "edge 2", "in": {"system":0.028}, "out": 0.028},
+  {"name": "edge 3", "in": {"system":-0.88}, "out": -0.88},
+  {"name": "edge 4", "in": {"system":-0.5}, "out": -0.5}
+]}
+]}

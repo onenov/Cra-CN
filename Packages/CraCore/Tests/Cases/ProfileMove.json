@@ -1,0 +1,34 @@
+{"format": 1, "source": "ProfileMove.swift", "functions": [
+{"id": "ProfileMove.confirm", "takes": [["self", "ProfileMove"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"several":false,"space":"https://example.com/Move tabs to Space 1?"}}, "out": "Move it"},
+  {"name": "edge 2", "in": {"self":{"several":true,"space":"Move tabs to Space 1?Space 1"}}, "out": "Move them"}
+]},
+{"id": "ProfileMove.message", "takes": [["self", "ProfileMove"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"several":false,"space":"https://www.example.com/path/page.html?q=1&b=two#part"}}, "out": "https://www.example.com/path/page.html?q=1&b=two#part is using a different Profile, so you might get logged out or lose your progress in this tab.\n\nThis can’t be undone!"},
+  {"name": "edge 2", "in": {"self":{"several":true,"space":"Work"}}, "out": "Work is using a different Profile, so you might get logged out or lose your progress in these tabs.\n\nThis can’t be undone!"},
+  {"name": "edge 3", "in": {"self":{"several":false,"space":"Home"}}, "out": "Home is using a different Profile, so you might get logged out or lose your progress in this tab.\n\nThis can’t be undone!"},
+  {"name": "edge 4", "in": {"self":{"several":false,"space":" Move tabs to Space 1? "}}, "out": " Move tabs to Space 1?  is using a different Profile, so you might get logged out or lose your progress in this tab.\n\nThis can’t be undone!"},
+  {"name": "edge 5", "in": {"self":{"several":true,"space":"aMove tabs to Space 1?"}}, "out": "aMove tabs to Space 1? is using a different Profile, so you might get logged out or lose your progress in these tabs.\n\nThis can’t be undone!"},
+  {"name": "edge 6", "in": {"self":{"several":false,"space":"Work"}}, "out": "Work is using a different Profile, so you might get logged out or lose your progress in this tab.\n\nThis can’t be undone!"}
+]},
+{"id": "ProfileMove.question(moving:to:on:)", "takes": [["tabs", "[ProfileMove.Tab]"], ["space", "String"], ["profile", "String?"]], "gives": "ProfileMove?", "cases": [
+  {"name": "from the tests 1", "in": {"profile":"Profile 2","space":"Work","tabs":[]}, "out": null},
+  {"name": "from the tests 2", "in": {"profile":null,"space":"Work","tabs":[{"inContainer":false,"profile":null}]}, "out": null},
+  {"name": "from the tests 3", "in": {"profile":"Profile 2","space":"Work","tabs":[{"inContainer":false,"profile":null},{"inContainer":false,"profile":"Profile 2"}]}, "out": {"several":true,"space":"Work"}},
+  {"name": "edge 1", "in": {"profile":"Move tab to Space 1?Work","space":"Move tab to ","tabs":[{"inContainer":true,"profile":"Profile 2"},{"inContainer":false,"profile":"Move them"},{"inContainer":false,"profile":null}]}, "out": {"several":true,"space":"Move tab to "}},
+  {"name": "edge 2", "in": {"profile":" ? ","space":"\n\n","tabs":[{"inContainer":false,"profile":null},{"inContainer":true,"profile":"Container"},{"inContainer":false,"profile":"?"},{"inContainer":true,"profile":"Container"},{"inContainer":false,"profile":"Work"},{"inContainer":false,"profile":"Profile 2"},{"inContainer":false,"profile":"Profile 2"},{"inContainer":true,"profile":"Container"}]}, "out": {"several":true,"space":"\n\n"}},
+  {"name": "edge 3", "in": {"profile":"Move it","space":"Work.null","tabs":[{"inContainer":false,"profile":null},{"inContainer":false,"profile":"Profile 2Work"},{"inContainer":false,"profile":"This can’t be undone!"},{"inContainer":false,"profile":"Container"},{"inContainer":false,"profile":null},{"inContainer":false,"profile":null}]}, "out": {"several":true,"space":"Work.null"}},
+  {"name": "from the tests 4", "in": {"profile":"Profile 2","space":"Work","tabs":[{"inContainer":false,"profile":null}]}, "out": {"several":false,"space":"Work"}},
+  {"name": "from the tests 5", "in": {"profile":null,"space":"Home","tabs":[{"inContainer":false,"profile":"Profile 2"}]}, "out": {"several":false,"space":"Home"}},
+  {"name": "from the tests 6", "in": {"profile":"Profile 2","space":"Work","tabs":[{"inContainer":true,"profile":"Container"}]}, "out": null},
+  {"name": "from the tests 7", "in": {"profile":"Profile 2","space":"Work","tabs":[{"inContainer":false,"profile":"Profile 2"}]}, "out": null}
+]},
+{"id": "ProfileMove.title", "takes": [["self", "ProfileMove"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"self":{"several":true,"space":"Move tabs to Space 1?-http://localhost:3000"}}, "out": "Move tabs to Move tabs to Space 1?-http://localhost:3000?"},
+  {"name": "edge 2", "in": {"self":{"several":false,"space":"in these tabs.Move it"}}, "out": "Move tab to in these tabs.Move it?"},
+  {"name": "edge 3", "in": {"self":{"several":false,"space":"Home"}}, "out": "Move tab to Home?"},
+  {"name": "edge 4", "in": {"self":{"several":false,"space":"||ADS.EXAMPLE.COM^"}}, "out": "Move tab to ||ADS.EXAMPLE.COM^?"},
+  {"name": "edge 5", "in": {"self":{"several":false,"space":"Move tabs to Space 1?"}}, "out": "Move tab to Move tabs to Space 1??"},
+  {"name": "edge 6", "in": {"self":{"several":true,"space":"Space 1Move them"}}, "out": "Move tabs to Space 1Move them?"}
+]}
+]}

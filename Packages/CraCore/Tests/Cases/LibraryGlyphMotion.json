@@ -1,0 +1,95 @@
+{"format": 1, "source": "LibraryGlyphMotion.swift", "functions": [
+{"id": "LibraryGlyph.Frame.liftProgress", "takes": [["self", "LibraryGlyph.Frame"]], "gives": "CGFloat", "cases": [
+  {"name": "edge 1", "in": {"self":{"dotVisible":true,"piecesOpacity":0.5,"pose":{"dot":{"x":2,"y":-7.5},"star":{"x":-2.500683248888728,"y":-2.7831941885548024},"starAngle":-7.808690311156196,"triangle":{"x":4.702510939666075,"y":-3.7521863964439293},"triangleAngle":11.772819744497983},"triangleOpacity":128,"triangleScale":1.004413620632599}}, "out": 0.0017081222218195606},
+  {"name": "edge 2", "in": {"self":{"dotVisible":true,"piecesOpacity":255,"pose":{"dot":{"x":3,"y":-10},"star":{"x":-2.8999396819276404,"y":-4.649718013011719},"starAngle":103.9831109397393,"triangle":{"x":6.169778331084078,"y":-5.0298069821684495},"triangleAngle":-120.97994424094043},"triangleOpacity":1,"triangleScale":1.0003835308596878}}, "out": 0.9998492048191008},
+  {"name": "edge 3", "in": {"self":{"dotVisible":true,"pose":{"dot":{"x":13,"y":1},"star":{"x":0,"y":0},"starAngle":0,"triangle":{"x":2,"y":1},"triangleAngle":0},"triangleOpacity":0.5,"triangleScale":0}}, "out": 0},
+  {"name": "edge 4", "in": {"self":{"dotVisible":false,"pose":{"dot":{"x":4.65,"y":8},"star":{"x":1,"y":1},"starAngle":30,"triangle":{"x":0,"y":-0.01},"triangleAngle":0},"triangleOpacity":2,"triangleScale":0}}, "out": 0},
+  {"name": "edge 5", "in": {"self":{"dotVisible":false,"piecesOpacity":1,"pose":{"dot":{"x":2.8274898607653074,"y":-9.568724651913268},"star":{"x":-2.830995944306123,"y":-4.327406039631125},"starAngle":84.67886440571444,"triangle":{"x":5.916410095325002,"y":-4.809187021779594},"triangleAngle":-98.05615148178589},"triangleOpacity":1,"triangleScale":1.2708520602825697}}, "out": 0.8274898607653073},
+  {"name": "edge 6", "in": {"self":{"dotVisible":true,"pose":{"dot":{"x":3,"y":-10},"star":{"x":-2.8999879164838536,"y":-4.649943509562016},"starAngle":103.99661661547903,"triangle":{"x":6.169955593078162,"y":-5.029961332748332},"triangleAngle":-120.99598223088134},"triangleOpacity":2,"triangleScale":1}}, "out": 0.999969791209634}
+]},
+{"id": "LibraryGlyph.Motion.frame(at:)", "takes": [["self", "LibraryGlyph.Motion"], ["time", "Double"]], "gives": "LibraryGlyph.Frame", "cases": [
+  {"name": "edge 1", "in": {"self":{"at":{"dot":{"x":3,"y":-10},"star":{"x":-2.8985955868036175,"y":-4.643434368306911},"starAngle":103.60676430501286,"triangle":{"x":6.164838781503294,"y":-5.025505877771576},"triangleAngle":-120.53303261220277}},"time":799.99}, "out": {"dotVisible":true,"piecesOpacity":1,"pose":{"dot":{"x":3,"y":-10},"star":{"x":-2.8985955868036175,"y":-4.643434368306911},"starAngle":103.60676430501286,"triangle":{"x":6.164838781503294,"y":-5.025505877771576},"triangleAngle":-120.53303261220277},"triangleOpacity":1,"triangleScale":1}},
+  {"name": "edge 2", "in": {"self":{"at":{"dot":{"x":3600,"y":0.58},"star":{"x":3.001,"y":0.391},"starAngle":59,"triangle":{"x":10,"y":0.49},"triangleAngle":0.5}},"time":0.49}, "out": {"dotVisible":true,"piecesOpacity":1,"pose":{"dot":{"x":3600,"y":0.58},"star":{"x":3.001,"y":0.391},"starAngle":59,"triangle":{"x":10,"y":0.49},"triangleAngle":0.5},"triangleOpacity":1,"triangleScale":1}},
+  {"name": "edge 3", "in": {"self":{"at":{"dot":{"x":2.0347399978236496,"y":-7.586849994559124},"star":{"x":-2.51389599912946,"y":-2.8449637959302247},"starAngle":-4.109120243751249,"triangle":{"x":0,"y":0},"triangleAngle":7.379580289454594}},"time":0.551}, "out": {"dotVisible":true,"piecesOpacity":1,"pose":{"dot":{"x":2.0347399978236496,"y":-7.586849994559124},"star":{"x":-2.51389599912946,"y":-2.8449637959302247},"starAngle":-4.109120243751249,"triangle":{"x":0,"y":0},"triangleAngle":7.379580289454594},"triangleOpacity":1,"triangleScale":1}},
+  {"name": "edge 4", "in": {"self":{"at":{"dot":{"x":0.041,"y":127.99},"star":{"x":-2.895586379367401,"y":-4.629366323542599},"starAngle":102.76418622287223,"triangle":{"x":6.153779944175198,"y":-5.015876413975683},"triangleAngle":-119.53247113966077}},"time":19.055}, "out": {"dotVisible":true,"piecesOpacity":1,"pose":{"dot":{"x":0.041,"y":127.99},"star":{"x":-2.895586379367401,"y":-4.629366323542599},"starAngle":102.76418622287223,"triangle":{"x":6.153779944175198,"y":-5.015876413975683},"triangleAngle":-119.53247113966077},"triangleOpacity":1,"triangleScale":1}},
+  {"name": "edge 5", "in": {"self":{"at":{"dot":{"x":2.912719963276347,"y":-9.781799908190868},"star":{"x":-2.865087985310539,"y":-4.48678633132677},"starAngle":94.22463588695089,"triangle":{"x":6.04169834601623,"y":-4.918281552993725},"triangleAngle":56.5}},"time":9}, "out": {"dotVisible":true,"piecesOpacity":1,"pose":{"dot":{"x":2.912719963276347,"y":-9.781799908190868},"star":{"x":-2.865087985310539,"y":-4.48678633132677},"starAngle":94.22463588695089,"triangle":{"x":6.04169834601623,"y":-4.918281552993725},"triangleAngle":56.5},"triangleOpacity":1,"triangleScale":1}},
+  {"name": "edge 6", "in": {"self":{"at":{"dot":{"x":3,"y":-10},"star":{"x":256,"y":119.99},"starAngle":103.99849475339029,"triangle":{"x":6.169980243638247,"y":-5.029982797181604},"triangleAngle":-120.99821251965096}},"time":8}, "out": {"dotVisible":true,"piecesOpacity":1,"pose":{"dot":{"x":3,"y":-10},"star":{"x":256,"y":119.99},"starAngle":103.99849475339029,"triangle":{"x":6.169980243638247,"y":-5.029982797181604},"triangleAngle":-120.99821251965096},"triangleOpacity":1,"triangleScale":1}},
+  {"name": "edge 7", "in": {"self":{"at":{"dot":{"x":2,"y":-7.5},"star":{"x":-2.500683248888728,"y":-2.7831941885548024},"starAngle":-7.808690311156196,"triangle":{"x":4.702510939666075,"y":-3.7521863964439293},"triangleAngle":11.772819744497983}},"time":-1.5}, "out": {"dotVisible":true,"piecesOpacity":1,"pose":{"dot":{"x":2,"y":-7.5},"star":{"x":-2.500683248888728,"y":-2.7831941885548024},"starAngle":-7.808690311156196,"triangle":{"x":4.702510939666075,"y":-3.7521863964439293},"triangleAngle":11.772819744497983},"triangleOpacity":1,"triangleScale":1}}
+]},
+{"id": "LibraryGlyph.Motion.head(to:at:)", "takes": [["self", "LibraryGlyph.Motion"], ["pose", "LibraryGlyph.Pose"], ["time", "Double"]], "gives": "Void", "cases": [
+  {"name": "edge 1", "in": {"pose":{"dot":{"x":60,"y":-60},"star":{"x":122,"y":-3},"starAngle":-1,"triangle":{"x":0.8,"y":500},"triangleAngle":-32},"self":{"at":{"dot":{"x":19,"y":60},"star":{"x":-2.500527046153142,"y":-2.7824639407659397},"starAngle":-7.852427077120187,"triangle":{"x":4.701936894612798,"y":-3.751686547690055},"triangleAngle":11.824757154080222}},"time":3.01}, "out": {"self":{"changed":{"target":{"dot":{"x":60,"y":-60},"star":{"x":122,"y":-3},"starAngle":-1,"triangle":{"x":0.8,"y":500},"triangleAngle":-32}}}}},
+  {"name": "edge 2", "in": {"pose":{"dot":{"x":3.01,"y":31},"star":{"x":86.469,"y":0.45},"starAngle":0.51,"triangle":{"x":0,"y":2.9},"triangleAngle":3.9},"self":{"at":{"dot":{"x":1.99,"y":3.5},"star":{"x":8.407,"y":7.407},"starAngle":200,"triangle":{"x":0,"y":5.1},"triangleAngle":7.407}},"time":1.3}, "out": {"self":{"changed":{"target":{"dot":{"x":3.01,"y":31},"star":{"x":86.469,"y":0.45},"starAngle":0.51,"triangle":{"x":0,"y":2.9},"triangleAngle":3.9}}}}},
+  {"name": "edge 3", "in": {"pose":{"dot":{"x":3,"y":-10},"star":{"x":-2.8969780765066617,"y":-4.635872507668645},"starAngle":103.15386142186533,"triangle":{"x":6.158894431161983,"y":-5.020329844821318},"triangleAngle":3.1},"self":{"at":{"dot":{"x":2.5,"y":1.49},"star":{"x":-0.9,"y":-0.89},"starAngle":-0.9,"triangle":{"x":-0.9,"y":0},"triangleAngle":0.675}},"time":800}, "out": {"self":{"changed":{"target":{"dot":{"x":3,"y":-10},"star":{"x":-2.8969780765066617,"y":-4.635872507668645},"starAngle":103.15386142186533,"triangle":{"x":6.158894431161983,"y":-5.020329844821318},"triangleAngle":3.1}}}}},
+  {"name": "edge 4", "in": {"pose":{"dot":{"x":60,"y":-60},"star":{"x":122,"y":-3},"starAngle":-1,"triangle":{"x":0.8,"y":500},"triangleAngle":-32},"self":{"at":{"dot":{"x":19,"y":60},"star":{"x":-2.500527046153142,"y":-2.7824639407659397},"starAngle":-7.852427077120187,"triangle":{"x":4.701936894612798,"y":-3.751686547690055},"triangleAngle":11.824757154080222}},"time":7}, "out": {"self":{"changed":{"target":{"dot":{"x":60,"y":-60},"star":{"x":122,"y":-3},"starAngle":-1,"triangle":{"x":0.8,"y":500},"triangleAngle":-32}}}}},
+  {"name": "edge 5", "in": {"pose":{"dot":{"x":2.8074729180104416,"y":-9.518682295026105},"star":{"x":-2.8229891672041765,"y":-4.289974356679526},"starAngle":82.43696681716946,"triangle":{"x":5.886985189475349,"y":-4.783565335053366},"triangleAngle":-95.39389809538874},"self":{"at":{"dot":{"x":3,"y":-10},"star":{"x":-0.01,"y":0.01},"starAngle":103.99133846292935,"triangle":{"x":6.169886317325948,"y":-5.029901011004907},"triangleAngle":-120.98971442472859}},"time":0.4}, "out": {"self":{"changed":{"target":{"dot":{"x":2.8074729180104416,"y":-9.518682295026105},"star":{"x":-2.8229891672041765,"y":-4.289974356679526},"starAngle":82.43696681716946,"triangle":{"x":5.886985189475349,"y":-4.783565335053366},"triangleAngle":-95.39389809538874}}}}},
+  {"name": "edge 6", "in": {"pose":{"dot":{"x":2.8900416581199337,"y":-9.725104145299834},"star":{"x":-2.8560166632479733,"y":-4.444377900684277},"starAngle":91.68466570943258,"triangle":{"x":6.0083612374363025,"y":-4.8892533223935155},"triangleAngle":-106.3755405299512},"self":{"at":{"dot":{"x":2.734540297015363,"y":-9.336350742538407},"star":{"x":-2.793816118806145,"y":-4.1535903554187295},"starAngle":74.26851326572067,"triangle":{"x":5.7797742366125835,"y":-4.690211580179665},"triangleAngle":-85.6938595030433}},"time":5}, "out": {"self":{"changed":{"target":{"dot":{"x":2.8900416581199337,"y":-9.725104145299834},"star":{"x":-2.8560166632479733,"y":-4.444377900684277},"starAngle":91.68466570943258,"triangle":{"x":6.0083612374363025,"y":-4.8892533223935155},"triangleAngle":-106.3755405299512}}}}}
+]},
+{"id": "LibraryGlyph.Motion.isSettled(at:)", "takes": [["self", "LibraryGlyph.Motion"], ["time", "Double"]], "gives": "Bool", "cases": [
+  {"name": "edge 1", "in": {"self":{"at":{"dot":{"x":4,"y":60},"star":{"x":-1,"y":-0.99},"starAngle":-0.114,"triangle":{"x":-0.057,"y":2.9},"triangleAngle":10}},"time":1.9}, "out": true},
+  {"name": "edge 2", "in": {"self":{"at":{"dot":{"x":101,"y":3.7},"star":{"x":0.31,"y":7},"starAngle":7,"triangle":{"x":6,"y":6},"triangleAngle":101}},"time":10}, "out": true},
+  {"name": "edge 3", "in": {"self":{"at":{"dot":{"x":3,"y":-10},"star":{"x":-2.8999793092898085,"y":-4.649903270929856},"starAngle":103.99420660114642,"triangle":{"x":6.1699239616400465,"y":-5.029933789727388},"triangleAngle":2.9}},"time":127.5}, "out": true},
+  {"name": "edge 4", "in": {"self":{"at":{"dot":{"x":2.2165606029069176,"y":-8.041401507267294},"star":{"x":-2.586624241162767,"y":-3.184968327435936},"starAngle":16.2547875255748,"triangle":{"x":5.018344086273169,"y":-4.027197571720855},"triangleAngle":-16.80256018662007}},"time":12}, "out": true}
+]},
+{"id": "LibraryGlyph.box", "takes": [], "gives": "CGRect", "cases": [
+  {"name": "value", "out": {"height":9,"width":12,"x":-6,"y":-1}}
+]},
+{"id": "LibraryGlyph.boxBottomRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2.5}
+]},
+{"id": "LibraryGlyph.boxTopRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "LibraryGlyph.clipBottom", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": -2.5}
+]},
+{"id": "LibraryGlyph.dotRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 0.95}
+]},
+{"id": "LibraryGlyph.dotReturnTime", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.3}
+]},
+{"id": "LibraryGlyph.hovered", "takes": [], "gives": "LibraryGlyph.Pose", "cases": [
+  {"name": "value", "out": {"dot":{"x":3,"y":-10},"star":{"x":-2.9,"y":-4.65},"starAngle":104,"triangle":{"x":6.17,"y":-5.03},"triangleAngle":-121}}
+]},
+{"id": "LibraryGlyph.newTriangleScale", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1.4}
+]},
+{"id": "LibraryGlyph.oldTriangleOpacity", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.4}
+]},
+{"id": "LibraryGlyph.oldTriangleScale", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.5}
+]},
+{"id": "LibraryGlyph.omega", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 14.5}
+]},
+{"id": "LibraryGlyph.progress(_:)", "takes": [["elapsed", "Double"]], "gives": "Double", "cases": [
+  {"name": "edge 1", "in": {"elapsed":3.75}, "out": 1},
+  {"name": "edge 2", "in": {"elapsed":0}, "out": 0},
+  {"name": "edge 3", "in": {"elapsed":0.4}, "out": 0.9794126277314444},
+  {"name": "edge 4", "in": {"elapsed":2}, "out": 0.999999999992369},
+  {"name": "edge 5", "in": {"elapsed":0.367}, "out": 0.9691168168615656},
+  {"name": "edge 6", "in": {"elapsed":1}, "out": 0.9999921826112302}
+]},
+{"id": "LibraryGlyph.rest", "takes": [], "gives": "LibraryGlyph.Pose", "cases": [
+  {"name": "value", "out": {"dot":{"x":2,"y":-7.5},"star":{"x":-2.5,"y":-2.78},"starAngle":-8,"triangle":{"x":4.7,"y":-3.75},"triangleAngle":12}}
+]},
+{"id": "LibraryGlyph.settleTime", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 1}
+]},
+{"id": "LibraryGlyph.slot", "takes": [], "gives": "CGRect", "cases": [
+  {"name": "value", "out": {"height":2,"width":4,"x":-2,"y":0}}
+]},
+{"id": "LibraryGlyph.starInnerRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 2.8}
+]},
+{"id": "LibraryGlyph.starOuterRadius", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 5.25}
+]},
+{"id": "LibraryGlyph.swapTime", "takes": [], "gives": "Double", "cases": [
+  {"name": "value", "out": 0.14}
+]},
+{"id": "LibraryGlyph.triangleSide", "takes": [], "gives": "CGFloat", "cases": [
+  {"name": "value", "out": 4.1}
+]}
+]}

@@ -1,0 +1,158 @@
+{"format": 1, "source": "L10n.swift", "functions": [
+{"id": "L10n.ago(_:now:)", "takes": [["date", "Date"], ["now", "Date"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"date":"2026-01-15T12:59:59Z","now":"2026-01-22T12:00:00Z"}, "out": "6 days ago"},
+  {"name": "edge 2", "in": {"date":"2026-01-15T12:00:00.500Z","now":"2026-01-15T11:00:00.500Z"}, "out": "in 1 hour"},
+  {"name": "edge 3", "in": {"date":"2025-01-15T12:00:00Z","now":"2026-01-15T12:00:00.500Z"}, "out": "1 year ago"},
+  {"name": "edge 4", "in": {"date":"2025-12-16T12:00:00Z","now":"2026-01-15T12:00:01Z"}, "out": "4 weeks ago"},
+  {"name": "edge 5", "in": {"date":"2026-01-16T12:00:00Z","now":"2026-01-15T12:00:01Z"}, "out": "in 23 hours"},
+  {"name": "edge 6", "in": {"date":"2025-01-15T12:00:00Z","now":"2025-01-15T12:00:59Z"}, "out": "59 seconds ago"},
+  {"name": "from the tests 1", "in": {"date":"2027-01-15T07:57:00Z","now":"2027-01-15T08:00:00Z"}, "out": "3 minutes ago"}
+]},
+{"id": "L10n.catalog", "takes": [], "gives": "L10nCatalog", "cases": [
+  {"name": "value", "out": {"language":"en","rejected":[],"strings":{}}}
+]},
+{"id": "L10n.key(_:)", "takes": [["english", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"english":"Auto"}, "out": "Auto"},
+  {"name": "from the tests 2", "in": {"english":"Blue"}, "out": "Blue"},
+  {"name": "from the tests 3", "in": {"english":"Mono"}, "out": "Mono"},
+  {"name": "from the tests 4", "in": {"english":"Neon"}, "out": "Neon"},
+  {"name": "from the tests 5", "in": {"english":"Sand"}, "out": "Sand"},
+  {"name": "from the tests 6", "in": {"english":"Amber"}, "out": "Amber"},
+  {"name": "from the tests 7", "in": {"english":"Candy"}, "out": "Candy"},
+  {"name": "from the tests 8", "in": {"english":"Coral"}, "out": "Coral"},
+  {"name": "from the tests 9", "in": {"english":"Arcade"}, "out": "Arcade"},
+  {"name": "from the tests 10", "in": {"english":"Canary"}, "out": "Canary"},
+  {"name": "from the tests 11", "in": {"english":"Forest"}, "out": "Forest"},
+  {"name": "from the tests 12", "in": {"english":"Silver"}, "out": "Silver"},
+  {"name": "from the tests 13", "in": {"english":"Violet"}, "out": "Violet"},
+  {"name": "from the tests 14", "in": {"english":"Tab key"}, "out": "Tab key"}
+]},
+{"id": "L10n.language", "takes": [], "gives": "String", "cases": [
+  {"name": "value", "out": "en"}
+]},
+{"id": "L10n.languageName(_:)", "takes": [["code", "String"]], "gives": "String?", "cases": [
+  {"name": "from the tests 1", "in": {"code":"da"}, "out": "Danish"},
+  {"name": "edge 1", "in": {"code":"a,b;c"}, "out": null},
+  {"name": "from the tests 2", "in": {"code":"de"}, "out": "German"},
+  {"name": "from the tests 3", "in": {"code":"en"}, "out": "English"},
+  {"name": "from the tests 4", "in": {"code":"he"}, "out": "Hebrew"},
+  {"name": "from the tests 5", "in": {"code":"pt"}, "out": "Portuguese"},
+  {"name": "from the tests 6", "in": {"code":"ru"}, "out": "Russian"},
+  {"name": "from the tests 7", "in": {"code":"en-GB"}, "out": "English (United Kingdom)"},
+  {"name": "from the tests 8", "in": {"code":"en-US"}, "out": "English (United States)"},
+  {"name": "word en_US", "in": {"code":"en_US"}, "out": "English (United States)"}
+]},
+{"id": "L10n.lookup(_:)", "takes": [["english", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"english":""}, "out": ""},
+  {"name": "from the tests 2", "in": {"english":"X"}, "out": "X"},
+  {"name": "from the tests 3", "in": {"english":"Cra"}, "out": "Cra"},
+  {"name": "from the tests 4", "in": {"english":"Colorful"}, "out": "Colorful"},
+  {"name": "edge 1", "in": {"english":"Go"}, "out": "Go"},
+  {"name": "edge 2", "in": {"english":"%2F%zz"}, "out": "%2F%zz"},
+  {"name": "edge 3", "in": {"english":"Battery 100%.<b class=\"x\">&amp;</b>"}, "out": "Battery 100%.<b class=\"x\">&amp;</b>"},
+  {"name": "from the tests 5", "in": {"english":"Use"}, "out": "Use"},
+  {"name": "from the tests 6", "in": {"english":"Data"}, "out": "Data"},
+  {"name": "from the tests 7", "in": {"english":"Dock"}, "out": "Dock"},
+  {"name": "from the tests 8", "in": {"english":"Icon"}, "out": "Icon"},
+  {"name": "from the tests 9", "in": {"english":"Peek"}, "out": "Peek"},
+  {"name": "from the tests 10", "in": {"english":"Sync"}, "out": "Sync"},
+  {"name": "from the tests 11", "in": {"english":"Tabs"}, "out": "Tabs"},
+  {"name": "from the tests 12", "in": {"english":"About"}, "out": "About"}
+]},
+{"id": "L10n.lookup(_:english:)", "takes": [["key", "String"], ["english", "String"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"english":"Today","key":"Today tab group"}, "out": "Today"},
+  {"name": "from the tests 2", "in": {"english":"Archive","key":"Archive menu action"}, "out": "Archive"},
+  {"name": "from the tests 3", "in": {"english":"modal","key":"Main thread loop: modal"}, "out": "modal"},
+  {"name": "from the tests 4", "in": {"english":"tracking","key":"Main thread loop: tracking"}, "out": "tracking"},
+  {"name": "edge 1", "in": {"english":"Battery 100%","key":"cmd+shift+t"}, "out": "Battery 100%"},
+  {"name": "edge 2", "in": {"english":"EN","key":"50% off"}, "out": "EN"},
+  {"name": "from the tests 5", "in": {"english":"Tab","key":"Tab key"}, "out": "Tab"},
+  {"name": "from the tests 6", "in": {"english":"Open","key":"Open state"}, "out": "Open"},
+  {"name": "from the tests 7", "in": {"english":"Space","key":"Space key"}, "out": "Space"},
+  {"name": "from the tests 8", "in": {"english":"Clear","key":"Clear glass"}, "out": "Clear"},
+  {"name": "from the tests 9", "in": {"english":"Arşiv","key":"Archive menu action"}, "out": "Arşiv"},
+  {"name": "from the tests 10", "in": {"english":"Create Group","key":"Create Group"}, "out": "Create Group"},
+  {"name": "from the tests 11", "in": {"english":"Share Group…","key":"Share Group…"}, "out": "Share Group…"},
+  {"name": "from the tests 12", "in": {"english":"Архив","key":"Archive menu action"}, "out": "Архив"},
+  {"name": "word en", "in": {"english":"Open","key":"en state"}, "out": "Open"}
+]},
+{"id": "L10n.lowercased(_:language:)", "takes": [["text", "String"], ["language", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"language":".example/page.en","text":" "}, "out": " "},
+  {"name": "edge 2", "in": {"language":"IŞIK","text":" en "}, "out": " en "},
+  {"name": "edge 3", "in": {"language":"en","text":"https://github.com/crabrowser/cra/issues/2488"}, "out": "https://github.com/crabrowser/cra/issues/2488"},
+  {"name": "edge 4", "in": {"language":"chrome://settingsDocs","text":"Battery 100%"}, "out": "battery 100%"},
+  {"name": "edge 5", "in": {"language":"ışık","text":"Https://www.example.com/path/page.html?q=1&b=two#part"}, "out": "https://www.example.com/path/page.html?q=1&b=two#part"},
+  {"name": "edge 6", "in": {"language":"a/b/c.txt","text":"file:///Users/me/a.pdf"}, "out": "file:///users/me/a.pdf"},
+  {"name": "from the tests 1", "in": {"language":"tr","text":"IŞIK"}, "out": "ışık"},
+  {"name": "from the tests 2", "in": {"language":"en","text":"Every Hour"}, "out": "every hour"},
+  {"name": "from the tests 3", "in": {"language":"tr","text":"İki Saatte Bir"}, "out": "iki saatte bir"}
+]},
+{"id": "L10n.plural(_:one:_:)", "takes": [["key", "String"], ["one", "String?"], ["count", "Int"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"count":1,"key":"tabs","one":"tab"}, "out": "tab"},
+  {"name": "from the tests 2", "in": {"count":3,"key":"%lld Tabs","one":null}, "out": "3 Tabs"},
+  {"name": "edge 1", "in": {"count":3,"key":"%lld tabs.%lld windows","one":"%lld tabs.%lld windows"}, "out": "3"},
+  {"name": "edge 2", "in": {"count":1,"key":"tabs","one":"https://user:pw@example.com:8443/a%20b"}, "out": "tabs"},
+  {"name": "edge 3", "in": {"count":2,"key":"http://localhost:3000%@ окна","one":"en"}, "out": "2"},
+  {"name": "from the tests 3", "in": {"count":1,"key":"%lld tabs","one":"%lld tab"}, "out": "1 tab"},
+  {"name": "from the tests 4", "in": {"count":3,"key":"tabs","one":"tab"}, "out": "tabs"},
+  {"name": "from the tests 5", "in": {"count":1,"key":"rules","one":"rule"}, "out": "rule"},
+  {"name": "from the tests 6", "in": {"count":3,"key":"rules","one":"rule"}, "out": "rules"},
+  {"name": "from the tests 7", "in": {"count":1,"key":"%lld Tabs","one":"%lld Tab"}, "out": "1 Tab"},
+  {"name": "from the tests 8", "in": {"count":1,"key":"favorites","one":"favorite"}, "out": "favorite"},
+  {"name": "from the tests 9", "in": {"count":2,"key":"%lld Tabs","one":"%lld Tab"}, "out": "2 Tabs"},
+  {"name": "from the tests 10", "in": {"count":2,"key":"%lld tabs","one":"%lld tab"}, "out": "2 tabs"},
+  {"name": "from the tests 11", "in": {"count":3,"key":"%lld tabs","one":"%lld tab"}, "out": "3 tabs"}
+]},
+{"id": "L10n.searchNames(_:)", "takes": [["english", "String"]], "gives": "[String]", "cases": [
+  {"name": "from the tests 1", "in": {"english":"X"}, "out": ["X"]},
+  {"name": "from the tests 2", "in": {"english":"Cast"}, "out": ["Cast"]},
+  {"name": "from the tests 3", "in": {"english":"Tab Switcher"}, "out": ["Tab Switcher"]},
+  {"name": "edge 1", "in": {"english":"EN"}, "out": ["EN"]},
+  {"name": "edge 2", "in": {"english":"%2F%zz"}, "out": ["%2F%zz"]},
+  {"name": "edge 3", "in": {"english":" https://user:pw@example.com:8443/a%20b "}, "out": [" https://user:pw@example.com:8443/a%20b "]}
+]},
+{"id": "L10n.searchWords(_:)", "takes": [["id", "String"]], "gives": "[String]", "cases": [
+  {"name": "edge 1", "in": {"id":"en"}, "out": []}
+]},
+{"id": "L10n.tr(_:)", "takes": [["english", "L10nString"]], "gives": "String", "cases": [
+  {"name": "from the tests 1", "in": {"english":{"args":[],"key":", "}}, "out": ", "},
+  {"name": "from the tests 2", "in": {"english":{"args":["8.3"],"key":"%@ GB"}}, "out": "8.3 GB"},
+  {"name": "from the tests 3", "in": {"english":{"args":["1","1"],"key":"%@ of %@"}}, "out": "1 of 1"},
+  {"name": "from the tests 4", "in": {"english":{"args":["1","1","tab"],"key":"%@ of %@ %@"}}, "out": "1 of 1 tab"},
+  {"name": "from the tests 5", "in": {"english":{"args":[],"key":"1 domain"}}, "out": "1 domain"},
+  {"name": "from the tests 6", "in": {"english":{"args":[],"key":"At 20%% battery"}}, "out": "At 20% battery"},
+  {"name": "from the tests 7", "in": {"english":{"args":[],"key":"Put %%s where the search words go, as in https://example.com/search?q=%%s"}}, "out": "Put %s where the search words go, as in https://example.com/search?q=%s"},
+  {"name": "edge 1", "in": {"english":{"args":["FINANCE"],"key":"Battery 100%"}}, "out": "Battery 100%"},
+  {"name": "from the tests 8", "in": {"english":{"args":[],"key":"AI"}}, "out": "AI"},
+  {"name": "from the tests 9", "in": {"english":{"args":[],"key":"On"}}, "out": "On"},
+  {"name": "from the tests 10", "in": {"english":{"args":[],"key":"Max"}}, "out": "Max"},
+  {"name": "from the tests 11", "in": {"english":{"args":[],"key":"Off"}}, "out": "Off"},
+  {"name": "from the tests 12", "in": {"english":{"args":[],"key":"Apps"}}, "out": "Apps"},
+  {"name": "from the tests 13", "in": {"english":{"args":[],"key":"Mute"}}, "out": "Mute"},
+  {"name": "from the tests 14", "in": {"english":{"args":[],"key":"Once"}}, "out": "Once"},
+  {"name": "from the tests 15", "in": {"english":{"args":[],"key":"Thai"}}, "out": "Thai"}
+]},
+{"id": "L10n.tr(_:otherwise:)", "takes": [["english", "L10nString"], ["otherwise", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"english":{"args":["https://github.com/crabrowser/cra/issues/2389"],"key":"Editing"},"otherwise":"https://www.example.com/path/page.html?q=1&b=two#part"}, "out": "https://www.example.com/path/page.html?q=1&b=two#part"},
+  {"name": "edge 2", "in": {"english":{"args":[],"key":"en_US"},"otherwise":"Move Tab to Space 3not translated: English"}, "out": "Move Tab to Space 3not translated: English"},
+  {"name": "edge 3", "in": {"english":{"args":["all sites","Go to Tab 9","e","t","tr-DE","E"],"key":"The source folder is no longer available."},"otherwise":"en_US"}, "out": "en_US"},
+  {"name": "edge 4", "in": {"english":{"args":["A","a/b/c.txt"],"key":"tr-DE.tr"},"otherwise":"a/b/c.txt"}, "out": "a/b/c.txt"},
+  {"name": "edge 5", "in": {"english":{"args":["e"],"key":"The source folder is no longer available."},"otherwise":"../../etc"}, "out": "../../etc"},
+  {"name": "edge 6", "in": {"english":{"args":[],"key":"en"},"otherwise":"tr"}, "out": "tr"}
+]},
+{"id": "L10n.uppercased(_:language:)", "takes": [["text", "String"], ["language", "String"]], "gives": "String", "cases": [
+  {"name": "edge 1", "in": {"language":"EN_US","text":" en "}, "out": " EN "},
+  {"name": "edge 2", "in": {"language":" <b class=\"x\">&amp;</b> ","text":"ena/b/c.txt"}, "out": "ENA/B/C.TXT"},
+  {"name": "edge 3", "in": {"language":"en","text":"en"}, "out": "EN"},
+  {"name": "edge 4", "in": {"language":"en_USa,b;c","text":"en%2F%zz"}, "out": "EN%2F%ZZ"},
+  {"name": "edge 5", "in": {"language":"<b class=\"x\">&amp;</b>/en","text":"||ADS.EXAMPLE.COM^"}, "out": "||ADS.EXAMPLE.COM^"},
+  {"name": "edge 6", "in": {"language":"en","text":"  en"}, "out": "  EN"},
+  {"name": "from the tests 1", "in": {"language":"en","text":"3"}, "out": "3"},
+  {"name": "from the tests 2", "in": {"language":"en","text":"e"}, "out": "E"},
+  {"name": "from the tests 3", "in": {"language":"en","text":"w"}, "out": "W"},
+  {"name": "from the tests 4", "in": {"language":"en","text":"all sites"}, "out": "ALL SITES"},
+  {"name": "from the tests 5", "in": {"language":"tr","text":"tüm sitelerin"}, "out": "TÜM SİTELERİN"},
+  {"name": "from the tests 6", "in": {"language":"en","text":"\u00020\u0003 settings"}, "out": "\u00020\u0003 SETTINGS"},
+  {"name": "from the tests 7", "in": {"language":"tr","text":"\u00020\u0003 site ayarları"}, "out": "\u00020\u0003 SİTE AYARLARI"}
+]}
+]}
