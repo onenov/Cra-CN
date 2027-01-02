@@ -352,6 +352,10 @@ extension AppDelegate {
         // littleKey=<n>: the nth Little Window (oldest first) picked as Mission Control picks one (#581);
         // littleOrder=<label>: Cra's browser and Little Windows, front to back, as the window server has them.
         if let n = dict["littleKey"].flatMap(Int.init), littleWindows.indices.contains(n) { littleWindows[n].debugPick(); return true }
+        // littleMinimize=<n>: the nth Little Window into the Dock, as its yellow button does (#3328).
+        if let n = dict["littleMinimize"].flatMap(Int.init), littleWindows.indices.contains(n) { littleWindows[n].window?.performMiniaturize(nil); return true }
+        // mainFront=1: the browser window in front of the Little Windows, as a click on it puts it (#3328).
+        if dict["mainFront"] == "1" { main.window?.orderFront(nil); return true }
         // littleBackground=<url>: open on the test display without activating Cra for the double click (#3170).
         // linkFromAnotherApp=<address>: arrives as a link clicked in another app does; a test copy never keeps it (TestCopyLinks).
         if let url = dict["linkFromAnotherApp"] { receivedLinks([url], trying: true); return true }
@@ -1311,7 +1315,7 @@ extension AppDelegate {
                     + "primary=\(flag(w.collectionBehavior.contains(.fullScreenPrimary))) "
                     + "visible=\(flag(w.isVisible)) onSpace=\(flag(w.isOnActiveSpace)) lights=\(lights(w)) "
                     + "onTop=\(flag(w.level == .floating)) sheet=\(flag(w.attachedSheet != nil)) parent=\(flag(w.parent != nil)) "
-                    + "overMain=\(flag(overMain))")
+                    + "overMain=\(flag(overMain)) minimized=\(flag(w.isMiniaturized))")
             }
             CraLog.note("window state \(label): little shown=\(NSApp.windows.filter { $0 is LittleWindow && $0.isVisible }.count)")
             if let w = settingsWindow {

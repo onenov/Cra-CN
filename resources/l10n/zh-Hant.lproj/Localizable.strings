@@ -3685,3 +3685,4 @@
 "Drag a tab onto another to split them" = "將分頁拖到另一個分頁上以分割顯示";
 "Clicking one opens its saved page in a new tab. The pin stays unchanged." = "點按後會在新分頁中開啟已儲存的網頁，釘選的分頁會保持不變。";
 "Off, dragging in the sidebar only moves tabs." = "關閉後，在側邊欄中拖移分頁只會變更其位置。";
+"Show Little Windows" = "顯示迷你視窗";

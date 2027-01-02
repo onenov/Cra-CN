@@ -447,7 +447,9 @@ extension LittleWindowController {
     /// ⌘W / Close Window: the same path as the close button. (performClose is
     /// skipped: it refuses to act while the standard buttons are dimmed.)
     func closeWindow() {
-        guard let window, window.isVisible || isParked else { return }
+        // AppKit calls a minimized window, and every window while Cra is hidden, not visible: they close all the same (#3328).
+        let hiddenWithApp = NSApp.isHidden && !isPeek && !hiddenWithSpace && app.littleWindows.contains { $0 === self }
+        guard let window, window.isVisible || window.isMiniaturized || isParked || hiddenWithApp else { return }
         // Its page is being asked: the answer closes it or brings it back (#944).
         guard closeQuestion == nil else { return }
         // A Boost's editor beside it goes as it starts to close, as in Arc, not after the Peek's animation.

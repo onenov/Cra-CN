@@ -77,3 +77,4 @@
 ^engine/chromium/patches/cra-(occluded-page-picture|occluded-picture-cap|page-compositor|page-picture)\.patch	covered-page-keeps-picture,covered-tabs-give-gpu-back,covered-windows-keep-two-pictures,hidden-tabs-give-gpu-back
 ^engine/chromium/patches/cra-zero-refresh-interval\.patch	screen-refresh-too-short
 ^(Sources/Cra/Services/(Import/ExtensionDataImport|ExtensionStore\+ImportedData)|Packages/CraCore/Sources/CraCore/ImportedExtensionData)\.swift	arc-import-extension-data
+^Packages/CraCore/Sources/CraCore/DockMenu\.swift	dock-menu-little-windows,reopen-app-delegate-kept

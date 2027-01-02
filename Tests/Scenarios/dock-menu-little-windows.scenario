@@ -1,0 +1,57 @@
+# promise: #3328
+# The Dock icon's menu lists Show and Close Little Windows while a Little Window is open, as Arc's does: macOS leaves
+# Little Windows out of the windows it lists itself. Show brings every one forward and keeps their order, with
+# minimized ones on top, where macOS lands them. Close closes them all, minimized ones and with Cra hidden
+# (⌘H) too, which Close Little Windows left open before.
+budget rss=800 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true, "defaultLinkDestination": {"littleWindow": {}}}
+pace 0.5
+
+cra://open?url=${PAGE}?n=main
+expect-log loaded 127\.0\.0\.1 \(HTTP 200\)
+cra://debug?dockMenu=none
+expect-log dock menu none: New Window=on, New Incognito Window=on from Cra\.AppDelegate$
+
+cra://debug?externalURL=${PAGE}?n=older
+wait 2
+cra://debug?externalURL=${PAGE}?n=newer
+until-log cra://debug?littleOrder=start little order start: little1 little0 main0
+
+# The older one goes into the Dock, and the browser window comes in front of the other.
+cra://debug?littleMinimize=0
+until-log cra://debug?windowState=away window state away: little0 .* minimized=1
+cra://debug?mainFront=1
+until-log cra://debug?littleOrder=behind little order behind: main0 little1
+cra://debug?dockMenu=open&pick=showLittleWindows
+expect-log dock menu open: New Window=on, New Incognito Window=on, Show Little Windows=on, Close Little Windows=on from Cra\.AppDelegate$
+expect-log dock menu open: showLittleWindows picked
+until-log cra://debug?windowState=back window state back: little0 .*visible=1 .* minimized=0
+until-log cra://debug?littleOrder=shown little order shown: little0 little1 main0
+# None minimized: the order stays as it was, in front of the browser window again.
+cra://debug?mainFront=1
+until-log cra://debug?littleOrder=covered little order covered: main0 little0 little1
+cra://debug?dockMenu=again&pick=showLittleWindows
+until-log cra://debug?littleOrder=uncovered little order uncovered: little0 little1 main0
+
+# One of them minimized again: Close takes both.
+cra://debug?littleMinimize=0
+until-log cra://debug?windowState=again window state again: little0 .* minimized=1
+cra://debug?dockMenu=close&pick=closeLittleWindows
+wait 2
+cra://debug?dockMenu=closed
+expect-log dock menu closed: New Window=on, New Incognito Window=on from Cra\.AppDelegate$
+cra://debug?windowState=closed
+expect-log window state closed: little shown=0
+reject-log window state closed: little0
+
+# Cra hidden: Show brings them back, Close closes them.
+cra://debug?externalURL=${PAGE}?n=third
+until-log cra://debug?windowState=third window state third: little shown=1
+cra://debug?coverWindow=hide
+until-log cra://debug?windowState=hidden window state hidden: little shown=0
+cra://debug?dockMenu=unhide&pick=showLittleWindows
+until-log cra://debug?windowState=unhidden window state unhidden: little shown=1
+cra://debug?coverWindow=hide
+until-log cra://debug?windowState=hidden2 window state hidden2: little shown=0
+cra://debug?dockMenu=hidden&pick=closeLittleWindows
+until-log cra://debug?dockMenu=gone dock menu gone: New Window=on, New Incognito Window=on from Cra\.AppDelegate$

@@ -22,7 +22,7 @@ command	clearCookies	scenarios clear-site-data,tab-container-clear-site
 command	clearSiteData	scenarios clear-site-data
 command	clearToday	scenarios clear-today-keeps,clear-today-two-passes-undo,peek-per-tab
 command	closeGroup	scenarios tab-group-close-command
-command	closeLittleWindows	scenarios little-window-fullscreen,little-window-menu-actions,closed-windows-leave-memory
+command	closeLittleWindows	scenarios little-window-fullscreen,little-window-menu-actions,closed-windows-leave-memory,dock-menu-little-windows
 command	closeSplitPane	scenarios split-pane-bar-no-window-drag,split-sidebar-no-nav,peek-split-then-peek-again
 command	closeTab	scenarios devtools-close-tab,tab-switcher-after-close,page-fullscreen-close-tab
 command	closeWindow	scenarios pip-close-covering-window,close-fullscreen-window-space,close-window-entering-fullscreen

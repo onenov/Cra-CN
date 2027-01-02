@@ -1016,7 +1016,7 @@ extension AppDelegate {
         }
         // dockMenu=<label>: the Dock icon's menu as AppKit gets it, from NSApp's delegate whoever it is, with each item
         // enabled or not once validated (#2069: Chrome's AppController, holding the delegate, greyed New Window and New
-        // Incognito Window).
+        // Incognito Window). &pick=<id>: that row chosen, as a click on it in the Dock does (#3328).
         if let label = dict["dockMenu"] {
             let owner = ChromeAppController.delegateName
             guard let menu = NSApp.delegate?.applicationDockMenu?(NSApp) else {
@@ -1026,6 +1026,11 @@ extension AppDelegate {
             menu.update()
             let items = menu.items.filter { !$0.isSeparatorItem }.map { "\($0.title)=\($0.isEnabled ? "on" : "off")" }
             CraLog.note("dock menu \(label): \(items.joined(separator: ", ")) from \(owner)")
+            if let id = dict["pick"] {
+                let row = menu.items.firstIndex { $0.representedObject as? String == id }
+                CraLog.note("dock menu \(label): \(id) \(row == nil ? "isn't there" : "picked")")
+                if let row { menu.performActionForItem(at: row) }
+            }
             return true
         }
         // launchShimmerEnabled=1|0: Settings ▸ System ▸ Environment ▸ "Show launch animation" switched (#2347).

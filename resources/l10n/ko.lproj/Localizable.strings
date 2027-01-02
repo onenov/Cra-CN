@@ -3344,3 +3344,4 @@
 "Drag a tab onto another to split them" = "탭을 다른 탭 위로 드래그하여 분할 보기로 열기";
 "Clicking one opens its saved page in a new tab. The pin stays unchanged." = "클릭하면 저장된 페이지가 새 탭에서 열립니다. 고정된 탭은 그대로 유지됩니다.";
 "Off, dragging in the sidebar only moves tabs." = "끄면 사이드바에서 드래그할 때 탭이 이동만 합니다.";
+"Show Little Windows" = "미니 윈도우 보기";

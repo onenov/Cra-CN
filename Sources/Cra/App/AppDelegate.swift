@@ -2678,9 +2678,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
         let menu = NSMenu()
-        for (title, id) in [(L10n.tr("New Window"), "newWindow"), (L10n.tr("New Incognito Window"), "newIncognitoWindow")] {
-            let item = NSMenuItem(title: title, action: #selector(menuAction(_:)), keyEquivalent: "")
-            item.representedObject = id
+        for row in DockMenu.rows(littleWindows: openLittleWindows.count) {
+            let title = switch row {
+            case .newWindow: L10n.tr("New Window")
+            case .newIncognitoWindow: L10n.tr("New Incognito Window")
+            case .showLittleWindows: L10n.tr("Show Little Windows")
+            case .closeLittleWindows: L10n.tr("Close Little Windows")
+            }
+            let action = row == .showLittleWindows ? #selector(showLittleWindows) : #selector(menuAction(_:))
+            let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
+            item.representedObject = row.rawValue
             item.target = self
             menu.addItem(item)
         }
@@ -2849,6 +2856,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 w.closeWindow()
             }
         }
+    }
+
+    /// The Little Windows the Dock icon's menu is about (DockMenu.rows).
+    private var openLittleWindows: [LittleWindowController] { littleWindows.filter { !$0.isPeek && !$0.hiddenWithSpace } }
+
+    /// Dock icon ▸ Show Little Windows (#3328): every one comes forward, out of the Dock too, in the order they had. The
+    /// browser windows stay behind the apps they were behind, as when a Little Window opens (#607).
+    @objc func showLittleWindows() {
+        let open = openLittleWindows.reduce(into: [Int: LittleWindowController]()) { $0[$1.window?.windowNumber ?? 0] = $1 }
+        let order = DockMenu.raiseOrder(open: open.keys.sorted(), frontToBack: (NSWindow.windowNumbers(options: .allSpaces) ?? []).map(\.intValue))
+        guard let front = order.last.flatMap({ open[$0] }) else { return }
+        front.browsersBehind = BrowserWindowsBehind(mainWindows.compactMap(\.window), stack: StackedWindow.onScreen())
+        NSApp.activate(ignoringOtherApps: true)
+        for window in order.compactMap({ open[$0]?.window }) {
+            if window.isMiniaturized { window.deminiaturize(nil) }
+            window.orderFront(nil)
+        }
+        front.window?.makeKeyAndOrderFront(nil)
+        front.putBrowserWindowsBackOnceShown()
+        CraLog.note("dock menu: \(order.count) Little Windows come forward")
     }
 
     func closeLittleWindows() {

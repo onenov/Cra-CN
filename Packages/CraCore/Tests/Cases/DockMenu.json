@@ -1,0 +1,14 @@
+{"format": 1, "source": "DockMenu.swift", "functions": [
+{"id": "DockMenu.raiseOrder(open:frontToBack:)", "takes": [["open", "[Int]"], ["frontToBack", "[Int]"]], "gives": "[Int]", "cases": [
+  {"name": "edge 1", "in": {"frontToBack":[1,8,53],"open":[0,0]}, "out": [0,0]},
+  {"name": "edge 2", "in": {"frontToBack":[32],"open":[1]}, "out": [1]},
+  {"name": "edge 3", "in": {"frontToBack":[-2,-4,16,0],"open":[7,-3,15]}, "out": [7,-3,15]},
+  {"name": "edge 4", "in": {"frontToBack":[2,2],"open":[]}, "out": []},
+  {"name": "edge 5", "in": {"frontToBack":[],"open":[-3]}, "out": [-3]},
+  {"name": "edge 6", "in": {"frontToBack":[2,5,3,30,6,-20],"open":[6,30,25]}, "out": [6,30,25]}
+]},
+{"id": "DockMenu.rows(littleWindows:)", "takes": [["littleWindows", "Int"]], "gives": "[DockMenu.Row]", "cases": [
+  {"name": "edge 1", "in": {"littleWindows":9}, "out": ["newWindow","newIncognitoWindow","showLittleWindows","closeLittleWindows"]},
+  {"name": "edge 2", "in": {"littleWindows":-1}, "out": ["newWindow","newIncognitoWindow"]}
+]}
+]}

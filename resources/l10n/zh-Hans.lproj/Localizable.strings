@@ -3678,3 +3678,4 @@
 "Drag a tab onto another to split them" = "将标签页拖到另一个标签页上以分屏显示";
 "Clicking one opens its saved page in a new tab. The pin stays unchanged." = "点按后会在新标签页中打开已保存的网页，固定的标签页保持不变。";
 "Off, dragging in the sidebar only moves tabs." = "关闭后，在侧边栏中拖动标签页只会改变其位置。";
+"Show Little Windows" = "显示小窗口";
